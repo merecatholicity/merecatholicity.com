@@ -59,11 +59,11 @@ collection's "cover coming soon" front; `scripts/subset-cinzel.sh` cuts the word
 names' characters (`content/fonts/`, committed; the build refuses a name the cut lacks). A
 collection's part may carry its own `tagline` (one italic line under its head on the shelf) and
 `about` (paragraphs shown on the part's own titles' pages, under the cover, never on a shelf; the
-cover column stays in view, `src/cover.ts` pinning a tall one by its foot), and a title's `alsoIn` (`[{collection, part}]`) shelves it in
-other parts beside its own, once per part, counted once, with one page, cover and number
-(`src/types.ts`; the build refuses an `alsoIn` that names no such part). Every shelf head, part
-head and Contents group carries an id (`c-<slug>`, `<collection>-<part>`, `contents-<words>`) and
-a copy-link control (`src/anchors.ts`); a deep link to a part the lazy shelf has not drawn yet is
+cover column stays in view, `src/cover.ts` pinning a tall one by its foot), and a title's
+`alsoIn` (`[{collection, part}]`) shelves it in other parts beside its own, once per part, counted
+once, with one page, cover and number (`src/types.ts`; the build refuses an `alsoIn` that names
+no such part). Every shelf head, part head and Contents group carries an id (`c-<slug>`,
+`<collection>-<part>`, `contents-<words>`) and a copy-link control (`src/anchors.ts`); a deep link to a part the lazy shelf has not drawn yet is
 drawn through by `app.ts` (`headIndex`) and lands below the sticky filter. Shipped by
 `.github/workflows/press.yml`.
 

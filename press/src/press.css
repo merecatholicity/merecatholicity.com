@@ -573,7 +573,7 @@ main > .filter:first-child { margin-top: 18px; }
    quiet block quote a little smaller than the text, the part's name in small capitals above. */
 .part-words {
   margin: 26px 0 0; padding: 2px 0 2px 18px; border-left: 2px solid rgba(203, 163, 106, 0.45);
-  font-size: 0.9rem; line-height: 1.6; color: var(--muted); overflow-wrap: break-word;
+  font-size: 0.95rem; line-height: 1.6; color: var(--muted); overflow-wrap: break-word;
 }
 .part-words p { margin: 0; }
 .part-words p + p { margin-top: 10px; }
