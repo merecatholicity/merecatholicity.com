@@ -6079,6 +6079,81 @@
     ]
   },
   {
+    "slug": "philosophers-the-law-of-perfect-liberty",
+    "title": "The Law of Perfect Liberty",
+    "subtitle": "Volume 8: A Reader from Aquinas, Bellarmine and Hooker, c. 1266–1594",
+    "author": "Thomas Aquinas, Robert Bellarmine and Richard Hooker",
+    "format": "Paperback",
+    "listed": "2026-11-28",
+    "cover": "philosophers-the-law-of-perfect-liberty",
+    "collection": {
+      "slug": "lerins-america",
+      "no": 65,
+      "part": "philosophers"
+    },
+    "lead": [
+      "Thomas Aquinas on free will, law, the law of liberty, obedience and the tyrant, from the Summa Theologica and On Kingship, with Robert Bellarmine on the forms of government and the consent of the people, and the first book of Richard Hooker’s Laws of Ecclesiastical Polity."
+    ],
+    "description": [
+      "Thomas Aquinas asks whether man has free will, whether one man would have ruled another had Adam not fallen, and what a law is. His answer runs from the eternal law in the mind of God to the natural law written in the heart and the human laws built on it, and to the point where a law that is not just \"seems to be no law at all.\" He finds the best polity in a kingdom that is also in part an aristocracy and in part a democracy, reads the government of Moses that way, and calls the Gospel \"the law of perfect liberty.\" He weighs right, war, sedition and obedience, holds that a slave’s body may belong to his master but not his soul, and in On Kingship asks how a people may keep a king from becoming a tyrant. Robert Bellarmine sets the forms of government side by side and places civil power first in the whole multitude. Richard Hooker begins the argument of his Laws of Ecclesiastical Polity, after its Preface, with a book on law of every kind, from the law God keeps to the law of nations.",
+      "Aquinas, a Dominican friar, wrote in the 1260s and 1270s in the article form of the schools: objections, an answer, then replies. Bellarmine, a Jesuit, gave his teaching on government in the lectures at the Roman College that became his Controversies, printed in the 1580s. Hooker, an English clergyman, printed the first books of his Laws in 1594 against the claim that Scripture alone must direct every act. The founders’ generation knew Hooker, and Bellarmine through Filmer. Hooker’s Ecclesiastical Polity stood among the books on politics in the list Madison wrote out for Congress in 1783 and in the library Jefferson sold to Congress, John Adams owned it in folio, and James Wilson quoted Hooker’s law, \"her seat is the bosom of God, her voice the harmony of the world.\" Sir Robert Filmer quoted Bellarmine on the consent of the multitude in order to refute him, and Algernon Sidney answered Filmer.",
+      "The Summa is given in the English of the Fathers of the English Dominican Province, each question or article printed whole, and Hooker in Keble’s Oxford text of 1888, with his own marginal citations, their Latin and Greek given in English in the notes. Bellarmine’s De Laicis follows Kathleen Murphy’s translation of 1928, and the chapters she left out are named where they fall. On Kingship and Bellarmine’s chapters on the forms of government are translated by the Editors from Latin editions of 1924 and 1870. The introduction sets out the authors, their occasions and the threads of the volume, and a headnote places each piece. The notes open the hard places for a reader new to them: the shape of a scholastic article, eternal, natural, human and divine law, the law of nations, the mixed constitution, and the people, places and books the authors cite. A glossary of names and terms, an index of Scripture and a general index follow the texts."
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Text (the selection and order are the Editors’)"
+        ]
+      },
+      {
+        "part": "Part One. Thomas Aquinas, Free Will, Kingship, Law and the Law of Liberty",
+        "items": [
+          "Of Free-Will (Summa Theologica, First Part, Question 83), Thomas Aquinas (c. 1266-1268)",
+          "Of the Mastership Belonging to Man in the State of Innocence (First Part, Question 96), Thomas Aquinas (c. 1266-1268)",
+          "On Kingship, to the King of Cyprus, Book I, Thomas Aquinas (c. 1267), translated by the Editors",
+          "Prologue to the First Part of the Second Part, Thomas Aquinas (c. 1271)",
+          "Treatise on Law, Questions 90-97 (First Part of the Second Part), Thomas Aquinas (c. 1271)",
+          "Of the Reason for the Judicial Precepts (Question 105), Thomas Aquinas (c. 1271)",
+          "Of the New Law (Questions 106-108), Thomas Aquinas (c. 1271)"
+        ]
+      },
+      {
+        "part": "Part Two. Thomas Aquinas, Right, Obedience and the Tyrant",
+        "items": [
+          "Of Unbelief in General (Second Part of the Second Part, Question 10, Articles 8-12), Thomas Aquinas (c. 1271-1272)",
+          "Of Heresy (Question 11, Article 3), Thomas Aquinas (c. 1271-1272)",
+          "Of Apostasy (Question 12, Article 2), Thomas Aquinas (c. 1271-1272)",
+          "Of War (Question 40), Thomas Aquinas (c. 1271-1272)",
+          "Of Sedition (Question 42), Thomas Aquinas (c. 1271-1272)",
+          "Of Right (Question 57), Thomas Aquinas (c. 1271-1272)",
+          "Of Theft and Robbery (Question 66, Articles 1, 2 and 7), Thomas Aquinas (c. 1271-1272)",
+          "Of Obedience (Question 104), Thomas Aquinas (c. 1271-1272)"
+        ]
+      },
+      {
+        "part": "Part Three. Robert Bellarmine, the Forms of Government and the Consent of the People",
+        "items": [
+          "On the Forms of Government (On the Supreme Pontiff, Book I, Chapters 1-4), Robert Bellarmine (1586), translated by the Editors",
+          "De Laicis, or the Treatise on Civil Government, Chapters I-XV and XVII-XVIII, Robert Bellarmine (1588)"
+        ]
+      },
+      {
+        "part": "Part Four. Richard Hooker, Of Law in General",
+        "items": [
+          "Of the Laws of Ecclesiastical Polity, the First Book: Concerning Laws and Their Several Kinds in General, Richard Hooker (1594)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary",
+          "Index of Scripture",
+          "Index"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "the-reformed-catholic-reader-1",
     "title": "The Reformed Catholic Reader, Volume I",
     "subtitle": "Calvin on the Church, Baptism, and the Supper",
