@@ -180,6 +180,25 @@ for (const route of routes) {
 }
 writeFileSync(join(DIST, "404.html"), document({ kind: "missing" }));
 
+// A part's own line is one line and its words a list of paragraphs, where it has them (types.ts
+// Part). A title's `alsoIn` names a collection and a part of it that exist, and never the part it
+// already stands in: a name that missed would drop the book from that shelf in silence.
+for (const c of press.collections)
+  for (const p of c.parts) {
+    if (p.tagline !== undefined && (typeof p.tagline !== "string" || !p.tagline || p.tagline.includes("\n")))
+      throw new Error(`${c.slug}/${p.slug}: "tagline" is one line of words`);
+    if (p.about !== undefined && (!Array.isArray(p.about) || p.about.some(x => typeof x !== "string" || !x)))
+      throw new Error(`${c.slug}/${p.slug}: "about" is a list of paragraphs`);
+  }
+for (const t of titles)
+  for (const a of t.alsoIn ?? []) {
+    const c = press.collections.find(x => x.slug === a.collection);
+    if (!c) throw new Error(`${t.slug}: alsoIn names no collection "${a.collection}"`);
+    if (!c.parts.some(p => p.slug === a.part)) throw new Error(`${t.slug}: alsoIn names no part "${a.part}" of ${c.slug}`);
+    if (t.collection?.slug === a.collection && t.collection.part === a.part)
+      throw new Error(`${t.slug}: alsoIn names the part it already stands in`);
+  }
+
 // A title on sale has both its paperback link and its release date, or neither.
 for (const t of titles)
   if (!t.amazon !== !t.released) throw new Error(`${t.slug}: "amazon" and "released" go together`);

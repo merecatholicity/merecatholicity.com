@@ -56,7 +56,11 @@ place and then navigates without reloads, `src/carousel.ts` drives Featured read
 is data: `content/titles.json` and `content/press.json` (the featured slugs and the shelves, each
 collection with Miscellaneous last), embedded in every page; `scripts/placeholders.ts` draws a
 collection's "cover coming soon" front; `scripts/subset-cinzel.sh` cuts the wordmark face to the
-names' characters (`content/fonts/`, committed; the build refuses a name the cut lacks). Shipped by
+names' characters (`content/fonts/`, committed; the build refuses a name the cut lacks). A
+collection's part may carry its own `tagline` (one italic line under its head) and `about`
+(paragraphs, set as the collection's), and a title's `alsoIn` (`[{collection, part}]`) shelves it in
+other parts beside its own, once per part, counted once, with one page, cover and number
+(`src/types.ts`; the build refuses an `alsoIn` that names no such part). Shipped by
 `.github/workflows/press.yml`.
 
 **`pagejs/` (2026-09-18)** is the third source tree beside `app/` and `client/`:
