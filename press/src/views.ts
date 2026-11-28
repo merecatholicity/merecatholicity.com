@@ -124,6 +124,8 @@ const shortSlug = (c: Collection) => c.slug.replace(/^lerins-/, "");
  *  the same on the home page and the shelf's own, where parts of two collections stand together.
  *  The build refuses a page whose ids are not all different (scripts/build.ts). */
 export const collectionId = (c: Collection) => `c-${c.slug}`;
+/** A recommendation shelf's head on the home page, after Originals. */
+export const recId = (r: Recommendations) => `r-${r.slug}`;
 export const partId = (c: Collection, part: string) => `${shortSlug(c)}-${part}`;
 
 /** A title's Contents groups' ids: "contents-" and the group's name in words (cut at a word near
@@ -148,7 +150,10 @@ export function contentsIds(t: Title): (string | undefined)[] {
  *  or -1: what a deep link must draw the lazy shelf through before it can land (app.ts). A
  *  collection's head is drawn on the home page only. */
 export function headIndex(route: Route, cat: Catalogue, id: string): number {
-  return shelfOrder(route, cat).findIndex(s =>
+  const order = shelfOrder(route, cat);
+  // The recommendation shelves stand after every book, so their heads need the whole shelf drawn.
+  if (route.kind === "home" && (id === "recommended" || cat.press.recommended.some(r => recId(r) === id))) return Math.max(0, order.length - 1);
+  return order.findIndex(s =>
     (route.kind === "home" && collectionId(s.c) === id)
     || (s.part !== undefined && s.c.parts.some(p => p.slug === s.part) && partId(s.c, s.part) === id));
 }
@@ -505,7 +510,23 @@ function home(cat: Catalogue, shown: number): TemplateResult {
     <h2 class="rule-head rule-head-books" id="books"><span>The books of Lérins Press</span></h2>
     ${filter(cat)}
     ${shelves(cat).map(c => collectionShelf(c, cat, placed, true))}
-    ${more(shown, order)}`;
+    ${more(shown, order)}
+    ${shown >= order.length ? recommendedShelves(cat) : nothing}`;
+}
+
+/** The recommendation shelves under All (owner, 2026-11-28), after Originals and only once the
+ *  press's own books are all drawn: a head of their own, the thanks once, then each shelf's
+ *  name (a link to its page) and its cards. */
+function recommendedShelves(cat: Catalogue): TemplateResult {
+  const tag = cat.press.affiliate.tag;
+  return html`<h2 class="rule-head rule-head-books" id="recommended"><span>Recommended by Lérins Press</span></h2>
+    ${thanks(cat)}
+    ${cat.press.recommended.map(r => html`<section class="collection" aria-labelledby=${recId(r)}>
+      <div class="head-line head-line-c"><h3 class="collection-head" id=${recId(r)}>
+        <a href="/${r.slug}/">${r.name}</a></h3>${anchor(recId(r), r.name)}</div>
+      <p class="collection-tag">${r.tagline}</p>
+      <ul class="shelf">${r.items.map(i => recCard(r, i, tag, false))}</ul>
+    </section>`)}`;
 }
 
 function collectionPage(c: Collection, cat: Catalogue, shown: number): TemplateResult {

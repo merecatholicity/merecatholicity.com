@@ -21,8 +21,8 @@ export interface Press {
   originals: Collection;
   /** The recommendation shelves (Bibles, Catechisms): other publishers' books the press
    *  recommends, bought on Amazon through its affiliate links. Each its own page (/<slug>/), a
-   *  pill after Originals in this order, and never on the home page's shelves, which hold the
-   *  press's own books. */
+   *  pill after Originals in this order, and under All after Originals, once the press's own
+   *  books are all drawn (owner, 2026-11-28). */
   recommended: Recommendations[];
   /** The Amazon Associates links' tag and thanks, one for every recommendation shelf. */
   affiliate: Affiliate;
