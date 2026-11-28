@@ -5995,6 +5995,90 @@
     ]
   },
   {
+    "slug": "philosophers-a-day-an-hour-of-virtuous-liberty",
+    "title": "A Day, an Hour of Virtuous Liberty",
+    "subtitle": "Volume 7: A Reader from Plutarch, Addison, Trenchard and Gordon, c. A.D. 100–1723",
+    "author": "Plutarch, Joseph Addison, John Trenchard and Thomas Gordon",
+    "format": "Paperback",
+    "listed": "2026-11-28",
+    "cover": "philosophers-a-day-an-hour-of-virtuous-liberty",
+    "collection": {
+      "slug": "lerins-america",
+      "no": 64,
+      "part": "philosophers"
+    },
+    "lead": [
+      "Plutarch’s Lives of Lycurgus, Numa, Publicola, Cato the Younger and Brutus, Joseph Addison’s tragedy Cato of 1713, and twenty of Trenchard and Gordon’s Cato’s Letters on freedom of speech, liberty and the limits of power."
+    ],
+    "description": [
+      "The volume opens with five of Plutarch’s Lives, written about A.D. 100. Lycurgus gives Sparta its laws, sets a senate of elders between the kings and the people, and goes abroad so that his citizens, sworn to keep the laws till he returns, will keep them for ever. Numa, the second king of Rome, turns a warlike people to peace, law and worship, and forbids them to worship an image of God in the form of man or beast. Publius Valerius, consul in the first year after the kings were driven out, gives the people the right of appeal and is named Publicola, the people’s friend. Cato the Younger, the Stoic senator, holds Utica against Caesar, will not take his life as Caesar’s gift, and dies with Plato’s dialogue on the soul beside him. Brutus, Cato’s nephew and son-in-law, joins the conspiracy against Caesar and dies at Philippi. Plutarch’s comparisons of Lycurgus and Numa and of Solon and Publicola close their pairs. In the winter of 1777-78 Alexander Hamilton copied notes on Lycurgus and Numa into his artillery company’s pay book, and James Madison named both lawgivers in the Federalist.",
+      "Joseph Addison’s Cato, first acted at Drury Lane in 1713, follows Cato’s last day at Utica: “A Day, an Hour of virtuous Liberty, / Is worth a whole Eternity in Bondage.” Washington wished to play a part in it in 1758, and it was acted in camp at Valley Forge in May 1778, Col. George in a part, before him and Mrs. Washington. From 1720 to 1723 John Trenchard and Thomas Gordon wrote to the London papers as Cato. The twenty letters printed here treat freedom of speech, liberty as “the unalienable Right of all Mankind”, government instituted for the good of the governed, standing armies, the colonies, and Brutus’s killing of Caesar, which two letters defend. In 1722 the young Benjamin Franklin printed an abstract of the letter on freedom of speech in Boston, and he took Cato’s soliloquy on the soul as the motto of his little book of the virtues. In 1774 Josiah Quincy Jr. left Cato’s Letters to his son with the words “May the spirit of Liberty rest upon him!”",
+      "Plutarch is printed in Bernadotte Perrin’s translation of 1914 to 1919, each Life whole, with his chapter numbers and his own footnotes. Addison’s play is printed whole from the edition of 1713, with Alexander Pope’s prologue and Samuel Garth’s epilogue, in its own spelling and capitals, the long s modernized. Each of Cato’s Letters is printed whole from the fifth edition of 1748, the last in Gordon’s lifetime, with its date and title as that edition heads it. The letters bear the Old Style dates of their first printing, and the contents give each the modern year. The Editors of the Mere Catholicity Project add an introduction on the authors, the occasion of each work and its readers, a headnote to each piece, and notes on the people, places, offices, words and events the reader meets, with the places where the founders read or quoted these pages. Names and terms are gathered in a glossary, with an index after it."
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Text (the selection and order are the Editors’)"
+        ]
+      },
+      {
+        "part": "Part One: The Lawgivers, from Plutarch’s Lives",
+        "items": [
+          "Lycurgus, Plutarch (c. A.D. 100)",
+          "Numa, Plutarch (c. A.D. 100)",
+          "The Comparison of Lycurgus and Numa, Plutarch (c. A.D. 100)"
+        ]
+      },
+      {
+        "part": "Part Two: The Republic Founded and Defended, from Plutarch’s Lives",
+        "items": [
+          "Publicola, Plutarch (c. A.D. 100)",
+          "The Comparison of Solon and Publicola, Plutarch (c. A.D. 100)",
+          "Cato the Younger, Plutarch (c. A.D. 100)",
+          "Brutus, Plutarch (c. A.D. 100)"
+        ]
+      },
+      {
+        "part": "Part Three: Cato on the Stage",
+        "items": [
+          "Cato: A Tragedy, with the Prologue by Alexander Pope and the Epilogue by Samuel Garth, Joseph Addison (1713)"
+        ]
+      },
+      {
+        "part": "Part Four: Cato’s Letters",
+        "items": [
+          "No. 15, Of Freedom of Speech: That the same is inseparable from Publick Liberty, Thomas Gordon (1721)",
+          "No. 18, The terrible Tendency of publick Corruption to ruin a State, exemplified in that of Rome, and applied to our own, John Trenchard (1721)",
+          "No. 23, A memorable Letter from Brutus to Cicero, with an explanatory Introduction, Thomas Gordon (1721)",
+          "No. 25, Considerations on the destructive Spirit of arbitrary Power. With the Blessings of Liberty, and our own Constitution, Thomas Gordon (1721)",
+          "No. 33, Cautions against the natural Encroachments of Power, Thomas Gordon (1721)",
+          "No. 38, The Right and Capacity of the People to Judge of Government, Thomas Gordon (1721)",
+          "No. 45, Of the Equality and Inequality of Men, Thomas Gordon (1721)",
+          "No. 55, The Lawfulness of killing Julius Caesar considered, and defended, against Dr. Prideaux, Thomas Gordon (1721)",
+          "No. 56, A Vindication of Brutus, for having killed Caesar, Thomas Gordon (1721)",
+          "No. 59, Liberty proved to be the unalienable Right of all Mankind, John Trenchard (1721)",
+          "No. 60, All Government proved to be instituted by Men, and only to intend the general Good of Men, John Trenchard (1722)",
+          "No. 61, How free Governments are to be framed so as to last, and how they differ from such as are arbitrary, John Trenchard (1722)",
+          "No. 62, An Enquiry into the Nature and Extent of Liberty; with its Loveliness and Advantages, and the vile Effects of Slavery, Thomas Gordon (1722)",
+          "No. 63, Civil Liberty produces all Civil Blessings, and how; with the baneful Nature of Tyranny, Thomas Gordon (1722)",
+          "No. 66, Arbitrary Government proved incompatible with true Religion, whether Natural or Revealed, Thomas Gordon (1722)",
+          "No. 94, Against Standing Armies, John Trenchard and Thomas Gordon (1722)",
+          "No. 95, Further Reasonings against Standing Armies, John Trenchard (1722)",
+          "No. 106, Of Plantations and Colonies, John Trenchard (1722)",
+          "No. 115, The encroaching Nature of Power, ever to be watched and checked, John Trenchard (1723)",
+          "No. 138, Cato’s Farewell, John Trenchard and Thomas Gordon (1723)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary",
+          "Index"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "the-reformed-catholic-reader-1",
     "title": "The Reformed Catholic Reader, Volume I",
     "subtitle": "Calvin on the Church, Baptism, and the Supper",
