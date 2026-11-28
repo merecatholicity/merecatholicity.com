@@ -866,9 +866,9 @@
       "slug": "rosary",
       "name": "Rosary",
       "short": "Rosary",
-      "tagline": "The rosary, rosaries, and books for Catholic prayer",
+      "tagline": "The rosary, rosaries, and books and images for Catholic prayer",
       "about": [
-        "Lérins Press does not make these. They are from other publishers and makers, and we recommend them: books on the rosary and on the Mother of God, the traditional Latin missal and Benedictine office for praying with the Church, and rosaries to pray with."
+        "Lérins Press does not make these. They are from other publishers and makers, and we recommend them: books on the rosary and on the Mother of God, the traditional Latin missal and Benedictine office for praying with the Church, rosaries to pray with, and a crucifix, an icon and statues for prayer at home."
       ],
       "items": [
         {
@@ -1206,6 +1206,85 @@
           "description": [
             "The rosary is prayed on a loop of beads: five decades of ten Hail Marys, each begun with the Our Father and closed with the Glory Be, while meditating on the mysteries of the life of Christ and his Mother.",
             "Knotted in strong paracord, it is made to be carried hard, outdoors or at work."
+          ]
+        },
+        {
+          "slug": "wall-crucifix-oak",
+          "title": "Wall Crucifix",
+          "subtitle": "Wood, Golden Oak, 10 Inches",
+          "publisher": "Crucifix",
+          "cover": "devotion-crucifix-oak",
+          "buy": [
+            {
+              "format": "Crucifix",
+              "url": "https://www.amazon.com/dp/B094PNT7TV?linkCode=ll2&tag=lerinspress-20&linkId=ae49fbd6e827be2bde2e0179589edf2f&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "A plain wooden crucifix in golden oak for the wall, ten inches tall."
+          ],
+          "description": [
+            "The crucifix, the cross bearing the figure of Christ, hangs in Catholic homes as a sign of his death for the world. This one is wood, about ten inches tall and five wide."
+          ]
+        },
+        {
+          "slug": "sacred-heart-icon",
+          "title": "Sacred Heart Icon",
+          "subtitle": "Joseph's Studio by Roman, 7.25 Inches",
+          "publisher": "Icon",
+          "cover": "devotion-sacred-heart",
+          "buy": [
+            {
+              "format": "Icon",
+              "url": "https://www.amazon.com/dp/B07BJKL7KQ?linkCode=ll2&tag=lerinspress-20&linkId=570d7d1a889b9961187b07de093d8dfc&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "A small standing image of the Sacred Heart of Jesus, cast in resin."
+          ],
+          "description": [
+            "The devotion to the Sacred Heart honours the love of Christ, shown in his heart, and spread widely after the visions of St. Margaret Mary Alacoque at Paray-le-Monial in the 1670s.",
+            "This image is cast in resin and stands about seven and a quarter inches tall."
+          ]
+        },
+        {
+          "slug": "pieta-statue-10",
+          "title": "Pietà",
+          "subtitle": "After Michelangelo, Antique White, 10 Inches",
+          "publisher": "Statue",
+          "cover": "devotion-pieta-10",
+          "buy": [
+            {
+              "format": "Statue",
+              "url": "https://www.amazon.com/dp/B0DLVTX6VH?linkCode=ll2&tag=lerinspress-20&linkId=6ec080c0b6ed9b244cb8dae47b1f1e40&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "A ten-inch copy of Michelangelo's Pietà, hand painted in antique white."
+          ],
+          "description": [
+            "Michelangelo carved the Pietà in marble in 1498 and 1499 for a chapel in Rome, and it now stands in St. Peter's Basilica: the Virgin holding her dead Son across her knees after he was taken down from the cross. It is the only work Michelangelo ever signed.",
+            "This copy stands about ten inches tall."
+          ]
+        },
+        {
+          "slug": "pieta-statue-20",
+          "title": "Pietà",
+          "subtitle": "After Michelangelo, Grey Stone Finish, 20 Inches",
+          "publisher": "Statue",
+          "cover": "devotion-pieta-20",
+          "buy": [
+            {
+              "format": "Statue",
+              "url": "https://www.amazon.com/dp/B0H69V3GTB?linkCode=ll2&tag=lerinspress-20&linkId=a01f084baf774969b0ffb02ec939462a&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "A twenty-inch copy of Michelangelo's Pietà, hand painted in a grey stone finish."
+          ],
+          "description": [
+            "Michelangelo carved the Pietà in marble in 1498 and 1499 for a chapel in Rome, and it now stands in St. Peter's Basilica: the Virgin holding her dead Son across her knees after he was taken down from the cross. It is the only work Michelangelo ever signed.",
+            "This copy stands about twenty inches tall."
           ]
         }
       ]
