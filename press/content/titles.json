@@ -5930,6 +5930,71 @@
     ]
   },
   {
+    "slug": "philosophers-the-property-of-a-people",
+    "title": "The Property of a People",
+    "subtitle": "Volume 6: A Reader from Polybius, Cicero, Sallust, Livy and Virgil, c. 150–25 B.C.",
+    "author": "Polybius, Cicero, Sallust and Livy",
+    "format": "Paperback",
+    "listed": "2026-11-28",
+    "cover": "philosophers-the-property-of-a-people",
+    "collection": {
+      "slug": "lerins-america",
+      "no": 63,
+      "part": "philosophers"
+    },
+    "lead": [
+      "Polybius’s account of the Roman constitution, Cicero’s Republic, Laws and orations against Catiline, Sallust’s Conspiracy of Catiline and Livy on the founding of the Republic, with Virgil’s fourth eclogue and the Great Seal report of 1782."
+    ],
+    "description": [
+      "In 167 B.C. a Greek statesman named Polybius was brought to Rome as a hostage. He stayed to become the friend of Scipio Aemilianus and the historian of Rome’s rise, and in the sixth book of his history he stopped to explain how one city had come to rule nearly the whole known world in less than fifty-three years. His answer was its constitution: kingship, aristocracy and democracy blended in the consuls, the Senate and the people, each holding the others in check, so that none could run to excess. A century later Cicero, the consul who broke the conspiracy of Catiline, wrote his Republic and his Laws on the same plan, with Scipio himself as the speaker who calls a commonwealth “the property of a people” and praises “the mixed and evenly balanced constitution.” Sallust told the story of Catiline’s plot, of the Senate debate on the fate of the conspirators, and of the battle that ended it. Livy, writing as Augustus came to power, told how the Romans drove out their last king and set up “annual magistracies, and laws superior in authority to men.”",
+      "All that survives of Polybius’s sixth book is printed, from his account of the forms of government and their cycle to the Roman army, the Roman funeral and the Senate’s answer to Hannibal after Cannae. Cicero speaks in all that survives of the Republic, with the Dream of Scipio, in the three books of the Laws, and in his four orations against Catiline. Sallust follows with the whole Catiline, where Caesar and Cato argue over the conspirators’ fate, and with three speeches from his lost Histories, in which a consul, a senator and a tribune contend over liberty after Sulla. Livy gives his preface and the chapters on Tarquin the Proud, Lucretia and Brutus, the first consuls, Horatius at the bridge, and the secession of the plebs that won the first tribunes. The volume closes with Virgil’s fourth eclogue, which foretells a new age of the world, and beside it the report of 1782 on the Great Seal of the United States, whose motto Novus ordo seclorum is adapted from one of its lines.",
+      "John Adams quoted Polybius’s sixth book at length in his Defence of the Constitutions and called Cicero the greatest “statesman and philosopher united in the same character.” Sallust and the Catilinarians are printed here in Thomas Gordon’s translation of 1744, the version Adams owned and signed, with its spelling kept and the long s modernized, and the fourth eclogue in Dryden’s, the Virgil Jefferson owned. Polybius is given in Shuckburgh’s translation, Cicero’s Republic and Laws in Keyes’s and Livy in Foster’s. The selection and its order are the Editors’ own, and About this edition lists what is printed. The Editors of the Mere Catholicity Project add an introduction on the authors and the Roman Republic, notes on the people, offices, laws, places and old words the reader meets, and a glossary and an index. The Latin of a phrase that matters, such as the motto on the seal, is given beside the English in the notes."
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Text (the selection and order are the Editors’)"
+        ]
+      },
+      {
+        "part": "Part One: The Greek Observer",
+        "items": [
+          "The Histories, Book VI, Polybius (c. 150 B.C.)"
+        ]
+      },
+      {
+        "part": "Part Two: Cicero, Consul and Philosopher",
+        "items": [
+          "The Four Orations against Catiline, Cicero (63 B.C.)",
+          "The Republic, All That Survives, with the Dream of Scipio, Cicero (54–51 B.C.)",
+          "The Laws, Books I–III, with the Fragments, Cicero (c. 52 B.C.)"
+        ]
+      },
+      {
+        "part": "Part Three: The Historians",
+        "items": [
+          "The Conspiracy of Catiline, Sallust (c. 42–41 B.C.)",
+          "Three Speeches from the Histories: Lepidus, Philippus and Licinius Macer, Sallust (c. 39–35 B.C.)",
+          "The History of Rome: the Preface, Book I chapters 46–60, Book II chapters 1–15 and 23–33, Livy (c. 27–25 B.C.)"
+        ]
+      },
+      {
+        "part": "Part Four: A New Order of the Ages",
+        "items": [
+          "The Fourth Pastoral, or Pollio, Virgil (40 B.C.)",
+          "Report on the Device for a Great Seal, Charles Thomson (1782)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary",
+          "Index"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "the-reformed-catholic-reader-1",
     "title": "The Reformed Catholic Reader, Volume I",
     "subtitle": "Calvin on the Church, Baptism, and the Supper",
