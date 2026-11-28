@@ -861,6 +861,354 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "rosary",
+      "name": "Rosary",
+      "short": "Rosary",
+      "tagline": "The rosary, rosaries, and books for Catholic prayer",
+      "about": [
+        "Lérins Press does not make these. They are from other publishers and makers, and we recommend them: books on the rosary and on the Mother of God, the traditional Latin missal and Benedictine office for praying with the Church, and rosaries to pray with."
+      ],
+      "items": [
+        {
+          "slug": "scriptural-rosary",
+          "title": "Scriptural Rosary",
+          "subtitle": "How to Pray the Rosary and Meditate on the Mysteries",
+          "publisher": "Abundant Life Publishing",
+          "cover": "rosary-scriptural",
+          "buy": [
+            {
+              "format": "Paperback",
+              "url": "https://www.amazon.com/dp/1944158049?linkCode=ll2&tag=lerinspress-20&linkId=4a02d3b5eb5be6e09667b49418d243c4&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "A short guide to praying the rosary, each of its twenty mysteries given with verses of Scripture, a reflection and a painting."
+          ],
+          "description": [
+            "Kathryn Marcellino, a Secular Discalced Carmelite, sets out the prayers of the rosary, how to pray it, and how to meditate on each mystery, with the Bible verses behind it and a masterpiece of sacred art in full colour. She adds ways to pray it as a family, and closes with the story of Fatima and the Fifteen Promises traditionally attributed to the Virgin for those who pray the rosary.",
+            "A slim paperback of some 35 pages."
+          ]
+        },
+        {
+          "slug": "hail-holy-queen",
+          "title": "Hail, Holy Queen",
+          "subtitle": "The Mother of God in the Word of God",
+          "publisher": "Image",
+          "cover": "rosary-hail-holy-queen",
+          "buy": [
+            {
+              "format": "Paperback",
+              "url": "https://www.amazon.com/dp/0385501692?linkCode=ll2&tag=lerinspress-20&linkId=1f4c70413234979bb3ee6e8ea2560001&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "Scott Hahn on Mary in Scripture, from Genesis to Revelation."
+          ],
+          "description": [
+            "Hahn, a Presbyterian minister who became a Catholic in 1986 and teaches at Franciscan University of Steubenville, reads the Bible's figures of Mary: Christ the new Adam and Mary the new Eve, the queen mother of the house of David, the ark of the covenant, and the woman clothed with the sun in Revelation.",
+            "From there he takes up the Marian doctrines, the Immaculate Conception, her perpetual virginity, the Assumption and her coronation, in the plain and lively manner of his other books."
+          ]
+        },
+        {
+          "slug": "roman-catholic-daily-missal-1962",
+          "title": "The Roman Catholic Daily Missal",
+          "subtitle": "1962, Latin and English",
+          "publisher": "Angelus Press",
+          "cover": "rosary-missal-1962",
+          "buy": [
+            {
+              "format": "Imitation leather",
+              "url": "https://www.amazon.com/dp/1892331292?linkCode=ll2&tag=lerinspress-20&linkId=c0111822616c75cd431027901f501cae&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "The daily missal of the traditional Latin Mass for the laity, newly typeset in Latin and English after the Roman Missal of 1962."
+          ],
+          "description": [
+            "It holds every Mass of the year, the Ordinary and each day's proper in Latin and English, the readings in Latin and in the Douay-Rheims translation, the chants in Gregorian notation and the rubrics in red. Angelus Press set it anew from the typical edition of 1962, rather than reproducing an older missal by photograph.",
+            "It runs to nearly 2,000 pages of Bible paper, sewn, with a flexible cover, gilt edges and five ribbons in the liturgical colours."
+          ]
+        },
+        {
+          "slug": "monastic-diurnal",
+          "title": "The Monastic Diurnal",
+          "subtitle": "The Benedictine Day Hours of 1963, in Latin and English",
+          "publisher": "St. Michael's Abbey Press",
+          "cover": "rosary-monastic-diurnal",
+          "buy": [
+            {
+              "format": "Leatherbound",
+              "url": "https://www.amazon.com/dp/B08N5Q4YS8?linkCode=ll2&tag=lerinspress-20&linkId=87bb8f16e1813893d320a1f238de19b0&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "The day hours of the traditional Benedictine office, Latin and English in parallel columns."
+          ],
+          "description": [
+            "The diurnal holds the hours of the monastic office said through the day, Lauds, Prime, Terce, Sext, None, Vespers and Compline, for every feast and season of the traditional Benedictine calendar, with the Vulgate psalter in Latin beside the English. It reprints the edition of 1963.",
+            "The monks of St. Michael's Abbey, Farnborough, publish it printed in red and black and bound in flexible leather, with gilt edges, six ribbons and a slipcase. This eighth edition keeps the text of the earlier ones on thinner paper, and the print is small."
+          ]
+        },
+        {
+          "slug": "wooden-rosary",
+          "title": "Wooden Rosary",
+          "subtitle": "Handmade Hardwood Beads, with a Crucifix",
+          "publisher": "Rosary",
+          "cover": "rosary-wooden",
+          "buy": [
+            {
+              "format": "Rosary",
+              "url": "https://www.amazon.com/dp/B0CXT6SP7Y?linkCode=ll2&tag=lerinspress-20&linkId=e18c297d3a2b8e03e53ca2fe56408788&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "A simple handmade rosary of hardwood beads with a crucifix."
+          ],
+          "description": [
+            "The rosary is prayed on a loop of beads: five decades of ten Hail Marys, each begun with the Our Father and closed with the Glory Be, while meditating on the mysteries of the life of Christ and his Mother.",
+            "It comes in a small gift bag."
+          ]
+        },
+        {
+          "slug": "wooden-rosary-necklace",
+          "title": "Wooden Rosary Necklace",
+          "subtitle": "Handmade Wood Beads, with a Crucifix",
+          "publisher": "Rosary",
+          "cover": "rosary-wooden-necklace",
+          "buy": [
+            {
+              "format": "Rosary",
+              "url": "https://www.amazon.com/dp/B08RBXNFGP?linkCode=ll2&tag=lerinspress-20&linkId=cbe92eb1c1372b0b65953baea142d085&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "A handmade rosary of wooden beads, long enough to be worn."
+          ],
+          "description": [
+            "The rosary is prayed on a loop of beads: five decades of ten Hail Marys, each begun with the Our Father and closed with the Glory Be, while meditating on the mysteries of the life of Christ and his Mother."
+          ]
+        },
+        {
+          "slug": "pocket-rosary-st-benedict",
+          "title": "Pocket Rosary",
+          "subtitle": "Brown Wood, with a St. Benedict Medal and Crucifix",
+          "publisher": "Rosary",
+          "cover": "rosary-pocket-benedict",
+          "buy": [
+            {
+              "format": "Rosary",
+              "url": "https://www.amazon.com/dp/B0DCSGR1SS?linkCode=ll2&tag=lerinspress-20&linkId=31a65a58da468021bb473e58bef36c8d&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "A small rosary of brown wooden beads, about nine inches long, with the medal of St. Benedict and a crucifix."
+          ],
+          "description": [
+            "The rosary is prayed on a loop of beads: five decades of ten Hail Marys, each begun with the Our Father and closed with the Glory Be, while meditating on the mysteries of the life of Christ and his Mother.",
+            "Small enough to keep in a pocket through the day."
+          ]
+        },
+        {
+          "slug": "corded-wood-rosary",
+          "title": "Corded Wood Rosary",
+          "subtitle": "10 mm Olive and Dark Red Wood Beads, with a St. Benedict Medal",
+          "publisher": "Rosary",
+          "cover": "rosary-corded-wood",
+          "buy": [
+            {
+              "format": "Rosary",
+              "url": "https://www.amazon.com/dp/B0FZNP34SW?linkCode=ll2&tag=lerinspress-20&linkId=83b45f27d22947e12035423da5f902cc&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "A sturdy corded rosary of solid wood beads in olive and dark red, with the medal of St. Benedict and a crucifix."
+          ],
+          "description": [
+            "The rosary is prayed on a loop of beads: five decades of ten Hail Marys, each begun with the Our Father and closed with the Glory Be, while meditating on the mysteries of the life of Christ and his Mother.",
+            "Strung on strong cord, it is made for daily carrying."
+          ]
+        },
+        {
+          "slug": "hematite-rosary",
+          "title": "Hematite Rosary",
+          "subtitle": "8 mm Beads",
+          "publisher": "Rosary",
+          "cover": "rosary-hematite",
+          "buy": [
+            {
+              "format": "Rosary",
+              "url": "https://www.amazon.com/dp/B0D2MJZGLD?linkCode=ll2&tag=lerinspress-20&linkId=45a85e20c0ecb2787748f0b420650895&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "A rosary of dark grey hematite beads, eight millimetres across, with a crucifix."
+          ],
+          "description": [
+            "The rosary is prayed on a loop of beads: five decades of ten Hail Marys, each begun with the Our Father and closed with the Glory Be, while meditating on the mysteries of the life of Christ and his Mother."
+          ]
+        },
+        {
+          "slug": "hematite-rosary-heavy",
+          "title": "Heavy Hematite Rosary",
+          "subtitle": "Large Beads",
+          "publisher": "Rosary",
+          "cover": "rosary-hematite-heavy",
+          "buy": [
+            {
+              "format": "Rosary",
+              "url": "https://www.amazon.com/dp/B0F2Z4LQ1B?linkCode=ll2&tag=lerinspress-20&linkId=e7b2a6b36a72b36b25576eb741f593e7&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "A large, heavy rosary of hematite beads with a crucifix, made to be held in a man's hand."
+          ],
+          "description": [
+            "The rosary is prayed on a loop of beads: five decades of ten Hail Marys, each begun with the Our Father and closed with the Glory Be, while meditating on the mysteries of the life of Christ and his Mother."
+          ]
+        },
+        {
+          "slug": "paracord-rosary-st-michael",
+          "title": "St. Michael Paracord Rosary",
+          "subtitle": "With a Pardon Crucifix",
+          "publisher": "Rosary",
+          "cover": "rosary-paracord",
+          "buy": [
+            {
+              "format": "Rosary",
+              "url": "https://www.amazon.com/dp/B0BJBW5KZ4?linkCode=ll2&tag=lerinspress-20&linkId=20da94e66f5b71ddc464719b3f5a25b2&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "A rugged rosary knotted in strong paracord, with a medal of St. Michael and a pardon crucifix."
+          ],
+          "description": [
+            "The rosary is prayed on a loop of beads: five decades of ten Hail Marys, each begun with the Our Father and closed with the Glory Be, while meditating on the mysteries of the life of Christ and his Mother.",
+            "Knotted in strong paracord, it is made to be carried hard, outdoors or at work."
+          ]
+        },
+        {
+          "slug": "paracord-rosary-metal-beads",
+          "title": "Metal Bead Paracord Rosary",
+          "subtitle": "Large Metal Beads, with a St. Michael Medal",
+          "publisher": "Rosary",
+          "cover": "rosary-paracord-metal",
+          "buy": [
+            {
+              "format": "Rosary",
+              "url": "https://www.amazon.com/dp/B08NVL5HSD?linkCode=ll2&tag=lerinspress-20&linkId=748cbe53bd2882453efb40f9eef1c903&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "A paracord rosary of large metal beads, with a medal of St. Michael and a crucifix."
+          ],
+          "description": [
+            "The rosary is prayed on a loop of beads: five decades of ten Hail Marys, each begun with the Our Father and closed with the Glory Be, while meditating on the mysteries of the life of Christ and his Mother.",
+            "Knotted in strong paracord, it is made to be carried hard, outdoors or at work."
+          ]
+        },
+        {
+          "slug": "paracord-rosary-tactical",
+          "title": "Tactical Paracord Rosary",
+          "subtitle": "Large Metal Beads, with a St. Michael Medal",
+          "publisher": "Rosary",
+          "cover": "rosary-paracord-tactical",
+          "buy": [
+            {
+              "format": "Rosary",
+              "url": "https://www.amazon.com/dp/B0HDSX8778?linkCode=ll2&tag=lerinspress-20&linkId=742885807813aa388b874a27eaf6b823&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "A heavy paracord rosary of large metal beads, with a medal of St. Michael and a crucifix."
+          ],
+          "description": [
+            "The rosary is prayed on a loop of beads: five decades of ten Hail Marys, each begun with the Our Father and closed with the Glory Be, while meditating on the mysteries of the life of Christ and his Mother.",
+            "Knotted in strong paracord, it is made to be carried hard, outdoors or at work."
+          ]
+        },
+        {
+          "slug": "paracord-rosary-stainless",
+          "title": "Stainless Steel Paracord Rosary",
+          "subtitle": "With a St. Michael Medal",
+          "publisher": "Rosary",
+          "cover": "rosary-paracord-steel",
+          "buy": [
+            {
+              "format": "Rosary",
+              "url": "https://www.amazon.com/dp/B08NVHQRVR?linkCode=ll2&tag=lerinspress-20&linkId=79e7a351598760107a6d1fc7dd92943a&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "A paracord rosary of stainless steel beads, with a medal of St. Michael and a crucifix."
+          ],
+          "description": [
+            "The rosary is prayed on a loop of beads: five decades of ten Hail Marys, each begun with the Our Father and closed with the Glory Be, while meditating on the mysteries of the life of Christ and his Mother.",
+            "Knotted in strong paracord, it is made to be carried hard, outdoors or at work."
+          ]
+        },
+        {
+          "slug": "paracord-rosary-stone",
+          "title": "Stone Bead Paracord Rosary",
+          "subtitle": "With a St. Michael Medal and a Pouch",
+          "publisher": "Rosary",
+          "cover": "rosary-paracord-stone",
+          "buy": [
+            {
+              "format": "Rosary",
+              "url": "https://www.amazon.com/dp/B0FC2QRTZ2?linkCode=ll2&tag=lerinspress-20&linkId=effa9df8da44ccca4025b5b26824d971&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "A paracord rosary of stone beads, with a medal of St. Michael, a crucifix and a pouch to keep it in."
+          ],
+          "description": [
+            "The rosary is prayed on a loop of beads: five decades of ten Hail Marys, each begun with the Our Father and closed with the Glory Be, while meditating on the mysteries of the life of Christ and his Mother.",
+            "Knotted in strong paracord, it is made to be carried hard, outdoors or at work."
+          ]
+        },
+        {
+          "slug": "paracord-rosary-bronze",
+          "title": "Bronze Paracord Rosary",
+          "subtitle": "Antique Bronze Metal and Black Matte Beads",
+          "publisher": "Rosary",
+          "cover": "rosary-paracord-bronze",
+          "buy": [
+            {
+              "format": "Rosary",
+              "url": "https://www.amazon.com/dp/B0D64FZFQJ?linkCode=ll2&tag=lerinspress-20&linkId=ba36a5f72196e187368484404a1d024d&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "A paracord rosary of antique bronze metal and black matte beads, with a saint's medal and a crucifix."
+          ],
+          "description": [
+            "The rosary is prayed on a loop of beads: five decades of ten Hail Marys, each begun with the Our Father and closed with the Glory Be, while meditating on the mysteries of the life of Christ and his Mother.",
+            "Knotted in strong paracord, it is made to be carried hard, outdoors or at work."
+          ]
+        },
+        {
+          "slug": "paracord-rosary-black-8mm",
+          "title": "Black Bead Paracord Rosary",
+          "subtitle": "8 mm Black Beads, with a St. Michael Medal",
+          "publisher": "Rosary",
+          "cover": "rosary-paracord-black",
+          "buy": [
+            {
+              "format": "Rosary",
+              "url": "https://www.amazon.com/dp/B0DCCB66HM?linkCode=ll2&tag=lerinspress-20&linkId=2e35a415ddba1cd70c654092d94602e0&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "A paracord rosary of eight-millimetre black beads with antique bronze fittings, a medal of St. Michael and a crucifix."
+          ],
+          "description": [
+            "The rosary is prayed on a loop of beads: five decades of ten Hail Marys, each begun with the Our Father and closed with the Glory Be, while meditating on the mysteries of the life of Christ and his Mother.",
+            "Knotted in strong paracord, it is made to be carried hard, outdoors or at work."
+          ]
+        }
+      ]
     }
   ],
   "affiliate": {
