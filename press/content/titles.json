@@ -7760,6 +7760,81 @@
     ]
   },
   {
+    "slug": "the-catholic-luther-reader-3",
+    "title": "The Catholic Luther Reader, Volume III",
+    "subtitle": "Chemnitz to Söderblom on Trent, the Mass, and the Church",
+    "author": "Martin Chemnitz and Charles Porterfield Krauth",
+    "format": "Paperback",
+    "listed": "2026-11-28",
+    "cover": "the-catholic-luther-reader-3",
+    "collection": {
+      "slug": "lerins-reformation",
+      "no": 17,
+      "part": "companions"
+    },
+    "lead": [
+      "The Lutheran churches after Luther on the Mass, the ministry and the Council of Trent, in their own words, the third of three volumes of The Catholic Luther Reader: Sacramental Lutheranism, Luther, the Augsburg Confession, and Its Heirs."
+    ],
+    "description": [
+      "In December 1539 Luther wrote to the Elector Joachim II of Brandenburg and to the provost of Berlin about the church order the Elector was preparing. He allowed the cope and surplice, processions and the elevation of the sacrament, and asked that extreme unction and the carrying of the sacrament in procession not be printed as doctrine. The volume opens with those two letters and with selections from the Brandenburg order of 1540, then turns to Sweden, with the chapters of Archbishop Laurentius Petri’s Church Ordinance of 1571 on the Lord’s Supper, the ordering of the Mass and the office of bishops.",
+      "Martin Chemnitz answered the Council of Trent in his Examination of the Council of Trent, published from 1565 to 1573. The volume prints his chapters on tradition, on concupiscence, on justification and on the worship of the sacrament, with the article on the Lord’s Supper of the Formula of Concord (1577), which he helped to write, the Catalogue of Testimonies from the councils and Fathers appended to the Book of Concord in 1580, and the title and dedication of Johann Gerhard’s Catholic Confession (1634), which sets out from Roman writers the Catholic and Evangelical doctrine of the churches of the Augsburg Confession.",
+      "The nineteenth and twentieth centuries follow, with Wilhelm Loehe’s Three Books concerning the Church (1845), Charles Porterfield Krauth’s The Conservative Reformation and Its Theology (1871), the statement on the ministry by the Swedish members of the Uppsala conference of 1909, the Swedish rite of 1917 for baptism and the consecration of a bishop, Nathan Söderblom’s Christian Fellowship (1923), Friedrich Heiler’s The Spirit of Worship (1926) and Yngve Brilioth’s Eucharistic Faith and Practice, Evangelical and Catholic (1930). No. 17 of Lérins Reformation sets Luther’s letters in Margaret A. Currie’s English, the Formula and the Catalogue in the Concordia Triglotta of 1921, and the later writers in the English editions of 1871 to 1930, Loehe in Edward T. Horn’s translation and the Swedish rite in E. E. Yelverton’s. The Editors of the Mere Catholicity Project translate the church orders, Chemnitz and Gerhard afresh from the German, Swedish and Latin, and add a new introduction, explanatory notes on the persons, councils and documents named, and cross-references to the first and second volumes."
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Text"
+        ]
+      },
+      {
+        "part": "Part One. The Church Orders, 1539–1571",
+        "items": [
+          "Martin Luther to the Elector Joachim II and to George Buchholzer (1539)",
+          "The Church Order of the Mark Brandenburg, selections (1540)",
+          "The Swedish Church Ordinance of Laurentius Petri, selections (1571)"
+        ]
+      },
+      {
+        "part": "Part Two. The Answer to Trent, 1565–1634",
+        "items": [
+          "Martin Chemnitz, Examination of the Council of Trent: Of Traditions (1565)",
+          "Of Concupiscence in the Baptized",
+          "Of Justification: the State of the Question and the Word",
+          "Of the Worship of the Sacrament (1566)",
+          "The Formula of Concord, Article VII, Of the Lord’s Supper: the Epitome (1577)",
+          "The Catalogue of Testimonies (1580)",
+          "Johann Gerhard, The Catholic Confession: the Title and Dedication (1634)"
+        ]
+      },
+      {
+        "part": "Part Three. The Revival, 1845–1871",
+        "items": [
+          "Wilhelm Loehe, Three Books concerning the Church, selections (1845)",
+          "Charles Porterfield Krauth, The Conservative Reformation and Its Theology, selections (1871)"
+        ]
+      },
+      {
+        "part": "Part Four. Evangelical Catholics, 1909–1930",
+        "items": [
+          "The Swedish Members of the Uppsala Conference, On the Holy Ministry (1909)",
+          "The Swedish Rite: Holy Baptism and the Consecration of a Bishop (1917)",
+          "Nathan Söderblom, Christian Fellowship, selections (1923)",
+          "Friedrich Heiler, The Spirit of Worship, selections (1926)",
+          "Yngve Brilioth, Eucharistic Faith and Practice, Evangelical and Catholic, selections (1930)"
+        ]
+      },
+      {
+        "items": [
+          "Chronology, 1483–2016",
+          "Glossary",
+          "Index of Scripture",
+          "Index of the Fathers"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "the-anglo-catholic-reader-1",
     "title": "The Anglo-Catholic Reader, Volume I",
     "subtitle": "Bede, Cranmer, and the Prayer Book of 1549, with the Elizabethan Settlement",
