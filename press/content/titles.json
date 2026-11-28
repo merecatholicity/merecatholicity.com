@@ -6154,6 +6154,107 @@
     ]
   },
   {
+    "slug": "philosophers-thy-kingdom-come",
+    "title": "Thy Kingdom Come",
+    "subtitle": "Volume 9: A Reader from Eusebius, Augustine, Dante, Hooker and Edwards, 313–1793",
+    "author": "Eusebius, Augustine, Dante, Hooker and Edwards",
+    "format": "Paperback",
+    "listed": "2026-11-28",
+    "cover": "philosophers-thy-kingdom-come",
+    "collection": {
+      "slug": "lerins-america",
+      "no": 66,
+      "part": "philosophers"
+    },
+    "lead": [
+      "The kingdom of God in the words of those who sought it on earth: the prophets and the Gospels, Eusebius on Constantine, Augustine on the Christian emperor and the thousand years, the two powers of pope and emperor from Gelasius to Dante, Hooker on the Christian commonwealth, and Edwards, Carey and Hopkins on the kingdom’s spread."
+    ],
+    "description": [
+      "Daniel sees a stone cut out without hands break the kingdoms of the world, and a kingdom set up ‘which shall never be destroyed’. The disciples are taught to pray ‘Thy kingdom come’ and are sent ‘unto the uttermost part of the earth’, and Peter brings the word to Cornelius, a centurion of Rome, and his household. The Revelation sees the kingdoms of this world become the kingdoms of Christ. Then Rome becomes Christian. Lactantius and Eusebius each tell of the sign Constantine saw before the battle at the Milvian Bridge. Eusebius calls the emperor the bearer of ‘a semblance of heavenly sovereignty’, Theodosius and his fellow emperors command all their peoples to hold the faith of Peter, and Augustine writes that Christian emperors are happy ‘if they rule justly’, and that the saints already reign with Christ. Pope Gelasius writes to the emperor of the two powers by which the world is ruled, and Justinian names the priesthood and the imperial dignity the greatest gifts of God.",
+      "In the West the Donation of Constantine is printed whole, with its editor’s account of how it was shown to be a forgery, and the Frankish annals and Einhard tell how Charles the Great was crowned emperor at Rome in 800. Gregory VII and Henry IV write to each other as Pope and King, the bishops of Germany take the King’s side, the Pope deposes him, and at Worms in 1122 the emperor gives up investiture ‘through ring and staff’. Otto of Freising judges that from Theodosius on he has written the history of virtually one city, the Church. Boniface VIII claims both swords for the Church, and Dante argues against the reading of the two swords and the Donation and holds that the emperor’s authority comes from God directly. Richard Hooker defends an England whose commonwealth and Church are one body under the prince. Jonathan Edwards calls the churches to pray together for the advancement of Christ’s kingdom on earth, William Carey argues that Christians are bound to carry the Gospel to every people, and Samuel Hopkins reckons the time of the millennium and dedicates his treatise to those who will live in it.",
+      "Scripture is in the King James Version. Lactantius is in William Fletcher’s translation, Eusebius in the Bagster translation as Ernest Cushing Richardson revised it, Augustine in Marcus Dods’s, the edicts, letters and bulls in the English of Joseph Cullen Ayer and Ernest F. Henderson, Einhard in Samuel Epes Turner’s, Otto in Charles Christopher Mierow’s and the Monarchy in F. J. Church’s. Hooker is given in Keble’s text, and Edwards, Carey and Hopkins as first printed. A long work appears in its author’s own chapters and parts, every omission is marked, and the selection and order are the Editors’. Each piece has a headnote on who wrote it, when and to whom. The notes explain people, places, events and words, open the harder passages, and set the record beside the claim where the two differ, as with the Donation, the authorship of the Dictatus and the two accounts of Constantine’s sign. A glossary of names and terms, an index of Scripture and a general index follow the texts."
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Text (the selection and order are the Editors’)"
+        ]
+      },
+      {
+        "part": "Part One. The Kingdom in Scripture",
+        "items": [
+          "Psalms 2 and 72, Scripture (Authorized Version)",
+          "Isaiah 2:1-5, 9:6-7, 11 and 60, Scripture (Authorized Version)",
+          "Daniel 2 and 7, Scripture (Authorized Version)",
+          "The Kingdom in the Gospels: Matthew 6:9-13, 13 and 28:16-20, Luke 17:20-37, John 18:28-19:22, Scripture (Authorized Version)",
+          "Acts 1 and 10, Scripture (Authorized Version)",
+          "Revelation 11:15-18, 20 and 21:1-5, Scripture (Authorized Version)"
+        ]
+      },
+      {
+        "part": "Part Two. The Empire Becomes Christian: Lactantius, Constantine, Eusebius, Theodosius and Augustine",
+        "items": [
+          "Of the Manner in Which the Persecutors Died, Chapters XLIV and XLVIII, Lactantius (after 313)",
+          "The Oration to the Assembly of the Saints, Chapters 18-21, ascribed to the Emperor Constantine (before 337)",
+          "The Oration in Praise of Constantine, the Prologue and Chapters I-V, Eusebius of Caesarea (335-336)",
+          "The Life of Constantine, Book I, Chapters 26-41, and Book IV, Chapter 24, Eusebius of Caesarea (after 337)",
+          "The Edict Cunctos Populos, Theodosian Code XVI.1.2, the Emperors Gratian, Valentinian and Theodosius (380)",
+          "The City of God, V.21 and 24-26, XIX.21 and 24, XX.6-9 and XX.23, Augustine of Hippo (413-426)"
+        ]
+      },
+      {
+        "part": "Part Three. The Two Powers, East and West: Gelasius, Justinian, the Forged Donation and Charlemagne",
+        "items": [
+          "Letter to the Emperor Anastasius, the passage Ayer prints, Pope Gelasius I (494)",
+          "Novel VI, the Preface, Emperor Justinian I (535)",
+          "The Forged Donation of Constantine, anonymous (c. 800)",
+          "How Charlemagne Was Made Emperor: the Frankish Annals for 799-801, anonymous (799-801)",
+          "The Life of Charlemagne, Einhard (after 814)"
+        ]
+      },
+      {
+        "part": "Part Four. Pope and Emperor: Gregory VII, Henry IV, Worms and Otto of Freising",
+        "items": [
+          "Dictatus Papae: The Dictate of the Pope, ascribed to Pope Gregory VII (c. 1075-1090)",
+          "The Quarrel of 1075-1076: Gregory VII to Henry IV, Henry’s Answer, the Letter of the German Bishops, and the First Deposition of Henry IV, Pope Gregory VII, King Henry IV and the bishops of Germany (1075-1076)",
+          "Letter to Hermann, Bishop of Metz, Pope Gregory VII (1081)",
+          "The Concordat of Worms, Emperor Henry V and Pope Calixtus II (1122)",
+          "The Two Cities, the Prologues to Books IV and V, Otto, Bishop of Freising (to 1146)"
+        ]
+      },
+      {
+        "part": "Part Five. The Two Swords and the Monarchy: Boniface VIII and Dante",
+        "items": [
+          "The Bull Clericis Laicos, Pope Boniface VIII (1296)",
+          "De Monarchia, Books I-III, Dante Alighieri (before 1301, as Witte dates it)",
+          "The Bull Unam Sanctam, Pope Boniface VIII (1302)"
+        ]
+      },
+      {
+        "part": "Part Six. The Prince and the Church in England: Hooker",
+        "items": [
+          "Of the Laws of Ecclesiastical Polity, Book VIII, Chapters i-ii, Richard Hooker (printed 1648)"
+        ]
+      },
+      {
+        "part": "Part Seven. The Kingdom Westward: Edwards, Carey and Hopkins",
+        "items": [
+          "An Humble Attempt to Promote Explicit Agreement and Visible Union of God’s People in Extraordinary Prayer, the Preface and Parts I-II, Jonathan Edwards, with a preface by five Boston ministers (1747)",
+          "An Enquiry into the Obligations of Christians to Use Means for the Conversion of the Heathens, William Carey (1792)",
+          "A Treatise on the Millennium, the Dedication, the Introduction and Sections II and III, Samuel Hopkins (1793)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary",
+          "Index of Scripture",
+          "Index"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "the-reformed-catholic-reader-1",
     "title": "The Reformed Catholic Reader, Volume I",
     "subtitle": "Calvin on the Church, Baptism, and the Supper",
