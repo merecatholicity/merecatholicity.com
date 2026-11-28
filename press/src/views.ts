@@ -398,12 +398,12 @@ const anchor = (id: string, name: string) => html`<a class="anchor" href="#${id}
   aria-label="Copy link to ${name}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path
   d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></a>`;
 
-/** A part's head: its name and its copy-link control, then its own line and words where
- *  press.json gives them. */
+/** A part's head: its name and its copy-link control, then its own line where press.json gives
+ *  one. A part's words (`about`) are never drawn on a shelf: they stand on its titles' pages,
+ *  under the cover (titlePage). */
 const partHead = (c: Collection, p: Part) => html`<div class="head-line"><h4 class="part-head"
   id=${partId(c, p.slug)}>${p.name}</h4>${anchor(partId(c, p.slug), p.name)}</div>${
-  p.tagline ? html`<p class="part-tag">${p.tagline}</p>` : nothing}${
-  p.about?.length ? html`<div class="part-about">${p.about.map(x => html`<p>${x}</p>`)}</div>` : nothing}`;
+  p.tagline ? html`<p class="part-tag">${p.tagline}</p>` : nothing}`;
 
 /** One collection's run of the shelf, a head per part: only the cards the reader has scrolled
  *  to so far (`shown` of the page's order), and nothing of a part not yet reached. On the home
@@ -661,8 +661,17 @@ function share(t: Title, cat: Catalogue): TemplateResult {
   </div>`;
 }
 
-const partName = (t: Title, cat: Catalogue) =>
-  collectionOf(t, cat)?.parts.find(p => p.slug === t.collection!.part)?.name;
+/** The part a title stands in by its own collection (never an `alsoIn`). */
+const partOf = (t: Title, cat: Catalogue) =>
+  collectionOf(t, cat)?.parts.find(p => p.slug === t.collection!.part);
+const partName = (t: Title, cat: Catalogue) => partOf(t, cat)?.name;
+
+/** A part's words, shared by every title of that part (owner, 2026-11-28): under the cover in
+ *  the left column, set as a quiet block quote with the part's name above it, and held in view
+ *  with the cover (press.css .book-cover, src/cover.ts). */
+const partWords = (p: Part | undefined) => p?.about?.length ? html`<aside class="part-words"
+  aria-label="About ${p.name}"><p class="part-words-name">${p.name}</p>${
+  p.about.map(x => html`<p>${x}</p>`)}</aside>` : nothing;
 
 function titlePage(t: Title, cat: Catalogue): TemplateResult {
   const c = collectionOf(t, cat);
@@ -678,7 +687,7 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
       <div class="book-cover">${cover(t, "(max-width: 720px) 70vw, 340px", true)}${t.coverCredit ? html`
         <p class="cover-credit">Front after <a href=${t.coverCredit.source} rel="noopener" target="_blank">a photograph</a>
           by ${t.coverCredit.by}, <a href=${t.coverCredit.licenceUrl} rel="license noopener" target="_blank">${
-          t.coverCredit.licence}</a>, adapted.</p>` : nothing}</div>
+          t.coverCredit.licence}</a>, adapted.</p>` : nothing}${partWords(partOf(t, cat))}</div>
       <div class="book-text">
         ${c ? html`<p class="book-series"><a href=${pathOf({ kind: "collection", collection: c })}>${seriesLine(t, cat)}</a>${
           partName(t, cat) ? html`<span> · ${partName(t, cat)}</span>` : nothing}</p>` : nothing}

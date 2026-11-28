@@ -46,8 +46,9 @@ export interface Collection {
 }
 
 /** A run of a collection's books under its own head (Lérins America's Colonies). A part may
- *  carry its own line (`tagline`, set in italic under its name) and its own words (`about`,
- *  paragraphs set as the collection's are); a part without them is its name alone. */
+ *  carry its own line (`tagline`, set in italic under its name on the shelf) and its own words
+ *  (`about`, paragraphs shown on the part's title pages, under the cover, and never on a shelf);
+ *  a part without them is its name alone. */
 export interface Part {
   slug: string;
   name: string;

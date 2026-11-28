@@ -1389,98 +1389,62 @@
         {
           "slug": "colonies",
           "name": "The Colonies, 1607–1697",
-          "tagline": "As one small candle may light a thousand",
-          "about": [
-            "Jamestown, Plymouth and the Massachusetts Bay, told by the men and women who lived them. Captain John Smith’s Generall Historie of 1624 gives the voyages before Jamestown, Virginia and Pocahontas, the Bermudas and the first years of New England. William Bradford writes the Pilgrims’ history from Scrooby and Leiden to the Mayflower and the annals of Plymouth. John Winthrop keeps his journal from the Arbella in 1630, Mary Rowlandson tells her captivity in King Philip’s War, and Cotton Mather and the court’s own papers give the Salem witch trials."
-          ]
+          "tagline": "As one small candle may light a thousand"
         },
         {
           "slug": "awakening",
           "name": "The Great Awakening, 1737–1758",
-          "tagline": "From the revival at Northampton to the treatises of Stockbridge",
-          "about": [
-            "The revival of the 1730s and 1740s, from the men at its centre. Jonathan Edwards tells the surprising work of God at Northampton, preaches Sinners in the Hands of an Angry God at Enfield and weighs the awakening in The Distinguishing Marks, Some Thoughts and Religious Affections. George Whitefield keeps the journals of his American journeys of 1738 to 1741, with the sermons he preached on them. Edwards publishes David Brainerd’s diary of his mission to the Native Americans in 1749, and at Stockbridge writes Freedom of the Will and Original Sin, published in 1758, the year of his death."
-          ]
+          "tagline": "From the revival at Northampton to the treatises of Stockbridge"
         },
         {
           "slug": "patriots",
           "name": "The Patriots in Their Own Words",
-          "tagline": "We cannot be HAPPY, without being FREE",
-          "about": [
-            "The American side of the Revolution, volume for volume beside the Loyalists. John Dickinson’s Letters from a Farmer in Pennsylvania, the papers of the First Continental Congress, Alexander Hamilton’s answers to the Westchester Farmer and John Adams’s Novanglus make the case from 1767 to 1775. The pulpit runs from Whitefield and Jonathan Mayhew to the answers to Wesley’s Calm Address and the war sermons of Langdon, Duché and Witherspoon. The soldiers close it with Joseph Plumb Martin’s narrative, Ethan Allen’s captivity and John Joseph Henry’s march to Quebec."
-          ]
+          "tagline": "We cannot be HAPPY, without being FREE"
         },
         {
           "slug": "loyalists",
           "name": "The Loyalists in Their Own Words",
-          "tagline": "If I must be enslaved, let it be by a KING at least",
-          "about": [
-            "The King’s side of the Revolution, volume for volume beside the Patriots. Governor Thomas Hutchinson speaks to the General Court, Samuel Seabury writes as the Westchester Farmer, and Joseph Galloway, Daniel Leonard’s Massachusettensis and Charles Inglis’s answer to Common Sense make the case from 1773 to 1776. The pulpit runs from Wesley’s Free Grace and Calm Address and Boucher’s discourses to Inglis’s sermon on honouring the King. The soldiers close it with Simcoe’s journal of the Queen’s Rangers and the narratives of James Moody, David Fanning and Alexander Chesney."
-          ]
+          "tagline": "If I must be enslaved, let it be by a KING at least"
         },
         {
           "slug": "founding",
           "name": "The Founding and the Republic, 1771–1799",
-          "tagline": "From Common Sense to the Farewell Address",
-          "about": [
-            "The republic made and argued over, 1771 to 1799. Benjamin Franklin tells his life, Thomas Paine calls for independence in Common Sense and writes through the war in The American Crisis, and Thomas Jefferson surveys Virginia. The founding documents run from the Mayflower Compact to the Twelfth Amendment. John Adams defends balanced government, James Madison records the Convention, Publius argues for the Constitution and Brutus and the Federal Farmer against it, and Patrick Henry, George Mason and Melancton Smith dispute it in the state conventions. Hamilton and Jefferson contest its meaning in Washington’s Cabinet, and Washington takes his leave in the Farewell Address."
-          ]
+          "tagline": "From Common Sense to the Farewell Address"
         },
         {
           "slug": "revival",
           "name": "The Second Great Awakening, 1797–1847",
-          "tagline": "Cane Ridge, Finney and the Reformed answer",
-          "about": [
-            "The Second Great Awakening in the witness of the Reformed churches, 1797 to 1847. The pastors of New England tell the quiet revivals that began at Somers, Connecticut, in 1797, and James M’Gready and Barton W. Stone tell the camp meetings of Kentucky and Cane Ridge. Charles G. Finney speaks for his new measures in his Memoirs and his Lectures on Revivals. Asahel Nettleton, Lyman Beecher, William B. Sprague and Albert B. Dod answer him. Charles Hodge has the last word in 1847, reviewing Finney’s Lectures on Systematic Theology."
-          ]
+          "tagline": "Cane Ridge, Finney and the Reformed answer"
         },
         {
           "slug": "tocqueville",
           "name": "Tocqueville’s America, 1831–1840",
-          "tagline": "Nothing struck me more forcibly than the general equality of condition among the people",
-          "about": [
-            "Alexis de Tocqueville’s Democracy in America beside the journey that made it. Tocqueville and Gustave de Beaumont reached Newport in May 1831, sent to study American prisons, and in nine months went from New York and Boston to the Great Lakes, down the Ohio and the Mississippi to New Orleans and back to Washington. The two volumes give the parts of 1835 and 1840 in Henry Reeve’s English as Francis Bowen revised it, with the notebooks and letters of the road, A Fortnight in the Wilderness and Beaumont’s account and drawings."
-          ]
+          "tagline": "Nothing struck me more forcibly than the general equality of condition among the people"
         },
         {
           "slug": "frontier",
           "name": "The Frontier in Their Own Words",
-          "tagline": "From Fort Mandan to the Washita",
-          "about": [
-            "The frontier from the Missouri to the Pacific and the southern Plains, 1803 to 1869. Lewis and Clark keep their journals from Fort Mandan to the Pacific, with Jefferson’s instructions of 1803. Tecumseh speaks at Vincennes, David Crockett tells his life, Black Hawk his own story, Travis writes from the Alamo and Kit Carson dictates his memoir, with the Oregon Trail, the Donner Party and the California mines. Custer closes it with My Life on the Plains, the cavalry’s war from the Hancock expedition of 1867 to the Washita."
-          ]
+          "tagline": "From Fort Mandan to the Washita"
         },
         {
           "slug": "union",
           "name": "The Union in Their Own Words",
-          "tagline": "The war as the North argued it, fought it and remembered it",
-          "about": [
-            "The United States through secession, war and peace, 1830 to 1902, nine volumes facing the Confederacy’s, with the Lincoln-Douglas debates of 1858 beside them. Webster and Seward speak on the Union, the States and slavery, and statesmen debate secession in the winter of 1860 and 1861. The state papers and Lincoln’s official papers run from the Republican platforms to his last public address. Grant and Sherman report from the field, Hodge, Beecher and Garnet speak for the Northern churches, and a staff officer, a surgeon and a major write home. Elizabeth Keckley writes of the White House, Louisa May Alcott of the hospitals, Harriet Beecher Stowe replies against slavery, and Sumner, Grant and Douglass look back."
-          ]
+          "tagline": "The war as the North argued it, fought it and remembered it"
         },
         {
           "slug": "confederacy",
           "name": "The Confederacy in Their Own Words",
-          "tagline": "The war as the South argued it, fought it and remembered it",
-          "about": [
-            "The Confederate States through secession, war and peace, 1830 to 1896, nine volumes facing the Union’s, with a tenth on the home front and Dabney’s A Defence of Virginia beside them. Calhoun and Stephens speak on the Union, the States and slavery, and statesmen debate secession in the winter of 1860 and 1861. The state papers and Davis’s official papers run from the ordinances of secession to the Danville address. Lee and Jackson report from the field, Thornwell, Palmer and Elliott speak for the Southern churches, and a gunner, a surgeon and a Texas Ranger write in diaries and letters. Mary Boykin Chesnut keeps her diary, Phoebe Yates Pember remembers her Richmond hospital, Julia Gardiner Tyler defends slavery, and Pollard, Early and Lee look back."
-          ]
+          "tagline": "The war as the South argued it, fought it and remembered it"
         },
         {
           "slug": "civil-war-companions",
           "name": "Civil War Reader Companions",
-          "tagline": "Beside the Union and the Confederacy",
-          "about": [
-            "Books from elsewhere on the America shelf that stand beside the two Civil War series. Where No Secrecy Is Necessary, the last volume of Philosophers of Freedom, sets the secret orders of the war and its aftermath beside the public record: An Authentic Exposition of the Knights of the Golden Circle (1861), the Judge Advocate General’s report of 1864, the Ku Klux Klan’s Prescripts of 1867 and 1868, and the Joint Select Committee of Congress of 1872."
-          ]
+          "tagline": "Beside the Union and the Confederacy"
         },
         {
           "slug": "destiny",
           "name": "Manifest Destiny in Their Own Words",
-          "tagline": "Our manifest destiny to overspread the continent",
-          "about": [
-            "The westward course of the American people as its preachers, statesmen, popes and judges told it, from Noah’s blessing of Japheth to 2025. The first volume gives Genesis 9, Augustine, the bull Romanus Pontifex, Columbus’s letter, the Treaty of Tordesillas, Winthrop’s Model of Christian Charity and Mather’s Magnalia. The second runs from Cotton Mather’s Theopolis Americana and Berkeley’s verses on America to Filson’s Daniel Boone, the Louisiana Purchase and the Monroe Doctrine. The third gives Benton on the Columbia, the Democratic Review on the great nation of futurity, Guadalupe Hidalgo and John Fiske’s “Manifest Destiny”. The fourth runs from Beveridge’s The March of the Flag to the Thind opinion, Kennedy at Rice and the Second Inaugural of 2025."
-          ]
+          "tagline": "Our manifest destiny to overspread the continent"
         },
         {
           "slug": "philosophers",

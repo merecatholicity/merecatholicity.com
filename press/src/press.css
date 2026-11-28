@@ -513,12 +513,10 @@ main > .filter:first-child { margin-top: 18px; }
   margin: 40px 0 24px; font: 600 0.8rem var(--font-sans); letter-spacing: 0.16em;
   text-transform: uppercase; color: var(--gold);
 }
-/* A part's own line and words, where press.json gives them (Part.tagline, Part.about): the line
-   small and italic under the part's name, the words as a collection's own. A part without them
-   is its head alone. */
+/* A part's own line, where press.json gives one (Part.tagline): small and italic under the part's
+   name. Its words (Part.about) stand on its titles' pages, under the cover (.part-words), never
+   on a shelf. */
 .part-tag { margin: -16px 0 20px; font-style: italic; font-size: 0.95rem; color: var(--muted-c); }
-.part-about { max-width: 680px; margin: 0 0 24px; }
-.part-about p { color: var(--ink-soft); }
 /* Every head a link can be shared to (owner, 2026-11-28): the heading and, beside it, its
    copy-link control (src/views.ts `anchor`, src/anchors.ts), a 44px target whose negative margins
    (half its height, so its margin box is no height at all) keep each head the height it was. A collection's head stays centred: an empty box the control's
@@ -567,7 +565,22 @@ main > .filter:first-child { margin-top: 18px; }
 .back a::before { content: "←"; margin-right: 0.45em; }
 .back a:hover { color: var(--ink); }
 .book { display: grid; grid-template-columns: minmax(200px, 340px) 1fr; gap: 48px; margin-top: 20px; align-items: start; }
-.book-cover { position: sticky; top: 24px; }
+/* The cover column stays in view as the text scrolls. When it is taller than the window (a cover
+   with its part's words under it, on a short window), src/cover.ts sets --cover-top so it stops
+   with its foot 24px above the window's: the words stay in view and never out of reach. */
+.book-cover { position: sticky; top: var(--cover-top, 24px); }
+/* A part's words, shared by its every title (Part.about; owner, 2026-11-28): under the cover, a
+   quiet block quote a little smaller than the text, the part's name in small capitals above. */
+.part-words {
+  margin: 26px 0 0; padding: 2px 0 2px 18px; border-left: 2px solid rgba(203, 163, 106, 0.45);
+  font-size: 0.9rem; line-height: 1.6; color: var(--muted); overflow-wrap: break-word;
+}
+.part-words p { margin: 0; }
+.part-words p + p { margin-top: 10px; }
+.part-words .part-words-name {
+  margin: 0 0 8px; font: 600 0.7rem/1.5 var(--font-sans); letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--faint);
+}
 /* A picture's credit where its licence asks for one (Title.coverCredit). */
 .cover-credit { margin: 10px 0 0; font: 0.78rem/1.45 var(--font-sans); color: var(--faint); text-align: center; }
 .cover-credit a { color: var(--faint); }
@@ -743,7 +756,9 @@ main > .filter:first-child { margin-top: 18px; }
   .slide-lead { -webkit-line-clamp: 4; margin-left: auto; margin-right: auto; }
   .slide-actions { justify-content: center; }
   .book { grid-template-columns: 1fr; gap: 28px; }
-  .book-cover { position: static; max-width: 260px; margin: 0 auto; width: 70%; }
+  /* one column: the cover centred, its part's words under it in the flow at the text's width */
+  .book-cover { position: static; }
+  .book-cover > .cover, .book-cover > .cover-credit { display: block; max-width: 260px; margin-left: auto; margin-right: auto; width: 70%; }
   .hero { padding: 32px 0 28px; }
   /* A card's cover never outgrows the book page's own (260px at this width): a card stops
      at 230px and stands centred in its column, under the centred motto. */
