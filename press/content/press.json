@@ -415,6 +415,333 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "summa",
+      "name": "Summa",
+      "short": "Summa",
+      "tagline": "The Summa of St. Thomas Aquinas, and books for reading it",
+      "about": [
+        "Lérins Press does not print the Summa. These are editions from other publishers that we recommend: the Summa itself, in English and in Latin with English, and beside it St. Thomas's commentaries on Aristotle and introductions for a reader beginning to read him."
+      ],
+      "items": [
+        {
+          "slug": "summa-theologica-christian-classics",
+          "title": "Summa Theologica",
+          "subtitle": "Complete English Edition in Five Volumes",
+          "publisher": "Christian Classics",
+          "cover": "summa-christian-classics",
+          "buy": [
+            {
+              "format": "Hardcover",
+              "url": "https://www.amazon.com/dp/0870610635?linkCode=ll2&tag=lerinspress-20&linkId=f559430c76bec3a7c813b1eb9a6e4795&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "The whole Summa in the English of the Fathers of the English Dominican Province, the translation English readers have used for more than a century."
+          ],
+          "description": [
+            "St. Thomas Aquinas wrote the Summa Theologiae from about 1265 until he stopped writing in 1273, as a textbook of theology for beginners, and left it unfinished. Its three parts treat God and creation, man and his acts, and Christ and the sacraments as the way back to God, question by question, each article setting out the objections, the answer and the replies to them.",
+            "The English Dominicans' translation first appeared in 1911 and was revised from 1920. Benziger Brothers published it in America in 1947, and this five-volume hardcover reproduces that edition, every question and article of it, in a fresh setting with new type and its tables reformatted."
+          ]
+        },
+        {
+          "slug": "summa-theologiae-latin-english",
+          "title": "Summa Theologiae",
+          "subtitle": "Latin-English Edition, Complete Set",
+          "publisher": "Emmaus Academic",
+          "cover": "summa-latin-english",
+          "buy": [
+            {
+              "format": "Leatherbound",
+              "url": "https://www.amazon.com/dp/1623400147?linkCode=ll2&tag=lerinspress-20&linkId=0b56513f747d06ad2a8156664efbbcb5&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "The Summa in Latin and English side by side, edited by the Aquinas Institute and bound in leather."
+          ],
+          "description": [
+            "This set belongs to the Aquinas Institute's Latin-English edition of the works of St. Thomas, which prints his Latin and an English translation in parallel columns on every page. A reader can follow the English and check any phrase against the words Thomas wrote.",
+            "It is the whole Summa, for the reader who wants Thomas's own Latin always beside the English."
+          ]
+        },
+        {
+          "slug": "commentary-nicomachean-ethics",
+          "title": "Commentary on Aristotle's Nicomachean Ethics",
+          "subtitle": "Aristotelian Commentary Series",
+          "publisher": "Dumb Ox Books",
+          "cover": "aquinas-commentary-ethics",
+          "buy": [
+            {
+              "format": "Paperback",
+              "url": "https://www.amazon.com/dp/1883357519?linkCode=ll2&tag=lerinspress-20&linkId=542d6a53f7aa20efbea547fbc9507aa5&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "St. Thomas's commentary on Aristotle's Ethics, with Aristotle's own text, in the translation of C. I. Litzinger."
+          ],
+          "description": [
+            "Thomas wrote this commentary around 1271 and 1272, in the years he was writing the moral part of the Summa, and it shows how closely he read Aristotle on happiness, virtue, friendship and prudence.",
+            "Dumb Ox Books prints Aristotle's text in full with its Bekker numbers, followed by Thomas's commentary, cross-referenced so a reader can move between the two. This edition has a foreword by Ralph McInerny, and like the rest of the series it is printed on acid-free paper and sewn."
+          ]
+        },
+        {
+          "slug": "commentary-metaphysics",
+          "title": "Commentary on Aristotle's Metaphysics",
+          "subtitle": "Aristotelian Commentary Series",
+          "publisher": "Dumb Ox Books",
+          "cover": "aquinas-commentary-metaphysics",
+          "buy": [
+            {
+              "format": "Paperback",
+              "url": "https://www.amazon.com/dp/1883357616?linkCode=ll2&tag=lerinspress-20&linkId=0a5e4de357c0d4c8c32efde660c59c47&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "St. Thomas's commentary on Aristotle's first philosophy of being, substance and cause, with Aristotle's text in full."
+          ],
+          "description": [
+            "Thomas commented on twelve books of the Metaphysics in the last years of his life, around 1270 to 1273, working through the text lesson by lesson. Much of what the Summa takes for granted about act and potency, substance and accident, and the first mover is argued here at length.",
+            "Dumb Ox Books prints Aristotle's text with its Bekker numbers, followed by Thomas's commentary, cross-referenced throughout, on acid-free paper and sewn."
+          ]
+        },
+        {
+          "slug": "commentary-de-anima",
+          "title": "Commentary on Aristotle's De Anima",
+          "subtitle": "Aristotelian Commentary Series",
+          "publisher": "Dumb Ox Books",
+          "cover": "aquinas-commentary-de-anima",
+          "buy": [
+            {
+              "format": "Paperback",
+              "url": "https://www.amazon.com/dp/188335711X?linkCode=ll2&tag=lerinspress-20&linkId=70eeec4161c3cafc9dc082f14e60ca5e&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "St. Thomas on Aristotle's treatise on the soul, in the translation of Kenelm Foster and Silvester Humphries."
+          ],
+          "description": [
+            "Thomas wrote this commentary in Rome around 1267 and 1268, reading Aristotle's account of the soul as the form of a living body, and of sense, imagination and intellect. It stands behind his treatment of man in the First Part of the Summa.",
+            "The translation by the English Dominicans Kenelm Foster and Silvester Humphries is printed with Aristotle's text in full and an introduction by Ralph McInerny."
+          ]
+        },
+        {
+          "slug": "summa-of-the-summa",
+          "title": "Summa of the Summa",
+          "subtitle": "The Essential Philosophical Passages of the Summa Theologica",
+          "publisher": "Ignatius Press",
+          "cover": "summa-of-the-summa",
+          "buy": [
+            {
+              "format": "Kindle",
+              "url": "https://www.amazon.com/dp/B004QOBAXW?linkCode=ll2&tag=lerinspress-20&linkId=90af5bf6e37710edfaeddddf75ac5a86&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "Peter Kreeft's selection of the philosophical heart of the Summa, in Thomas's own words, with notes that explain it as a teacher would."
+          ],
+          "description": [
+            "Kreeft, a professor of philosophy at Boston College, chose the passages of the Summa that matter most for its philosophy and that a modern reader can follow without a seminary training, on God, creation, man and the moral life.",
+            "Thomas's text stands whole in each passage, and Kreeft's footnotes walk the reader through the hard steps and the technical terms. A glossary and an index close the book."
+          ]
+        },
+        {
+          "slug": "aquinas-beginners-guide",
+          "title": "Aquinas",
+          "subtitle": "A Beginner's Guide",
+          "publisher": "Oneworld Publications",
+          "cover": "feser-aquinas",
+          "buy": [
+            {
+              "format": "Kindle",
+              "url": "https://www.amazon.com/dp/B00O0G3BEW?linkCode=ll2&tag=lerinspress-20&linkId=8471644b9e99dde0f99b97333a122144&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "A short, clear introduction to the thought of St. Thomas by Edward Feser."
+          ],
+          "description": [
+            "Feser sets out the metaphysics on which everything in Thomas depends, actuality and potentiality, form and matter, essence and existence, and then shows it at work in natural theology, the soul and ethics. He gives particular care to the Five Ways, the arguments for the existence of God, which he holds are often misunderstood.",
+            "A good first book for a reader on the way to the Summa itself."
+          ]
+        },
+        {
+          "slug": "scholastic-metaphysics",
+          "title": "Scholastic Metaphysics",
+          "subtitle": "A Contemporary Introduction",
+          "publisher": "Editiones Scholasticae",
+          "cover": "feser-scholastic-metaphysics",
+          "buy": [
+            {
+              "format": "Paperback",
+              "url": "https://www.amazon.com/dp/3868385444?linkCode=ll2&tag=lerinspress-20&linkId=b30f0bc5e4d109368612df3abf04690d&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "Edward Feser's introduction to Scholastic metaphysics for readers trained in analytic philosophy, and to analytic philosophy for readers trained in the Scholastics."
+          ],
+          "description": [
+            "The book treats causation, substance, essence, modality, identity, persistence and teleology, organized around the Aristotelian theory of actuality and potentiality on which the rest depends. It is written from a Thomistic point of view, and gives the Scotist and Suarezian positions where they part from Thomas.",
+            "Published in 2014, it pairs with Feser's later Aristotle's Revenge."
+          ]
+        },
+        {
+          "slug": "aristotles-revenge",
+          "title": "Aristotle's Revenge",
+          "subtitle": "The Metaphysical Foundations of Physical and Biological Science",
+          "publisher": "Editiones Scholasticae",
+          "cover": "feser-aristotles-revenge",
+          "buy": [
+            {
+              "format": "Paperback",
+              "url": "https://www.amazon.com/dp/3868382003?linkCode=ll2&tag=lerinspress-20&linkId=6c1cabf9de9db8755ac66fb952ff7bc5&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "Edward Feser on the Aristotelian philosophy of nature that, he argues, modern physics and biology already presuppose."
+          ],
+          "description": [
+            "Actuality and potentiality, substantial form and prime matter, efficient causality and teleology are the fundamental concepts of the Aristotelian philosophy of nature. Feser argues that they are not only compatible with modern science but implicit in it.",
+            "He takes up scientific method and realism, space and time, quantum mechanics, reduction in chemistry and biology, evolution and neuroscience, in close dialogue with contemporary analytic philosophy of science. Published in 2019, it follows his Scholastic Metaphysics."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "philokalia",
+      "name": "Philokalia",
+      "short": "Philokalia",
+      "tagline": "The Philokalia, and books on the Orthodox way of prayer",
+      "about": [
+        "Lérins Press does not print the Philokalia. These are editions from other publishers that we recommend: the Philokalia itself, and beside it books on the Orthodox Church, its worship and its prayer, for reading with it."
+      ],
+      "items": [
+        {
+          "slug": "philokalia-complete-set",
+          "title": "The Philokalia",
+          "subtitle": "The Complete Text, in Five Volumes",
+          "publisher": "Faber and Faber",
+          "cover": "philokalia-faber",
+          "buy": [
+            {
+              "format": "Paperback",
+              "url": "https://www.amazon.com/dp/B0D6J2X8RV?linkCode=ll2&tag=lerinspress-20&linkId=9d6e75e2806249b04522f7d083c91b3c&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "The great collection of Orthodox writings on prayer and the inner life, in the English translation of G. E. H. Palmer, Philip Sherrard and Kallistos Ware."
+          ],
+          "description": [
+            "St. Nikodimos of the Holy Mountain and St. Makarios of Corinth gathered the Philokalia, “the love of the beautiful”, from the writings of spiritual masters of the fourth to the fifteenth centuries, and published it at Venice in 1782. It is the classic text of hesychasm: watchfulness, the guarding of the heart, and the Jesus Prayer. In its Slavonic and Russian translations it shaped the spiritual life of the whole Orthodox world, and it is the book the pilgrim carries in The Way of a Pilgrim.",
+            "The English translation, made from the Greek, is the work of G. E. H. Palmer, Philip Sherrard and Kallistos Ware. Faber and Faber published the first four volumes between 1979 and 1995, and the fifth in 2023, which Ware completed before his death in 2022. This is the complete set of five."
+          ]
+        },
+        {
+          "slug": "orthodox-study",
+          "title": "The Orthodox Study Bible",
+          "subtitle": "Septuagint and New King James Version",
+          "publisher": "Thomas Nelson",
+          "cover": "bible-orthodox-study",
+          "buy": [
+            {
+              "format": "Leatherbound",
+              "url": "https://www.amazon.com/dp/1400357586?linkCode=ll2&tag=lerinspress-20&linkId=fef380abd162bacb7fa0ace7fbbc0b17&language=en_US&ref_=as_li_ss_tl"
+            },
+            {
+              "format": "Hardcover",
+              "url": "https://www.amazon.com/dp/0718003594?linkCode=ll2&tag=lerinspress-20&linkId=b8df6e7c59ba6394d99dfcdddc22abe6&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "The Bible of the Orthodox Church in English, its Old Testament from the Septuagint, with notes drawn from the Fathers of the first ten centuries."
+          ],
+          "description": [
+            "A team of Orthodox scholars and pastors from across the jurisdictions prepared this study Bible, first published complete in 2008. Its Old Testament is a new translation from the Septuagint, the Greek Old Testament the early Church read, with the deuterocanonical books. Its New Testament is the New King James Version.",
+            "The commentary is drawn from the Christian writers and teachers of the first ten centuries after Christ. Every book has an introduction and an outline, and the notes tie the text to the Church's seasons of feasting and fasting. The volume adds a subject index to the notes, a lectionary for reading through the Church year, morning and evening prayers, articles on the books, the saints of the Old Testament and Christology, and full-colour icons.",
+            "It is offered in two bindings: black genuine leather, and hardcover."
+          ]
+        },
+        {
+          "slug": "orthodox-church-ware",
+          "title": "The Orthodox Church",
+          "subtitle": "An Introduction to Eastern Christianity",
+          "publisher": "Penguin Books",
+          "cover": "ware-orthodox-church",
+          "buy": [
+            {
+              "format": "Paperback",
+              "url": "https://www.amazon.com/dp/014198063X?linkCode=ll2&tag=lerinspress-20&linkId=1d3db1801e43f153341405bb9435a535&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "Timothy Ware's introduction to the Orthodox Church, its history and its faith, for more than fifty years the standard book on the subject in English."
+          ],
+          "description": [
+            "Ware first published the book in 1963, and as Metropolitan Kallistos of Diokleia he revised it over half a century. The first part tells the history of the Orthodox Church from the Ecumenical Councils through Byzantium, the separation of East and West, Russia, and the Orthodox in the modern world. The second sets out what the Orthodox believe and how they worship: God and man, the Church, the sacraments, the liturgy, and the Orthodox view of the papacy, purgatory and the other questions that divide East and West.",
+            "This is the third edition, fully revised, from Penguin."
+          ]
+        },
+        {
+          "slug": "orthodox-way-ware",
+          "title": "The Orthodox Way",
+          "subtitle": "St. Vladimir's Seminary Press Classics",
+          "publisher": "St. Vladimir's Seminary Press",
+          "cover": "ware-orthodox-way",
+          "buy": [
+            {
+              "format": "Paperback",
+              "url": "https://www.amazon.com/dp/0881416290?linkCode=ll2&tag=lerinspress-20&linkId=e32497b99bf9fcb2f1b4fc3595dc7524&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "Kallistos Ware on the Orthodox faith as a way to be walked, the companion to his history of the Orthodox Church."
+          ],
+          "description": [
+            "The oldest name for the Christian faith, Ware points out, is “the Way”. Taking it at its word, he presents the teaching of the Orthodox Church on God, the Trinity, creation, the incarnation, the Spirit, prayer and the last things as a journey into the mystery of God, guided throughout by the words of the Fathers and the saints.",
+            "First published in 1979, it appears here in the second edition of St. Vladimir's Seminary Press Classics."
+          ]
+        },
+        {
+          "slug": "for-the-life-of-the-world",
+          "title": "For the Life of the World",
+          "subtitle": "Sacraments and Orthodoxy",
+          "publisher": "St. Vladimir's Seminary Press",
+          "cover": "schmemann-life-of-the-world",
+          "buy": [
+            {
+              "format": "Paperback",
+              "url": "https://www.amazon.com/dp/0881416177?linkCode=ll2&tag=lerinspress-20&linkId=ee6d206d88dfbb6f971d83ab91b614e2&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "Alexander Schmemann on the world as sacrament, read from the liturgy of the Orthodox Church."
+          ],
+          "description": [
+            "Schmemann, the dean of St. Vladimir's Seminary, wrote the book in 1963 for an American student movement, and it has been read ever since by readers of every tradition. Starting from the Eucharist, the feasts of the year and the sacraments of baptism, marriage and the anointing of the sick, he shows the liturgy as the Church's entry into the Kingdom, and the world as made to be offered back to God in thanksgiving.",
+            "This edition of St. Vladimir's Seminary Press Classics adds a foreword by Edith M. Humphrey, explanatory notes and an index."
+          ]
+        },
+        {
+          "slug": "on-the-prayer-of-jesus",
+          "title": "On the Prayer of Jesus",
+          "subtitle": "The Classic Guide to the Practice of Unceasing Prayer",
+          "publisher": "New Seeds",
+          "cover": "brianchaninov-prayer-of-jesus",
+          "buy": [
+            {
+              "format": "Paperback",
+              "url": "https://www.amazon.com/dp/1590302788?linkCode=ll2&tag=lerinspress-20&linkId=5ca452f0de26d70d8c823f78c3b6bb31&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "St. Ignatius Brianchaninov's teaching on the Jesus Prayer, in the translation of Father Lazarus Moore."
+          ],
+          "description": [
+            "Ignatius Brianchaninov, a Russian bishop of the nineteenth century, wrote on the Jesus Prayer, “Lord Jesus Christ, have mercy upon me”, out of the tradition the Philokalia gathers. He sets out what the prayer is, how to begin it and keep at it, the dangers of pride and delusion along the way, and why humility and a spiritual guide matter.",
+            "This edition carries a foreword by Kallistos Ware."
+          ]
+        }
+      ]
     }
   ],
   "affiliate": {
