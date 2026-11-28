@@ -42,7 +42,17 @@ export interface Collection {
   accent: string;
   about: string[];
   /** Its parts in order. A collection without parts is one run. */
-  parts: { slug: string; name: string }[];
+  parts: Part[];
+}
+
+/** A run of a collection's books under its own head (Lérins America's Colonies). A part may
+ *  carry its own line (`tagline`, set in italic under its name) and its own words (`about`,
+ *  paragraphs set as the collection's are); a part without them is its name alone. */
+export interface Part {
+  slug: string;
+  name: string;
+  tagline?: string;
+  about?: string[];
 }
 
 /** The Amazon Associates program, as the recommendation shelves use it. */
@@ -120,6 +130,10 @@ export interface Title {
   contents?: { part?: string; items: string[] }[];
   /** Its place in a collection: the collection's slug, its number there, and its part. */
   collection?: { slug: string; no: number; part: string };
+  /** The other parts it is also shelved in, by collection and part slug: one book, one page, one
+   *  cover and one number (its own collection's), drawn in each of those parts as well as its own,
+   *  never twice in one. */
+  alsoIn?: { collection: string; part: string }[];
   /** The link-preview card's path (1200x630, scripts/cards.ts). The build fills it: never
    *  written in titles.json. */
   card?: string;

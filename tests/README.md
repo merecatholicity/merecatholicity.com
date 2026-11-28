@@ -81,6 +81,8 @@ tests/
                        (badges: the shell owns the refresh, the classic defers, reading marks read),
                        the bundles' budget (bundle_budget: comments.js, app.js and style.css under their ceilings,
                        a ceiling that only comes down),
+                       the Lérins Press shelves (press_shelves: a book in a second part by `alsoIn`, once per part
+                       and counted once, its number only on its own shelf; a part's own line and words),
                        the Alerts section and the Health card of Platform settings (alerts_panel: the four
                        keys the panel saves are the door's, the address rule shared through the membrane,
                        the card reads the one health object and Back up now presses the documented door),

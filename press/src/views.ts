@@ -2,7 +2,7 @@
 // server (@lit-labs/ssr), and the browser renders the same templates when it navigates,
 // so the first paint and every later one come from one source.
 import { html, nothing, type TemplateResult } from "lit";
-import { type Catalogue, type Collection, type Recommendations, type Recommended, type Route, type Title } from "./types.ts";
+import { type Catalogue, type Collection, type Part, type Recommendations, type Recommended, type Route, type Title } from "./types.ts";
 
 /** The shelf draws this many cards at first, and this many more each time the reader nears
  *  its end (app.ts watches for that), so a long catalogue costs a phone only what it shows. */
@@ -69,29 +69,47 @@ export function themeOf(route: Route): string | undefined {
 /** Every shelf of the catalogue, in order: each collection, then Originals last. */
 export const shelves = (cat: Catalogue): Collection[] => [...cat.press.collections, cat.press.originals];
 
-/** Whether a title stands on a shelf: Originals holds every title in no collection. */
-const belongs = (t: Title, c: Collection, cat: Catalogue) =>
-  c === cat.press.originals ? !t.collection : t.collection?.slug === c.slug;
+/** A title's place on a shelf: the shelf (collection) and the part of it the card stands in. */
+export interface Slot { t: Title; c: Collection; part?: string }
 
-/** Where a title's part stands in its collection (a collection without parts is one run). */
-const partRank = (c: Collection, t: Title) => {
-  const i = c.parts.findIndex(p => p.slug === t.collection?.part);
-  return i < 0 ? c.parts.length : i;
+/** Every place a title stands: its own collection and part (Originals for a title in none), then
+ *  each part its `alsoIn` names, never the same part twice. One book, so one page and one cover
+ *  wherever it stands. */
+export function placesOf(t: Title, cat: Catalogue): Slot[] {
+  const own = collectionOf(t, cat);
+  const slots: Slot[] = own ? [{ t, c: own, part: t.collection!.part }]
+    : t.collection ? [] : [{ t, c: cat.press.originals }];
+  for (const a of t.alsoIn ?? []) {
+    const c = cat.press.collections.find(x => x.slug === a.collection);
+    if (c && !slots.some(s => s.c === c && s.part === a.part)) slots.push({ t, c, part: a.part });
+  }
+  return slots;
+}
+
+/** Where a slot's part stands in its collection (a collection without parts is one run). */
+const partRank = (s: Slot) => {
+  const i = s.c.parts.findIndex(p => p.slug === s.part);
+  return i < 0 ? s.c.parts.length : i;
 };
 
 /** A shelf's titles: a collection's by part, in the parts' order, then by number (the shelf draws
  *  its parts in that order, so its batches must come in it too: Lérins America's numbers run in
  *  the order made, not in history's, and a batch by number alone drew the Colonies, Nos. 39-41,
- *  above a reader who had already scrolled past where they stand); Originals newest first. */
-const inCollection = (c: Collection, cat: Catalogue) => cat.titles.filter(t => belongs(t, c, cat))
-  .sort((a, b) => a.collection && b.collection
-    ? partRank(c, a) - partRank(c, b) || a.collection.no - b.collection.no
-    : b.listed.localeCompare(a.listed));
+ *  above a reader who had already scrolled past where they stand); Originals newest first. A
+ *  title shelved in two of its parts (`alsoIn`) has a slot in each. */
+const inCollection = (c: Collection, cat: Catalogue): Slot[] => cat.titles
+  .flatMap(t => placesOf(t, cat).filter(s => s.c === c))
+  .sort((a, b) => c === cat.press.originals
+    ? b.t.listed.localeCompare(a.t.listed)
+    : partRank(a) - partRank(b) || (a.t.collection?.no ?? 0) - (b.t.collection?.no ?? 0));
+
+/** How many books a run of slots holds: a book in two of its parts counts once. */
+export const bookCount = (slots: Slot[]) => new Set(slots.map(s => s.t)).size;
 
 /** The cards a page's shelf draws, in order: on the home page every shelf in turn; on a
  *  shelf's own page, that shelf alone. The shelf draws them a batch at a time (`shown`), so
  *  this order is what "the next batch" means. */
-export function shelfOrder(route: Route, cat: Catalogue): Title[] {
+export function shelfOrder(route: Route, cat: Catalogue): Slot[] {
   if (route.kind === "collection") return inCollection(route.collection, cat);
   if (route.kind !== "home") return [];
   return shelves(cat).flatMap(c => inCollection(c, cat));
@@ -312,14 +330,15 @@ const buy = (t: Title) => !t.amazon ? soon() : html`
   ${t.kindle ? html`<a class="btn btn-kindle" href=${t.kindle} rel="noopener" target="_blank"><span>Kindle on
     Amazon<span class="sr"> edition of ${t.title}</span></span></a>` : nothing}`;
 
-/** A shelf's card. On a shelf's own page the first row loads at once (`eager`), it being the
+/** A shelf's card. Its number is its own collection's, so a book drawn on another collection's
+ *  shelf (`alsoIn`) shows none there. On a shelf's own page the first row loads at once (`eager`), it being the
  *  page's largest paint on a desktop, and a phone's row of two first of all (`high`: on a shelf
  *  of few books, the Originals, a cover is the phone's largest paint too); everywhere else, the home page's shelves included (they
  *  begin below the first screen), a cover waits for the reader to near it. */
-const card = (t: Title, eager: boolean, high = false) => html`<li class="card">
+const card = ({ t, c }: Slot, eager: boolean, high = false) => html`<li class="card">
   <a class="card-link" href="/titles/${t.slug}/">
     ${cover(t, "(max-width: 600px) 45vw, 230px", eager, high)}
-    ${t.collection ? html`<span class="card-no">No. ${t.collection.no}</span>` : nothing}
+    ${t.collection?.slug === c.slug ? html`<span class="card-no">No. ${t.collection.no}</span>` : nothing}
     <span class="card-title">${t.title}</span>
     ${t.subtitle ? html`<span class="card-sub">${t.subtitle}</span>` : nothing}
     ${t.author ? html`<span class="card-author">${t.author}</span>` : nothing}
@@ -327,7 +346,12 @@ const card = (t: Title, eager: boolean, high = false) => html`<li class="card">
   <p class="card-buy">${t.amazon ? avail() : soon(true)}</p>
 </li>`;
 
-type Placed = { t: Title; i: number };
+type Placed = Slot & { i: number };
+
+/** A part's head: its name, then its own line and words where press.json gives them. */
+const partHead = (p: Part) => html`<h4 class="part-head">${p.name}</h4>${
+  p.tagline ? html`<p class="part-tag">${p.tagline}</p>` : nothing}${
+  p.about?.length ? html`<div class="part-about">${p.about.map(x => html`<p>${x}</p>`)}</div>` : nothing}`;
 
 /** One collection's run of the shelf, a head per part: only the cards the reader has scrolled
  *  to so far (`shown` of the page's order), and nothing of a part not yet reached. On the home
@@ -335,16 +359,16 @@ type Placed = { t: Title; i: number };
  *  the page's own. */
 function collectionShelf(c: Collection, cat: Catalogue, placed: Placed[], named: boolean) {
   const name = shelfName(c, cat);
-  const mine = placed.filter(({ t }) => belongs(t, c, cat));
+  const mine = placed.filter(s => s.c === c);
   if (!mine.length) return nothing;
-  const run = (cards: Placed[]) => html`<ul class="shelf">${cards.map(({ t, i }) => card(t, !named && i < 4, !named && i < 2))}</ul>`;
+  const run = (cards: Placed[]) => html`<ul class="shelf">${cards.map(s => card(s, !named && s.i < 4, !named && s.i < 2))}</ul>`;
   return html`<section class="collection" aria-labelledby="c-${c.slug}" data-theme=${THEMED[c.slug] ?? nothing}>
     ${named ? html`<h3 class="collection-head" id="c-${c.slug}">
       <a href=${pathOf({ kind: "collection", collection: c })}>${name}</a></h3>
       <p class="collection-tag">${c.tagline}</p>` : nothing}
     ${c.parts.length ? c.parts.map(p => {
-      const cards = mine.filter(({ t }) => t.collection!.part === p.slug);
-      return cards.length ? html`<h4 class="part-head">${p.name}</h4>${run(cards)}` : nothing;
+      const cards = mine.filter(s => s.part === p.slug);
+      return cards.length ? html`${partHead(p)}${run(cards)}` : nothing;
     }) : run(mine)}
   </section>`;
 }
@@ -373,7 +397,7 @@ function filter(cat: Catalogue, current?: Collection | Recommendations): Templat
   </nav>`;
 }
 
-const more = (shown: number, order: Title[]) =>
+const more = (shown: number, order: Slot[]) =>
   shown < order.length ? html`<p class="shelf-more" aria-hidden="true"></p>` : nothing;
 
 /** Featured reads: the home page's carousel, the titles press.json names, each a large cover
@@ -419,7 +443,7 @@ function featured(cat: Catalogue): TemplateResult {
 function home(cat: Catalogue, shown: number): TemplateResult {
   const { press } = cat;
   const order = shelfOrder({ kind: "home" }, cat);
-  const placed = order.map((t, i) => ({ t, i })).filter(({ i }) => i < shown);
+  const placed = order.map((s, i) => ({ ...s, i })).filter(({ i }) => i < shown);
   return html`
     <section class="hero">
       ${heroMark()}
@@ -439,12 +463,13 @@ function home(cat: Catalogue, shown: number): TemplateResult {
 
 function collectionPage(c: Collection, cat: Catalogue, shown: number): TemplateResult {
   const order = shelfOrder({ kind: "collection", collection: c }, cat);
-  const placed = order.map((t, i) => ({ t, i })).filter(({ i }) => i < shown);
+  const placed = order.map((s, i) => ({ ...s, i })).filter(({ i }) => i < shown);
+  const books = bookCount(order);
   return html`
     ${filter(cat, c)}
     <header class="collection-intro">
       <p class="collection-kicker">${c === cat.press.originals ? "Lérins Press" : "A collection of Lérins Press"} · ${
-        order.length} ${order.length === 1 ? "title" : "titles"}</p>
+        books} ${books === 1 ? "title" : "titles"}</p>
       <h1 tabindex="-1">${c === cat.press.originals ? html`<span>${c.name}</span>`
         : html`<span>${c.name}</span> <span>Collection</span>`}</h1>
       <p class="collection-tagline">${c.tagline}</p>
