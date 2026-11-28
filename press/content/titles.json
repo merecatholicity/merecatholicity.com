@@ -7628,6 +7628,101 @@
     ]
   },
   {
+    "slug": "the-anglo-catholic-reader-2",
+    "title": "The Anglo-Catholic Reader, Volume II",
+    "subtitle": "Hooker, the Caroline Divines, and the Nonjurors, with Scottish and American Rites",
+    "author": "Richard Hooker",
+    "format": "Paperback",
+    "listed": "2026-11-28",
+    "cover": "the-anglo-catholic-reader-2",
+    "collection": {
+      "slug": "lerins-reformation",
+      "no": 19,
+      "part": "companions"
+    },
+    "lead": [
+      "Richard Hooker, the Caroline divines and the Nonjurors on baptism and the Lord’s Supper, in their own words, with the Scottish and American communion offices, the second of three volumes of The Anglo-Catholic Reader."
+    ],
+    "description": [
+      "Richard Hooker was born near Exeter about 1554, studied at Corpus Christi College, Oxford, and in 1585 became Master of the Temple in London, where his sermons on justification drew a public answer from Walter Travers. The first books of his Of the Laws of Ecclesiastical Polity appeared in 1593 and the fifth in 1597. He died at Bishopsbourne in Kent in 1600. The volume opens with the chapters of the fifth book on the sacraments as instruments of participation in Christ, the necessity of baptism, confirmation, the sacrament of the body and blood of Christ and the power of order, then the sixth book’s chapter on the absolution of penitents and passages of his Learned Discourse of Justification.",
+      "The divines who came after him are given in their own words: the questions on the sacraments added to the Catechism in 1604, Lancelot Andrewes in two Christmas sermons preached before King James, his Private Devotions, his answer to Cardinal Bellarmine, newly translated from the Latin, and his answer to Cardinal Perron, William Laud in his conference with the Jesuit Fisher and in the Star Chamber, John Bramhall, Jeremy Taylor, John Cosin’s History of Popish Transubstantiation and Herbert Thorndike. “The Eucharist ever was, and by us is considered, both as a Sacrament, and as a Sacrifice,” Andrewes wrote. Then come the communion service of the Scottish Prayer Book of 1637 and Laud’s answer, written in the Tower, to the charges against it.",
+      "The Nonjurors, the bishops and clergy who would not take the oaths to William and Mary after 1688, follow with Thomas Ken’s exposition of the Catechism on the sacraments, their Proposal of 1716 for communion with the Eastern patriarchs, the Communion Office of 1718, Thomas Brett on the oblation and their reply to the patriarchs of 1722. The volume closes with the Scottish Communion Office of 1764, the article of the Concordat of 1784 in which Samuel Seabury, consecrated at Aberdeen for Connecticut, agreed “to take a serious View” of it, Seabury’s office of 1786 and the prayer of consecration of the American Prayer Book of 1789. No. 19 of Lérins Reformation takes its texts chiefly from the Library of Anglo-Catholic Theology, Keble’s edition of Hooker, Eden’s Taylor, Round’s Ken, Hall’s Fragmenta Liturgica and Dowden’s Annotated Scottish Communion Office. The Editors of the Mere Catholicity Project add a new introduction, explanatory notes on the Fathers and liturgies behind the texts, and cross-references to Volume I, where the Prayer Book of 1549 and the Elizabethan texts these writers cite are printed, and to Volume III."
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Text"
+        ]
+      },
+      {
+        "part": "Part One. Richard Hooker, 1586–1600",
+        "items": [
+          "Of the Laws of Ecclesiastical Polity, Book V, Chapters 50, 56 and 57 (1597)",
+          "Book V, Chapters 58 to 60: the Necessity of Baptism",
+          "Book V, Chapter 66: Confirmation",
+          "Book V, Chapter 67: the Sacrament of the Body and Blood of Christ",
+          "Book V, Chapter 77: the Power of Order",
+          "Book VI, Chapter 6: the Absolution of Penitents",
+          "A Learned Discourse of Justification (1586)"
+        ]
+      },
+      {
+        "part": "Part Two. The Caroline Divines, 1604–1659",
+        "items": [
+          "The Catechism: of the Sacraments (1604)",
+          "Of the Nativity, Sermon XII, by Lancelot Andrewes (1618)",
+          "Of the Nativity, Sermon XVI (1623)",
+          "The Private Devotions: Preparation for Holy Communion",
+          "Answer to Cardinal Bellarmine, Chapter I (1610, newly translated)",
+          "Answer to Cardinal Bellarmine, Chapter VIII (newly translated)",
+          "Answer to the Eighteenth Chapter of Cardinal Perron",
+          "The Conference with Fisher, on the Presence and the Sacrifice, by William Laud (1639)",
+          "Speech in the Star Chamber, on the Altar (1637)",
+          "Answer to M. de la Milletière, by John Bramhall (1653)",
+          "The Real Presence and Spiritual, Section I, by Jeremy Taylor (1654)",
+          "The History of Popish Transubstantiation, Chapters I to III, by John Cosin (1656)",
+          "The Consecration of Protestant Bishops Justified, Chapter III (1658)",
+          "An Epilogue to the Tragedy of the Church of England, by Herbert Thorndike (1659)"
+        ]
+      },
+      {
+        "part": "Part Three. The Scottish Book of 1637 and Laud’s Answer, 1637–1644",
+        "items": [
+          "The Scottish Prayer Book: the Holy Communion (1637)",
+          "Laud’s Answer on the Scottish Communion"
+        ]
+      },
+      {
+        "part": "Part Four. The Nonjurors, 1685–1722",
+        "items": [
+          "An Exposition on the Church Catechism: the Sacraments, by Thomas Ken (1685)",
+          "A Proposal for a Concordate with the Eastern Church (1716)",
+          "A Communion Office (1718)",
+          "Of the Oblation, by Thomas Brett (1720)",
+          "The Reply to the Patriarchs, on the Eucharist (1722)"
+        ]
+      },
+      {
+        "part": "Part Five. From Scotland to America, 1764–1789",
+        "items": [
+          "The Scottish Communion Office (1764)",
+          "The Concordat with Bishop Seabury, Article V (1784)",
+          "Bishop Seabury’s Communion Office (1786)",
+          "The American Prayer of Consecration (1789)"
+        ]
+      },
+      {
+        "items": [
+          "Chronology, 597–1911",
+          "Glossary",
+          "Index of Scripture",
+          "Index of the Fathers"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "the-elementary-spelling-book",
     "title": "The Elementary Spelling Book",
     "subtitle": "The Blue-Backed Speller",
