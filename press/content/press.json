@@ -333,6 +333,27 @@
           ]
         },
         {
+          "slug": "concordia-pocket",
+          "title": "Concordia: The Lutheran Confessions",
+          "subtitle": "Pocket Edition",
+          "publisher": "Concordia Publishing House",
+          "binding": "Paperback, 4 x 6.5 in.",
+          "cover": "catechism-concordia-pocket",
+          "buy": [
+            {
+              "format": "Paperback",
+              "url": "https://www.amazon.com/dp/0758617208?linkCode=ll2&tag=lerinspress-20&linkId=658cf54d443e1b5776c3525363d9b6fd&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "The Book of Concord, the Lutheran churches' confession since 1580, whole and in a pocket-sized reader's edition: the creeds, the Augsburg Confession, both of Luther's catechisms, the Smalcald Articles and the Formula of Concord."
+          ],
+          "description": [
+            "The Book of Concord gathers the confessions the Lutheran churches subscribe: the three ecumenical creeds, the Augsburg Confession and its Apology, the Smalcald Articles and the Treatise on the Power and Primacy of the Pope, Luther's Small and Large Catechisms, and the Formula of Concord. Together they set out what the Lutheran Reformation taught on the Trinity, original sin, justification by faith, Baptism, the Lord's Supper, repentance, the Church and the Christian life.",
+            "Concordia Publishing House's Pocket Edition gives the whole text in clear, updated English at 4 by 6.5 inches, in 9.5-point type, with page numbers that match its full-size reader's edition and a reading guide for going through the Book of Concord in a year. It is a paperback."
+          ]
+        },
+        {
           "slug": "westminster-standards",
           "title": "The Westminster Confession of Faith and Catechisms",
           "subtitle": "As Adopted by the Presbyterian Church in America, with Proof Texts",
