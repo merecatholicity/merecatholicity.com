@@ -608,12 +608,12 @@
       ]
     },
     {
-      "slug": "philokalia",
-      "name": "Philokalia",
-      "short": "Philokalia",
-      "tagline": "The Philokalia, and books on the Orthodox way of prayer",
+      "slug": "orthodoxy",
+      "name": "Orthodoxy",
+      "short": "Orthodoxy",
+      "tagline": "The Philokalia, and the books, prayer ropes and icons of Orthodox prayer",
       "about": [
-        "Lérins Press does not print the Philokalia. These are editions from other publishers that we recommend: the Philokalia itself, and beside it books on the Orthodox Church, its worship and its prayer, for reading with it."
+        "Lérins Press does not make these. They are from other publishers and makers, and we recommend them: the Philokalia, the Orthodox Study Bible, books on the Orthodox Church, its worship and its prayer, and prayer ropes and icons for prayer at home."
       ],
       "items": [
         {
@@ -739,6 +739,125 @@
           "description": [
             "Ignatius Brianchaninov, a Russian bishop of the nineteenth century, wrote on the Jesus Prayer, “Lord Jesus Christ, have mercy upon me”, out of the tradition the Philokalia gathers. He sets out what the prayer is, how to begin it and keep at it, the dangers of pride and delusion along the way, and why humility and a spiritual guide matter.",
             "This edition carries a foreword by Kallistos Ware."
+          ]
+        },
+        {
+          "slug": "prayer-rope-wool-100",
+          "title": "Wool Prayer Rope",
+          "subtitle": "100 Knots, Black",
+          "publisher": "Prayer rope",
+          "cover": "rope-wool-100",
+          "buy": [
+            {
+              "format": "Prayer rope",
+              "url": "https://www.amazon.com/dp/B00KJIEE6E?linkCode=ll2&tag=lerinspress-20&linkId=c0bf72a67e5922be6796789b1734c22f&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "A hundred-knot prayer rope of black wool, tied by hand by Orthodox nuns."
+          ],
+          "description": [
+            "The prayer rope, komboskini in Greek and chotki in Russian, is a loop of knotted cord, each knot tied as a small cross, used by Orthodox Christians to count the Jesus Prayer, “Lord Jesus Christ, Son of God, have mercy on me”, one knot to a prayer.",
+            "This one is made by the nuns of the Monastery of the Protection of the Mother of God, of doubled wool yarn, with a wooden bead after every twenty-five knots and a knotted cross."
+          ]
+        },
+        {
+          "slug": "prayer-rope-100-red-bead",
+          "title": "Prayer Rope",
+          "subtitle": "100 Knots, with a Red Bead",
+          "publisher": "Prayer rope",
+          "cover": "rope-100-red",
+          "buy": [
+            {
+              "format": "Prayer rope",
+              "url": "https://www.amazon.com/dp/B0CZRMVTF9?linkCode=ll2&tag=lerinspress-20&linkId=ad15fb949a2bee718bea753925552f03&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "A handmade hundred-knot prayer rope with a red bead and a cross."
+          ],
+          "description": [
+            "The prayer rope, komboskini in Greek and chotki in Russian, is a loop of knotted cord, each knot tied as a small cross, used by Orthodox Christians to count the Jesus Prayer, “Lord Jesus Christ, Son of God, have mercy on me”, one knot to a prayer."
+          ]
+        },
+        {
+          "slug": "prayer-rope-33",
+          "title": "Prayer Rope",
+          "subtitle": "33 Knots, Black, with a Cross",
+          "publisher": "Prayer rope",
+          "cover": "rope-33",
+          "buy": [
+            {
+              "format": "Prayer rope",
+              "url": "https://www.amazon.com/dp/B0D1RHCLVV?linkCode=ll2&tag=lerinspress-20&linkId=a8481c906649af990e668b835bb7dcff&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "A small handmade prayer rope of thirty-three knots, one for each year of Christ's life on earth, with a cross and tassel."
+          ],
+          "description": [
+            "The prayer rope, komboskini in Greek and chotki in Russian, is a loop of knotted cord, each knot tied as a small cross, used by Orthodox Christians to count the Jesus Prayer, “Lord Jesus Christ, Son of God, have mercy on me”, one knot to a prayer.",
+            "Black is the traditional colour of the rope, and red, where a bead or the tassel has it, recalls the blood of Christ and of the martyrs."
+          ]
+        },
+        {
+          "slug": "prayer-rope-bracelets",
+          "title": "Prayer Rope Bracelets",
+          "subtitle": "Two, Black, with a Cross",
+          "publisher": "Prayer rope",
+          "cover": "rope-bracelets",
+          "buy": [
+            {
+              "format": "Prayer rope",
+              "url": "https://www.amazon.com/dp/B0FFS7PCMH?linkCode=ll2&tag=lerinspress-20&linkId=41ebb8e314d41ec030735c4546d6ca3c&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "Two small black prayer ropes worn at the wrist, each with a cross."
+          ],
+          "description": [
+            "The prayer rope, komboskini in Greek and chotki in Russian, is a loop of knotted cord, each knot tied as a small cross, used by Orthodox Christians to count the Jesus Prayer, “Lord Jesus Christ, Son of God, have mercy on me”, one knot to a prayer.",
+            "Worn as a bracelet, a short rope stays at hand through the day."
+          ]
+        },
+        {
+          "slug": "icon-diptych-hodegetria",
+          "title": "Icon Diptych",
+          "subtitle": "The Theotokos Hodegetria and Christ Pantocrator",
+          "publisher": "Icon",
+          "cover": "icon-diptych-hodegetria",
+          "buy": [
+            {
+              "format": "Icon",
+              "url": "https://www.amazon.com/dp/B0F6G3YC34?linkCode=ll2&tag=lerinspress-20&linkId=27fdfa6824d224bad1ca49e28dfc446e&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "A folding pair of icons for a prayer corner at home: the Mother of God with the Christ Child, and Christ the Ruler of All."
+          ],
+          "description": [
+            "On the left is the Theotokos Hodegetria, “she who shows the way”, holding the Christ Child and pointing to him. On the right is Christ Pantocrator, the Ruler of All, the Greek letters in his halo reading “He Who Is”.",
+            "Printed with a gold finish and mounted on wood, it stands about 5.3 inches tall and opens to about 9 inches wide."
+          ]
+        },
+        {
+          "slug": "icon-diptych-pocket-kazan",
+          "title": "Pocket Icon Diptych",
+          "subtitle": "The Theotokos of Kazan and Christ Pantocrator",
+          "publisher": "Icon",
+          "cover": "icon-diptych-kazan",
+          "buy": [
+            {
+              "format": "Icon",
+              "url": "https://www.amazon.com/dp/B0FB9LZXYH?linkCode=ll2&tag=lerinspress-20&linkId=b25af48fd8d9d8b565fc686d89836da5&language=en_US&ref_=as_li_ss_tl"
+            }
+          ],
+          "lead": [
+            "A small folding pair of icons to carry: the Mother of God of Kazan, and Christ the Ruler of All."
+          ],
+          "description": [
+            "The Kazan icon of the Mother of God, found in Kazan in 1579, is among the most loved icons of the Russian Church. Beside it is Christ Pantocrator, the Ruler of All.",
+            "The diptych folds shut and stands about 3.35 inches tall, small enough for a pocket or a bag."
           ]
         }
       ]
