@@ -7723,6 +7723,93 @@
     ]
   },
   {
+    "slug": "the-anglo-catholic-reader-3",
+    "title": "The Anglo-Catholic Reader, Volume III",
+    "subtitle": "The Oxford Movement on the Church, Baptism, and the Eucharist",
+    "author": "John Henry Newman and Edward Bouverie Pusey",
+    "format": "Paperback",
+    "listed": "2026-11-28",
+    "cover": "the-anglo-catholic-reader-3",
+    "collection": {
+      "slug": "lerins-reformation",
+      "no": 20,
+      "part": "companions"
+    },
+    "lead": [
+      "John Keble, John Henry Newman, Edward Bouverie Pusey and the Oxford Movement on the Church, baptism and the Eucharist, in their own words, the third of three volumes of The Anglo-Catholic Reader."
+    ],
+    "description": [
+      "On 14 July 1833 John Keble preached before the judges of assize in the University Church of St Mary the Virgin at Oxford on National Apostasy, and that September the first of the Tracts for the Times appeared, written by the vicar of St Mary’s, John Henry Newman. In 1834 Newman wrote of the English Church that “it has taken the Via Media, as it has been called,” and in 1837 of “what is called Anglo-Catholicism, the religion of Andrewes, Laud, Hammond, Butler, and Wilson.” Edward Bouverie Pusey, Regius Professor of Hebrew, joined the Tracts with his Scriptural Views of Holy Baptism. In March 1841 the heads of houses at Oxford censured Newman’s reading of the Thirty-Nine Articles in Tract 90, in 1843 Pusey was suspended from preaching in the University for two years for a sermon on the Eucharist, and in 1845 Newman was received into the Roman Catholic Church. Pusey and Keble remained in the Church of England.",
+      "The volume begins with Keble’s sermon, Newman’s first Tract and his Tract on the Via Media, then the four Catenae Patrum in which the Tracts gathered the English divines on the apostolical succession, baptismal regeneration, the rule of Vincent of Lérins and the Eucharistic sacrifice, with the introduction to Newman’s Lectures on the Prophetical Office. On baptism it prints passages of Pusey’s Scriptural Views, Newman’s sermon on Regenerating Baptism and his lecture on faith and baptism, Robert Isaac Wilberforce on the formularies of the Church of England, and the judgment in the Gorham case of 1850, printed whole, with the Bishop of Exeter’s protest. On the Eucharist it prints Tract 90 on the sacraments, Transubstantiation and Masses, Newman’s sermon on the Eucharistic Presence, Pusey’s sermons of 1843 and 1853, Wilberforce on the Holy Eucharist and Keble’s chapter on the testimony of the Church of England from On Eucharistical Adoration. It closes with passages of Newman’s Apologia and Pusey’s Eirenicon, the Lambeth Quadrilateral of 1888, the judgment in the Bishop of Lincoln’s case of 1890, and Bishop Charles Chapman Grafton of Fond du Lac on the Holy Communion.",
+      "No. 20 of Lérins Reformation prints each selection from the editions of its day, the Tracts for the Times as issued, the sermons, lectures and judgments as printed between 1833 and 1914, and the Apologia of 1865. Newman’s works stand whole in Lérins Newman. The Editors of the Mere Catholicity Project add a new introduction on the Movement and its men, explanatory notes on the Fathers and English divines they cite, and cross-references to the first two volumes, where many of the writers named in the Catenae, from Jewel and Hooker to Ken and the Nonjurors, and the Prayer Books of 1549, 1637, 1764 and 1789 are printed."
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Text"
+        ]
+      },
+      {
+        "part": "Part One. The Call, 1833–1834",
+        "items": [
+          "National Apostasy, by John Keble (1833)",
+          "Tract 1: Thoughts on the Ministerial Commission, by John Henry Newman (1833)",
+          "Tract 38: Via Media (1834)"
+        ]
+      },
+      {
+        "part": "Part Two. The Line: the Catenae and the Via Media, 1836–1838",
+        "items": [
+          "Tract 74: Catena Patrum on the Apostolical Succession",
+          "Tract 76: Catena Patrum on Baptismal Regeneration",
+          "Tract 78: Catena Patrum on the Rule of Vincent of Lérins",
+          "Lectures on the Prophetical Office of the Church: the Introduction (1837)",
+          "Tract 81: Catena Patrum on the Eucharistic Sacrifice, by Edward Bouverie Pusey"
+        ]
+      },
+      {
+        "part": "Part Three. Baptism, 1835–1850",
+        "items": [
+          "Scriptural Views of Holy Baptism, by Pusey (1835)",
+          "Regenerating Baptism, by Newman",
+          "Lectures on Justification: of Faith and Baptism (1838)",
+          "The Doctrine of Holy Baptism, by Robert Isaac Wilberforce (1849)",
+          "The Gorham Judgment (1850), and the Bishop of Exeter’s Protest"
+        ]
+      },
+      {
+        "part": "Part Four. The Eucharist, 1841–1859",
+        "items": [
+          "Tract 90: of the Sacraments, Transubstantiation and Masses (1841)",
+          "The Eucharistic Presence, by Newman",
+          "The Holy Eucharist a Comfort to the Penitent, by Pusey (1843)",
+          "The Presence of Christ in the Holy Eucharist, by Pusey (1853)",
+          "The Doctrine of the Holy Eucharist, by Wilberforce (1853)",
+          "On Eucharistical Adoration: the Testimony of the Church of England, by Keble (1857)"
+        ]
+      },
+      {
+        "part": "Part Five. The Movement and the Communion, 1864–1911",
+        "items": [
+          "Apologia pro Vita Sua: the Via Media, by Newman (1864)",
+          "An Eirenicon, on the Sacraments, by Pusey (1865)",
+          "The Lambeth Quadrilateral (1888)",
+          "The Judgment in the Bishop of Lincoln’s Case (1890)",
+          "The Holy Communion, and the Lineage of the American Church, by Charles Chapman Grafton"
+        ]
+      },
+      {
+        "items": [
+          "Chronology, 597–1911",
+          "Glossary",
+          "Index of Scripture",
+          "Index of the Fathers"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "the-elementary-spelling-book",
     "title": "The Elementary Spelling Book",
     "subtitle": "The Blue-Backed Speller",
