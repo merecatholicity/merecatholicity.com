@@ -6325,6 +6325,81 @@
     ]
   },
   {
+    "slug": "philosophers-the-birthright-of-the-people",
+    "title": "The Birthright of the People",
+    "subtitle": "Volume 11: A Reader from Tacitus, Alfred, Magna Carta, Bracton, Fortescue and Coke, A.D. 98–1824",
+    "author": "Tacitus, King Alfred, Bracton, Fortescue and Coke",
+    "format": "Paperback",
+    "listed": "2026-11-28",
+    "cover": "philosophers-the-birthright-of-the-people",
+    "collection": {
+      "slug": "lerins-america",
+      "no": 68,
+      "part": "philosophers"
+    },
+    "lead": [
+      "The ancient constitution of England, from Tacitus’s Germany and the laws of King Alfred to Magna Carta, Bracton, Fortescue, Coke and the Saxon liberty the American founders claimed as their inheritance."
+    ],
+    "description": [
+      "Tacitus wrote of the Germans that they chose their kings for their noble blood and their generals for their bravery, that \"neither is the power of their kings unbounded or arbitrary,\" and that the whole nation deliberated on matters of weight. This volume follows the ancient constitution of England from those councils to the American founders. It opens with Tacitus’s Germany and his Life of Agricola, the Roman governor of Britain who was his father-in-law. Gildas, Bede and the Anglo-Saxon Chronicle tell the coming of the English three ways, as the Britons lamented it, as the monk recorded it and as the kings’ annalists set it down. King Alfred’s laws open with the Ten Commandments and the judgments of Exodus before the king sets out what he kept and what he rejected by the counsel of his wise men. Bede’s Hengist and Horsa are the chiefs Thomas Jefferson proposed in August 1776 for the seal of the United States, the Saxons \"from whom we claim the honor of being descended,\" as John Adams reported it in the paragraph that stands as the volume’s epigraph.",
+      "The charters and the judges carry the law from the Norman kings to the end of the Middle Ages. Henry I promises the law of King Edward. Magna Carta is printed whole, with its promise that no free man shall be taken or imprisoned except by the lawful judgment of his peers or by the law of the land. Bracton, a judge of Henry III, writes that the king is under God and the law, \"for the law makes the king.\" Sir John Fortescue, Chief Justice in exile, tells a young prince why an English king cannot change the laws or tax his people without their consent. Under the Stuarts, Sir Edward Coke tells James I that the king is under the law, and the Petition of Right, Coke’s commentary on Magna Carta, the Bill of Rights and the Act of Settlement follow, the last calling the laws of England \"the birthright of the people thereof.\" The volume closes with the Historical Essay on the English Constitution of 1771, which held English liberty older than the Conquest, and Jefferson’s letter of 1824 to John Cartwright, holding that \"force cannot change right.\"",
+      "Tacitus is given in Thomas Gordon’s translation, first printed in 1728, from the corrected third edition of 1753, and Gildas, Bede and the Chronicle in J. A. Giles’s translations. Alfred’s laws come from Benjamin Thorpe’s Ancient Laws and Institutes of England (1840), with their Introduction from the Law of Moses, and Bracton from Sir Travers Twiss’s translation of 1878. Fortescue is in Francis Grigor’s translation of 1737, the one John Adams owned. The charters, Coke’s reports and the acts follow Adams and Stephens’s Select Documents of English Constitutional History (1901), with Magna Carta and Henry I’s charter in E. P. Cheyney’s English, Coke’s Second Institute the London edition of 1797, and the Historical Essay its first edition of 1771. The introduction and notes explain the people, places, words and events, and mark where the old histories mixed record with legend. The texts are followed by a glossary of names and terms and an index."
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Text (the selection and order are the Editors’)"
+        ]
+      },
+      {
+        "part": "Part I. The Germans and the Coming of the English, A.D. 98–c. 893",
+        "items": [
+          "Germany, Tacitus (A.D. 98), whole, in Thomas Gordon’s translation",
+          "The Life of Agricola, Tacitus (A.D. 98), whole, in Gordon’s translation",
+          "The Ruin of Britain, sections 23-26: the coming of the Saxons, Gildas (c. 540)",
+          "Ecclesiastical History, Book I, chapter 15: Hengist and Horsa, Bede (731)",
+          "The Anglo-Saxon Chronicle, the years 445-473 (compiled c. 890)",
+          "The Laws of King Alfred, with their Introduction from the Law of Moses, King Alfred (c. 890), without the Laws of Ine that follow them in the manuscripts"
+        ]
+      },
+      {
+        "part": "Part II. Charters and Judges, 1100–c. 1471",
+        "items": [
+          "The Charter of Liberties, Henry I (1100)",
+          "Magna Carta, King John (1215), whole",
+          "On the Laws and Customs of England, Book I, chapters 1-11, and Book II, chapter 16, section 3: the king’s superiors, Bracton (c. 1250)",
+          "The Confirmation of the Charters and the Statute on Tallage, Edward I (1297)",
+          "Commendation of the Laws of England, Sir John Fortescue (c. 1470), whole"
+        ]
+      },
+      {
+        "part": "Part III. The Law and the Crown, 1607–1701",
+        "items": [
+          "The Case of Prohibitions, Sir Edward Coke (1607)",
+          "The Case of Proclamations, Sir Edward Coke (1610)",
+          "The Petition of Right (1628)",
+          "The Second Institute: the Proeme, and chapter 29 of Magna Carta, Sir Edward Coke (1642)",
+          "The Bill of Rights (1689)",
+          "The Act of Settlement (1701)"
+        ]
+      },
+      {
+        "part": "Part IV. The Saxon Constitution Claimed, 1771–1824",
+        "items": [
+          "An Historical Essay on the English Constitution, Anonymous (1771), whole",
+          "Letter to John Cartwright, Thomas Jefferson (5 June 1824)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary",
+          "Index"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "the-reformed-catholic-reader-1",
     "title": "The Reformed Catholic Reader, Volume I",
     "subtitle": "Calvin on the Church, Baptism, and the Supper",
