@@ -6693,6 +6693,83 @@
     ]
   },
   {
+    "slug": "philosophers-the-oracle-who-is-always-consulted",
+    "title": "The Oracle Who Is Always Consulted",
+    "subtitle": "Volume 16: A Reader from Montesquieu, Blackstone and Witherspoon, 1748–1788",
+    "author": "Montesquieu, Blackstone and Witherspoon",
+    "format": "Paperback",
+    "listed": "2026-11-28",
+    "cover": "philosophers-the-oracle-who-is-always-consulted",
+    "collection": {
+      "slug": "lerins-america",
+      "no": 73,
+      "part": "philosophers"
+    },
+    "lead": [
+      "Montesquieu’s Spirit of Laws, Blackstone’s Commentaries on the Laws of England and John Witherspoon’s Lectures on Moral Philosophy, with Madison’s Federalist No. 47."
+    ],
+    "description": [
+      "In 1788, answering the charge that the new Constitution mixed the powers of government, James Madison wrote that “the oracle who is always consulted and cited on this subject, is the celebrated Montesquieu.” This volume gathers three authors the founding generation read and heard on law and liberty. Montesquieu’s Spirit of Laws (1748) set out the three kinds of government and the principle that moves each: virtue in a republic, honour in a monarchy, fear in a despotism. In the constitution of England he found a nation whose laws aimed at political liberty, kept by power checking power. Sir William Blackstone’s Commentaries on the Laws of England (1765–1769) taught American lawyers the law of nature, the common law, the rights of individuals and the history of English liberty. John Witherspoon, President of the College of New Jersey and a signer of the Declaration of Independence, gave his students a course in moral philosophy that ran from the nature of man and his duties to God and neighbour to civil society, the law of nations and resistance to tyranny.",
+      "Montesquieu speaks in Thomas Nugent’s English, the translation the founders quoted. The volume gives his preface, the opening books on laws and the forms of government, the books on education, virtue and the corruption of republics, the confederate republic, the whole of Book XI on political liberty, with its chapter on the constitution of England, the book on slavery, his portrait of a free nation and his chapters on religion and government. Blackstone follows in his first edition: the nature of law, the laws of England, the absolute rights of individuals, Parliament, master and servant, and the closing review of the rise of English law, which ends on liberty as “the best birthright, and noblest inheritance of mankind.” Witherspoon’s lectures are printed whole. The book ends with a founder taking them up: Madison’s Federalist No. 47, written in the winter of 1788, which weighs Montesquieu’s maxim against the British constitution and the constitutions of the American states.",
+      "Montesquieu is set from Nugent’s second edition of 1752, whose wording Madison quoted, Blackstone from the Oxford first edition of the Commentaries, Witherspoon from his Works of 1800 and Madison from the first collected Federalist of 1788. The old spelling is kept and the long s modernized. Every omission is marked where it falls, and About this edition lists what is printed. The Editors of the Mere Catholicity Project add an introduction on the three authors, their books and their American readers, a headnote to each piece, and notes on people, places, laws, terms and events, with plain explanations of the harder passages. Where a founder owned, quoted or argued with a passage, a note gives the record, from Madison and Hamilton quoting Montesquieu in The Federalist to Jefferson’s initialled copies and the Blackstone that John Adams annotated. A glossary of names and terms and an index come at the end."
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Text (the selection and order are the Editors’)"
+        ]
+      },
+      {
+        "part": "Part One: Montesquieu, The Spirit of Laws",
+        "items": [
+          "The Author’s Preface, Montesquieu (1748)",
+          "Book I: Of Laws in General, Montesquieu (1748)",
+          "Book II: Of Laws Directly Derived from the Nature of Government, Montesquieu (1748)",
+          "Book III: Of the Principles of the Three Kinds of Government, Montesquieu (1748)",
+          "Book IV: That the Laws of Education Ought to Be Relative to the Principles of Government, Montesquieu (1748)",
+          "Book V: That the Laws Given by the Legislator Ought to Be Relative to the Principle of Government, Montesquieu (1748)",
+          "Book VIII: Of the Corruption of the Principles of the Three Governments, Montesquieu (1748)",
+          "Book IX: Of Laws in the Relation They Bear to a Defensive Force, Montesquieu (1748)",
+          "Book XI: Of the Laws That Form Political Liberty with Regard to the Constitution, Montesquieu (1748)",
+          "Book XII: Of the Laws That Form Political Liberty as Relative to the Subject, chapters 1–4, Montesquieu (1748)",
+          "Book XV: In What Manner the Laws of Civil Slavery Are Relative to the Nature of the Climate, Montesquieu (1748)",
+          "Book XIX, chapter 27: How the Laws Contribute to Form the Manners, Customs, and Character of a Nation, Montesquieu (1748)",
+          "Book XXIV: Of Laws as Relative to Religion, Considered in Itself, and in Its Doctrines, chapters 1–6, Montesquieu (1748)"
+        ]
+      },
+      {
+        "part": "Part Two: Blackstone, Commentaries on the Laws of England",
+        "items": [
+          "Of the Nature of Laws in General (Introduction, Section 2), Sir William Blackstone (1765)",
+          "Of the Laws of England (Introduction, Section 3), Sir William Blackstone (1765)",
+          "Of the Absolute Rights of Individuals (Book I, chapter 1), Sir William Blackstone (1765)",
+          "Of the Parliament (Book I, chapter 2), Sir William Blackstone (1765)",
+          "Of Master and Servant (Book I, chapter 14), Sir William Blackstone (1765)",
+          "Of the Rise, Progress, and Gradual Improvements, of the Laws of England (Book IV, chapter 33), Sir William Blackstone (1769)"
+        ]
+      },
+      {
+        "part": "Part Three: Witherspoon, Lectures on Moral Philosophy",
+        "items": [
+          "Lectures on Moral Philosophy, Lectures I–XVI and the Recapitulation, John Witherspoon (given after 1768, printed 1800)"
+        ]
+      },
+      {
+        "part": "Part Four: A Founder Takes Them Up",
+        "items": [
+          "The Federalist, No. 47, James Madison (1788)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary",
+          "Index"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "the-reformed-catholic-reader-1",
     "title": "The Reformed Catholic Reader, Volume I",
     "subtitle": "Calvin on the Church, Baptism, and the Supper",
