@@ -138,6 +138,90 @@
    "link_id": "bae8812ec36a437adc4030f6dccc071c",
    "words": "Would you like Ammianus in print? Penguin Classics prints the heart of his history, the years 354 to 378, as <em>The Later Roman Empire</em>, in paperback.",
    "label": "Buy the Later Roman Empire on Amazon (Paperback)"
+  },
+  "bury-later-roman-dover": {
+   "asin": "0486203980",
+   "link_id": "b0eb57bb8603d22cd81102e558dbe933",
+   "words": "Would you like Bury in print? His <em>History of the Later Roman Empire</em> is in paperback from Dover, in two volumes; this is the first.",
+   "label": "Buy Volume 1 on Amazon (Paperback)"
+  },
+  "gibbon-everyman": {
+   "asin": "0307700763",
+   "link_id": "e558cb5df24f8efe55404392ffa2a4a0",
+   "words": "Would you like Gibbon in print? Everyman&rsquo;s Library prints <em>The Decline and Fall of the Roman Empire</em> complete, in six hardcover volumes with an introduction by Hugh Trevor-Roper.",
+   "label": "Buy the Decline and Fall on Amazon (Hardcover, 6 volumes)"
+  },
+  "hesiod-owc": {
+   "asin": "019953831X",
+   "link_id": "a45a200a7f60db8a928d3f8b04b59817",
+   "words": "Would you like Hesiod in print? M. L. West&rsquo;s translation of the <em>Theogony</em> and <em>Works and Days</em> is in paperback from Oxford World&rsquo;s Classics.",
+   "label": "Buy Theogony and Works and Days on Amazon (Paperback)"
+  },
+  "herodotus-penguin": {
+   "asin": "0140449086",
+   "link_id": "0122936a52fa313c773e69c4eedab473",
+   "words": "Would you like Herodotus in print? <em>The Histories</em>, in Aubrey de S&eacute;lincourt&rsquo;s translation revised by John Marincola, is in paperback from Penguin Classics.",
+   "label": "Buy the Histories on Amazon (Paperback)"
+  },
+  "thucydides-landmark": {
+   "asin": "0684827905",
+   "link_id": "f850bdd3d7dccf07330aaffebcb688c5",
+   "words": "Would you like Thucydides in print? <em>The Landmark Thucydides</em>, edited by Robert B. Strassler, with maps on nearly every page, is in paperback from the Free Press.",
+   "label": "Buy the Landmark Thucydides on Amazon (Paperback)"
+  },
+  "plato-timaeus-penguin": {
+   "asin": "0140455043",
+   "link_id": "b3320a240766de3310dce31e75eff683",
+   "words": "Would you like the <em>Timaeus</em> in print? Penguin Classics prints it with the <em>Critias</em>, in paperback.",
+   "label": "Buy Timaeus and Critias on Amazon (Paperback)"
+  },
+  "plato-phaedo-owc": {
+   "asin": "019953893X",
+   "link_id": "06c99323ff3afd5dabdc58de5a81a5c0",
+   "words": "Would you like the <em>Phaedo</em> in print? David Gallop&rsquo;s translation is in paperback from Oxford World&rsquo;s Classics.",
+   "label": "Buy the Phaedo on Amazon (Paperback)"
+  },
+  "aristotle-ethics-owc": {
+   "asin": "0199213615",
+   "link_id": "c9e088cd8a300985d929e3c1dbe68fda",
+   "words": "Would you like the <em>Nicomachean Ethics</em> in print? W. D. Ross&rsquo;s translation, the one read here, revised by Lesley Brown, is in paperback from Oxford World&rsquo;s Classics.",
+   "label": "Buy the Nicomachean Ethics on Amazon (Paperback)"
+  },
+  "aristotle-politics-owc": {
+   "asin": "0199538735",
+   "link_id": "fe29018d1a37a249ec83fdb62a680f0b",
+   "words": "Would you like the <em>Politics</em> in print? Ernest Barker&rsquo;s translation, revised by R. F. Stalley, is in paperback from Oxford World&rsquo;s Classics.",
+   "label": "Buy the Politics on Amazon (Paperback)"
+  },
+  "aristotle-metaphysics-penguin": {
+   "asin": "0140446192",
+   "link_id": "44d7e3e922eb09a4f2db738b56c6d873",
+   "words": "Would you like the <em>Metaphysics</em> in print? Hugh Lawson-Tancred&rsquo;s translation is in paperback from Penguin Classics.",
+   "label": "Buy the Metaphysics on Amazon (Paperback)"
+  },
+  "polybius-owc": {
+   "asin": "0199534705",
+   "link_id": "20fa9f8aa84399786cd59e781a07875b",
+   "words": "Would you like Polybius in print? Oxford World&rsquo;s Classics prints a selection of <em>The Histories</em>, in Robin Waterfield&rsquo;s translation, in paperback.",
+   "label": "Buy the Histories on Amazon (Paperback)"
+  },
+  "livy-early-penguin": {
+   "asin": "0140448098",
+   "link_id": "7ba33ff65bb3ee93b7e2a5507b10d187",
+   "words": "Would you like Livy in print? Penguin Classics prints his history in volumes; <em>The Early History of Rome</em> holds Books I to V.",
+   "label": "Buy the Early History of Rome on Amazon (Paperback)"
+  },
+  "livy-hannibal-penguin": {
+   "asin": "014044145X",
+   "link_id": "0166269e4bb149d856c420326ac8d97a",
+   "words": "Would you like Livy in print? Penguin Classics prints his history in volumes; <em>The War with Hannibal</em> holds Books XXI to XXX.",
+   "label": "Buy the War with Hannibal on Amazon (Paperback)"
+  },
+  "livy-mediterranean-penguin": {
+   "asin": "0140443185",
+   "link_id": "7f0bbcbbfb341eaeeeb5bd3d89bb4e71",
+   "words": "Would you like Livy in print? Penguin Classics prints his history in volumes; <em>Rome and the Mediterranean</em> holds Books XXXI to XLV.",
+   "label": "Buy Rome and the Mediterranean on Amazon (Paperback)"
   }
  },
  "doors": {
@@ -167,7 +251,7 @@
   "councils": "councils-davis",
   "history": "lerins:the-church-history-of-eusebius",
   "secondtemple": "josephus-works-hendrickson",
-  "rome": "tacitus-annals-owc",
+  "rome": "gibbon-everyman",
   "classics": "lerins:the-iliad",
   "prayer": "lerins:the-imitation-of-christ"
  },
@@ -669,6 +753,36 @@
   },
   "dio3.html": {
    "miss": "only parts (Penguin's Reign of Augustus, OWC's Books 36-40) or a Loeb volume per few books: none covers a page",
+   "date": "2026-11-28"
+  },
+  "burlat.html": "bury-later-roman-dover",
+  "gibbon1.html": "gibbon-everyman",
+  "gibbon2.html": "gibbon-everyman",
+  "gibbon3.html": "gibbon-everyman",
+  "gibbon4.html": "gibbon-everyman",
+  "gibbon5.html": "gibbon-everyman",
+  "gibbon6.html": "gibbon-everyman",
+  "gibbon7.html": "gibbon-everyman",
+  "gibbon8.html": "gibbon-everyman",
+  "gibbon9.html": "gibbon-everyman",
+  "gibbon10.html": "gibbon-everyman",
+  "gibbon11.html": "gibbon-everyman",
+  "gibbon12.html": "gibbon-everyman",
+  "hesiod.html": "hesiod-owc",
+  "herodotus.html": "herodotus-penguin",
+  "thucydides.html": "thucydides-landmark",
+  "timaeus.html": "plato-timaeus-penguin",
+  "phaedo.html": "plato-phaedo-owc",
+  "ethics.html": "aristotle-ethics-owc",
+  "politics.html": "aristotle-politics-owc",
+  "metaphysics.html": "aristotle-metaphysics-penguin",
+  "polybius.html": "polybius-owc",
+  "livy1.html": "livy-early-penguin",
+  "livy2.html": "livy-hannibal-penguin",
+  "livy3.html": "livy-mediterranean-penguin",
+  "livy4.html": "livy-mediterranean-penguin",
+  "zosimus.html": {
+   "miss": "only Ridley's Byzantina Australiensia translation, $109.90; the rest are mills",
    "date": "2026-11-28"
   }
  },
