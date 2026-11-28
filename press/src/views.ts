@@ -115,6 +115,44 @@ export function shelfOrder(route: Route, cat: Catalogue): Slot[] {
   return shelves(cat).flatMap(c => inCollection(c, cat));
 }
 
+/** A collection's word in its addresses: its slug less "lerins-" (/collections/america/). */
+const shortSlug = (c: Collection) => c.slug.replace(/^lerins-/, "");
+
+/** The ids a shared link names (owner, 2026-11-28: "each subheading a copy pastable anchor").
+ *  A collection's head on the home page keeps the id it always had, so a link already shared
+ *  still lands; a part's head is its collection's word and its own slug, "america-philosophers",
+ *  the same on the home page and the shelf's own, where parts of two collections stand together.
+ *  The build refuses a page whose ids are not all different (scripts/build.ts). */
+export const collectionId = (c: Collection) => `c-${c.slug}`;
+export const partId = (c: Collection, part: string) => `${shortSlug(c)}-${part}`;
+
+/** A title's Contents groups' ids: "contents-" and the group's name in words (cut at a word near
+ *  48 letters), a second of one name numbered; none for a group without a name. */
+export function contentsIds(t: Title): (string | undefined)[] {
+  const seen = new Set<string>();
+  return (t.contents ?? []).map((g, i) => {
+    if (!g.part) return undefined;
+    let slug = g.part.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      .replace(/['\u2019]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const cut = slug.lastIndexOf("-", 48);
+    if (slug.length > 48) slug = slug.slice(0, cut > 0 ? cut : 48);
+    const base = `contents-${slug || i + 1}`;
+    let id = base;
+    for (let n = 2; seen.has(id); n++) id = `${base}-${n}`;
+    seen.add(id);
+    return id;
+  });
+}
+
+/** Where the head an id names first stands in a page's shelf order (the first card under it),
+ *  or -1: what a deep link must draw the lazy shelf through before it can land (app.ts). A
+ *  collection's head is drawn on the home page only. */
+export function headIndex(route: Route, cat: Catalogue, id: string): number {
+  return shelfOrder(route, cat).findIndex(s =>
+    (route.kind === "home" && collectionId(s.c) === id)
+    || (s.part !== undefined && s.c.parts.some(p => p.slug === s.part) && partId(s.c, s.part) === id));
+}
+
 /** The client's own navigation, which app.ts installs: the collection menu calls it, so a pick
  *  hops like a link. Without the client it is a plain page load. */
 export const nav = { go(path: string) { location.assign(path); } };
@@ -127,7 +165,7 @@ export function pathOf(route: Route): string {
     case "contact": return "/contact/";
     case "privacy": return "/privacy/";
     case "terms": return "/terms/";
-    case "collection": return `/collections/${route.collection.slug.replace(/^lerins-/, "")}/`;
+    case "collection": return `/collections/${shortSlug(route.collection)}/`;
     case "recs": return `/${route.shelf.slug}/`;
     case "rec": return `/${route.shelf.slug}/${route.item.slug}/`;
     case "title": return `/titles/${route.title.slug}/`;
@@ -348,8 +386,17 @@ const card = ({ t, c }: Slot, eager: boolean, high = false) => html`<li class="c
 
 type Placed = Slot & { i: number };
 
-/** A part's head: its name, then its own line and words where press.json gives them. */
-const partHead = (p: Part) => html`<h4 class="part-head">${p.name}</h4>${
+/** A head's copy-link control: a link to the head's own address, which src/anchors.ts turns into
+ *  "copy this address" (and which, before the client runs, is a plain jump to the head). Beside
+ *  the heading, not in it, so the heading's name stays its own. */
+const anchor = (id: string, name: string) => html`<a class="anchor" href="#${id}"
+  aria-label="Copy link to ${name}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path
+  d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></a>`;
+
+/** A part's head: its name and its copy-link control, then its own line and words where
+ *  press.json gives them. */
+const partHead = (c: Collection, p: Part) => html`<div class="head-line"><h4 class="part-head"
+  id=${partId(c, p.slug)}>${p.name}</h4>${anchor(partId(c, p.slug), p.name)}</div>${
   p.tagline ? html`<p class="part-tag">${p.tagline}</p>` : nothing}${
   p.about?.length ? html`<div class="part-about">${p.about.map(x => html`<p>${x}</p>`)}</div>` : nothing}`;
 
@@ -362,13 +409,13 @@ function collectionShelf(c: Collection, cat: Catalogue, placed: Placed[], named:
   const mine = placed.filter(s => s.c === c);
   if (!mine.length) return nothing;
   const run = (cards: Placed[]) => html`<ul class="shelf">${cards.map(s => card(s, !named && s.i < 4, !named && s.i < 2))}</ul>`;
-  return html`<section class="collection" aria-labelledby="c-${c.slug}" data-theme=${THEMED[c.slug] ?? nothing}>
-    ${named ? html`<h3 class="collection-head" id="c-${c.slug}">
-      <a href=${pathOf({ kind: "collection", collection: c })}>${name}</a></h3>
+  return html`<section class="collection" aria-labelledby=${collectionId(c)} data-theme=${THEMED[c.slug] ?? nothing}>
+    ${named ? html`<div class="head-line head-line-c"><h3 class="collection-head" id=${collectionId(c)}>
+      <a href=${pathOf({ kind: "collection", collection: c })}>${name}</a></h3>${anchor(collectionId(c), name)}</div>
       <p class="collection-tag">${c.tagline}</p>` : nothing}
     ${c.parts.length ? c.parts.map(p => {
       const cards = mine.filter(s => s.part === p.slug);
-      return cards.length ? html`${partHead(p)}${run(cards)}` : nothing;
+      return cards.length ? html`${partHead(c, p)}${run(cards)}` : nothing;
     }) : run(mine)}
   </section>`;
 }
@@ -600,6 +647,7 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
   const c = collectionOf(t, cat);
   // Two ways back, stacked: to the whole catalogue, and to the shelf this book stands on.
   const shelf = c ?? cat.press.originals;
+  const ids = contentsIds(t);
   return html`
     <nav class="back" aria-label="Back">
       <a href="/#books">Back to All Books</a>
@@ -628,7 +676,8 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
             ${c.about.map(p => html`<p>${p}</p>`)}</div>` : nothing}
         ${t.contents?.length ? html`<section class="book-toc" aria-labelledby="toc-head">
           <h2 id="toc-head">Contents</h2>
-          ${t.contents.map(g => html`${g.part ? html`<h3>${g.part}</h3>` : nothing}
+          ${t.contents.map((g, i) => html`${g.part ? html`<div class="head-line head-line-toc"><h3 id=${ids[i]!}>${
+            g.part}</h3>${anchor(ids[i]!, g.part)}</div>` : nothing}
             <ul>${g.items.map(i => html`<li>${i}</li>`)}</ul>`)}
         </section>` : nothing}
       </div>

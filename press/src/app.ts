@@ -11,20 +11,30 @@ import { bindSignup } from "./signup.ts";
 import { bindCarousel } from "./carousel.ts";
 import { bindArt } from "./art.ts";
 import { bindCorner, bindTheme } from "./theme.ts";
-import { SHELF_BATCH, headTags, metaOf, nav, page, routeOf, shelfOrder } from "./views.ts";
+import { bindAnchors, measureStick } from "./anchors.ts";
+import { SHELF_BATCH, headIndex, headTags, metaOf, nav, page, routeOf, shelfOrder } from "./views.ts";
 
 const root = document.getElementById("app");
 bindContact();
 bindSignup();
+bindAnchors();
 const src = root?.dataset.catalogue;
+/** The id an address's #hash names ("" for none, or one that does not decode). */
+const idOf = (hash: string) => { try { return decodeURIComponent(hash.slice(1)); } catch { return ""; } };
+// A deep link to a head the server did not draw (a part further down the lazy shelf): the reader
+// came for that head, so the client takes the catalogue as soon as the page has loaded, without
+// the waits below, and then draws the shelf through it (reveal).
+const deep = !!idOf(location.hash) && !document.getElementById(idOf(location.hash));
 // Not before the load: the first paint (and its largest image) has the network to itself.
 if (document.readyState !== "complete") await new Promise(r => addEventListener("load", r, { once: true }));
 // and not before the frame after it has painted, then the browser's next idle moment: the load
 // can come a frame before the largest paint, and the catalogue (120 KB) and the decoration fetched
 // here must not share its moment (Safari, with no requestIdleCallback, waits a beat)
-await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-await new Promise<void>(r => "requestIdleCallback" in window
-  ? requestIdleCallback(() => r(), { timeout: 1500 }) : setTimeout(r, 100));
+if (!deep) {
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  await new Promise<void>(r => "requestIdleCallback" in window
+    ? requestIdleCallback(() => r(), { timeout: 1500 }) : setTimeout(r, 100));
+}
 bindArt();
 bindCorner();
 const cat = src
@@ -55,6 +65,7 @@ if (cat && root) {
   const watch = () => {
     bindCarousel(root);
     bindTheme(root, routeOf(path, cat));
+    measureStick();
     more.disconnect();
     const marker = root.querySelector(".shelf-more");
     if (marker) more.observe(marker);
@@ -65,11 +76,27 @@ if (cat && root) {
     watch();
   };
 
+  /** Bring the head a #hash names into view. The shelf is lazy, so a head of a part not yet
+   *  reached is not in the page: the shelf is drawn through it first (its first batch of cards
+   *  after it), then the head is scrolled to, below the sticky filter (press.css, --stick). */
+  const reveal = (hash: string) => {
+    const id = idOf(hash);
+    if (!id) return;
+    if (!document.getElementById(id)) {
+      const route = routeOf(path, cat);
+      const at = headIndex(route, cat, id);
+      if (at < 0) return;
+      shown.set(path, Math.max(count(), Math.min(shelfOrder(route, cat).length, at + SHELF_BATCH)));
+      draw();
+    }
+    document.getElementById(id)?.scrollIntoView();
+  };
+
   const show = (to: string, hop: boolean, hash = "") => {
     path = to;
     draw();
     head(routeOf(to, cat), hop && !hash);
-    if (hash) document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
+    if (hash) reveal(hash);
   };
 
   /** A hop, as a link press makes one: the collection menu uses it too. */
@@ -117,6 +144,7 @@ if (cat && root) {
   hydrate(page(first, cat), root);
   head(first, false);
   watch();
+  if (deep) reveal(location.hash);
 
   document.addEventListener("click", e => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -130,4 +158,10 @@ if (cat && root) {
   });
 
   window.addEventListener("popstate", () => show(location.pathname, false));
+  // A new #hash on the same page (typed, or a link to a head): land on it, drawing the shelf
+  // through it if need be. Not when the page changed too (back to a shelf from a book): there
+  // the browser restores where the reader was.
+  window.addEventListener("hashchange", e => {
+    if (new URL(e.oldURL).pathname === new URL(e.newURL).pathname) reveal(location.hash);
+  });
 }
