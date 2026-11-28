@@ -222,6 +222,150 @@
    "link_id": "7f0bbcbbfb341eaeeeb5bd3d89bb4e71",
    "words": "Would you like Livy in print? Penguin Classics prints his history in volumes; <em>Rome and the Mediterranean</em> holds Books XXXI to XLV.",
    "label": "Buy Rome and the Mediterranean on Amazon (Paperback)"
+  },
+  "caesar-landmark": {
+   "asin": "0307455440",
+   "link_id": "7994ec9460fa2c6da10943243caf1665",
+   "words": "Would you like Caesar in print? <em>The Landmark Julius Caesar</em>, edited by Kurt A. Raaflaub, holds the Gallic War and the Civil War together, with maps, in paperback from Vintage.",
+   "label": "Buy the Landmark Julius Caesar on Amazon (Paperback)"
+  },
+  "sallust-penguin": {
+   "asin": "0140449485",
+   "link_id": "0c2b7de744ef8683b20ea3fd5e6f3394",
+   "words": "Would you like Sallust in print? A. J. Woodman&rsquo;s translation of <em>Catiline&rsquo;s War</em> and <em>The Jugurthine War</em> is in paperback from Penguin Classics.",
+   "label": "Buy Sallust on Amazon (Paperback)"
+  },
+  "plutarch-modern-library": {
+   "asin": "0375756760",
+   "link_id": "733a6da6d12186df55a7bd09011b4103",
+   "words": "Would you like Plutarch in print? The Modern Library prints the <em>Lives</em> entire, in the Dryden translation revised by Arthur Hugh Clough, in two paperback volumes; this is the first.",
+   "label": "Buy Volume 1 on Amazon (Paperback)"
+  },
+  "cicero-gods-owc": {
+   "asin": "0199540063",
+   "link_id": "3dfdfe8a3772001bd8f1398e97021169",
+   "words": "Would you like Cicero in print? <em>The Nature of the Gods</em>, in P. G. Walsh&rsquo;s translation, is in paperback from Oxford World&rsquo;s Classics.",
+   "label": "Buy the Nature of the Gods on Amazon (Paperback)"
+  },
+  "cicero-divination-loeb": {
+   "asin": "0674991702",
+   "link_id": "11031b44ccad8ea131a2bb81b63c49cc",
+   "words": "Would you like <em>On Divination</em> in print? The Loeb Classical Library prints it with <em>On Old Age</em> and <em>On Friendship</em>, Latin and English facing, in hardcover.",
+   "label": "Buy the Loeb volume on Amazon (Hardcover)"
+  },
+  "lucretius-penguin": {
+   "asin": "0140447962",
+   "link_id": "ae74ff1920dc0bb16851503df2952c74",
+   "words": "Would you like Lucretius in print? A. E. Stallings&rsquo;s verse translation of <em>The Nature of Things</em> is in paperback from Penguin Classics.",
+   "label": "Buy the Nature of Things on Amazon (Paperback)"
+  },
+  "virgil-aeneid-penguin": {
+   "asin": "0143106295",
+   "link_id": "82fecb42fe307cead0869d4ca6defabc",
+   "words": "Would you like the <em>Aeneid</em> in print? Robert Fagles&rsquo;s translation is in paperback from Penguin Classics.",
+   "label": "Buy the Aeneid on Amazon (Paperback)"
+  },
+  "ovid-metamorphoses-owc": {
+   "asin": "0199537372",
+   "link_id": "4856982c55150f60ef01c7006206d772",
+   "words": "Would you like the <em>Metamorphoses</em> in print? A. D. Melville&rsquo;s verse translation is in paperback from Oxford World&rsquo;s Classics.",
+   "label": "Buy the Metamorphoses on Amazon (Paperback)"
+  },
+  "seneca-letters-chicago": {
+   "asin": "022652843X",
+   "link_id": "e55f8cf191ae43ae9aca649b1e99e2ff",
+   "words": "Would you like Seneca in print? The University of Chicago Press prints the letters to Lucilius complete, as <em>Letters on Ethics</em>, translated by Margaret Graver and A. A. Long, in paperback.",
+   "label": "Buy Letters on Ethics on Amazon (Paperback)"
+  },
+  "epictetus-owc": {
+   "asin": "0199595186",
+   "link_id": "60ab7948e021235d6326ec966749ad72",
+   "words": "Would you like Epictetus in print? Robin Hard&rsquo;s translation of the <em>Discourses</em>, <em>Fragments</em> and <em>Handbook</em> is in paperback from Oxford World&rsquo;s Classics.",
+   "label": "Buy Epictetus on Amazon (Paperback)"
+  },
+  "pliny-letters-owc": {
+   "asin": "0199538948",
+   "link_id": "a5eb504d63de33913d1901b585997cdb",
+   "words": "Would you like Pliny in print? P. G. Walsh&rsquo;s translation of the <em>Complete Letters</em>, with the correspondence with Trajan, is in paperback from Oxford World&rsquo;s Classics.",
+   "label": "Buy the Complete Letters on Amazon (Paperback)"
+  },
+  "lucian-owc": {
+   "asin": "0199555931",
+   "link_id": "65ba3b1b515dcc6e090a6efa96ac0e53",
+   "words": "Would you like Lucian in print? Oxford World&rsquo;s Classics prints his <em>Selected Dialogues</em>, translated by C. D. N. Costa, in paperback.",
+   "label": "Buy Lucian on Amazon (Paperback)"
+  },
+  "julian-loeb-3": {
+   "asin": "0674991737",
+   "link_id": "b560d4051385d43853e9ff12b4a14556",
+   "words": "Would you like Julian in print? <em>Against the Galilaeans</em> is in the third Loeb volume of his works, with his letters, Greek and English facing, in hardcover.",
+   "label": "Buy the Loeb volume on Amazon (Hardcover)"
+  },
+  "apuleius-penguin": {
+   "asin": "0140435905",
+   "link_id": "d6220eb990852439655d8fb1d16cf45e",
+   "words": "Would you like <em>The Golden Ass</em> in print? E. J. Kenney&rsquo;s translation is in paperback from Penguin Classics.",
+   "label": "Buy the Golden Ass on Amazon (Paperback)"
+  },
+  "boethius-penguin": {
+   "asin": "0140447806",
+   "link_id": "d7ade65765f36fb6c07f7ca967efc76b",
+   "words": "Would you like the <em>Consolation of Philosophy</em> in print? V. E. Watts&rsquo;s translation is in paperback from Penguin Classics.",
+   "label": "Buy the Consolation on Amazon (Paperback)"
+  },
+  "rigveda-penguin": {
+   "asin": "0140449892",
+   "link_id": "68bfac66ee41940c19f99daa2e91ef9b",
+   "words": "Would you like the Rigveda in print? Penguin Classics prints a selection of its hymns, translated by Wendy Doniger, in paperback.",
+   "label": "Buy the Rig Veda on Amazon (Paperback)"
+  },
+  "tacitus-agricola-penguin": {
+   "asin": "014045540X",
+   "link_id": "7968c779c4cf43103c5db867625c0b93",
+   "words": "Would you like the <em>Agricola</em> and <em>Germania</em> in print? Penguin Classics prints them together in paperback.",
+   "label": "Buy Agricola and Germania on Amazon (Paperback)"
+  },
+  "poetic-edda-owc": {
+   "asin": "0199675341",
+   "link_id": "0a9e417079ba90976bff0a139a3f7f22",
+   "words": "Would you like the Eddas in print? Carolyne Larrington&rsquo;s translation of <em>The Poetic Edda</em>, the Elder, is in paperback from Oxford World&rsquo;s Classics.",
+   "label": "Buy the Poetic Edda on Amazon (Paperback)"
+  },
+  "beowulf-heaney": {
+   "asin": "0393320979",
+   "link_id": "eaaf2ccf51becb055ccfa7529debec91",
+   "words": "Would you like <em>Beowulf</em> in print? Seamus Heaney&rsquo;s verse translation, with the Old English facing, is in paperback from W. W. Norton.",
+   "label": "Buy Beowulf on Amazon (Paperback)"
+  },
+  "frazer-owc": {
+   "asin": "0199538824",
+   "link_id": "77002bd22f2fccd4ded55985bfddbc2d",
+   "words": "Would you like <em>The Golden Bough</em> in print? Oxford World&rsquo;s Classics prints Robert Fraser&rsquo;s abridgement in paperback.",
+   "label": "Buy the Golden Bough on Amazon (Paperback)"
+  },
+  "bcp-1559-virginia": {
+   "asin": "0813925177",
+   "link_id": "8e6b88c43f2d556e6a244e947a5b8f68",
+   "words": "Would you like the 1559 Prayer Book in print? <em>The Book of Common Prayer, 1559</em>, edited by John E. Booty, is in hardcover from the University of Virginia Press.",
+   "label": "Buy the 1559 Prayer Book on Amazon (Hardcover)"
+  },
+  "bcp-1662-cambridge": {
+   "asin": "0521600936",
+   "link_id": "dd3a5158cfd05fc23ff666a49d166d3f",
+   "words": "Would you like the 1662 Prayer Book in print? Cambridge University Press, the Prayer Book&rsquo;s privileged printer, keeps it in a standard hardcover edition.",
+   "label": "Buy the Book of Common Prayer on Amazon (Hardcover)"
+  },
+  "bcp-1928-oxford": {
+   "asin": "0195285069",
+   "link_id": "868200006033d893c96815d7dbdca879",
+   "words": "Would you like the 1928 Prayer Book in print? Oxford University Press keeps <em>The 1928 Book of Common Prayer</em> in hardcover.",
+   "label": "Buy the 1928 Prayer Book on Amazon (Hardcover)"
+  },
+  "andrewes-prayers-spck": {
+   "asin": "0281054401",
+   "link_id": "7fe827a38f98b7c850cb1bf4caeb7460",
+   "words": "Would you like Andrewes in print? SPCK prints <em>The Private Prayers</em> in paperback.",
+   "label": "Buy the Private Prayers on Amazon (Paperback)"
   }
  },
  "doors": {
@@ -783,6 +927,38 @@
   "livy4.html": "livy-mediterranean-penguin",
   "zosimus.html": {
    "miss": "only Ridley's Byzantina Australiensia translation, $109.90; the rest are mills",
+   "date": "2026-11-28"
+  },
+  "caesar.html": "caesar-landmark",
+  "sallust.html": "sallust-penguin",
+  "plutarch.html": "plutarch-modern-library",
+  "cicero.html": "cicero-gods-owc",
+  "cicero-div.html": "cicero-divination-loeb",
+  "lucretius.html": "lucretius-penguin",
+  "aeneid.html": "virgil-aeneid-penguin",
+  "metam.html": "ovid-metamorphoses-owc",
+  "seneca.html": "seneca-letters-chicago",
+  "epictetus.html": "epictetus-owc",
+  "pliny.html": "pliny-letters-owc",
+  "lucian.html": "lucian-owc",
+  "julian.html": "julian-loeb-3",
+  "apuleius.html": "apuleius-penguin",
+  "boethius.html": "boethius-penguin",
+  "rigveda.html": "rigveda-penguin",
+  "agricola.html": "tacitus-agricola-penguin",
+  "eddas.html": "poetic-edda-owc",
+  "beowulf.html": "beowulf-heaney",
+  "frazer.html": "frazer-owc",
+  "bcp1559.html": "bcp-1559-virginia",
+  "bcp1662.html": "bcp-1662-cambridge",
+  "bcp1928.html": "bcp-1928-oxford",
+  "andrewes-devotions.html": "andrewes-prayers-spck",
+  "liturgies.html": {
+   "miss": "no name-brand edition; only indie, reprint or Kindle-only",
+   "date": "2026-11-28"
+  },
+  "keble-year.html": {
+   "miss": "only print-on-demand, reprint and \"(Annotated)\" editions",
    "date": "2026-11-28"
   }
  },
