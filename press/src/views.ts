@@ -635,12 +635,16 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
     </article>`;
 }
 
+/** An About paragraph with each "merecatholicity.com" a link to the site. */
+const siteLinked = (p: string) => p.split("merecatholicity.com").map((part, i) =>
+  i ? html`<a href="https://merecatholicity.com/">merecatholicity.com</a>${part}` : part);
+
 function about(cat: Catalogue): TemplateResult {
   const { press } = cat;
   return html`
     <article class="prose">
       <h1 tabindex="-1">About the press</h1>
-      ${press.about.map(p => html`<p>${p}</p>`)}
+      ${press.about.map(p => html`<p>${siteLinked(p)}</p>`)}
       <p class="about-close"><a href="/#books">See the books of ${press.name}</a></p>
     </article>`;
 }
