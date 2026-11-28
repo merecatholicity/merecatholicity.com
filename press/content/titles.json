@@ -6477,6 +6477,87 @@
     ]
   },
   {
+    "slug": "philosophers-an-empire-of-laws-and-not-of-men",
+    "title": "An Empire of Laws, and Not of Men",
+    "subtitle": "Volume 13: A Reader from More, Montaigne, Bacon, Harrington, Penn and Hume, 1516–1752",
+    "author": "More, Bacon, Harrington and Penn",
+    "format": "Paperback",
+    "listed": "2026-11-28",
+    "cover": "philosophers-an-empire-of-laws-and-not-of-men",
+    "collection": {
+      "slug": "lerins-america",
+      "no": 70,
+      "part": "philosophers"
+    },
+    "lead": [
+      "Sir Thomas More’s Utopia, printed whole in Ralph Robinson’s Tudor English, with Montaigne on the New World, Campanella’s City of the Sun, Bacon’s fable of Bensalem and Salomon’s House, with five of his essays, the opening of Harrington’s Oceana, the frames of government of Carolina, West New Jersey and Pennsylvania, and Hume’s Idea of a Perfect Commonwealth."
+    ],
+    "description": [
+      "In 1516 Thomas More, a London lawyer on the king’s business in Flanders, printed a short Latin book about an island called Utopia, which a traveller named Raphael Hythloday had found after sailing with Amerigo Vespucci. Its people choose their magistrates, hold their goods in common, keep bondmen for punishment and let each man worship as he will. For the next two centuries Englishmen and Europeans went on imagining the best commonwealth, and a new world across the Atlantic gave them room to try. This volume follows them from More’s island to the charters and frames of government written for the American colonies, and to David Hume’s plan of 1752 for a large republic. Its title comes from James Harrington’s Oceana of 1656, where government is ‘the Empire of Laws, and not of Men’, words John Adams quoted in his Thoughts on Government of 1776, and which, as \"a government of laws and not of men\", he wrote into the Massachusetts Constitution of 1780. The plans run from fables of imagined islands to frames that proprietors and settlers signed, and the book prints them in the order they were written.",
+      "The authors speak in their own centuries’ English. Francisco López de Gómara asks in 1552, in Richard Eden’s translation, what the ancients knew of the new lands, and Montaigne, in John Florio’s English, answers with the people of Brazil and the fall of Mexico and Peru: ‘Our world hath of late discovered another.’ Shakespeare’s Gonzalo dreams of ruling an island in Florio’s own words. Tommaso Campanella’s City of the Sun and Francis Bacon’s fable of the island of Bensalem are the two planned cities that followed More’s, and Bacon’s essays Of Plantations and Of the True Greatness of Kingdoms give a statesman’s rules. Then come Harrington’s principles of government, the Fundamental Constitutions of Carolina, the fundamental rights of West New Jersey, William Penn’s Frame of 1682 and his Charter of Privileges of 1701, and Hume’s essays on checks and on the perfect commonwealth, which proposes a republic of a hundred counties and a plan meant to last for many ages.",
+      "This edition prints Utopia whole from Robinson’s revised translation of 1556, with its letters, Montaigne from the Tudor Translations reprint of Florio, Bacon and Hume from the editions of Spedding and of Green and Grose, and the charters and frames from Francis Newton Thorpe’s federal collection of 1909. From Harrington’s Oceana it prints the Introduction and the Preliminaries, from Bacon five of his essays, from West New Jersey the chapters of fundamental rights, and from The Tempest Gonzalo’s speech. The City of the Sun is given whole, Halliday’s translation of 1885 with the passages he left out translated by the Editors and marked as theirs. The spelling and capitals of each edition are kept, the long s modernized. The Editors of the Mere Catholicity Project add an introduction on the authors and their plans, a headnote to each piece, and notes on people, places, words and events. Where Jefferson, Adams, Madison or Hamilton owned, listed or quoted one of these books, the note says so. A glossary of names and terms and a general index follow the texts."
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Text (the selection and order are the Editors’)"
+        ]
+      },
+      {
+        "part": "Part One: The Best State of a Commonwealth",
+        "items": [
+          "Utopia, with the Translator’s Note, More’s Letter to Peter Giles and Giles’s Letter to Busleyden, Sir Thomas More, translated by Ralph Robinson (1516, English 1556)"
+        ]
+      },
+      {
+        "part": "Part Two: Another World",
+        "items": [
+          "Other Notable Things as Touching the Indies, the first two chapters, Francisco López de Gómara, translated by Richard Eden (1552, English 1555)",
+          "Of the Caniballes, Michel de Montaigne, translated by John Florio (c. 1580, English 1603, text of 1632)",
+          "Of Coaches, Michel de Montaigne, translated by John Florio (1588, English 1603, text of 1632)",
+          "The Tempest, Act II, Scene 1, lines 143-168, William Shakespeare (c. 1611)"
+        ]
+      },
+      {
+        "part": "Part Three: The City of the Sun and Salomon’s House",
+        "items": [
+          "The City of the Sun, Tommaso Campanella, translated by Thomas W. Halliday, the passages he left out translated by the Editors (1602, printed 1623, English 1885)",
+          "Of Unity in Religion, Of Seditions and Troubles, Of Empire, Of the True Greatness of Kingdoms and Estates, and Of Plantations, Francis Bacon (1625)",
+          "New Atlantis, Francis Bacon (1627)"
+        ]
+      },
+      {
+        "part": "Part Four: The Empire of Laws",
+        "items": [
+          "The Commonwealth of Oceana, the Introduction and the Preliminaries, James Harrington (1656)"
+        ]
+      },
+      {
+        "part": "Part Five: Frames of Government for America",
+        "items": [
+          "The Fundamental Constitutions of Carolina, the Lords Proprietors (1669/70)",
+          "The Fundamental Rights of West New Jersey, Chapters XIII-XXIII of the Concessions and Agreements, the Proprietors, Freeholders and Inhabitants of West New Jersey (1677)",
+          "The Frame of Government of Pennsylvania, with the Laws Agreed upon in England, William Penn (1682)",
+          "The Charter of Privileges, William Penn (1701)"
+        ]
+      },
+      {
+        "part": "Part Six: A Perfect Commonwealth",
+        "items": [
+          "Of the Independency of Parliament, David Hume (1741)",
+          "Idea of a Perfect Commonwealth, David Hume (1752)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary",
+          "Index"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "the-reformed-catholic-reader-1",
     "title": "The Reformed Catholic Reader, Volume I",
     "subtitle": "Calvin on the Church, Baptism, and the Supper",
