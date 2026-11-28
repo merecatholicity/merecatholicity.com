@@ -6621,6 +6621,78 @@
     ]
   },
   {
+    "slug": "philosophers-written-as-with-a-sunbeam",
+    "title": "Written, as with a Sunbeam",
+    "subtitle": "Volume 15: A Reader from Grotius, Pufendorf, Burlamaqui, Vattel and Hamilton, 1625–1775",
+    "author": "Grotius, Pufendorf, Burlamaqui and Vattel",
+    "format": "Paperback",
+    "listed": "2026-11-28",
+    "cover": "philosophers-written-as-with-a-sunbeam",
+    "collection": {
+      "slug": "lerins-america",
+      "no": 72,
+      "part": "philosophers"
+    },
+    "lead": [
+      "The law of nature and of nations as the founders read it: Grotius on law, rebellion and captives, Pufendorf’s Duty of Man and Citizen whole, Burlamaqui on the best form of government and on tyranny, and Vattel on nations and their sovereigns, closing with the pages of The Farmer Refuted where Alexander Hamilton told a Loyalist to study the law of nature."
+    ],
+    "description": [
+      "In February 1775 Alexander Hamilton answered the Loyalist clergyman Samuel Seabury, who had written that man in a state of nature is free of all law and that the weak must submit to the strong. “Apply yourself, without delay, to the study of the law of nature,” Hamilton told him. “I would recommend to your perusal, Grotius, Puffendorf, Locke, Montesquieu, and Burlemaqui.” This volume gathers the writers on the law of nature and of nations whom the founders read beside Locke and Montesquieu. Hugo Grotius wrote The Law of War and Peace in exile in Paris, after escaping a Dutch prison in 1621 hidden in a chest of books. Samuel von Pufendorf, professor of the law of nature at Heidelberg and Lund, set out the whole duty of man and citizen in two short books. Jean-Jacques Burlamaqui taught natural law at Geneva, and Emer de Vattel applied it to nations and their rulers in 1758. Franklin wrote in December 1775 that a copy of Vattel had been “continually in the hands of the members of our Congress.”",
+      "Grotius speaks first, in his dedication to the King of France and his Prolegomena and the chapter that defines the law of nature as “a dictate of right reason,” then on whether subjects may make war on their rulers, on the right over prisoners of war, and in his notes on Paul’s letter to Philemon, first printed with his book in 1642. Pufendorf’s treatise is printed whole, from man’s duty to God and the natural equality of men to the duties of masters and servants, rulers and citizens. Burlamaqui follows in his chapters on the law of nature and of nations, on civil liberty, on the best form of government, which he found in a monarchy limited by a mixed government, and on tyranny. Vattel gives his preface, his opening on the liberty and equality of nations, where “a dwarf is as much a man as a giant is,” and his chapters on the nation, its constitution and its sovereign, a province left unprotected, the tilling of the soil, the settling of new lands and the common duties of nations. Last come the pages where Hamilton named Grotius, Pufendorf and Burlamaqui among the writers to read and wrote of the rights of mankind.",
+      "Grotius and Pufendorf are given in the translations of Francis W. Kelsey (1925) and Frank Gardner Moore (1927), Burlamaqui in Thomas Nugent’s translation as revised in 1763, the edition John Adams owned and signed, Vattel in Charles G. Fenwick’s translation of 1916, and Hamilton from Henry Cabot Lodge’s edition of his Works. Grotius’s own notes stand with his text. The spelling and capitals of the 1763 Burlamaqui are kept, the long s modernized. Where a work is given in part, each omission is marked in place, and A Note on the Text lists all that is printed. The selection and its order are the Editors’. The Editors of the Mere Catholicity Project add an introduction on the four writers and on the law of nature and of nations, a headnote to each piece, and notes on the people, places, events, terms and Latin phrases the reader meets, with the turns of each argument made plain. The book ends with a glossary and an index."
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Text (the selection and order are the Editors’)"
+        ]
+      },
+      {
+        "part": "Part One: Hugo Grotius, The Law of War and Peace",
+        "items": [
+          "Dedication to Louis XIII, Hugo Grotius (1625)",
+          "Prolegomena, Hugo Grotius (1625)",
+          "Book I, Chapter I: What Is War? What Is Law?, Hugo Grotius (1625)",
+          "Book I, Chapter IV: War of Subjects against Superiors, Hugo Grotius (1625)",
+          "Book III, Chapter VII: On the Right over Prisoners of War, Hugo Grotius (1625)",
+          "Commentary on the Epistle of Paul the Apostle to Philemon, Hugo Grotius (printed 1642)"
+        ]
+      },
+      {
+        "part": "Part Two: Samuel von Pufendorf, The Duty of Man and Citizen",
+        "items": [
+          "The Two Books on the Duty of Man and Citizen according to the Natural Law, with the Dedication and the Preface, Samuel von Pufendorf (1673)"
+        ]
+      },
+      {
+        "part": "Part Three: Jean-Jacques Burlamaqui, The Principles of Natural and Politic Law",
+        "items": [
+          "The Principles of Natural Law, Part I, Chapter V, and Part II, Chapters I, IV and VI, Jean-Jacques Burlamaqui (1747)",
+          "The Principles of Politic Law, Part I, Chapters III and VI, and Part II, Chapters I, II and VI, Jean-Jacques Burlamaqui (1751)"
+        ]
+      },
+      {
+        "part": "Part Four: Emer de Vattel, The Law of Nations",
+        "items": [
+          "The Law of Nations, the Preface, the Introduction, Book I, Chapters I to IV, VII, XVII and XVIII, and Book II, Chapter I, Emer de Vattel (1758)"
+        ]
+      },
+      {
+        "part": "Part Five: Alexander Hamilton, The Farmer Refuted",
+        "items": [
+          "The Farmer Refuted, two passages (Lodge, Works I, 61–64 and 113), Alexander Hamilton (1775)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary",
+          "Index"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "the-reformed-catholic-reader-1",
     "title": "The Reformed Catholic Reader, Volume I",
     "subtitle": "Calvin on the Church, Baptism, and the Supper",
