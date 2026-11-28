@@ -1,8 +1,9 @@
 // The copy-link control beside every shelf head, part head and Contents group (views.ts
 // `anchor`; owner, 2026-11-28: "each subheading a copy pastable anchor"). A press copies the
-// head's whole address, its #id included, puts that address in the bar without a jump or a new
-// history entry, and says so in one polite line. Bound on the document at once, so it works from
-// the first paint, before the client has the catalogue.
+// head's address, origin + path + #id (never the query: a shared link carries no ?ref or utm),
+// puts the #id in the bar without a jump or a new history entry, and says so in one polite line.
+// Bound on the document at once, so it works from the first paint, before the client has the
+// catalogue.
 
 /** The one line that says what happened, read out politely, outside #app so no draw clears it. */
 let note: HTMLElement | undefined;
@@ -66,7 +67,7 @@ export function bindAnchors() {
     e.preventDefault();
     const hash = a.getAttribute("href") ?? "";
     if (location.hash !== hash) history.replaceState(history.state, "", hash);
-    copy(location.origin + location.pathname + location.search + hash).then(ok => {
+    copy(location.origin + location.pathname + hash).then(ok => {
       a.focus({ preventScroll: true });
       say(ok ? "Link copied" : "Copy the link from the address bar");
       a.dataset.copied = "";

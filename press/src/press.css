@@ -521,7 +521,7 @@ main > .filter:first-child { margin-top: 18px; }
 .part-about p { color: var(--ink-soft); }
 /* Every head a link can be shared to (owner, 2026-11-28): the heading and, beside it, its
    copy-link control (src/views.ts `anchor`, src/anchors.ts), a 44px target whose negative margins
-   keep each head the height it was. A collection's head stays centred: an empty box the control's
+   (half its height, so its margin box is no height at all) keep each head the height it was. A collection's head stays centred: an empty box the control's
    width stands on its other side. A head a link lands on stands below the sticky filter (--stick,
    its measure, which src/anchors.ts keeps; before the script, a guess for a page that has one). */
 .head-line { display: flex; align-items: center; margin: 40px 0 24px; }
@@ -536,7 +536,7 @@ main > .filter:first-child { margin-top: 18px; }
 .collection-head, .part-head, .book-toc h3 { scroll-margin-top: calc(var(--stick, 0px) + 20px); }
 .anchor {
   flex: none; display: inline-flex; align-items: center; justify-content: center;
-  width: 44px; height: 44px; margin: -10px 0; border-radius: 999px;
+  width: 44px; height: 44px; margin: -22px 0; border-radius: 999px;
   font-size: 16px; color: var(--muted-c); opacity: 0.55; text-decoration: none;
   transition: opacity 0.2s ease, color 0.2s ease, background-color 0.2s ease; -webkit-tap-highlight-color: transparent;
 }
