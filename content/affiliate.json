@@ -90,6 +90,54 @@
    "link_id": "4ce61bb2c78dfe2bed37dd080432e038",
    "words": "Would you like the <em>Enchiridion</em> in print? It is in the Catholic University of America Press&rsquo;s Fathers of the Church series as <em>Faith, Hope and Charity</em>, with three more of Augustine&rsquo;s works.",
    "label": "Buy the Enchiridion on Amazon (Paperback)"
+  },
+  "josephus-works-hendrickson": {
+   "asin": "0913573868",
+   "link_id": "768c6bd2a9c04919962b56d94d359cbf",
+   "words": "Would you like Josephus in print? <em>The Works of Josephus</em>, complete and unabridged in William Whiston&rsquo;s translation, is in one hardcover volume from Hendrickson.",
+   "label": "Buy the Works of Josephus on Amazon (Hardcover)"
+  },
+  "philo-works-hendrickson": {
+   "asin": "1565638093",
+   "link_id": "12d4b8136cdb8025fdb150943c83e768",
+   "words": "Would you like Philo in print? <em>The Works of Philo</em>, complete and unabridged in C. D. Yonge&rsquo;s translation, is in one hardcover volume from Hendrickson.",
+   "label": "Buy the Works of Philo on Amazon (Hardcover)"
+  },
+  "enoch-charles-dover": {
+   "asin": "0486454665",
+   "link_id": "646e1745ec759cee66cb1962ce4a1b06",
+   "words": "Would you like the <em>Book of Enoch</em> in print? R. H. Charles&rsquo;s translation, the one read here, is in paperback from Dover.",
+   "label": "Buy the Book of Enoch on Amazon (Paperback)"
+  },
+  "ot-pseudepigrapha-charlesworth": {
+   "asin": "1598564897",
+   "link_id": "03e40ba96f77be42c1f723685324e419",
+   "words": "Would you like this book in print? <em>The Old Testament Pseudepigrapha</em>, edited by James H. Charlesworth, carries it in a modern translation, with Jubilees and the Testaments of the Twelve Patriarchs, in a two-volume paperback set from Hendrickson.",
+   "label": "Buy the Old Testament Pseudepigrapha on Amazon (Paperback, 2 volumes)"
+  },
+  "tacitus-annals-owc": {
+   "asin": "019282421X",
+   "link_id": "3f56cdacbac20948220c17f60e4366c1",
+   "words": "Would you like the <em>Annals</em> in print? J. C. Yardley&rsquo;s translation is in paperback from Oxford World&rsquo;s Classics.",
+   "label": "Buy the Annals on Amazon (Paperback)"
+  },
+  "tacitus-histories-owc": {
+   "asin": "0199540705",
+   "link_id": "071b0acc99f808b83f4237ad406464ae",
+   "words": "Would you like the <em>Histories</em> in print? W. H. Fyfe&rsquo;s translation, revised by Rhiannon Ash, is in paperback from Oxford World&rsquo;s Classics.",
+   "label": "Buy the Histories on Amazon (Paperback)"
+  },
+  "suetonius-caesars-penguin": {
+   "asin": "0140455167",
+   "link_id": "50177f2daac89a1f96292b4a4866309b",
+   "words": "Would you like <em>The Twelve Caesars</em> in print? Robert Graves&rsquo;s translation, revised by James Rives, is in paperback from Penguin Classics.",
+   "label": "Buy the Twelve Caesars on Amazon (Paperback)"
+  },
+  "ammianus-penguin": {
+   "asin": "0140444068",
+   "link_id": "bae8812ec36a437adc4030f6dccc071c",
+   "words": "Would you like Ammianus in print? Penguin Classics prints the heart of his history, the years 354 to 378, as <em>The Later Roman Empire</em>, in paperback.",
+   "label": "Buy the Later Roman Empire on Amazon (Paperback)"
   }
  },
  "doors": {
@@ -116,7 +164,12 @@
   "reformers": "lerins:calvin-institutes",
   "apologetics": "lerins:heretics-and-orthodoxy",
   "papers": "lerins:mere-catholicity",
-  "councils": "councils-davis"
+  "councils": "councils-davis",
+  "history": "lerins:the-church-history-of-eusebius",
+  "secondtemple": "josephus-works-hendrickson",
+  "rome": "tacitus-annals-owc",
+  "classics": "lerins:the-iliad",
+  "prayer": "lerins:the-imitation-of-christ"
  },
  "works": {
   "kjv.html": {
@@ -558,6 +611,64 @@
   },
   "npnf214.html": {
    "miss": "Hendrickson no longer sells the volumes singly (batch 3 searched fifteen, found none); only reprint houses",
+   "date": "2026-11-28"
+  },
+  "antiquities.html": "josephus-works-hendrickson",
+  "wars.html": "josephus-works-hendrickson",
+  "josephus-minor.html": "josephus-works-hendrickson",
+  "philo1.html": "philo-works-hendrickson",
+  "philo2.html": "philo-works-hendrickson",
+  "philo3.html": "philo-works-hendrickson",
+  "philo4.html": "philo-works-hendrickson",
+  "enoch.html": "enoch-charles-dover",
+  "jubilees.html": "ot-pseudepigrapha-charlesworth",
+  "testaments.html": "ot-pseudepigrapha-charlesworth",
+  "annals.html": "tacitus-annals-owc",
+  "histories.html": "tacitus-histories-owc",
+  "suetonius.html": "suetonius-caesars-penguin",
+  "ammianus.html": "ammianus-penguin",
+  "hcc1.html": {
+   "miss": "Hendrickson's 8-volume set is $310 and up from third parties, no single volume new; the rest are reprint mills",
+   "date": "2026-11-28"
+  },
+  "hcc2.html": {
+   "miss": "Hendrickson's 8-volume set is $310 and up from third parties, no single volume new; the rest are reprint mills",
+   "date": "2026-11-28"
+  },
+  "hcc3.html": {
+   "miss": "Hendrickson's 8-volume set is $310 and up from third parties, no single volume new; the rest are reprint mills",
+   "date": "2026-11-28"
+  },
+  "hcc4.html": {
+   "miss": "Hendrickson's 8-volume set is $310 and up from third parties, no single volume new; the rest are reprint mills",
+   "date": "2026-11-28"
+  },
+  "hcc5.html": {
+   "miss": "Hendrickson's 8-volume set is $310 and up from third parties, no single volume new; the rest are reprint mills",
+   "date": "2026-11-28"
+  },
+  "hcc6.html": {
+   "miss": "Hendrickson's 8-volume set is $310 and up from third parties, no single volume new; the rest are reprint mills",
+   "date": "2026-11-28"
+  },
+  "hcc7.html": {
+   "miss": "Hendrickson's 8-volume set is $310 and up from third parties, no single volume new; the rest are reprint mills",
+   "date": "2026-11-28"
+  },
+  "hcc8.html": {
+   "miss": "Hendrickson's 8-volume set is $310 and up from third parties, no single volume new; the rest are reprint mills",
+   "date": "2026-11-28"
+  },
+  "dio1.html": {
+   "miss": "only parts (Penguin's Reign of Augustus, OWC's Books 36-40) or a Loeb volume per few books: none covers a page",
+   "date": "2026-11-28"
+  },
+  "dio2.html": {
+   "miss": "only parts (Penguin's Reign of Augustus, OWC's Books 36-40) or a Loeb volume per few books: none covers a page",
+   "date": "2026-11-28"
+  },
+  "dio3.html": {
+   "miss": "only parts (Penguin's Reign of Augustus, OWC's Books 36-40) or a Loeb volume per few books: none covers a page",
    "date": "2026-11-28"
   }
  },
