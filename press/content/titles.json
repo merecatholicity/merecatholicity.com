@@ -5658,6 +5658,62 @@
     ]
   },
   {
+    "slug": "philosophers-naturally-a-political-animal",
+    "title": "Naturally a Political Animal",
+    "subtitle": "Volume 3: A Reader from Aristotle’s Politics, Ethics and Metaphysics, c. 350–322 B.C.",
+    "author": "Aristotle",
+    "format": "Paperback",
+    "listed": "2026-11-28",
+    "cover": "philosophers-naturally-a-political-animal",
+    "collection": {
+      "slug": "lerins-america",
+      "no": 60,
+      "part": "philosophers"
+    },
+    "lead": [
+      "Aristotle’s Politics, printed whole in William Ellis’s translation of 1776, with six books of the Nicomachean Ethics and the Metaphysics on the desire to know and on God, the first mover."
+    ],
+    "description": [
+      "Aristotle of Stagira came to Athens at seventeen, studied for twenty years in Plato’s Academy, tutored the young Alexander of Macedon, and from 335 B.C. taught in his own school, the Lyceum, until the year before his death in 322. His lectures on how men should live and how cities should be governed became the Nicomachean Ethics and the Politics. In the Politics he wrote that “Man is naturally a political animal,” that the city was “first founded that we might live, but continued that we may live happily,” and that “it is more proper that Law should govern, than any one of the Citizens.” He compared the constitutions of the Greek cities, named the three right forms of government and the three corruptions of them, weighed the claims of the rich and the poor, commended a state mixed of both and resting on the middle sort of citizens, and wrote of revolutions, of the best state and of the education of the young. He also held that some men are slaves by nature.",
+      "The Politics is printed here whole, in the English of William Ellis, whose translation came out in London in 1776. John Adams owned that edition and wrote in its margins, and in his Defence of the Constitutions of Government he copied out its sentence that the men who hold power “should be appointed to be only guardians, and the servants of the Laws.” Jefferson named Aristotle among “the elementary books of public right” on which the Declaration rested, and Madison set Aristotle under Politics in the list of books he drew up for Congress in 1783. Before the Politics stand six books of the Nicomachean Ethics: on happiness, on virtue as a habit and a mean, on choice and responsibility, on justice and equity, on friendship and the forms of government, and on the life of reason, which ends by sending the reader on to the study of laws. The volume opens with the first chapters of the Metaphysics, “All men by nature desire to know,” and closes with its account of the eternal and unmoved first mover, whom Aristotle calls God.",
+      "The Ethics and the Metaphysics are given in the translations of W. D. Ross (1925 and 1928). Ellis’s spelling and capitals are kept, the long s modernized. The Politics is given whole, the six books of the Ethics each entire and the Metaphysics in chapters, the contents and a note on the text show what is left out, and the selection and order are the Editors’. The Editors of the Mere Catholicity Project add a new introduction on Aristotle, his school and his readers, a headnote to each piece, and notes that explain the terms a new reader meets, such as the mean, final cause, act and potency, and the polity, that show the shape of an argument where it turns, and that identify the people, cities, poets and constitutions Aristotle names. Where a passage was owned, quoted or disputed by the men who founded the American republic, a note says so from the record. The Greek words Ellis left in his text are translated in the notes, and the book ends with a glossary of terms and an index."
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Text (the selection and order are the Editors’)"
+        ]
+      },
+      {
+        "part": "The Good for Man",
+        "items": [
+          "Metaphysics, Book I, Chapters 1–2: All Men by Nature Desire to Know, Aristotle (c. 350–322 B.C.)",
+          "Nicomachean Ethics, Books I, II, III, V, VIII and X, Aristotle (c. 335–322 B.C.)"
+        ]
+      },
+      {
+        "part": "A Treatise on Government",
+        "items": [
+          "The Translator’s Preface, William Ellis (1776)",
+          "A Treatise on Government (the Politics), Books I–VIII, Aristotle (c. 335–322 B.C.)"
+        ]
+      },
+      {
+        "part": "The First Mover",
+        "items": [
+          "Metaphysics, Book XII, Chapters 6–10, Aristotle (c. 350–322 B.C.)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary",
+          "Index"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "the-reformed-catholic-reader-1",
     "title": "The Reformed Catholic Reader, Volume I",
     "subtitle": "Calvin on the Church, Baptism, and the Supper",
