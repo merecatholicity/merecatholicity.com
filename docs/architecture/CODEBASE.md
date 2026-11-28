@@ -60,7 +60,10 @@ names' characters (`content/fonts/`, committed; the build refuses a name the cut
 collection's part may carry its own `tagline` (one italic line under its head) and `about`
 (paragraphs, set as the collection's), and a title's `alsoIn` (`[{collection, part}]`) shelves it in
 other parts beside its own, once per part, counted once, with one page, cover and number
-(`src/types.ts`; the build refuses an `alsoIn` that names no such part). Shipped by
+(`src/types.ts`; the build refuses an `alsoIn` that names no such part). Every shelf head, part
+head and Contents group carries an id (`c-<slug>`, `<collection>-<part>`, `contents-<words>`) and
+a copy-link control (`src/anchors.ts`); a deep link to a part the lazy shelf has not drawn yet is
+drawn through by `app.ts` (`headIndex`) and lands below the sticky filter. Shipped by
 `.github/workflows/press.yml`.
 
 **`pagejs/` (2026-09-18)** is the third source tree beside `app/` and `client/`:

@@ -180,6 +180,15 @@ for (const route of routes) {
 }
 writeFileSync(join(DIST, "404.html"), document({ kind: "missing" }));
 
+// Every id on a page is its own: a shared link names a head by its id (views.ts collectionId,
+// partId, contentsIds), and two alike would land a reader on the wrong one in silence. A shelf is
+// checked drawn whole, as the reader who scrolls to its end has it.
+for (const route of routes) {
+  const ids = [...collectResultSync(render(page(route, cat, Infinity))).matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+  const twice = ids.filter((id, i) => ids.indexOf(id) !== i);
+  if (twice.length) throw new Error(`${pathOf(route)}: the id "${twice[0]}" stands twice`);
+}
+
 // A part's own line is one line and its words a list of paragraphs, where it has them (types.ts
 // Part). A title's `alsoIn` names a collection and a part of it that exist, and never the part it
 // already stands in: a name that missed would drop the book from that shelf in silence.

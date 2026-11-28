@@ -9,7 +9,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { nothing, type TemplateResult } from 'lit';
-import { bookCount, page, placesOf, shelfOrder } from '../../press/src/views.ts';
+import { bookCount, collectionId, contentsIds, headIndex, page, partId, placesOf, shelfOrder } from '../../press/src/views.ts';
 import type { Catalogue, Collection, Title } from '../../press/src/types.ts';
 
 const coll = (slug: string, parts: Collection['parts']): Collection =>
@@ -58,9 +58,65 @@ test('the shelf draws a part\'s line and words, and a book\'s number only on its
   assert.match(c, /3 titles<\/p>/);
   assert.equal(count(c, 'href="/titles/lodge-book/"'), 2);
   assert.equal(count(c, 'class="part-tag"'), 1);
-  assert.match(c, /<h4 class="part-head">South<\/h4><p class="part-tag">The other side<\/p><div class="part-about"><p>First words.<\/p><p>Second words.<\/p><\/div><ul class="shelf">/);
-  assert.match(c, /<h4 class="part-head">North<\/h4><ul class="shelf">/);
+  assert.match(c, /<h4 class="part-head" id=civil-south>South<\/h4><a class="anchor"[^]*?<\/a><\/div><p class="part-tag">The other side<\/p><div class="part-about"><p>First words.<\/p><p>Second words.<\/p><\/div><ul class="shelf">/);
+  assert.match(c, /<h4 class="part-head" id=civil-north>North<\/h4><a class="anchor"[^]*?<\/a><\/div><ul class="shelf">/);
   const o = draw(other);
   assert.doesNotMatch(o, /lodge-book\/"> ?<picture[^]*?<\/picture> ?<span class="card-no">/);
   assert.match(o, /href="\/titles\/o1\/"> ?<picture[^]*?<\/picture> ?<span class="card-no">No. 1<\/span>/);
+});
+
+/* Every subheading a link can be shared to (owner, 2026-11-28). What would break silently: a
+ * collection head's id changed (every link already shared to it lands nowhere), two heads under
+ * one id (a link lands on the wrong one), a head without its copy control, or a deep link to a
+ * part the lazy shelf has not reached yet that the client cannot find in the order. */
+const home = (shown = Infinity) => flat(page({ kind: 'home' }, cat, shown)).replace(/\s+/g, ' ');
+const ids = (h: string) => [...h.matchAll(/\sid="?([^"\s>]+)/g)].map(m => m[1]);
+
+test('a head\'s id: c-<slug> for a collection (as before), <collection word>-<part> for a part', () => {
+  assert.equal(collectionId(civil), 'c-lerins-civil');
+  assert.equal(partId(civil, 'south'), 'civil-south');
+  assert.equal(partId(cat.press.originals, 'x'), 'miscellaneous-x');
+  const h = home();
+  assert.deepEqual(ids(h).filter(i => /^(c-|civil-|other-)/.test(i)),
+    ['c-lerins-civil', 'civil-north', 'civil-south', 'civil-lodge', 'c-lerins-other', 'other-one', 'c-miscellaneous']);
+  assert.equal(new Set(ids(h)).size, ids(h).length);
+  // the same part's id on its shelf's own page, where no collection head is drawn
+  assert.deepEqual(ids(draw(civil)).filter(i => i.startsWith('civil-')), ['civil-north', 'civil-south', 'civil-lodge']);
+});
+
+test('every collection and part head carries a copy-link control to its own id', () => {
+  const h = home();
+  assert.equal(ids(h).filter(i => /^(c-|civil-|other-)/.test(i)).length, 7);
+  for (const id of ids(h).filter(i => /^(c-|civil-|other-)/.test(i))) {
+    const name = id === 'c-lerins-civil' ? 'lerins-civil Collection' : id === 'c-lerins-other' ? 'lerins-other Collection'
+      : id === 'c-miscellaneous' ? 'miscellaneous' : ({ 'civil-north': 'North', 'civil-south': 'South', 'civil-lodge': 'Lodge', 'other-one': 'One' })[id];
+    assert.ok(h.includes(`<a class="anchor" href="#${id}" aria-label="Copy link to ${name}">`), id);
+  }
+  assert.equal(count(h, 'class="anchor"'), 7);
+});
+
+test('a deep link finds where its head first stands in the lazy shelf\'s order', () => {
+  const homeRoute = { kind: 'home' as const };
+  const order = shelfOrder(homeRoute, cat);
+  assert.equal(headIndex(homeRoute, cat, 'civil-lodge'), order.findIndex(s => s.part === 'lodge'));
+  assert.equal(headIndex(homeRoute, cat, 'c-lerins-other'), order.findIndex(s => s.c === other));
+  assert.equal(headIndex(homeRoute, cat, 'c-miscellaneous'), order.findIndex(s => s.c === cat.press.originals));
+  // a collection's head is the home page's alone; a name nothing has, nowhere
+  assert.equal(headIndex({ kind: 'collection', collection: civil }, cat, 'c-lerins-civil'), -1);
+  assert.equal(headIndex({ kind: 'collection', collection: civil }, cat, 'civil-south'), 2);
+  assert.equal(headIndex(homeRoute, cat, 'books'), -1);
+  // drawn only up to the first card, the part's head is not there yet; drawn through it, it is
+  const at = headIndex(homeRoute, cat, 'civil-lodge');
+  assert.ok(!ids(home(at)).includes('civil-lodge'));
+  assert.ok(ids(home(at + 1)).includes('civil-lodge'));
+});
+
+test('a title\'s Contents groups: an id in words, a second of one name numbered, none unnamed', () => {
+  const t = { ...book('toc'), contents: [{ items: [] }, { part: 'Part One. Grant\u2019s Letters, 1862\u20131863', items: [] },
+    { part: 'Épilogue', items: [] }, { part: 'Épilogue', items: [] },
+    { part: 'Part Two. The Pulpit in the Secession Winter and the Reviews of the State of the Country', items: [] }] };
+  assert.deepEqual(contentsIds(t), [undefined, 'contents-part-one-grants-letters-1862-1863', 'contents-epilogue',
+    'contents-epilogue-2', 'contents-part-two-the-pulpit-in-the-secession-winter-and']);
+  const h = flat(page({ kind: 'title', title: t }, cat)).replace(/\s+/g, ' ');
+  assert.ok(h.includes('<h3 id=contents-epilogue-2>Épilogue</h3><a class="anchor" href="#contents-epilogue-2" aria-label="Copy link to Épilogue">'));
 });
