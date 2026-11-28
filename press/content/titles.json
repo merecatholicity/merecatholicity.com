@@ -7651,6 +7651,115 @@
     ]
   },
   {
+    "slug": "the-catholic-luther-reader-2",
+    "title": "The Catholic Luther Reader, Volume II",
+    "subtitle": "Augustine, the Augsburg Confession, and the Council of Trent",
+    "author": "Martin Luther and Philip Melanchthon",
+    "format": "Paperback",
+    "listed": "2026-11-28",
+    "cover": "the-catholic-luther-reader-2",
+    "collection": {
+      "slug": "lerins-reformation",
+      "no": 16,
+      "part": "companions"
+    },
+    "lead": [
+      "The Augsburg Confession with its Apology, Luther’s Catechisms and Smalcald Articles, and the decrees of the Council of Trent, each beside the passages of Augustine both sides cited, the second of three volumes of The Catholic Luther Reader: Sacramental Lutheranism, Luther, the Augsburg Confession, and Its Heirs."
+    ],
+    "description": [
+      "In 1545, the year before his death, Luther wrote that after he had come to a new understanding of the righteousness of God in Romans he read Augustine’s On the Spirit and the Letter and found that Augustine too took it as the righteousness by which God makes us righteous. The volume opens with that preface and with the chapters of On the Spirit and the Letter, On Grace and Free Will, On Marriage and Concupiscence and Against Two Letters of the Pelagians that the later documents quote. Then comes the first exchange, articles of Leo X’s bull Exsurge Domine (1520) and Luther’s answers to them in his Defense of All the Articles (1521).",
+      "At its centre is the Augsburg Confession, printed whole in the English of Charles Porterfield Krauth as Philip Schaff gave it in 1877, with the fuller words of the German in brackets and Schaff’s notes on the changes of 1540. Philip Melanchthon wrote it, Luther approved it from the Coburg, and it was read in German before Charles V at Augsburg on 25 June 1530. After it stand the Roman Confutation, read in the emperor’s name on 3 August, which approves the articles on baptism and on the use of the sacraments, finds no offence in the words of the article on the Lord’s Supper, contests those on justification and merit, and in its second part defends communion under one form, the Mass and confession, and Melanchthon’s Apology (1531) on original sin, justification, the Church, the sacraments, the saints, the Mass and the power of bishops. Luther’s own confessions follow, the Small Catechism whole, the Large Catechism on baptism and on the Sacrament of the Altar, his commentary on Galatians 2:16, the Wittenberg Concord of 1536, the Smalcald Articles he wrote in 1537 for a council of the Church, and his account of the marks of the Church in On the Councils and the Church (1539).",
+      "The last parts print the article on justification agreed by the collocutors of both parties at Regensburg in 1541, with Calvin’s report of it to Farel, and the decrees of the Council of Trent on original sin, on justification, on the sacraments and baptism, on the Eucharist, on penance, on communion under both kinds and on the sacrifice of the Mass, with their canons, in J. Waterworth’s English of 1848. No. 16 of Lérins Reformation sets the Confutation in Henry Eyster Jacobs’s English of 1883, the Apology, the Catechisms and the Smalcald Articles in the Concordia Triglotta of 1921, Galatians in the English of 1575 as Erasmus Middleton revised it, On the Councils and the Church in the Philadelphia edition (1931), and Augustine in the Nicene and Post-Nicene Fathers. The Editors of the Mere Catholicity Project translate the preface of 1545, the bull and the Regensburg article afresh, and add a new introduction and explanatory notes on the passages of Augustine each party cites and on the history of the condemnations to the present day."
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Text"
+        ]
+      },
+      {
+        "part": "Part One. The Book Both Sides Read",
+        "items": [
+          "Preface to the First Volume of His Latin Works, by Martin Luther (1545)",
+          "On the Spirit and the Letter, selections, by Augustine (412)",
+          "On Grace and Free Will, Chapters 13 to 21, by Augustine (426)",
+          "On Marriage and Concupiscence, Book I, Chapters 25 to 29, by Augustine (419)",
+          "Against Two Letters of the Pelagians, selections, by Augustine (420)"
+        ]
+      },
+      {
+        "part": "Part Two. The Bull and the Answer, 1520–1521",
+        "items": [
+          "Exsurge Domine, the Bull of Leo X, selected articles (1520)",
+          "An Argument in Defense of All the Articles Condemned in the Roman Bull: Articles 1, 2, 31 and 36, by Martin Luther (1521)"
+        ]
+      },
+      {
+        "part": "Part Three. The Confession at Augsburg, 1530",
+        "items": [
+          "Luther to the Elector John of Saxony, from the Coburg (1530)",
+          "The Augsburg Confession (1530)",
+          "The Roman Confutation, Part I (1530)",
+          "The Roman Confutation, Part II: On Communion under One Form, the Mass and Confession, with the Conclusion (1530)"
+        ]
+      },
+      {
+        "part": "Part Four. The Apology, 1531",
+        "items": [
+          "The Apology of the Augsburg Confession: the Preface (1531)",
+          "Of Original Sin, Article II, paragraphs 35 to 45",
+          "Of Justification, Article IV, the first part",
+          "Of Reward and Merit, from Article IV",
+          "Of the Church, Articles VII and VIII",
+          "Of Baptism and of the Holy Supper, Articles IX and X",
+          "Of the Number and Use of the Sacraments, and of Ecclesiastical Order, Articles XIII and XIV",
+          "Of the Invocation of Saints, Article XXI",
+          "Of the Mass, Article XXIV",
+          "Of Ecclesiastical Power, Article XXVIII"
+        ]
+      },
+      {
+        "part": "Part Five. The Catechisms, Galatians, Smalcald and the Councils, 1529–1539",
+        "items": [
+          "The Small Catechism (1529)",
+          "The Large Catechism: Of Holy Baptism and Of the Sacrament of the Altar (1529)",
+          "Commentary on Galatians: the Argument, and on Galatians 2:16 (1535)",
+          "The Wittenberg Concord (1536)",
+          "The Smalcald Articles, selections (1537)",
+          "On the Councils and the Church: the Marks of the Holy Christian People (1539)"
+        ]
+      },
+      {
+        "part": "Part Six. Regensburg, 1541",
+        "items": [
+          "The Book of Regensburg, Article 5: Of the Justification of Man (1541)",
+          "John Calvin to Farel, from Ratisbon (1541)"
+        ]
+      },
+      {
+        "part": "Part Seven. The Council of Trent, 1546–1562",
+        "items": [
+          "Session V: Decree concerning Original Sin (1546)",
+          "Session VI: Decree on Justification, with Its Canons (1547)",
+          "Session VII: On the Sacraments, Baptism and Confirmation (1547)",
+          "Session XIII: Decree concerning the Most Holy Sacrament of the Eucharist (1551)",
+          "Session XIV: On the Sacrament of Penance, selections, with the Canons on Penance (1551)",
+          "Session XXI: On Communion under Both Species (1562)",
+          "Session XXII: On the Sacrifice of the Mass, with Its Canons (1562)"
+        ]
+      },
+      {
+        "items": [
+          "Chronology, 1483–2016",
+          "Glossary",
+          "Index of Scripture",
+          "Index of the Fathers"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "the-anglo-catholic-reader-1",
     "title": "The Anglo-Catholic Reader, Volume I",
     "subtitle": "Bede, Cranmer, and the Prayer Book of 1549, with the Elizabethan Settlement",
