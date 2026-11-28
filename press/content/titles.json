@@ -6558,6 +6558,69 @@
     ]
   },
   {
+    "slug": "philosophers-an-appeal-to-heaven",
+    "title": "An Appeal to Heaven",
+    "subtitle": "Volume 14: A Reader from Locke and Sidney, 1683–1825",
+    "author": "John Locke and Algernon Sidney",
+    "format": "Paperback",
+    "listed": "2026-11-28",
+    "cover": "philosophers-an-appeal-to-heaven",
+    "collection": {
+      "slug": "lerins-america",
+      "no": 71,
+      "part": "philosophers"
+    },
+    "lead": [
+      "John Locke’s Second Treatise of Government whole, with his Letter Concerning Toleration, and Algernon Sidney’s Discourses Concerning Government in selection, the two books Jefferson’s university named in 1825 as the doctrines of liberty generally approved in America."
+    ],
+    "description": [
+      "In 1825 Thomas Jefferson wrote that the Declaration of Independence drew its authority from “the harmonizing sentiments of the day,” whether expressed in conversation, in letters, in printed essays, or “in the elementary books of public right, as Aristotle, Cicero, Locke, Sidney, &c.” In the same year the Board of Visitors of his university named two books as the doctrines of liberty “generally approved by our fellow citizens”: Locke’s essay on civil government and Sidney’s Discourses on government. This volume opens with those two statements and then prints from both books. John Locke’s Second Treatise is printed whole, from the state of nature and the law of nature through slavery, property, the beginning of political societies, the legislative, prerogative, conquest and tyranny, to the dissolution of government, where a people wronged with no judge on earth is left to “an appeal to heaven.” With it come Locke’s Preface, the opening chapter of the First Treatise against Sir Robert Filmer, and A Letter Concerning Toleration with its translator’s preface.",
+      "Algernon Sidney answered the same Filmer in his Discourses Concerning Government, written in the same years as Locke’s treatises and printed fifteen years after Sidney’s death. The first of its three chapters is printed whole. From the second and third come the sections on liberty and virtue, man’s love of liberty tempered by reason, the mixed constitution, the laws that measure the magistrate’s power, Saint Paul’s words on the higher powers, Magna Charta, the liberty of a people as “the gift of God and nature,” and the right of a nation to judge the ruler it made. Locke argues from the law of nature and Scripture. Sidney argues from Scripture and from the history of the Hebrews, Greeks, Romans and English. Pages of Sidney’s unfinished manuscript were read against him at his trial for treason in 1683, and the last pages give the paper he handed to the sheriffs on the scaffold at Tower Hill.",
+      "Locke is printed from the London edition of 1764, which carries his last corrections, and the Letter in William Popple’s translation as printed in London in 1765. Sidney is printed from the London printing of 1763, the edition Jefferson kept in his own library, and his scaffold paper as that edition prints it. Jefferson’s letter and the Board’s resolution of 1825 are given as his collected writings print them. Every piece has a headnote saying who wrote it, when, and what it answers. The notes explain people, places, words and events, translate Sidney’s Latin, open the histories he draws on, and show where the founders read and quoted these pages. Each selection is marked where it is cut, and every omission is named. An introduction, a glossary of names and terms, an index of Scripture and a general index follow the texts. The spelling and capitals of the old editions are kept, the long s modernized."
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Text (the selection and order are the Editors’)"
+        ]
+      },
+      {
+        "part": "Prologue: The Founders’ Charge",
+        "items": [
+          "To Henry Lee, Thomas Jefferson (1825)",
+          "Resolution of the Board of Visitors of the University of Virginia (1825)"
+        ]
+      },
+      {
+        "part": "Part One: John Locke",
+        "items": [
+          "The Preface to the Two Treatises of Government, John Locke (1689)",
+          "The First Treatise of Government, Chapter I: The Introduction, John Locke (1689)",
+          "The Second Treatise of Government: An Essay Concerning the True Original, Extent, and End of Civil Government, John Locke (1689)",
+          "To the Reader, William Popple (1689)",
+          "A Letter Concerning Toleration, John Locke (1689)"
+        ]
+      },
+      {
+        "part": "Part Two: Algernon Sidney",
+        "items": [
+          "Discourses Concerning Government, Chapter I, Sections 1-20, Algernon Sidney (1698)",
+          "Discourses Concerning Government, Chapter II, Sections 1, 3, 7, 10, 11, 16, 20, 31 and 32, Algernon Sidney (1698)",
+          "Discourses Concerning Government, Chapter III, Sections 10, 11, 13, 20, 27, 31, 33, 36, 41 and 46, Algernon Sidney (1698)",
+          "The Very Copy of a Paper Delivered to the Sheriffs, Algernon Sidney (1683)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary",
+          "Index of Scripture",
+          "Index"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "the-reformed-catholic-reader-1",
     "title": "The Reformed Catholic Reader, Volume I",
     "subtitle": "Calvin on the Church, Baptism, and the Supper",
