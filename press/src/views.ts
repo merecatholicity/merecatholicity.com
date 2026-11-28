@@ -673,6 +673,14 @@ const partWords = (p: Part | undefined) => p?.about?.length ? html`<aside class=
   aria-label="About ${p.name}"><p class="part-words-name">${p.name}</p>${
   p.about.map(x => html`<p>${x}</p>`)}</aside>` : nothing;
 
+/** The shelf link lands on the book's own part (owner, 2026-11-28: from a Civil War Reader
+ *  Companion, back to /collections/america/#america-civil-war-companions), the part's head id. */
+const backTo = (t: Title, shelf: Collection, cat: Catalogue) => {
+  const path = pathOf({ kind: "collection", collection: shelf });
+  const p = collectionOf(t, cat) === shelf ? partOf(t, cat) : undefined;
+  return p ? `${path}#${partId(shelf, p.slug)}` : path;
+};
+
 function titlePage(t: Title, cat: Catalogue): TemplateResult {
   const c = collectionOf(t, cat);
   // Two ways back, stacked: to the whole catalogue, and to the shelf this book stands on.
@@ -681,7 +689,7 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
   return html`
     <nav class="back" aria-label="Back">
       <a href="/#books">Back to All Books</a>
-      <a href=${pathOf({ kind: "collection", collection: shelf })}>Back to ${shelfName(shelf, cat)}</a>
+      <a href=${backTo(t, shelf, cat)}>Back to ${shelfName(shelf, cat)}</a>
     </nav>
     <article class="book">
       <div class="book-cover">${cover(t, "(max-width: 720px) 70vw, 340px", true)}${t.coverCredit ? html`

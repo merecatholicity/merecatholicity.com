@@ -134,3 +134,15 @@ test('a title page of a part with words draws them under its cover, with the par
   // a part without words, and a book shelved in the worded part only by alsoIn, draw none
   for (const slug of ['n1', 'lodge-book', 'o1', 'orig']) assert.ok(!titleOf(slug).includes('part-words'), slug);
 });
+
+/* The shelf link on a title page lands on the book's own part (owner, 2026-11-28: from a Civil
+ * War Reader Companion, back to /collections/america/#america-civil-war-companions). What would
+ * break silently: the link to the shelf's top, or to a part id no head carries. */
+test('a title page\'s shelf link names its own part\'s head id; a book with no collection the bare shelf', () => {
+  const titleOf = (slug: string) => flat(page({ kind: 'title', title: cat.titles.find(t => t.slug === slug)! }, cat)).replace(/\s+/g, ' ');
+  assert.match(titleOf('s1'), /<nav class="back"[^]*?href=\/collections\/civil\/#civil-south>Back to/);
+  assert.match(titleOf('lodge-book'), /href=\/collections\/civil\/#civil-lodge>Back to/);
+  assert.match(titleOf('o1'), /href=\/collections\/other\/#other-one>Back to/);
+  assert.doesNotMatch(titleOf('orig').split('</nav>')[1], /#[\w-]+>Back to/);
+  assert.ok(ids(draw(civil)).includes('civil-south'));
+});
