@@ -49,9 +49,10 @@ cover:
 
 placeholders: node_modules/.package-lock.json
 	node scripts/placeholders.ts
-	@for p in content/covers/soon-*.png content/covers/bible-*.png content/covers/catechism-*.png; do \
-	  [ -e "$$p" ] || continue; \
-	  $(MAKE) -s cover SRC="$$p" NAME="$$(basename "$$p" .png)" && rm "$$p"; \
+	@for p in content/covers/*.png; do \
+	  [ -e "$$p" ] || continue; n="$$(basename "$$p" .png)"; \
+	  $(MAKE) -s cover SRC="$$p" NAME="$$n" && rm "$$p"; \
+	  case "$$n" in soon-*) ;; *) rm -f "content/covers/$$n-wash.webp" ;; esac; \
 	done
 
 # The owner's logo (content/brand/lerins-press-logo.jpg) is the source of every brand image.
