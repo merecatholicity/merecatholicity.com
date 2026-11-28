@@ -6255,6 +6255,76 @@
     ]
   },
   {
+    "slug": "philosophers-truly-men",
+    "title": "Truly Men",
+    "subtitle": "Volume 10: A Reader from Vitoria, Las Casas, Sepúlveda and Acosta, 1511–1590",
+    "author": "Vitoria, Las Casas, Sepúlveda and Acosta",
+    "format": "Paperback",
+    "listed": "2026-11-28",
+    "cover": "philosophers-truly-men",
+    "collection": {
+      "slug": "lerins-america",
+      "no": 67,
+      "part": "philosophers"
+    },
+    "lead": [
+      "The Spanish debate over the nature and rights of the Indians of the New World, from the Dominican sermons of 1511 and Paul III’s Sublimis Deus to Francisco de Vitoria’s lectures On the Indians and On the Law of War, the New Laws of 1542, Bartolomé de las Casas’s Brief Relation of the Destruction of the Indies, Juan Ginés de Sepúlveda’s Democrates Alter and his Apology, the controversy at Valladolid and José de Acosta’s Natural and Moral History."
+    ],
+    "description": [
+      "On a Sunday in Advent of 1511 a Dominican friar, Antonio de Montesinos, preached to the Spanish settlers of Hispaniola and asked them whether the Indians who worked their mines and fields were not men, with rational souls. The question went to the King, to the Pope and to the universities. In 1537 Pope Paul III declared in the bull Sublimis Deus that the Indians were truly men, and were not to be deprived of their liberty or their goods. At Salamanca, Francisco de Vitoria, who held the chief (prime) chair of theology, asked in his lectures by what right the Spaniards held the Indies at all, and answered from the law of nature and of nations. In 1542 the Emperor Charles V signed the New Laws, and Bartolomé de las Casas finished his Brief Relation of the Destruction of the Indies. In 1550 and 1551 Las Casas and the royal chronicler Juan Ginés de Sepúlveda argued the matter before a council of theologians and jurists at Valladolid. Could Aristotle’s slave by nature be found in the New World, and could its peoples be brought under Spanish rule by war?",
+      "Each side speaks for itself. Vitoria lectures in the form of the schools, objection and answer, on whether the Indians were true owners before the Spaniards came, on the unjust and the just titles of conquest, and on the law of war. Las Casas, forty years after he first sailed to the Indies, writes as a witness, island by island and province by province. Sepúlveda, who had translated Aristotle’s Politics into Latin, sets out in a dialogue the four causes for which he held the war just, and answers his critics in the Apology he had printed at Rome in 1550. The Valladolid controversy follows as it was printed at Seville in 1552, with Domingo de Soto’s summary of both cases, Sepúlveda’s twelve objections and Las Casas’s twelve replies, and with Las Casas’s Thirty Propositions on the title of the Kings of Castile. José de Acosta, a Jesuit who had lived among the peoples of Peru and Mexico, closes the volume in 1590 with his chapters on how the first men came to the Indies, on the Indians’ knowledge of a Maker of all things, on their sacrifices of men and how they grew weary of them, and against the opinion that they lacked judgement.",
+      "Vitoria is given in the translation John Pawley Bate made in 1917 for the Carnegie Institution’s series, The Classics of International Law, the Brief Relation and Sublimis Deus in Francis Augustus MacNutt’s translations of 1909 and Acosta in Edward Grimston’s English of 1604, its spelling kept. Montesinos’s sermons from Las Casas’s History of the Indies, Sepúlveda’s Democrates Alter and his Apology, the Valladolid controversy and the Thirty Propositions are translated for this edition by the Editors of the Mere Catholicity Project from the Latin and the Spanish, the last two from the Seville prints of 1552. Each piece is printed whole where it is short and in whole chapters where it is long. The Editors add an introduction, a headnote to each piece and notes on the people, places, terms of law and theology and the arguments of the schools, with a glossary and an index. The selection and its order are the Editors’."
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Text (the selection and order are the Editors’)"
+        ]
+      },
+      {
+        "part": "Part One: The Question Raised",
+        "items": [
+          "The Sermons of Antonio de Montesinos (1511), from the History of the Indies, Book III, Chapters 3-5, Bartolomé de las Casas (written c. 1527-1561), translated by the Editors",
+          "Sublimis Deus, Pope Paul III (1537)",
+          "On the Indians Lately Discovered, Francisco de Vitoria (date pending: 1532 in the 1917 edition, 1539 as now dated) [verify]",
+          "On the Indians, or On the Law of War, Francisco de Vitoria (date pending, as above) [verify]"
+        ]
+      },
+      {
+        "part": "Part Two: The New Laws and the Brief Relation, 1542-1543",
+        "items": [
+          "The New Laws of the Indies, the Emperor Charles V (1542-1543) [provisional: the 1893 English not yet read]",
+          "A Brief Relation of the Destruction of the Indies, Bartolomé de las Casas (1542)"
+        ]
+      },
+      {
+        "part": "Part Three: The Controversy at Valladolid, 1544-1552",
+        "items": [
+          "Democrates Alter, or On the Just Causes of War against the Indians, Juan Ginés de Sepúlveda (1544), translated by the Editors",
+          "An Apology for the Book on the Just Causes of War, Juan Ginés de Sepúlveda (1550), translated by the Editors",
+          "A Dispute or Controversy between Bartolomé de las Casas and Juan Ginés de Sepúlveda, with Domingo de Soto’s Summary (1550-1552), translated by the Editors",
+          "Thirty Propositions, Bartolomé de las Casas (1552), translated by the Editors"
+        ]
+      },
+      {
+        "part": "Part Four: Acosta’s Natural and Moral History, 1590",
+        "items": [
+          "The Natural and Moral History of the Indies, Book I, Chapters 16-25: How the First Men Came to the Indies, José de Acosta (1590)",
+          "The Natural and Moral History of the Indies, Book V, Chapters 1-3: Of the Knowledge of God among the Indians, José de Acosta (1590)",
+          "The Natural and Moral History of the Indies, Book V, Chapters 19-22: Of the Sacrifices of Men, José de Acosta (1590)",
+          "The Natural and Moral History of the Indies, Book VI, Chapter 1: That They Err Who Hold the Indians to Want Judgement, José de Acosta (1590)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary",
+          "Index"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "the-reformed-catholic-reader-1",
     "title": "The Reformed Catholic Reader, Volume I",
     "subtitle": "Calvin on the Church, Baptism, and the Supper",
