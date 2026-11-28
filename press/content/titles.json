@@ -5592,6 +5592,72 @@
     ]
   },
   {
+    "slug": "philosophers-a-pattern-laid-up-in-heaven",
+    "title": "A Pattern Laid Up in Heaven",
+    "subtitle": "Volume 2: A Reader from Plato, c. 399–360 B.C.",
+    "author": "Plato",
+    "format": "Paperback",
+    "listed": "2026-11-28",
+    "cover": "philosophers-a-pattern-laid-up-in-heaven",
+    "collection": {
+      "slug": "lerins-america",
+      "no": 59,
+      "part": "philosophers"
+    },
+    "lead": [
+      "Plato’s dialogues of the trial and death of Socrates, the Apology, the Crito and the Phaedo, printed whole, with eight books of the Republic whole and parts of the third and tenth, the opening and close of the Timaeus, and the Critias."
+    ],
+    "description": [
+      "In 399 B.C. a jury of Athenian citizens tried Socrates on a charge of impiety and of corrupting the young, and condemned him to death. His pupil Plato was in the court. In the Apology, Socrates answers his accusers and tells the jury, “I shall obey God rather than you,” and that “the unexamined life is not worth living.” In the Crito, an old friend comes to the prison at dawn with a way of escape, and Socrates refuses it, letting the Laws of Athens speak for themselves. In the Phaedo, on his last day, he talks with his friends of the soul, held in the body as behind the bars of a prison, and of the hope of a life to come, and then he drinks the poison. The Republic follows, Plato’s longest dialogue after the Laws: what justice is, the State that Socrates and his companions imagine in order to find it, the philosopher who must rule, the prisoners of the cave, the fall of a free people into tyranny, and the tale of Er.",
+      "Plato wrote in dialogue, and Socrates speaks on nearly every page of the trial dialogues and the Republic, questioning old men and young, a famous sophist and Plato’s own brothers, Glaucon and Adeimantus. The founders of the American republic knew these books. John Adams named Plato among the authors of what he called revolution principles in 1775, and in his Defence of the Constitutions (1787) he set out the Republic’s account of how one form of government passes into the next. A committee of Congress on which James Madison sat placed “Plato’s Republic” first among the books on politics it proposed for Congress in 1783, Jefferson’s library held Plato in Greek and Latin and the Republic in English, and the Federalist judged a nation of philosophers “as little to be expected as the philosophical race of kings wished for by Plato.” Last come the Timaeus, Plato’s account of the making of the world by its “father and maker,” which early Christian writers set beside the book of Genesis, and the Critias, which Plato never finished.",
+      "This edition prints the Apology, the Crito, the Phaedo and the Critias whole. From the Republic it prints Books I and II and Books IV to IX whole, Book III in two parts, its opening on the tales of gods and heroes and its close from the doctors and judges, and Book X from the rewards of justice to its end. From the Timaeus it prints the opening conversation, the making of the world and of man, and the closing pages, from the disorders of the soul to the end. A line in the text marks each place where matter is left out, and the selection and its order are the Editors’. The text is Benjamin Jowett’s translation, from the third edition of his Dialogues of Plato (Oxford, 1892), with the numbers by which Plato is cited. The Editors of the Mere Catholicity Project add an introduction on Socrates, Plato and their Athens, a headnote to each dialogue, and notes on the people, places, gods, words and arguments the reader meets. Where a founder left his reading of a passage, the note gives it. A glossary of names and terms and an index follow the dialogues."
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Text (the selection and order are the Editors’)"
+        ]
+      },
+      {
+        "part": "Part One: The Trial and Death of Socrates",
+        "items": [
+          "The Apology of Socrates, Plato (c. 399-390 B.C.)",
+          "Crito, Plato (c. 399-390 B.C.)",
+          "Phaedo, Plato (c. 385 B.C.)"
+        ]
+      },
+      {
+        "part": "Part Two: The Republic",
+        "items": [
+          "The Republic, Book I, Plato (c. 375 B.C.)",
+          "The Republic, Book II, Plato (c. 375 B.C.)",
+          "The Republic, Book III, 386a-392c and 405a-417b, Plato (c. 375 B.C.)",
+          "The Republic, Book IV, Plato (c. 375 B.C.)",
+          "The Republic, Book V, Plato (c. 375 B.C.)",
+          "The Republic, Book VI, Plato (c. 375 B.C.)",
+          "The Republic, Book VII, Plato (c. 375 B.C.)",
+          "The Republic, Book VIII, Plato (c. 375 B.C.)",
+          "The Republic, Book IX, Plato (c. 375 B.C.)",
+          "The Republic, Book X, 608c-621d, Plato (c. 375 B.C.)"
+        ]
+      },
+      {
+        "part": "Part Three: The Timaeus and the Critias",
+        "items": [
+          "Timaeus, 17a-47e and 86b-92c, Plato (c. 360 B.C.)",
+          "Critias, Plato (c. 360 B.C.)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary",
+          "Index"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "the-reformed-catholic-reader-1",
     "title": "The Reformed Catholic Reader, Volume I",
     "subtitle": "Calvin on the Church, Baptism, and the Supper",
