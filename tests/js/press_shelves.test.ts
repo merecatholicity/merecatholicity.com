@@ -3,8 +3,10 @@
  *
  * What would break silently: a book shelved in two parts drawn twice in one of them, or counted
  * twice in its collection's "N titles"; a book drawn on another collection's shelf carrying a
- * number that is not that collection's; a part's words dropped from its head, or a part without
- * them growing an empty line. Runs press/src/views.ts on a made-up catalogue, its templates
+ * number that is not that collection's; a part's line dropped from its head, or a part without
+ * one growing an empty line; a part's words (`about`) drawn on a shelf again (owner, 2026-11-28:
+ * they stand on its titles' pages, under the cover), or missing from those pages, or drawn on a
+ * page of a title in another part. Runs press/src/views.ts on a made-up catalogue, its templates
  * flattened to markup (no DOM here: attribute values land beside their names, text exactly). */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -53,12 +55,15 @@ const flat = (v: unknown): string => v === nothing || v == null || v === false ?
 const draw = (collection: Collection) => flat(page({ kind: 'collection', collection }, cat)).replace(/\s+/g, ' ');
 const count = (h: string, s: string) => h.split(s).length - 1;
 
-test('the shelf draws a part\'s line and words, and a book\'s number only on its own collection', () => {
+test('the shelf draws a part\'s line but never its words, and a book\'s number only on its own collection', () => {
   const c = draw(civil);
   assert.match(c, /3 titles<\/p>/);
   assert.equal(count(c, 'href="/titles/lodge-book/"'), 2);
   assert.equal(count(c, 'class="part-tag"'), 1);
-  assert.match(c, /<h4 class="part-head" id=civil-south>South<\/h4><a class="anchor"[^]*?<\/a><\/div><p class="part-tag">The other side<\/p><div class="part-about"><p>First words.<\/p><p>Second words.<\/p><\/div><ul class="shelf">/);
+  assert.match(c, /<h4 class="part-head" id=civil-south>South<\/h4><a class="anchor"[^]*?<\/a><\/div><p class="part-tag">The other side<\/p><ul class="shelf">/);
+  for (const h of [c, home()]) {
+    assert.ok(!h.includes('First words.') && !h.includes('part-words') && !h.includes('part-about'));
+  }
   assert.match(c, /<h4 class="part-head" id=civil-north>North<\/h4><a class="anchor"[^]*?<\/a><\/div><ul class="shelf">/);
   const o = draw(other);
   assert.doesNotMatch(o, /lodge-book\/"> ?<picture[^]*?<\/picture> ?<span class="card-no">/);
@@ -119,4 +124,13 @@ test('a title\'s Contents groups: an id in words, a second of one name numbered,
     'contents-epilogue-2', 'contents-part-two-the-pulpit-in-the-secession-winter-and']);
   const h = flat(page({ kind: 'title', title: t }, cat)).replace(/\s+/g, ' ');
   assert.ok(h.includes('<h3 id=contents-epilogue-2>Épilogue</h3><a class="anchor" href="#contents-epilogue-2" aria-label="Copy link to Épilogue">'));
+});
+
+test('a title page of a part with words draws them under its cover, with the part\'s name; others none', () => {
+  const titleOf = (slug: string) => flat(page({ kind: 'title', title: cat.titles.find(t => t.slug === slug)! }, cat)).replace(/\s+/g, ' ');
+  const s = titleOf('s1');
+  assert.match(s, /<div class="book-cover"> ?<picture class="cover">[^]*?<\/picture> ?<aside class="part-words" aria-label="About South"> ?<p class="part-words-name">South<\/p><p>First words.<\/p><p>Second words.<\/p><\/aside><\/div> ?<div class="book-text">/);
+  assert.equal(count(s, 'First words.'), 1);
+  // a part without words, and a book shelved in the worded part only by alsoIn, draw none
+  for (const slug of ['n1', 'lodge-book', 'o1', 'orig']) assert.ok(!titleOf(slug).includes('part-words'), slug);
 });

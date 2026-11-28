@@ -189,9 +189,10 @@ for (const route of routes) {
   if (twice.length) throw new Error(`${pathOf(route)}: the id "${twice[0]}" stands twice`);
 }
 
-// A part's own line is one line and its words a list of paragraphs, where it has them (types.ts
-// Part). A title's `alsoIn` names a collection and a part of it that exist, and never the part it
-// already stands in: a name that missed would drop the book from that shelf in silence.
+// A part's own line is one line (its shelf head's) and its words a list of paragraphs (its
+// titles' pages, under the cover), where it has them (types.ts Part). A title's `alsoIn` names a
+// collection and a part of it that exist, and never the part it already stands in: a name that
+// missed would drop the book from that shelf in silence.
 for (const c of press.collections)
   for (const p of c.parts) {
     if (p.tagline !== undefined && (typeof p.tagline !== "string" || !p.tagline || p.tagline.includes("\n")))
