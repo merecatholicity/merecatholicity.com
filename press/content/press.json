@@ -510,7 +510,7 @@
       "tagline": "From Jamestown to the Moon, in their own words",
       "accent": "#2b3f63",
       "about": [
-        "The founding families' own histories of Virginia, Plymouth and the Massachusetts Bay, the revival preached by Jonathan Edwards and George Whitefield, the Revolution as Patriot and Loyalist argued it in matched volumes, the republic argued into being by Paine, Jefferson, Adams, Madison, Hamilton and their opponents and ratified by the states, the frontier from Lewis and Clark to the Plains, the Second Great Awakening and the men who weighed it, the war that tested the republic, told by the Union and the Confederacy in two matched series, and the westward course of the American people from the blessing of Japheth to the stars.",
+        "The founding families' own histories of Virginia, Plymouth and the Massachusetts Bay, the revival preached by Jonathan Edwards and George Whitefield, the Revolution as Patriot and Loyalist argued it in matched volumes, the republic argued into being by Paine, Jefferson, Adams, Madison, Hamilton and their opponents and ratified by the states, the frontier from Lewis and Clark to the Plains, the Second Great Awakening and the men who weighed it, the war that tested the republic, told by the Union and the Confederacy in two matched series, the westward course of the American people from the blessing of Japheth to the stars, Tocqueville's journey and the book he made of it, and last the books the founders read, from Athens to the lodge.",
         "Lérins America prints them whole."
       ],
       "parts": [
@@ -557,6 +557,15 @@
         {
           "slug": "destiny",
           "name": "Manifest Destiny in Their Own Words"
+        },
+        {
+          "slug": "philosophers",
+          "name": "Philosophers of Freedom",
+          "tagline": "The Principles of Nature and Eternal Reason",
+          "about": [
+            "In 1775 John Adams called the revolution's principles \"the principles of Aristotle and Plato, of Livy and Cicero, and Sydney, Harrington, and Lock\", and Jefferson named such authors \"the elementary books of public right\". Here are those books and the ones their authors stood on: free Athens in Herodotus and Thucydides, Plato and Aristotle, the Scriptures, the Stoics and the Fathers on bondage and liberty, Polybius, Cicero and Plutarch on the Roman republic, Aquinas and Hooker on law, the kingdom of God sought on earth, from Daniel to Edwards, the Spanish debate over the Indies, the English charters from Magna Carta to the Bill of Rights, the resistance writers, More and Harrington, Locke and Sidney, Grotius and Vattel, Montesquieu and Blackstone, and last the lodge and the sworn orders of the republic.",
+            "Each volume is a reader. The selections are cut at the authors' own divisions, each omission marked, in the best English of 1930 or earlier, the founders' own translations where they are also the best, and a few texts in a new translation by the Editors where no English exists. The introductions, headnotes and notes explain the hard philosophy, give each author in his own frame and show where the founders owned, quoted or argued with a page, with a glossary and an index."
+          ]
         }
       ]
     },
