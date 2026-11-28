@@ -6400,6 +6400,83 @@
     ]
   },
   {
+    "slug": "philosophers-rebellion-to-tyrants-is-obedience-to-god",
+    "title": "Rebellion to Tyrants Is Obedience to God",
+    "subtitle": "Volume 12: A Reader from the Resistance Writers, Protestant and Catholic, with Filmer, 1556–1776",
+    "author": "Ponet, Buchanan, Milton and Filmer",
+    "format": "Paperback",
+    "listed": "2026-11-28",
+    "cover": "philosophers-rebellion-to-tyrants-is-obedience-to-god",
+    "collection": {
+      "slug": "lerins-america",
+      "no": 69,
+      "part": "philosophers"
+    },
+    "lead": [
+      "The writers who asked when a people may resist its king, from John Ponet’s Short Treatise of Politic Power and Calvin’s lesser magistrates through the Vindiciae contra Tyrannos, Buchanan, Mariana, Rutherford’s Lex, Rex and Milton’s Tenure of Kings and Magistrates, with Filmer’s Patriarcha in answer and the motto proposed for the Great Seal in 1776."
+    ],
+    "description": [
+      "In August 1776 a committee of the Continental Congress proposed a Great Seal showing Moses on the shore of the Red Sea and Pharaoh overwhelmed in the waters, with the motto “Rebellion to Tyrants is Obedience to God.” This volume gathers the older books that asked when a people may resist its king. John Ponet, an English bishop in exile, asks in 1556 whether it is lawful to depose an evil governor. Calvin closes his Institutes with the duty of subjects and the office of the magistrates set to curb kings. The Huguenot Vindiciae contra Tyrannos argues that kings are made by the people under a covenant, and George Buchanan’s dialogue sets out the due privilege of government in the kingdom of Scotland. Samuel Rutherford’s Lex, Rex and John Milton’s Tenure of Kings and Magistrates carry the argument into the English Civil War. Sir Robert Filmer’s Patriarcha, printed in 1680, answers the doctrine of the people’s natural liberty from the power of the fathers, beginning with Adam. The committee’s report on the seal comes last.",
+      "The writers are Protestant and Catholic, and they did not agree with one another. Beside the Reformed authors stand two Jesuits: Robert Persons, writing as R. Doleman, on the kings whom their commonwealths have chastised, and Juan de Mariana on whether a tyrant may be put down, given here in English from the edition John Adams owned. Mariana opens his chapter on the killing of Henry III of France in 1589. Rutherford answers a royalist bishop, John Maxwell, point by point, and Milton begins with the men who are slaves within doors and so cannot love freedom heartily. Filmer names Persons, Buchanan, Bellarmine and Calvin as the men he answers. The founders knew these books. Adams wrote that Ponet’s treatise “contains all the essential principles of liberty, which were afterwards dilated on by Sidney and Locke.” Jefferson owned the Vindiciae, Buchanan’s dialogue, Milton’s prose works and Filmer’s Patriarcha.",
+      "Ponet’s treatise is given from its printing of 1556. The English Vindiciae and Buchanan’s dialogue, the dialogue in the translation signed Philalethes, follow the London edition of 1689 that printed them together. Lex, Rex follows the Edinburgh edition of 1843, Milton’s Tenure carries the testimonies he added in 1650, and Filmer’s Patriarcha is printed from the London edition of 1680. Calvin is given in Henry Beveridge’s translation, and Mariana is translated by the Editors from the Latin of 1611. Some pieces are printed whole, others in whole chapters, questions and sections. An introduction sets out the authors, the occasions that drew them to write and the reception of their books, and a headnote opens each piece. The notes explain people, places, events, Scripture references and words whose sense has shifted, and show where a passage takes up a thread of the series, from the ephors of Sparta to the covenant of king and people. The spelling and capitals of the early editions are kept where the text is printed from them, the long s modernized. Calvin and Lex, Rex are given as their nineteenth-century editions print them. A glossary of names and terms, an index of Scripture and a general index follow the texts."
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Text (the selection and order are the Editors’)"
+        ]
+      },
+      {
+        "part": "The Reformers on Obedience and the Lesser Magistrates, 1556–1559",
+        "items": [
+          "A Short Treatise of Politic Power, Chapters I–VI, John Ponet (1556)",
+          "Institutes of the Christian Religion, Book IV, Chapter 20, Sections 22–32, John Calvin (1559)"
+        ]
+      },
+      {
+        "part": "The Huguenot and the Scot, 1579",
+        "items": [
+          "A Defence of Liberty against Tyrants (Vindiciae contra Tyrannos), the Third Question, Junius Brutus (1579)",
+          "De Jure Regni apud Scotos: A Dialogue concerning the Due Privilege of Government in the Kingdom of Scotland, George Buchanan (1579)"
+        ]
+      },
+      {
+        "part": "The Catholic Writers, 1594–1599",
+        "items": [
+          "A Conference about the Next Succession to the Crown of England, Part I, Chapter III, Robert Persons, writing as R. Doleman (1594)",
+          "Of the King and the King’s Education, Book I, Chapter VI: Whether It Is Lawful to Put Down a Tyrant, Juan de Mariana (1599), translated by the Editors"
+        ]
+      },
+      {
+        "part": "The English Civil War, 1644–1650",
+        "items": [
+          "Lex, Rex: The Law and the Prince, Question IX, Samuel Rutherford (1644)",
+          "The Tenure of Kings and Magistrates, John Milton (1649, enlarged 1650)"
+        ]
+      },
+      {
+        "part": "The Answer from the Fathers, 1680",
+        "items": [
+          "Patriarcha, or the Natural Power of Kings, Sir Robert Filmer (1680)"
+        ]
+      },
+      {
+        "part": "Coda: The Motto, 1776",
+        "items": [
+          "The Device for the Great Seal, Report of the Committee of the Continental Congress (1776)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary",
+          "Index of Scripture",
+          "Index"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "the-reformed-catholic-reader-1",
     "title": "The Reformed Catholic Reader, Volume I",
     "subtitle": "Calvin on the Church, Baptism, and the Supper",
