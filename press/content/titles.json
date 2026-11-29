@@ -10764,5 +10764,55 @@
       "A guide to the shifting times and voices of Benjy's and Quentin's parts",
       "Notes on the places, people and words of the story"
     ]
+  },
+  {
+    "slug": "books-of-enoch",
+    "title": "The Books of Enoch",
+    "subtitle": "Volume 1: 1 Enoch, 2 Enoch and 3 Enoch, with the Drawings of William Blake",
+    "author": "R. H. Charles, W. R. Morfill and Hugo Odeberg, translators",
+    "format": "Paperback",
+    "listed": "2026-11-29",
+    "cover": "books-of-enoch",
+    "collection": {
+      "slug": "lerins-hidden-books",
+      "no": 1,
+      "part": "pseudepigrapha"
+    },
+    "lead": [
+      "The three books under the name of Enoch, the seventh from Adam, printed whole: 1 Enoch, quoted in the Epistle of Jude and Scripture in the Ethiopian Church, the Slavonic 2 Enoch and the Hebrew 3 Enoch, the first of four volumes of the Old Testament Pseudepigrapha."
+    ],
+    "description": [
+      "Enoch, the seventh from Adam, walked with God, and God took him (Genesis 5). Three books bear his name. The first, kept whole only in the Ge’ez of the Ethiopian Church and found in Aramaic among the Dead Sea Scrolls, tells of the Watchers who came down to the daughters of men, Enoch’s journeys through the earth and the heavens, and the judgment to come. The Epistle of Jude quotes it. The second, kept in Old Church Slavonic, takes Enoch through the heavens and sends him back to teach his sons. The third, a Hebrew book of the Jewish mystics, tells how Enoch became the angel Metatron.",
+      "The three are printed whole: 1 Enoch in R. H. Charles’s translation of 1912, 2 Enoch in W. R. Morfill’s of 1896, edited by Charles, and 3 Enoch in Hugo Odeberg’s of 1928. William Blake’s drawings for the Book of Enoch stand beside the passages they show. Each book opens with its grade: where it is Scripture, who quoted it and who set it aside.",
+      "This book is No. 1 of Lérins Hidden Books, Volume 1 of its part The Old Testament Pseudepigrapha."
+    ],
+    "points": [
+      "A new introduction to the three books of Enoch and their readers",
+      "A plain grade for each book: its canon, who quoted it, who set it aside",
+      "Notes on where the Dead Sea Scrolls confirm or correct the old translation",
+      "Notes on Enoch in the New Testament and the Fathers",
+      "A glossary of angels, places and names, and an index"
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Texts and the Grades"
+        ]
+      },
+      {
+        "items": [
+          "1 Enoch, or the Ethiopic Book of Enoch (R. H. Charles, 1912)",
+          "2 Enoch, or the Slavonic Book of the Secrets of Enoch (W. R. Morfill and R. H. Charles, 1896)",
+          "3 Enoch, or the Hebrew Book of Enoch (Hugo Odeberg, 1928)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary",
+          "Index"
+        ]
+      }
+    ]
   }
 ]
