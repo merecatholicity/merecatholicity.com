@@ -11331,5 +11331,53 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "kebra-nagast",
+    "title": "The Kebra Nagast",
+    "subtitle": "The Glory of Kings: The Queen of Sheba, King Solomon, Menyelek and the Ark of the Covenant",
+    "author": "Sir E. A. Wallis Budge, translator",
+    "format": "Paperback",
+    "listed": "2026-11-29",
+    "cover": "kebra-nagast",
+    "collection": {
+      "slug": "lerins-hidden-books",
+      "no": 10,
+      "part": "legends"
+    },
+    "lead": [
+      "Ethiopia’s book of the Queen of Sheba, Solomon, their son Menyelek and the Ark of the Covenant, honoured in the Ethiopian Orthodox Church and sacred to the Rastafari, whole in Sir E. A. Wallis Budge’s translation of 1922 with its grade on its first page."
+    ],
+    "description": [
+      "The Queen of Sheba came to Jerusalem to prove Solomon with hard questions, says the First Book of Kings, and went home to her own country. The Kebra Nagast, the Glory of Kings, tells what followed in Ethiopia’s telling. The queen bore Solomon a son, Menyelek, who came to see his father, and the Ark of the Covenant went back with him to Ethiopia, where the Ethiopian Church holds it is kept at Aksum to this day.",
+      "Compiled in the fourteenth century from older matter, the book became the charter of the Solomonic kings, who ruled Ethiopia until 1974. It is honoured in the Ethiopian Orthodox Church and held sacred by the Rastafari.",
+      "This edition prints the whole book, every chapter and the colophon, in Sir E. A. Wallis Budge’s translation from the Ethiopic as first published in 1922, with its grade on its first page.",
+      "This book is No. 10 of Lérins Hidden Books, in its part Legends of the Patriarchs and Kings."
+    ],
+    "points": [
+      "A new introduction on the Kebra Nagast and the kings of Ethiopia",
+      "The book’s standing and history, on its first page",
+      "Notes on persons, places, words and the Scripture it draws on",
+      "A glossary and an index"
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Texts and the Grades"
+        ]
+      },
+      {
+        "items": [
+          "Kebra Nagast (The Glory of Kings), Chapters 1-117, with the Colophon (Sir E. A. Wallis Budge, 1922)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary",
+          "Index"
+        ]
+      }
+    ]
   }
 ]
