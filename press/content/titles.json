@@ -11214,5 +11214,67 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "books-of-adam-and-eve",
+    "title": "The Books of Adam and Eve",
+    "subtitle": "The Conflict of Adam and Eve with Satan, the Cave of Treasures, and the Life of Adam and Eve",
+    "author": "S. C. Malan, Sir E. A. Wallis Budge and L. S. A. Wells, translators",
+    "format": "Paperback",
+    "listed": "2026-11-29",
+    "cover": "books-of-adam-and-eve",
+    "collection": {
+      "slug": "lerins-hidden-books",
+      "no": 8,
+      "part": "legends"
+    },
+    "lead": [
+      "The legends of Adam and Eve after Eden in their three chief books, each graded, the Conflict of Adam and Eve with Satan, all four books, the Syriac Cave of Treasures, and the Life of Adam and Eve, in the translations of S. C. Malan, Sir E. A. Wallis Budge and L. S. A. Wells."
+    ],
+    "description": [
+      "Genesis says little of Adam and Eve after they left the garden. These books tell the rest. They tell of the first night outside Eden and the cave where the two lived, Satan coming to them as an angel of light, the death of Abel, Seth’s journey to Paradise for the oil of mercy, and Adam’s body carried in the ark and buried at last at Golgotha, where the cross would stand.",
+      "The Conflict of Adam and Eve with Satan, an Ethiopic book of Egyptian Christian origin, is printed in all four of its books in S. C. Malan’s translation of 1882. Its first two books are the First and Second Books of Adam and Eve of popular reprints. The Book of the Cave of Treasures, a Syriac history from the Creation to the Crucifixion, follows in Sir E. A. Wallis Budge’s translation of 1927, and last the older Jewish Life of Adam and Eve in its Latin, Greek and Slavonic forms, translated by L. S. A. Wells in 1913. There Satan tells why he fell. He would not worship Adam, made in the image of God.",
+      "Each work is printed whole, with its grade on its first page.",
+      "This book is No. 8 of Lérins Hidden Books, in its part Legends of the Patriarchs and Kings."
+    ],
+    "points": [
+      "A new introduction on the books of Adam and Eve and how they grew",
+      "The standing of each book in the Churches, on its first page",
+      "A headnote to each work",
+      "Notes on persons, places, words and the Scripture behind the stories",
+      "A glossary and an index"
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Texts and the Grades"
+        ]
+      },
+      {
+        "part": "Part I. The Book of Adam and Eve, or the Conflict of Adam and Eve with Satan",
+        "items": [
+          "The Book of Adam and Eve, also called the Conflict of Adam and Eve with Satan, Books I-IV (S. C. Malan, 1882)"
+        ]
+      },
+      {
+        "part": "Part II. The Book of the Cave of Treasures",
+        "items": [
+          "The Book of the Cave of Treasures (Sir E. A. Wallis Budge, 1927)"
+        ]
+      },
+      {
+        "part": "Part III. The Life of Adam and Eve",
+        "items": [
+          "The Life of Adam and Eve: the Latin Life, the Greek Apocalypse of Moses and the Slavonic Life (L. S. A. Wells, 1913)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary",
+          "Index"
+        ]
+      }
+    ]
   }
 ]
