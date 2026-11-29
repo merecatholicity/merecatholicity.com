@@ -1363,8 +1363,12 @@
           "name": "The Reformed Catholic Reader"
         },
         {
-          "slug": "companions",
-          "name": "The Companion Readers"
+          "slug": "luther-reader",
+          "name": "The Catholic Luther Reader"
+        },
+        {
+          "slug": "anglo-catholic-reader",
+          "name": "The Anglo-Catholic Reader"
         },
         {
           "slug": "reformers",
