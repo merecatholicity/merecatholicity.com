@@ -11437,5 +11437,73 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "gnostic-heresies",
+    "title": "The Gnostic Heresies",
+    "subtitle": "The Gnostic Systems and Fragments as Recorded by Irenaeus, Hippolytus and Clement of Alexandria",
+    "author": "Irenaeus, Hippolytus and Clement of Alexandria",
+    "format": "Paperback",
+    "listed": "2026-11-29",
+    "cover": "gnostic-heresies",
+    "collection": {
+      "slug": "lerins-hidden-books",
+      "no": 12,
+      "part": "kabbalah"
+    },
+    "lead": [
+      "What the gnostic teachers of the second century taught, in the words the Fathers who answered them recorded and quoted, from the first book of Irenaeus’s Against Heresies, Books V to VIII of the Refutation of All Heresies and Clement of Alexandria’s quotations of Valentinus, Basilides and Isidore, each Father named as the witness."
+    ],
+    "description": [
+      "The gnostic teachers of the second century, Valentinus, Basilides, Ptolemy, Marcus and others, wrote books that are almost all lost. Much of what they taught survives in their own words only because the Fathers who answered them wrote it down.",
+      "Irenaeus, bishop of Lyons, set out their systems about the year 180 in the first book of Against Heresies, often in their own terms, among them Ptolemy’s reading of the prologue of John. The Refutation of All Heresies, written at Rome some decades later and traditionally ascribed to Hippolytus, was lost until a manuscript was found at Mount Athos in 1842. It quotes their books at length, the Naassene Sermon, Justin’s Book of Baruch and Simon’s Great Announcement among them. Clement of Alexandria quotes Valentinus, Basilides and his son Isidore by name, in order to answer them.",
+      "This edition prints the first book of Against Heresies, Books V to VIII of the Refutation, the six chapters of Clement’s Stromata that quote the gnostic teachers, and the quoted fragments of their lost gospels, each Father named as the witness, in the Ante-Nicene translations of 1868 and 1869 and M. R. James’s of 1924.",
+      "This book is No. 12 of Lérins Hidden Books, in its part Kabbalah and the Gnostics."
+    ],
+    "points": [
+      "A new introduction on the gnostic teachers and their witnesses",
+      "The witness and the standing of each work, on its first page",
+      "A headnote to each work",
+      "Notes on persons, sects, terms and the Scripture they cite",
+      "A glossary and an index"
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Texts and the Grades"
+        ]
+      },
+      {
+        "part": "Part I. Irenaeus",
+        "items": [
+          "Irenaeus, Against Heresies, Book I (the Preface and Chapters 1-31) (Alexander Roberts and W. H. Rambaut, 1868)"
+        ]
+      },
+      {
+        "part": "Part II. Hippolytus",
+        "items": [
+          "Hippolytus, Refutation of All Heresies, Books V-VIII (J. H. MacMahon, 1868)"
+        ]
+      },
+      {
+        "part": "Part III. Clement of Alexandria",
+        "items": [
+          "Clement of Alexandria, Stromata II.8 and II.20, IV.9, IV.12 and IV.13, and VI.6 (William Wilson, 1869)"
+        ]
+      },
+      {
+        "part": "Part IV. Fragments of Lost Gnostic Books",
+        "items": [
+          "Fragments of Lost Gnostic Books: the Gospel of Philip, the Traditions of Matthias, the Birth of Mary, and the Gospel quoted by the Adversary of the Law (M. R. James, 1924)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary",
+          "Index"
+        ]
+      }
+    ]
   }
 ]
