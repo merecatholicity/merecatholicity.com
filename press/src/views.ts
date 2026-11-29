@@ -265,6 +265,18 @@ export function metaOf(route: Route, cat: Catalogue): Meta {
   }
 }
 
+/** A line of a title's description or points as markup: <i>…</i> (a work's title, as Amazon's
+ *  listing sets it) becomes italic, and everything else stays text, so no other tag in the words
+ *  ever reaches the page. */
+export const prose = (s: string): unknown[] =>
+  s.split(/(<i>[^<]*<\/i>)/).filter(Boolean).map(part => {
+    const m = /^<i>([^<]*)<\/i>$/.exec(part);
+    return m ? html`<i>${m[1]}</i>` : part;
+  });
+
+/** The same line with its <i> tags dropped: for the head's meta and the structured data. */
+export const plainText = (s: string) => s.replace(/<\/?i>/g, "");
+
 /** Every <meta> the head carries for a page: the description, Open Graph and the X card,
  *  the same set the main site writes (scripts/inject_social.py there). The build writes
  *  them; the browser rewrites them on a hop. [attribute, key, content], URLs absolute. */
@@ -314,7 +326,7 @@ export function jsonLd(route: Route, cat: Catalogue): object {
       name: t.title, ...(t.subtitle ? { alternativeHeadline: t.subtitle } : {}),
       ...(t.author ? { author: { "@type": "Person", name: t.author } } : {}), publisher: { "@id": org["@id"] },
       image: abs(`/covers/${t.cover}.jpg`), inLanguage: "en",
-      ...(t.description.length ? { description: t.description.join(" ") } : {}),
+      ...(t.description.length ? { description: plainText(t.description.join(" ")) } : {}),
       ...(t.amazon ? {
         workExample: [edition("Paperback", t.amazon), ...(t.hardcover ? [edition("Hardcover", t.hardcover)] : []),
           ...(t.kindle ? [edition("EBook", t.kindle)] : [])],
@@ -708,7 +720,8 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
           ${buy(t)}
         </p>
         ${share(t, cat)}
-        ${t.description.length ? html`<div class="book-desc">${t.description.map(p => html`<p>${p}</p>`)}</div>`
+        ${t.description.length ? html`<div class="book-desc">${t.points?.length ? html`<ul class="book-points">${
+          t.points.map(p => html`<li>${prose(p)}</li>`)}</ul>` : nothing}${t.description.map(p => html`<p>${prose(p)}</p>`)}</div>`
           : c ? html`<div class="book-desc">
             <p class="book-pending">This edition is in preparation. From the collection:</p>
             ${c.about.map(p => html`<p>${p}</p>`)}</div>` : nothing}
