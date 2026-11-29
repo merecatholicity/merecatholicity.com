@@ -1541,6 +1541,39 @@
           "name": "The moderns"
         }
       ]
+    },
+    {
+      "slug": "lerins-hidden-books",
+      "name": "Lérins Hidden Books",
+      "short": "Hidden Books",
+      "tagline": "Non-canonical and hidden books, each with its grade",
+      "accent": "#2e2650",
+      "about": [
+        "Beside the books of the Bible the ancient world kept others: books under the names of Enoch and the patriarchs, gospels and acts of the apostles that the Church did not receive, the legends of Adam and of the Queen of Sheba, and the books of the Jewish mystics. Some stand in an ancient Church's Bible to this day. Some are quoted in the New Testament and by the Fathers. Others were condemned. Their old name, apocrypha, means hidden.",
+        "Lérins Hidden Books prints them whole, in English translations first published between 1840 and 1928, and gives each its grade on its first page: where it is Scripture and where it is not, who quoted it, who condemned it, when it was written, and whether it is a forgery. The facts are given and the reader judges."
+      ],
+      "parts": [
+        {
+          "slug": "pseudepigrapha",
+          "name": "The Old Testament Pseudepigrapha",
+          "tagline": "The wider canons and the books under the names of the patriarchs and prophets"
+        },
+        {
+          "slug": "apocrypha",
+          "name": "The New Testament Apocrypha",
+          "tagline": "Gospels, acts and apocalypses the Church did not receive"
+        },
+        {
+          "slug": "legends",
+          "name": "Legends of the Patriarchs and Kings",
+          "tagline": "Adam, the Book of Jasher and the Glory of Kings"
+        },
+        {
+          "slug": "kabbalah",
+          "name": "Kabbalah and the Gnostics",
+          "tagline": "The Jewish mystics in their own books, the gnostics in their witnesses"
+        }
+      ]
     }
   ],
   "privacy": [
