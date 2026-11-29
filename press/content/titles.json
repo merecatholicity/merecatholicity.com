@@ -10977,5 +10977,92 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "apocryphal-gospels",
+    "title": "The Apocryphal Gospels",
+    "subtitle": "Volume 1: The Protevangelium of James, the Infancy Gospels, the Gospel of Nicodemus, the Gospel of Peter and Gospel Fragments",
+    "author": "M. R. James, Alexander Walker and E. A. Wallis Budge, translators",
+    "format": "Paperback",
+    "listed": "2026-11-29",
+    "cover": "apocryphal-gospels",
+    "collection": {
+      "slug": "lerins-hidden-books",
+      "no": 5,
+      "part": "apocrypha"
+    },
+    "lead": [
+      "The gospels the early Church did not receive, each graded, among them the Protevangelium of James, the Infancy Gospel of Thomas, the Gospel of Nicodemus and the Gospel of Peter, with Giotto’s Arena Chapel frescoes beside the passages they paint, the first volume of the New Testament Apocrypha."
+    ],
+    "description": [
+      "Beside the Gospels of the New Testament the early Church knew others. The Protevangelium of James, written in the second century, first told of Joachim and Anne, of the birth of Mary and her girlhood in the Temple, and gave the Church the feasts of her Nativity and her Presentation. The Infancy Gospel of Thomas told of the boy Jesus. Later books carried the stories through East and West: the Gospel of Pseudo-Matthew, which set the ox and the ass at the manger, the Gospel of the Nativity of Mary, the Arabic Gospel of the Infancy and the History of Joseph the Carpenter.",
+      "The Gospel of Nicodemus, or Acts of Pilate, tells of Christ’s trial and of his descent into hell to free Adam and the righteous, the Harrowing of Hell of medieval art and drama. With it stand the Gospel of Peter, which a bishop of Antioch forbade about the year 200, the legends of Pilate, the Questions of Bartholomew, the Coptic Book of the Resurrection, the narratives of the passing of Mary behind the feast of the Assumption, and the gospels lost but for quotations and papyri, among them the Gospel according to the Hebrews and the sayings of Jesus found at Oxyrhynchus.",
+      "This is the Iconography Edition. Giotto’s frescoes in the Arena Chapel at Padua, painted between 1303 and 1305, tell the story of Joachim and Anne and the girlhood of Mary scene by scene as these gospels tell it, and they are printed beside the passages they paint. Each work is printed whole, with its grade on its first page, in the translations of M. R. James, Alexander Walker and E. A. Wallis Budge, from editions of 1870 to 1924.",
+      "This book is No. 5 of Lérins Hidden Books, Volume 1 of its part The New Testament Apocrypha."
+    ],
+    "points": [
+      "A new introduction on the apocryphal gospels, the feasts and the paintings they gave the Church",
+      "The standing of each book in the Churches, on its first page",
+      "Giotto’s Arena Chapel frescoes beside the passages they paint",
+      "A headnote to each work",
+      "Notes on persons, places, words and the Scripture each book echoes",
+      "A glossary and an index"
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Texts and the Grades",
+          "A List of Plates"
+        ]
+      },
+      {
+        "part": "Part I. The Infancy Gospels",
+        "items": [
+          "The Protevangelium of James (the Book of James) (M. R. James, 1924)",
+          "The Infancy Gospel of Thomas (Greek A, Greek B and the Latin) (M. R. James, 1924)",
+          "The Gospel of Pseudo-Matthew (Alexander Walker, 1870)",
+          "The Gospel of the Nativity of Mary (Alexander Walker, 1870)",
+          "The Arabic Gospel of the Infancy (Alexander Walker, 1870)",
+          "The History of Joseph the Carpenter (Alexander Walker, 1870)"
+        ]
+      },
+      {
+        "part": "Part II. The Passion and the Resurrection",
+        "items": [
+          "The Gospel of Peter (the Akhmim fragment) (M. R. James, 1924)",
+          "The Gospel of Nicodemus, or Acts of Pilate, with the Descent into Hell (M. R. James, 1924)",
+          "The Pilate Cycle: the Letter of Pilate to Tiberius, the Report of Pilate, the Giving Up of Pilate, the Letters of Pilate and Herod, the Letter of Tiberius to Pilate, the Death of Pilate, the Avenging of the Saviour and the Narrative of Joseph of Arimathaea (Alexander Walker, 1870, and M. R. James, 1924)",
+          "The Questions of Bartholomew (M. R. James, 1924)",
+          "The Book of the Resurrection of Jesus Christ, by Bartholomew the Apostle (E. A. Wallis Budge, 1913)"
+        ]
+      },
+      {
+        "part": "Part III. The Passing of Mary",
+        "items": [
+          "The Discourse of St John the Divine concerning the Falling Asleep of the Holy Mother of God (M. R. James, 1924)",
+          "The Passing of Mary: the Latin Narrative of Pseudo-Melito (M. R. James, 1924)",
+          "The Passing of Mary: the Latin Narrative under the Name of Joseph of Arimathaea (Alexander Walker, 1870)"
+        ]
+      },
+      {
+        "part": "Part IV. Gospels Lost but for Quotations and Papyri",
+        "items": [
+          "The Gospel according to the Hebrews (M. R. James, 1924)",
+          "The Gospel of the Ebionites, with the Ascents of James and the Memoria of the Apostles (M. R. James, 1924)",
+          "The Gospel according to the Egyptians (M. R. James, 1924)",
+          "The Preaching of Peter (M. R. James, 1924)",
+          "Gospel Fragments in Greek Papyri: the Fayoum Fragment, the Oxyrhynchus Sayings of Jesus and Other Gospel Leaves (M. R. James, 1924)",
+          "Gospel Fragments in Coptic: the Strasburg Papyrus and Other Leaves (M. R. James, 1924)",
+          "Sayings of Jesus outside the Gospels (the Agrapha) (M. R. James, 1924)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary",
+          "Index"
+        ]
+      }
+    ]
   }
 ]
