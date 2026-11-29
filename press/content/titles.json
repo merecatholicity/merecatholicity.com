@@ -10814,5 +10814,60 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "book-of-jubilees",
+    "title": "The Book of Jubilees",
+    "subtitle": "Volume 2: Jubilees and the Books of the Ethiopian, Orthodox and Syriac Bibles, with the Damascus Document",
+    "author": "R. H. Charles and others, translators",
+    "format": "Paperback",
+    "listed": "2026-11-29",
+    "cover": "book-of-jubilees",
+    "collection": {
+      "slug": "lerins-hidden-books",
+      "no": 2,
+      "part": "pseudepigrapha"
+    },
+    "lead": [
+      "The Book of Jubilees, Scripture in the Ethiopian Church, with 2 Baruch, 3 and 4 Maccabees, Psalm 151 and the Syriac psalms, books the Orthodox and Syriac Bibles kept, and the Damascus Document, the second of four volumes of the Old Testament Pseudepigrapha."
+    ],
+    "description": [
+      "The Book of Jubilees retells Genesis and the opening of Exodus as the angel of the presence revealed them to Moses on Sinai, the years counted in jubilees of forty-nine. It stands in the Bible of the Ethiopian Orthodox Church, and Hebrew copies were found among the Dead Sea Scrolls.",
+      "This volume gathers it with books that other ancient Bibles kept: 2 Baruch, an apocalypse set at the fall of Jerusalem and copied whole in a great Syriac Bible of the sixth or seventh century, 3 and 4 Maccabees, read in the Orthodox churches, Psalm 151, set after the Psalter in the Septuagint, and the five psalms of a Syriac manuscript, which begin with another form of it. Last comes the Damascus Document, the rule of a Jewish sect, found in the Cairo Genizah and again among the Scrolls, which names the Book of Jubilees.",
+      "The texts are printed whole in the translations of R. H. Charles, C. W. Emmet, R. B. Townshend, Sir Lancelot Brenton and William Wright, from editions of 1844 to 1917, with Charles’s own notes to Jubilees. Each book opens with its grade.",
+      "This book is No. 2 of Lérins Hidden Books, Volume 2 of its part The Old Testament Pseudepigrapha."
+    ],
+    "points": [
+      "A new introduction to the books and the Bibles that kept them",
+      "A plain grade for each book: its canon, who quoted it, who set it aside",
+      "Notes on where the Dead Sea Scrolls confirm or correct the translations",
+      "Notes on the passages of Genesis and Exodus the books retell",
+      "A glossary and an index"
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Texts and the Grades"
+        ]
+      },
+      {
+        "items": [
+          "The Book of Jubilees, or the Little Genesis (R. H. Charles, 1902)",
+          "2 Baruch, or the Syriac Apocalypse of Baruch, with the Epistle of Baruch (R. H. Charles, 1896)",
+          "3 Maccabees (C. W. Emmet, 1913)",
+          "4 Maccabees (R. B. Townshend, 1913)",
+          "Psalm 151, from the Septuagint (Sir Lancelot C. L. Brenton, 1844)",
+          "Five Psalms of David (the Syriac Psalms 151-155) (William Wright, 1887)",
+          "The Damascus Document (Fragments of a Zadokite Work) (R. H. Charles, 1913)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary",
+          "Index"
+        ]
+      }
+    ]
   }
 ]
