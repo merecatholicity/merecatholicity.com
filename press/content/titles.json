@@ -11136,5 +11136,83 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "apocryphal-apocalypses",
+    "title": "The Apocryphal Apocalypses",
+    "subtitle": "Volume 3: The Apocalypses of Peter and Paul, the Ascension of Isaiah, the Odes of Solomon and the Apocryphal Epistles",
+    "author": "M. R. James, R. H. Charles, J. Rendel Harris, Alexander Walker, Andrew Rutherfurd and W. A. Craigie, translators",
+    "format": "Paperback",
+    "listed": "2026-11-29",
+    "cover": "apocryphal-apocalypses",
+    "collection": {
+      "slug": "lerins-hidden-books",
+      "no": 7,
+      "part": "apocrypha"
+    },
+    "lead": [
+      "The apocalypses, letters and hymns the early Church did not receive, each graded, among them the Apocalypses of Peter and Paul, the Ascension of Isaiah, the Epistle of the Apostles, Laodiceans, the letters of Paul and Seneca, and the Odes of Solomon, in the translations of M. R. James, R. H. Charles and J. Rendel Harris."
+    ],
+    "description": [
+      "In the second century a book under Peter’s name showed the punishments of hell. The Muratorian Fragment, an early list of the New Testament books, names it beside the Revelation of John, adding that some would not have it read in church, and Clement of Alexandria quoted it as Scripture. Here it stands with the other apocalypses the Church did not receive, among them the Vision of Paul, which Augustine called full of fables, the Apocalypses of Thomas, John, the Virgin, Esdras and Sedrach, the Narrative of Zosimus, and the Ascension of Isaiah, which tells of the prophet sawn asunder.",
+      "With them stand the Epistle of the Apostles, written in the second century against Simon and Cerinthus, the Epistle to the Laodiceans, the letters of Paul and Seneca, the Letter of Lentulus, and the Odes of Solomon, early Christian hymns found again in Syriac in 1909.",
+      "Each work is printed whole, with its grade on its first page, in the translations of M. R. James, R. H. Charles, J. Rendel Harris, Alexander Walker, Andrew Rutherfurd and W. A. Craigie, from editions of 1870 to 1924.",
+      "This book is No. 7 of Lérins Hidden Books, Volume 3 of its part The New Testament Apocrypha."
+    ],
+    "points": [
+      "A new introduction on the apocalypses, the letters and the Odes",
+      "The standing of each book in the Churches, on its first page",
+      "A headnote to each work",
+      "Notes on persons, places, words and the Scripture each book echoes",
+      "A glossary and an index"
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Texts and the Grades"
+        ]
+      },
+      {
+        "part": "Part I. Apocalypses under the Apostles’ Names",
+        "items": [
+          "The Apocalypse of Peter (the Ethiopic text and the Akhmim fragment) (M. R. James, 1924)",
+          "The Apocalypse of Paul (the Vision of Paul) (M. R. James, 1924)",
+          "The Apocalypse of Thomas (M. R. James, 1924)",
+          "The Apocryphal Revelation of John (the Questions of John on Mount Tabor) (Alexander Walker, 1870)",
+          "The Apocalypse of the Virgin (Andrew Rutherfurd, 1896)"
+        ]
+      },
+      {
+        "part": "Part II. Apocalypses under the Names of the Prophets and Saints",
+        "items": [
+          "The Ascension of Isaiah (the Martyrdom of Isaiah and the Vision of Isaiah) (R. H. Charles, 1900)",
+          "The Apocalypse of Esdras (the Greek Apocalypse of Ezra) (Alexander Walker, 1870)",
+          "The Apocalypse of Sedrach (Andrew Rutherfurd, 1896)",
+          "The Narrative of Zosimus (the History of the Rechabites) (W. A. Craigie, 1896)"
+        ]
+      },
+      {
+        "part": "Part III. The Apocryphal Epistles",
+        "items": [
+          "The Epistle of the Apostles (M. R. James, 1924)",
+          "The Epistle to the Laodiceans (M. R. James, 1924)",
+          "The Correspondence of Paul and Seneca (M. R. James, 1924)",
+          "The Letter of Lentulus (M. R. James, 1924)"
+        ]
+      },
+      {
+        "part": "Part IV. The Odes of Solomon",
+        "items": [
+          "The Odes of Solomon (J. Rendel Harris, 1911)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary",
+          "Index"
+        ]
+      }
+    ]
   }
 ]
