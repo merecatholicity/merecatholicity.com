@@ -10869,5 +10869,59 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "testaments-of-the-twelve-patriarchs",
+    "title": "The Testaments of the Twelve Patriarchs",
+    "subtitle": "Volume 3: With the Testaments of Abraham, Isaac, Jacob, Job, Moses and Solomon, and the Apocalypse of Abraham",
+    "author": "R. H. Charles, G. H. Box and others, translators",
+    "format": "Paperback",
+    "listed": "2026-11-29",
+    "cover": "testaments-of-the-twelve-patriarchs",
+    "collection": {
+      "slug": "lerins-hidden-books",
+      "no": 3,
+      "part": "pseudepigrapha"
+    },
+    "lead": [
+      "The last words of the twelve sons of Jacob, with the Testaments of Abraham, Isaac, Jacob, Job, Moses and Solomon and the Apocalypse of Abraham, the third of four volumes of the Old Testament Pseudepigrapha."
+    ],
+    "description": [
+      "Before he died Jacob blessed his twelve sons (Genesis 49). The Testaments of the Twelve Patriarchs give each son last words of his own: Reuben on lust, Simeon on envy, Joseph on chastity and brotherly love, each telling his life and warning his children, and Levi and Judah foretelling the priest and the king to come.",
+      "This volume gathers them with the other farewells of the fathers of Israel: the Testament of Abraham, in which the archangel Michael comes for Abraham and is refused, in both its versions, the Coptic Testaments of Isaac and Jacob, the Testament of Job, the Assumption of Moses, whose lost ending Origen named as the source of Jude 9, and the Testament of Solomon, a book of magic in which Solomon binds the demons with a ring to build the Temple. The Apocalypse of Abraham, kept only in Slavonic, closes the volume.",
+      "The texts are printed whole, in the translations of R. H. Charles, G. H. Box, S. Gaselee, Kaufmann Kohler and F. C. Conybeare, from editions of 1897 to 1927. Each opens with its grade.",
+      "This book is No. 3 of Lérins Hidden Books, Volume 3 of its part The Old Testament Pseudepigrapha."
+    ],
+    "points": [
+      "A new introduction to the testaments of the fathers and their readers",
+      "A plain grade for each book: its canon, who quoted it, who set it aside",
+      "Notes on the Scripture, the angels and the legends behind each testament",
+      "A glossary and an index"
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Texts and the Grades"
+        ]
+      },
+      {
+        "items": [
+          "The Testaments of the Twelve Patriarchs (R. H. Charles, 1908)",
+          "The Testament of Abraham, in Its Longer and Shorter Versions (G. H. Box, 1927)",
+          "The Testaments of Isaac and Jacob (S. Gaselee, 1927)",
+          "The Testament of Job (Kaufmann Kohler, 1897)",
+          "The Assumption of Moses (the Testament of Moses) (R. H. Charles, 1897)",
+          "The Testament of Solomon (F. C. Conybeare, 1898)",
+          "The Apocalypse of Abraham (G. H. Box and J. I. Landsman, 1918)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary",
+          "Index"
+        ]
+      }
+    ]
   }
 ]
