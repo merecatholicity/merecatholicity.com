@@ -10923,5 +10923,59 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "sibylline-oracles",
+    "title": "The Sibylline Oracles",
+    "subtitle": "Volume 4: With Pseudo-Philo, Joseph and Aseneth, the Letter of Aristeas, Ahikar, 3 Baruch and the Psalms of Solomon",
+    "author": "Milton S. Terry, M. R. James, E. W. Brooks and others, translators",
+    "format": "Paperback",
+    "listed": "2026-11-29",
+    "cover": "sibylline-oracles",
+    "collection": {
+      "slug": "lerins-hidden-books",
+      "no": 4,
+      "part": "pseudepigrapha"
+    },
+    "lead": [
+      "The Sibylline Oracles, which the Fathers quoted as prophecy, with Pseudo-Philo’s Biblical Antiquities, Joseph and Aseneth, the Letter of Aristeas, the Story of Ahikar, 3 Baruch and the Psalms of Solomon, the last of four volumes of the Old Testament Pseudepigrapha."
+    ],
+    "description": [
+      "The Sibylline Oracles are prophecies in Greek verse under the name of the Sibyl, the prophetess of the pagans, written by Jews and Christians from the second century before Christ to the seventh after. Justin, Clement of Alexandria, Lactantius and Augustine quoted them as prophecy, and the pagan Celsus charged the Christians with inserting verses of their own.",
+      "This volume gathers them, in Milton S. Terry’s blank verse, with six more books kept beside the Bible: the Biblical Antiquities that pass under Philo’s name, a retelling of the Bible from Adam to the death of Saul, Joseph and Aseneth, the story of Joseph’s Egyptian wife, the Letter of Aristeas, on the seventy-two elders who put the Law into Greek, the Story of Ahikar, the wise counsellor of the Assyrian kings, 3 Baruch, a journey through the heavens, and the eighteen Psalms of Solomon.",
+      "The texts are printed whole, in the translations of Terry, M. R. James, E. W. Brooks, H. T. Andrews, F. C. Conybeare, J. Rendel Harris and Agnes Smith Lewis, H. Maldwyn Hughes, and H. E. Ryle with James, from editions of 1891 to 1918. Each opens with its grade.",
+      "This book is No. 4 of Lérins Hidden Books, Volume 4 of its part The Old Testament Pseudepigrapha."
+    ],
+    "points": [
+      "A new introduction to the Sibyl and the books beside her",
+      "A plain grade for each book: its canon, who quoted it, who set it aside",
+      "Notes on the Fathers who quoted the Sibyl and on the history behind each book",
+      "A glossary and an index"
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Texts and the Grades"
+        ]
+      },
+      {
+        "items": [
+          "The Sibylline Oracles (Milton S. Terry, 1899)",
+          "The Biblical Antiquities of Philo (Pseudo-Philo) (M. R. James, 1917)",
+          "Joseph and Aseneth (E. W. Brooks, 1918)",
+          "The Letter of Aristeas (H. T. Andrews, 1913)",
+          "The Story of Ahikar (F. C. Conybeare, J. Rendel Harris and Agnes Smith Lewis, 1913)",
+          "3 Baruch, or the Greek Apocalypse of Baruch (H. Maldwyn Hughes, 1913)",
+          "The Psalms of Solomon (H. E. Ryle and M. R. James, 1891)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary",
+          "Index"
+        ]
+      }
+    ]
   }
 ]
