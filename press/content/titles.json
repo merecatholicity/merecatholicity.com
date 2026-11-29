@@ -11276,5 +11276,60 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "book-of-jasher",
+    "title": "The Book of Jasher",
+    "subtitle": "The Sefer ha-Yashar, a Hebrew Retelling of Genesis to Judges, in the English Translation of 1840",
+    "author": "Anonymous",
+    "format": "Paperback",
+    "listed": "2026-11-29",
+    "cover": "book-of-jasher",
+    "collection": {
+      "slug": "lerins-hidden-books",
+      "no": 9,
+      "part": "legends"
+    },
+    "lead": [
+      "The Sefer ha-Yashar, the Hebrew retelling of the history from Adam to the judges, whole in the New York translation of 1840 with its prefaces, and graded plainly on its first page as a Hebrew book printed in 1625, not the lost book named in Joshua 10:13."
+    ],
+    "description": [
+      "Twice the Bible names a book of Jasher. Joshua 10:13 tells of the sun standing still over Gibeon and asks, “Is not this written in the book of Jasher?” and 2 Samuel 1:18 says that David’s lament for Saul and Jonathan is written there. That book is lost.",
+      "In 1625 a Hebrew book called Sefer ha-Yashar, the Book of the Upright, was printed at Venice. It tells the history of the world from Adam to the days of the judges, with legends that Genesis does not tell, among them Cain slain by Lamech, Abraham cast into the furnace of Nimrod, the wars of the sons of Jacob, the death of Esau. In 1840 Mordecai M. Noah and A. S. Gould published an English translation at New York, and it was reprinted at Salt Lake City in 1887.",
+      "This edition prints the translation of 1840 whole, with its prefaces, and says plainly on its first page what the book is, a Hebrew book printed in 1625 and not the lost book that Joshua and Samuel name.",
+      "This book is No. 9 of Lérins Hidden Books, in its part Legends of the Patriarchs and Kings."
+    ],
+    "points": [
+      "A new introduction on the Book of Jasher and the books of that name",
+      "The book’s standing and history, on its first page",
+      "Notes on persons, places, words and the Scripture it retells",
+      "A glossary and an index"
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Texts and the Grades"
+        ]
+      },
+      {
+        "part": "The Prefaces of 1840",
+        "items": [
+          "The Prefaces: the Advertisement to the Second Edition with its certificates, the American publishers’ Preface, the Translator’s Preface, the Translation of the Hebrew Preface, and the Printer’s Preface (the translation of 1840)"
+        ]
+      },
+      {
+        "part": "The Book of Jasher",
+        "items": [
+          "The Book of Jasher, Chapters I-XCI (the translation of 1840)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary",
+          "Index"
+        ]
+      }
+    ]
   }
 ]
