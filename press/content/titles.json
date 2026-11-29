@@ -11379,5 +11379,63 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "kabbalah",
+    "title": "Kabbalah",
+    "subtitle": "The Book of Formation, the Book of Concealed Mystery, and the Greater and Lesser Holy Assemblies",
+    "author": "Isidor Kalisch and S. L. MacGregor Mathers, translators",
+    "format": "Paperback",
+    "listed": "2026-11-29",
+    "cover": "kabbalah",
+    "collection": {
+      "slug": "lerins-hidden-books",
+      "no": 11,
+      "part": "kabbalah"
+    },
+    "lead": [
+      "Two books of the Jewish mystics in their own words, each graded, the Sefer Yetzirah, the Book of Formation, and three tracts of the Zohar, the Book of Concealed Mystery and the Greater and Lesser Holy Assemblies, in the translations of Isidor Kalisch and S. L. MacGregor Mathers."
+    ],
+    "description": [
+      "Kabbalah is the mystical tradition of Judaism, and these are two of its books in their own words. The Sefer Yetzirah, the Book of Formation, ascribed by tradition to Abraham, tells in a few pages how God created the world by thirty-two paths of wisdom, the ten numbers and the twenty-two letters of the Hebrew alphabet.",
+      "The Zohar, the chief book of Kabbalah, first circulated in thirteenth-century Castile, where Moses de León presented it as the teaching of Rabbi Simeon ben Yochai. Here are three of its tracts. In the Book of Concealed Mystery and the Greater Holy Assembly the rabbi and his companions gather in a field to expound the mysteries of the Ancient of Days, and the Lesser Holy Assembly gives his last discourse, on the day of his death.",
+      "The Sefer Yetzirah is printed in Isidor Kalisch’s translation of 1877, and the Zohar’s tracts whole in S. L. MacGregor Mathers’s translation of 1887, made from Knorr von Rosenroth’s Latin Kabbala Denudata. Each work carries its grade on its first page.",
+      "This book is No. 11 of Lérins Hidden Books, in its part Kabbalah and the Gnostics."
+    ],
+    "points": [
+      "A new introduction on the Sefer Yetzirah, the Zohar and their history",
+      "The standing and history of each book, on its first page",
+      "A headnote to each work",
+      "Notes on persons, Hebrew terms and the Scripture they expound",
+      "A glossary and an index"
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Texts and the Grades"
+        ]
+      },
+      {
+        "part": "Part I. The Sefer Yetzirah",
+        "items": [
+          "Sefer Yetzirah, the Book of Formation, Chapters I-VI (Isidor Kalisch, 1877)"
+        ]
+      },
+      {
+        "part": "Part II. The Zohar",
+        "items": [
+          "The Book of Concealed Mystery (Siphra Dtzenioutha), Chapters I-V (S. L. MacGregor Mathers, 1887)",
+          "The Greater Holy Assembly (Idra Rabba Qadisha) (S. L. MacGregor Mathers, 1887)",
+          "The Lesser Holy Assembly (Idra Zuta Qadisha) (S. L. MacGregor Mathers, 1887)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary",
+          "Index"
+        ]
+      }
+    ]
   }
 ]
