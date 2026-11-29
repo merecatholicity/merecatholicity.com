@@ -605,6 +605,8 @@ main > .filter:first-child { margin-top: 18px; }
 .share a:hover, .share button:hover { color: var(--ink); border-color: var(--muted-c); }
 .book-desc { border-top: 1px solid var(--rule); padding-top: 24px; color: var(--muted); }
 .book-desc p { margin: 0 0 18px; }
+.book-points { margin: 0 0 22px; padding-left: 1.25em; color: var(--ink); }
+.book-points li { margin: 0 0 6px; }
 .book-toc { border-top: 1px solid var(--rule); padding-top: 24px; margin-top: 8px; color: var(--muted); }
 .book-toc h2 {
   font: 0.75rem var(--font-sans); letter-spacing: 0.05em; text-transform: uppercase;

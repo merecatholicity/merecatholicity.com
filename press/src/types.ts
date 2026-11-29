@@ -125,7 +125,14 @@ export interface Title {
   /** The short blurb: the card and the head of the title's page. Empty until it is written: the
    *  page then shows the collection's own words. */
   lead: string[];
+  /** The description in the form of its Amazon listing (owner, 2026-11-28): short paragraphs, under
+   *  `points`. A title's work may be set in <i>, the only markup allowed (`prose` draws it). A book
+   *  not yet finished carries a preliminary in the same form, replaced by its listing's own words
+   *  when the book is done, so the site and Amazon say the same thing. */
   description: string[];
+  /** What the Editors add, a line each, drawn as a list above the description: the bullet summary
+   *  KDP asks to open a public-domain book's description with (80 characters a point). */
+  points?: string[];
   /** The table of contents, shown under the description: groups in the book's order, each with
    *  its part's heading where the book has one. No page numbers. */
   contents?: { part?: string; items: string[] }[];
