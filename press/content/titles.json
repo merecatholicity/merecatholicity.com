@@ -11064,5 +11064,77 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "apocryphal-acts",
+    "title": "The Apocryphal Acts of the Apostles",
+    "subtitle": "Volume 2: The Acts of John, Paul and Thecla, Peter, Andrew and Thomas, with the Later Acts",
+    "author": "M. R. James, Alexander Walker and W. A. Craigie, translators",
+    "format": "Paperback",
+    "listed": "2026-11-29",
+    "cover": "apocryphal-acts",
+    "collection": {
+      "slug": "lerins-hidden-books",
+      "no": 6,
+      "part": "apocrypha"
+    },
+    "lead": [
+      "The acts of the apostles the early Church did not receive, each graded: the Acts of John, of Paul and Thecla, of Peter, of Andrew and of Thomas, with the later acts of Philip, Matthew, Bartholomew, Barnabas and the rest, in the translations of M. R. James and Alexander Walker, the second volume of the New Testament Apocrypha."
+    ],
+    "description": [
+      "The New Testament says little of what became of most of the apostles. In the second and third centuries long romances filled the silence: the Acts of John, of Paul, of Peter, of Andrew and of Thomas. From them come Thecla, the convert who followed Paul, Peter’s question on the road from Rome, Quo vadis?, and his crucifixion head downward, the death of Andrew at Patras, and the mission of Thomas to India with the Hymn of the Pearl. The Second Council of Nicaea condemned the Acts of John, and Tertullian says the presbyter who wrote the Acts of Paul was deposed for it.",
+      "With them stand the later acts: of Peter and Paul at Rome, of Barnabas, of Philip, of Andrew and Matthias in the city of the man-eaters, of Peter and Andrew, and the martyrdoms of Matthew and Bartholomew, with the romance of Xanthippe and Polyxena, converts of Paul in Spain.",
+      "Each work is printed whole, with its grade on its first page, in the translations of M. R. James, Alexander Walker and W. A. Craigie, from editions of 1870 to 1924.",
+      "This book is No. 6 of Lérins Hidden Books, Volume 2 of its part The New Testament Apocrypha."
+    ],
+    "points": [
+      "A new introduction on the acts of the apostles and their readers",
+      "The standing of each book in the Churches, on its first page",
+      "A headnote to each work",
+      "Notes on persons, places, words and the Scripture each book echoes",
+      "A glossary and an index"
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Texts and the Grades"
+        ]
+      },
+      {
+        "part": "Part I. The Great Acts of the Apostles",
+        "items": [
+          "The Acts of John (M. R. James, 1924)",
+          "The Acts of Paul (with Paul and Thecla, the Third Epistle to the Corinthians and the Martyrdom) (M. R. James, 1924)",
+          "The Acts of Peter (the Vercelli Acts and the Martyrdom) (M. R. James, 1924)",
+          "The Acts of Andrew (with the Martyrdom) (M. R. James, 1924)",
+          "The Acts of Thomas (with the Hymn of the Soul) (M. R. James, 1924)"
+        ]
+      },
+      {
+        "part": "Part II. The Later Acts of the Apostles",
+        "items": [
+          "The Acts of Peter and Paul (Alexander Walker, 1870)",
+          "The Acts of Barnabas (Alexander Walker, 1870)",
+          "The Acts of Philip (Alexander Walker, 1870)",
+          "The Acts of Andrew and Matthias in the City of the Man-eaters (Alexander Walker, 1870)",
+          "The Acts of Peter and Andrew (Alexander Walker, 1870)",
+          "The Acts and Martyrdom of St Matthew (Alexander Walker, 1870)",
+          "The Martyrdom of Bartholomew (Alexander Walker, 1870)"
+        ]
+      },
+      {
+        "part": "Part III. A Romance of the Apostle Paul",
+        "items": [
+          "The Acts of Xanthippe and Polyxena (W. A. Craigie, 1896)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary",
+          "Index"
+        ]
+      }
+    ]
   }
 ]
