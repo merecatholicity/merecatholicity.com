@@ -151,9 +151,24 @@ export interface Title {
   coverSize?: [number, number];
 }
 
+/** One title's slot in a week of the release schedule (content/schedule.json, written by the
+ *  press's planning and nothing else): the title's slug, a volume's own words ("Volume 1",
+ *  "Morning") when the title is a set, and `out` once that format is on sale. */
+export interface ScheduleItem { slug: string; volume?: string; out?: boolean }
+
+/** A week of the schedule, from its Monday: the hardcover lane and the paper lane (a paperback
+ *  and its Kindle edition, released together). */
+export interface ScheduleWeek { week: string; hardcover: ScheduleItem[]; paper: ScheduleItem[] }
+
+/** The public release schedule (/schedule/): every week from the first release, each an
+ *  estimate. `revised` is the day its weeks last changed. */
+export interface Schedule { revised: string; weeks: ScheduleWeek[] }
+
 export interface Catalogue {
   press: Press;
   titles: Title[];
+  /** The release schedule, when content/schedule.json is there. */
+  schedule?: Schedule;
 }
 
 export type Route =
@@ -162,6 +177,7 @@ export type Route =
   | { kind: "contact" }
   | { kind: "privacy" }
   | { kind: "terms" }
+  | { kind: "schedule" }
   | { kind: "collection"; collection: Collection }
   | { kind: "recs"; shelf: Recommendations }
   | { kind: "rec"; shelf: Recommendations; item: Recommended }

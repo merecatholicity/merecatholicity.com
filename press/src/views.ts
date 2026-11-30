@@ -2,7 +2,7 @@
 // server (@lit-labs/ssr), and the browser renders the same templates when it navigates,
 // so the first paint and every later one come from one source.
 import { html, nothing, type TemplateResult } from "lit";
-import { saleLink, type Catalogue, type Collection, type Part, type Recommendations, type Recommended, type Route, type Title } from "./types.ts";
+import { saleLink, type Catalogue, type Collection, type Part, type Recommendations, type Recommended, type Route, type ScheduleItem, type ScheduleWeek, type Title } from "./types.ts";
 
 /** The shelf draws this many cards at first, and this many more each time the reader nears
  *  its end (app.ts watches for that), so a long catalogue costs a phone only what it shows. */
@@ -170,6 +170,7 @@ export function pathOf(route: Route): string {
     case "contact": return "/contact/";
     case "privacy": return "/privacy/";
     case "terms": return "/terms/";
+    case "schedule": return "/schedule/";
     case "collection": return `/collections/${shortSlug(route.collection)}/`;
     case "recs": return `/${route.shelf.slug}/`;
     case "rec": return `/${route.shelf.slug}/${route.item.slug}/`;
@@ -185,6 +186,7 @@ export function routeOf(path: string, cat: Catalogue): Route {
   if (p === "/contact/") return { kind: "contact" };
   if (p === "/privacy/") return { kind: "privacy" };
   if (p === "/terms/") return { kind: "terms" };
+  if (p === "/schedule/" && cat.schedule) return { kind: "schedule" };
   const rm = /^\/([a-z0-9-]+)\/(?:([a-z0-9-]+)\/)?$/.exec(p);
   const shelf = rm ? cat.press.recommended.find(r => r.slug === rm[1]) : undefined;
   if (shelf && !rm![2]) return { kind: "recs", shelf };
@@ -235,6 +237,11 @@ export function metaOf(route: Route, cat: Catalogue): Meta {
     case "terms":
       return { title: `Terms of use · ${press.name}`, description: press.terms[0],
         path: "/terms/", image: OG_IMAGE };
+    case "schedule":
+      return { title: `Release schedule · ${press.name}`,
+        description: `When each new book of ${press.name} is expected, week by week: the hardcovers, and the `
+          + "paperbacks with their Kindle editions. Every date is an estimate.",
+        path: "/schedule/", image: OG_IMAGE };
     case "collection": {
       const c = route.collection;
       return { title: `${shelfName(c, cat)} · ${press.name}`, description: c.about[0] ?? c.tagline,
@@ -834,6 +841,53 @@ const signup = (away = false) => html`<section class="signup" aria-labelledby="s
   </div>
 </section>`;
 
+/** The release schedule (owner, 2026-11-30: "did we release it yet, or did we not, and what week
+ *  are we on, right now"): every week from the first release, each title in its lane, released
+ *  or not, and nothing else. The reader's own week is marked in the browser (src/schedule.ts),
+ *  since the build reads no clock. Every date is an estimate, and the page says so. */
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+  "October", "November", "December"];
+const dayOf = (iso: string) => { const [y, m, d] = iso.split("-").map(Number); return { y, m, d }; };
+export const weekName = (iso: string) => { const { m, d } = dayOf(iso); return `${MONTHS[m - 1].slice(0, 3)} ${d}`; };
+const monthName = (iso: string) => { const { y, m } = dayOf(iso); return `${MONTHS[m - 1]} ${y}`; };
+const longDate = (iso: string) => { const { y, m, d } = dayOf(iso); return `${MONTHS[m - 1]} ${d}, ${y}`; };
+
+function schedulePage(cat: Catalogue): TemplateResult {
+  const s = cat.schedule!;
+  const bySlug = new Map(cat.titles.map(t => [t.slug, t]));
+  const lane = (items: ScheduleItem[], fmt: "hardcover" | "paper") => items.length ? html`<ul class="sched-list">
+    ${items.map(it => {
+      const t = bySlug.get(it.slug)!;
+      // a set's volumes go on sale one by one, so a volume is out only when the schedule says so
+      const out = it.out || (!it.volume && !!(fmt === "hardcover" ? t.hardcover : t.amazon));
+      return html`<li class=${out ? "sched-out" : nothing}><a href="/titles/${t.slug}/">${t.title}</a>${
+        it.volume ? html`<span class="sched-vol">, ${it.volume}</span>` : nothing}${
+        out ? html` <span class="sched-done">✓ Released</span>` : nothing}</li>`;
+    })}</ul>` : html`<p class="sched-none">None this week</p>`;
+  const months: ScheduleWeek[][] = [];
+  for (const w of s.weeks) {
+    const last = months[months.length - 1];
+    if (last && last[0].week.slice(0, 7) === w.week.slice(0, 7)) last.push(w); else months.push([w]);
+  }
+  return html`<article class="prose schedule">
+    <h1 tabindex="-1">Release schedule</h1>
+    <p>Two new hardcovers and two new paperbacks, each paperback with its Kindle edition, most weeks:
+      when each book of ${cat.press.name} is expected, and which are out.</p>
+    <p class="sched-note"><strong>Every date here is our best estimate.</strong> A release can move:
+      each book waits on Amazon's review, and on other things outside our control.</p>
+    <p class="sched-meta"><a class="sched-jump" href="#main" hidden>Go to this week</a>
+      <span>Revised ${longDate(s.revised)}</span></p>
+    ${months.map(ws => html`<section class="sched-month" aria-labelledby="m-${ws[0].week.slice(0, 7)}">
+      <h2 id="m-${ws[0].week.slice(0, 7)}">${monthName(ws[0].week)}</h2>
+      ${ws.map(w => html`<div class="sched-week" id="w-${w.week}" data-week=${w.week}>
+        <h3 class="sched-date">Week of ${weekName(w.week)}</h3>
+        <div class="sched-lane"><h4>Hardcover</h4>${lane(w.hardcover, "hardcover")}</div>
+        <div class="sched-lane"><h4>Paperback and Kindle</h4>${lane(w.paper, "paper")}</div>
+      </div>`)}
+    </section>`)}
+  </article>`;
+}
+
 /** The privacy policy and the terms: plain paragraphs from content/press.json. */
 const plain = (title: string, paras: string[]) => html`<article class="prose legal">
   <h1 tabindex="-1">${title}</h1>
@@ -853,6 +907,7 @@ export function page(route: Route, cat: Catalogue, shown = SHELF_BATCH): Templat
     : route.kind === "contact" ? contact()
     : route.kind === "privacy" ? plain("Privacy policy", press.privacy)
     : route.kind === "terms" ? plain("Terms of use", press.terms)
+    : route.kind === "schedule" ? schedulePage(cat)
     : missing();
   const here = (...k: Route["kind"][]) => k.includes(route.kind) ? "page" : nothing;
   // The site's doors, one list: the masthead's menu draws the main ones, and the colophon draws
@@ -862,6 +917,7 @@ export function page(route: Route, cat: Catalogue, shown = SHELF_BATCH): Templat
     <a href="/about/" aria-current=${here("about")}>About</a>
     <a href="/contact/" aria-current=${here("contact")}>Contact</a>
     ${all ? html`
+      <a href="/schedule/" aria-current=${here("schedule")}>Release schedule</a>
       <a href="/privacy/" aria-current=${here("privacy")}>Privacy</a>
       <a href="/terms/" aria-current=${here("terms")}>Terms</a>
       ${press.social.map(s => html`<a href=${s.url} rel="me noopener">${s.name}</a>`)}

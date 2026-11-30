@@ -786,3 +786,33 @@ main > .filter:first-child { margin-top: 18px; }
 }
 
 /* About: the two pages on merecatholicity.com that state the case at length. */
+
+/* The release schedule (/schedule/, views.ts schedulePage): a week a row, its date, then the
+   two lanes. Released titles carry a tick; the reader's own week (src/schedule.ts) is ringed in
+   gold. On a phone the week stacks: its date, then each lane under its own small head. */
+.schedule { max-width: 960px; }
+.sched-note { border-left: 3px solid var(--gold); padding: 4px 0 4px 14px; }
+.sched-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; color: var(--muted-c); font-size: .95rem; }
+.sched-meta a { color: var(--gold); }
+.sched-month h2 { font-weight: normal; font-size: 1.35rem; margin: 40px 0 8px; color: var(--gold); }
+.sched-week { display: grid; grid-template-columns: 9.5rem 1fr 1fr; gap: 6px 24px; padding: 14px 12px;
+  border-top: 1px solid var(--rule); scroll-margin-top: 24px; }
+.sched-week.past { opacity: .75; }
+.sched-week.now { border: 1px solid var(--gold); border-radius: 8px; opacity: 1; }
+.sched-date { font-size: 1rem; font-weight: normal; margin: 0; color: var(--ink); }
+.sched-week.now .sched-date::after { content: "This week"; display: block; margin-top: 4px; color: var(--gold);
+  font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+.sched-lane h4 { margin: 0 0 4px; font-size: .75rem; font-weight: normal; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted-c); }
+.sched-list { list-style: none; margin: 0; padding: 0; }
+.sched-list li { margin: 0 0 6px; color: var(--ink-soft); overflow-wrap: anywhere; }
+.sched-list a { color: var(--ink); text-decoration: none; }
+.sched-list a:hover { text-decoration: underline; }
+.sched-vol { color: var(--muted-c); }
+.sched-done { white-space: nowrap; color: var(--gold); font-size: .85rem; }
+.sched-none { margin: 0; color: var(--muted-c); font-size: .95rem; }
+@media (max-width: 640px) {
+  .sched-week { grid-template-columns: 1fr; padding: 14px 4px; }
+  .sched-week.now { padding: 14px 10px; }
+}
+
