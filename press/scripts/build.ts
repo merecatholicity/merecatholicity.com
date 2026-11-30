@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 import { build, transformSync } from "esbuild";
 import { render } from "@lit-labs/ssr";
 import { collectResultSync } from "@lit-labs/ssr/lib/render-result.js";
-import type { Catalogue, Press, Route, Title } from "../src/types.ts";
+import { saleLink, type Catalogue, type Press, type Route, type Title } from "../src/types.ts";
 import { cardMaker } from "./cards.ts";
 import { headTags, jsonLd, metaOf, page, pathOf, shelves, themeOf } from "../src/views.ts";
 
@@ -124,7 +124,7 @@ const cardsSource = readFileSync(join(ROOT, "scripts/cards.ts"));
 for (const t of titles) {
   const coverJpg = readFileSync(join(ROOT, "content/covers", `${t.cover}.jpg`));
   const key = hash(Buffer.concat([cardsSource, coverJpg, Buffer.from(JSON.stringify(
-    [press.name, t.title, t.subtitle, t.author, t.amazon, t.coverSize]))]));
+    [press.name, t.title, t.subtitle, t.author, saleLink(t), t.coverSize]))]));
   const cached = join(CACHE, `${key}.jpg`);
   let jpg: Buffer;
   try { jpg = readFileSync(cached); }
@@ -209,9 +209,9 @@ for (const t of titles)
       throw new Error(`${t.slug}: alsoIn names the part it already stands in`);
   }
 
-// A title on sale has both its paperback link and its release date, or neither.
+// A title on sale has an Amazon link of some format and its release date, or neither.
 for (const t of titles)
-  if (!t.amazon !== !t.released) throw new Error(`${t.slug}: "amazon" and "released" go together`);
+  if (!saleLink(t) !== !t.released) throw new Error(`${t.slug}: an Amazon link and "released" go together`);
 
 // The sitemap: every page, with the date it last changed (a title's page changes when it goes
 // on sale).
@@ -228,7 +228,7 @@ ${routes.map(r => `  <url><loc>${abs(pathOf(r))}</loc><lastmod>${lastmod(r)}</la
 // its item appears the day it goes on sale, so a subscriber is told when a book can be bought.
 // The guid names that event (#available), not the page, so a reader that saw the page under the
 // earlier feed, which carried every title, still shows the release as new.
-const onSale = titles.filter(t => t.amazon && t.released)
+const onSale = titles.filter(t => saleLink(t) && t.released)
   .sort((a, b) => b.released!.localeCompare(a.released!) || (a.collection?.no ?? 0) - (b.collection?.no ?? 0));
 const rfc822 = (iso: string) => new Date(`${iso}T12:00:00Z`).toUTCString().replace("GMT", "+0000");
 const item = (t: Title) => {

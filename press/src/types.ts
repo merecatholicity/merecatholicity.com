@@ -107,11 +107,12 @@ export interface Title {
   format: string;
   /** ISO date the title joined the catalogue: the RSS item's date and the sitemap's lastmod. */
   listed: string;
-  /** ISO date it went on sale, set with `amazon`: the RSS item's date. The feed carries only the
+  /** ISO date it went on sale, set with its first Amazon link (`saleLink`): the RSS item's date. The feed carries only the
    *  titles on sale, so a subscriber hears of a book the week it can be bought, not when it is
    *  announced as coming soon. */
   released?: string;
-  /** The paperback's Amazon page. A title without one is not out yet: it shows "Coming soon". */
+  /** The paperback's Amazon page, where there is one. A title with no Amazon page of any format
+   *  is not out yet: it shows "Coming soon". */
   amazon?: string;
   /** The hardcover's Amazon page, where there is one. */
   hardcover?: string;
@@ -167,3 +168,9 @@ export type Route =
   | { kind: "title"; title: Title }
   | { kind: "missing" };
 
+/** A title is ON SALE when any of its formats has an Amazon page: the paperback's, else the
+ *  hardcover's, else the Kindle edition's (owner, 2026-11-30: the Newmans go out as hardcovers
+ *  first, their paperbacks later). This link, with `released`, is what puts a title in the feed,
+ *  the carousel's "Now available" and a shelf card's pill. */
+export const saleLink = (t: Pick<Title, "amazon" | "hardcover" | "kindle">): string | undefined =>
+  t.amazon || t.hardcover || t.kindle || undefined;
