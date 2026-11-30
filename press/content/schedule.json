@@ -519,7 +519,7 @@
      "slug": "common-sense-the-american-crisis"
     },
     {
-     "slug": "brutus-the-federal-farmer"
+     "slug": "the-farewell-address"
     }
    ],
    "paper": [
@@ -535,12 +535,10 @@
    "week": "2027-05-17",
    "hardcover": [
     {
-     "slug": "notes-of-debates-in-the-federal-convention",
-     "volume": "Volume 1"
+     "slug": "the-federalist"
     },
     {
-     "slug": "notes-of-debates-in-the-federal-convention",
-     "volume": "Volume 2"
+     "slug": "brutus-the-federal-farmer"
     }
    ],
    "paper": [
@@ -556,10 +554,12 @@
    "week": "2027-05-24",
    "hardcover": [
     {
-     "slug": "the-farewell-address"
+     "slug": "notes-of-debates-in-the-federal-convention",
+     "volume": "Volume 1"
     },
     {
-     "slug": "the-autobiography-of-benjamin-franklin"
+     "slug": "notes-of-debates-in-the-federal-convention",
+     "volume": "Volume 2"
     }
    ],
    "paper": [
@@ -575,10 +575,10 @@
    "week": "2027-05-31",
    "hardcover": [
     {
-     "slug": "hamilton-and-jefferson-on-the-constitution"
+     "slug": "the-autobiography-of-benjamin-franklin"
     },
     {
-     "slug": "notes-on-the-state-of-virginia"
+     "slug": "hamilton-and-jefferson-on-the-constitution"
     }
    ],
    "paper": [
@@ -594,10 +594,10 @@
    "week": "2027-06-07",
    "hardcover": [
     {
-     "slug": "religious-affections"
+     "slug": "notes-on-the-state-of-virginia"
     },
     {
-     "slug": "the-surprising-work-of-god"
+     "slug": "a-defence-of-the-constitutions"
     }
    ],
    "paper": [
@@ -613,10 +613,10 @@
    "week": "2027-06-14",
    "hardcover": [
     {
-     "slug": "whitefield-journals-and-sermons"
+     "slug": "religious-affections"
     },
     {
-     "slug": "freedom-of-the-will"
+     "slug": "the-surprising-work-of-god"
     }
    ],
    "paper": [
@@ -632,10 +632,10 @@
    "week": "2027-06-21",
    "hardcover": [
     {
-     "slug": "original-sin"
+     "slug": "whitefield-journals-and-sermons"
     },
     {
-     "slug": "the-elementary-spelling-book"
+     "slug": "freedom-of-the-will"
     }
    ],
    "paper": [
@@ -651,10 +651,10 @@
    "week": "2027-06-28",
    "hardcover": [
     {
-     "slug": "rays-new-primary-and-intellectual-arithmetic"
+     "slug": "original-sin"
     },
     {
-     "slug": "rays-new-practical-arithmetic"
+     "slug": "the-life-of-david-brainerd"
     }
    ],
    "paper": [
@@ -670,10 +670,10 @@
    "week": "2027-07-05",
    "hardcover": [
     {
-     "slug": "rays-new-higher-arithmetic"
+     "slug": "the-elementary-spelling-book"
     },
     {
-     "slug": "the-imitation-of-christ"
+     "slug": "rays-new-primary-and-intellectual-arithmetic"
     }
    ],
    "paper": [
@@ -689,12 +689,10 @@
    "week": "2027-07-12",
    "hardcover": [
     {
-     "slug": "the-divine-comedy",
-     "volume": "Volume 1: Inferno"
+     "slug": "rays-new-practical-arithmetic"
     },
     {
-     "slug": "the-divine-comedy",
-     "volume": "Volume 2: Purgatorio"
+     "slug": "rays-new-higher-arithmetic"
     }
    ],
    "paper": [
@@ -710,8 +708,7 @@
    "week": "2027-07-19",
    "hardcover": [
     {
-     "slug": "the-divine-comedy",
-     "volume": "Volume 3: Paradiso"
+     "slug": "the-imitation-of-christ"
     },
     {
      "slug": "the-pilgrims-progress"
@@ -730,12 +727,12 @@
    "week": "2027-07-26",
    "hardcover": [
     {
-     "slug": "morning-and-evening",
-     "volume": "Morning"
+     "slug": "the-divine-comedy",
+     "volume": "Volume 1: Inferno"
     },
     {
-     "slug": "morning-and-evening",
-     "volume": "Evening"
+     "slug": "the-divine-comedy",
+     "volume": "Volume 2: Purgatorio"
     }
    ],
    "paper": [
@@ -751,10 +748,11 @@
    "week": "2027-08-02",
    "hardcover": [
     {
-     "slug": "the-confessions-of-st-augustine"
+     "slug": "the-divine-comedy",
+     "volume": "Volume 3: Paradiso"
     },
     {
-     "slug": "introduction-to-the-devout-life"
+     "slug": "the-confessions-of-st-augustine"
     }
    ],
    "paper": [
@@ -770,10 +768,12 @@
    "week": "2027-08-09",
    "hardcover": [
     {
-     "slug": "meditations"
+     "slug": "morning-and-evening",
+     "volume": "Morning"
     },
     {
-     "slug": "the-princess-and-the-goblin-and-the-princess-and-curdie"
+     "slug": "morning-and-evening",
+     "volume": "Evening"
     }
    ],
    "paper": [
@@ -789,10 +789,10 @@
    "week": "2027-08-16",
    "hardcover": [
     {
-     "slug": "the-story-of-a-soul"
+     "slug": "introduction-to-the-devout-life"
     },
     {
-     "slug": "the-apostolic-fathers"
+     "slug": "meditations"
     }
    ],
    "paper": [
@@ -808,10 +808,10 @@
    "week": "2027-08-23",
    "hardcover": [
     {
-     "slug": "the-holy-rule-of-st-benedict"
+     "slug": "the-princess-and-the-goblin-and-the-princess-and-curdie"
     },
     {
-     "slug": "books-of-enoch"
+     "slug": "the-story-of-a-soul"
     }
    ],
    "paper": [
@@ -827,10 +827,10 @@
    "week": "2027-08-30",
    "hardcover": [
     {
-     "slug": "book-of-jubilees"
+     "slug": "the-apostolic-fathers"
     },
     {
-     "slug": "a-christmas-carol-the-chimes-the-cricket-on-the-hearth"
+     "slug": "the-holy-rule-of-st-benedict"
     }
    ],
    "paper": [
@@ -846,10 +846,10 @@
    "week": "2027-09-06",
    "hardcover": [
     {
-     "slug": "the-practice-of-the-presence-of-god"
+     "slug": "books-of-enoch"
     },
     {
-     "slug": "the-interior-castle"
+     "slug": "book-of-jubilees"
     }
    ],
    "paper": [
@@ -865,10 +865,10 @@
    "week": "2027-09-13",
    "hardcover": [
     {
-     "slug": "the-dark-night-of-the-soul"
+     "slug": "a-christmas-carol-the-chimes-the-cricket-on-the-hearth"
     },
     {
-     "slug": "revelations-of-divine-love"
+     "slug": "the-practice-of-the-presence-of-god"
     }
    ],
    "paper": [
@@ -884,10 +884,10 @@
    "week": "2027-09-20",
    "hardcover": [
     {
-     "slug": "the-cloud-of-unknowing"
+     "slug": "the-interior-castle"
     },
     {
-     "slug": "a-serious-call-to-a-devout-and-holy-life"
+     "slug": "the-dark-night-of-the-soul"
     }
    ],
    "paper": [
@@ -903,10 +903,10 @@
    "week": "2027-09-27",
    "hardcover": [
     {
-     "slug": "tremendous-trifles-and-all-things-considered"
+     "slug": "revelations-of-divine-love"
     },
     {
-     "slug": "whats-wrong-with-the-world-and-the-outline-of-sanity"
+     "slug": "the-cloud-of-unknowing"
     }
    ],
    "paper": [
@@ -922,10 +922,10 @@
    "week": "2027-10-04",
    "hardcover": [
     {
-     "slug": "grace-abounding-to-the-chief-of-sinners"
+     "slug": "a-serious-call-to-a-devout-and-holy-life"
     },
     {
-     "slug": "books-of-adam-and-eve"
+     "slug": "tremendous-trifles-and-all-things-considered"
     }
    ],
    "paper": [
@@ -941,10 +941,10 @@
    "week": "2027-10-11",
    "hardcover": [
     {
-     "slug": "apocryphal-gospels"
+     "slug": "whats-wrong-with-the-world-and-the-outline-of-sanity"
     },
     {
-     "slug": "kebra-nagast"
+     "slug": "grace-abounding-to-the-chief-of-sinners"
     }
    ],
    "paper": [
@@ -960,10 +960,10 @@
    "week": "2027-10-18",
    "hardcover": [
     {
-     "slug": "testaments-of-the-twelve-patriarchs"
+     "slug": "books-of-adam-and-eve"
     },
     {
-     "slug": "apocryphal-apocalypses"
+     "slug": "apocryphal-gospels"
     }
    ],
    "paper": [
@@ -979,10 +979,10 @@
    "week": "2027-10-25",
    "hardcover": [
     {
-     "slug": "the-mortification-of-sin-of-temptation"
+     "slug": "kebra-nagast"
     },
     {
-     "slug": "the-bruised-reed-the-souls-conflict"
+     "slug": "testaments-of-the-twelve-patriarchs"
     }
    ],
    "paper": [
@@ -998,10 +998,10 @@
    "week": "2027-11-01",
    "hardcover": [
     {
-     "slug": "the-reformed-pastor"
+     "slug": "apocryphal-apocalypses"
     },
     {
-     "slug": "all-things-for-good-the-doctrine-of-repentance"
+     "slug": "the-mortification-of-sin-of-temptation"
     }
    ],
    "paper": [
@@ -1017,10 +1017,10 @@
    "week": "2027-11-08",
    "hardcover": [
     {
-     "slug": "the-ninety-five-theses-the-bondage-of-the-will"
+     "slug": "the-bruised-reed-the-souls-conflict"
     },
     {
-     "slug": "on-the-incarnation-of-the-word"
+     "slug": "the-reformed-pastor"
     }
    ],
    "paper": [
@@ -1036,10 +1036,10 @@
    "week": "2027-11-15",
    "hardcover": [
     {
-     "slug": "st-patrick-his-writings-and-muirchus-life"
+     "slug": "all-things-for-good-the-doctrine-of-repentance"
     },
     {
-     "slug": "at-the-back-of-the-north-wind-and-dealings-with-the-fairies"
+     "slug": "the-ninety-five-theses-the-bondage-of-the-will"
     }
    ],
    "paper": [
@@ -1055,10 +1055,10 @@
    "week": "2027-11-22",
    "hardcover": [
     {
-     "slug": "the-wise-woman-the-day-boy-and-the-night-girl-and-the-carasoyn"
+     "slug": "on-the-incarnation-of-the-word"
     },
     {
-     "slug": "the-book-of-pastoral-rule"
+     "slug": "st-patrick-his-writings-and-muirchus-life"
     }
    ],
    "paper": [
@@ -1074,10 +1074,10 @@
    "week": "2027-11-29",
    "hardcover": [
     {
-     "slug": "paradise-lost"
+     "slug": "at-the-back-of-the-north-wind-and-dealings-with-the-fairies"
     },
     {
-     "slug": "mcguffeys-fifth-eclectic-reader"
+     "slug": "the-wise-woman-the-day-boy-and-the-night-girl-and-the-carasoyn"
     }
    ],
    "paper": [
@@ -1093,10 +1093,10 @@
    "week": "2027-12-06",
    "hardcover": [
     {
-     "slug": "mcguffeys-sixth-eclectic-reader"
+     "slug": "the-book-of-pastoral-rule"
     },
     {
-     "slug": "pride-and-prejudice"
+     "slug": "paradise-lost"
     }
    ],
    "paper": [
@@ -1112,10 +1112,10 @@
    "week": "2027-12-13",
    "hardcover": [
     {
-     "slug": "the-great-gatsby"
+     "slug": "mcguffeys-fifth-eclectic-reader"
     },
     {
-     "slug": "the-pursuit-of-god"
+     "slug": "mcguffeys-sixth-eclectic-reader"
     }
    ],
    "paper": [
@@ -1131,10 +1131,10 @@
    "week": "2027-12-20",
    "hardcover": [
     {
-     "slug": "on-the-priesthood"
+     "slug": "pride-and-prejudice"
     },
     {
-     "slug": "the-iliad"
+     "slug": "the-great-gatsby"
     }
    ],
    "paper": [
@@ -1150,10 +1150,10 @@
    "week": "2027-12-27",
    "hardcover": [
     {
-     "slug": "the-odyssey"
+     "slug": "the-pursuit-of-god"
     },
     {
-     "slug": "sense-and-sensibility"
+     "slug": "on-the-priesthood"
     }
    ],
    "paper": [
@@ -1169,10 +1169,10 @@
    "week": "2028-01-03",
    "hardcover": [
     {
-     "slug": "frankenstein"
+     "slug": "the-iliad"
     },
     {
-     "slug": "wuthering-heights"
+     "slug": "the-odyssey"
     }
    ],
    "paper": [
@@ -1190,10 +1190,10 @@
    "week": "2028-01-10",
    "hardcover": [
     {
-     "slug": "walden-civil-disobedience"
+     "slug": "sense-and-sensibility"
     },
     {
-     "slug": "all-quiet-on-the-western-front"
+     "slug": "frankenstein"
     }
    ],
    "paper": [
@@ -1209,10 +1209,10 @@
    "week": "2028-01-17",
    "hardcover": [
     {
-     "slug": "kabbalah"
+     "slug": "wuthering-heights"
     },
     {
-     "slug": "gnostic-heresies"
+     "slug": "walden-civil-disobedience"
     }
    ],
    "paper": [
@@ -1228,10 +1228,10 @@
    "week": "2028-01-24",
    "hardcover": [
     {
-     "slug": "the-republic"
+     "slug": "all-quiet-on-the-western-front"
     },
     {
-     "slug": "the-prince"
+     "slug": "kabbalah"
     }
    ],
    "paper": [
@@ -1247,10 +1247,10 @@
    "week": "2028-01-31",
    "hardcover": [
     {
-     "slug": "romeo-and-juliet-julius-caesar-the-merchant-of-venice"
+     "slug": "gnostic-heresies"
     },
     {
-     "slug": "a-midsummer-nights-dream-twelfth-night-much-ado-about-nothing-the-tempest"
+     "slug": "the-republic"
     }
    ],
    "paper": [
@@ -1266,10 +1266,10 @@
    "week": "2028-02-07",
    "hardcover": [
     {
-     "slug": "adventures-of-huckleberry-finn"
+     "slug": "the-prince"
     },
     {
-     "slug": "the-picture-of-dorian-gray"
+     "slug": "romeo-and-juliet-julius-caesar-the-merchant-of-venice"
     }
    ],
    "paper": [
@@ -1285,10 +1285,10 @@
    "week": "2028-02-14",
    "hardcover": [
     {
-     "slug": "the-sun-also-rises"
+     "slug": "a-midsummer-nights-dream-twelfth-night-much-ado-about-nothing-the-tempest"
     },
     {
-     "slug": "a-farewell-to-arms"
+     "slug": "adventures-of-huckleberry-finn"
     }
    ],
    "paper": [
@@ -1304,10 +1304,10 @@
    "week": "2028-02-21",
    "hardcover": [
     {
-     "slug": "the-first-and-second-apologies-of-st-justin-martyr"
+     "slug": "the-picture-of-dorian-gray"
     },
     {
-     "slug": "the-catechetical-lectures-of-st-cyril-of-jerusalem"
+     "slug": "the-sun-also-rises"
     }
    ],
    "paper": [
@@ -1323,10 +1323,10 @@
    "week": "2028-02-28",
    "hardcover": [
     {
-     "slug": "on-the-holy-spirit"
+     "slug": "a-farewell-to-arms"
     },
     {
-     "slug": "the-five-theological-orations"
+     "slug": "the-first-and-second-apologies-of-st-justin-martyr"
     }
    ],
    "paper": [
@@ -1342,10 +1342,10 @@
    "week": "2028-03-06",
    "hardcover": [
     {
-     "slug": "fifty-spiritual-homilies"
+     "slug": "the-catechetical-lectures-of-st-cyril-of-jerusalem"
     },
     {
-     "slug": "the-dialogues-of-st-gregory-the-great"
+     "slug": "on-the-holy-spirit"
     }
    ],
    "paper": [
@@ -1361,10 +1361,10 @@
    "week": "2028-03-13",
    "hardcover": [
     {
-     "slug": "an-exact-exposition-of-the-orthodox-faith"
+     "slug": "the-five-theological-orations"
     },
     {
-     "slug": "luther-table-talk"
+     "slug": "fifty-spiritual-homilies"
     }
    ],
    "paper": [
@@ -1380,10 +1380,10 @@
    "week": "2028-03-20",
    "hardcover": [
     {
-     "slug": "gullivers-travels"
+     "slug": "the-dialogues-of-st-gregory-the-great"
     },
     {
-     "slug": "the-scarlet-letter"
+     "slug": "an-exact-exposition-of-the-orthodox-faith"
     }
    ],
    "paper": [
@@ -1399,10 +1399,10 @@
    "week": "2028-03-27",
    "hardcover": [
     {
-     "slug": "strange-case-of-dr-jekyll-and-mr-hyde-the-merry-men"
+     "slug": "luther-table-talk"
     },
     {
-     "slug": "the-sound-and-the-fury"
+     "slug": "gullivers-travels"
     }
    ],
    "paper": [
@@ -1418,10 +1418,10 @@
    "week": "2028-04-03",
    "hardcover": [
     {
-     "slug": "catena-aurea-on-st-mark"
+     "slug": "the-scarlet-letter"
     },
     {
-     "slug": "all-of-grace-around-the-wicket-gate"
+     "slug": "strange-case-of-dr-jekyll-and-mr-hyde-the-merry-men"
     }
    ],
    "paper": [
@@ -1437,7 +1437,10 @@
    "week": "2028-04-10",
    "hardcover": [
     {
-     "slug": "the-commonitory"
+     "slug": "the-sound-and-the-fury"
+    },
+    {
+     "slug": "catena-aurea-on-st-mark"
     }
    ],
    "paper": [
@@ -1451,7 +1454,14 @@
   },
   {
    "week": "2028-04-17",
-   "hardcover": [],
+   "hardcover": [
+    {
+     "slug": "all-of-grace-around-the-wicket-gate"
+    },
+    {
+     "slug": "the-commonitory"
+    }
+   ],
    "paper": [
     {
      "slug": "testaments-of-the-twelve-patriarchs"
