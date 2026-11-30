@@ -883,7 +883,11 @@ function schedulePage(cat: Catalogue): TemplateResult {
       <span>Revised ${longDate(s.revised)}</span></p>
     ${months.map(ws => html`<section class="sched-month" aria-labelledby="m-${ws[0].week.slice(0, 7)}">
       <h2 id="m-${ws[0].week.slice(0, 7)}">${monthName(ws[0].week)}</h2>
-      ${ws.map(w => html`<div class="sched-week" id="w-${w.week}" data-week=${w.week}>
+      ${ws.map(w => html`${w.week === s.fuzzyFrom ? html`<div class="sched-fuzzy" role="note">
+        <hr>
+        <p><strong>Further ahead, the dates loosen.</strong> From here on each week is a rougher
+          estimate, and the order may well change as the press's plans grow.</p>
+      </div>` : nothing}<div class="sched-week" id="w-${w.week}" data-week=${w.week}>
         <h3 class="sched-date">Week of ${weekName(w.week)}</h3>
         <div class="sched-lane"><h4>Hardcover</h4>${lane(w.hardcover, "hardcover")}</div>
         <div class="sched-lane"><h4>Paperback and Kindle</h4>${lane(w.paper, "paper")}</div>
