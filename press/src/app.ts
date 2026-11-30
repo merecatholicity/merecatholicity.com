@@ -13,6 +13,7 @@ import { bindArt } from "./art.ts";
 import { bindCorner, bindTheme } from "./theme.ts";
 import { bindAnchors, measureStick } from "./anchors.ts";
 import { bindCover, fitCover } from "./cover.ts";
+import { bindSchedule } from "./schedule.ts";
 import { SHELF_BATCH, headIndex, headTags, metaOf, nav, page, routeOf, shelfOrder } from "./views.ts";
 
 const root = document.getElementById("app");
@@ -20,6 +21,7 @@ bindContact();
 bindSignup();
 bindAnchors();
 bindCover();
+bindSchedule();
 const src = root?.dataset.catalogue;
 /** The id an address's #hash names ("" for none, or one that does not decode). */
 const idOf = (hash: string) => { try { return decodeURIComponent(hash.slice(1)); } catch { return ""; } };
@@ -69,6 +71,7 @@ if (cat && root) {
     bindTheme(root, routeOf(path, cat));
     measureStick();
     fitCover();
+    bindSchedule(root);
     more.disconnect();
     const marker = root.querySelector(".shelf-more");
     if (marker) more.observe(marker);

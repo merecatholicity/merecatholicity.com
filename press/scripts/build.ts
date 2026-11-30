@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 import { build, transformSync } from "esbuild";
 import { render } from "@lit-labs/ssr";
 import { collectResultSync } from "@lit-labs/ssr/lib/render-result.js";
-import { saleLink, type Catalogue, type Press, type Route, type Title } from "../src/types.ts";
+import { saleLink, type Catalogue, type Press, type Route, type Schedule, type Title } from "../src/types.ts";
 import { cardMaker } from "./cards.ts";
 import { headTags, jsonLd, metaOf, page, pathOf, shelves, themeOf } from "../src/views.ts";
 
@@ -26,6 +26,27 @@ if (process.env.PRESS_URL) press.url = process.env.PRESS_URL.replace(/\/$/, "");
 const titles = (JSON.parse(read("content/titles.json")) as Title[])
   .slice().sort((a, b) => b.listed.localeCompare(a.listed));
 const cat: Catalogue = { press, titles };
+
+// The release schedule (content/schedule.json, written by the press's planning): only weeks,
+// slugs, volume words and what is out. Each slug must be a title here, each week a Monday in
+// order, so a stale or mistyped schedule fails the build rather than drawing a blank line.
+try { statSync(join(ROOT, "content/schedule.json")); cat.schedule = JSON.parse(read("content/schedule.json")) as Schedule; }
+catch (e) { if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e; }
+if (cat.schedule) {
+  const slugs = new Set(titles.map(t => t.slug));
+  let prev = "";
+  for (const w of cat.schedule.weeks) {
+    const d = new Date(`${w.week}T00:00:00Z`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(w.week) || d.getUTCDay() !== 1 || w.week <= prev)
+      throw new Error(`schedule: ${w.week} is not a Monday after ${prev || "the start"}`);
+    prev = w.week;
+    for (const it of [...w.hardcover, ...w.paper]) {
+      if (!slugs.has(it.slug)) throw new Error(`schedule: ${w.week} names ${it.slug}, which is no title`);
+      const extra = Object.keys(it).filter(k => !["slug", "volume", "out"].includes(k));
+      if (extra.length) throw new Error(`schedule: ${it.slug} carries ${extra.join(", ")}: only slug, volume and out are public`);
+    }
+  }
+}
 
 /** A JPEG's width and height, from its first frame header (SOF0 to SOF15, less the markers
  *  that share the range: DHT, JPG and DAC). */
@@ -169,6 +190,7 @@ ${headTags(meta, cat).map(([a, k, v]) => `<meta ${a}="${k}" content="${esc(v)}">
 }
 
 const routes: Route[] = [{ kind: "home" }, { kind: "about" }, { kind: "contact" }, { kind: "privacy" }, { kind: "terms" },
+  ...(cat.schedule ? [{ kind: "schedule" as const }] : []),
   ...shelves(cat).map(collection => ({ kind: "collection" as const, collection })), 
   ...press.recommended.flatMap(shelf => [{ kind: "recs" as const, shelf },
     ...shelf.items.map(item => ({ kind: "rec" as const, shelf, item }))]),
@@ -217,7 +239,8 @@ for (const t of titles)
 // on sale).
 const changed = (t: Title) => t.released && t.released > t.listed ? t.released : t.listed;
 const newest = titles.map(changed).sort().at(-1) ?? "2026-11-11";
-const lastmod = (r: Route) => r.kind === "title" ? changed(r.title) : newest;
+const lastmod = (r: Route) => r.kind === "title" ? changed(r.title)
+  : r.kind === "schedule" && cat.schedule ? cat.schedule.revised : newest;
 writeFileSync(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${routes.map(r => `  <url><loc>${abs(pathOf(r))}</loc><lastmod>${lastmod(r)}</lastmod></url>`).join("\n")}
