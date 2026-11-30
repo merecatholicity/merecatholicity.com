@@ -34,6 +34,11 @@ try { statSync(join(ROOT, "content/schedule.json")); cat.schedule = JSON.parse(r
 catch (e) { if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e; }
 if (cat.schedule) {
   const slugs = new Set(titles.map(t => t.slug));
+  const top = Object.keys(cat.schedule).filter(k => !["revised", "weeks", "fuzzyFrom"].includes(k));
+  if (top.length) throw new Error(`schedule: ${top.join(", ")}: only revised, weeks and fuzzyFrom are public`);
+  const fuzzy = cat.schedule.fuzzyFrom;
+  if (fuzzy !== undefined && !cat.schedule.weeks.some(w => w.week === fuzzy))
+    throw new Error(`schedule: fuzzyFrom ${fuzzy} is no week of the schedule`);
   let prev = "";
   for (const w of cat.schedule.weeks) {
     const d = new Date(`${w.week}T00:00:00Z`);

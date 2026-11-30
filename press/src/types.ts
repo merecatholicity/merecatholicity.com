@@ -162,7 +162,13 @@ export interface ScheduleWeek { week: string; hardcover: ScheduleItem[]; paper: 
 
 /** The public release schedule (/schedule/): every week from the first release, each an
  *  estimate. `revised` is the day its weeks last changed. */
-export interface Schedule { revised: string; weeks: ScheduleWeek[] }
+export interface Schedule {
+  revised: string;
+  weeks: ScheduleWeek[];
+  /** The Monday from which the dates are looser (the press's planning sets it): the page draws a
+   *  dashed rule there and says so. */
+  fuzzyFrom?: string;
+}
 
 export interface Catalogue {
   press: Press;

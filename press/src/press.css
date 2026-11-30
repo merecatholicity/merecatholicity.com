@@ -811,6 +811,10 @@ main > .filter:first-child { margin-top: 18px; }
 .sched-vol { color: var(--muted-c); }
 .sched-done { white-space: nowrap; color: var(--gold); font-size: .85rem; }
 .sched-none { margin: 0; color: var(--muted-c); font-size: .95rem; }
+/* Where the plan loosens (schedule.json fuzzyFrom): a heavy dashed rule and a word to the reader. */
+.sched-fuzzy { margin: 36px 0 8px; }
+.sched-fuzzy hr { border: 0; border-top: 4px dashed var(--gold); margin: 0 0 14px; }
+.sched-fuzzy p { margin: 0; color: var(--ink-soft); }
 @media (max-width: 640px) {
   .sched-week { grid-template-columns: 1fr; padding: 14px 4px; }
   .sched-week.now { padding: 14px 10px; }
