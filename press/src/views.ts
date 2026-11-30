@@ -2,7 +2,7 @@
 // server (@lit-labs/ssr), and the browser renders the same templates when it navigates,
 // so the first paint and every later one come from one source.
 import { html, nothing, type TemplateResult } from "lit";
-import { type Catalogue, type Collection, type Part, type Recommendations, type Recommended, type Route, type Title } from "./types.ts";
+import { saleLink, type Catalogue, type Collection, type Part, type Recommendations, type Recommended, type Route, type Title } from "./types.ts";
 
 /** The shelf draws this many cards at first, and this many more each time the reader nears
  *  its end (app.ts watches for that), so a long catalogue costs a phone only what it shows. */
@@ -327,10 +327,11 @@ export function jsonLd(route: Route, cat: Catalogue): object {
       ...(t.author ? { author: { "@type": "Person", name: t.author } } : {}), publisher: { "@id": org["@id"] },
       image: abs(`/covers/${t.cover}.jpg`), inLanguage: "en",
       ...(t.description.length ? { description: plainText(t.description.join(" ")) } : {}),
-      ...(t.amazon ? {
-        workExample: [edition("Paperback", t.amazon), ...(t.hardcover ? [edition("Hardcover", t.hardcover)] : []),
+      ...(saleLink(t) ? {
+        workExample: [...(t.amazon ? [edition("Paperback", t.amazon)] : []),
+          ...(t.hardcover ? [edition("Hardcover", t.hardcover)] : []),
           ...(t.kindle ? [edition("EBook", t.kindle)] : [])],
-        sameAs: [t.amazon, ...[t.hardcover, t.kindle].filter((u): u is string => !!u && u !== t.amazon)],
+        sameAs: [...new Set([t.amazon, t.hardcover, t.kindle].filter((u): u is string => !!u))],
       } : {}),
     }],
   };
@@ -375,15 +376,25 @@ const avail = () => html`<span class="soon soon-small avail">Available now</span
 const paperback = (t: Title) => html`<a class="btn btn-paper" href=${t.amazon} rel="noopener"
   target="_blank"><span>Paperback on Amazon<span class="sr"> of ${t.title}</span></span></a>`;
 
+/** The hardcover's button, the blue. */
+const hardcover = (t: Title) => html`<a class="btn btn-hard" href=${t.hardcover} rel="noopener" target="_blank"><span>Hardcover
+    on Amazon<span class="sr"> of ${t.title}</span></span></a>`;
+
+/** The Kindle edition's button, the gold. */
+const kindle = (t: Title) => html`<a class="btn btn-kindle" href=${t.kindle} rel="noopener" target="_blank"><span>Kindle on
+    Amazon<span class="sr"> edition of ${t.title}</span></span></a>`;
+
 /** The buy buttons, in the order the press would sell them: green for the paperback, blue for
- *  the hardcover, gold for the Kindle edition. All three stand on the title's own page only, the
- *  featured reads carry the paperback alone, and the shelves none (owner, 2026-11-13). */
-const buy = (t: Title) => !t.amazon ? soon() : html`
-  ${paperback(t)}
-  ${t.hardcover ? html`<a class="btn btn-hard" href=${t.hardcover} rel="noopener" target="_blank"><span>Hardcover
-    on Amazon<span class="sr"> of ${t.title}</span></span></a>` : nothing}
-  ${t.kindle ? html`<a class="btn btn-kindle" href=${t.kindle} rel="noopener" target="_blank"><span>Kindle on
-    Amazon<span class="sr"> edition of ${t.title}</span></span></a>` : nothing}`;
+ *  the hardcover, gold for the Kindle edition, each only where that format is out (a Newman goes
+ *  out as a hardcover first: owner, 2026-11-30). All stand on the title's own page only, the
+ *  featured reads carry the first alone, and the shelves none (owner, 2026-11-13). */
+const buy = (t: Title) => !saleLink(t) ? soon() : html`
+  ${t.amazon ? paperback(t) : nothing}
+  ${t.hardcover ? hardcover(t) : nothing}
+  ${t.kindle ? kindle(t) : nothing}`;
+
+/** The one button a featured read carries: the first format out, in the order of `buy`. */
+const firstBuy = (t: Title) => t.amazon ? paperback(t) : t.hardcover ? hardcover(t) : t.kindle ? kindle(t) : soon();
 
 /** A shelf's card. Its number is its own collection's, so a book drawn on another collection's
  *  shelf (`alsoIn`) shows none there. On a shelf's own page the first row loads at once (`eager`), it being the
@@ -398,7 +409,7 @@ const card = ({ t, c }: Slot, eager: boolean, high = false) => html`<li class="c
     ${t.subtitle ? html`<span class="card-sub">${t.subtitle}</span>` : nothing}
     ${t.author ? html`<span class="card-author">${t.author}</span>` : nothing}
   </a>
-  <p class="card-buy">${t.amazon ? avail() : soon(true)}</p>
+  <p class="card-buy">${saleLink(t) ? avail() : soon(true)}</p>
 </li>`;
 
 type Placed = Slot & { i: number };
@@ -484,13 +495,13 @@ function featured(cat: Catalogue): TemplateResult {
           <a class="slide-cover" href=${href} tabindex="-1" aria-hidden="true">
             ${cover(t, "(max-width: 720px) 46vw, 300px", i === 0)}</a>
           <div class="slide-text">
-            <p class="slide-kicker">${[c ? seriesLine(t, cat) : "", t.amazon ? "Now available" : c ? "" : "Lérins Press"]
+            <p class="slide-kicker">${[c ? seriesLine(t, cat) : "", saleLink(t) ? "Now available" : c ? "" : "Lérins Press"]
               .filter(Boolean).join(" · ")}</p>
             <h3 class="slide-title"><a href=${href}>${t.title}</a></h3>
             ${t.subtitle ? html`<p class="slide-sub">${t.subtitle}</p>` : nothing}
             ${t.author ? html`<p class="slide-author">${t.author}</p>` : nothing}
             ${t.lead[0] ? html`<p class="slide-lead">${t.lead[0]}</p>` : nothing}
-            <p class="slide-actions">${t.amazon ? paperback(t) : soon()}<a class="slide-more" href=${href}>About this book</a></p>
+            <p class="slide-actions">${firstBuy(t)}<a class="slide-more" href=${href}>About this book</a></p>
           </div>
         </article>`;
       })}
