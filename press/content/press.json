@@ -318,26 +318,6 @@
           ]
         },
         {
-          "slug": "luthers-small-catechism",
-          "title": "Luther's Small Catechism with Explanation",
-          "subtitle": "2017 Edition",
-          "publisher": "Concordia Publishing House",
-          "cover": "catechism-luther-small",
-          "buy": [
-            {
-              "format": "Hardcover",
-              "url": "https://www.amazon.com/dp/0758660243?linkCode=ll2&tag=lerinspress-20&linkId=4bb98180cff927489796615315e7a203&language=en_US&ref_=as_li_ss_tl"
-            }
-          ],
-          "lead": [
-            "Martin Luther's Small Catechism, the Lutheran churches' book of instruction for nearly five centuries, with a full Explanation in question and answer."
-          ],
-          "description": [
-            "Luther wrote the Small Catechism for households and their heads to teach the faith at home. It sets out the Six Chief Parts of Christian doctrine: the Ten Commandments, the Apostles' Creed, the Lord's Prayer, Holy Baptism, Confession and the Office of the Keys, and the Sacrament of the Altar, teaching throughout the Law that shows sin and the Gospel that forgives it.",
-            "This 2017 edition from Concordia adds an Explanation of more than 300 questions and answers with over 1,000 Scripture references, drawn from Scripture and the Lutheran Confessions. It also gives prayers, psalms, hymns and table blessings, guidance for Holy Communion, the Table of Duties, and appendices on the Church year, with a glossary and indexes. It is a hardcover."
-          ]
-        },
-        {
           "slug": "concordia-pocket",
           "title": "Concordia: The Lutheran Confessions",
           "subtitle": "Pocket Edition",
