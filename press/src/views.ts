@@ -400,8 +400,12 @@ const buy = (t: Title) => !saleLink(t) ? soon() : html`
   ${t.hardcover ? hardcover(t) : nothing}
   ${t.kindle ? kindle(t) : nothing}`;
 
-/** The one button a featured read carries: the first format out, in the order of `buy`. */
-const firstBuy = (t: Title) => t.amazon ? paperback(t) : t.hardcover ? hardcover(t) : t.kindle ? kindle(t) : soon();
+/** The one button a featured read carries: the first format out, in the order of `buy`, except
+ *  that a Newman with its hardcover out carries the blue (owner, 2026-11-30: the Newmans go out as
+ *  hardcovers first). */
+const firstBuy = (t: Title) =>
+  t.hardcover && t.collection?.slug === "lerins-newman" ? hardcover(t)
+    : t.amazon ? paperback(t) : t.hardcover ? hardcover(t) : t.kindle ? kindle(t) : soon();
 
 /** A shelf's card. Its number is its own collection's, so a book drawn on another collection's
  *  shelf (`alsoIn`) shows none there. On a shelf's own page the first row loads at once (`eager`), it being the
