@@ -115,12 +115,10 @@
    ],
    "paper": [
     {
-     "slug": "morning-and-evening",
-     "volume": "Morning"
+     "slug": "morning-and-evening"
     },
     {
-     "slug": "morning-and-evening",
-     "volume": "Evening"
+     "slug": "the-apostolic-fathers"
     }
    ]
   },
@@ -136,10 +134,10 @@
    ],
    "paper": [
     {
-     "slug": "the-apostolic-fathers"
+     "slug": "the-pilgrims-progress"
     },
     {
-     "slug": "the-pilgrims-progress"
+     "slug": "meditations"
     }
    ]
   },
@@ -155,10 +153,10 @@
    ],
    "paper": [
     {
-     "slug": "meditations"
+     "slug": "books-of-enoch"
     },
     {
-     "slug": "books-of-enoch"
+     "slug": "book-of-jubilees"
     }
    ]
   },
@@ -174,10 +172,10 @@
    ],
    "paper": [
     {
-     "slug": "book-of-jubilees"
+     "slug": "testaments-of-the-twelve-patriarchs"
     },
     {
-     "slug": "testaments-of-the-twelve-patriarchs"
+     "slug": "sibylline-oracles"
     }
    ]
   },
@@ -193,10 +191,10 @@
    ],
    "paper": [
     {
-     "slug": "sibylline-oracles"
+     "slug": "the-practice-of-the-presence-of-god"
     },
     {
-     "slug": "the-practice-of-the-presence-of-god"
+     "slug": "on-the-incarnation-of-the-word"
     }
    ]
   },
@@ -212,10 +210,10 @@
    ],
    "paper": [
     {
-     "slug": "on-the-incarnation-of-the-word"
+     "slug": "the-pursuit-of-god"
     },
     {
-     "slug": "the-pursuit-of-god"
+     "slug": "the-princess-and-the-goblin-and-the-princess-and-curdie"
     }
    ]
   },
@@ -252,10 +250,10 @@
    ],
    "paper": [
     {
-     "slug": "the-princess-and-the-goblin-and-the-princess-and-curdie"
+     "slug": "the-church-history-of-eusebius"
     },
     {
-     "slug": "the-church-history-of-eusebius"
+     "slug": "the-story-of-a-soul"
     }
    ]
   },
@@ -271,10 +269,10 @@
    ],
    "paper": [
     {
-     "slug": "the-story-of-a-soul"
+     "slug": "introduction-to-the-devout-life"
     },
     {
-     "slug": "introduction-to-the-devout-life"
+     "slug": "the-great-gatsby"
     }
    ]
   },
@@ -290,10 +288,10 @@
    ],
    "paper": [
     {
-     "slug": "the-great-gatsby"
+     "slug": "pride-and-prejudice"
     },
     {
-     "slug": "pride-and-prejudice"
+     "slug": "mcguffeys-primer-first-and-second-readers"
     }
    ]
   },
@@ -309,10 +307,10 @@
    ],
    "paper": [
     {
-     "slug": "mcguffeys-primer-first-and-second-readers"
+     "slug": "mcguffeys-third-eclectic-reader"
     },
     {
-     "slug": "mcguffeys-third-eclectic-reader"
+     "slug": "mcguffeys-fourth-eclectic-reader"
     }
    ]
   },
@@ -328,10 +326,10 @@
    ],
    "paper": [
     {
-     "slug": "mcguffeys-fourth-eclectic-reader"
+     "slug": "mcguffeys-fifth-eclectic-reader"
     },
     {
-     "slug": "mcguffeys-fifth-eclectic-reader"
+     "slug": "mcguffeys-sixth-eclectic-reader"
     }
    ]
   },
@@ -347,10 +345,10 @@
    ],
    "paper": [
     {
-     "slug": "mcguffeys-sixth-eclectic-reader"
+     "slug": "the-elementary-spelling-book"
     },
     {
-     "slug": "the-elementary-spelling-book"
+     "slug": "rays-new-primary-and-intellectual-arithmetic"
     }
    ]
   },
@@ -366,10 +364,10 @@
    ],
    "paper": [
     {
-     "slug": "rays-new-primary-and-intellectual-arithmetic"
+     "slug": "rays-new-practical-arithmetic"
     },
     {
-     "slug": "rays-new-practical-arithmetic"
+     "slug": "rays-new-higher-arithmetic"
     }
    ]
   },
@@ -385,10 +383,10 @@
    ],
    "paper": [
     {
-     "slug": "rays-new-higher-arithmetic"
+     "slug": "frankenstein"
     },
     {
-     "slug": "frankenstein"
+     "slug": "the-dark-night-of-the-soul"
     }
    ]
   },
@@ -404,10 +402,10 @@
    ],
    "paper": [
     {
-     "slug": "the-dark-night-of-the-soul"
+     "slug": "the-interior-castle"
     },
     {
-     "slug": "the-interior-castle"
+     "slug": "the-holy-rule-of-st-benedict"
     }
    ]
   },
@@ -423,10 +421,10 @@
    ],
    "paper": [
     {
-     "slug": "the-holy-rule-of-st-benedict"
+     "slug": "the-everlasting-man-and-the-thing"
     },
     {
-     "slug": "the-everlasting-man-and-the-thing"
+     "slug": "the-prince"
     }
    ]
   },
@@ -442,10 +440,10 @@
    ],
    "paper": [
     {
-     "slug": "the-prince"
+     "slug": "all-quiet-on-the-western-front"
     },
     {
-     "slug": "all-quiet-on-the-western-front"
+     "slug": "the-odyssey"
     }
    ]
   },
@@ -528,7 +526,7 @@
      "volume": "Volume 3"
     },
     {
-     "slug": "the-odyssey"
+     "slug": "newman-apologia"
     }
    ]
   },
@@ -544,10 +542,10 @@
    ],
    "paper": [
     {
-     "slug": "newman-apologia"
+     "slug": "the-autobiography-of-benjamin-franklin"
     },
     {
-     "slug": "the-autobiography-of-benjamin-franklin"
+     "slug": "on-the-holy-spirit"
     }
    ]
   },
@@ -660,10 +658,10 @@
    ],
    "paper": [
     {
-     "slug": "on-the-holy-spirit"
+     "slug": "sense-and-sensibility"
     },
     {
-     "slug": "sense-and-sensibility"
+     "slug": "wuthering-heights"
     }
    ]
   },
@@ -679,10 +677,10 @@
    ],
    "paper": [
     {
-     "slug": "wuthering-heights"
+     "slug": "the-mortification-of-sin-of-temptation"
     },
     {
-     "slug": "the-mortification-of-sin-of-temptation"
+     "slug": "books-of-adam-and-eve"
     }
    ]
   },
@@ -698,10 +696,12 @@
    ],
    "paper": [
     {
-     "slug": "books-of-adam-and-eve"
+     "slug": "the-paradise-of-the-holy-fathers",
+     "volume": "Volume 1"
     },
     {
-     "slug": "the-cloud-of-unknowing"
+     "slug": "the-paradise-of-the-holy-fathers",
+     "volume": "Volume 2"
     }
    ]
   },
@@ -717,12 +717,10 @@
    ],
    "paper": [
     {
-     "slug": "the-paradise-of-the-holy-fathers",
-     "volume": "Volume 1"
+     "slug": "the-cloud-of-unknowing"
     },
     {
-     "slug": "the-paradise-of-the-holy-fathers",
-     "volume": "Volume 2"
+     "slug": "newman-idea"
     }
    ]
   },
@@ -738,10 +736,10 @@
    ],
    "paper": [
     {
-     "slug": "newman-idea"
+     "slug": "newman-gerontius"
     },
     {
-     "slug": "newman-gerontius"
+     "slug": "newman-grammar"
     }
    ]
   },
@@ -757,10 +755,10 @@
    ],
    "paper": [
     {
-     "slug": "newman-grammar"
+     "slug": "all-of-grace-around-the-wicket-gate"
     },
     {
-     "slug": "all-of-grace-around-the-wicket-gate"
+     "slug": "paradise-lost"
     }
    ]
   },
@@ -776,10 +774,10 @@
    ],
    "paper": [
     {
-     "slug": "paradise-lost"
+     "slug": "a-christmas-carol-the-chimes-the-cricket-on-the-hearth"
     },
     {
-     "slug": "a-christmas-carol-the-chimes-the-cricket-on-the-hearth"
+     "slug": "the-iliad"
     }
    ]
   },
@@ -795,10 +793,10 @@
    ],
    "paper": [
     {
-     "slug": "the-iliad"
+     "slug": "book-of-jasher"
     },
     {
-     "slug": "book-of-jasher"
+     "slug": "hamlet-othello-king-lear-macbeth"
     }
    ]
   },
@@ -814,10 +812,10 @@
    ],
    "paper": [
     {
-     "slug": "hamlet-othello-king-lear-macbeth"
+     "slug": "romeo-and-juliet-julius-caesar-the-merchant-of-venice"
     },
     {
-     "slug": "romeo-and-juliet-julius-caesar-the-merchant-of-venice"
+     "slug": "a-midsummer-nights-dream-twelfth-night-much-ado-about-nothing-the-tempest"
     }
    ]
   },
@@ -833,10 +831,10 @@
    ],
    "paper": [
     {
-     "slug": "a-midsummer-nights-dream-twelfth-night-much-ado-about-nothing-the-tempest"
+     "slug": "revelations-of-divine-love"
     },
     {
-     "slug": "revelations-of-divine-love"
+     "slug": "the-ninety-five-theses-the-bondage-of-the-will"
     }
    ]
   },
@@ -852,10 +850,10 @@
    ],
    "paper": [
     {
-     "slug": "the-ninety-five-theses-the-bondage-of-the-will"
+     "slug": "all-things-for-good-the-doctrine-of-repentance"
     },
     {
-     "slug": "all-things-for-good-the-doctrine-of-repentance"
+     "slug": "kabbalah"
     }
    ]
   },
@@ -871,10 +869,10 @@
    ],
    "paper": [
     {
-     "slug": "kabbalah"
+     "slug": "generall-historie-of-virginia"
     },
     {
-     "slug": "generall-historie-of-virginia"
+     "slug": "of-plymouth-plantation"
     }
    ]
   },
@@ -890,10 +888,10 @@
    ],
    "paper": [
     {
-     "slug": "of-plymouth-plantation"
+     "slug": "god-had-chosen-this-country"
     },
     {
-     "slug": "god-had-chosen-this-country"
+     "slug": "newman-meditations"
     }
    ]
   },
@@ -911,10 +909,10 @@
    ],
    "paper": [
     {
-     "slug": "newman-meditations"
+     "slug": "apocryphal-gospels"
     },
     {
-     "slug": "apocryphal-gospels"
+     "slug": "apocryphal-acts"
     }
    ]
   },
@@ -931,10 +929,10 @@
    ],
    "paper": [
     {
-     "slug": "apocryphal-acts"
+     "slug": "apocryphal-apocalypses"
     },
     {
-     "slug": "apocryphal-apocalypses"
+     "slug": "jane-eyre"
     }
    ]
   },
@@ -950,10 +948,12 @@
    ],
    "paper": [
     {
-     "slug": "jane-eyre"
+     "slug": "don-quixote",
+     "volume": "Volume 1"
     },
     {
-     "slug": "tremendous-trifles-and-all-things-considered"
+     "slug": "don-quixote",
+     "volume": "Volume 2"
     }
    ]
   },
@@ -969,12 +969,10 @@
    ],
    "paper": [
     {
-     "slug": "don-quixote",
-     "volume": "Volume 1"
+     "slug": "tremendous-trifles-and-all-things-considered"
     },
     {
-     "slug": "don-quixote",
-     "volume": "Volume 2"
+     "slug": "kebra-nagast"
     }
    ]
   },
@@ -990,10 +988,10 @@
    ],
    "paper": [
     {
-     "slug": "kebra-nagast"
+     "slug": "st-patrick-his-writings-and-muirchus-life"
     },
     {
-     "slug": "st-patrick-his-writings-and-muirchus-life"
+     "slug": "gnostic-heresies"
     }
    ]
   },
@@ -1009,10 +1007,10 @@
    ],
    "paper": [
     {
-     "slug": "gnostic-heresies"
+     "slug": "northanger-abbey-persuasion"
     },
     {
-     "slug": "northanger-abbey-persuasion"
+     "slug": "newman-development"
     }
    ]
   },
@@ -1049,10 +1047,10 @@
    ],
    "paper": [
     {
-     "slug": "newman-development"
+     "slug": "newman-loss-and-gain"
     },
     {
-     "slug": "newman-loss-and-gain"
+     "slug": "crime-and-punishment"
     }
    ]
   },
@@ -1068,10 +1066,10 @@
    ],
    "paper": [
     {
-     "slug": "crime-and-punishment"
+     "slug": "emma"
     },
     {
-     "slug": "emma"
+     "slug": "great-expectations"
     }
    ]
   },
@@ -1691,7 +1689,7 @@
      "slug": "newman-callista"
     },
     {
-     "slug": "great-expectations"
+     "slug": "mansfield-park"
     }
    ]
   },
@@ -1700,10 +1698,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "mansfield-park"
+     "slug": "the-conferences-of-john-cassian"
     },
     {
-     "slug": "the-conferences-of-john-cassian"
+     "slug": "the-canterbury-tales"
     }
    ]
   },
@@ -1712,10 +1710,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "the-canterbury-tales"
+     "slug": "unspoken-sermons"
     },
     {
-     "slug": "unspoken-sermons"
+     "slug": "the-city-of-god"
     }
    ]
   },
@@ -1724,10 +1722,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "the-city-of-god"
+     "slug": "moby-dick"
     },
     {
-     "slug": "moby-dick"
+     "slug": "newman-historical2"
     }
    ]
   },
@@ -1736,10 +1734,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "newman-historical2"
+     "slug": "newman-historical1"
     },
     {
-     "slug": "newman-historical1"
+     "slug": "newman-historical3"
     }
    ]
   },
@@ -1748,10 +1746,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "newman-historical3"
+     "slug": "whats-wrong-with-the-world-and-the-outline-of-sanity"
     },
     {
-     "slug": "whats-wrong-with-the-world-and-the-outline-of-sanity"
+     "slug": "a-serious-call-to-a-devout-and-holy-life"
     }
    ]
   },
@@ -1760,10 +1758,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "a-serious-call-to-a-devout-and-holy-life"
+     "slug": "grace-abounding-to-the-chief-of-sinners"
     },
     {
-     "slug": "grace-abounding-to-the-chief-of-sinners"
+     "slug": "catena-aurea-on-st-mark"
     }
    ]
   },
@@ -1814,10 +1812,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "catena-aurea-on-st-mark"
+     "slug": "the-reformed-catholic-reader-1"
     },
     {
-     "slug": "the-reformed-catholic-reader-1"
+     "slug": "the-reformed-catholic-reader-2"
     }
    ]
   },
@@ -1826,10 +1824,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "the-reformed-catholic-reader-2"
+     "slug": "the-reformed-catholic-reader-3"
     },
     {
-     "slug": "the-reformed-catholic-reader-3"
+     "slug": "the-evangelical-catholic-reader-1"
     }
    ]
   },
@@ -1838,10 +1836,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "the-evangelical-catholic-reader-1"
+     "slug": "the-evangelical-catholic-reader-2"
     },
     {
-     "slug": "the-evangelical-catholic-reader-2"
+     "slug": "the-evangelical-catholic-reader-3"
     }
    ]
   },
@@ -1850,10 +1848,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "the-evangelical-catholic-reader-3"
+     "slug": "the-anglo-catholic-reader-1"
     },
     {
-     "slug": "the-anglo-catholic-reader-1"
+     "slug": "the-anglo-catholic-reader-2"
     }
    ]
   },
@@ -1862,10 +1860,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "the-anglo-catholic-reader-2"
+     "slug": "the-anglo-catholic-reader-3"
     },
     {
-     "slug": "the-anglo-catholic-reader-3"
+     "slug": "newman-british-critic"
     }
    ]
   },
@@ -1874,10 +1872,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "newman-british-critic"
+     "slug": "newman-athanasius1"
     },
     {
-     "slug": "newman-athanasius1"
+     "slug": "newman-athanasius2"
     }
    ]
   },
@@ -1886,10 +1884,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "newman-athanasius2"
+     "slug": "newman-athanasius-tracts"
     },
     {
-     "slug": "newman-athanasius-tracts"
+     "slug": "newman-essays2"
     }
    ]
   },
@@ -1898,10 +1896,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "newman-essays2"
+     "slug": "newman-essays1"
     },
     {
-     "slug": "newman-essays1"
+     "slug": "the-republic"
     }
    ]
   },
@@ -1910,10 +1908,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "the-republic"
+     "slug": "walden-civil-disobedience"
     },
     {
-     "slug": "walden-civil-disobedience"
+     "slug": "a-farewell-to-arms"
     }
    ]
   },
@@ -1922,10 +1920,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "a-farewell-to-arms"
+     "slug": "the-scarlet-letter"
     },
     {
-     "slug": "the-scarlet-letter"
+     "slug": "at-the-back-of-the-north-wind-and-dealings-with-the-fairies"
     }
    ]
   },
@@ -1934,10 +1932,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "at-the-back-of-the-north-wind-and-dealings-with-the-fairies"
+     "slug": "the-wise-woman-the-day-boy-and-the-night-girl-and-the-carasoyn"
     },
     {
-     "slug": "the-wise-woman-the-day-boy-and-the-night-girl-and-the-carasoyn"
+     "slug": "newman-norfolk"
     }
    ]
   },
@@ -1946,10 +1944,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "newman-norfolk"
+     "slug": "the-bruised-reed-the-souls-conflict"
     },
     {
-     "slug": "the-bruised-reed-the-souls-conflict"
+     "slug": "the-reformed-pastor"
     }
    ]
   },
@@ -1958,10 +1956,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "the-reformed-pastor"
+     "slug": "adventures-of-huckleberry-finn"
     },
     {
-     "slug": "adventures-of-huckleberry-finn"
+     "slug": "the-picture-of-dorian-gray"
     }
    ]
   },
@@ -1970,10 +1968,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "the-picture-of-dorian-gray"
+     "slug": "the-sun-also-rises"
     },
     {
-     "slug": "the-sun-also-rises"
+     "slug": "the-first-and-second-apologies-of-st-justin-martyr"
     }
    ]
   },
@@ -1982,10 +1980,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "the-first-and-second-apologies-of-st-justin-martyr"
+     "slug": "the-catechetical-lectures-of-st-cyril-of-jerusalem"
     },
     {
-     "slug": "the-catechetical-lectures-of-st-cyril-of-jerusalem"
+     "slug": "the-five-theological-orations"
     }
    ]
   },
@@ -1994,27 +1992,15 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "the-five-theological-orations"
+     "slug": "on-the-priesthood"
     },
     {
-     "slug": "on-the-priesthood"
+     "slug": "newman-justification"
     }
    ]
   },
   {
    "week": "2029-02-05",
-   "hardcover": [],
-   "paper": [
-    {
-     "slug": "newman-justification"
-    },
-    {
-     "slug": "newman-sayings"
-    }
-   ]
-  },
-  {
-   "week": "2029-02-12",
    "hardcover": [],
    "paper": [
     {
@@ -2028,14 +2014,26 @@
    ]
   },
   {
+   "week": "2029-02-12",
+   "hardcover": [],
+   "paper": [
+    {
+     "slug": "newman-sayings"
+    },
+    {
+     "slug": "fifty-spiritual-homilies"
+    }
+   ]
+  },
+  {
    "week": "2029-02-19",
    "hardcover": [],
    "paper": [
     {
-     "slug": "fifty-spiritual-homilies"
+     "slug": "the-book-of-pastoral-rule"
     },
     {
-     "slug": "the-book-of-pastoral-rule"
+     "slug": "the-dialogues-of-st-gregory-the-great"
     }
    ]
   },
@@ -2044,10 +2042,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "the-dialogues-of-st-gregory-the-great"
+     "slug": "an-exact-exposition-of-the-orthodox-faith"
     },
     {
-     "slug": "an-exact-exposition-of-the-orthodox-faith"
+     "slug": "newman-consulting"
     }
    ]
   },
@@ -2056,10 +2054,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "newman-consulting"
+     "slug": "luther-table-talk"
     },
     {
-     "slug": "luther-table-talk"
+     "slug": "gullivers-travels"
     }
    ]
   },
@@ -2068,10 +2066,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "gullivers-travels"
+     "slug": "strange-case-of-dr-jekyll-and-mr-hyde-the-merry-men"
     },
     {
-     "slug": "strange-case-of-dr-jekyll-and-mr-hyde-the-merry-men"
+     "slug": "the-sound-and-the-fury"
     }
    ]
   },
@@ -2080,10 +2078,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "the-sound-and-the-fury"
+     "slug": "newman-discourses"
     },
     {
-     "slug": "newman-discourses"
+     "slug": "newman-anglicans1"
     }
    ]
   },
@@ -2092,10 +2090,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "newman-anglicans1"
+     "slug": "newman-viamedia1"
     },
     {
-     "slug": "newman-viamedia1"
+     "slug": "newman-subjects"
     }
    ]
   },
@@ -2104,10 +2102,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "newman-subjects"
+     "slug": "newman-present-position"
     },
     {
-     "slug": "newman-present-position"
+     "slug": "newman-occasions"
     }
    ]
   },
@@ -2116,10 +2114,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "newman-occasions"
+     "slug": "newman-viamedia2"
     },
     {
-     "slug": "newman-viamedia2"
+     "slug": "newman-sermon-notes"
     }
    ]
   },
@@ -2128,10 +2126,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "newman-sermon-notes"
+     "slug": "newman-pusey"
     },
     {
-     "slug": "newman-pusey"
+     "slug": "newman-faith-prejudice"
     }
    ]
   },
@@ -2140,10 +2138,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "newman-faith-prejudice"
+     "slug": "newman-arguments"
     },
     {
-     "slug": "newman-arguments"
+     "slug": "newman-prefaces"
     }
    ]
   },
@@ -2152,17 +2150,8 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "newman-prefaces"
-    },
-    {
      "slug": "newman-tracts-theological"
-    }
-   ]
-  },
-  {
-   "week": "2029-05-07",
-   "hardcover": [],
-   "paper": [
+    },
     {
      "slug": "newman-addresses"
     }
