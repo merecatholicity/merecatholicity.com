@@ -66,8 +66,11 @@ export function themeOf(route: Route): string | undefined {
   return undefined;
 }
 
-/** Every shelf of the catalogue, in order: each collection, then Originals last. */
-export const shelves = (cat: Catalogue): Collection[] => [...cat.press.collections, cat.press.originals];
+/** Every shelf of the catalogue, in order: each collection, then Originals last, but only while a
+ *  book stands on it (a title in no collection). An empty Originals is no shelf at all: no chip,
+ *  no head, no page of its own. */
+export const shelves = (cat: Catalogue): Collection[] => [...cat.press.collections,
+  ...(cat.titles.some(t => !t.collection) ? [cat.press.originals] : [])];
 
 /** A title's place on a shelf: the shelf (collection) and the part of it the card stands in. */
 export interface Slot { t: Title; c: Collection; part?: string }

@@ -11,7 +11,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { nothing, type TemplateResult } from 'lit';
-import { bookCount, collectionId, contentsIds, headIndex, page, partId, placesOf, shelfOrder } from '../../press/src/views.ts';
+import { bookCount, collectionId, contentsIds, headIndex, page, partId, placesOf, routeOf, shelfOrder, shelves } from '../../press/src/views.ts';
 import type { Catalogue, Collection, Title } from '../../press/src/types.ts';
 
 const coll = (slug: string, parts: Collection['parts']): Collection =>
@@ -44,6 +44,18 @@ test('alsoIn places a book in each named part once, beside its own', () => {
   assert.deepEqual(order.map(s => `${s.part}:${s.t.slug}`), ['north:n1', 'north:lodge-book', 'south:s1', 'lodge:lodge-book']);
   assert.equal(bookCount(order), 3);
   assert.equal(shelfOrder({ kind: 'collection', collection: cat.press.originals }, cat).map(s => s.t.slug).join(), 'orig');
+});
+
+/* Originals is the shelf of the titles in no collection, and only while one stands on it. What
+ * would break silently: an empty Originals drawn as a chip, a menu entry and a page of no books. */
+test('Originals with no book on it is no shelf: no chip, no head, no page', () => {
+  assert.ok(shelves(cat).includes(cat.press.originals));
+  const bare: Catalogue = { ...cat, titles: cat.titles.filter(t => t.collection) };
+  assert.deepEqual(shelves(bare), [civil, other]);
+  const h = flat(page({ kind: 'home' }, bare)).replace(/\s+/g, ' ');
+  assert.ok(!h.includes('/collections/miscellaneous/') && !h.includes('c-miscellaneous'));
+  assert.equal(routeOf('/collections/miscellaneous/', bare).kind, 'missing');
+  assert.equal(routeOf('/collections/miscellaneous/', cat).kind, 'collection');
 });
 
 /** A template as its markup: the strings with each value set in its hole. */
