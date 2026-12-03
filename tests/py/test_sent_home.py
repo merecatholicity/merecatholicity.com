@@ -23,6 +23,9 @@ import gen_sitemap  # noqa: E402
 HOME_BOUND = ('the-book.html', 'book.html', 'logos.html')
 LINK_RE = re.compile(r'''(?:href|src)\s*=\s*["'](?:https?://merecatholicity\.com/|/)?'''
                      r'''(the-book|book|logos)\.html(?:[#?][^"']*)?["']''')
+# the book's files and its shop page: still in the bucket and the press, linked from nowhere here
+BOOK_FILES_RE = re.compile(r'Mere_Catholicity(?:_Paperback)?\.pdf|Mere_Catholicity_Logos\.docx'
+                           r'|titles/mere-catholicity/|lerins:mere-catholicity\b')
 
 
 def read(*parts):
@@ -67,6 +70,14 @@ class TheyGoHome(unittest.TestCase):
                          'content.py would write docs/logos.html over the hand page')
         self.assertNotRegex(read('librarian', 'works.yml'), r'url:\s*(book|logos|the-book)\.html')
 
+    def test_a_cold_cache_is_not_told_by_a_tracked_page(self):
+        """workers.yml builds the site when its sentinel page is missing, and a
+        tracked page is always there after checkout, so it would never build."""
+        wf = read('.github', 'workflows', 'workers.yml')
+        m = re.search(r'if \[ ! -f (docs/[\w.-]+) \]; then\s+echo "::notice::site cache miss', wf)
+        self.assertIsNotNone(m, 'the cold-cache test in workers.yml moved')
+        self.assertFalse(m.group(1) in tracked('docs'), m.group(1) + ' is tracked: the cache miss never shows')
+
 
 class NothingLinksThem(unittest.TestCase):
     def sources(self):
@@ -74,7 +85,8 @@ class NothingLinksThem(unittest.TestCase):
         files = [p for p in tracked('docs') if p.endswith('.html')
                  and os.path.basename(p) not in HOME_BOUND]
         files += [p for p in tracked('content', 'partials') if p.endswith(('.html', '.md', '.json'))]
-        files += ['app/home.ts', 'app/appchrome.ts', 'scripts/nav.yml', 'scripts/sync_index.py']
+        files += ['app/home.ts', 'app/appchrome.ts', 'scripts/nav.yml', 'scripts/sync_index.py',
+                  'docs/manifest.webmanifest']
         return files
 
     def test_no_served_page_or_source_links_them(self):
@@ -82,6 +94,8 @@ class NothingLinksThem(unittest.TestCase):
         for rel in self.sources():
             text = read(rel)
             for m in LINK_RE.finditer(text):
+                hits.append(rel + ': ' + m.group(0))
+            for m in BOOK_FILES_RE.finditer(text):
                 hits.append(rel + ': ' + m.group(0))
             if rel == 'scripts/nav.yml':
                 for name in HOME_BOUND:

@@ -134,7 +134,7 @@ export function installAdmin(B: Boot) {
     crumb([['Community', 'community.html'], ['Administrative options', 'admin.html'], ['Activity audit']]);
     if (adminGate(viewAudit)) return;
     section.appendChild(el('p', 'board-intro',
-      'The moderation console. Reported posts first, flagged by members and still live until you rule on them. Then the review queue the automated screen held back. Then the last two weeks of activity across the site pages, the book, and the forums, newest first, every line a link to that exact comment and actionable from here.'));
+      'The moderation console. Reported posts first, flagged by members and still live until you rule on them. Then the review queue the automated screen held back. Then the last two weeks of activity across the site pages and the forums, newest first, every line a link to that exact comment and actionable from here.'));
     /* A running tally at the top, so the work waiting on you is plain before you scroll. */
     var summary = el('p', 'board-intro audit-summary', 'Loading the console...');
     section.appendChild(summary);
@@ -697,8 +697,8 @@ export function installAdmin(B: Boot) {
         desc(wrap, 'Turned off, the Feed tab disappears from the menu, feed.html and any shared link to a feed post read as a page that never existed, and the wall is removed from every profile — for everyone, admins included. Nothing is deleted: every post, comment, like and saved item stays in the database and comes back exactly as it was when you switch this on again. Profiles, direct messages, and the community forum are unaffected. Allow about five minutes for a change to reach every reader.');
 
         /* ---- Comments sections (the site's own writings) ----
-           One switch per page that may carry a section — the book and the hand
-           pages, from the kernel's list (Domain.Comments); a library work is
+           One switch per page that may carry a section — the companion paper and
+           the hand pages, from the kernel's list (Domain.Comments); a library work is
            never offered. All ship OFF, and the polarity is the kernel's. */
         wrap.appendChild(el('h3', null, 'Comments on our own writings'));
         desc(wrap, 'A comments section may stand under the site’s own writings only — the books and the pages written here — never under a work hosted in the library. Every such page is listed here automatically: a new article or book appears with its own switch on its first build, off until you open it. Turned off, the page shows no section and answers as though it never had one; nothing is deleted, and every comment returns when the section reopens. Allow about five minutes for a change to reach every reader.');

@@ -179,9 +179,10 @@ jobs:
         run: |
           make css
           make bundle
-          if [ ! -f docs/book.html ]; then
+          # bishop-presbyter.html is built by `make html` and git-ignored, so its
+          # absence means a cold cache (book.html is a tracked hand page now).
+          if [ ! -f docs/bishop-presbyter.html ]; then
             echo "::notice::site cache miss — building the site so the corpus tests have something to read"
-            make logos      # make html ends with linkcheck, and logos.html links the .docx (2026-09-09)
             make content
             make html
           fi

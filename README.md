@@ -51,8 +51,8 @@ make toolchain     # the PureScript compiler by pinned hash -> local/bin/purs
 # The private librarian shelf is a SEPARATE private repo, never a submodule. With access:
 #   git clone git@github.com:merecatholicity/private-shelf.git librarian/private
 make css bundle    # the stylesheet and the bundles
-make logos content # BEFORE html, as CI does: the linkcheck needs the .docx, the sweeps index.html
-make html          # book + library, the sweeps, then link-check
+make content       # BEFORE html, as CI does: the sweeps need index.html
+make html          # the papers + library, the sweeps, then link-check
 make serve         # preview on 127.0.0.1:8000 (binds localhost only — load-bearing)
 ```
 
@@ -144,7 +144,7 @@ called out below.
 
 - `book/confession.tex`, `book/memorandum-body.tex`, `book/bishop-presbyter*.tex`
 - `docs/Mere_Catholicity.pdf`, `docs/Mere_Catholicity_Paperback.pdf`
-- `docs/book.html`, `docs/bishop-presbyter.html`, `docs/Mere_Catholicity_Logos.docx`
+- `docs/bishop-presbyter.html`, `docs/Mere_Catholicity_Logos.docx`
 - `docs/cover.jpg`, `docs/book_cover.webp`
 
 **Everything else in the library is already public domain** — the Fathers, the councils,
