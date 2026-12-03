@@ -143,3 +143,19 @@ test('the time budget: the sweep stops between two slices, never inside one, and
   whole(db);
   db.close();
 });
+
+test('the object passes are bounded too, and say so: an orphan backlog past a run\'s share drains run by run, with `more` until it is gone', async () => {
+  const db = freshDb();
+  const old = Math.floor(Date.now() / 1000) - 3600;
+  for (let i = 1; i <= 5; i++) db.prepare('INSERT INTO dm_media (key, size, created_at) VALUES (?, 10, ?)').run(K(i), old + i);
+  const env = makeEnv({ db });
+  const runs: [number, boolean][] = [];
+  for (let i = 0; i < 3; i++) {
+    const r = await sweepExpiredDms(env as unknown as Env, { maxObjects: 2 });
+    runs.push([r.orphans, r.more]);
+  }
+  assert.deepEqual(runs, [[2, true], [2, true], [1, false]], 'two, two, then the last one with nothing left');
+  assert.equal(count(db, 'SELECT COUNT(*) AS n FROM dm_media'), 0, 'every orphan purged');
+  assert.equal(env.r2.filter((c) => c.op === 'delete' && c.bucket === 'MEDIA').length, 5, 'and every object with it');
+  db.close();
+});

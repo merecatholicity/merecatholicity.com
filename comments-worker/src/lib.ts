@@ -2384,6 +2384,7 @@ export async function sweepExpiredDms(env: Env, opts: DmSweepOpts = {}) {
       done.capped += keys.length;
       if (keys.length < batch) break;
     }
+    if (done.capped >= maxObjects) done.more = true;
   } catch (e) { console.log(JSON.stringify({ event: 'sweep_media_cap_failed', error: String(e) })); }
   try {
     /* 15 minutes, not an hour: a real send links its upload within seconds, so
@@ -2398,6 +2399,7 @@ export async function sweepExpiredDms(env: Env, opts: DmSweepOpts = {}) {
       const keys = (orphan.results || []).map((r) => String(r.key));
       await purgeMediaKeys(env, keys);
       done.orphans = keys.length;
+      if (keys.length >= maxObjects) done.more = true;
     }
   } catch (e) { /* keep going */ }
   try { if (!spent()) done.threads = await sweepEmptyDmThreads(env, opts.maxThreads || DM_SWEEP.maxThreads); } catch (e) { /* empty-thread tidy */ }
