@@ -40,6 +40,7 @@ import {
   serveId,
   keyedGated,
   merecatMentioned,
+  merecatOff,
   metaForHash,
   normalizePage,
   stampReactions,
@@ -302,7 +303,7 @@ async function handlePost(request: Request, env: Env, ctx: ExecutionContext) {
      runtime cancels ~30s after the response while a local-backend answer takes
      minutes (the 2026-08-03 lost-mention postmortem). */
   if (status === 'live' && !muted && authorHash && authorHash !== MERECAT_BOT.hash &&
-      merecatMentioned(body)) {
+      merecatMentioned(body) && !(await merecatOff(env))) {   // the master switch: no summons at all
     ctx.waitUntil(merecatMentionKick(env, inserted.id));
   }
 

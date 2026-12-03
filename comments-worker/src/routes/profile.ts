@@ -41,6 +41,7 @@ import {
   getAppSettings,
   turnstileSkipEstablished,
   publicName,
+  merecatOff,
 } from '../lib.ts';
 import type { Env } from '../env.ts';
 
@@ -86,6 +87,9 @@ async function handleProfileGet(request: Request, env: Env, url: URL) {
     if (!wireId) return json({ ok: false, error: 'No such profile.' }, 404, cacheHeader(url));
   }
   if (!/^[0-9a-f]{64}$/.test(wireId)) return json({ ok: false, error: 'Bad request.' }, 400);
+  /* The librarian's profile exists only while merecat is switched on
+     (Domain.Merecat's master switch): off, it is a profile nobody has. */
+  if (hash === MERECAT_BOT.hash && (await merecatOff(env))) return json({ ok: false, error: 'No such profile.' }, 404, cacheHeader(url));
   /* `hash` may be '' for an id no member wears — the empty profile, as before,
      echoing the pubid the caller asked under. */
   const row = hash ? await env.DB.prepare('SELECT nick, bio, signature, avatar, faith, handle, links FROM profiles WHERE hash = ?1')

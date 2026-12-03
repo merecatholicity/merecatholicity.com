@@ -156,6 +156,8 @@ export function seed(who: Who): { db: DatabaseSync; lib: DatabaseSync; ids: Ids 
     ['discord_forum_webhook', discordHook(v('app_settings.discord_forum_webhook'))],
     ['discord_feed_webhook', discordHook(v('app_settings.discord_feed_webhook'))],
     ['social_enabled', '1'], ['comments_pages', '/credo.html'], ['comments_journal', '1'],
+    /* merecat ships switched off (Domain.Merecat); the sweep must reach its roads */
+    ['merecat_enabled', '1'],
     ['media_enabled', '1'], ['calls_enabled', '1'], ['journal_enabled', '1'],
     /* uploads are swept without the Workers AI image screen (the harness has no AI) */
     ['media_scan_wall', '0'], ['media_scan_board', '0'],

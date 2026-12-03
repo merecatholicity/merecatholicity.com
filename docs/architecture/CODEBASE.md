@@ -138,7 +138,8 @@ duplicated, and the shape they moved toward.
 | `app/richtext.ts` | 432 | The one living body renderer (`window.mcRich`): markdown, scripture autolink, emoji. |
 | `comments-worker/src/usagecalc.ts` | 327 | Pure free-tier limit maths for the usage monitor (`usage.ts`, 106, does the fetch through `analytics.ts`, the GraphQL glue; `quota.ts`, 90, is the librarian's AI budget guard over the same neurons select — no lib import, Node-tested with a stubbed fetch). |
 | `app/live.ts` | 322 | WebSocket lifecycle (board + merecat chat conns; the `?h=` shard hint). |
-| `app/chromebits.ts` | 228 | The two fixed bars (`mc-appbar`, `mc-tabbar`), their icons, tabs and badge readers — the EARLY bundle's module: Lit and nothing else. |
+| `app/chromebits.ts` | 228 | The two fixed bars (`mc-appbar`, `mc-tabbar`), their icons, tabs and badge readers — the EARLY bundle's module: Lit and nothing else (bar the mirror below). |
+| `app/merecat_on.ts` | 37 | merecat's master switch as this browser last heard it (`mc-merecat`, written by `client/comments.ts` from `/config`): the Merecat tab and the library's line read it before any fetch. Dependency-free; `pagejs/deeplink.ts` and `client/composer.ts` read the same key by hand (unbundled / no shell imports), held together by `tests/js/merecat_on.test.ts`. |
 | `app/chrome.ts` / `app/app.ts` | 26 / 5 | The two esbuild entries: the bars (docs/chrome.js, ~22 KB with its chunk, loaded first) and the shell (docs/app.js). |
 | `app/core.ts` | 286 | The membrane — the one audited place PureScript types are erased. |
 | `app/push.ts` | 166 | Keeps a member's push subscription on the worker's current VAPID key, once per app open (shell) and from Settings; a move a browser will not make without a gesture finishes on the next tap. |

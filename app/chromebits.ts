@@ -12,7 +12,9 @@
    through a shared chunk, so nothing here is built twice and there is exactly
    one definition of each element. It imports Lit and NOTHING else on purpose:
    one import of app/core.ts (the kernel membrane) put the whole domain layer
-   in the shared chunk and took the early bundle from 25 KB to 102 KB.
+   in the shared chunk and took the early bundle from 25 KB to 102 KB. (The one
+   other import, app/merecat_on.ts, is a dependency-free mirror reader of a few
+   lines: the Merecat tab must decide before any fetch, as Feed does.)
 
    What does NOT belong here: anything the bars can live without for the few
    hundred milliseconds before app.js lands. The bell and the gear open sheets
@@ -23,6 +25,7 @@
    installChrome arms these two bars the moment app.js lands. A press before
    that follows the link natively, as every other link on the page does. */
 import { LitElement, html } from 'lit';
+import { merecatOn, MERECAT_CHANGE } from './merecat_on.ts';
 
 export const ICON = {
   home: html`<svg viewBox="0 0 24 24" width="24" height="24" class="mc-ico" aria-hidden="true"><path d="M3 10.8 12 3.5l9 7.3"/><path d="M5.5 9.6V20h13V9.6"/></svg>`,
@@ -57,10 +60,14 @@ export interface Tab {
 export function socialOn(): boolean {
   try { return localStorage.getItem('mc-social') !== '0'; } catch (e) { return true; }
 }
-/* The tabs to draw right now: Feed disappears with the social layer. */
+/* The tabs to draw right now: Feed disappears with the social layer, and
+   Merecat with merecat's master switch (app/merecat_on.ts). */
 export function visibleTabs(): Tab[] {
-  return socialOn() ? TABS : TABS.filter((t) => t.key !== 'feed');
+  const social = socialOn(), cat = merecatOn();
+  return TABS.filter((t) => (t.key !== 'feed' || social) && (t.key !== 'merecat' || cat));
 }
+/* The events that change which tabs show: a bar listens to both. */
+export const TAB_CHANGES = ['mc-social-change', MERECAT_CHANGE];
 export const TABS: Tab[] = [
   { key: 'home', label: 'Home', svg: 'home', href: 'index.html' },
   { key: 'merecat', label: 'Merecat', icon: '🐈', href: 'merecat-ai.html' },
@@ -151,9 +158,9 @@ export class McTabbar extends LitElement {
   private _onSocial = () => this.requestUpdate();
   constructor() { super(); this.active = 'home'; this.dm = 0; this.pending = ''; }
   createRenderRoot() { return this; }
-  /* The Feed tab appears or vanishes with the social switch, without a reload. */
-  connectedCallback() { super.connectedCallback(); document.addEventListener('mc-social-change', this._onSocial); }
-  disconnectedCallback() { super.disconnectedCallback(); document.removeEventListener('mc-social-change', this._onSocial); }
+  /* The Feed and Merecat tabs appear or vanish with their switches, without a reload. */
+  connectedCallback() { super.connectedCallback(); for (const e of TAB_CHANGES) document.addEventListener(e, this._onSocial); }
+  disconnectedCallback() { super.disconnectedCallback(); for (const e of TAB_CHANGES) document.removeEventListener(e, this._onSocial); }
   sync() { this.active = activeTab(); this.pending = ''; this.dm = badgeCount('dm'); }
   lit() { return this.pending || this.active; }
   render() {

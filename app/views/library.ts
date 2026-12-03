@@ -8,6 +8,7 @@
    shell on library.html via mountLibrary() in appchrome. */
 
 import { LitElement, html, nothing } from 'lit';
+import { merecatOn } from '../merecat_on.ts';
 
 interface WorkLink { label: string; href: string | null; }
 interface Work { title: string; links: WorkLink[]; note: string; id: string; }
@@ -164,7 +165,9 @@ class McLibrary extends LitElement {
         aria-label="Filter works by title" .value=${this._typed}
         style="display:block;width:100%;max-width:26rem;margin:0.3rem 0 0.2rem;padding:0.45rem 0.7rem;font:inherit;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--ink)"
         @input=${(e: Event) => this._onFilter(e)}>
-      <p class="mc-lib-intro mc-lib-ai"><a href="merecat-ai.html">You can also ask merecat, the site librarian, to search inside every work.</a></p>`;
+      ${merecatOn() /* merecat's master switch (app/merecat_on.ts): no librarian, no line about one */
+        ? html`<p class="mc-lib-intro mc-lib-ai"><a href="merecat-ai.html">You can also ask merecat, the site librarian, to search inside every work.</a></p>`
+        : nothing}`;
   }
   /* ONE stable outer template whatever the mode. The header and body swap as
      child parts, but the filter <input> keeps its element identity across

@@ -19,6 +19,7 @@ import {
   json,
   merecatConfig,
   merecatDay,
+  merecatOff,
   merecatEffortFor,
   merecatFold,
   merecatHeadroom,
@@ -748,6 +749,9 @@ export class ChatRoom extends DurableObject<Env> {
     }
     const q = String(m.q || '').trim().slice(0, 2000);
     if (!q) return;
+    /* The master switch: a socket opened before the librarian was switched off
+       gets no answer either — the same nonexistence the HTTP roads give. */
+    if (await merecatOff(this.env)) { this.#send(ws, '{"t":"state","phase":"error","error":"No such page."}'); return; }
     const me = a.me;
     const admin = !!a.admin;
     const gate = await blockedReason(this.env, me, a.ip || '');

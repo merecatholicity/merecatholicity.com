@@ -34,6 +34,8 @@ import {
   bodyOf,
   listOf,
   readBody,
+  merecatOff,
+  noSuchPage,
 } from '../lib.ts';
 import { pipelineGated } from '../oidc.ts';
 import { fetchD1Writes } from '../usage.ts';
@@ -120,6 +122,7 @@ async function handleMerecatBackends(request: Request, env: Env) {
    one cheap model call, made after the answer is already on its way so it
    never adds latency. A failed fold just waits for the next turn. */
 async function handleMerecatChats(request: Request, env: Env) {
+  if (await merecatOff(env)) return noSuchPage();   // the master switch: no librarian, no hint
   const pre = await gated(request, env, { bucket: 'READ_LIMIT', limited: 'Too many requests. Slow down.', block: true });
   if (pre instanceof Response) return pre;
   const { me } = pre;
@@ -138,6 +141,7 @@ async function handleMerecatChats(request: Request, env: Env) {
 }
 
 async function handleMerecatChat(request: Request, env: Env) {
+  if (await merecatOff(env)) return noSuchPage();   // the master switch: no librarian, no hint
   const pre = await gated(request, env, { bucket: 'READ_LIMIT', limited: 'Too many requests. Slow down.' });
   if (pre instanceof Response) return pre;
   const { ip, data, me } = pre;
@@ -156,6 +160,7 @@ async function handleMerecatChat(request: Request, env: Env) {
 }
 
 async function handleMerecatChatDelete(request: Request, env: Env) {
+  if (await merecatOff(env)) return noSuchPage();   // the master switch: no librarian, no hint
   const pre = await gated(request, env, { bucket: 'POST_LIMIT', limited: 'Too many requests. Slow down.' });
   if (pre instanceof Response) return pre;
   const { ip, data, me } = pre;
@@ -178,6 +183,7 @@ async function handleMerecatChatDelete(request: Request, env: Env) {
    cron pass it by — until its owner unsaves or deletes it. Unsaving a thread
    already past the cut lets the next sweep take it, which the client warns of. */
 async function handleMerecatChatSave(request: Request, env: Env) {
+  if (await merecatOff(env)) return noSuchPage();   // the master switch: no librarian, no hint
   let data: Body;
   try { data = await request.json<Body>(); } catch { return json({ ok: false, error: 'Bad request.' }, 400); }
   const ip = request.headers.get('CF-Connecting-IP') || '';
@@ -392,6 +398,7 @@ async function merecatMentionKick(env: Env, id: number) {
    fixed, upserted on every reply so this code stays the source of truth. The
    avatar column is left alone — it carries the upload stamp. */
 async function handleMerecatMention(request: Request, env: Env) {
+  if (await merecatOff(env)) return noSuchPage();   // the master switch: no librarian, no hint
   const pre = await adminGated(request, env);
   if (pre instanceof Response) return pre;
   const { data } = pre;
@@ -407,6 +414,7 @@ async function handleMerecatMention(request: Request, env: Env) {
    footer rebuilt — bot words stay under the bot's name, and nothing private
    goes public except by the owner's hand. */
 async function handleMerecatForward(request: Request, env: Env) {
+  if (await merecatOff(env)) return noSuchPage();   // the master switch: no librarian, no hint
   let data: Body;
   try { data = await request.json<Body>(); } catch { return json({ ok: false, error: 'Bad request.' }, 400); }
   const ip = request.headers.get('CF-Connecting-IP') || '';
@@ -478,6 +486,7 @@ async function handleMerecatForward(request: Request, env: Env) {
    it fresh afterward). Admins read their true count against the same cap
    they are allowed to exceed. */
 async function handleMerecatUsage(request: Request, env: Env) {
+  if (await merecatOff(env)) return noSuchPage();   // the master switch: no librarian, no hint
   const pre = await gated(request, env, { bucket: 'READ_LIMIT', limited: 'Too many requests. Slow down.' });
   if (pre instanceof Response) return pre;
   const { data, key, me } = pre;
@@ -708,6 +717,7 @@ type ChatThreadRow = {
 type WorkRow = { id: number; title: string; tier: number; kind: string; hash: string; chunks: number };
 
 async function handleMerecatAskInit(request: Request, env: Env) {
+  if (await merecatOff(env)) return noSuchPage();   // the master switch: no librarian, no hint
   const pre = await gated(request, env, { bucket: 'POST_LIMIT', limited: 'Too many questions at once. Wait a minute.', block: true });
   if (pre instanceof Response) return pre;
   const { data, me } = pre;
@@ -752,6 +762,7 @@ async function handleMerecatAskInit(request: Request, env: Env) {
    so it is the same instance the ask-init minted). Not READ_LIMIT-gated. */
 async function handleMerecatLive(request: Request, env: Env) {
   if (!originOk(request, env)) return new Response('bad origin', { status: 403 });
+  if (await merecatOff(env)) return new Response('No such page.', { status: 404 });   // the master switch
   if (!env.CHAT) return new Response('unavailable', { status: 503 });
   const ip = request.headers.get('CF-Connecting-IP') || '';
   if (!(await throttle(env, 'CONNECT_LIMIT', ip))) return new Response('slow down', { status: 429 });

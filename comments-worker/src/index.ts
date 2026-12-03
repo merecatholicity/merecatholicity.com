@@ -44,6 +44,7 @@ import {
   mediaScanEnabled,
   mediaVoiceEnabled,
   socialEnabled,
+  merecatEnabled,
   turnstileSkipEstablished,
   json,
   keyed,
@@ -278,6 +279,11 @@ async function handleConfig(request: Request, env: Env, url: URL) {
        worker answers every /wall* surface the same way regardless — this field
        is the client's courtesy copy, not the enforcement. */
     social: { enabled: socialEnabled(s) },
+    /* merecat's master switch (Domain.Merecat): off, the client draws no tab,
+       no page, no @merecat in the picker and no "Ask merecat" chip. The worker
+       refuses every member-facing merecat road regardless — this is the
+       client's courtesy copy, not the enforcement. */
+    merecat: { enabled: merecatEnabled(s) },
     /* Comments sections: which of the site's own writings have theirs open,
        and whether every journal article carries one. A client mounts no
        widget for a page not listed (and spends no read on it); the worker

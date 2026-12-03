@@ -1224,6 +1224,30 @@ import type { Boot } from './boot';
       .catch(function () { if (mcPrefsFor === prefsForKey) mcPrefsFor = null; });
   }
 
+  /* merecat's master switch (Domain.Merecat; the worker's /config
+     `merecat.enabled`), off the same cached /config read as socialCfg() — no
+     extra request. The answer is MIRRORED into localStorage `mc-merecat` ('1'
+     while on, absent while off — app/merecat_on.ts reads it, and client/ reaches
+     the shell by window.* or storage, never by import) for the surfaces that
+     decide before any fetch: the tab, the @ picker, the reader's chip.
+     `mc-merecat-change` lets the bars redraw without a reload. Unreachable reads
+     as the mirror's last word, and a worker that predates the switch reads as
+     OFF — the switch ships closed. */
+  function merecatRead(): boolean {
+    try { return localStorage.getItem('mc-merecat') === '1'; } catch (e) { return false; }
+  }
+  function merecatCfg(): Promise<boolean> {
+    return cachedJson(API + '/config', undefined, 300000)
+      .then(function (d: { ok?: boolean; merecat?: { enabled?: boolean } } | null) {
+        var on = !!(d && d.ok && d.merecat && d.merecat.enabled === true);
+        var was = merecatRead();
+        try { if (on) localStorage.setItem('mc-merecat', '1'); else localStorage.removeItem('mc-merecat'); } catch (e) { /* blocked: the worker still refuses */ }
+        if (was !== on) document.dispatchEvent(new CustomEvent('mc-merecat-change', { detail: { on: on } }));
+        return on;
+      })
+      .catch(function () { return merecatRead(); });
+  }
+
   /* Which of the site's own writings have a comments section open, and whether
      journal articles do — the worker's word, off the same cached /config read
      as socialCfg() (no extra request). Null when unreachable, or when the
@@ -1496,10 +1520,21 @@ import type { Boot } from './boot';
       return viewProfile(u || state.myHash);        // members-only: profiles need a login now
     }
     if (page === 'merecat-ai.html') {
-      /* Logged-out merecat gets the SAME clean join prompt + registration modal as
+      /* Behind merecat's master switch: off, this is a page the site never had,
+         for everyone (the worker refuses every road behind it regardless). The
+         mirror is not trusted to say ON here — absent reads off, and a first
+         visit must not be told "no such page" while the librarian is open — so
+         /config decides before anything renders (one cached GET).
+         Logged-out merecat gets the SAME clean join prompt + registration modal as
          Profile/Inbox — not the old inline identity drawer embedded in the page. */
-      if (!isMember()) return viewJoin('ask the librarian');
-      return lazyView('merecat', 'viewMerecat');
+      section.appendChild(el('p', 'comments-status', 'Loading…'));
+      merecatCfg().then(function (on: boolean) {
+        section.textContent = '';
+        if (!on) return viewNoSuchPage();
+        if (!isMember()) return viewJoin('ask the librarian');
+        return lazyView('merecat', 'viewMerecat');
+      });
+      return;
     }
     if (page === 'feed.html') {
       /* A single post (?post=<id>) is PUBLIC — anyone may read it and its likes and
@@ -1607,6 +1642,7 @@ import type { Boot } from './boot';
        mcStore's /config read with mediaCfg/callsCfg, so it costs no request),
        keeping the shell's Feed tab honest wherever the reader goes next. */
     socialCfg();
+    merecatCfg();   // and merecat's: the Merecat tab, the @ picker, the reader's chip
     /* Resolve the identity before any view renders, or a keyed visitor
        reads as anonymous and the owner's own links never appear. */
     var ready = resolveMyId();
