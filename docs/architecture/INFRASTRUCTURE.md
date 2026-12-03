@@ -163,6 +163,7 @@ on page one.)
 - **Every Library work's door to print reads one ledger, content/affiliate.json (2026-11-28)** — `log/2026-11.md`
 - **Our bookstore first, Amazon second; and the board's front page carries the Summa (2026-11-28)** — `log/2026-11.md`
 - **Three old addresses send the reader home (2026-12-03)** — `log/2026-12.md`
+- **Originals is drawn only while a title stands in no collection (2026-12-03)** — `log/2026-12.md`
 
 ### The PureScript application layer
 
