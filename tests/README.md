@@ -102,6 +102,8 @@ tests/
                        the ledger, the pending read and the end's rules (call); the read-marks every door
                        makes, on the ledger (notif_read); every delete and expiry road purging its media, and
                        delete-user's feed sweep on the ledger (media_hygiene);
+                       the hourly DM sweep in bounded slices, a backlog drained run by run with its
+                       media released and the ledger whole after every slice, and the time budget (dm_sweep);
                        the route table held to its snapshot and every entry dispatched through the loaded worker (routes);
                        the worker's voice — the settings door's address/webhook validators, the test door sending
                        through exactly the channels the settings open and reporting each refusal (alerts);

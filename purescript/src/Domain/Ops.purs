@@ -34,6 +34,7 @@ module Domain.Ops
   , stepDeadlineSecs
   , chainBudgetSecs
   , stepAllowance
+  , sweepBudgetSecs
   , Condition
   , backupMissing
   , backupFailed
@@ -194,6 +195,14 @@ chainBudgetSecs = 600
 
 stepAllowance :: { elapsedSecs :: Int } -> Int
 stepAllowance r = min stepDeadlineSecs (max 0 (chainBudgetSecs - r.elapsedSecs))
+
+-- | What a sweep that works in slices gives itself (2026-12-03): it stops
+-- | between two slices once this much has gone and leaves the rest for the
+-- | next run. Well inside `stepDeadlineSecs`, so the slice in flight can
+-- | finish and a slow database hour reads as "more next time", never as a
+-- | step that outlived its deadline (the hourly DM sweep did, 2026-12-03).
+sweepBudgetSecs :: Int
+sweepBudgetSecs = 40
 
 -- | A condition is what the self-check found wrong: its kind, the thing it is
 -- | about, and a detail. `conditionKey` is its identity for coalescing.

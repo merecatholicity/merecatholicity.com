@@ -305,5 +305,6 @@ on page one.)
 - **The "(admin)" mark is the worker's word on the row, and the client's admin list is gone (2026-11-04)** — `log/2026-11.md`
 - **The pre-0016 DM bell's sender clause is retired** — `log/2026-11.md`
 - **Lérins Press keeps a mailing list, and the list tells no one who is on it** — `log/2026-11.md`
+- **The hourly DM sweep works in bounded slices (2026-12-03)** — `log/2026-12.md`
 
 <!-- infra-index:end -->

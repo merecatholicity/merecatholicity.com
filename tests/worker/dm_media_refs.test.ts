@@ -60,16 +60,16 @@ const objects = (db: DatabaseSync) => db.prepare('SELECT key FROM dm_media ORDER
 
 test('the statements are the worker\'s own', () => {
   carries(libBody('releaseMediaRefs'), ["'DELETE FROM dm_media_refs WHERE msg_id IN ('", "AND NOT EXISTS (SELECT 1 FROM dm_media_refs r WHERE r.key = md.key)'", 'if (dead.length) await purgeMediaKeys(env, dead);']);
-  carries(libBody('dmExpireObjects'), ['const ids = await dmRefMessageIds(env, keys);', 'await purgeMediaKeys(env, keys);', "'UPDATE dms SET media_key = NULL, media_size = NULL, media_expired = 1 WHERE id IN ('", "'DELETE FROM dm_media_refs WHERE key IN ('"]);
-  carries(libBody('sweepExpiredDms'), ["'SELECT id, media_key FROM dms WHERE expires_at IS NOT NULL AND expires_at < ?1 AND COALESCE(saved, 0) = 0 AND media_key IS NOT NULL LIMIT 5000'",
-    'if (rows.length) await releaseMediaRefs(env, rows);', "'SELECT key FROM dm_media md WHERE md.created_at < ?1 AND NOT EXISTS (SELECT 1 FROM dm_media_refs r WHERE r.key = md.key) LIMIT 2000'",
-    "'SELECT md.key AS key FROM dm_media md WHERE md.created_at < ?1 AND EXISTS (SELECT 1 FROM dm_media_refs r WHERE r.key = md.key) LIMIT 5000'", 'if (keys.length) await dmExpireObjects(env, keys);']);
+  carries(libBody('dmExpireObjects'), ['const ids = await dmRefMessageIds(env, keys);', 'await purgeMediaKeys(env, keys, stamp);', "'UPDATE dms SET media_key = NULL, media_size = NULL, media_expired = 1 WHERE id IN ('", "'DELETE FROM dm_media_refs WHERE key IN ('"]);
+  carries(libBody('sweepExpiredDms'), ["'SELECT id, media_key FROM dms WHERE expires_at IS NOT NULL AND expires_at < ?1 AND COALESCE(saved, 0) = 0 ORDER BY expires_at LIMIT ?2'",
+    'if (media.length) await releaseMediaRefs(env, media);', "'SELECT key FROM dm_media md WHERE md.created_at < ?1 AND NOT EXISTS (SELECT 1 FROM dm_media_refs r WHERE r.key = md.key) ORDER BY md.created_at LIMIT ?2'",
+    "'SELECT md.key AS key FROM dm_media md WHERE md.created_at < ?1 AND EXISTS (SELECT 1 FROM dm_media_refs r WHERE r.key = md.key) ORDER BY md.created_at LIMIT ?2'", 'await dmExpireObjects(env, keys);']);
   carries(libBody('enforceMediaCap'), ["'SELECT md.key, md.size FROM dm_media md WHERE EXISTS (SELECT 1 FROM dm_media_refs r WHERE r.key = md.key) ORDER BY md.created_at ASC LIMIT 1000'", 'if (kill.length) await dmExpireObjects(env, kill.map((r) => String(r.key)));']);
 });
 
 test('the original expires: its reference goes, the forward keeps the object; the forward goes: the object dies', () => {
   const db = seeded();
-  const gone = db.prepare('SELECT id, media_key FROM dms WHERE expires_at IS NOT NULL AND expires_at < ?1 AND COALESCE(saved, 0) = 0 AND media_key IS NOT NULL LIMIT 5000').all(10000);
+  const gone = db.prepare('SELECT id, media_key FROM dms WHERE expires_at IS NOT NULL AND expires_at < ?1 AND COALESCE(saved, 0) = 0 ORDER BY expires_at LIMIT ?2').all(10000, 200).filter((r) => r.media_key);
   assert.deepEqual(gone.map((r) => r.id), [1]);
   assert.deepEqual(release(db, gone), [], 'nothing purged: the forward still names K');
   assert.deepEqual(objects(db), [K, L, FRESH, STALE].sort());
@@ -88,7 +88,7 @@ test('a redacted forward lets go of its reference alone (the original keeps the 
 
 test('the retention cap and the valve take an object from under EVERY message naming it: both stamped, the references gone, no message left pointing at a purged object', () => {
   const db = seeded();
-  const aged = db.prepare('SELECT md.key AS key FROM dm_media md WHERE md.created_at < ?1 AND EXISTS (SELECT 1 FROM dm_media_refs r WHERE r.key = md.key) LIMIT 5000').all(150).map((r) => r.key);
+  const aged = db.prepare('SELECT md.key AS key FROM dm_media md WHERE md.created_at < ?1 AND EXISTS (SELECT 1 FROM dm_media_refs r WHERE r.key = md.key) ORDER BY md.created_at LIMIT ?2').all(150, 200).map((r) => r.key);
   assert.deepEqual(aged, [K], 'K was uploaded before the cap; L after');
   const ids = db.prepare('SELECT msg_id FROM dm_media_refs WHERE key IN (?)').all(K).map((r) => r.msg_id);
   assert.deepEqual(ids.sort(), [1, 2], 'the original and the forward');
@@ -102,7 +102,7 @@ test('the retention cap and the valve take an object from under EVERY message na
 
 test('the orphan sweep takes what nothing names past the window — never a fresh upload, never a named object', () => {
   const db = seeded();
-  const orphans = db.prepare('SELECT key FROM dm_media md WHERE md.created_at < ?1 AND NOT EXISTS (SELECT 1 FROM dm_media_refs r WHERE r.key = md.key) LIMIT 2000').all(10000 - 900).map((r) => r.key);
+  const orphans = db.prepare('SELECT key FROM dm_media md WHERE md.created_at < ?1 AND NOT EXISTS (SELECT 1 FROM dm_media_refs r WHERE r.key = md.key) ORDER BY md.created_at LIMIT ?2').all(10000 - 900, 1000).map((r) => r.key);
   assert.deepEqual(orphans, [STALE], 'the abandoned upload; not the fresh one, not K or L');
   db.close();
 });
