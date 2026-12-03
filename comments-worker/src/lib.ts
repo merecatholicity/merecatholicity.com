@@ -2170,21 +2170,34 @@ export async function sendSystemDm(env: Env, fromHash: string, toHash: string, b
   return Number(id) > 0;
 }
 
-/* Inbox: my threads by newest activity, the other party resolved with their
-   nick and avatar, and the total unread count riding along so one call feeds
-   both the list and the badge. */
-export async function purgeMediaKeys(env: Env, keys: readonly string[]) {
+/* An IN-list's items, 50 to a statement (D1 refuses a statement more than 100
+   bound parameters), so a whole list goes in ONE DB.batch round trip rather
+   than one round trip a chunk. */
+function inChunks<T>(items: readonly T[], n = 50): T[][] {
+  const out: T[][] = [];
+  for (let i = 0; i < items.length; i += n) out.push(items.slice(i, i + n));
+  return out;
+}
+
+/* Purge DM media objects: R2 first, in bulk (1,000 keys a call), then their
+   accounting rows in one batch, together with any statement the caller needs
+   in the same transaction (`also`: the cap's stamp on the messages that named
+   them). A key whose R2 delete threw keeps its accounting row, so the orphan
+   sweep sees it again: an object never outlives the row that counts it. */
+export async function purgeMediaKeys(env: Env, keys: readonly string[], also: D1PreparedStatement[] = []) {
   if (!keys || !keys.length) return;
+  let gone = keys.slice();
   if (env.MEDIA) {
+    const failed = new Set<string>();
     for (let i = 0; i < keys.length; i += 1000) {
-      try { await env.MEDIA.delete(keys.slice(i, i + 1000)); } catch (e) { /* keep going */ }
+      const slice = keys.slice(i, i + 1000);
+      try { await env.MEDIA.delete(slice); } catch (e) { for (const k of slice) failed.add(k); }
     }
+    gone = keys.filter((k) => !failed.has(k));
   }
-  for (let i = 0; i < keys.length; i += 50) {
-    const chunk = keys.slice(i, i + 50);
-    const ph = inList(chunk.length);
-    try { await env.DB.prepare('DELETE FROM dm_media WHERE key IN (' + ph + ')').bind(...chunk).run(); } catch (e) { /* keep going */ }
-  }
+  const stmts = also.concat(inChunks(gone).map((chunk) => env.DB.prepare('DELETE FROM dm_media WHERE key IN (' + inList(chunk.length) + ')').bind(...chunk)));
+  if (!stmts.length) return;
+  try { await env.DB.batch(stmts); } catch (e) { console.log(JSON.stringify({ event: 'dm_media_purge_failed', keys: keys.length, error: String(e).slice(0, 200) })); }
 }
 
 /* An object dies with its LAST reference (2026-09-13): a forwarded attachment
@@ -2192,61 +2205,52 @@ export async function purgeMediaKeys(env: Env, keys: readonly string[]) {
    several threads (dm_media_refs). Every road that removes a message calls
    this with the rows it is removing — the references go, then only the
    objects nothing names any more are purged (R2 and the accounting row).
-   Never purgeMediaKeys straight from a message road. */
+   Never purgeMediaKeys straight from a message road. One round trip: a batch
+   runs its statements in order in one transaction, so the reads see the
+   references already gone; if it fails, the references stand and nothing is
+   purged (the hourly sweep's dangling-reference pass and the orphan sweep are
+   the backstop). */
 /* a message row being removed: its id and the object it names */
 export type MediaRef = { id?: unknown; media_key?: unknown } | null;
 export async function releaseMediaRefs(env: Env, rows: readonly MediaRef[]) {
   const ids = rows.map((r) => Number(r && r.id) || 0).filter((n) => n > 0);
   const keys: string[] = Array.from(new Set(rows.map((r) => r && r.media_key).filter(Boolean).map(String)));
   if (!ids.length && !keys.length) return;
-  for (let i = 0; i < ids.length; i += 50) {
-    const chunk = ids.slice(i, i + 50);
-    try { await env.DB.prepare('DELETE FROM dm_media_refs WHERE msg_id IN (' + inList(chunk.length) + ')').bind(...chunk).run(); } catch (e) { /* keep going */ }
-  }
+  const drop = inChunks(ids).map((chunk) => env.DB.prepare('DELETE FROM dm_media_refs WHERE msg_id IN (' + inList(chunk.length) + ')').bind(...chunk));
+  const ask = inChunks(keys).map((chunk) => env.DB.prepare(
+    'SELECT md.key FROM dm_media md WHERE md.key IN (' + inList(chunk.length) + ') AND NOT EXISTS (SELECT 1 FROM dm_media_refs r WHERE r.key = md.key)'
+  ).bind(...chunk));
   const dead: string[] = [];
-  for (let i = 0; i < keys.length; i += 50) {
-    const chunk = keys.slice(i, i + 50);
-    try {
-      const r = await env.DB.prepare(
-        'SELECT md.key FROM dm_media md WHERE md.key IN (' + inList(chunk.length) + ') AND NOT EXISTS (SELECT 1 FROM dm_media_refs r WHERE r.key = md.key)'
-      ).bind(...chunk).all<{ key: string }>();
-      for (const row of (r.results || [])) dead.push(String(row.key));
-    } catch (e) { /* keep going */ }
-  }
+  try {
+    const out = await env.DB.batch<{ key: string }>(drop.concat(ask));
+    for (const r of out.slice(drop.length)) for (const row of (r.results || [])) dead.push(String(row.key));
+  } catch (e) { console.log(JSON.stringify({ event: 'dm_media_release_failed', ids: ids.length, error: String(e).slice(0, 200) })); }
   if (dead.length) await purgeMediaKeys(env, dead);
 }
 
 /* The messages naming these objects (through the references). */
 export async function dmRefMessageIds(env: Env, keys: readonly string[]): Promise<number[]> {
   const ids: number[] = [];
-  const list = keys.filter(Boolean);
-  for (let i = 0; i < list.length; i += 50) {
-    const chunk = list.slice(i, i + 50);
-    try {
-      const r = await env.DB.prepare('SELECT msg_id FROM dm_media_refs WHERE key IN (' + inList(chunk.length) + ')').bind(...chunk).all<{ msg_id: number }>();
-      for (const row of (r.results || [])) ids.push(Number(row.msg_id));
-    } catch (e) { /* keep going */ }
-  }
+  const stmts = inChunks(keys.filter(Boolean)).map((chunk) => env.DB.prepare('SELECT msg_id FROM dm_media_refs WHERE key IN (' + inList(chunk.length) + ')').bind(...chunk));
+  if (!stmts.length) return ids;
+  try {
+    for (const r of await env.DB.batch<{ msg_id: number }>(stmts)) for (const row of (r.results || [])) ids.push(Number(row.msg_id));
+  } catch (e) { /* none read: the caller stamps nothing */ }
   return ids;
 }
 
 /* An object taken from under its messages (the retention cap, the LRU
    valve): every message naming it shows the "media expired" placeholder, and
-   the references go with the object. */
+   the references go with the object. The objects leave R2 first; then the
+   stamp, the references and the accounting rows go in ONE transaction, so a
+   failure leaves the ledger as it was and the next pass finds the same
+   objects (an R2 delete of a gone object is a no-op). */
 export async function dmExpireObjects(env: Env, keys: string[]) {
   if (!keys.length) return;
   const ids = await dmRefMessageIds(env, keys);
-  await purgeMediaKeys(env, keys);
-  for (let i = 0; i < ids.length; i += 50) {
-    const chunk = ids.slice(i, i + 50);
-    try {
-      await env.DB.prepare('UPDATE dms SET media_key = NULL, media_size = NULL, media_expired = 1 WHERE id IN (' + inList(chunk.length) + ')').bind(...chunk).run();
-    } catch (e) { /* keep going */ }
-  }
-  for (let i = 0; i < keys.length; i += 50) {
-    const chunk = keys.slice(i, i + 50);
-    try { await env.DB.prepare('DELETE FROM dm_media_refs WHERE key IN (' + inList(chunk.length) + ')').bind(...chunk).run(); } catch (e) { /* keep going */ }
-  }
+  const stamp = inChunks(ids).map((chunk) => env.DB.prepare('UPDATE dms SET media_key = NULL, media_size = NULL, media_expired = 1 WHERE id IN (' + inList(chunk.length) + ')').bind(...chunk))
+    .concat(inChunks(keys).map((chunk) => env.DB.prepare('DELETE FROM dm_media_refs WHERE key IN (' + inList(chunk.length) + ')').bind(...chunk)));
+  await purgeMediaKeys(env, keys, stamp);
 }
 
 /* Recompute the total DM-media storage, cache it for the upload gate + admin
@@ -2282,32 +2286,84 @@ export async function enforceMediaCap(env: Env) {
   } catch (e) { /* display-only cache; ignore */ }
 }
 
+/* The hourly sweep's slices (2026-12-03). It once did all its work at once:
+   up to 5,000 rows read, an unbounded DELETE, the reference and object purges
+   50 keys a round trip, and four whole-table scans of the message ledgers
+   (dm_keys, dm_reactions, dm_media_refs, the orphaned words) run TWICE an
+   hour, once here and once in sweepDms. On a slow database hour that outlived
+   the step's 60 s deadline (the owner's alert, 2026-12-03). Now each pass
+   works in slices, every statement rides an index, each slice is a batch or
+   two, and the sweep stops between slices once `Ops.sweepBudgetSecs` has gone:
+   what is left is the next hour's. Read-time filtering already hides an
+   expired word, so a slice left over is storage, never visibility. */
+export const DM_SWEEP = { batch: 200, maxExpired: 5000, maxObjects: 1000, maxThreads: 500 };
+export type DmSweepOpts = { batch?: number; maxExpired?: number; maxObjects?: number; maxThreads?: number; budgetMs?: number };
+
+/* One slice of expired words: the delete re-checks the expiry (a save between
+   the read and the delete keeps its word), and what hangs off a word that went
+   goes with it in the same transaction (D1 has no cascade). Every statement is
+   keyed by message id: the primary keys of dm_keys and dm_reactions lead with
+   msg_id, dm_media_refs has its msg_id index. Returns how many words went. */
+async function dropExpiredDms(env: Env, ids: number[], now: number): Promise<number> {
+  const stmts: D1PreparedStatement[] = [];
+  for (const chunk of inChunks(ids)) {
+    stmts.push(env.DB.prepare('DELETE FROM dms WHERE id IN (' + inList(chunk.length, 2) + ') AND expires_at IS NOT NULL AND expires_at < ?1 AND COALESCE(saved, 0) = 0').bind(now, ...chunk));
+    for (const tbl of ['dm_keys', 'dm_reactions', 'dm_media_refs']) {
+      stmts.push(env.DB.prepare('DELETE FROM ' + tbl + ' WHERE msg_id IN (' + inList(chunk.length) + ') AND NOT EXISTS (SELECT 1 FROM dms d WHERE d.id = ' + tbl + '.msg_id)').bind(...chunk));
+    }
+  }
+  const out = await env.DB.batch(stmts);
+  let n = 0;
+  for (let i = 0; i < out.length; i += 4) n += Number(out[i].meta && out[i].meta.changes) || 0;
+  return n;
+}
+
 /* The hourly sweep: hard-delete expired, unsaved messages (and their R2 media),
    prune orphaned/dangling media, tidy empty threads, and keep the media total
    fresh. Read-time filtering already hides expired messages instantly; this is
-   the storage-reclamation pass. Each step is isolated so one failure never stops
-   the rest. */
-export async function sweepExpiredDms(env: Env) {
+   the storage-reclamation pass. Each pass is isolated so one failure never
+   stops the rest, and every pass is bounded (DM_SWEEP, the time budget). The
+   whole-ledger tidy (sweepDms) is the monthly chain's. */
+export async function sweepExpiredDms(env: Env, opts: DmSweepOpts = {}) {
+  const t0 = Date.now();
+  const budgetMs = opts.budgetMs ?? Ops.sweepBudgetSecs * 1000;
+  const spent = () => Date.now() - t0 >= budgetMs;
+  const batch = Math.max(1, opts.batch || DM_SWEEP.batch);
+  const maxExpired = opts.maxExpired || DM_SWEEP.maxExpired;
+  const maxObjects = opts.maxObjects || DM_SWEEP.maxObjects;
   const now = Math.floor(Date.now() / 1000);
   const settings = await getAppSettings(env);
+  const done = { expired: 0, capped: 0, orphans: 0, dangling: 0, threads: 0, more: false };
   try {
-    const gone = await env.DB.prepare(
-      'SELECT id, media_key FROM dms WHERE expires_at IS NOT NULL AND expires_at < ?1 AND COALESCE(saved, 0) = 0 AND media_key IS NOT NULL LIMIT 5000'
-    ).bind(now).all<{ id: number; media_key: string | null }>();
-    const rows = gone.results || [];
-    /* The references go first, then only the objects nothing names any more
-       (a forward elsewhere keeps its object): an object dies with its last
+    /* Oldest expiry first, a slice at a time (dms_expires_idx). The
+       references go first, then only the objects nothing names any more (a
+       forward elsewhere keeps its object): an object dies with its last
        reference, never with its first message. */
-    if (rows.length) await releaseMediaRefs(env, rows);
-    await env.DB.prepare(
-      'DELETE FROM dms WHERE expires_at IS NOT NULL AND expires_at < ?1 AND COALESCE(saved, 0) = 0'
-    ).bind(now).run();
-    /* What hangs off a message goes with it (D1 has no cascade): each
-       member's sealed key, the reactions, any reference still standing. */
-    for (const tbl of ['dm_keys', 'dm_reactions', 'dm_media_refs']) {
-      try { await env.DB.prepare('DELETE FROM ' + tbl + ' WHERE msg_id NOT IN (SELECT id FROM dms)').run(); } catch (e) { /* keep going */ }
+    while (done.expired < maxExpired) {
+      if (spent()) { done.more = true; break; }
+      const gone = await env.DB.prepare(
+        'SELECT id, media_key FROM dms WHERE expires_at IS NOT NULL AND expires_at < ?1 AND COALESCE(saved, 0) = 0 ORDER BY expires_at LIMIT ?2'
+      ).bind(now, Math.min(batch, maxExpired - done.expired)).all<{ id: number; media_key: string | null }>();
+      const rows = gone.results || [];
+      if (!rows.length) break;
+      const media = rows.filter((r) => r.media_key);
+      if (media.length) await releaseMediaRefs(env, media);
+      const n = await dropExpiredDms(env, rows.map((r) => Number(r.id)), now);
+      done.expired += n;
+      if (!n || rows.length < batch) break;
     }
+    if (done.expired >= maxExpired) done.more = true;
   } catch (e) { console.log(JSON.stringify({ event: 'sweep_expired_failed', error: String(e) })); }
+  try {
+    /* A reference whose word is gone by another road (one that failed half
+       way): bounded, so an object it holds is the orphan pass's next hour. */
+    if (!spent()) {
+      const r = await env.DB.prepare(
+        'DELETE FROM dm_media_refs WHERE rowid IN (SELECT r.rowid FROM dm_media_refs r WHERE NOT EXISTS (SELECT 1 FROM dms d WHERE d.id = r.msg_id) LIMIT ?1)'
+      ).bind(maxObjects).run();
+      done.dangling = Number(r.meta && r.meta.changes) || 0;
+    }
+  } catch (e) { /* keep going */ }
   try {
     // Hard media cap (media_dm_retention_days, clamped 1..90, default = the old
     // Dm.mediaMaxSeconds 30 days): NO media attachment persists beyond it, even
@@ -2315,26 +2371,64 @@ export async function sweepExpiredDms(env: Env) {
     // an old photo dies with the original. On every surviving message naming
     // an aged object, purge the R2 object + row and mark the message
     // media_expired so the client shows a placeholder over any saved
-    // text/caption.
+    // text/caption. Oldest first (dm_media_created_idx), a slice at a time.
     const cap = now - mediaRetentionDays(settings, 'dm') * 86400;
-    const capped = await env.DB.prepare(
-      'SELECT md.key AS key FROM dm_media md WHERE md.created_at < ?1 AND EXISTS (SELECT 1 FROM dm_media_refs r WHERE r.key = md.key) LIMIT 5000'
-    ).bind(cap).all<{ key: string }>();
-    const keys = (capped.results || []).map((r) => String(r.key)).filter(Boolean);
-    if (keys.length) await dmExpireObjects(env, keys);
+    while (done.capped < maxObjects) {
+      if (spent()) { done.more = true; break; }
+      const capped = await env.DB.prepare(
+        'SELECT md.key AS key FROM dm_media md WHERE md.created_at < ?1 AND EXISTS (SELECT 1 FROM dm_media_refs r WHERE r.key = md.key) ORDER BY md.created_at LIMIT ?2'
+      ).bind(cap, Math.min(batch, maxObjects - done.capped)).all<{ key: string }>();
+      const keys = (capped.results || []).map((r) => String(r.key)).filter(Boolean);
+      if (!keys.length) break;
+      await dmExpireObjects(env, keys);
+      done.capped += keys.length;
+      if (keys.length < batch) break;
+    }
+    if (done.capped >= maxObjects) done.more = true;
   } catch (e) { console.log(JSON.stringify({ event: 'sweep_media_cap_failed', error: String(e) })); }
   try {
     /* 15 minutes, not an hour: a real send links its upload within seconds, so
        anything no message names that long is an abandoned draft or a flood —
        and the shorter window is what makes an upload flood self-cleaning. An
-       object whose last message went the way of a purge is caught here too. */
-    const orphan = await env.DB.prepare(
-      'SELECT key FROM dm_media md WHERE md.created_at < ?1 AND NOT EXISTS (SELECT 1 FROM dm_media_refs r WHERE r.key = md.key) LIMIT 2000'
-    ).bind(now - 900).all<{ key: string }>();
-    await purgeMediaKeys(env, (orphan.results || []).map((r) => r.key));
+       object whose last message went the way of a purge is caught here too.
+       One slice (R2's bulk delete takes 1,000 keys a call). */
+    if (!spent()) {
+      const orphan = await env.DB.prepare(
+        'SELECT key FROM dm_media md WHERE md.created_at < ?1 AND NOT EXISTS (SELECT 1 FROM dm_media_refs r WHERE r.key = md.key) ORDER BY md.created_at LIMIT ?2'
+      ).bind(now - 900, maxObjects).all<{ key: string }>();
+      const keys = (orphan.results || []).map((r) => String(r.key));
+      await purgeMediaKeys(env, keys);
+      done.orphans = keys.length;
+      if (keys.length >= maxObjects) done.more = true;
+    }
   } catch (e) { /* keep going */ }
-  try { await sweepDms(env); } catch (e) { /* empty-thread tidy */ }
-  try { await enforceMediaCap(env); } catch (e) { /* cap/accounting */ }
+  try { if (!spent()) done.threads = await sweepEmptyDmThreads(env, opts.maxThreads || DM_SWEEP.maxThreads); } catch (e) { /* empty-thread tidy */ }
+  try { if (!spent()) await enforceMediaCap(env); } catch (e) { /* cap/accounting */ }
+  if (spent()) done.more = true;
+  console.log(JSON.stringify({ event: 'dm_sweep', ...done, ms: Date.now() - t0 }));
+  return done;
+}
+
+/* A thread with no surviving word is gone, and its members with it: when
+   nothing was saved and everything expired, nobody remains (the owner's rule,
+   2026-09-13). The hourly slice of sweepDms's empty-thread tidy: up to `limit`
+   threads, each judged through dms_thread_idx, and the delete re-checks so a
+   first word landing in between keeps its thread. */
+export async function sweepEmptyDmThreads(env: Env, limit: number): Promise<number> {
+  const r = await env.DB.prepare(
+    'SELECT t.id FROM dm_threads t WHERE NOT EXISTS (SELECT 1 FROM dms m WHERE m.thread_id = t.id) LIMIT ?1'
+  ).bind(limit).all<{ id: number }>();
+  const ids = (r.results || []).map((x) => Number(x.id)).filter((n) => n > 0);
+  if (!ids.length) return 0;
+  const stmts: D1PreparedStatement[] = [];
+  for (const chunk of inChunks(ids)) {
+    stmts.push(env.DB.prepare('DELETE FROM dm_threads WHERE id IN (' + inList(chunk.length) + ') AND NOT EXISTS (SELECT 1 FROM dms m WHERE m.thread_id = dm_threads.id)').bind(...chunk));
+    stmts.push(env.DB.prepare('DELETE FROM dm_members WHERE thread_id IN (' + inList(chunk.length) + ') AND NOT EXISTS (SELECT 1 FROM dm_threads t WHERE t.id = dm_members.thread_id)').bind(...chunk));
+  }
+  const out = await env.DB.batch(stmts);
+  let n = 0;
+  for (let i = 0; i < out.length; i += 2) n += Number(out[i].meta && out[i].meta.changes) || 0;
+  return n;
 }
 
 /* A random opaque R2 object id for a DM media blob. Reveals nothing about who

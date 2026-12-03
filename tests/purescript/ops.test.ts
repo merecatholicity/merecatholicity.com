@@ -46,6 +46,7 @@ test('the channel rule: on AND valid is live; empty, invalid or off is silent; a
 test('a cron step gets an allowance, and a chain that spends its budget has none left to give', () => {
   assert.equal(Ops.stepDeadlineSecs, 60);
   assert.equal(Ops.chainBudgetSecs, 600);
+  assert.ok(Ops.sweepBudgetSecs > 0 && Ops.sweepBudgetSecs < Ops.stepDeadlineSecs, 'a sliced sweep stops with its slice in flight still inside the step deadline');
   const allow = (elapsedSecs: number) => Ops.stepAllowance({ elapsedSecs });
   assert.equal(allow(0), 60, 'a fresh chain gives a whole deadline');
   assert.equal(allow(500), 60, 'and keeps giving one while the budget can afford it');
