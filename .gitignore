@@ -104,6 +104,10 @@ docs/*.html
 !docs/messages.html
 !docs/profile.html
 !docs/the-book.html
+# book.html and logos.html, like the-book.html, are small hand pages that send
+# the reader to the home page (2026-12-03): nothing builds them now.
+!docs/book.html
+!docs/logos.html
 !docs/turnstile.html
 !docs/where-to-begin.html
 # kjv.html and douay-rheims.html are small hand-written landing pages: the

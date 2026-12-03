@@ -269,7 +269,7 @@ export function installAdmin(B: Boot) {
           reportedBox.appendChild(row);
         });
 
-        section.appendChild(el('h3', 'board-form-head', 'Site pages and the book · last ' + days + ' days'));
+        section.appendChild(el('h3', 'board-form-head', 'Site pages · last ' + days + ' days'));
         var pagesScroll = el('div', 'audit-scroll');
         var pagesBox = el('div', 'board-topics');
         if (!d.pages.length) pagesBox.appendChild(el('p', 'comments-status', 'No recent comments.'));

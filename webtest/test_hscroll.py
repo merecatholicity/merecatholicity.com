@@ -23,9 +23,9 @@ import time
 from flows import Flow, BASE
 
 W = 390
-HAND = ('index about community feed messages profile hours journal where-to-begin the-book library '
+HAND = ('index about community feed messages profile hours journal where-to-begin library '
         'contact kjv douay-rheims merecat-ai credo development councils charting-communions free-churches '
-        'objections book terms resources arguments lectio-divina rosary verses').split()
+        'objections terms resources arguments lectio-divina rosary verses').split()
 CORPUS = ('anf02 npnf201 hcc1 hcc3 annals histories luther-primary timaeus apologia parochial1 tracts-times '
           'catena-matthew summa-fp gibbon1 aeneid beowulf rigveda philo1 cityofgod bcp1662 westminster').split()
 BIBLE = ['kjv.html#genesis-1', 'kjv.html#psalms-119', 'kjv.html#job-3', 'kjv.html#matthew-1',

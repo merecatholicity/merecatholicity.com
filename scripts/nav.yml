@@ -12,7 +12,7 @@
 # in that column of its panel. Items sharing a col stack in file order.
 # Without col everything goes in column 1. Mobile ignores columns and
 # keeps the flat file order. Both of these forms work:
-#   - Download (PDF): {dest: Mere_Catholicity.pdf, col: 2}
+#   - Download (PDF): {dest: The_Bishop_and_the_Presbyter.pdf, col: 2}
 #   - Extras:
 #       col: 2
 #       items:
@@ -20,12 +20,7 @@
 
 - Home: index.html
 - Papers:
-    - "Mere Catholicity: the book":
-        - Read online (HTML): book.html
-        - Download (PDF): Mere_Catholicity.pdf
-        - Logos & Verbum: logos.html
-        - Paperback: "https://press.merecatholicity.com/titles/mere-catholicity/"
-    - "Mere Catholicity: the companion papers & charts":
+    - "Mere Catholicity: the papers & charts":
         - The bishop and the presbyter:
             - Read online (HTML): bishop-presbyter.html
             - Download (PDF): The_Bishop_and_the_Presbyter.pdf

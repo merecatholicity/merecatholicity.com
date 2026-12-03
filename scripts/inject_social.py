@@ -56,15 +56,6 @@ UNCARD_RE = re.compile(r'\n?' + re.escape(FENCE_OPEN) + '.*?' + re.escape(FENCE_
 # here now, beside every other page's (2026-09-17); partials/head.html carries
 # what is not a card (the favicon) for both.
 OVERRIDES = {
-    'book.html': {
-        'title': 'Mere Catholicity',
-        'desc': 'What has been believed everywhere, always, and by all.',
-        'og_type': 'book',
-        # the cover's true pixels, so a card renders it large rather than cropped
-        'extra': [('meta property="og:image:width"', '1300'),
-                  ('meta property="og:image:height"', '1625'),
-                  ('meta property="og:image:alt"', 'Mere Catholicity')],
-    },
     'bishop-presbyter.html': {
         'title': 'The bishop and the presbyter',
         'desc': ('A companion paper on the question of bishop and presbyter in '

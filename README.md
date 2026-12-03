@@ -94,7 +94,7 @@ secrets set with `wrangler secret put`. Credentials live in
 make css && make bundle && make tests
 
 # The book, every edition:
-$EDITOR book/confession.tex && make pdf html publish logos
+$EDITOR book/confession.tex && make pdf publish logos
 
 # A prose page / the site menu:
 $EDITOR content/about.md && make content && make check

@@ -225,23 +225,10 @@ fetch-sources:
 check-sources:
 	python3 scripts/sources.py check
 
-# HTML edition from the same .tex, with pandoc-friendly preprocessing:
-#  - \unit{...} heads become \paragraph{...} so pandoc keeps them
-#  - \color{...} stripped out of starred section headings
+# The site: the companion paper's HTML edition from its .tex (\unit{...} heads
+# become \paragraph{...} so pandoc keeps them), then the corpus and the sweeps.
+# docs/book.html is a small hand page now, not built from confession.tex.
 html: fetch-sources
-	cd book && sed -e 's/\\unit{/\\paragraph{/g' memorandum-body.tex > memorandum-body-html.tex
-	cd book && sed -e 's/\\unit{/\\paragraph{/g' \
-	    -e 's/\\hrule height [0-9.]*pt//g' \
-	    -e 's/\\section\*{\\color{heading}/\\section*{/g' \
-	    -e 's/{memorandum-body.tex}/{memorandum-body-html.tex}/' \
-	    -e 's/\\begin{center}{\\large\\bfseries\\color{heading}The confession}\\end{center}/\\section*{The confession}/' \
-	    confession.tex | \
-	pandoc -f latex -t html5 --standalone --toc --toc-depth=2 \
-	    --metadata title="Mere Catholicity" \
-	    --css=style.css -H ../partials/head.html -B ../partials/nav.html -A ../partials/book-tail.html \
-	    -o ../docs/book.html
-	python scripts/toc-prune.py
-	rm book/memorandum-body-html.tex
 	cd book && sed -e 's/\\unit{/\\paragraph{/g' -e 's/\\hrule height [0-9.]*pt//g' bishop-presbyter.tex | \
 	pandoc -f latex -t html5 --standalone \
 	    --metadata title="The bishop and the presbyter, a question recorded" \
@@ -258,13 +245,13 @@ html: fetch-sources
 # the last word here or the two fight every build — the partials/book-tail.html
 # incident, one level up. Idempotent, so running it twice costs nothing.
 	python scripts/stamp_versions.py
-	@echo "built book.html"
+	@echo "built the site"
 	$(MAKE) check
 
 # Site metadata derived from the served tree: the retired-nav sweep (+ the
 # visible foot-nav), the sitemap (+ robots pointer), the Library reading order
-# (deeplink.js's end-of-work nav), and index.html re-synced from its two source
-# pages (where-to-begin.html, the-book.html). Run at the end of `html`, before
+# (deeplink.js's end-of-work nav), and index.html re-synced from its source
+# page (where-to-begin.html). Run at the end of `html`, before
 # the linkcheck, so the checked tree is final.
 # A volume no phone should be asked to swallow whole is served as an index over
 # one page per treatise (91 pages were over a megabyte; anf03.html was 5.5 MB).
@@ -342,7 +329,7 @@ content:
 
 # Rebuild the site menus from nav.yml: regenerates nav.html, rewrites the
 # nav block in the hand pages, rebuilds the content pages from the fresh nav,
-# then rebuilds book.html.
+# then rebuilds the site.
 .PHONY: menu
 menu:
 	python scripts/nav.py

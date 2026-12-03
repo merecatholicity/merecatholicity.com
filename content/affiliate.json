@@ -391,7 +391,7 @@
   "newman": "lerins:newman-development",
   "reformers": "lerins:calvin-institutes",
   "apologetics": "lerins:heretics-and-orthodoxy",
-  "papers": "lerins:mere-catholicity",
+  "papers": "lerins:newman-development",
   "councils": "councils-davis",
   "history": "lerins:the-church-history-of-eusebius",
   "secondtemple": "josephus-works-hendrickson",
@@ -445,9 +445,6 @@
   "hooker.html": {
    "miss": "the only whole edition from a name-brand house is OUP's critical edition at $659.94; Cambridge's McGrade paperback is selections only",
    "date": "2026-11-28"
-  },
-  "book.html": {
-   "lerins": "mere-catholicity"
   },
   "heretics.html": {
    "lerins": "heretics-and-orthodoxy"

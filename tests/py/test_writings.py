@@ -103,13 +103,13 @@ class Rendering(unittest.TestCase):
 
 
 class TheRealTree(unittest.TestCase):
-    """The rule applied to this repository: the two books, the essays, and not
-    the utility pages or anything from the library."""
+    """The rule applied to this repository: the companion paper, the essays,
+    and not the utility pages or anything from the library."""
 
     def test_detect(self):
         entries = writings.detect(ROOT)
         paths = {e[0]: e[2] for e in entries}
-        self.assertEqual(paths.get('/book.html'), 'book')
+        self.assertNotIn('/book.html', paths, 'a page that only sends the reader home')
         self.assertEqual(paths.get('/bishop-presbyter.html'), 'book')
         self.assertEqual(paths.get('/credo.html'), 'article')
         self.assertEqual(paths.get('/about.html'), 'article')

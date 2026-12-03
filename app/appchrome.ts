@@ -46,7 +46,6 @@ const ART_BY_PAGE: Record<string, string> = {
   'admin.html': 'community',
   // content pages reuse the six feature paintings, plus a few of their own
   'where-to-begin.html': 'inbox',
-  'the-book.html': 'home',
   'library.html': 'merecat',
   'about.html': 'feed',
   'credo.html': 'credo',

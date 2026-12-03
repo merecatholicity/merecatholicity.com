@@ -108,8 +108,8 @@ Works you cannot host still become part of the librarian's knowledge:
 
 ## Tiers: how importance works
 
-- **Tier 1** — the primary works: the book, the three Charting papers, the
-  credo, lex orandi. These are vectorized for semantic search, boosted in
+- **Tier 1** — the primary works: the three Charting papers, the companion
+  paper, the credo, lex orandi. These are vectorized for semantic search, boosted in
   keyword rank, and framed to the model as "the positions of this site."
 - **Tier 2** — the evidence shelf: our other papers, the curated Fathers,
   the councils and schism documents, the Catena, Newman, the prayer pages,

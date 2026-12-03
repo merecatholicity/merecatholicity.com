@@ -57,7 +57,7 @@ class CommentsClientIsLazy(unittest.TestCase):
 
     def test_neither_generator_writes_the_tag(self):
         """content.py builds the ~21 content pages; book-tail.html is pandoc's
-        tail for book.html. Either one re-adding the tag undoes this silently."""
+        tail for bishop-presbyter.html. Either one re-adding the tag undoes this silently."""
         for rel in ('scripts/content.py', 'partials/book-tail.html'):
             src = open(os.path.join(ROOT, rel), encoding='utf-8').read()
             self.assertIsNone(SCRIPT_RE.search(src),
