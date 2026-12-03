@@ -69,6 +69,9 @@ class TheyGoHome(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(ROOT, 'content', 'logos.html')),
                          'content.py would write docs/logos.html over the hand page')
         self.assertNotRegex(read('librarian', 'works.yml'), r'url:\s*(book|logos|the-book)\.html')
+        import page_meta
+        for name in HOME_BOUND:  # the in-place rewrite of built pages leaves a door (and its heading) alone
+            self.assertIn(name, page_meta.SKIP, name)
 
     def test_a_cold_cache_is_not_told_by_a_tracked_page(self):
         """workers.yml builds the site when its sentinel page is missing, and a
