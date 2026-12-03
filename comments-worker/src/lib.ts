@@ -232,8 +232,8 @@ export async function readLimited(request: Request, env: Env, o: { limited?: str
    loosely (index signature) on purpose — this is a typing pass, not a
    binding-by-binding audit, and every access site already treats env as
    whatever-shape-it-needs-to-be at runtime. */
-/* The commentable pages: the site's OWN writings — the book and the hand
-   pages — single-sourced from Domain.Comments (the client's eligible list, the
+/* The commentable pages: the site's OWN writings — the companion paper and
+   the hand pages — single-sourced from Domain.Comments (the client's eligible list, the
    admin console and the build-parity test read the same table). A work merely
    hosted in the library is never here. Whether a listed page's section is OPEN
    is the admin's runtime call (commentsPageOn below). */

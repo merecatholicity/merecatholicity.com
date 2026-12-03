@@ -1,7 +1,7 @@
 {
   "name": "Mere Catholicity",
   "short_name": "Catholicity",
-  "description": "Mere Catholicity: the book, the library of the Fathers and the Scriptures, and the Catholicity Board.",
+  "description": "Mere Catholicity: the library of the Fathers and the Scriptures, and the Catholicity Board.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

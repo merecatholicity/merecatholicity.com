@@ -43,7 +43,7 @@ const books = bookCalls.map((c) => '/' + /-o \.\.\/docs\/([A-Za-z0-9_-]+)\.html/
 test('the tail partial is what carries the widget onto a book, and every book is built with it', () => {
   const tail = readFileSync(join(root, 'partials', 'book-tail.html'), 'utf8');
   assert.ok(tail.includes('<section class="comments" data-comments></section>'));
-  assert.ok(books.length >= 2, 'the book and the memorandum at least');
+  assert.ok(books.length >= 1, 'the companion paper at least');
   for (const c of bookCalls) {
     assert.ok(c.includes('-A ../partials/book-tail.html'),
       `a book built without the tail partial would give the admin a dead switch: ${c.slice(0, 80)}`);
@@ -67,7 +67,7 @@ test('the sources and the kernel name the same writings, with the same kinds', (
   /* The rule's two halves in this tree: an essay is in, a utility page and a
      library volume are out. */
   assert.ok(kernel.some((p) => p.path === '/credo.html'));
-  assert.ok(kernel.some((p) => p.path === '/book.html' && p.kind === 'book'));
+  assert.ok(kernel.some((p) => p.path === '/bishop-presbyter.html' && p.kind === 'book'));
   assert.ok(!kernel.some((p) => p.path === '/terms.html'), 'terms opts out');
   assert.ok(!kernel.some((p) => p.path === '/anf01.html'), 'the library is never ours');
 });

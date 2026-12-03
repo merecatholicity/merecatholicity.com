@@ -27,9 +27,6 @@
 
 works:
   # ---- Band 1: the site's voice and its catechetical core -------------
-  book:
-    { src: ../book.html, url: book.html, tier: 1, kind: pandoc, vectorize: true,
-      title: "Mere Catholicity (the book)" }
   credo:
     { src: ../credo.html, url: credo.html, tier: 1, kind: hand, vectorize: true,
       title: "Credo: the confession of Mere Catholicity" }
@@ -540,7 +537,7 @@ works:
   # settled 2026-07-29 ruling; the weight lives in the worker CASE, not
   # here): traditional Catholic writing
   # that forms the bot's outlook on the world, history, other religions,
-  # the social order, philosophy, and science. The book corrects its papal
+  # the social order, philosophy, and science. The site's confession corrects its papal
   # maximalism (explicitly papal-maximalist items were pulled entirely);
   # by the owner's 2026-07-28 word /about returns EVERY works row, and
   # url-less works are listed by plain title with no link. ----

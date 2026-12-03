@@ -4,15 +4,18 @@
 A 270-page corpus whose discovery strategy is organic search carried no
 sitemap at all. Deterministic on purpose (sorted, no lastmod, no timestamps)
 so rebuilds are byte-identical and git only churns when pages come or go.
-Skips away.html (an interstitial), google*.html (verification files), and
-resources.html (its canonical moved to library.html). index.html is emitted
+Skips away.html (an interstitial), google*.html (verification files),
+resources.html (its canonical moved to library.html), and any page that asks
+not to be indexed (a robots noindex meta: a page that only sends the reader on). index.html is emitted
 as the bare domain root, matching its og:url canonical.
 Wired into `make html` (the sitemap target); runnable standalone."""
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, 'docs')
 SITE = 'https://merecatholicity.com'
+NOINDEX_RE = re.compile(r'<meta\s+name="robots"\s+content="[^"]*noindex', re.I)
 
 
 def main():
@@ -24,6 +27,9 @@ def main():
             continue
         if name.startswith('_'):    # dev scratch pages are not part of the site
             continue
+        with open(os.path.join(DOCS, name), encoding='utf-8') as f:
+            if NOINDEX_RE.search(f.read(4096)):
+                continue
         locs.append(SITE + '/' if name == 'index.html' else SITE + '/' + name)
     locs.sort()
     out = ['<?xml version="1.0" encoding="UTF-8"?>',

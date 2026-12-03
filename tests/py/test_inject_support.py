@@ -70,8 +70,7 @@ class Ledger(unittest.TestCase):
         self.assertIn('titles/newman-idea/', pages['idea.html'])
         self.assertIn('In print: <em>An Essay on the Development', pages['verses.html'])
         self.assertIn('class="mc-edition"', pages['catena-john.html'])
-        self.assertIn('This work in print: <em>Mere Catholicity</em>', pages['book.html'])
-        self.assertIn('In print: <em>Mere Catholicity</em>', pages['charting-communions.html'])
+        self.assertIn('In print: <em>An Essay on the Development', pages['charting-communions.html'])
 
 
 class Places(unittest.TestCase):

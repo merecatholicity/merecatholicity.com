@@ -111,16 +111,11 @@ class TheCard(unittest.TestCase):
         self.assertIn('content="Logos &amp; Verbum"', block)
         self.assertIn('content="Tom &amp; Jerry"', block)
 
-    def test_the_two_latex_works_keep_the_card_their_partials_held(self):
-        """partials/social.html and partials/social-bishop.html were retired
-        into OVERRIDES on 2026-09-17 (pandoc's -H was the only door into a head
-        it writes itself). Their curated cards must survive the move: the book
-        is a book and carries the cover's true pixels, the bishop paper is an
-        article and keeps its own sentence."""
-        book = m.OVERRIDES['book.html']
-        self.assertEqual(book['og_type'], 'book')
-        self.assertIn(('meta property="og:image:width"', '1300'), book['extra'])
-        self.assertIn(('meta property="og:image:height"', '1625'), book['extra'])
+    def test_the_latex_work_keeps_the_card_its_partial_held(self):
+        """partials/social-bishop.html was retired into OVERRIDES on
+        2026-09-17 (pandoc's -H was the only door into a head it writes
+        itself). Its curated card must survive the move: the bishop paper is
+        an article and keeps its own sentence."""
         bishop = m.OVERRIDES['bishop-presbyter.html']
         self.assertEqual(bishop['og_type'], 'article')
         self.assertIn('bishop and presbyter', bishop['desc'])

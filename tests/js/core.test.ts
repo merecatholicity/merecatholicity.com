@@ -133,19 +133,19 @@ test('wallEnabledFrom survives the boundary: nullish is the default, not "off"',
 
 test('the comments-section rules cross with null-safe coercions (Domain.Comments)', () => {
   assert.ok(Core.commentablePages.length >= 7);
-  assert.equal(Core.commentablePages[0].path, '/book.html');
+  assert.equal(Core.commentablePages[0].path, '/bishop-presbyter.html');
   assert.equal(Core.commentablePages[0].kind, 'book');
   assert.equal(typeof Core.commentablePages[0].title, 'string');
   assert.deepEqual(Core.commentsParseEnabledPages(null), [], 'an absent row -> nothing open');
   assert.deepEqual(Core.commentsParseEnabledPages(' /credo.html ,/anf01.html'), ['/credo.html']);
-  assert.equal(Core.commentsSerializeEnabledPages(['/about.html', '/book.html']), '/book.html,/about.html');
+  assert.equal(Core.commentsSerializeEnabledPages(['/about.html', '/bishop-presbyter.html']), '/bishop-presbyter.html,/about.html');
   assert.equal(Core.commentsPageEnabled(undefined, '/credo.html'), false);
   assert.equal(Core.commentsPageEnabled('/credo.html', '/credo.html'), true);
   assert.equal(Core.commentsJournalFrom(undefined), false, 'absent -> off: the OPPOSITE polarity of the social switch');
   assert.equal(Core.commentsJournalFrom('1'), true);
   assert.equal(Core.commentsJournalFrom('true'), false);
   assert.equal(Core.commentsPageHref('journal:3'), '/journal.html?a=3');
-  assert.equal(Core.commentsPageHref('/book.html'), '/book.html');
+  assert.equal(Core.commentsPageHref('/bishop-presbyter.html'), '/bishop-presbyter.html');
   assert.equal(Core.commentsPageHref(null), '', 'null -> "" (String(null || \'\'))');
 });
 

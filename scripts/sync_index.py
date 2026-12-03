@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Re-sync docs/index.html from its two source pages.
+"""Re-sync docs/index.html from its source page.
 
-The homepage duplicates the book hero (the-book.html) and the Where-to-begin
-prose (where-to-begin.html) verbatim, and the three copies had already begun
-to drift (a lost img attribute; the footer belongs to partials/footer.html
-and strip_dead_nav.py, never to this script). The two
-dedicated pages are the SOURCE now: this script copies their current blocks
-into index.html, anchor-delimited and idempotent. Any block whose anchors are
+The homepage duplicates the Where-to-begin prose (where-to-begin.html)
+verbatim, and the copies had once begun to drift (the footer belongs to
+partials/footer.html and strip_dead_nav.py, never to this script). The
+dedicated page is the SOURCE: this script copies its current block into
+index.html, anchor-delimited and idempotent. A block whose anchors are
 missing or ambiguous is left untouched with a warning, never guessed at.
 Wired into `make html` (sync-index target); runnable standalone."""
 import os
@@ -38,15 +37,7 @@ def main():
     idx = read('index.html')
     orig = idx
 
-    # 1. The book hero, from the-book.html.
-    book = read('the-book.html')
-    a, b = '<div class="amazon">', 'for any purpose.</p>'
-    src = span(book, a, b, True, 'book hero (source)')
-    dst = span(idx, a, b, True, 'book hero (index)')
-    if src and dst:
-        idx = idx[:dst[0]] + book[src[0]:src[1]] + idx[dst[1]:]
-
-    # 2. The Where-to-begin prose, from where-to-begin.html: everything after
+    # The Where-to-begin prose, from where-to-begin.html: everything after
     #    its own h1 up to </main>, placed between index's h2 and its terminator.
     wtb = read('where-to-begin.html')
     src = span(wtb, '</h1>', '</main>', False, 'where-to-begin (source)')

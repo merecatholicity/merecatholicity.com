@@ -29,7 +29,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs"
 
 # Pages that are unreachable BY DESIGN and must stay that way.
-EXEMPT_EXACT = set()
+# Old addresses kept only to send a saved link to the home page (2026-12-03,
+# tests/py/test_sent_home.py): nothing may link them, by design.
+EXEMPT_EXACT = {"the-book.html", "book.html", "logos.html"}
 EXEMPT_PREFIX = (
     "google",   # Search Console verification tokens: fetched directly by
                 # Google at a known path, never linked. Linking one would be

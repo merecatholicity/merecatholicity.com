@@ -33,7 +33,6 @@ export interface HNode { t: string; c?: string; a?: Record<string, string>; k?: 
    launcher is browse — and no item appears both here and in HOME_SECTIONS. */
 export const HOME_FEATURES = [
   { icon: '🧭', title: 'Where to begin', sub: 'New here? Start here.', href: 'where-to-begin.html' },
-  { icon: '📖', title: 'The Book', sub: 'Mere Catholicity — read, download, or buy', href: 'the-book.html' },
   { icon: '📚', title: 'Library', sub: 'The whole hosted corpus', href: 'library.html' },
   { icon: '🎧', title: 'The audio Bible', sub: 'The King James Version read aloud, chapter by chapter', href: 'kjv.html' },
   { icon: '📰', title: 'Journal', sub: 'The Mere Catholicity Journal', href: 'journal.html' },
@@ -62,7 +61,7 @@ export const HOME_SECTIONS = [
     { title: 'Charting: the historic communions', sub: 'Rome, the Orthodox, the confessional churches', href: 'charting-communions.html' },
     { title: 'Charting: the free churches', sub: 'The same rule, turned around', href: 'free-churches.html' },
     { title: 'The top fifty objections', sub: 'Answered one by one', href: 'objections.html' },
-    { title: 'The bishop and the presbyter', sub: 'Companion paper', href: 'bishop-presbyter.html' },
+    { title: 'The bishop and the presbyter', sub: 'A question recorded', href: 'bishop-presbyter.html' },
   ] },
   { heading: 'Explore', items: [
     { title: 'Sources', sub: 'The primary texts, Newman included', href: 'resources.html' },

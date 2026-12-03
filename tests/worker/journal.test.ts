@@ -48,9 +48,9 @@ test('a title is plain text: an opening link gives its words, never its markdown
   assert.ok(!/[[\]()]|https?:/.test(a.title!), 'no bracket, parenthesis or address in the title: ' + a.title);
   assert.equal(a.body, post, 'the body keeps the link');
   // a short linked line: the plain words are the title, and the line stays so the link survives
-  const b = journalArticle('Read [the book](https://merecatholicity.com/the-book.html) first\n\nThen this.');
-  assert.equal(b.title, 'Read the book first');
-  assert.ok(b.body.startsWith('Read [the book]('), 'the link is not lost from the body');
+  const b = journalArticle('Read [the Credo](https://merecatholicity.com/credo.html) first\n\nThen this.');
+  assert.equal(b.title, 'Read the Credo first');
+  assert.ok(b.body.startsWith('Read [the Credo]('), 'the link is not lost from the body');
   // a short line with emphasis only is still a title dropped from the body
   const c = journalArticle('**On grace**\n\nGrace is unmerited favour.');
   assert.equal(c.title, 'On grace');

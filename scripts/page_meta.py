@@ -50,9 +50,11 @@ DOCS = os.path.join(ROOT, 'docs')
 SITE = 'https://merecatholicity.com'
 
 # Not pages of the site: the Turnstile iframe (deliberately minimal — see
-# inject_social.py), Google's verification stub, and away.html, the outbound
-# interstitial the sitemap also leaves out.
-SKIP = {'turnstile.html', 'away.html'}
+# inject_social.py), Google's verification stub, away.html, the outbound
+# interstitial the sitemap also leaves out, and the three tracked doors that
+# refresh home (tests/py/test_sent_home.py): no heading or canonical is owed
+# to a door.
+SKIP = {'turnstile.html', 'away.html', 'the-book.html', 'book.html', 'logos.html'}
 
 OG_URL_RE = re.compile(r'<meta property="og:url" content="([^"]*)"')
 HTML_TAG_RE = re.compile(r'<html\b([^>]*)>', re.I)

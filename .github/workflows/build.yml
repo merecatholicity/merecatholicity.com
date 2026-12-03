@@ -268,9 +268,8 @@ jobs:
 
       - name: The Logos edition (pandoc only — built when the book changed, or whenever it is missing)
         run: |
-          # BEFORE the site build: `make html` ends with linkcheck, and logos.html
-          # links this file. A warm cache always carried it; the first cold build
-          # after the cache generation bump (2026-09-09) failed on exactly that.
+          # BEFORE the site build. No page links this file now (2026-12-03), so
+          # linkcheck no longer needs it; the step is kept as it was.
           if [ "${{ steps.changed.outputs.book }}" = "yes" ] || [ ! -f docs/Mere_Catholicity_Logos.docx ]; then
             make logos
           else

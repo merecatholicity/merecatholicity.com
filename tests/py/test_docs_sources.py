@@ -48,7 +48,7 @@ def buildable():
     if os.path.isdir(res):
         names |= {n[:-4] + '.html' for n in os.listdir(res)
                   if n.endswith('.tex') and n[:-4] + '.html' not in PDF_ONLY}
-    # the book, the bundles, the stylesheet and the generated data files
+    # the companion paper, the bundles, the stylesheet and the generated data files
     # the seven page scripts: source in pagejs/, minified into docs/ by
     # `npm run build:pagejs` (2026-09-18) — and the service worker since
     # 2026-10-09, its types erased by the same script (pagejs/sw.ts).
@@ -57,7 +57,7 @@ def buildable():
     # the three third-party libraries: pinned in package.json, copied out of
     # node_modules by scripts/vendor.ts (2026-10-09)
     names |= {'tweetnacl.min.js', 'lamejs.min.js', 'qr.min.js'}
-    names |= {'book.html', 'bishop-presbyter.html', 'app.js', 'chrome.js', 'comments.js',
+    names |= {'bishop-presbyter.html', 'app.js', 'chrome.js', 'comments.js',
               'Mere_Catholicity_Logos.docx',
               'style.css', 'support.css', 'version.json', 'pdfs.txt', 'sitemap.xml',
               'library-order.json', 'kjv.json', 'dr.json'}

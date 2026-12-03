@@ -938,8 +938,8 @@ admin-warning check.
 
 The site's own writings, DETECTED from the sources (`scripts/writings.py` →
 the generated `Domain.Writings`): every `content/` page unless its frontmatter
-says `comments: false`, and every book the root Makefile builds — the two books
-`/book.html` and `/bishop-presbyter.html` plus the essays (`/credo.html`,
+says `comments: false`, and every paper the root Makefile builds —
+`/bishop-presbyter.html` — plus the essays (`/credo.html`,
 `/objections.html`, `/about.html`, …); read `config.pages` for the current
 members rather than copying them. Never a library work. A page comment on
 anything else → `400 "Unknown page."`, and so does one on a listed page whose

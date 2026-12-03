@@ -55,7 +55,7 @@ test('the identity key and unsent drafts can never be cleared', () => {
     assert.ok(!'mc-draft:something'.startsWith(entry),
       `${entry} would sweep the reader's unsent drafts`);
     /* Reading positions and preferences are the reader's too — not caches. */
-    assert.ok(!'mc-readpos:/book.html'.startsWith(entry), `${entry} would sweep reading positions`);
+    assert.ok(!'mc-readpos:/bishop-presbyter.html'.startsWith(entry), `${entry} would sweep reading positions`);
     assert.ok(!'mc-agreed-at'.startsWith(entry), `${entry} would sweep the terms agreement`);
   }
 });

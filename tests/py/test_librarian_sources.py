@@ -1,7 +1,7 @@
 """The librarian must be able to find the shelf it claims to have read.
 
 The failure this locks down ran silently for six weeks. `librarian/works.yml`
-addresses the public works relative to the repo root — `../book.html`,
+addresses the public works relative to the repo root — `../bishop-presbyter.html`,
 `../credo.html` — because that is where the built site lived when the manifest
 was last edited, on 2026-07-29. The docs/ reorg moved every built page into
 `docs/` the following day and nothing updated the manifest.
@@ -72,9 +72,9 @@ class Sources(unittest.TestCase):
     def test_the_old_repo_root_spelling_still_finds_the_built_page(self):
         """The manifest keeps its pre-reorg spelling on purpose — redirecting it
         was preferable to rewriting 257 lines — so that redirect has to work."""
-        self.assertTrue(os.path.exists(ingest.src_path('../book.html')),
-                        '../book.html must resolve into docs/')
-        self.assertTrue(ingest.src_path('../book.html').replace('\\', '/').endswith('docs/book.html'))
+        self.assertTrue(os.path.exists(ingest.src_path('../credo.html')),
+                        '../credo.html must resolve into docs/')
+        self.assertTrue(ingest.src_path('../credo.html').replace('\\', '/').endswith('docs/credo.html'))
 
     @unittest.skipUnless(HAVE_PRIVATE, 'the private shelf is not cloned here')
     def test_the_private_shelf_is_reached_by_its_own_path(self):
