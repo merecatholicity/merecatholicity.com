@@ -1231,8 +1231,12 @@ export function installComposer(B: Boot) {
         /* The librarian rides the same picker: type toward "merecat" and the
            bot leads the list, labeled for what it is. Picking it inserts the
            literal @merecat token — the server watches for the words, so no
-           hash rides in the mentions at all. */
-        if (dmScore(q, 'merecat') > 0) {
+           hash rides in the mentions at all. Only while merecat is switched on
+           (the `mc-merecat` mirror, client/comments.ts merecatCfg): off, there is
+           no librarian to find. */
+        var catOn = false;
+        try { catOn = localStorage.getItem('mc-merecat') === '1'; } catch (e) { /* off */ }
+        if (catOn && dmScore(q, 'merecat') > 0) {
           current = [{ bot: true, nick: 'merecat' }].concat(current).slice(0, 8);
         }
         sel = 0;

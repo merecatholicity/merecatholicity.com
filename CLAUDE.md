@@ -154,8 +154,9 @@ Each has a fuller passage in INFRASTRUCTURE.md — read it before touching the a
   against prod runs from the dev box. **Its injections vary per response**: never compare page bytes.
 - **Never a long generation inside a stateless invocation's `waitUntil`** — kick it into a
   Durable Object (the `ChatRoom` pattern).
-- The back room (`board:adminsonly`) and the social kill switch (`social_enabled`) answer every public
-  read as nonexistence — "no such page", never a hint.
+- The back room (`board:adminsonly`), the social kill switch (`social_enabled`) and merecat's master switch
+  (`merecat_enabled`, ships OFF, `Domain.Merecat.switchOnFrom`) answer every public read as nonexistence — "no such
+  page", never a hint. A new merecat surface asks the switch first (`tests/worker/merecat_switch.test.ts`, `tests/js/merecat_on.test.ts`).
 - A symptom that moves with the code is the code's fault — stop relocating it (the Turnstile postmortem).
 - **A touch on an overlay must never reach the page behind it**: `mc-sheet` contains its own
   overscroll, its scrim is `touch-action:none`, and it locks the document while open
@@ -182,11 +183,10 @@ Each has a fuller passage in INFRASTRUCTURE.md — read it before touching the a
   the same object, allowed only to a member who can read it (the media GET's own rule, `dmMediaReadable`) — so every message road
   calls `releaseMediaRefs`, never `purgeMediaKeys` directly; the 30-day cap and the LRU valve take an object from under EVERY
   message naming it; the orphan sweep takes what nothing names; `dm_media.msg_id` is retired.
-- **The bottom bar is SIX EQUAL TABS** — no raised hero (a six-item bar cannot centre one).
-  Each is `flex: 1 1 0; min-width: 0` with a nowrap, viewport-scaled label: a tab left at
-  the default `min-width: auto` lets its longest word refuse to shrink and eat its
-  neighbours' width on a narrow phone. A tab carrying a badge says the count in its
-  `aria-label` (`badgeLabel`) — a red disc reads as nothing.
+- **The bottom bar is SIX EQUAL TABS** (fewer while a switch takes Feed or Merecat away: `visibleTabs`) — no raised
+  hero (a six-item bar cannot centre one). Each is `flex: 1 1 0; min-width: 0` with a nowrap, viewport-scaled label:
+  a tab left at the default `min-width: auto` lets its longest word refuse to shrink and eat its neighbours' width on
+  a narrow phone. A tab carrying a badge says the count in its `aria-label` (`badgeLabel`) — a red disc reads as nothing.
 - **ONE press-and-hold surface, ONE reaction grammar, ONE bell** (2026-09-12). The surface is
   `client/surface.ts` (`openActs` the overlay — bar · lit hole · acts — `armHold` the gestures);
   the DM, every board post (topic head, reply, article-page comment) and every feed post and

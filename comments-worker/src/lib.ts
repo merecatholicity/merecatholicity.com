@@ -1591,6 +1591,15 @@ export const APP_SETTING_DEFAULTS = {
      forum attachments too), the admin pending/approve queue, and the storage
      sweeps. */
   social_enabled: '1',
+  /* merecat's master switch (Domain.Merecat.switchOnFrom is the rule, 2026-12-03).
+     CLOSED by default, the comments sections' polarity: only a literal '1' opens
+     the librarian. Off, every member-facing merecat road answers as though there
+     never was a librarian (merecatOff below): the chat page and its socket, the
+     chats list, forwarding, the usage read, a @merecat summons, the bot's
+     profile. Deliberately NOT gated: the admin's dials and Q&A observation, the
+     shelf's ingest doors, the chat-expiry cron, and the alert DMs merecat signs
+     (the owner's alarm channel, Platform settings → Alerts). Nothing is deleted. */
+  merecat_enabled: Merecat.switchDefault ? '1' : '0',
   wall_prune_enabled: '0',                      // public posts persist forever until this is turned on
   wall_prune_days: '365',                       // retention when pruning is enabled
   discord_forum_webhook: '',                    // optional Discord webhook for new forum posts (empty = off)
@@ -1865,6 +1874,11 @@ export function socialEnabled(s: Settings): boolean { return Wall.enabledFrom(St
    the platform never had. */
 export const noSuchPage = () => json({ ok: false, error: 'No such page.' }, 404);
 export async function socialOff(env: Env) { return !socialEnabled(await getAppSettings(env)); }
+
+/* merecat's master switch, read through the kernel (Domain.Merecat) — never a
+   bare string compare. merecatOff gates every member-facing merecat road. */
+export function merecatEnabled(s: Settings): boolean { return Merecat.switchOnFrom(String(s.merecat_enabled == null ? '' : s.merecat_enabled)); }
+export async function merecatOff(env: Env) { return !merecatEnabled(await getAppSettings(env)); }
 
 /* Wall notifications point at feed posts. With the social layer off those posts
    are unreachable, so counting or listing them would leave a bell the reader can
@@ -3813,6 +3827,10 @@ export async function merecatMentionReply(env: Env, commentId: number) {
   ).bind(commentId).first<{ id: number; page: string; parent_id: number | null; title: string | null; author_hash: string | null; body: string }>();
   if (!c || !c.author_hash || c.author_hash === MERECAT_BOT.hash) return null;
   if (!merecatMentioned(c.body)) return null;
+  /* The master switch, checked where the reply is MADE (the Durable Object's
+     mention road and the direct fallback both land here), so a summons queued
+     a moment before the switch went off is still never answered. */
+  if (await merecatOff(env)) return null;
   const cfg = await merecatConfig(env);
   const day = merecatDay();
   const admin = await isAdminHash(env, c.author_hash);

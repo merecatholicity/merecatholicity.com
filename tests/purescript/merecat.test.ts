@@ -129,3 +129,13 @@ test('the resting note names the hours, and under an hour says so', () => {
   assert.match(M.restingNote(0), /in under an hour/);
   assert.match(M.restingNote(24), /in about 24 hours/);
 });
+
+test('the master switch ships closed: only a literal "1" opens it', () => {
+  assert.equal(M.switchDefault, false);
+  assert.equal(M.switchOnFrom('1'), true);
+  assert.equal(M.switchOnFrom(' 1 '), true);
+  /* an absent row, a "0", garbage: all off — the comments sections' polarity */
+  for (const v of ['', '0', 'true', 'yes', 'on', '2']) assert.equal(M.switchOnFrom(v), false, v);
+  /* the default and the rule agree: what an unread row reads as IS the default */
+  assert.equal(M.switchOnFrom(''), M.switchDefault);
+});

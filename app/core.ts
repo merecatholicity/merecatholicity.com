@@ -424,6 +424,8 @@ export const merecatReasoningDefaults: { on: boolean; deflt: string; max: string
    no text of its own. */
 export const merecatQuotaGuardDefaults: { on: boolean; pct: number } = Merecat.quotaGuardDefaults;
 export const merecatQuotaGuardPctFrom = (v: any): number => Merecat.quotaGuardPctFrom(v == null ? '' : String(v));
+/* merecat's master switch (Domain.Merecat): closed unless a literal '1' is stored. */
+export const merecatSwitchOnFrom = (v: unknown): boolean => Merecat.switchOnFrom(v == null ? '' : String(v));
 
 /* The disk cache's policy (Domain.Cache). `classify` is erased to its tag here
    — 'fresh' | 'stale' | 'expired' — because the store is imperative JS and a PS

@@ -38,7 +38,7 @@ function env() {
   const e = makeEnv({ db });
   db.prepare("INSERT INTO app_settings (k,v,updated_at,updated_by) VALUES "
     + "('social_enabled','1',1,'t'),('media_enabled','1',1,'t'),('comments_pages','/credo.html',1,'t'),"
-    + "('journal_enabled','1',1,'t'),('calls_enabled','1',1,'t')").run();
+    + "('journal_enabled','1',1,'t'),('calls_enabled','1',1,'t'),('merecat_enabled','1',1,'t')").run();
   return { db, e };
 }
 

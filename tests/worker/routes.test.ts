@@ -18,7 +18,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { loadWorker, makeEnv, call, netSpy, resetCaches, hubSpy } from '../_support/worker.ts';
+import { loadWorker, makeEnv, freshDb, call, netSpy, resetCaches, hubSpy } from '../_support/worker.ts';
 import type { Worker, TestEnv, HubSpy } from '../_support/worker.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -46,7 +46,11 @@ let worker: Worker, env: TestEnv, hub: HubSpy, net: ReturnType<typeof netSpy>;
 before(async () => {
   ({ worker } = await loadWorker());
   hub = hubSpy();
-  env = makeEnv({ hub, vars: { ADMIN_HASHES: 'none' } });
+  /* merecat ships switched off (Domain.Merecat): open it, so its doors are
+     reached and the routing — not the switch — is what these tests hold */
+  const db = freshDb();
+  db.prepare("INSERT INTO app_settings (k, v, updated_at, updated_by) VALUES ('merecat_enabled', '1', 1, 't')").run();
+  env = makeEnv({ db, hub, vars: { ADMIN_HASHES: 'none' } });
   net = netSpy();
   resetCaches();
 });

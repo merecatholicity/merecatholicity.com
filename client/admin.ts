@@ -696,6 +696,28 @@ export function installAdmin(B: Boot) {
           (window.mcCore as any).wallEnabledFrom(s.social_enabled));
         desc(wrap, 'Turned off, the Feed tab disappears from the menu, feed.html and any shared link to a feed post read as a page that never existed, and the wall is removed from every profile — for everyone, admins included. Nothing is deleted: every post, comment, like and saved item stays in the database and comes back exactly as it was when you switch this on again. Profiles, direct messages, and the community forum are unaffected. Allow about five minutes for a change to reach every reader.');
 
+        /* ---- merecat (the librarian) ----
+           Its master switch (2026-12-03), drawn as a slider. Polarity from the
+           kernel (Domain.Merecat.switchOnFrom), the rule the worker applies:
+           closed unless a literal '1' is stored. */
+        wrap.appendChild(el('h3', null, 'merecat (the librarian)'));
+        var mcCb = checkRow(wrap, 'merecat is on',
+          window.mcCore!.merecatSwitchOnFrom(s.merecat_enabled));
+        mcCb.className = 'admin-switch'; mcCb.setAttribute('role', 'switch');
+        /* Drawn as a slider: the same checkbox underneath, so the save reads
+           `.checked` like every other row. Its few rules ride this lazy admin
+           chunk rather than style.css (every reader's download, at its ceiling);
+           nothing in the stylesheet styles .admin-switch, so none disagree. */
+        if (!document.getElementById('mc-admin-switch-css')) {
+          var swCss = el('style'); swCss.id = 'mc-admin-switch-css';
+          swCss.textContent = '.admin-switch{-webkit-appearance:none;appearance:none;position:relative;width:2.6rem;height:1.5rem;margin:0 .6rem 0 0;vertical-align:middle;cursor:pointer;border-radius:999px;background:var(--rule);transition:background .15s}'
+            + '.admin-switch::after{content:"";position:absolute;top:.18rem;left:.18rem;width:1.14rem;height:1.14rem;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}'
+            + '.admin-switch:checked{background:var(--maroon)}.admin-switch:checked::after{transform:translateX(1.1rem)}'
+            + '.admin-switch:focus-visible{outline:2px solid var(--maroon);outline-offset:2px}';
+          document.head.appendChild(swCss);
+        }
+        desc(wrap, 'Turned off, merecat is gone for everyone, admins included: the Merecat tab leaves the menu, merecat-ai.html reads as a page that never existed, its profile is a profile nobody has, typing @merecat finds no one and a post that names it gets no reply, and selecting text in a library work offers no "Ask merecat". Nothing is deleted: every conversation, the shelf and its settings wait, and its administration page and the Q&A view stay open to admins. Alerts it signs (Alerts below) still arrive. Allow about five minutes for a change to reach every reader.');
+
         /* ---- Comments sections (the site's own writings) ----
            One switch per page that may carry a section — the companion paper and
            the hand pages, from the kernel's list (Domain.Comments); a library work is
@@ -1058,6 +1080,7 @@ export function installAdmin(B: Boot) {
             dm_default_ttl: ttlSel.value,
             dm_backstop_days: bsInp.value,
             social_enabled: socCb.checked ? '1' : '0',
+            merecat_enabled: mcCb.checked ? '1' : '0',
             turnstile_skip_established: tsCb.checked ? '1' : '0',
             calls_enabled: vcEn.checked ? '1' : '0',
             calls_turn: vcTurn.checked ? '1' : '0',

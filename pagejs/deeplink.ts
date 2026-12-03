@@ -133,6 +133,13 @@
   }
 
   // --- feature 1: the ask-merecat selection chip -----------------------
+  // Only while merecat is switched on. The page scripts are built unbundled,
+  // so this reads app/merecat_on.ts's mirror by its key, as that module does:
+  // '1' is the server's "on", anything else (absent included) is off
+  // (tests/js/merecat_on.test.ts holds the two readers together).
+  function merecatOn() {
+    try { return localStorage.getItem("mc-merecat") === "1"; } catch (_) { return false; }
+  }
   function hideChip() {
     if (chipEl) chipEl.hidden = true;
     chipQ = "";
@@ -160,7 +167,7 @@
   }
 
   function onSelection() {
-    if (!isCorpus()) { hideChip(); return; }
+    if (!isCorpus() || !merecatOn()) { hideChip(); return; }
     var sel = window.getSelection && window.getSelection();
     if (!sel || sel.isCollapsed || !sel.rangeCount) { hideChip(); return; }
     var text = String(sel).replace(/\s+/g, " ").trim();

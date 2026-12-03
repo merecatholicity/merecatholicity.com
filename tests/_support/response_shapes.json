@@ -269,6 +269,8 @@
    "media.sections.wall:object",
    "media.sections:object",
    "media:object",
+   "merecat.enabled:boolean",
+   "merecat:object",
    "ok:boolean",
    "pages:array",
    "pages[]:string",

@@ -10,7 +10,7 @@
 import { LitElement, html } from 'lit';
 import {
   ICON, TABS, McAppbar, McTabbar, activeTab, badgeCount, badgeLabel, badgeText,
-  mountBars, onCommunity, pageTitle, socialOn, visibleTabs,
+  mountBars, onCommunity, pageTitle, socialOn, visibleTabs, TAB_CHANGES,
 } from './chromebits.ts';
 import { mountLibrary } from './views/library.ts';
 import { notifLabel, notifHref, tapExcursion, tapVerdict, tapEchoMs } from './core.ts';
@@ -890,7 +890,7 @@ class McSettings extends LitElement {
       { okLabel: 'Clear and reload' });
     if (!ok) return;
     /* Exact keys, and prefixes for the families. Everything else survives. */
-    const CLEARABLE = ['mc-dm-unread', 'mc-notif-unread', 'mc-admin', 'mc-social',
+    const CLEARABLE = ['mc-dm-unread', 'mc-notif-unread', 'mc-admin', 'mc-social', 'mc-merecat',
       'mc-presence', 'mc-flash', 'mc-posted-at', 'mc-merecat-prefill'];
     const CLEARABLE_PREFIX = ['mc-altip-fail:'];
     try {
@@ -1246,9 +1246,9 @@ class McSidebar extends LitElement {
   connectedCallback() {
     super.connectedCallback();
     this._applyBody();
-    document.addEventListener('mc-social-change', this._onSocial);
+    for (const e of TAB_CHANGES) document.addEventListener(e, this._onSocial);
   }
-  disconnectedCallback() { super.disconnectedCallback(); document.removeEventListener('mc-social-change', this._onSocial); }
+  disconnectedCallback() { super.disconnectedCallback(); for (const e of TAB_CHANGES) document.removeEventListener(e, this._onSocial); }
   /* Reflect wide/collapsed on <body> so the desktop CSS pushes the content over
      when the rail is expanded (like Facebook), and floats it back when collapsed. */
   _applyBody() { try { document.body.classList.toggle('mc-sb-wide', this.wide); } catch (e) { /* blocked */ } }

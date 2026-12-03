@@ -58,6 +58,8 @@ module Domain.Merecat
   , quotaTripped
   , hoursUntilUtcMidnight
   , restingNote
+  , switchDefault
+  , switchOnFrom
   ) where
 
 import Prelude
@@ -243,3 +245,21 @@ restingNote h =
   "merecat is resting. The community has reached its shared daily limit. Come back "
     <> (if h <= 1 then "in under an hour" else "in about " <> show h <> " hours")
     <> ", when it renews at midnight UTC."
+
+-- | The librarian's master switch (app_settings `merecat_enabled`, owner
+-- | 2026-12-03: "make merecat optional ... every possible merecat feature
+-- | should be gated by a slider in the admin settings"). Off, merecat is a
+-- | feature the site never had, for everyone, admins included: no tab, no
+-- | page, no profile, no `@merecat` in any picker and no reply to one, no
+-- | "Ask merecat" on a selection, no chats or forwards. Nothing is deleted:
+-- | the conversations, the shelf and the dials wait, and the admin's own
+-- | management doors (the dials, the Q&A observation) stay open.
+-- |
+-- | The comments sections' polarity, not the social switch's: it ships
+-- | CLOSED, and only a literal "1" opens it, so a fresh database, an unread
+-- | row and the client's absent mirror all read as off.
+switchDefault :: Boolean
+switchDefault = false
+
+switchOnFrom :: String -> Boolean
+switchOnFrom v = S.trim v == "1"
