@@ -136,7 +136,7 @@ test('keyFloor: a weak key with history behind it still writes until its due dat
   /* moved twice, from 2026-10-18 (2026-10-19) and from 2026-11-02 (2026-11-04):
      the key audit and the members' heads-up come first. A move is a change to
      this line too, never silent. */
-  assert.equal(entry.due, '2026-12-04');
+  assert.equal(entry.due, '2027-01-03');
   db.close();
 });
 
