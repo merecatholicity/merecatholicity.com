@@ -777,6 +777,13 @@ dials and observation (`about`, `backends`, `stats`, `config`, `admin/threads`,
 `admin/thread`), the pipeline's `works`/`ingest`, the chat-expiry cron, and
 the alert DMs merecat signs. Nothing is deleted.
 
+What it already wrote leaves every member's view while it is off, and comes
+back untouched when it is on: its forum replies are dropped from every read
+that drops a muted author's (the one visibility fragment, `shadowExcl`, carries
+`Domain.Merecat.unlessSwitchedOffSql`), and a `merecat` bell, or a post bell it
+is the actor of, leaves the notification list, its `total`/`unread_total` and
+`/notifications/unread` alike (`notifHideMerecat`). The DM kinds are left alone.
+
 ### 5.1 The board WebSocket (`GET /api/comments/live`)
 
 Read-only fan-out of public board changes; **no auth, anonymous, public data

@@ -146,3 +146,41 @@ test("off, the admin's management doors stay open: the dials and the Q&A observa
   }
   db.close();
 });
+
+/* "There should be no mention of merecat anywhere if its gated" (the owner,
+   2026-12-03). What it already wrote stays in D1 but leaves every reader's view
+   while the switch is off — its forum replies through the one visibility
+   fragment (shadowExcl), its bells through notifHideMerecat — and comes back
+   untouched when the switch goes on. */
+function withTrail(on: boolean) {
+  const s = site({ on });
+  const reply = Number(s.db.prepare("INSERT INTO comments (page, parent_id, title, author_hash, body, status, created_at) VALUES ('board:pub', ?, NULL, ?, 'the librarian answers', 'live', 20)")
+    .run(s.topic, MERECAT_BOT.hash).lastInsertRowid);
+  s.db.prepare("INSERT INTO comments (page, parent_id, title, author_hash, body, status, created_at) VALUES ('board:pub', ?, NULL, ?, 'a member answers', 'live', 30)")
+    .run(s.topic, bob.hash);
+  const bell = "INSERT INTO notifications (recipient_hash, kind, topic_id, comment_id, actor_hash, created_at) VALUES (?, ?, ?, ?, ?, 40)";
+  s.db.prepare(bell).run(adm.hash, 'merecat', 1, 0, null);                    // "merecat answered"
+  s.db.prepare(bell).run(adm.hash, 'reply', s.topic, reply, MERECAT_BOT.hash); // its forum reply to adm
+  s.db.prepare(bell).run(adm.hash, 'reply', s.topic, reply + 1, bob.hash);     // a member's: always shown
+  return s;
+}
+
+for (const on of [false, true]) {
+  test(`${on ? 'on' : 'off'}, the librarian's past replies and bells are ${on ? 'back, untouched' : 'nowhere'}`, async () => {
+    const { db, env, topic } = withTrail(on);
+    const api = client(worker, env);
+    const t = await api.get('/api/comments/board/topic?id=' + topic);
+    assert.equal(t.status, 200, t.text);
+    const text = t.text;
+    assert.equal(text.includes('the librarian answers'), on, 'its reply in the thread');
+    assert.ok(text.includes('a member answers'), "a member's reply is untouched");
+    const n = await api.post('/api/comments/notifications', { key: adm.key });
+    assert.equal(n.status, 200, n.text);
+    assert.equal(n.json.items.length, on ? 3 : 1, 'the bell list');
+    assert.equal(n.json.unread_total, on ? 3 : 1, "the list's own count");
+    assert.equal(n.json.total, on ? 3 : 1);
+    const u = await api.post('/api/comments/notifications/unread', { key: adm.key });
+    assert.equal(u.json.unread, on ? 3 : 1, 'the badge adds up with the list');
+    db.close();
+  });
+}

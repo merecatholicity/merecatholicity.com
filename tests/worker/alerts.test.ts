@@ -24,7 +24,10 @@ import type { Worker } from '../_support/worker.ts';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const lib = readFileSync(join(root, 'comments-worker', 'src', 'lib.ts'), 'utf8');
 /* the sender, read from the source so this test cannot drift from it */
-const MERECAT = (lib.match(/export const MERECAT_BOT = \{\s*\n\s*hash: '([0-9a-f]{64})'/) || [])[1];
+/* The librarian's hash lives in the kernel since 2026-12-03 (Domain.Merecat.botHash,
+   which the visibility fragment needs too); lib.ts's MERECAT_BOT reads it there. */
+const MERECAT = (readFileSync(new URL('../../purescript/src/Domain/Merecat.purs', import.meta.url), 'utf8')
+  .match(/^botHash = "([0-9a-f]{64})"/m) || [])[1];
 
 let worker: Worker, adm: { key: string; hash: string }, net: ReturnType<typeof netSpy>;
 const HOOK = 'https://discord.com/api/webhooks/123456789012345678/abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-_';

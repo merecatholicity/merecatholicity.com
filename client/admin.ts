@@ -900,7 +900,7 @@ export function installAdmin(B: Boot) {
         var alDcOn = checkRow(wrap, 'Send alerts to Discord', s.alert_discord_on !== '0');
         desc(wrap, 'A channel webhook of its own (Discord: Server Settings → Integrations → Webhooks), separate from the forum and feed announcement hooks on the Discord webhooks page.');
         var alDmOn = checkRow(wrap, 'Send alerts as a DM to every admin', s.alert_dm_on !== '0');
-        desc(wrap, 'merecat writes the same words to every admin on the roster, as an automated notice. No field to fill — the roster is the field — and it is the one channel that needs nothing set up outside the platform.');
+        desc(wrap, 'The platform writes the same words to every admin on the roster, as an automated notice. No field to fill — the roster is the field — and it is the one channel that needs nothing set up outside the platform.');
         function alertKeys() {
           return {
             alert_email: alEm.value.trim(),

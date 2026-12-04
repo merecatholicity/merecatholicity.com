@@ -14,6 +14,7 @@ import {
   NOTIF_WALL_KINDS,
   notifHideWall,
   notifHideWallSql,
+  notifHideMerecat,
   notifUnreadCount,
   gated,
 } from '../lib.ts';
@@ -105,12 +106,12 @@ async function handleNotifList(request: Request, env: Env) {
     'LEFT JOIN wall_posts wp ON wp.id = n.comment_id AND n.kind IN ' + wallKinds + ' ' +
     "LEFT JOIN wall_comments wc ON wc.id = n.topic_id AND n.kind = 'wall-react' " +
     'LEFT JOIN profiles pr ON pr.hash = n.actor_hash ' +
-    'WHERE n.recipient_hash = ?1' + (hideWall ? notifHideWall('n.') : ' ') +
+    'WHERE n.recipient_hash = ?1' + (hideWall ? notifHideWall('n.') : ' ') + notifHideMerecat('n.') +
     'ORDER BY n.id DESC LIMIT ?2 OFFSET ?3'
   ).bind(me, NOTIF_PER_PAGE, (p - 1) * NOTIF_PER_PAGE).all<NotifRow>();
   const totals = await env.DB.prepare(
     'SELECT COUNT(*) AS n, COALESCE(SUM(CASE WHEN read_at IS NULL THEN 1 ELSE 0 END), 0) AS unread ' +
-    'FROM notifications WHERE recipient_hash = ?1' + hideWall
+    'FROM notifications WHERE recipient_hash = ?1' + hideWall + notifHideMerecat('')
   ).bind(me).first<{ n: number; unread: number }>();
   const items = (rows.results || []).map((r) => Object.assign({}, r,
     { actor_assigned: r.actor_hash ? displayName(r.actor_hash) : null }));

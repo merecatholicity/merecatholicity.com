@@ -154,9 +154,9 @@ Each has a fuller passage in INFRASTRUCTURE.md — read it before touching the a
   against prod runs from the dev box. **Its injections vary per response**: never compare page bytes.
 - **Never a long generation inside a stateless invocation's `waitUntil`** — kick it into a
   Durable Object (the `ChatRoom` pattern).
-- The back room (`board:adminsonly`), the social kill switch (`social_enabled`) and merecat's master switch
-  (`merecat_enabled`, ships OFF, `Domain.Merecat.switchOnFrom`) answer every public read as nonexistence — "no such
-  page", never a hint. A new merecat surface asks the switch first (`tests/worker/merecat_switch.test.ts`, `tests/js/merecat_on.test.ts`).
+- The back room (`board:adminsonly`), the social kill switch (`social_enabled`) and merecat's master switch (`merecat_enabled`,
+  ships OFF, `Domain.Merecat.switchOnFrom`) answer every public read as nonexistence — "no such page", never a hint. A new merecat
+  surface asks the switch first (`merecat_switch.test`, `merecat_on.test`); off, it is named nowhere a member looks (`shadowExcl`, `notifHideMerecat`).
 - A symptom that moves with the code is the code's fault — stop relocating it (the Turnstile postmortem).
 - **A touch on an overlay must never reach the page behind it**: `mc-sheet` contains its own
   overscroll, its scrim is `touch-action:none`, and it locks the document while open
