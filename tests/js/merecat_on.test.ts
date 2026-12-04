@@ -106,7 +106,7 @@ test('the admin slider writes the key the worker allows, read through the kernel
    carries no name, no description and no index entry; the client names it
    only after /config says merecat is on. The dead nav list names it nowhere. */
 test('the served page names no librarian until the client knows it is on', () => {
-  const page = read('docs', 'merecat-ai.html').replace(/merecatholicity/g, '');
+  const page = read('docs', 'merecat-ai.html').replace(/merecatholicity/g, '').replace(/merecat-ai\.html/g, '');   // its own address (the canonical) is no mention
   assert.doesNotMatch(page, /merecat|librarian|🐈/i, 'the static merecat-ai.html');
   assert.match(page, /<meta name="robots" content="noindex">/, 'kept out of the sitemap and the index');
   const shell = read('app', 'shell.ts');
