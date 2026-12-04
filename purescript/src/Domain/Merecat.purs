@@ -60,6 +60,9 @@ module Domain.Merecat
   , restingNote
   , switchDefault
   , switchOnFrom
+  , switchOnSql
+  , botHash
+  , unlessSwitchedOffSql
   ) where
 
 import Prelude
@@ -263,3 +266,24 @@ switchDefault = false
 
 switchOnFrom :: String -> Boolean
 switchOnFrom v = S.trim v == "1"
+
+-- | The same rule as SQL over the stored row, for the reads that hide what
+-- | merecat left behind while it is off (2026-12-03, the owner: "there should
+-- | be no mention of merecat anywhere if its gated"). True exactly when
+-- | `switchOnFrom` would be: an absent row is off.
+switchOnSql :: String
+switchOnSql = "EXISTS (SELECT 1 FROM app_settings WHERE k = 'merecat_enabled' AND TRIM(v) = '1')"
+
+-- | The librarian's fixed pseudo-identity (the account hash its replies are
+-- | stored under). Public by design, like every identity hash in the repo.
+botHash :: String
+botHash = "efb94d8de69dc537e2bba1facbd9db3f849f3927593488d19c07629ce35f54cc"
+
+-- | A predicate over one aliased row with an `author_hash`: true for every row
+-- | but the librarian's while the switch is off. The worker's one visibility
+-- | fragment (`shadowExcl`) carries it, so a forum reply merecat wrote is
+-- | hidden on every road that already hides a muted author's, and returns,
+-- | untouched, the moment the switch goes on.
+unlessSwitchedOffSql :: String -> String
+unlessSwitchedOffSql alias =
+  "(" <> alias <> ".author_hash IS NOT '" <> botHash <> "' OR " <> switchOnSql <> ")"

@@ -1531,6 +1531,11 @@ import type { Boot } from './boot';
       merecatCfg().then(function (on: boolean) {
         section.textContent = '';
         if (!on) return viewNoSuchPage();
+        /* The served page names no librarian (it is the same document whether
+           the switch is on or off): the name goes on only now. */
+        var h1 = document.querySelector('main h1');
+        if (h1) h1.textContent = 'Ask Merecat';
+        document.title = 'Ask Merecat | Mere Catholicity';
         if (!isMember()) return viewJoin('ask the librarian');
         return lazyView('merecat', 'viewMerecat');
       });

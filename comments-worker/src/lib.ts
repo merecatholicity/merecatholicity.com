@@ -1888,10 +1888,18 @@ export const notifHideWall = (alias: string) => " AND " + alias + "kind NOT IN (
 export async function notifHideWallSql(env: Env, alias: string) {
   return (await socialOff(env)) ? notifHideWall(alias) : '';
 }
+/* And merecat's bells while its master switch is off (2026-12-03): a "merecat
+   answered" and any post bell it is the actor of leave every count and the list,
+   so the bell names no librarian. Pure SQL over the stored switch
+   (Domain.Merecat.switchOnSql), so it costs no settings read and cannot drift
+   from the worker's own reading. The DM kinds are left alone: the alert DMs the
+   librarian signs are the owner's alarm channel. */
+export const notifHideMerecat = (alias: string) => " AND ((" + alias + "kind <> 'merecat' AND (" + alias + "actor_hash IS NOT '"
+  + MERECAT_BOT.hash + "' OR " + alias + "kind IN ('dm', 'dm-react', 'call'))) OR " + Merecat.switchOnSql + ") ";
 export async function notifUnreadCount(env: Env, me: string) {
   const row = await env.DB.prepare(
     'SELECT COUNT(*) AS n FROM notifications WHERE recipient_hash = ?1 AND read_at IS NULL'
-    + await notifHideWallSql(env, '')
+    + await notifHideWallSql(env, '') + notifHideMerecat('')
   ).bind(me).first<{ n: number }>();
   return (row && row.n) || 0;
 }
@@ -3269,7 +3277,7 @@ export const MERECAT_RESTING =
    summoned one way: writing @merecat in a live forum post or article-page
    comment, which runs merecatMentionReply. */
 export const MERECAT_BOT = {
-  hash: 'efb94d8de69dc537e2bba1facbd9db3f849f3927593488d19c07629ce35f54cc',
+  hash: Merecat.botHash as string,   // Domain.Merecat: the visibility fragment needs it too
   nick: 'merecat 🐈 AI BOT',
 };
 export const MERECAT_MENTION_RE = /@merecat\b/i;

@@ -9,6 +9,8 @@
    these back; behavior is byte-identical to when they lived inline. Tests:
    tests/worker/pure.test.ts. TypeScript since 2026-09-17: a plain .js module
    is `any` to every caller, and the workers hold none. */
+import * as Merecat from '../../purescript/output/Domain.Merecat/index.js';
+
 
 /* ---- IP normalization. A dual-stack user carries both an IPv4 and an IPv6
    address, and their IPv6 interface identifier rotates daily (SLAAC privacy
@@ -280,10 +282,16 @@ export function scopeLabel(scope: unknown): string {
    note: this is what makes the mute real, so a typo (wrong alias, wrong table,
    dropped NOT) would silently un-mute everyone — hence it is pure and tested.
    The per-call subquery alias (sb_<alias>) lets two of these coexist in one
-   query, e.g. a reply AND its topic owner. */
+   query, e.g. a reply AND its topic owner.
+   It also hides what merecat wrote while merecat's master switch is off
+   (2026-12-03, Domain.Merecat.unlessSwitchedOffSql: "no mention of merecat
+   anywhere if its gated"), so its old forum replies leave every road a muted
+   author's do, and come back untouched when the switch goes on. The kernel's
+   one pure SQL string keeps this module free of env and D1. */
 export function shadowExcl(alias: string): string {
-  return 'NOT EXISTS (SELECT 1 FROM shadowbans sb_' + alias +
-    ' WHERE sb_' + alias + '.hash = ' + alias + '.author_hash)';
+  return '(NOT EXISTS (SELECT 1 FROM shadowbans sb_' + alias +
+    ' WHERE sb_' + alias + '.hash = ' + alias + '.author_hash) AND ' +
+    Merecat.unlessSwitchedOffSql(alias) + ')';
 }
 
 export function discordSnippet(body: unknown, max = 500): string {
