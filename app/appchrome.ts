@@ -1553,9 +1553,9 @@ function mcOnboard(onDone?: any, opts?: any) {
     const kit = window.mcKit;
     if (!kit || !kit.mintIdentity) {
       try {
-        if (chosenFaith) localStorage.setItem('mc-faith', chosenFaith);
-        if (chosenDetail) localStorage.setItem('mc-faith-detail', JSON.stringify(chosenDetail));
-        else localStorage.removeItem('mc-faith-detail');
+        if (chosenFaith) localStorage.setItem('mc-faith-v2', chosenFaith);
+        if (chosenDetail) localStorage.setItem('mc-faith-d2', JSON.stringify(chosenDetail));
+        else localStorage.removeItem('mc-faith-d2');
       } catch (e) { /* storage unavailable */ }
       location.href = 'profile.html';
       return;

@@ -178,7 +178,7 @@ faithSchema =
   , (emptyTradition "christian" "Christian (just Christian / unsure)")
       { catholicQuestion = "Nicene Creed?"
       }
-  , (emptyTradition "seeker" "Seeker")
+  , (emptyTradition "seeking" "Seeker")
       { hasNote = false
       }
   ]
@@ -299,7 +299,7 @@ pickConfession rawConfs optSchema =
     Array.last matches
 
 -- | Reverse any valid derived code back into its `FaithRaw` seed.
--- | Invalid or legacy codes (like `"nicene"`, `"indo-european"`) yield `emptyRaw`.
+-- | Invalid or legacy codes (like `"nicene"`, `"indo-european"`, `"seeker"`) yield `emptyRaw`.
 seedFromCode :: String -> FaithRaw
 seedFromCode code =
   if not (isValidCode code) then emptyRaw
@@ -320,7 +320,7 @@ seedFromCode code =
     [ "reformed", "ref-catholic" ] -> emptyRaw { tradition = "reformed", catholic = "yes" }
     [ "christian" ] -> emptyRaw { tradition = "christian" }
     [ "christian", "nicene" ] -> emptyRaw { tradition = "christian", catholic = "yes" }
-    [ "seeker" ] -> emptyRaw { tradition = "seeker" }
+    [ "seeking" ] -> emptyRaw { tradition = "seeking" }
     _ -> emptyRaw
 
 -- | Hydrate a `FaithRaw` from stored `code` and optional `detail` JSON.

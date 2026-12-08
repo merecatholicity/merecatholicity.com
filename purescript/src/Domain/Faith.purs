@@ -3,8 +3,8 @@
 -- | so app/core.ts never pulls them into the cold-open bundle.
 -- | The full drilldown schema, normalization, hydration, and profile card view
 -- | live in Domain.FaithDetail (loaded lazily on the client and in the worker).
--- | Legacy `"nicene"` and `"indo-european"` codes are intentionally absent so
--- | existing members show nothing until they choose a new tradition.
+-- | Legacy `"nicene"`, `"indo-european"`, and `"seeker"` codes are intentionally
+-- | absent so existing members show nothing until they choose a new tradition.
 module Domain.Faith
   ( faithList
   , labelForCode
@@ -37,7 +37,7 @@ faithList =
   , { code: "anglican", label: "Anglican" }
   , { code: "reformed", label: "Reformed" }
   , { code: "christian", label: "Christian (just Christian / unsure)" }
-  , { code: "seeker", label: "Seeker" }
+  , { code: "seeking", label: "Seeker" }
   ]
 
 j :: String -> Maybe String
@@ -56,7 +56,7 @@ oc :: String -> Maybe String
 oc s = Just (oc0 <> " · " <> s)
 
 -- | Compact post-header badge label for a stored code, or Nothing if unknown
--- | (including legacy `"nicene"` and `"indo-european"`).
+-- | (including legacy `"nicene"`, `"indo-european"`, and `"seeker"`).
 labelForCode :: String -> Maybe String
 labelForCode = case _ of
   "assyrian" -> j "Assyrian (Church of the East)"
@@ -96,7 +96,7 @@ labelForCode = case _ of
   "reformed:ref-catholic" -> j "Reformed · Reformed Catholic"
   "christian" -> j "Christian"
   "christian:nicene" -> j "Nicene Christian"
-  "seeker" -> j "Seeker"
+  "seeking" -> j "Seeker"
   _ -> Nothing
 
 isValidCode :: String -> Boolean

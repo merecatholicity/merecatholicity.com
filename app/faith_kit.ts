@@ -357,7 +357,7 @@ export function mountFaithPicker(
       lab.appendChild(document.createTextNode(' ' + t.label));
       item.appendChild(lab);
 
-      if (state.tradition === t.code && t.code !== 'seeker') {
+      if (state.tradition === t.code && t.code !== 'seeking') {
         item.appendChild(renderDrill(t));
       }
 
