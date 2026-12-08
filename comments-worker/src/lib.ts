@@ -5,6 +5,7 @@
 import * as Rank from '../../purescript/output/Domain.Rank/index.js';
 import * as Pseudonym from '../../purescript/output/Domain.Pseudonym/index.js';
 import * as Faith from '../../purescript/output/Domain.Faith/index.js';
+import * as FaithDetail from '../../purescript/output/Domain.FaithDetail/index.js';
 import * as Profile from '../../purescript/output/Domain.Profile/index.js';
 import * as Dm from '../../purescript/output/Domain.Dm/index.js';
 import * as Reaction from '../../purescript/output/Domain.Reaction/index.js';
@@ -283,13 +284,110 @@ export const DELETED_KEEP_DAYS = 30;
    and list only ever care about the recent and the unread. */
 export const NOTIFICATIONS_KEEP_DAYS = 30;
 export const NOTIF_PER_PAGE = 20;
-/* The faith declaration every member picks at signup: one of three, stored as
-   a short code, its display wording owned by the client. Kept in step with the
-   FAITH map in comments.js. */
+/* The faith declaration every member picks at signup or in their profile:
+   9 top-level traditions and 38 derived badge codes single-sourced from
+   Domain.Faith, plus an optional drilldown JSON object (`faith_detail`). */
 export const FAITHS: string[] = Faith.faithList.map((f: { code: string }) => f.code);   // single-sourced from Domain.Faith
-export function cleanFaith(raw: unknown) {
-  const v = String(raw || '').trim();
-  return FAITHS.includes(v) ? v : null;
+export function cleanFaith(raw: unknown): string | null {
+  const v = String(raw == null ? '' : raw).trim();
+  return Faith.isValidCode(v) ? v : null;
+}
+
+export type CleanFaithResult = {
+  faith: string | null;
+  detailJson: string | null;
+  note: string;
+  noteError: boolean;
+};
+
+type FaithRawObj = {
+  tradition: string;
+  branch: string;
+  sub: string;
+  catholic: string;
+  confessions: { code: string; answer: string }[];
+  bcp: string;
+  note: string;
+};
+
+function coerceFaithObj(raw: Record<string, unknown>, note: string): FaithRawObj {
+  const rawConfs = Array.isArray(raw.confessions) ? raw.confessions : [];
+  const confessions: { code: string; answer: string }[] = [];
+  for (const item of rawConfs) {
+    if (item && typeof item === 'object' && !Array.isArray(item)) {
+      const c = bodyOf(item);
+      confessions.push({
+        code: String(c.code == null ? '' : c.code),
+        answer: String(c.answer == null ? '' : c.answer),
+      });
+    }
+  }
+  return {
+    tradition: String(raw.tradition == null ? '' : raw.tradition),
+    branch: String(raw.branch == null ? '' : raw.branch),
+    sub: String(raw.sub == null ? '' : raw.sub),
+    catholic: String(raw.catholic == null ? '' : raw.catholic),
+    confessions,
+    bcp: String(raw.bcp == null ? '' : raw.bcp),
+    note,
+  };
+}
+
+export function cleanFaithInput(
+  rawCode: unknown,
+  rawDetail: unknown,
+  opts?: { allowNote?: boolean },
+): CleanFaithResult {
+  if (rawDetail && typeof rawDetail === 'object' && !Array.isArray(rawDetail)) {
+    const d = bodyOf(rawDetail);
+    let noteVal = '';
+    if (opts?.allowNote !== false) {
+      const cn = cleanField(d.note == null ? '' : d.note, FaithDetail.noteMaxLen);
+      if (cn.error) return { faith: null, detailJson: null, note: '', noteError: true };
+      noteVal = cn.value || '';
+    }
+    const coerced = coerceFaithObj(d, noteVal);
+    const n = FaithDetail.normalize(coerced);
+    if (n.ok) {
+      return {
+        faith: n.code,
+        detailJson: n.hasDetail ? JSON.stringify(n.detail) : null,
+        note: n.detail.note,
+        noteError: false,
+      };
+    }
+    if (coerced.tradition.trim() !== '') {
+      return { faith: null, detailJson: null, note: '', noteError: false };
+    }
+  }
+  if (rawCode != null && String(rawCode).trim() !== '') {
+    const c = cleanFaith(rawCode);
+    if (c) {
+      const n = FaithDetail.normalize(FaithDetail.seedFromCode(c));
+      if (n.ok) {
+        return {
+          faith: n.code,
+          detailJson: n.hasDetail ? JSON.stringify(n.detail) : null,
+          note: '',
+          noteError: false,
+        };
+      }
+    }
+  }
+  return { faith: null, detailJson: null, note: '', noteError: false };
+}
+
+export function safeParseFaithDetail(raw: string | null | undefined): Record<string, unknown> | null {
+  if (!raw) return null;
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+    const d = bodyOf(parsed);
+    const n = FaithDetail.normalize(coerceFaithObj(d, String(d.note == null ? '' : d.note)));
+    return n.ok && n.hasDetail ? (n.detail as unknown as Record<string, unknown>) : null;
+  } catch {
+    return null;
+  }
 }
 export const CONTROL_RE = /[\u0000-\u0008\u000B-\u001F\u007F]/;
 
@@ -1307,8 +1405,8 @@ export async function topicViewPayload(env: Env, topic: TopicRow, pRaw: unknown,
   /* The reactions' tallies ride the public payload (a reaction is public); the
      viewer's OWN ride the keyed /reacts read, since this payload is cached. */
   const admins = await adminSet(env);
-  const head = await withNames({ id: topic.id, title: topic.title, author_hash: topic.author_hash, nick: topic.nick, signature: topic.signature, avatar: topic.avatar, faith: topic.faith || null, body: topic.body, created_at: topic.created_at, edited_at: topic.edited_at, locked: topic.locked ? 1 : 0, sticky: topic.sticky ? 1 : 0, readonly: topic.readonly ? 1 : 0, media_key: topic.media_key || null, media_expired: topic.media_expired || 0 }, counts[topic.author_hash] || 0, (h) => serveId(env, h), admins);
-  const posts = await Promise.all((replies.results || []).map((r) => withNames(r, counts[r.author_hash || ''] || 0, (h) => serveId(env, h), admins)));
+  const head = await withNames({ id: topic.id, title: topic.title, author_hash: topic.author_hash, nick: topic.nick, signature: topic.signature, avatar: topic.avatar, faith: cleanFaith(topic.faith), body: topic.body, created_at: topic.created_at, edited_at: topic.edited_at, locked: topic.locked ? 1 : 0, sticky: topic.sticky ? 1 : 0, readonly: topic.readonly ? 1 : 0, media_key: topic.media_key || null, media_expired: topic.media_expired || 0 }, counts[topic.author_hash] || 0, (h) => serveId(env, h), admins);
+  const posts = await Promise.all((replies.results || []).map((r) => withNames({ ...r, faith: cleanFaith(r.faith) }, counts[r.author_hash || ''] || 0, (h) => serveId(env, h), admins)));
   await stampReactions(env, 'post', [head].concat(posts), null);
   return {
     ok: true,
@@ -2485,7 +2583,7 @@ export const WALL_COMMENT_COLS = 'c.id, c.post_id, c.author_hash, pr.nick, pr.av
 export async function wallEnrich(env: Env, rows: readonly AuthoredRow[], me: string | null): Promise<AuthoredRow[]> {
   const counts = await postCountsFor(env, rows.map((r) => r.author_hash));
   const admins = await adminSet(env);
-  const out = await Promise.all(rows.map((r) => withNames(r, counts[r.author_hash || ''] || 0, (h) => serveId(env, h), admins)));
+  const out = await Promise.all(rows.map((r) => withNames({ ...r, faith: cleanFaith(r.faith) }, counts[r.author_hash || ''] || 0, (h) => serveId(env, h), admins)));
   await stampReactions(env, 'wall', out.filter((r) => r.post_id === undefined), me);
   await stampReactions(env, 'wallc', out.filter((r) => r.post_id !== undefined), me);
   return out;
@@ -3744,8 +3842,8 @@ export async function merecatEnsureProfile(env: Env) {
   const signature = 'Quod ubique, quod semper, quod ab omnibus. Bring your citations, I will bring mine. 🐈';
   await env.DB.prepare(
     'INSERT INTO profiles (hash, nick, bio, signature, faith, created_at, updated_at) ' +
-    "VALUES (?1, ?2, ?3, ?4, 'nicene', ?5, ?5) " +
-    'ON CONFLICT(hash) DO UPDATE SET nick = ?2, bio = ?3, signature = ?4, faith = \'nicene\', updated_at = ?5'
+    'VALUES (?1, ?2, ?3, ?4, NULL, ?5, ?5) ' +
+    'ON CONFLICT(hash) DO UPDATE SET nick = ?2, bio = ?3, signature = ?4, faith = NULL, updated_at = ?5'
   ).bind(MERECAT_BOT.hash, MERECAT_BOT.nick, bio, signature, now).run();
 }
 
@@ -3792,7 +3890,7 @@ export async function merecatInsertComment(env: Env, src: { page: string; parent
         { v: 1, t: 'new-reply', scopes: ['topic:' + topicId], topic_id: topicId,
           comment: { id: ins.id, author_hash: MERECAT_BOT.hash, nick,
             signature: (prof && prof.signature) || null, avatar: (prof && prof.avatar) || null,
-            faith: (prof && prof.faith) || null, body, created_at: now } },
+            faith: cleanFaith(prof && prof.faith), body, created_at: now } },
         { v: 1, t: 'topic-stats', scopes: ['cat:' + catKey, 'board:index'], cat: catKey,
           topic_id: topicId, title: (stat && stat.title) || null, replies: (stat && stat.replies) || 0,
           last: now, last_id: ins.id, author_hash: MERECAT_BOT.hash, nick },

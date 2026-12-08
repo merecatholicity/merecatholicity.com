@@ -1428,11 +1428,6 @@ function mcSelectSheet(sel: any) {
    races the client boot), reveals the new key to save, then reloads so the current
    view renders logged-in (the same reload the classic login/logout paths use).
    Desktop / ?app=0 never see it (no mcSheet, isMobile() false). */
-const ONBOARD_FAITHS = [
-  ['nicene', 'Nicene Christian', 'I hold the Nicene Creed'],
-  ['indo-european', 'Indo-European', 'I keep one of the old pre-Christian ways'],
-  ['seeker', 'Seeker', 'I’m still seeking'],
-];
 function mcOnboard(onDone?: any, opts?: any) {
   if (!window.mcSheet) return;   // the sheet is a centered modal on desktop, a bottom sheet on phones
   const wrap = document.createElement('div');
@@ -1441,25 +1436,39 @@ function mcOnboard(onDone?: any, opts?: any) {
 
   const intro = document.createElement('p');
   intro.className = 'mc-onboard-intro';
-  intro.textContent = 'Join in one tap — no email, no signup. Pick where you stand:';
+  intro.textContent = 'Join with no email or password — pick where you stand:';
   wrap.appendChild(intro);
 
   let chosenFaith = '';
+  let chosenDetail: unknown = null;
   const faiths = document.createElement('div');
   faiths.className = 'faith-radios mc-onboard-faiths';
-  ONBOARD_FAITHS.forEach(function (f) {
-    const lbl = document.createElement('label');
-    lbl.className = 'faith-option';
-    const rad = document.createElement('input');
-    rad.type = 'radio'; rad.name = 'mc-onboard-faith'; rad.value = f[0];
-    rad.addEventListener('change', function () { chosenFaith = f[0]; refresh(); });
-    const txt = document.createElement('span');
-    const strong = document.createElement('strong'); strong.textContent = f[1];
-    const small = document.createElement('small'); small.textContent = f[2];
-    txt.appendChild(strong); txt.appendChild(document.createElement('br')); txt.appendChild(small);
-    lbl.appendChild(rad); lbl.appendChild(txt);
-    faiths.appendChild(lbl);
-  });
+  if (window.mcKit && window.mcKit.mountFaithPicker) {
+    window.mcKit.mountFaithPicker(faiths, {}, function (sel: { code: string; detail: unknown }) {
+      chosenFaith = sel.code;
+      chosenDetail = sel.detail;
+      refresh();
+    });
+  } else {
+    const leg = document.createElement('div');
+    leg.className = 'faith-legend';
+    leg.textContent = 'I hold to:';
+    faiths.appendChild(leg);
+    (window.mcCore ? window.mcCore.faiths : []).forEach((f) => {
+      const lab = document.createElement('label');
+      lab.className = 'faith-option';
+      const rad = document.createElement('input');
+      rad.type = 'radio';
+      rad.name = 'mc-onboard-faith';
+      rad.value = f.code;
+      rad.addEventListener('change', () => {
+        if (rad.checked) { chosenFaith = f.code; chosenDetail = null; refresh(); }
+      });
+      lab.appendChild(rad);
+      lab.appendChild(document.createTextNode(' ' + f.label));
+      faiths.appendChild(lab);
+    });
+  }
   wrap.appendChild(faiths);
 
   const agreeRow = document.createElement('label');
@@ -1542,9 +1551,17 @@ function mcOnboard(onDone?: any, opts?: any) {
 
   createBtn.addEventListener('click', function () {
     const kit = window.mcKit;
-    if (!kit || !kit.mintIdentity) { location.href = 'profile.html'; return; }
+    if (!kit || !kit.mintIdentity) {
+      try {
+        if (chosenFaith) localStorage.setItem('mc-faith', chosenFaith);
+        if (chosenDetail) localStorage.setItem('mc-faith-detail', JSON.stringify(chosenDetail));
+        else localStorage.removeItem('mc-faith-detail');
+      } catch (e) { /* storage unavailable */ }
+      location.href = 'profile.html';
+      return;
+    }
     createBtn.disabled = true; note.textContent = 'Creating…';
-    kit.mintIdentity(chosenFaith).then(function (res: any) { revealKey(res && res.key); })
+    kit.mintIdentity(chosenFaith, chosenDetail).then(function (res: any) { revealKey(res && res.key); })
       .catch(function () { note.textContent = 'Could not create. Try again.'; createBtn.disabled = false; });
   });
   pasteBtn.addEventListener('click', function () {

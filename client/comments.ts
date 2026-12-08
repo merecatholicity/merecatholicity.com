@@ -186,6 +186,7 @@ import type { Boot } from './boot';
   let loginWithKey: (key: any) => any;
   let mdEditor: (textarea: any, titleInput?: any) => any;
   let mintIdentity: (faith: any) => any;
+  let mountFaithPicker: (host: HTMLElement, init: { code?: string | null; detail?: unknown; allowClear?: boolean; legend?: string }, onChange: (sel: { code: string; detail: unknown }) => void) => void;
   let myDmKeypair: () => any;
   let notifCacheSet: (n: any) => any;
   let notifUnreadCheck: (force?: boolean) => any;
@@ -1827,6 +1828,7 @@ import type { Boot } from './boot';
   loginWithKey = B.loginWithKey;
   mdEditor = B.mdEditor;
   mintIdentity = B.mintIdentity;
+  mountFaithPicker = B.mountFaithPicker;
   myDmKeypair = B.myDmKeypair;
   notifCacheSet = B.notifCacheSet;
   notifUnreadCheck = B.notifUnreadCheck;
@@ -1918,7 +1920,7 @@ import type { Boot } from './boot';
     renderProfile: renderProfile, adminProfileEditor: adminProfileEditor,
     dmSearchBox: dmSearchBox, dmLabel: dmLabel, dmSeenLabel: dmSeenLabel,
     dmCacheSet: dmCacheSet, dmUnreadCheck: dmUnreadCheck, markThreadRead: markThreadRead,
-    mintIdentity: mintIdentity, loginWithKey: loginWithKey,
+    mintIdentity: mintIdentity, loginWithKey: loginWithKey, mountFaithPicker: mountFaithPicker,
     /* admin read/observe cluster (Wave C-reads 3) */
     MERECAT_API: MERECAT_API,
     onProfile: function (cb: any) { B.profileWaiters.push(cb); },

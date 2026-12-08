@@ -97,11 +97,15 @@ export const linkPlatforms: ReadonlyArray<string> = Links.platforms;
 export const isOwnHost = (url: string): boolean => Links.isOwnHost(String(url == null ? '' : url));
 export const isOwnSite = (url: string): boolean => Links.isOwnSite(String(url == null ? '' : url));
 
-/* faithLabel(code) -> the display label, or '' for an unrecognized code (the
-   client checks truthiness). faiths -> the ordered [{code,label}] the signup
-   radios render. Single-sources the FAITH/FAITH_ORDER copy in comments.js. */
-export const faithLabel = (code: string): string => Maybe.maybe('')((s: string) => s)(Faith.labelForCode(code));
+/* Faith declaration (Domain.Faith): the 9-tradition list and compact badge
+   labels. Legacy codes ('nicene', 'indo-european') yield '' / false until
+   re-picked. The drilldown schema, normalization, hydration, and profile view
+   live in app/faith_kit.ts (Domain.FaithDetail), loaded lazily so the cold
+   open stays tiny. */
+export const faithLabel = (code: string): string =>
+  Maybe.maybe('')((s: string) => s)(Faith.labelForCode(String(code == null ? '' : code)));
 export const faiths: ReadonlyArray<{ code: string; label: string }> = Faith.faithList;
+export const faithIsValidCode = (code: string): boolean => Faith.isValidCode(String(code == null ? '' : code));
 
 /* displayName(hash) -> the "Adjective-Noun xxxx" pseudonym for an identity with
    no nick. Single-sources the ADJ/NOUN wordlists + derivation duplicated in

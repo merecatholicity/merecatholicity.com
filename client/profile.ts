@@ -77,15 +77,13 @@ export function installProfile(B: Boot) {
      kernel (Domain.Faith via window.mcCore), the same source the worker
      reads — single-sourced, nothing to keep in step by hand. */
   var FAITH_STORE = 'mc-faith';
+  var FAITH_DETAIL_STORE = 'mc-faith-detail';
 
   /* Faith code↔label + display order, single-sourced from the PureScript
      Domain.Faith via window.mcCore. The bundle is required (Wave F, 2026-08-01):
      the shell always installs mcCore before booting this client. */
   function faithLabel(code: any) {
     return window.mcCore!.faithLabel(code) || '';
-  }
-  function faithCodes() {
-    return window.mcCore!.faiths.map(function (f) { return f.code; });
   }
 
   function profileHref(hash: any) {
@@ -97,8 +95,36 @@ export function installProfile(B: Boot) {
   function getFaith() {
     try { var v = localStorage.getItem(FAITH_STORE); return faithLabel(v) ? v : ''; } catch (e) { return ''; }
   }
-  function setFaith(code: any) {
-    try { if (faithLabel(code)) localStorage.setItem(FAITH_STORE, code); } catch (e) {}
+  function isPlainObj(v: unknown) {
+    return !!(v && typeof v === 'object' && !Array.isArray(v));
+  }
+  function getFaithDetail() {
+    if (!getFaith()) return null;
+    try {
+      var raw = localStorage.getItem(FAITH_DETAIL_STORE);
+      var parsed = raw ? JSON.parse(raw) : null;
+      return isPlainObj(parsed) ? parsed : null;
+    } catch (e) { return null; }
+  }
+  function setFaith(code: any, detail?: unknown) {
+    try {
+      if (code && faithLabel(code)) {
+        localStorage.setItem(FAITH_STORE, code);
+        if (isPlainObj(detail)) localStorage.setItem(FAITH_DETAIL_STORE, JSON.stringify(detail));
+        else localStorage.removeItem(FAITH_DETAIL_STORE);
+      } else {
+        localStorage.removeItem(FAITH_STORE);
+        localStorage.removeItem(FAITH_DETAIL_STORE);
+      }
+    } catch (e) {}
+  }
+  function syncInitialFaith(key: string, code: string, detail: unknown) {
+    if (!key || !code) return;
+    fetch(API + '/prefs', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key: key, set: { faith: code, faith_detail: detail ?? null } }),
+    }).catch(function () {});
   }
 
   /* Mute is self-moderation for a pseudonymous room: a purely local list of
@@ -156,22 +182,20 @@ export function installProfile(B: Boot) {
       .then(function () { if (done) done(); });
   }
   var BLOCK_CONFIRM = 'Block this member? They can no longer message you (they are never told), and their posts and profile are hidden from you. You can unblock them any time in Settings or from their profile.';
-  /* The "I hold to:" radio group, one row per faith, used at signup and in the
-     profile editor. onChange fires with the chosen code. */
-  function faithRadios(current: any, onChange: any) {
+  function faithKit() { return import('../app/faith_kit.ts'); }
+  function mountFaithPicker(
+    host: HTMLElement,
+    init: { code?: string | null; detail?: unknown; allowClear?: boolean; legend?: string },
+    onChange: (sel: { code: string; detail: unknown }) => void,
+  ) {
+    faithKit().then(function (k) { k.mountFaithPicker(host, init, onChange); }).catch(function () {});
+  }
+  /* The "I hold to:" faith picker, used at signup and in the profile editor.
+     onChange fires with the chosen code and optional drill-down detail. */
+  function faithRadios(currentCode: any, currentDetail: any, allowClear: boolean, onChange: (code: string, detail: unknown) => void) {
     var wrap = el('div', 'faith-radios');
-    wrap.appendChild(el('div', 'faith-legend', 'I hold to:'));
-    faithCodes().forEach(function (code) {
-      var lab = el('label', 'faith-option');
-      var r = el('input');
-      r.type = 'radio';
-      r.name = 'mc-faith-choice';
-      r.value = code;
-      if (code === current) r.checked = true;
-      r.addEventListener('change', function () { if (r.checked && onChange) onChange(code); });
-      lab.appendChild(r);
-      lab.appendChild(document.createTextNode(' ' + faithLabel(code)));
-      wrap.appendChild(lab);
+    mountFaithPicker(wrap, { code: currentCode || '', detail: currentDetail || null, allowClear: allowClear }, function (sel) {
+      if (onChange) onChange(sel.code, sel.detail);
     });
     return wrap;
   }
@@ -455,10 +479,15 @@ export function installProfile(B: Boot) {
     box.appendChild(el('p', 'key-note',
       'Membership is open to North America, Europe, Russia, Israel, Korea, Japan, and Oceania. ' +
       'Elsewhere it is declined, for security, spam, relevance, and quality.'));
-    /* A faith declaration is required to join: one of the three welcomed here.
+    /* A faith declaration is required to join.
        It is kept in the browser and shown on your posts and profile. */
     var chosenFaith = getFaith() || '';
-    box.appendChild(faithRadios(chosenFaith, function (code: any) { chosenFaith = code; refresh(); }));
+    var chosenDetail: unknown = getFaithDetail();
+    box.appendChild(faithRadios(chosenFaith, chosenDetail, false, function (code: any, detail: unknown) {
+      chosenFaith = code;
+      chosenDetail = detail;
+      refresh();
+    }));
     var label = el('label', 'agree-row');
     var check = el('input');
     check.type = 'checkbox';
@@ -485,13 +514,7 @@ export function installProfile(B: Boot) {
     ageCheck.addEventListener('change', refresh);
     create.addEventListener('click', function () {
       if (!check.checked || !ageCheck.checked || !chosenFaith) return;
-      try { localStorage.setItem('mc-agreed-at', String(Date.now())); } catch (e) {}
-      setFaith(chosenFaith);
-      var key = makeKey();
-      setKey(key);
-      state.key = key;
-      resolveMyId().then(function () {
-        enableMemberLive();
+      mintIdentity(chosenFaith, chosenDetail).then(function () {
         renderIdentity();
         showKeyBox();
       });
@@ -599,13 +622,14 @@ export function installProfile(B: Boot) {
      phones). Same steps as showAgreeBox's Create and showPasteBox's Use it; the
      sheet reloads on success (like the classic BOARD login), so these only mint,
      store, set state, and resolve — they do not repaint. */
-  function mintIdentity(faith: any) {
+  function mintIdentity(faith: any, detail?: unknown) {
     try { localStorage.setItem('mc-agreed-at', String(Date.now())); } catch (e) {}
-    if (faith) setFaith(faith);
+    if (faith) setFaith(faith, detail);
     var key = makeKey();
     setKey(key);
     state.key = key;
     return resolveMyId().then(function (h: string) {
+      syncInitialFaith(key, faith || '', detail ?? null);
       enableMemberLive();
       return { key: key, hash: h };
     });
@@ -918,9 +942,27 @@ export function installProfile(B: Boot) {
     if (p.admin) names.appendChild(el('span', 'comment-admin', '(admin)'));
     /* The faith declaration. For one's own profile it falls back to the local
        choice before the first post has carried it to the server. */
-    var faithCode = p.faith || (p.hash === state.myHash ? getFaith() : '');
-    var pfl = faithCode && faithLabel(faithCode);
-    if (pfl) names.appendChild(el('div', 'profile-faith', 'I hold to: ' + pfl));
+    var useLocalFaith = !p.faith && p.hash === state.myHash;
+    var faithCode = p.faith || (useLocalFaith ? getFaith() : '');
+    var faithDetail = p.faith_detail || (useLocalFaith ? getFaithDetail() : null);
+    if (faithCode || faithDetail) {
+      var faithSlot = el('div');
+      names.appendChild(faithSlot);
+      var quick = faithCode && faithLabel(faithCode);
+      if (quick) faithSlot.appendChild(el('div', 'profile-faith', 'I hold to: ' + quick));
+      faithKit().then(function (k) {
+        var fv = k.faithProfileView(faithCode, faithDetail);
+        faithSlot.textContent = '';
+        if (fv.headline) faithSlot.appendChild(el('div', 'profile-faith', 'I hold to: ' + fv.headline));
+        if (fv.subline) faithSlot.appendChild(el('div', 'profile-faith', fv.subline));
+        if (fv.note) {
+          var fn = el('div', 'profile-faith', 'Exceptions / notes: ' + fv.note);
+          fn.style.opacity = '0.82';
+          fn.style.fontStyle = 'italic';
+          faithSlot.appendChild(fn);
+        }
+      }).catch(function () {});
+    }
     /* Standing on the board: the total post count and the rank it earns. */
     if (p.posts != null) names.appendChild(el('div', 'profile-faith profile-rank', rankLine(Number(p.posts) || 0)));
     headRow.appendChild(names);
@@ -1056,8 +1098,13 @@ export function installProfile(B: Boot) {
     card.appendChild(el('p', 'key-note',
       'Your assigned name ' + p.assigned + ' always stays as your identifier. ' +
       'A custom nickname simply shows first.'));
-    var chosenFaith = p.faith || (p.hash === state.myHash ? getFaith() : '') || '';
-    card.appendChild(faithRadios(chosenFaith, function (code: any) { chosenFaith = code; }));
+    var useLocal = !p.faith && p.hash === state.myHash;
+    var chosenFaith = p.faith || (useLocal ? getFaith() : '') || '';
+    var chosenDetail: unknown = p.faith_detail || (useLocal ? getFaithDetail() : null);
+    card.appendChild(faithRadios(chosenFaith, chosenDetail, true, function (code: any, detail: unknown) {
+      chosenFaith = code;
+      chosenDetail = detail;
+    }));
     var PLIM = profileLimits();
     card.appendChild(el('label', 'profile-label', 'Nickname (up to ' + PLIM.nick + ' characters)'));
     var nickIn = el('input', 'key-input');
@@ -1284,7 +1331,8 @@ export function installProfile(B: Boot) {
         return fetchRetry(API + '/profile', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ key: state.key, nick: nickIn.value, bio: bioIn.value, signature: sigIn.value, faith: chosenFaith, handle: handleIn.value,
+          body: JSON.stringify({ key: state.key, nick: nickIn.value, bio: bioIn.value, signature: sigIn.value,
+            faith: chosenFaith, faith_detail: chosenDetail, handle: handleIn.value,
             links: readLinks(), token: token }),
         }, [1500], function () { note.textContent = 'Network hiccup, retrying...'; })
           .then(function (r) { return r.json(); });
@@ -1293,7 +1341,7 @@ export function installProfile(B: Boot) {
           if (!d.ok) throw new Error(d.error || 'Could not save.');
           stampFresh();
           state.myNick = d.profile.nick || '';
-          if (d.profile.faith) setFaith(d.profile.faith);
+          setFaith(d.profile.faith || '', d.profile.faith_detail || null);
           renderProfile(card, d.profile, true);
         })
         .catch(function (err) {
@@ -1469,5 +1517,5 @@ export function installProfile(B: Boot) {
        identity line too; the classic's own writes already do. */
     document.addEventListener('mc-badge', function (ev: any) { if (ev && ev.detail && ev.detail.from === 'shell') renderIdentity(); }, { signal: bootSig });
   }
-  return { bind, run, exports: { BLOCK_CONFIRM, MUTED_STORE, NOTIF_CACHE, annotateProfileMeta, authSig, blockedOut, faithLabel, getFaith, getMuted, identityAction, isBlocked, isMember, isMuted, keyFromFragment, keyNudge, loadMyProfile, loginWithKey, mintIdentity, myAvatar, myNick, notifCacheSet, notifUnreadCheck, onLiveNotif, profileHref, profileLimits, profileLinkFields, renderIdentity, renderProfile, rotateKey, setBlock, syncMutedUp, toggleMute, viewNotifications, viewProfile, viewProfileByHandle } };
+  return { bind, run, exports: { BLOCK_CONFIRM, MUTED_STORE, NOTIF_CACHE, annotateProfileMeta, authSig, blockedOut, faithLabel, getFaith, getMuted, identityAction, isBlocked, isMember, isMuted, keyFromFragment, keyNudge, loadMyProfile, loginWithKey, mintIdentity, mountFaithPicker, myAvatar, myNick, notifCacheSet, notifUnreadCheck, onLiveNotif, profileHref, profileLimits, profileLinkFields, renderIdentity, renderProfile, rotateKey, setBlock, syncMutedUp, toggleMute, viewNotifications, viewProfile, viewProfileByHandle } };
 }

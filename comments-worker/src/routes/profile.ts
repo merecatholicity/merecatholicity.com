@@ -17,6 +17,7 @@ import {
   blockedReason,
   cacheHeader,
   cleanFaith,
+  cleanFaithInput,
   cleanField,
   displayName,
   isAdminHash,
@@ -28,6 +29,7 @@ import {
   resolveId,
   keyedGated,
   normalizeLinks,
+  safeParseFaithDetail,
   safeParseLinks,
   screen,
   screenImage,
@@ -43,12 +45,14 @@ import {
   publicName,
   merecatOff,
 } from '../lib.ts';
+import type { CleanFaithResult } from '../lib.ts';
 import type { Env } from '../env.ts';
 
 /* A profile row as the reads above select it (the columns, not the table). */
 type ProfileRow = {
   nick?: string | null; bio?: string | null; signature?: string | null;
-  avatar?: string | null; faith?: string | null; handle?: string | null; links?: string | null;
+  avatar?: string | null; faith?: string | null; faith_detail?: string | null;
+  handle?: string | null; links?: string | null;
 };
 type PrefsRow = {
   receipts_mode: string | null; notify_reply: number | null; notify_mention: number | null;
@@ -59,11 +63,11 @@ type PrefsRow = {
    /normalizeLinks), so `unknown` is what the wire honestly carries. */
 type ProfileSaveBody = {
   key?: unknown; token?: unknown; nick?: unknown; bio?: unknown; signature?: unknown;
-  faith?: unknown; handle?: unknown; links?: unknown;
+  faith?: unknown; faith_detail?: unknown; handle?: unknown; links?: unknown;
 };
 type AdminEditBody = {
   key?: unknown; hash?: unknown; nick?: unknown; bio?: unknown; signature?: unknown;
-  handle?: unknown; links?: unknown; clear_avatar?: unknown;
+  faith?: unknown; faith_detail?: unknown; handle?: unknown; links?: unknown; clear_avatar?: unknown;
 };
 
 async function handleProfileGet(request: Request, env: Env, url: URL) {
@@ -93,9 +97,10 @@ async function handleProfileGet(request: Request, env: Env, url: URL) {
   if (hash === MERECAT_BOT.hash && (await merecatOff(env))) return json({ ok: false, error: 'No such profile.' }, 404, cacheHeader(url));
   /* `hash` may be '' for an id no member wears — the empty profile, as before,
      echoing the pubid the caller asked under. */
-  const row = hash ? await env.DB.prepare('SELECT nick, bio, signature, avatar, faith, handle, links FROM profiles WHERE hash = ?1')
+  const row = hash ? await env.DB.prepare('SELECT nick, bio, signature, avatar, faith, faith_detail, handle, links FROM profiles WHERE hash = ?1')
     .bind(hash).first<ProfileRow>() : null;
   const counts = hash ? await postCountsFor(env, [hash]) : {};
+  const validFaith = row ? cleanFaith(row.faith) : null;
   return json({
     ok: true,
     profile: {
@@ -104,7 +109,8 @@ async function handleProfileGet(request: Request, env: Env, url: URL) {
       bio: row ? (row.bio || null) : null,
       signature: row ? (row.signature || null) : null,
       avatar: row ? (row.avatar || null) : null,
-      faith: row ? (row.faith || null) : null,
+      faith: validFaith,
+      faith_detail: validFaith && row && row.faith_detail ? safeParseFaithDetail(row.faith_detail) : null,
       handle: row ? (row.handle || null) : null,
       links: row && row.links ? safeParseLinks(row.links) : null,
       posts: counts[hash] || 0,
@@ -167,19 +173,33 @@ async function handleProfileSave(request: Request, env: Env) {
      dropped). Absent key = leave unchanged; an all-empty object clears them. */
   const linksProvided = Object.prototype.hasOwnProperty.call(data, 'links');
   const linksVal = linksProvided ? normalizeLinks(data.links) : null;
-  const blob = [nick.value, bio.value, signature.value].filter(Boolean).join('\n');
+  const faithProvided = Object.prototype.hasOwnProperty.call(data, 'faith') || Object.prototype.hasOwnProperty.call(data, 'faith_detail');
+  const faithExplicitClear = faithProvided &&
+    String(data.faith == null ? '' : data.faith).trim() === '' &&
+    (data.faith_detail == null || (typeof data.faith_detail === 'object' && !Array.isArray(data.faith_detail) && String((data.faith_detail as Record<string, unknown>).tradition || '').trim() === ''));
+  const fi = cleanFaithInput(data.faith, data.faith_detail, { allowNote: true });
+  if (fi.noteError) {
+    return json({ ok: false, error: 'That profile is too long or has stray characters.' }, 400);
+  }
+  const blob = [nick.value, bio.value, signature.value, fi.note].filter(Boolean).join('\n');
   if (blob) {
     const { status, verdict } = await screen(env, blob, await isTrusted(env, authorHash));
     if (status !== 'live' && verdict !== 'ai-error') {
       return json({ ok: false, error: 'That text was flagged. Please revise it.' }, 400);
     }
   }
-  const faith = cleanFaith(data.faith);
   const now = Math.floor(Date.now() / 1000);
   await env.DB.prepare(
     'INSERT INTO profiles (hash, nick, bio, signature, faith, created_at, updated_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?6) ' +
     'ON CONFLICT(hash) DO UPDATE SET nick = ?2, bio = ?3, signature = ?4, faith = COALESCE(?5, faith), updated_at = ?6'
-  ).bind(authorHash, nick.value, bio.value, signature.value, faith, now).run();
+  ).bind(authorHash, nick.value, bio.value, signature.value, fi.faith, now).run();
+  if (fi.faith) {
+    await env.DB.prepare('UPDATE profiles SET faith = ?2, faith_detail = ?3, updated_at = ?4 WHERE hash = ?1')
+      .bind(authorHash, fi.faith, fi.detailJson, now).run();
+  } else if (faithExplicitClear) {
+    await env.DB.prepare('UPDATE profiles SET faith = NULL, faith_detail = NULL, updated_at = ?2 WHERE hash = ?1')
+      .bind(authorHash, now).run();
+  }
   /* Handle is written separately so an absent key leaves it untouched (an empty
      string clears it). The UNIQUE INDEX is the real guard: on the rare same-instant
      race past the check above it throws, which we surface as the same 409. */
@@ -198,11 +218,14 @@ async function handleProfileSave(request: Request, env: Env) {
   }
   /* The text upsert leaves the avatar and faith columns as they stand when not
      given; read them back (with the handle + links) so the client's re-render keeps them. */
-  const av = await env.DB.prepare('SELECT avatar, faith, handle, links FROM profiles WHERE hash = ?1').bind(authorHash).first<ProfileRow>();
+  const av = await env.DB.prepare('SELECT avatar, faith, faith_detail, handle, links FROM profiles WHERE hash = ?1').bind(authorHash).first<ProfileRow>();
+  const avFaith = av ? cleanFaith(av.faith) : null;
   return json({
     ok: true,
     profile: { hash: await serveId(env, authorHash), nick: nick.value, bio: bio.value, signature: signature.value,
-      avatar: av && av.avatar || null, faith: av && av.faith || null, handle: av && av.handle || null,
+      avatar: av && av.avatar || null, faith: avFaith,
+      faith_detail: avFaith && av && av.faith_detail ? safeParseFaithDetail(av.faith_detail) : null,
+      handle: av && av.handle || null,
       links: av && av.links ? safeParseLinks(av.links) : null,
       assigned: displayName(await serveId(env, authorHash) || authorHash), admin: await isAdminHash(env, authorHash) },
   }, 200);
@@ -237,7 +260,7 @@ async function handleProfileClear(request: Request, env: Env) {
   if (!key || !/^[0-9a-f]{64}$/.test(hash)) return json({ ok: false, error: 'Bad request.' }, 400);
   if (!(await isAdminHash(env, await sha256hex(key)))) return json({ ok: false, error: 'No.' }, 403);
   if (env.AVATARS) await env.AVATARS.delete('avatars/' + hash);
-  await env.DB.prepare('UPDATE profiles SET nick = NULL, bio = NULL, signature = NULL, avatar = NULL, handle = NULL, links = NULL, updated_at = ?2 WHERE hash = ?1')
+  await env.DB.prepare('UPDATE profiles SET nick = NULL, bio = NULL, signature = NULL, avatar = NULL, handle = NULL, links = NULL, faith_detail = NULL, updated_at = ?2 WHERE hash = ?1')
     .bind(hash, Math.floor(Date.now() / 1000)).run();
   return json({ ok: true }, 200);
 }
@@ -274,6 +297,14 @@ async function handlePrefs(request: Request, env: Env) {
     if (parts.length) {
       parts.push('updated_at = ?'); vals.push(now);
       await env.DB.prepare('UPDATE profiles SET ' + parts.join(', ') + ' WHERE hash = ?').bind(...vals, me).run();
+    }
+    if ('faith' in set || 'faith_detail' in set) {
+      const fi = cleanFaithInput(set.faith, set.faith_detail, { allowNote: false });
+      if (fi.faith) {
+        await env.DB.prepare(
+          "UPDATE profiles SET faith = ?2, faith_detail = ?3, updated_at = ?4 WHERE hash = ?1 AND (faith IS NULL OR faith IN ('nicene', 'indo-european'))"
+        ).bind(me, fi.faith, fi.detailJson, now).run();
+      }
     }
   }
   const row = await env.DB.prepare('SELECT receipts_mode, notify_reply, notify_mention, notify_dm, calls_ok, muted, verified_at FROM profiles WHERE hash = ?1')
@@ -338,11 +369,23 @@ async function handleProfileAdminEdit(request: Request, env: Env) {
   }
   const linksProvided = Object.prototype.hasOwnProperty.call(data, 'links');
   const linksVal = linksProvided ? normalizeLinks(data.links) : null;
+  const faithProvided = Object.prototype.hasOwnProperty.call(data, 'faith') || Object.prototype.hasOwnProperty.call(data, 'faith_detail');
+  let fi: CleanFaithResult | null = null;
+  if (faithProvided) {
+    fi = cleanFaithInput(data.faith, data.faith_detail, { allowNote: true });
+    if (fi.noteError) {
+      return json({ ok: false, error: 'That profile is too long or has stray characters.' }, 400);
+    }
+  }
   const now = Math.floor(Date.now() / 1000);
   const res = await env.DB.prepare(
     'UPDATE profiles SET nick = ?2, bio = ?3, signature = ?4, updated_at = ?5 WHERE hash = ?1'
   ).bind(target, nick.value, bio.value, signature.value, now).run();
   if (!res.meta || !res.meta.changes) return json({ ok: false, error: 'No such member.' }, 404);
+  if (faithProvided && fi) {
+    await env.DB.prepare('UPDATE profiles SET faith = ?2, faith_detail = ?3 WHERE hash = ?1')
+      .bind(target, fi.faith, fi.detailJson).run();
+  }
   if (handleProvided) {
     try {
       await env.DB.prepare('UPDATE profiles SET handle = ?2 WHERE hash = ?1').bind(target, handleVal).run();

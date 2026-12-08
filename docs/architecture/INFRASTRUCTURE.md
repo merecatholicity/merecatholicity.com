@@ -311,5 +311,6 @@ on page one.)
 - **merecat has a master switch, and it is off (2026-12-03)** — `log/2026-12.md`
 - **Off, merecat is mentioned nowhere a member looks (2026-12-03)** — `log/2026-12.md`
 - **Admin profile edits bust the read cache, patch stale-seeded cards, and govern links and handles (2026-12-08)** — `log/2026-12.md`
+- **Progressive Faith Declaration drill-down replaces the flat three-way picker (2026-12-08)** — `log/2026-12.md`
 
 <!-- infra-index:end -->

@@ -268,7 +268,7 @@ resource), `413` (avatar too large), `429` (rate limit), `500` (server), `503`
 | `GET /api/comments/board/topic` | `id` (required), `p`, `find` (comment id — **only when no `p`**), `fresh` | `{ok, anon, cat, topic:{…}, replies:[…], total, page, per:20}`. Replies `ORDER BY id ASC`. |
 | `GET /api/comments/board/author` | `hash` (required 64-hex), `p`, `fresh` | `{ok, items:[{comment_id,topic_id,title,cat,created_at,snippet}], total, page, per:20}` — a member's live forum posts, newest first. |
 | `GET /api/comments/search` | `q`, `cat`, `author` (64-hex), `sort` (`new`\|else bm25), `p`, `fresh` | `{ok, items:[{comment_id,topic_id,title,author_hash,nick,cat,created_at,snip}], total, page, per:20, q}`. **Never 500s** — an empty/unusable query or any SQL error returns the empty envelope. |
-| `GET /api/comments/profile` | `hash` (required), `fresh` | `{ok, profile:{hash,nick,bio,signature,avatar,faith,posts,assigned,admin}}`. `assigned` is the **server-computed pseudonym**; `admin` is public. |
+| `GET /api/comments/profile` | `hash` (required), `fresh` | `{ok, profile:{hash,nick,bio,signature,avatar,faith,faith_detail,posts,assigned,admin}}`. `assigned` is the **server-computed pseudonym**; `admin` is public. `faith_detail` is `{tradition, branch, sub, catholic, confessions, bcp, note} | null` (legacy `nicene`/`indo-european` rows return `faith: null, faith_detail: null`). |
 | `GET /api/comments/feed` | `topic` \| `cat` \| `page` (precedence in that order) | RSS 2.0 XML. Renders `displayName` server-side. |
 | `GET /api/comments/journal` | `p` (the list) · `id` (one article) · `fresh` | `{ok, journal, comments, articles:[…], total, page, per}` — the Journal's articles, newest first; with `id`, `{ok, journal, comments, article:{id, title, body, author, created_at, edited_at}}`. `journal` is the Journal topic's title, `comments` whether each article carries a comments section. `404 "The journal is not available."` while the Journal is switched off. |
 | `GET /api/comments/config` | — | `{ok, apiVersion, media:{enabled, kinds:{dm,wall,board}, max_bytes:{image,video,audio}, audio_max_seconds, autocompress, sections:{dm,wall,board}}, cats:[{key,label,blurb,order,link?}], faiths:[{code,label,order}], ranks:[{min,label}], pages:[…], bot_hash, bible:[{slug,spellings}], emoji:{custom,named,data_url}, social:{enabled}, merecat:{enabled}, comments:{pages:[…], journal}, calls:{enabled, idle_hangup, idle_seconds}, turnstile:{skip_established}}` — the shared constants a native client would otherwise triplicate. `social.enabled` is the Feed/member-wall kill switch (below): a client MUST hide the Feed and the profile wall when it is false, though the server refuses those surfaces regardless. `merecat.enabled` is merecat's master switch (§5, 2026-12-03; `false` unless an admin has stored a literal `1`): a client MUST NOT offer the librarian while it is false (its tab and page, `@merecat` in a mention picker, an "ask" on a selection), and the server refuses every member-facing merecat road regardless. `comments.pages` is the list of commentable paths whose section is OPEN and `comments.journal` whether every journal article carries one (2026-09-10): a client renders no comments widget for a page not listed (and spends no read on it); the server refuses a closed page exactly as an unknown one. `media.sections.<ctx>` is the per-SECTION policy (2026-08-02): `{kinds, voice, max_bytes:{image,video,audio}, audio_max_seconds}` plus `scan` on `wall`/`board` only — `dm` carries **no** `scan` field because DM media is E2E ciphertext and structurally unscannable; the absence is the statement. The flat legacy fields beside `sections` are kept for older clients. Gate client-side from the served policy, never a literal (everything is admin-tunable). Cacheable. |
@@ -284,8 +284,14 @@ items, DM `other`/threads as `assigned`, notifications as `actor_assigned`,
 `/dm/directory` users), so you no longer need to derive it from the hash. `nick`
 is still `null` when unset (show `nick || assigned`). `rank` is the scriptorium
 label and rides wherever `posts` does (comments, topic view, `/profile`); the
-raw `posts` count is still there. `faith` is a raw code
-(`nicene`/`indo-european`/`seeker`) — resolve its label from `/config`.
+raw `posts` count is still there. `faith` is a derived code resolved via
+`Domain.Faith` from the 9 top-level codes served in `/config` (`faiths`:
+`assyrian`, `oriental-orthodox`, `eastern-orthodox`, `catholic`, `lutheran`,
+`anglican`, `reformed`, `christian`, `seeker`) plus optional branch/sub/catholicity
+suffixes (e.g. `catholic:rome:latin-trad`, `anglican:anglo-catholic`,
+`christian:nicene`); legacy `nicene`/`indo-european` rows are hidden as `null`,
+and `/api/comments/profile` also serves `profile.faith_detail` (`{tradition,
+branch, sub, catholic, confessions, bcp, note} | null`).
 **`author_admin`** (2026-11-04) is true when the row's author is an admin, false
 otherwise: on a page comment, a topic head and its replies (the back room's
 too), a feed or member-wall post and its comments, the live `new-reply` frame's `comment` and a post's own answer. It is
@@ -537,12 +543,12 @@ watching:0|1}`. No existence check on the topic id.
 ### 3.3 Profiles & avatars (keyed; AI-screened)
 
 **`POST /api/comments/profile`** — `{key, token, nick?, bio?, signature?,
-faith?}`. `POST_LIMIT`, **Turnstile required**, gated. **Whole-record
+faith?, faith_detail?}`. `POST_LIMIT`, **Turnstile required**, gated. **Whole-record
 replace**: an omitted or empty text field **clears** that column (a native
-client must always resend all three text fields; `faith` and `avatar` are the
-only keep-if-absent fields). Nick matching `/merecat/i` → `400`. The three text
-fields are screened as one blob; flagged → `400 "That text was flagged…"` (a
-profile has no pending state). Returns `{ok, profile:{…, assigned, admin}}`
+client must always resend all three text fields; `faith`/`faith_detail` and `avatar` are the
+only keep-if-absent fields — pass `faith:''`, `faith_detail:null` to clear). Nick matching `/merecat/i` → `400`. The three text
+fields plus `faith_detail.note` (≤ 280 code points) are screened as one blob; flagged → `400 "That text was flagged…"` (a
+profile has no pending state). Returns `{ok, profile:{…, faith, faith_detail, assigned, admin}}`
 (no `posts` key on the save response).
 
 **`POST /api/comments/avatar`** — `multipart/form-data` with fields `key`,
@@ -562,7 +568,9 @@ settings gear. `{key}` reads, `{key, set:{…}}` writes then reads: `receipts` (
 the read-receipts mode — a member with receipts off sends no stamp and is not waited for),
 `notify_reply` · `notify_mention` · `notify_dm` (1/0), `calls` (1/0 — off makes every offer to
 this member fake-succeed like a block), `muted` (an array of hashes, ≤ 300, the mute list that
-follows the member across devices). Answers `{ok:true, prefs:{receipts, notify_reply,
+follows the member across devices), `faith`/`faith_detail` (closed-enum registration sync at key
+minting: derives `faith` and normalizes `faith_detail` via `Domain.Faith` while stripping `note` to
+`''` and leaving `verified_at` untouched). Answers `{ok:true, prefs:{receipts, notify_reply,
 notify_mention, notify_dm, calls, muted}, turnstile:{spared}}` — `spared` is whether THIS
 identity will be let past the challenge on its next write (the sparing switch and
 `profiles.verified_at` together, 2026-09-17), so the client knows whether mounting a widget is
@@ -925,7 +933,7 @@ no longer derive names or ranks. The remaining must-replicate item is the
 | Thing | What it is | Server alternative today |
 |---|---|---|
 | **Pseudonym** | `displayName(hash)` over two 40-word lists. | **Served now.** Every author row carries `assigned`; the wordlists are also in `/config` for offline use. |
-| **Faith labels** | Codes `nicene`/`indo-european`/`seeker` → display words + signup order. | **Served now** in `/config` (`faiths`). Rows still carry the raw code. |
+| **Faith labels** | 9 top-level codes (`assyrian`, `oriental-orthodox`, `eastern-orthodox`, `catholic`, `lutheran`, `anglican`, `reformed`, `christian`, `seeker`) + derived sub-codes (`Domain.Faith`) → display words + signup order. | **Served now** in `/config` (`faiths` holds the 9 top-level traditions). Author rows carry the derived `faith` code; `/api/comments/profile` also serves `profile.faith_detail` (`{tradition, branch, sub, catholic, confessions, bcp, note} | null`). |
 | **Rank ladder** | 9 thresholds (Novice 0 … Treasury of Wisdom 5000). | **Served now.** Rows carry `rank`; thresholds are in `/config` (`ranks`). |
 | **Markdown grammar** | Block: `>` quote runs, `-`/`*` lists, `#`×1–5 styled pseudo-headings, else paragraphs. Inline: `**bold**`, `*italic*`, `[text](http/s url)`, bare URLs, `:emoji:`, scripture refs. **No HTML, ever** (build with createElement/textContent). Non-site links are rewritten to `away.html?url=…` with `rel="nofollow ugc noopener"` (a safety policy). Bot bodies render in `plain` mode (markers consumed, not styled; links + scripture stay live). | **No.** Reimplement exactly or bodies read differently across clients. |
 | **Emoji whitelist** | `:code:` → a same-origin `<img class="mc-emoji">` **only** when on `CUSTOM_EMOJI` (60 pack entries); else a `NAMED_EMOJI` alias → its char; else literal text. Full set lazily from `emoji/emoji-data.json`. | **No.** Server stores the `:code:` text; images are static Pages assets. |
@@ -984,7 +992,7 @@ client-only.
 (id, page, parent_id, title, author_hash, body, status
 `live|pending|deleted`, created_at, edited_at, ai_verdict, ip/ua/os/tz/lang,
 locked, sticky, replies, last_at); `profiles` (hash PK, nick, bio, signature,
-avatar, faith, created_at, updated_at); `admins` (hash PK, added_by,
+avatar, faith, faith_detail, created_at, updated_at); `admins` (hash PK, added_by,
 created_at); `locks`, `ip_bans` (normalized key), `identity_ips`, `trusted`,
 `bans` (legacy); `dm_threads`/`dms`/`dm_blocks`; `reactions` (target `post|wall|wallc`,
 target_id, author_hash, emoji, created_at; PK on the three — one per member
@@ -1021,7 +1029,7 @@ All require the caller's hash in the `admins` table; all refuse non-admins with
 | `POST /api/comments/report/dismiss` | `{key,id}` | Clear all of a post's flags. |
 | `POST /api/comments/lock` · `/deleteuser` | `{key,hash,locked}` · `{key,hash}` | Lock/unlock an identity · soft-delete a user + all board posts (their attachments purged), hard-delete their feed — every post of theirs with the comments under it, every comment of theirs elsewhere, the reactions, every media object (2026-09-12) — drop profile/avatar, lock forever. |
 | `POST /api/comments/ipban` · `/ipbans` · `/rdns` | `{key,ip\|ips,banned}` · `{key}` · `{key,ips}` | Ban/unban one or many normalized IP keys (v6 folded to /64) · list bans · reverse-DNS (≤8, via DoH). |
-| `POST /api/comments/profile/admin` · `/profile/clear` | `{key,hash,nick?,bio?,signature?,handle?,links?,clear_avatar?}` · `{key,hash}` | Edit any profile in place (`handle` and `links` optional: absent leaves untouched, empty clears) · clear a profile + avatar + handle + links (keeps faith). |
+| `POST /api/comments/profile/admin` · `/profile/clear` | `{key,hash,nick?,bio?,signature?,faith?,faith_detail?,handle?,links?,clear_avatar?}` · `{key,hash}` | Edit any profile in place (`faith`/`faith_detail`, `handle`, and `links` optional: absent leaves untouched, empty clears) · clear a profile + avatar + handle + links + `faith_detail` (keeps `faith`). |
 | `POST /api/comments/admins` · `/admin` | `{key}` · `{key,hash,admin}` | List the flat roster (with `assigned` names) · grant/revoke any admin (last-admin removal refused). |
 | `POST /api/comments/meta` · `/audit` · `/trust` | `{key,hash\|page}` · `{key}` · `{key,hash,trusted}` | Per-identity/per-page fingerprint + known-IP drawer · 14-day activity audit (reports/pages/topics) · grant/revoke AI-screen-skip. |
 | `POST /api/comments/shadowban` · `/shadowban/list` | `{key,hash,on}` · `{key}` | Shadow-ban an identity (their posts stay visible to them alone; never the librarian, never an admin — `400 "That identity cannot be shadow banned."`) · the whole roster with who set each. |

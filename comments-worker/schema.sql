@@ -917,3 +917,5 @@ UPDATE notifications SET read_at = CAST(strftime('%s', 'now') AS INTEGER)
 -- that nothing names). Both read `created_at < ?`, and without an index each
 -- read walked the whole ledger. Additive: an index, nothing dropped.
 CREATE INDEX IF NOT EXISTS dm_media_created_idx ON dm_media(created_at);
+-- profile_faith_detail (2026-12-08)
+ALTER TABLE profiles ADD COLUMN faith_detail TEXT;
