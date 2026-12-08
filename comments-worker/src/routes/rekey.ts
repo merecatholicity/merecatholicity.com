@@ -22,6 +22,7 @@ import {
   keyedGated,
   json,
   cloakIds,
+  evictIdCache,
   bodyOf,
   sha256hex,
   dmPairKey,
@@ -114,10 +115,27 @@ export async function handleRekey(request: Request, env: Env): Promise<Response>
   ).bind(hOld + '|%', '%|' + hOld).all<{ id: number; pair_key: string }>();
 
   await registerMember(env, hOld);   // ensure the profiles row exists to move
+  const avObj = env.AVATARS ? await env.AVATARS.get('avatars/' + hOld) : null;
+  if (avObj && env.AVATARS) {
+    await env.AVATARS.put('avatars/' + hNew, await avObj.arrayBuffer(), {
+      httpMetadata: avObj.httpMetadata,
+      customMetadata: avObj.customMetadata,
+    });
+  }
   const now = Math.floor(Date.now() / 1000);
   const stmts = [];
   for (const [tbl, col] of REKEY_COLS) {
-    stmts.push(env.DB.prepare('UPDATE ' + tbl + ' SET ' + col + ' = ?1 WHERE ' + col + ' = ?2').bind(hNew, hOld));
+    if (tbl === 'profiles' && col === 'hash') {
+      /* Advance rowid past MAX(rowid) so every other warm isolate's `WHERE rowid > _revRowid`
+         picks up `(hNew, newPubid)` on its next `resolveId` miss; clear `avatar` only when no R2 object exists. */
+      stmts.push(env.DB.prepare(
+        avObj
+          ? 'UPDATE profiles SET rowid = (SELECT COALESCE(MAX(rowid), 0) + 1 FROM profiles), hash = ?1, updated_at = ?2 WHERE hash = ?3'
+          : 'UPDATE profiles SET rowid = (SELECT COALESCE(MAX(rowid), 0) + 1 FROM profiles), hash = ?1, avatar = NULL, updated_at = ?2 WHERE hash = ?3',
+      ).bind(hNew, now, hOld));
+    } else {
+      stmts.push(env.DB.prepare('UPDATE ' + tbl + ' SET ' + col + ' = ?1 WHERE ' + col + ' = ?2').bind(hNew, hOld));
+    }
   }
   stmts.push(env.DB.prepare('UPDATE dm_pubkeys SET hash = ?1, pubkey = ?2, updated_at = ?3 WHERE hash = ?4').bind(hNew, newPub, now, hOld));
   for (const mid of need) {
@@ -127,7 +145,18 @@ export async function handleRekey(request: Request, env: Env): Promise<Response>
     const other = dmPairOther(p.pair_key, hOld);
     if (other) stmts.push(env.DB.prepare('UPDATE dm_threads SET pair_key = ?1 WHERE id = ?2').bind(dmPairKey(hNew, other), p.id));
   }
-  await env.DB.batch(stmts);
+  try {
+    await env.DB.batch(stmts);
+  } catch (e) {
+    if (avObj && env.AVATARS) {
+      try { await env.AVATARS.delete('avatars/' + hNew); } catch { /* rollback best-effort */ }
+    }
+    throw e;
+  }
+  if (avObj && env.AVATARS) {
+    try { await env.AVATARS.delete('avatars/' + hOld); } catch { /* best-effort */ }
+  }
+  evictIdCache(hOld);
 
   /* the caller adopts the new key and reads its own new public id back */
   return json(await cloakIds(env, { ok: true, hash: hNew }), 200);

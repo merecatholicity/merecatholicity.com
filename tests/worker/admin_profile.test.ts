@@ -14,8 +14,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { loadWorker, makeEnv, freshDb, identity, establish, call, resetCaches } from '../_support/worker.ts';
-import { serveId, clearIdCaches } from '../../comments-worker/src/lib.ts';
+import { loadWorker, makeEnv, freshDb, identity, establish, call, resetCaches, netSpy } from '../_support/worker.ts';
+import { responder } from '../_support/sweep.ts';
+import { serveId, clearIdCaches, sha256hex, appSettingsCache } from '../../comments-worker/src/lib.ts';
+import { turnGuard } from '../../comments-worker/src/usage.ts';
 import type { Worker, TestEnv, Row } from '../_support/worker.ts';
 import type { DatabaseSync } from 'node:sqlite';
 
@@ -239,4 +241,78 @@ test('app/views/profile.ts (McProfile) does not latch _done across peekJson/cach
   assert.match(mcProfile, /\b_painted\b/, 'McProfile tracks the last painted JSON snapshot in _painted');
   assert.match(mcProfile, /JSON\.stringify\(this\.profile\)/, 'McProfile compares serialized profile snapshots');
   assert.match(mcProfile, /this\._painted\s*=/, 'McProfile records _painted on render');
+});
+
+test('GET /@handle serves pubid avatar URL (never raw hash) and explicit max-age=300 Cache-Control', async () => {
+  const { db, env } = seedProfiles();
+  const bobPubId = await serveId(env, bob.hash);
+  const net = netSpy((url) => {
+    if (/\/profile\.html$/.test(url)) {
+      const base = responder(url);
+      return new Response(base.body, {
+        status: 200,
+        headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=600' },
+      });
+    }
+    return responder(url);
+  });
+  try {
+    const res = await call(worker, env, 'GET', '/@uncle_pete');
+    assert.equal(res.status, 200);
+    assert.equal(res.res.headers.get('Cache-Control'), 'public, max-age=300');
+    assert.equal(res.res.headers.get('Content-Type'), 'text/html; charset=utf-8');
+    assert.ok(!res.text.includes(bob.hash), 'raw account hash never appears in /@handle HTML');
+    assert.ok(
+      res.text.includes(`/api/comments/avatar?hash=${bobPubId}&amp;v=1700000000`),
+      'og:image and twitter:image carry the pubid avatar URL',
+    );
+
+    const miss = await call(worker, env, 'GET', '/@nobody_here');
+    assert.equal(miss.status, 200);
+    assert.equal(miss.res.headers.get('Cache-Control'), 'public, max-age=300');
+  } finally {
+    net.restore();
+    db.close();
+  }
+});
+
+test('POST /api/comments/avatar stamps 12-hex content hash so same-second preset switches never collide, and turnGuard forget clears appSettingsCache', async () => {
+  const { db, env } = seedProfiles();
+  db.prepare("INSERT INTO app_settings (k, v, updated_at, updated_by) VALUES ('media_scan_wall', '0', 1, 'test')").run();
+  const jpeg1 = new Uint8Array([0xFF, 0xD8, 0xFF, 0xC0, 0x00, 0x11, 0x08, 0x00, 0x80, 0x00, 0x80, 0x03,
+    0x01, 0x22, 0x00, 0x02, 0x11, 0x01, 0x03, 0x11, 0x01, 0xFF, 0xD9]);
+  const jpeg2 = new Uint8Array([0xFF, 0xD8, 0xFF, 0xC0, 0x00, 0x11, 0x08, 0x01, 0x00, 0x01, 0x00, 0x03,
+    0x01, 0x22, 0x00, 0x02, 0x11, 0x01, 0x03, 0x11, 0x01, 0xFF, 0xD9]);
+
+  const upload = async (bytes: Uint8Array<ArrayBuffer>) => {
+    const form = new FormData();
+    form.append('key', bob.key);
+    form.append('avatar', new Blob([bytes], { type: 'image/jpeg' }), 'avatar.jpg');
+    return call(worker, env, 'POST', '/api/comments/avatar', form);
+  };
+
+  const r1 = await upload(jpeg1);
+  const r2 = await upload(jpeg2);
+  assert.equal(r1.status, 200, JSON.stringify(r1.json));
+  assert.equal(r2.status, 200, JSON.stringify(r2.json));
+  assert.equal(r1.json.avatar, (await sha256hex(jpeg1)).slice(0, 12));
+  assert.equal(r2.json.avatar, (await sha256hex(jpeg2)).slice(0, 12));
+  assert.match(r1.json.avatar, /^[0-9a-f]{12}$/);
+  assert.notEqual(r1.json.avatar, r2.json.avatar, 'distinct avatar bytes within the same second get distinct ?v= stamps');
+  assert.equal((db.prepare('SELECT avatar FROM profiles WHERE hash = ?').get(bob.hash) as Row).avatar, r2.json.avatar);
+
+  /* turnGuard `forget` branch also clears appSettingsCache */
+  const SEPT = Date.UTC(2026, 8, 15, 23, 30, 0);
+  const GB = 1e9;
+  type UsageEnv = TestEnv & Parameters<typeof turnGuard>[0];
+  await turnGuard(env as UsageEnv, { used: 960 * GB, limit: 1000 * GB }, SEPT);
+  await env.DB.prepare("UPDATE app_settings SET v = '1', updated_by = 'adm' WHERE k = 'calls_turn'").run();
+  appSettingsCache.at = Date.now();
+  appSettingsCache.s = { calls_turn: '1', turn_guard_state: '{"month":"2026-09"}' };
+  const act = await turnGuard(env as UsageEnv, { used: 970 * GB, limit: 1000 * GB }, SEPT);
+  assert.equal(act, 'forget');
+  assert.equal(appSettingsCache.at, 0);
+  assert.equal(appSettingsCache.s, null);
+
+  db.close();
 });

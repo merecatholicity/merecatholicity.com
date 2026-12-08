@@ -312,5 +312,6 @@ on page one.)
 - **Off, merecat is mentioned nowhere a member looks (2026-12-03)** — `log/2026-12.md`
 - **Admin profile edits bust the read cache, patch stale-seeded cards, and govern links and handles (2026-12-08)** — `log/2026-12.md`
 - **Progressive Faith Declaration drill-down replaces the flat three-way picker (2026-12-08)** — `log/2026-12.md`
+- **`/@handle` serves pubid avatars at `max-age=300`, key rotation wakes warm reverse-pubid caches and migrates R2 avatars, and wall-media purges evict `caches.default` (2026-12-08)** — `log/2026-12.md`
 
 <!-- infra-index:end -->

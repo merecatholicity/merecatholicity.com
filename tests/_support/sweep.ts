@@ -33,6 +33,7 @@ import {
 import type { Row, Worker, TestEnv, CallOpts, Answer } from './worker.ts';
 import type { DatabaseSync } from 'node:sqlite';
 import { PUBLIC_VARS } from '../../comments-worker/src/env.ts';
+import { clearIdCaches } from '../../comments-worker/src/lib.ts';
 import { githubIssuer } from './github_oidc.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -148,7 +149,7 @@ export function seed(who: Who): { db: DatabaseSync; lib: DatabaseSync; ids: Ids 
     establish(db, x.hash, now - 30 * 86400);
     publishKey(db, x.hash, now - 30 * 86400);
   }
-  db.prepare("UPDATE profiles SET nick = 'Sweep Member', handle = 'sweepmember', bio = 'a public bio' WHERE hash = ?").run(who.member.hash);
+  db.prepare("UPDATE profiles SET nick = 'Sweep Member', handle = 'sweepmember', bio = 'a public bio', avatar = '1784160000' WHERE hash = ?").run(who.member.hash);
   const set = db.prepare("INSERT INTO app_settings (k, v, updated_at, updated_by) VALUES (?, ?, 1, 'sweep')");
   for (const [k, val] of [
     ['alert_email', v('app_settings.alert_email')], ['alert_email_on', '1'],
@@ -437,6 +438,7 @@ const egressRows = (db: DatabaseSync): any[] => {
 
 async function one(worker: Worker, who: Who, vars: Row, road: Road): Promise<SweepCall> {
   resetCaches();
+  clearIdCaches();
   const { db, lib, ids } = seed(who);
   const hub = hubSpy();
   const env = makeEnv({ db, libdb: lib, hub, vars });
@@ -574,6 +576,7 @@ export async function runSweep({ only, wrap }: { only?: (route: Route) => boolea
       /* the four cron chains */
       for (const cron of ['0 * * * *', '15 3 * * *', '30 23 * * *', '0 0 1 * *']) {
         resetCaches();
+        clearIdCaches();
         const { db, lib } = seed(who);
         const env = makeEnv({ db, libdb: lib, hub: hubSpy(), vars });
         await stock(env, who);

@@ -435,8 +435,9 @@ export const NAMED_EMOJI = (() => {
 
 export const enc = new TextEncoder();
 
-export async function sha256hex(text: string) {
-  const digest = await crypto.subtle.digest('SHA-256', enc.encode(text));
+export async function sha256hex(input: string | Uint8Array<ArrayBuffer>): Promise<string> {
+  const data = typeof input === 'string' ? enc.encode(input) : input;
+  const digest = await crypto.subtle.digest('SHA-256', data);
   return [...new Uint8Array(digest)].map((x) => x.toString(16).padStart(2, '0')).join('');
 }
 
@@ -468,6 +469,14 @@ let _revRowid = 0;                         // the newest profiles rowid the map 
 /* Test seam: the caches persist across a worker instance; a hermetic test that
    swaps the pepper (or the db) must clear them, as it clears appSettingsCache. */
 export function clearIdCaches() { _h2p.clear(); _p2h.clear(); _revLoaded = false; _revRowid = 0; }
+
+/* Evict one retired account hash and its reverse pubid entry after a key rotation. */
+export function evictIdCache(hash: string) {
+  const pid = _h2p.get(hash);
+  if (pid) _p2h.delete(pid);
+  _h2p.delete(hash);
+  for (const [k, v] of _p2h) if (v === hash) _p2h.delete(k);
+}
 
 /* The pubid for a hash — pure and deterministic, cached. No D1. Returns the raw
    hash when no pepper is set (the valve). */
@@ -2636,6 +2645,18 @@ export async function purgeWallMedia(env: Env, keys: readonly string[]) {
     for (let i = 0; i < keys.length; i += 1000) {
       try { await env.WALLMEDIA.delete(keys.slice(i, i + 1000)); } catch (e) { /* keep going */ }
     }
+  }
+  if (
+    keys.length <= 25 &&
+    typeof caches !== 'undefined' &&
+    caches &&
+    caches.default &&
+    typeof caches.default.delete === 'function'
+  ) {
+    const base = siteBase(env) + '/api/comments/wall/media?key=';
+    await Promise.all(
+      keys.map((k) => Promise.resolve().then(() => caches.default.delete(base + encodeURIComponent(k))).catch(() => false)),
+    );
   }
   for (let i = 0; i < keys.length; i += 50) {
     const chunk = keys.slice(i, i + 50);
