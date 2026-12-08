@@ -23,6 +23,7 @@ import {
   buildMatch,
   cacheHeader,
   cleanFaith,
+  cleanFaithInput,
   deliverNotifications,
   displayName,
   getAppSettings,
@@ -107,7 +108,7 @@ async function handleGet(request: Request, env: Env, url: URL) {
   ).bind(page).all<AuthoredRow>();
   const counts = await postCountsFor(env, (rows.results || []).map((r) => r.author_hash));
   const admins = await adminSet(env);
-  const comments = await Promise.all((rows.results || []).map((r) => withNames(r, counts[r.author_hash || ''] || 0, (h) => serveId(env, h), admins)));
+  const comments = await Promise.all((rows.results || []).map((r) => withNames({ ...r, faith: cleanFaith(r.faith) }, counts[r.author_hash || ''] || 0, (h) => serveId(env, h), admins)));
   await stampReactions(env, 'post', comments, null);   // the tallies; the viewer's own ride /reacts
   return json({ ok: true, anon: env.ALLOW_ANON === 'true', comments: comments }, 200,
     cacheHeader(url));
@@ -314,13 +315,14 @@ async function handlePost(request: Request, env: Env, ctx: ExecutionContext) {
 
   /* The faith the member declared at signup rides along with every post; the
      first one to carry it fills the profile, and a later post never overwrites
-     a value the member has since edited (COALESCE keeps the standing value). */
-  const faith = cleanFaith(data.faith);
-  if (authorHash && faith) {
+     a value the member has since edited (or migrated away from a retired code). */
+  const fi = cleanFaithInput(data.faith, (data as Record<string, unknown>).faith_detail, { allowNote: false });
+  if (authorHash && fi.faith) {
     await env.DB.prepare(
-      'INSERT INTO profiles (hash, faith, created_at, updated_at) VALUES (?1, ?2, ?3, ?3) ' +
-      'ON CONFLICT(hash) DO UPDATE SET faith = COALESCE(faith, ?2)'
-    ).bind(authorHash, faith, createdAt).run();
+      'INSERT INTO profiles (hash, faith, faith_detail, created_at, updated_at) VALUES (?1, ?2, ?3, ?4, ?4) ' +
+      "ON CONFLICT(hash) DO UPDATE SET faith = CASE WHEN profiles.faith IS NULL OR profiles.faith IN ('nicene', 'indo-european') THEN ?2 ELSE profiles.faith END, " +
+      "faith_detail = CASE WHEN profiles.faith IS NULL OR profiles.faith IN ('nicene', 'indo-european') THEN COALESCE(?3, profiles.faith_detail) ELSE profiles.faith_detail END"
+    ).bind(authorHash, fi.faith, fi.detailJson, createdAt).run();
   }
 
   /* Carry the poster's own nick, signature, and faith back so their fresh
@@ -347,7 +349,7 @@ async function handlePost(request: Request, env: Env, ctx: ExecutionContext) {
         { v: 1, t: 'new-reply', scopes: ['topic:' + topicId], topic_id: topicId,
           comment: { id: inserted.id, author_hash: authorHash, author_admin: authorAdmin, nick,
             signature: prof && prof.signature || null, avatar: prof && prof.avatar || null,
-            faith: prof && prof.faith || null, body, created_at: createdAt,
+            faith: cleanFaith(prof && prof.faith), body, created_at: createdAt,
             media_key: media ? media.key : null } },
         { v: 1, t: 'topic-stats', scopes: ['cat:' + catKey, 'board:index'], cat: catKey,
           topic_id: topicId, title: (stat && stat.title) || null, replies: (stat && stat.replies) || 0,
@@ -377,7 +379,7 @@ async function handlePost(request: Request, env: Env, ctx: ExecutionContext) {
 
   return json(await cloakIds(env, { ok: true, status, comment: { id: inserted.id, title, author_hash: authorHash,
     author_admin: authorAdmin, nick: prof && prof.nick || null, signature: prof && prof.signature || null, avatar: prof && prof.avatar || null,
-    faith: prof && prof.faith || null,
+    faith: cleanFaith(prof && prof.faith),
     body, created_at: createdAt, media_key: media ? media.key : null } }), 200);
 }
 
@@ -1341,7 +1343,7 @@ async function handleApprove(request: Request, env: Env, ctx: ExecutionContext) 
       return [
         { v: 1, t: 'new-reply', scopes: ['topic:' + topicId], topic_id: topicId,
           comment: { id: c.id, author_hash: c.author_hash, nick: c.nick || null, signature: c.signature || null,
-            avatar: c.avatar || null, faith: c.faith || null, body: c.body, created_at: c.created_at,
+            avatar: c.avatar || null, faith: cleanFaith(c.faith), body: c.body, created_at: c.created_at,
             media_key: c.media_key || null } },
         { v: 1, t: 'topic-stats', scopes: ['cat:' + catKey, 'board:index'], cat: catKey,
           topic_id: topicId, title: (t && t.title) || null, replies: (t && t.replies) || 0,

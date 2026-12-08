@@ -7,6 +7,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as Core from '../../app/core.ts';
+import * as FaithKit from '../../app/faith_kit.ts';
 
 test('rankFor/rankLine coerce their argument to an Int (n | 0)', () => {
   assert.equal(Core.rankFor(10), 'Apprentice');
@@ -28,10 +29,52 @@ test('verseParts coerces ch/v1/v2 and passes Nullable through', () => {
   assert.equal(Core.verseParts('nope', 1, 1), null, 'non-book -> null');
 });
 
-test('faithLabel erases Maybe to label | "" (empty for unknown)', () => {
-  assert.equal(Core.faithLabel('nicene'), 'Nicene');
+test('faith membrane: 9 traditions, legacy codes hidden, normalize/hydrate/profileView coerce safely', () => {
+  assert.equal(Core.faiths.length, 9);
+  assert.equal(FaithKit.faithSchema.length, 9);
+  assert.equal(FaithKit.faithNoteMax, 280);
+  assert.equal(Core.faithLabel('eastern-orthodox:antiochian'), 'Eastern Orthodox · Antiochian');
+  assert.equal(Core.faithLabel('nicene'), '');
+  assert.equal(Core.faithLabel('indo-european'), '');
   assert.equal(Core.faithLabel('bogus'), '', 'Nothing -> ""');
-  assert.equal(Core.faiths.length, 3);
+  assert.equal(Core.faithLabel(null as never), '', 'nullish -> ""');
+  assert.equal(Core.faithIsValidCode('catholic:rome:latin-trad'), true);
+  assert.equal(Core.faithIsValidCode('nicene'), false);
+
+  const norm = FaithKit.faithNormalize({
+    tradition: 'lutheran',
+    catholic: 'yes',
+    confessions: [{ code: 'concord', answer: 'yes' }, null, 'bad'],
+    bcp: '1662',
+    note: 42,
+  });
+  assert.deepEqual(norm, {
+    ok: true,
+    code: 'lutheran:ev-catholic',
+    detail: {
+      tradition: 'lutheran',
+      branch: '',
+      sub: '',
+      catholic: 'yes',
+      confessions: [{ code: 'concord', answer: 'yes' }],
+      bcp: '',
+      note: '42',
+    },
+    hasDetail: true,
+  });
+  assert.equal(FaithKit.faithNormalize(null).ok, false);
+
+  assert.equal(FaithKit.faithHydrate('anglican:anglo-catholic', null).catholic, 'yes');
+  assert.deepEqual(FaithKit.faithProfileView('catholic:old:pncc', undefined), {
+    headline: 'Old Catholic · Polish National Catholic Church',
+    subline: '',
+    note: '',
+  });
+  assert.deepEqual(FaithKit.faithProfileView('reformed', { tradition: 'reformed', catholic: 'no', confessions: [{ code: 'tfu', answer: 'yes' }] }), {
+    headline: 'Reformed',
+    subline: 'Reformed Catholic: No · Three Forms of Unity: Yes',
+    note: '',
+  });
 });
 
 test('profileLimits is the plain caps record', () => {

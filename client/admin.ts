@@ -31,6 +31,7 @@ export function installAdmin(B: Boot) {
   let wallMediaNode: (mediaKey: any, post: any) => any;
   let adminGate: (rerender: unknown) => any;
   let topicAdminCorner: (topic: unknown, curCat: unknown) => any;
+  let mountFaithPicker: (host: HTMLElement, init: { code?: string | null; detail?: unknown; allowClear?: boolean; legend?: string }, onChange: (sel: { code: string; detail: unknown }) => void) => void;
 
   /* Platform usage & limits: the Cloudflare free-tier health bars. A
      bundle-only Lit view (mc-usage in app/views/admin.ts) — admin pages
@@ -1269,7 +1270,7 @@ export function installAdmin(B: Boot) {
     loadHooks();
   }
 
-  function openAdminProfileForm(slot: HTMLElement, hash: string, prof: { nick?: string | null; bio?: string | null; signature?: string | null; handle?: string | null; links?: Record<string, string> | null }) {
+  function openAdminProfileForm(slot: HTMLElement, hash: string, prof: { nick?: string | null; bio?: string | null; signature?: string | null; handle?: string | null; links?: Record<string, string> | null; faith?: string | null; faith_detail?: unknown }) {
     slot.textContent = '';
     function field(label: any, value: any, max: any, tag?: any) {
       slot.appendChild(el('div', 'profile-label', label));
@@ -1284,6 +1285,14 @@ export function installAdmin(B: Boot) {
     var nick = field('Nickname', prof.nick, PLIM.nick);
     var bio = field('Bio', prof.bio, PLIM.bio, 'textarea');
     var sig = field('Signature', prof.signature, PLIM.sig, 'textarea');
+    var chosenFaith = String(prof.faith || '');
+    var chosenDetail: unknown = prof.faith_detail || null;
+    var faithHost = el('div');
+    slot.appendChild(faithHost);
+    mountFaithPicker(faithHost, { code: chosenFaith, detail: chosenDetail, allowClear: true, legend: 'Faith declaration (admin)' }, function (sel) {
+      chosenFaith = sel.code;
+      chosenDetail = sel.detail;
+    });
     var handle = field('Profile @handle', prof.handle, window.mcCore!.handleMax);
     handle.autocapitalize = 'none';
     handle.autocomplete = 'off';
@@ -1310,7 +1319,7 @@ export function installAdmin(B: Boot) {
       fetchRetry(API + '/profile/admin', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ key: state.key, hash: hash, nick: nick.value,
-          bio: bio.value, signature: sig.value, handle: handle.value,
+          bio: bio.value, signature: sig.value, faith: chosenFaith, faith_detail: chosenDetail, handle: handle.value,
           links: readLinks(), clear_avatar: avChk.checked }),
       }, [1000]).then(function (r) { return r.json(); }).then(function (d) {
         if (d.ok) { stampFresh(); location.reload(); return; }
@@ -1348,6 +1357,7 @@ export function installAdmin(B: Boot) {
     wallMediaNode = B.wallMediaNode;
     adminGate = B.adminGate;
     topicAdminCorner = B.topicAdminCorner;
+    mountFaithPicker = B.mountFaithPicker;
   }
   function run() {
   }
