@@ -705,9 +705,13 @@ export function installAdmin(B: Boot) {
            kernel (Domain.Merecat.switchOnFrom), the rule the worker applies:
            closed unless a literal '1' is stored. */
         wrap.appendChild(el('h3', null, 'merecat (the librarian)'));
-        var mcCb = checkRow(wrap, 'merecat is on',
-          window.mcCore!.merecatSwitchOnFrom(s.merecat_enabled));
+        var mcOn = window.mcCore!.merecatSwitchOnFrom(s.merecat_enabled);
+        var mcCb = checkRow(wrap, mcOn ? 'merecat is on' : 'merecat is off', mcOn);
         mcCb.className = 'admin-switch'; mcCb.setAttribute('role', 'switch');
+        mcCb.setAttribute('aria-label', 'Enable merecat');
+        mcCb.addEventListener('change', function () {
+          if (mcCb.nextSibling) mcCb.nextSibling.nodeValue = mcCb.checked ? ' merecat is on' : ' merecat is off';
+        });
         /* Drawn as a slider: the same checkbox underneath, so the save reads
            `.checked` like every other row. Its few rules ride this lazy admin
            chunk rather than style.css (every reader's download, at its ceiling);

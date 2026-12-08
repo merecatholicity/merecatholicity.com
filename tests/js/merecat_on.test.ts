@@ -97,6 +97,8 @@ test('the page asks /config before anything renders, and off is "No such page."'
 test('the admin slider writes the key the worker allows, read through the kernel', () => {
   const a = read('client', 'admin.ts');
   assert.ok(/merecatSwitchOnFrom\(s\.merecat_enabled\)/.test(a), 'the slider shows the stored value as the kernel reads it');
+  assert.ok(/mcOn \? 'merecat is on' : 'merecat is off'/.test(a), 'the slider label reflects whether merecat is currently on or off');
+  assert.ok(/mcCb\.checked \? ' merecat is on' : ' merecat is off'/.test(a), 'toggling the slider updates its live status text');
   assert.ok(/merecat_enabled: mcCb\.checked \? '1' : '0',/.test(a), 'and the save sends it');
   assert.ok(/mcCb\.setAttribute\('role', 'switch'\)/.test(a), 'a slider, announced as a switch');
 });
