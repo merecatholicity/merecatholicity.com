@@ -23,7 +23,10 @@ export function installAdmin(B: Boot) {
   let fmtDateTime: (epoch: any) => any;
   let go: (href: string, replace?: boolean) => any;
   let profileHref: (hash: any) => any;
+  let profileLimits: () => any;
+  let profileLinkFields: (host: HTMLElement, links: Record<string, string> | null | undefined, label: string) => () => Record<string, string>;
   let section: any;
+  let stampFresh: () => void;
   let state: any;
   let wallMediaNode: (mediaKey: any, post: any) => any;
   let adminGate: (rerender: unknown) => any;
@@ -1266,6 +1269,60 @@ export function installAdmin(B: Boot) {
     loadHooks();
   }
 
+  function openAdminProfileForm(slot: HTMLElement, hash: string, prof: { nick?: string | null; bio?: string | null; signature?: string | null; handle?: string | null; links?: Record<string, string> | null }) {
+    slot.textContent = '';
+    function field(label: any, value: any, max: any, tag?: any) {
+      slot.appendChild(el('div', 'profile-label', label));
+      var inp = el(tag || 'input', 'key-input');
+      if (!tag) inp.type = 'text';
+      inp.value = value || '';
+      inp.maxLength = max;
+      slot.appendChild(inp);
+      return inp;
+    }
+    var PLIM = profileLimits();
+    var nick = field('Nickname', prof.nick, PLIM.nick);
+    var bio = field('Bio', prof.bio, PLIM.bio, 'textarea');
+    var sig = field('Signature', prof.signature, PLIM.sig, 'textarea');
+    var handle = field('Profile @handle', prof.handle, window.mcCore!.handleMax);
+    handle.autocapitalize = 'none';
+    handle.autocomplete = 'off';
+    handle.spellcheck = false;
+    var readLinks = profileLinkFields(slot, prof.links, 'Links (website and socials — clear a field to remove it)');
+    var avRow = el('label', 'profile-label');
+    var avChk = el('input');
+    avChk.type = 'checkbox';
+    avRow.appendChild(avChk);
+    avRow.appendChild(document.createTextNode(' Remove their avatar'));
+    slot.appendChild(avRow);
+    var note = el('p', 'comments-status', '');
+    var save = el('button', 'btn btn-send', 'Save (admin)');
+    var cancel = el('a', 'identity-action', 'Cancel');
+    cancel.href = '#';
+    slot.appendChild(save);
+    slot.appendChild(document.createTextNode(' '));
+    slot.appendChild(cancel);
+    slot.appendChild(note);
+    cancel.addEventListener('click', function (ev: any) { ev.preventDefault(); location.reload(); });
+    save.addEventListener('click', function () {
+      save.disabled = true;
+      note.textContent = 'Saving…';
+      fetchRetry(API + '/profile/admin', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key: state.key, hash: hash, nick: nick.value,
+          bio: bio.value, signature: sig.value, handle: handle.value,
+          links: readLinks(), clear_avatar: avChk.checked }),
+      }, [1000]).then(function (r) { return r.json(); }).then(function (d) {
+        if (d.ok) { stampFresh(); location.reload(); return; }
+        save.disabled = false;
+        note.textContent = 'Could not save: ' + (d.error || 'try again.');
+      }).catch(function () {
+        save.disabled = false;
+        note.textContent = 'Network hiccup. Try again.';
+      });
+    });
+  }
+
   function bind() {
     API = B.API;
     annotateProfileMeta = B.annotateProfileMeta;
@@ -1283,7 +1340,10 @@ export function installAdmin(B: Boot) {
     fmtDateTime = B.fmtDateTime;
     go = B.go;
     profileHref = B.profileHref;
+    profileLimits = B.profileLimits;
+    profileLinkFields = B.profileLinkFields;
     section = B.section;
+    stampFresh = B.stampFresh;
     state = B.state;
     wallMediaNode = B.wallMediaNode;
     adminGate = B.adminGate;
@@ -1291,5 +1351,5 @@ export function installAdmin(B: Boot) {
   }
   function run() {
   }
-  return { bind, run, exports: { viewAdminHome, viewAdmins, viewAudit, viewDiscordHooks, viewIpBans, viewPlatformSettings, viewShadowbans, viewUsage, viewUsers } };
+  return { bind, run, exports: { openAdminProfileForm, viewAdminHome, viewAdmins, viewAudit, viewDiscordHooks, viewIpBans, viewPlatformSettings, viewShadowbans, viewUsage, viewUsers } };
 }

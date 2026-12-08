@@ -20,13 +20,14 @@ class McProfile extends LitElement {
   declare hash: string;
   declare profile: any;
   declare err: string;
-  declare _done: boolean;
+  declare _painted: string;
   constructor() {
     super();
     this.kit = null;
     this.hash = '';
     this.profile = null;
     this.err = '';
+    this._painted = '';
   }
   createRenderRoot() { return this; }
   connectedCallback() {
@@ -48,11 +49,15 @@ class McProfile extends LitElement {
       .catch(() => { this.err = 'load'; });
   }
   updated() {
-    if (!this.profile || this._done) return;
-    this._done = true;
+    if (!this.profile) return;
+    const snap = JSON.stringify(this.profile);
+    if (snap === this._painted) return;
+    const card = this.querySelector('.profile');
+    if (!card) return;
+    if (this._painted && (!card.querySelector('.profile-head') || card.querySelector('.profile-admin-edit input') || (document.activeElement && card.contains(document.activeElement)))) return;
+    this._painted = snap;
     const kit = this.kit;
     const editable = this.editable();
-    const card = this.querySelector('.profile');
     /* The Turnstile slot is rendered by the template, outside the card so it
        survives the read/edit toggle. It is only the focus net's marker: this
        view used to render a `.mc-ts-host` of its own inside <main> and call

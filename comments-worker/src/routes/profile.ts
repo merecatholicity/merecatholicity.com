@@ -62,7 +62,8 @@ type ProfileSaveBody = {
   faith?: unknown; handle?: unknown; links?: unknown;
 };
 type AdminEditBody = {
-  key?: unknown; hash?: unknown; nick?: unknown; bio?: unknown; signature?: unknown; clear_avatar?: unknown;
+  key?: unknown; hash?: unknown; nick?: unknown; bio?: unknown; signature?: unknown;
+  handle?: unknown; links?: unknown; clear_avatar?: unknown;
 };
 
 async function handleProfileGet(request: Request, env: Env, url: URL) {
@@ -236,7 +237,7 @@ async function handleProfileClear(request: Request, env: Env) {
   if (!key || !/^[0-9a-f]{64}$/.test(hash)) return json({ ok: false, error: 'Bad request.' }, 400);
   if (!(await isAdminHash(env, await sha256hex(key)))) return json({ ok: false, error: 'No.' }, 403);
   if (env.AVATARS) await env.AVATARS.delete('avatars/' + hash);
-  await env.DB.prepare('UPDATE profiles SET nick = NULL, bio = NULL, signature = NULL, avatar = NULL, updated_at = ?2 WHERE hash = ?1')
+  await env.DB.prepare('UPDATE profiles SET nick = NULL, bio = NULL, signature = NULL, avatar = NULL, handle = NULL, links = NULL, updated_at = ?2 WHERE hash = ?1')
     .bind(hash, Math.floor(Date.now() / 1000)).run();
   return json({ ok: true }, 200);
 }
@@ -323,11 +324,35 @@ async function handleProfileAdminEdit(request: Request, env: Env) {
   if (/merecat/i.test(String(nick.value || '').replace(/\s+/g, ''))) {
     return json({ ok: false, error: 'That name belongs to the librarian. Pick another.' }, 400);
   }
+  const handleProvided = Object.prototype.hasOwnProperty.call(data, 'handle');
+  let handleVal: string | null = null;
+  if (handleProvided) {
+    const raw = String(data.handle == null ? '' : data.handle).trim();
+    if (raw !== '') {
+      const v = Handle.validate(raw);
+      if (!v.ok) return json({ ok: false, error: handleErrorMessage(v.error) }, 400);
+      const taken = await env.DB.prepare('SELECT hash FROM profiles WHERE handle = ?1 AND hash != ?2').bind(v.handle, target).first();
+      if (taken) return json({ ok: false, error: 'That @handle is taken. Pick another.' }, 409);
+      handleVal = v.handle;
+    }
+  }
+  const linksProvided = Object.prototype.hasOwnProperty.call(data, 'links');
+  const linksVal = linksProvided ? normalizeLinks(data.links) : null;
   const now = Math.floor(Date.now() / 1000);
   const res = await env.DB.prepare(
     'UPDATE profiles SET nick = ?2, bio = ?3, signature = ?4, updated_at = ?5 WHERE hash = ?1'
   ).bind(target, nick.value, bio.value, signature.value, now).run();
   if (!res.meta || !res.meta.changes) return json({ ok: false, error: 'No such member.' }, 404);
+  if (handleProvided) {
+    try {
+      await env.DB.prepare('UPDATE profiles SET handle = ?2 WHERE hash = ?1').bind(target, handleVal).run();
+    } catch {
+      return json({ ok: false, error: 'That @handle is taken. Pick another.' }, 409);
+    }
+  }
+  if (linksProvided) {
+    await env.DB.prepare('UPDATE profiles SET links = ?2 WHERE hash = ?1').bind(target, linksVal).run();
+  }
   if (data.clear_avatar) {
     if (env.AVATARS) await env.AVATARS.delete('avatars/' + target);
     await env.DB.prepare('UPDATE profiles SET avatar = NULL WHERE hash = ?1').bind(target).run();

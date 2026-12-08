@@ -1004,6 +1004,46 @@ export function installProfile(B: Boot) {
     annotateProfileMeta(p.hash, card);
   }
 
+  /* Offsite links: your website + socials. Each accepts a full URL or a bare
+     handle; the live hint shows the resulting link, and the server keeps only
+     safe http(s) / normalized-handle URLs (Domain.Links). Shared by the
+     member's own profile editor and the admin profile editor. */
+  function profileLinkFields(host: HTMLElement, links: Record<string, string> | null | undefined, label: string): () => Record<string, string> {
+    host.appendChild(el('label', 'profile-label', label));
+    var linkInputs: Record<string, any> = {};
+    SOCIAL_ORDER.forEach(function (plat: any) {
+      var row = el('div', 'profile-link-row');
+      var lab = el('span', 'profile-link-plat');
+      lab.appendChild(mcSocialIcon(plat));
+      lab.appendChild(document.createTextNode(' ' + (SOCIAL_LABEL[plat] || plat)));
+      row.appendChild(lab);
+      var inp = el('input', 'key-input');
+      inp.type = 'text'; inp.autocapitalize = 'none'; inp.autocomplete = 'off'; inp.spellcheck = false;
+      inp.placeholder = plat === 'website' ? 'https://your-site.com' : 'your handle, or a full URL';
+      inp.value = (links && links[plat]) || '';
+      row.appendChild(inp);
+      var lhint = el('p', 'profile-empty');
+      row.appendChild(lhint);
+      function updLink() {
+        var raw = inp.value.trim();
+        lhint.style.color = '';
+        if (!raw) { lhint.textContent = ''; return; }
+        if (window.mcCore && window.mcCore.linkNormalize) {
+          var n = window.mcCore.linkNormalize(plat, raw);
+          if (n.ok && n.url) { lhint.textContent = '→ ' + n.url; }
+          else { lhint.textContent = 'Use a handle or an https:// link.'; lhint.style.color = '#a3324a'; }
+        }
+      }
+      inp.addEventListener('input', updLink);
+      updLink();
+      linkInputs[plat] = inp;
+      host.appendChild(row);
+    });
+    return function () {
+      return { website: linkInputs.website.value, x: linkInputs.x.value, facebook: linkInputs.facebook.value, instagram: linkInputs.instagram.value, tiktok: linkInputs.tiktok.value };
+    };
+  }
+
   /* The edit form. Every save is re-screened by the server; a flagged save is
      refused with its reason and the fields survive so nothing is retyped. */
   function editProfile(card: any, p: any) {
@@ -1082,39 +1122,7 @@ export function installProfile(B: Boot) {
     handleIn.addEventListener('input', updateHandleHint);
     updateHandleHint();
 
-    /* Offsite links: your website + socials. Each accepts a full URL or a bare
-       handle; the live hint shows the resulting link, and the server keeps only
-       safe http(s) / normalized-handle URLs (Domain.Links). */
-    card.appendChild(el('label', 'profile-label', 'Links (optional) — your website and socials'));
-    var linkInputs: Record<string, any> = {};
-    SOCIAL_ORDER.forEach(function (plat: any) {
-      var row = el('div', 'profile-link-row');
-      var lab = el('span', 'profile-link-plat');
-      lab.appendChild(mcSocialIcon(plat));
-      lab.appendChild(document.createTextNode(' ' + (SOCIAL_LABEL[plat] || plat)));
-      row.appendChild(lab);
-      var inp = el('input', 'key-input');
-      inp.type = 'text'; inp.autocapitalize = 'none'; inp.autocomplete = 'off'; inp.spellcheck = false;
-      inp.placeholder = plat === 'website' ? 'https://your-site.com' : 'your handle, or a full URL';
-      inp.value = (p.links && p.links[plat]) || '';
-      row.appendChild(inp);
-      var lhint = el('p', 'profile-empty');
-      row.appendChild(lhint);
-      function updLink() {
-        var raw = inp.value.trim();
-        lhint.style.color = '';
-        if (!raw) { lhint.textContent = ''; return; }
-        if (window.mcCore && window.mcCore.linkNormalize) {
-          var n = window.mcCore.linkNormalize(plat, raw);
-          if (n.ok && n.url) { lhint.textContent = '→ ' + n.url; }
-          else { lhint.textContent = 'Use a handle or an https:// link.'; lhint.style.color = '#a3324a'; }
-        }
-      }
-      inp.addEventListener('input', updLink);
-      updLink();
-      linkInputs[plat] = inp;
-      card.appendChild(row);
-    });
+    var readLinks = profileLinkFields(card, p.links, 'Links (optional) — your website and socials');
 
     /* Avatar. Two ways to set one: upload your own JPEG, or pick a ready-made
        from the gallery. Both end in the same canvas step that hands the server
@@ -1277,7 +1285,7 @@ export function installProfile(B: Boot) {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ key: state.key, nick: nickIn.value, bio: bioIn.value, signature: sigIn.value, faith: chosenFaith, handle: handleIn.value,
-            links: { website: linkInputs.website.value, x: linkInputs.x.value, facebook: linkInputs.facebook.value, instagram: linkInputs.instagram.value, tiktok: linkInputs.tiktok.value }, token: token }),
+            links: readLinks(), token: token }),
         }, [1500], function () { note.textContent = 'Network hiccup, retrying...'; })
           .then(function (r) { return r.json(); });
       })
@@ -1461,5 +1469,5 @@ export function installProfile(B: Boot) {
        identity line too; the classic's own writes already do. */
     document.addEventListener('mc-badge', function (ev: any) { if (ev && ev.detail && ev.detail.from === 'shell') renderIdentity(); }, { signal: bootSig });
   }
-  return { bind, run, exports: { BLOCK_CONFIRM, MUTED_STORE, NOTIF_CACHE, annotateProfileMeta, authSig, blockedOut, faithLabel, getFaith, getMuted, identityAction, isBlocked, isMember, isMuted, keyFromFragment, keyNudge, loadMyProfile, loginWithKey, mintIdentity, myAvatar, myNick, notifCacheSet, notifUnreadCheck, onLiveNotif, profileHref, profileLimits, renderIdentity, renderProfile, rotateKey, setBlock, syncMutedUp, toggleMute, viewNotifications, viewProfile, viewProfileByHandle } };
+  return { bind, run, exports: { BLOCK_CONFIRM, MUTED_STORE, NOTIF_CACHE, annotateProfileMeta, authSig, blockedOut, faithLabel, getFaith, getMuted, identityAction, isBlocked, isMember, isMuted, keyFromFragment, keyNudge, loadMyProfile, loginWithKey, mintIdentity, myAvatar, myNick, notifCacheSet, notifUnreadCheck, onLiveNotif, profileHref, profileLimits, profileLinkFields, renderIdentity, renderProfile, rotateKey, setBlock, syncMutedUp, toggleMute, viewNotifications, viewProfile, viewProfileByHandle } };
 }
