@@ -26,7 +26,9 @@ class McTopic extends LitElement {
   declare newLastPage: number;
   declare _onLive?: (ev: any) => void;
   declare _onResync?: () => void;
-  declare _mounted?: boolean;
+  declare _painted: string;
+  declare _watchMounted: boolean;
+  declare _formMounted: boolean;
   constructor() {
     super();
     this.kit = null;
@@ -35,6 +37,9 @@ class McTopic extends LitElement {
     this.err = '';
     this.newAway = 0;      // replies pushed live that live on a later page
     this.newLastPage = 0;  // the page to jump to for them
+    this._painted = '';
+    this._watchMounted = false;
+    this._formMounted = false;
   }
   createRenderRoot() { return this; }
   connectedCallback() {
@@ -50,7 +55,10 @@ class McTopic extends LitElement {
        placeholder that is replaced a moment later. The fetch below still runs
        and patches in whatever changed. */
     const seedT = peekJson(kit.API + '/board/topic?id=' + id + extra + freshParam('&'), freshOpts());
-    if (seedT && seedT.ok) this.d = seedT;
+    if (seedT && seedT.ok) {
+      this.d = seedT;
+      if (seedT.topic && seedT.topic.title) document.title = seedT.topic.title + ' | Community';
+    }
     cachedJson(kit.API + '/board/topic?id=' + id + extra + freshParam('&'), freshOpts(), 30000)
       .then((d: any) => {
         if (d && !d.ok && kit.state.key) {
@@ -70,7 +78,7 @@ class McTopic extends LitElement {
            re-write on every page turn). */
         if (kit.state.key) kit.markThreadRead(d.topic.id);
       })
-      .catch((e: any) => { this.err = e.message || 'failed'; });
+      .catch((e: any) => { if (!this.d) this.err = e.message || 'failed'; });
 
     /* Live: watch this thread and merge pushed replies in place (Facebook-style).
        Optional — if the shell/socket is absent the view behaves exactly as before. */
@@ -102,6 +110,8 @@ class McTopic extends LitElement {
       const replyPage = Core.replyPage(d.total, d.per);
       if (replyPage === d.page) {
         /* it belongs on the page in front of the reader — drop it in live */
+        d.replies = (d.replies || []).concat([c]);
+        this._painted = JSON.stringify([d.page, d.topic, d.replies]);
         const list = this.querySelector('.comments-list');
         if (list) {
           const node = kit.commentNode(c, false, { topicId: this.topicId });
@@ -147,6 +157,7 @@ class McTopic extends LitElement {
     const kit = this.kit;
     const d = this.d;
     if (!kit || !d || d.topic.locked) return;
+    if (window.mcStore) window.mcStore.invalidate(kit.API + '/board/topic?id=' + this.topicId);
     fetchRetry(kit.API + '/board/topic?id=' + this.topicId + '&p=' + d.page + freshParam('&'),
       freshOpts(), [1000]).then((r: Response) => r.json()).then((fresh: any) => {
       if (!fresh || !fresh.ok || fresh.page !== d.page) return;
@@ -158,31 +169,47 @@ class McTopic extends LitElement {
         }
       });
       d.total = fresh.total;
+      d.replies = fresh.replies;
+      this._painted = JSON.stringify([d.page, d.topic, d.replies]);
       this.requestUpdate();   // pages may have grown while we were away
     }).catch(() => {});
   }
   updated() {
-    if (!this.d || this._mounted) return;
+    if (!this.d) return;
     /* A Lit update can still be queued when the shell swaps <main> out from
        under this element — soft navigation is instant now, so the race is
        real rather than theoretical. A detached component has no parent to
        mount its composer into (that read threw here), and its work is
        obsolete anyway: the reader is already looking at the next view. */
     if (!this.isConnected || !this.parentElement) return;
-    this._mounted = true;
     const kit = this.kit;
     const d = this.d;
     const id = this.topicId;
-    /* the comment list: topic head on page 1, then replies — through the one
-       shared renderer, so every post-behavior contract holds */
-    const list = this.querySelector('.comments-list') as HTMLElement;
-    if (d.page === 1) list.appendChild(kit.commentNode(d.topic, false, { topicId: id }));
-    d.replies.forEach((c: any) => list.appendChild(kit.commentNode(c, false, { topicId: id })));
-    /* the viewer's own reactions ride a keyed read after the cached payload */
-    if (kit.reactLoadMine) kit.reactLoadMine('post', (d.page === 1 ? [d.topic.id] : []).concat(d.replies.map((c: any) => c.id)));
+    const section = this.parentElement;
+    /* the comment list: topic head on page 1, then replies — rebuilt whenever
+       [page, topic, replies] changes (e.g. fresh cachedJson replacing stale
+       peekJson), unless the reader is editing or focusing inside the list */
+    const list = this.querySelector('.comments-list') as HTMLElement | null;
+    const snap = JSON.stringify([d.page, d.topic, d.replies]);
+    if (list && snap !== this._painted) {
+      const busy = !!this._painted && !!(list.querySelector('.comment-editor')
+        || (document.activeElement && list.contains(document.activeElement)));
+      if (!busy) {
+        this._painted = snap;
+        list.textContent = '';
+        if (d.page === 1) list.appendChild(kit.commentNode(d.topic, false, { topicId: id }));
+        (d.replies || []).forEach((c: any) => list.appendChild(kit.commentNode(c, false, { topicId: id })));
+        /* the viewer's own reactions ride a keyed read after the cached payload */
+        if (kit.reactLoadMine) kit.reactLoadMine('post', (d.page === 1 ? [d.topic.id] : []).concat((d.replies || []).map((c: any) => c.id)));
+        if (!document.activeElement || document.activeElement === document.body) this.scrollToHash();
+        kit.annotateMeta('board:' + d.cat);
+      }
+    }
     /* the watch toggle (kit machinery) + the save-for-later toggle */
     const watchSlot = this.querySelector('.mc-watch-slot');
-    if (watchSlot && kit.state.key) {
+    if (watchSlot && kit.state.key && (!this._watchMounted || !watchSlot.firstChild)) {
+      this._watchMounted = true;
+      watchSlot.textContent = '';
       watchSlot.appendChild(kit.watchToggle(d.topic.id));
       if (kit.bookmarkToggle) {
         watchSlot.appendChild(document.createTextNode(' · '));
@@ -204,29 +231,42 @@ class McTopic extends LitElement {
     /* Locked closes the thread to everyone; read-only closes it to non-admins
        only (admins fall through to the composer, as on the classic path). */
     if (d.topic.locked || (d.topic.readonly && !kit.isAdmin())) {
-      this.scrollToHash();
-      kit.annotateMeta('board:' + d.cat);
+      if (this._formMounted) {
+        const oldForm = section.querySelector('.comment-form');
+        if (oldForm) oldForm.remove();
+        this._formMounted = false;
+      }
       return;
     }
+    if (this._formMounted && section.querySelector('.comment-form')) return;
+    this._formMounted = true;
     /* the reply composer (Wave C machinery) mounts into `section` via the kit,
        exactly as the board-cat view mounts its new-topic form */
-    const section = this.parentElement;
     kit.buildBoardForm(false, 'Reply');
     kit.boardButtons('Reply', () => {
-      const ta = section.querySelector('.comment-form .comment-text') as any;
+      const curSection = this.parentElement || section;
+      const ta = curSection.querySelector('.comment-form .comment-text') as any;
       const body = ta.value.replace(/\s+$/, '');
-      const status = section.querySelector('.form-status') as HTMLElement;
+      const status = curSection.querySelector('.form-status') as HTMLElement;
       if (!body.trim()) { if (ta.mcPreview) ta.mcPreview.off(); ta.focus(); return; }
       kit.boardPost({ topic: id, body }, (d2: any) => {
         ta.value = '';
         if (ta.mcDraftDone) ta.mcDraftDone();
         if (ta.mcPreview) ta.mcPreview.off();
         if (d2.status === 'pending') { status.textContent = 'Held for review. It will appear once approved.'; return; }
-        const replyPage = Core.replyPage(d.total + 1, d.per);
-        if (replyPage === d.page) {
+        const liveD = this.d || d;
+        const curList = (this.querySelector('.comments-list') as HTMLElement | null) || list;
+        const replyPage = Core.replyPage(liveD.total + 1, liveD.per);
+        if (replyPage === liveD.page && curList) {
           /* dedup: the live broadcast of our own reply may have already added it */
-          let node: any = list.querySelector('#comment-' + d2.comment.id);
-          if (!node) { d.total += 1; node = kit.commentNode(d2.comment, false, { topicId: id }); list.appendChild(node); }
+          let node: any = curList.querySelector('#comment-' + d2.comment.id);
+          if (!node) {
+            liveD.total += 1;
+            liveD.replies = (liveD.replies || []).concat([d2.comment]);
+            this._painted = JSON.stringify([liveD.page, liveD.topic, liveD.replies]);
+            node = kit.commentNode(d2.comment, false, { topicId: id });
+            curList.appendChild(node);
+          }
           status.textContent = 'Posted.';
           node.scrollIntoView();
         } else {
@@ -237,8 +277,6 @@ class McTopic extends LitElement {
     kit.armBoardForm();
     kit.attachMentions(section.querySelector('.comment-form .comment-text'));
     kit.attachDraft(section.querySelector('.comment-form .comment-text'), 'reply:' + id);
-    this.scrollToHash();
-    kit.annotateMeta('board:' + d.cat);
   }
   scrollToHash() {
     if (!/^#comment-\d+$/.test(location.hash)) return;

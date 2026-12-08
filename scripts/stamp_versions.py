@@ -50,19 +50,18 @@ NAV_ASSETS = ['app.js', 'chrome.js', 'deeplink.js']
 # Stamped into every HTML page (docs/ + partials/). The key is optional in the
 # match so a generator's bare reference is adopted rather than fought.
 PAGE_ASSETS = ['comments.js', 'bible-reader.js', 'index.js', 'flash.js',
-               'contact.js', 'away.js', 'style.css', 'nav.js']
+               'contact.js', 'away.js', 'style.css', 'support.css', 'nav.js']
 
 # Never written in markup: fetched or injected at runtime by the client, which
 # reads their keys from window.mcAssets (the MC_ASSETS map in nav.js). Keeping
 # them OUT of client/comments.ts is what breaks the circularity — a key in the
 # bundle's source would change the bundle, which would change its own key.
-# comments.js is BOTH: the eight app pages carry it in a <script src=> the
-# page-asset pass stamps, and an article page carries no tag at all since
-# 2026-09-18 — the shell injects it by window.mcAsset('comments.js') only for
-# a path whose comments section the admin has actually opened, so its key must
-# also ride MC_ASSETS.
+# comments.js and support.css are BOTH: pages carry them in markup the
+# page-asset pass stamps, and runtime surfaces (article comments via
+# commentsClientIfOpen, Community home's affiliate door via board_door.ts) read
+# their keys through window.mcAsset(...).
 RUNTIME_ASSETS = ['qr.min.js', 'tweetnacl.min.js', 'lamejs.min.js', 'comments.js',
-                  'turnstile.html', 'kjv.json', 'dr.json',
+                  'support.css', 'turnstile.html', 'kjv.json', 'dr.json',
                   'emoji/emoji-data.json', 'avatars/presets/index.json']
 
 

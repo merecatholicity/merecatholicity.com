@@ -241,6 +241,7 @@ import type { Boot } from './boot';
   function stale() { return epoch !== MC_EPOCH; }
   mcDown = function () {
     MC_EPOCH++;
+    window.mcKit = undefined;
     try { bootCtl.abort(); } catch (e) { /* already */ }
     liveStreams.forEach(function (c) { try { c.abort(); } catch (e) { /* already */ } });
     liveStreams.length = 0;
@@ -517,20 +518,35 @@ import type { Boot } from './boot';
     });
   }
 
+  function jsonPost(body: unknown): RequestInit {
+    return { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
+  }
   function getKey() {
     try { return localStorage.getItem(STORAGE) || ''; } catch (e) { return ''; }
   }
   function setKey(key: any) {
-    if (window.mcStore) window.mcStore.invalidate();
+    dropKeyCaches();
     try { localStorage.setItem(STORAGE, key); } catch (e) {}
     setMyId('');            // the public id belongs to the OLD key: never carry it over
-    try { localStorage.removeItem('mc-admin'); } catch (e) {}   // and so does its admin answer
     state.adminHint = false;
   }
+  function dropKeyCaches() {
+    if (window.mcStore) { if (window.mcStore.forget) window.mcStore.forget(); else window.mcStore.invalidate(); }
+    try {
+      localStorage.removeItem('mc-admin');
+      ['mc-dm-unread', 'mc-notif-unread', 'mc-muted', 'mc-dm-verified', 'mc-key-nudged', 'mc-key-boots']
+        .forEach((k) => localStorage.removeItem(k));
+    } catch {}
+    mcPrefsFor = mcPubkeyFor = null;
+    window.mcPrefs = undefined;
+    while (mcDmBlobs.length) { try { URL.revokeObjectURL(mcDmBlobs.pop()!.url); } catch {} }
+  }
   function clearKey() {
-    try { localStorage.removeItem(STORAGE); } catch (e) {}
-    try { localStorage.removeItem('mc-admin'); } catch (e) {}
+    dropKeyCaches();
+    try { [STORAGE, 'mc-my-id', 'mc-faith-v2', 'mc-faith-d2'].forEach((k) => localStorage.removeItem(k)); } catch {}
     setMyId('');
+    state.adminHint = false;
+    state.myAdmin = false;
   }
   /* What this device last heard from the server about this key's admin status
      (loadMyProfile writes the flag, setKey and clearKey drop it): the pre-load
@@ -1143,146 +1159,81 @@ import type { Boot } from './boot';
     var now = Date.now();
     if (_readMarks[topicId] && now - _readMarks[topicId] < 60000) return;
     _readMarks[topicId] = now;
-    fetch(API + '/board/read', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ key: state.key, topic: topicId }),
-    }).then(function (r) { return r.json(); }).then(function (rd) {
-      if (rd && rd.ok && typeof rd.notif_unread === 'number') notifCacheSet(rd.notif_unread);
-    }).catch(function () {});
+    fetch(API + '/board/read', jsonPost({ key: state.key, topic: topicId })).then((r) => r.json()).then((rd) => {
+      if (rd && rd.ok) {
+        if (typeof rd.notif_unread === 'number') notifCacheSet(rd.notif_unread);
+        if (window.mcStore) { window.mcStore.invalidate(API + '/board/read'); window.mcStore.invalidate(API + '/board/unread'); }
+      }
+    }).catch(() => {});
   }
   /* Authenticate the live socket for this member so DM/notif pushes arrive. */
   function enableMemberLive() {
-    /* Bring last visit's pages back into the store the moment the identity is
-       known — before any view renders, so a revisit paints real content in its
-       first frame instead of a placeholder. Keyed by identity, and idempotent,
-       so every road that lands here (boot, sign-in, key import) is covered and
-       only the first one does work. */
-    try { if (state.myHash && window.mcStore && window.mcStore.hydrate) window.mcStore.hydrate(state.myHash); } catch (e) { /* no bundle: memory only */ }
+    try { if (state.myHash && window.mcStore && window.mcStore.hydrate) window.mcStore.hydrate(state.myHash); } catch {}
     ensureMyPubkey();   // publish this identity's DM public key once it is live
     if (isMember() && window.mcLive && window.mcLive.member) {
-      /* The hub authenticates and shards on sha256hex(key) and admits a
-         `user:` scope ONLY when it equals that (worker pure.ts). Handing it
-         the public id subscribes the socket to a scope nothing publishes to,
-         and every private frame — a DM, a bell, a call — is dropped in
-         silence. Routing is the one job the account hash still has. */
-      myRoute().then(function (h) {
+      myRoute().then((h) => {
         if (h && isMember() && window.mcLive && window.mcLive.member) window.mcLive.member.enable(state.key, h);
       });
     }
     loadPrefs();
   }
-  /* The member's private settings-gear prefs (read-receipts mode + per-type
-     notification switches). Loaded once so the DM view can honour receipts
-     reciprocally; the gear reads/writes them too. */
   function loadPrefs(): Promise<void> {
     if (!state.key) return Promise.resolve();
-    /* Already fetched for this identity on this page: reuse the answer rather
-       than paying a round trip on every navigation. window.mcPrefs outlives the
-       boot, so this boot's state is seeded from it directly. */
     if (mcPrefsFor === state.key && window.mcPrefs) {
       state.prefs = window.mcPrefs;
-      /* mcBoot re-runs on every soft navigation, so this road is taken far
-         more often than the fetch below. It must re-assert the public id: the
-         boot that took it set state.myHash from the cache, but a reader whose
-         cache was empty (or cleared) would otherwise navigate the whole
-         session as a stranger to their own rows. */
       if (window.mcPrefs && typeof window.mcPrefs.me === 'string') setMyId(window.mcPrefs.me);
       return Promise.resolve();
     }
     mcPrefsFor = state.key;
     var prefsForKey = state.key;
-    return fetch(API + '/prefs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: state.key }) })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        /* A refusal must not be remembered as done, or the reader would go the
-           whole page without their prefs and never retry. */
+    return fetch(API + '/prefs', jsonPost({ key: state.key }))
+      .then((r) => r.json())
+      .then((d) => {
         if (!d || !d.ok) { if (mcPrefsFor === prefsForKey) mcPrefsFor = null; return; }
         state.prefs = d.prefs; window.mcPrefs = d.prefs;
-        /* The server's word on this identity's OWN public id (the P0 chain
-           L3): state.myHash becomes the pubid every served id is compared
-           against. Absent (an old worker) or equal (the valve, no pepper)
-           it leaves the sha256hex(key) value in place, so nothing shifts
-           until the flip is live. */
         if (d.prefs && typeof d.prefs.me === 'string') setMyId(d.prefs.me);
-        /* The same answer carries whether this identity is spared the
-           challenge, so the composer's focus usually finds it already
-           settled instead of paying its own round trip. */
         if (d.turnstile && prefsForKey === state.key) tsSparedIs(!!d.turnstile.spared);
-        /* Merge the server's mute list with this device's (union), and push
-           the union back up when this device knew someone the server did not,
-           so every device converges on the same list. */
         try {
           var server = Array.isArray(d.prefs && d.prefs.muted) ? d.prefs.muted : [];
-          var local = getMuted();
-          var union = local.slice();
-          server.forEach(function (h: any) {
+          var local = getMuted(), union = local.slice();
+          server.forEach((h: any) => {
             if (/^[0-9a-f]{64}$/.test(String(h)) && union.indexOf(h) === -1) union.push(h);
           });
           if (union.length !== local.length) localStorage.setItem(MUTED_STORE, JSON.stringify(union));
           if (union.length !== server.length) syncMutedUp();
-        } catch (e) { /* storage blocked */ }
+        } catch {}
       })
-      .catch(function () { if (mcPrefsFor === prefsForKey) mcPrefsFor = null; });
+      .catch(() => { if (mcPrefsFor === prefsForKey) mcPrefsFor = null; });
   }
 
-  /* merecat's master switch (Domain.Merecat; the worker's /config
-     `merecat.enabled`), off the same cached /config read as socialCfg() — no
-     extra request. The answer is MIRRORED into localStorage `mc-merecat` ('1'
-     while on, absent while off — app/merecat_on.ts reads it, and client/ reaches
-     the shell by window.* or storage, never by import) for the surfaces that
-     decide before any fetch: the tab, the @ picker, the reader's chip.
-     `mc-merecat-change` lets the bars redraw without a reload. Unreachable reads
-     as the mirror's last word, and a worker that predates the switch reads as
-     OFF — the switch ships closed. */
   function merecatRead(): boolean {
-    try { return localStorage.getItem('mc-merecat') === '1'; } catch (e) { return false; }
+    try { return localStorage.getItem('mc-merecat') === '1'; } catch { return false; }
   }
   function merecatCfg(): Promise<boolean> {
     return cachedJson(API + '/config', undefined, 300000)
-      .then(function (d: { ok?: boolean; merecat?: { enabled?: boolean } } | null) {
-        var on = !!(d && d.ok && d.merecat && d.merecat.enabled === true);
-        var was = merecatRead();
-        try { if (on) localStorage.setItem('mc-merecat', '1'); else localStorage.removeItem('mc-merecat'); } catch (e) { /* blocked: the worker still refuses */ }
-        if (was !== on) document.dispatchEvent(new CustomEvent('mc-merecat-change', { detail: { on: on } }));
+      .then((d: { ok?: boolean; merecat?: { enabled?: boolean } } | null) => {
+        var on = !!(d && d.ok && d.merecat && d.merecat.enabled === true), was = merecatRead();
+        try { if (on) localStorage.setItem('mc-merecat', '1'); else localStorage.removeItem('mc-merecat'); } catch {}
+        if (was !== on) document.dispatchEvent(new CustomEvent('mc-merecat-change', { detail: { on } }));
         return on;
       })
-      .catch(function () { return merecatRead(); });
+      .catch(() => merecatRead());
   }
 
-  /* Which of the site's own writings have a comments section open, and whether
-     journal articles do — the worker's word, off the same cached /config read
-     as socialCfg() (no extra request). Null when unreachable, or when the
-     worker predates the switches: unknown reads as closed. */
   function commentsCfg(): Promise<{ pages: string[]; journal: boolean } | null> {
     return cachedJson(API + '/config', undefined, 300000)
-      .then(function (d: any) {
-        if (!d || !d.ok || !d.comments) return null;
-        return { pages: Array.isArray(d.comments.pages) ? d.comments.pages : [], journal: d.comments.journal === true };
-      })
-      .catch(function () { return null; });
+      .then((d: any) => d && d.ok && d.comments
+        ? { pages: Array.isArray(d.comments.pages) ? d.comments.pages : [], journal: d.comments.journal === true }
+        : null)
+      .catch(() => null);
   }
 
-  /* ================= 1v1 voice calls =================
-     The ENGINE lives in the shell bundle now (app/call.ts, 2026-08-03) so a
-     receiver rings on ANY page — not just the ones this client boots on, and
-     not subject to this boot's teardown cycle. This file keeps only the 📞
-     buttons, which delegate to window.mcCall.place(), and the /config gate
-     that decides whether to render them. */
-  /* Is a challenge worth mounting for the reader at this keyboard? The global
-     switch is only half the question — it says whether ESTABLISHED identities
-     are spared, never whether this one is (2026-09-17: the client read the
-     switch alone, so it mounted a widget for nobody, while the server spared
-     anyone holding a profiles row — which one keyed read leaves behind). The
-     keyed answer, `/prefs`'s `turnstile.spared`, is the whole rule as the
-     server will apply it to the next write. A reader with no identity is
-     nobody the server can have watched pass a challenge, so they mount one. */
   function tsSkipCfg(): Promise<boolean> {
     if (!state.key) return Promise.resolve(false);
-    return fetch(API + '/prefs', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ key: state.key }) })
-      .then(function (r) { return r.json(); })
-      .then(function (d: any) { return !!(d && d.ok && d.turnstile && d.turnstile.spared); })
-      .catch(function () { return false; });   // unknown: mount one, as before
+    return fetch(API + '/prefs', jsonPost({ key: state.key }))
+      .then((r) => r.json())
+      .then((d: any) => !!(d && d.ok && d.turnstile && d.turnstile.spared))
+      .catch(() => false);
   }
 
   /* ---- The Community ---- */
@@ -1914,7 +1865,7 @@ import type { Boot } from './boot';
     searchSnippet: searchSnippet, attachAuthorPicker: attachAuthorPicker,
     /* member read views (Wave C-reads) */
     dmScore: dmScore,
-    notifClear: function () { try { localStorage.removeItem(NOTIF_CACHE); } catch (e) {} notifUnreadCheck(); },
+    notifClear: function () { notifCacheSet(0); },
     /* profile + inbox read views (Wave C-reads 2) */
     el: el,
     renderProfile: renderProfile, adminProfileEditor: adminProfileEditor,
@@ -1926,7 +1877,7 @@ import type { Boot } from './boot';
     onProfile: function (cb: any) { B.profileWaiters.push(cb); },
     /* re-render the current view in place (mute and friends must not force a
        full page reload inside the SPA) */
-    reroute: function () { if (BOARD) routeSafe(); else location.reload(); },
+    reroute: function () { if (BOARD) routeSafe(); else if (state.started && section.querySelector('.comments-list')) load(); },
     bookmarkToggle: bookmarkToggle,
     /* an app-sheet replacement for window.prompt (suppressed in some in-app
        browsers): resolves the entered string, or null on cancel */

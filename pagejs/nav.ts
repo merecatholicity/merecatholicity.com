@@ -659,6 +659,9 @@ window.mcAsset = function (name: string) {
   sw.addEventListener('message', function (ev) {
     var d = ev.data || {};
     if (!d) return;
+    if (d.t === 'mc-page-updated' || d.t === 'mc-sw-updated') {
+      try { document.dispatchEvent(new CustomEvent('mc-sw-cache-bust', { detail: d })); } catch (e) { /* fine */ }
+    }
     if (d.t === 'mc-page-updated' && d.path === location.pathname) healReload('page:' + d.path);
     else if (d.t === 'mc-sw-updated' && bornControlled) healReload('sw');
   });
@@ -672,10 +675,10 @@ window.mcAsset = function (name: string) {
      deferred; priming is an optimization and nothing depends on it. */
   window.setTimeout(function () {
     try {
-      var urls = ['nav.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+      var urls = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
       document.querySelectorAll('script[src], link[rel="stylesheet"][href]').forEach(function (el) {
         var u = el.getAttribute('src') || el.getAttribute('href') || '';
-        if (/(^|\/)(app\.js|chrome\.js|deeplink\.js|style\.css)([?#]|$)/.test(u)) urls.push(u);
+        if (/(^|\/)(nav\.js|app\.js|chrome\.js|deeplink\.js|style\.css)([?#]|$)/.test(u)) urls.push(u);
       });
       sw.ready.then(function (reg) {
         if (reg && reg.active) reg.active.postMessage({ t: 'mc-prime', urls: urls });

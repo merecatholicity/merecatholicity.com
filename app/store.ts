@@ -13,7 +13,7 @@
    the audit gate (a slice that INCREASES requests fails). */
 
 const entries = new Map();     // key -> { at, ttl, json }
-const inflight = new Map();    // key -> Promise
+const inflight = new Map<string, { p: Promise<unknown>; bypass: boolean }>();
 export const metrics = { hits: 0, misses: 0, dedup: 0 };
 
 function now() { return Date.now(); }
@@ -43,24 +43,14 @@ let diskTimer = 0;
    store is imported directly by unit tests (no window, no localStorage) and it
    also has to survive a half-loaded bundle in a browser. Both cases fall back
    to memory-only behaviour, which is exactly what this store did before. */
-function core(): any {
-  return (typeof window === 'undefined') ? null : (window as any).mcCore;
-}
-function haveDisk() {
-  try { return typeof localStorage !== 'undefined' && !!localStorage; } catch (e) { return false; }
-}
-function persistable(key: string) {
-  /* No kernel means no persistence: refusing to write is always safe, guessing
-     at the rule is not — and the rule here is the DM privacy line. */
-  const c = core();
-  return !!(c && c.cachePersistable && c.cachePersistable(key));
-}
-function classify(age: number, ttl: number) {
-  const c = core();
-  if (!c || !c.cacheClassify) return age < ttl ? 'fresh' : 'expired';
-  return c.cacheClassify(age, ttl);
-}
-function diskSlot() { return diskKey ? DISK_PREFIX + diskKey : ''; }
+const core = (): any => typeof window < 'u' ? (window as any).mcCore : null;
+const haveDisk = () => { try { return !!localStorage; } catch { return false; } };
+/* No kernel means no persistence: refusing to write is always safe, guessing
+   at the rule is not — and the rule here is the DM privacy line. */
+const persistable = (key: string) => !!core()?.cachePersistable?.(key);
+const classify = (age: number, ttl: number) => core()?.cacheClassify?.(age, ttl) || (age < ttl ? 'fresh' : 'expired');
+const diskSlot = () => diskKey ? DISK_PREFIX + diskKey : '';
+const stopTimer = () => { if (diskTimer) { clearTimeout(diskTimer); diskTimer = 0; } };
 
 /* Called once the identity hash is known. Loads what was stored for THIS
    identity, dropping anything the current schema cannot read or that has aged
@@ -72,61 +62,85 @@ export function hydrate(identity: string) {
   diskKey = id;
   try {
     const raw = localStorage.getItem(diskSlot());
-    if (!raw) return;
-    const blob = JSON.parse(raw);
-    if (!blob || blob.v !== (core() && core().cacheSchema)) { localStorage.removeItem(diskSlot()); return; }
-    const t = now();
-    for (const k of Object.keys(blob.e || {})) {
-      const e = blob.e[k];
-      if (!e || classify(t - e.at, e.ttl) === 'expired') continue;
-      /* Only fill gaps: anything this tab already fetched is newer than disk. */
-      if (!entries.has(k)) entries.set(k, e);
+    if (raw) {
+      const blob = JSON.parse(raw);
+      if (blob?.v !== core()?.cacheSchema) localStorage.removeItem(diskSlot());
+      else {
+        const t = now();
+        for (const k of Object.keys(blob.e || {})) {
+          const e = blob.e[k];
+          /* Only fill gaps: anything this tab already fetched is newer than disk. */
+          if (e && classify(t - e.at, e.ttl) !== 'expired' && !entries.has(k)) entries.set(k, e);
+        }
+      }
     }
-  } catch (e) { /* unreadable or blocked: the store simply starts empty */ }
+  } catch { /* unreadable or blocked: the store simply starts empty */ }
+  if (entries.size) markDirty();
 }
 
 /* Everything a reader keeps is thrown away together. Called on logout, so the
-   next person on the device inherits nothing. */
+   next person on the device inherits nothing — including an unhydrated tab
+   where diskKey has not been bound yet. */
 export function forget() {
-  try { if (diskSlot() && haveDisk()) localStorage.removeItem(diskSlot()); } catch (e) { /* blocked */ }
+  stopTimer();
+  diskDirty = false;
+  try {
+    if (haveDisk()) {
+      if (diskSlot()) localStorage.removeItem(diskSlot());
+      if (typeof localStorage.key === 'function') {
+        const ks: string[] = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k?.startsWith(DISK_PREFIX)) ks.push(k);
+        }
+        ks.forEach((k) => localStorage.removeItem(k));
+      }
+    }
+  } catch { /* blocked */ }
   entries.clear();
+  inflight.clear();
   diskKey = '';
 }
 
 function flushDisk() {
-  diskTimer = 0;
-  if (!diskDirty || !diskSlot() || !haveDisk()) return;
+  stopTimer();
+  const slot = diskSlot();
+  if (!diskDirty || !slot || !haveDisk()) return;
   diskDirty = false;
   try {
-    const c = core();
-    const out: Record<string, unknown> = {};
+    const c = core(), out: Record<string, unknown> = {}, cap = c?.cacheMaxBytes || 524288;
     let bytes = 0;
     /* Newest first, so a cap that bites drops the least useful entries rather
        than whichever the Map happened to yield last. */
-    const rows = Array.from(entries.entries())
-      .filter(([k]) => persistable(k as string))
-      .sort((a: any, b: any) => b[1].at - a[1].at);
-    const cap = (c && c.cacheMaxBytes) || 524288;
+    const rows = [...entries].filter(([k]) => persistable(k)).sort((a: any, b: any) => b[1].at - a[1].at);
     for (const [k, e] of rows as any) {
-      const line = JSON.stringify(e).length + (k as string).length + 8;
+      const line = JSON.stringify(e).length + k.length + 8;
       if (bytes + line > cap) break;
       bytes += line;
-      out[k as string] = e;
+      out[k] = e;
     }
-    localStorage.setItem(diskSlot(), JSON.stringify({ v: c && c.cacheSchema, e: out }));
-  } catch (e) {
+    localStorage.setItem(slot, JSON.stringify({ v: c?.cacheSchema, e: out }));
+  } catch {
     /* Quota, private mode, a serialisation cycle: persistence is an
        optimisation and must never break a working page. */
-    try { localStorage.removeItem(diskSlot()); } catch (e2) { /* nothing more to try */ }
+    try { localStorage.removeItem(slot); } catch {}
   }
 }
 function markDirty() {
   if (!diskSlot()) return;
   diskDirty = true;
-  if (diskTimer) return;
-  /* Debounced: a page that fires six reads writes once. */
-  diskTimer = (setTimeout as any)(flushDisk, 1200);
+  if (!diskTimer) {
+    /* Debounced: a page that fires six reads writes once. */
+    const t = (setTimeout as any)(flushDisk, 1200);
+    (t as { unref?: () => void })?.unref?.();
+    diskTimer = t;
+  }
 }
+
+if (typeof window < 'u') window.addEventListener?.('pagehide', flushDisk);
+if (typeof document < 'u') document.addEventListener?.('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') flushDisk();
+});
 
 /* The missing primitive: a SYNCHRONOUS look, so a view can render real content
    in its first frame instead of painting a placeholder and replacing it one
@@ -142,16 +156,12 @@ export function peek(key: string): { json: any; stale: boolean } | null {
 
 /* The key a given read would use — the same derivation fetchJson does, exposed
    so a view can peek before it asks. One source, so the two can never drift. */
-export function keyFor(url: string, init?: RequestInit) {
-  return url + '|' + (((init && init.body) || '') as string);
-}
+export const keyFor = (url: string, init?: RequestInit) => url + '|' + ((init?.body || '') as string);
 
 export function invalidate(prefix?: string) {
-  if (prefix == null) entries.clear();
-  else {
-    for (const k of Array.from(entries.keys())) {
-      if (k.indexOf(prefix) === 0) entries.delete(k);
-    }
+  for (const m of [entries, inflight]) {
+    if (prefix == null) m.clear();
+    else for (const k of [...m.keys()]) if (k.startsWith(prefix)) m.delete(k);
   }
   /* Rewrite the disk copy from what survived, or a key just invalidated by a
      write would walk back in on the next load — the exact bug persistence
@@ -173,25 +183,22 @@ export function invalidate(prefix?: string) {
    into a briefly-late render. Bounded (each re-ask draws the bucket too);
    past the ladder the refusal reaches the view as before. */
 const THROTTLE_WAITS = [1600, 3500];
-function throttled(json: { ok?: boolean; error?: unknown } | null | undefined) {
-  return !!(json && json.ok === false && /too many|slow down/i.test(String(json.error || '')));
-}
+const throttled = (json: { ok?: boolean; error?: unknown } | null | undefined) =>
+  !!(json && json.ok === false && /too many|slow down/i.test(String(json.error || '')));
 export function fetchJson(
   fetcher: (url: string, init?: RequestInit) => Promise<Response> | Response,
   url: string,
   init?: RequestInit,
   opts?: { ttl?: number; key?: string; bypass?: boolean },
 ) {
-  opts = opts || {};
-  const ttl = opts.ttl == null ? 45000 : opts.ttl;
-  const key = opts.key || (url + '|' + (((init && init.body) || '') as string));
+  const o = opts || {}, ttl = o.ttl ?? 45000, bypass = !!o.bypass, key = o.key || keyFor(url, init);
   const hit = entries.get(key);
-  if (!opts.bypass && hit && now() - hit.at < hit.ttl) {
+  if (!bypass && hit && now() - hit.at < hit.ttl) {
     metrics.hits++;
     return Promise.resolve(hit.json);
   }
   const flying = inflight.get(key);
-  if (flying) { metrics.dedup++; return flying; }
+  if (flying && (!bypass || flying.bypass)) { metrics.dedup++; return flying.p; }
   metrics.misses++;
   /* An answer that breaks a list the wire promises (Domain.Wire) never gets
      here: the shell's fetch wrapper (app/wirecheck.ts) makes its json()
@@ -199,23 +206,17 @@ export function fetchJson(
   const ask = (attempt: number): Promise<any> =>
     Promise.resolve(fetcher(url, init))
       .then((r) => r.json())
-      .then((json) => {
-        if (throttled(json) && attempt < THROTTLE_WAITS.length) {
-          return new Promise((res) => setTimeout(res, THROTTLE_WAITS[attempt]))
-            .then(() => ask(attempt + 1));
-        }
-        return json;
-      });
-  const p = ask(0)
-    .then((json) => {
-      inflight.delete(key);
-      if (json && json.ok !== false) {
-        entries.set(key, { at: now(), ttl, json });
-        if (persistable(key)) markDirty();
-      }
-      return json;
-    })
-    .catch((err) => { inflight.delete(key); throw err; });
-  inflight.set(key, p);
+      .then((json) => throttled(json) && attempt < THROTTLE_WAITS.length
+        ? new Promise((res) => setTimeout(res, THROTTLE_WAITS[attempt])).then(() => ask(attempt + 1))
+        : json);
+  const drop = () => inflight.get(key)?.p === p ? (inflight.delete(key), 1) : 0;
+  const p = ask(0).then((json) => {
+    if (drop() && json && json.ok !== false) {
+      entries.set(key, { at: now(), ttl, json });
+      if (persistable(key)) markDirty();
+    }
+    return json;
+  }, (err) => { drop(); throw err; });
+  inflight.set(key, { p, bypass });
   return p;
 }

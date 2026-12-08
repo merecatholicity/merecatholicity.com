@@ -94,8 +94,7 @@ declare global {
 /* The API store rides the shell (window bridge until the interiors port):
    in-memory TTL + in-flight dedup for the views' reads, invalidated by
    writes and identity changes. See app/store.js. */
-window.mcStore = { fetchJson: store.fetchJson, invalidate: store.invalidate, metrics: store.metrics,
-  peek: store.peek, keyFor: store.keyFor, hydrate: store.hydrate, forget: store.forget };
+window.mcStore = { ...store };
 
 /* The PureScript domain kernel — the app/core.js barrel over the compiled
    purescript/output/. docs/comments.js (the classic client) reads it
@@ -105,6 +104,10 @@ window.mcStore = { fetchJson: store.fetchJson, invalidate: store.invalidate, met
 window.mcCore = core;
 /* every /api answer's lists are checked before a view reads them (Domain.Wire) */
 installWireCheck(window);
+try {
+  var earlyId = (localStorage.getItem('mc-comment-key') && localStorage.getItem('mc-my-id')) || '';
+  if (/^[0-9a-f]{64}$/.test(earlyId)) store.hydrate(earlyId);
+} catch {}
 
 /* The read transport (app/transport.js): fetchRetry, the fresh-bypass pair and
    the two store-backed reads. It rides the shell for the classic client, which
@@ -119,7 +122,10 @@ window.mcTransport = transport;
    used to wait for window.mcKit to appear is gone (P1, 2026-09-17). The getter
    reads the classic boot's state until P1's identity slice moves it. */
 window.mcApi = api as unknown as NonNullable<typeof window.mcApi>;
-api.configure({ key: function () { var k = window.mcKit; return (k && k.state && k.state.key) || ''; } });
+api.configure({ key: () => {
+  if (window.mcKit?.state) return window.mcKit.state.key || '';
+  try { return localStorage.getItem('mc-comment-key') || ''; } catch { return ''; }
+} });
 
 /* A thin top progress bar while a page is on its way. Light DOM so
    style.css and the theme own it. */
@@ -308,11 +314,70 @@ customElements.define('mc-audio-dock', McAudioDock);
     '.mc-dock-x{font:inherit;cursor:pointer;border:0;background:none;color:var(--faint,#8a7f6a);font-size:1.1rem;flex:none}';
   document.head.appendChild(style);
 
+  /* ---- the per-page boot registry ---- */
+  var REG: Record<string, { boot: string; down?: string }> = {
+    'comments.js': { boot: 'mcCommentsBoot', down: 'mcCommentsTeardown' },
+    'bible-reader.js': { boot: 'mcBibleBoot', down: 'mcBibleTeardown' },
+    'contact.js': { boot: 'mcContactBoot' },
+    'index.js': { boot: 'mcIndexBoot' },
+    'flash.js': { boot: 'mcFlashBoot' },
+  };
+  const baseName = (src: string | null) => (src || '').split('?')[0].split('/').pop()!;
+  var loadedScripts: Record<string, boolean> = {};
+  document.querySelectorAll('script[src]').forEach((s) => {
+    loadedScripts[baseName(s.getAttribute('src'))] = true;
+  });
+  const loadScript = (src: string) => new Promise<boolean>((resolve) => {
+    var s = document.createElement('script');
+    s.src = src; s.defer = true;
+    s.onload = () => resolve(true);
+    s.onerror = () => resolve(false);
+    document.head.appendChild(s);
+  });
+  /* Boot the client for a LOCALLY built platform page or an article comments
+     mount whose script is already loaded in this tab. */
+  function bootLoaded() {
+    var reg = REG['comments.js'];
+    if (!loadedScripts['comments.js'] || !reg) return false;
+    var fn = (window as any)[reg.boot];
+    if (typeof fn !== 'function') return false;
+    try { fn(); } catch {}
+    return true;
+  }
+  /* ---- the article pages' comments client, fetched only if there is one ---- */
+  function pagePath() {
+    var p = location.pathname;
+    if (p.slice(-1) === '/') p += 'index.html';
+    if (p.slice(-5) !== '.html') p += '.html';
+    return p;
+  }
+  var commentsAsked: Record<string, boolean> = {};
+  function commentsClientIfOpen() {
+    if (!document.querySelector('section[data-comments]')) return;   // no mount: nothing to open
+    if (loadedScripts['comments.js']) { bootLoaded(); return; }      // already fetched: boot into this mount
+    var path = pagePath();
+    if (commentsAsked[path] && !transport.freshOpts()) return;       // one ask per path unless freshly written
+    commentsAsked[path] = true;
+    type Cfg = { ok?: boolean; comments?: { pages?: unknown } };
+    transport.cachedJson('/api/comments/config', undefined, 300000).then((d: Cfg) => {
+      var pages: string[] = Array.isArray(d?.comments?.pages) ? d.comments!.pages : [];
+      if (!d?.ok || pages.indexOf(path) === -1 || loadedScripts['comments.js']) return;
+      loadedScripts['comments.js'] = true;
+      loadScript(window.mcAsset ? window.mcAsset('comments.js') : 'comments.js').then((ok) => {
+        if (!ok) { delete loadedScripts['comments.js']; delete commentsAsked[path]; }
+      });
+    }).catch(() => { delete commentsAsked[path]; });
+  }
+
   if (latchOff) {
     window.__mcShellReady = true;
     document.dispatchEvent(new CustomEvent('mc-shell-ready'));
+    commentsClientIfOpen();
     return;
   }
+  const dropCache = () => cache.clear();
+  document.addEventListener('mc-refresh', dropCache);
+  document.addEventListener('mc-sw-cache-bust', dropCache);
   var progress = document.createElement('mc-progress') as McProgress;
   progress.setAttribute('data-mc-app', '');
   document.body.appendChild(progress);
@@ -382,7 +447,7 @@ customElements.define('mc-audio-dock', McAudioDock);
   /* PWA: the installable face. The worker caches only the small shell
      assets; documents and the API always ride the network. */
   if ('serviceWorker' in navigator) {
-    try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) { /* no sw */ }
+    try { navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () {}); } catch (e) { /* no sw */ }
   }
   /* Keep a member's push subscription on the worker's current VAPID key, once
      per document, after first paint (app/push.ts). Here and not in boots():
@@ -418,136 +483,45 @@ customElements.define('mc-audio-dock', McAudioDock);
     document.dispatchEvent(new CustomEvent('mc-install-available'));
   });
 
-  /* ---- the per-page boot registry ---- */
-  var REG: Record<string, { boot: string; down?: string }> = {
-    'comments.js': { boot: 'mcCommentsBoot', down: 'mcCommentsTeardown' },
-    'bible-reader.js': { boot: 'mcBibleBoot', down: 'mcBibleTeardown' },
-    'contact.js': { boot: 'mcContactBoot' },
-    'index.js': { boot: 'mcIndexBoot' },
-    'flash.js': { boot: 'mcFlashBoot' },
-  };
-  function baseName(src: string | null): string {
-    return (src || '').split('?')[0].split('/').pop()!;
-  }
-  var loadedScripts: Record<string, boolean> = {};
-  Array.prototype.forEach.call(document.querySelectorAll('script[src]'), function (s) {
-    loadedScripts[baseName(s.getAttribute('src'))] = true;
-  });
-
   function teardownPage() {
-    Object.keys(REG).forEach(function (name) {
+    Object.keys(REG).forEach((name) => {
       var down = REG[name].down;
       if (down && loadedScripts[name] && typeof (window as any)[down] === 'function') {
-        try { (window as any)[down](); } catch (e) { /* half-torn is torn */ }
+        try { (window as any)[down](); } catch {}
       }
     });
   }
   function pageScripts(doc: Document) {
     var out: Array<{ name: string; src: string }> = [];
-    Array.prototype.forEach.call(doc.querySelectorAll('body script[src]'), function (s) {
+    doc.querySelectorAll('body script[src]').forEach((s) => {
       var name = baseName(s.getAttribute('src'));
-      if (name === 'nav.js' || name === 'app.js') return;
-      out.push({ name: name, src: s.getAttribute('src') });
+      if (name !== 'nav.js' && name !== 'app.js') out.push({ name, src: s.getAttribute('src')! });
     });
     return out;
   }
-  function loadScript(src: string) {
-    return new Promise(function (resolve) {
-      var s = document.createElement('script');
-      s.src = src;
-      s.defer = true;
-      s.onload = function () { resolve(true); };
-      s.onerror = function () { resolve(false); };
-      document.head.appendChild(s);
-    });
-  }
-  function bootPage(doc: Document) {
-    var jobs = pageScripts(doc).map(function (want) {
+  const vOf = (s: string | null | undefined) => (/[?&]v=([^&#"']+)/.exec(s || '') || [])[1] || '';
+  const scriptStamp = (root: ParentNode, name: string) => vOf(root.querySelector('script[src*="' + name + '"]')?.getAttribute('src'));
+  function bootPage(doc: Document, url?: URL) {
+    const cross = () => { if (url) location.href = url.href; return Promise.reject(new Error('cross-deploy')); };
+    var da = scriptStamp(doc, 'app.js'), ca = scriptStamp(document, 'app.js') || window.mcAssets?.['app.js'] || '';
+    if (da && ca && da !== ca) return cross();
+    var dn = scriptStamp(doc, 'nav.js'), cn = scriptStamp(document, 'nav.js'), navMoved = !!(dn && cn && dn !== cn);
+    return Promise.all(pageScripts(doc).map((want) => {
       if (!loadedScripts[want.name]) {
+        var wv = vOf(want.src), av = window.mcAssets?.[want.name] || '';
+        if (navMoved || (wv && av && wv !== av)) return cross();
         loadedScripts[want.name] = true;
-        /* A fresh script self-boots on load. A failed load must NOT be
-           remembered as loaded — that once left every later visit to the page
-           with a silent, empty section until a hard refresh. Retry once after a
-           breath; still failing, clear the flag so the next navigation tries
-           again from scratch. */
-        return loadScript(want.src).then(function (ok) {
-          if (ok) return true;
-          return new Promise(function (r) { setTimeout(r, 500); }).then(function () {
-            return loadScript(want.src);
-          }).then(function (ok2) {
-            if (!ok2) delete loadedScripts[want.name];
-            return ok2;
-          });
-        });
+        return loadScript(want.src).then((ok) => ok || navSleep(500).then(() => loadScript(want.src)).then((ok2) => {
+          if (!ok2) delete loadedScripts[want.name];
+          return ok2;
+        }));
       }
       var reg = REG[want.name];
       if (reg && typeof (window as any)[reg.boot] === 'function') {
-        try { (window as any)[reg.boot](); } catch (e) { /* boot failed; page still readable */ }
+        try { (window as any)[reg.boot](); } catch {}
       }
-      return Promise.resolve(true);
-    });
-    return Promise.all(jobs);
-  }
-
-  /* ---- the article pages' comments client, fetched only if there is one ----
-
-     A comments section on one of the site's own writings is ADMIN-SWITCHED and
-     ships CLOSED (Domain.Comments; the polarity is deliberate — only a listed
-     path opens anything). Its client is docs/comments.js, 227 KB, and until
-     2026-09-18 every such page carried an eager <script> for it: the reader of
-     `credo.html` downloaded the whole forum, DM and composer client, whereupon
-     comments.js read /config, found its path unlisted, and rendered nothing.
-     Measured on the day: `comments.pages` was EMPTY — seven content pages were
-     paying it in full for nothing at all.
-
-     So the page carries the mount and no script (scripts/content.py,
-     partials/book-tail.html), and the decision moves here, ahead of the
-     download. The config read is the same one comments.js used to make — same
-     URL, same 5-minute TTL, deduped and cached by app/store.ts — so this costs
-     no extra request, it just asks BEFORE paying rather than after.
-
-     Runs on the first paint and on every soft navigation (boots()); the eight
-     hand-written app pages are unaffected — they carry their own eager tag, so
-     `loadedScripts` already has it and this returns at once. */
-  function pagePath() {
-    var p = location.pathname;
-    if (p.slice(-1) === '/') p += 'index.html';
-    if (p.slice(-5) !== '.html') p += '.html';
-    return p;
-  }
-  var commentsAsked: Record<string, boolean> = {};
-  function commentsClientIfOpen() {
-    if (loadedScripts['comments.js']) return;                  // an app page, or already fetched
-    if (!document.querySelector('section[data-comments]')) return;   // no mount: nothing to open
-    var path = pagePath();
-    if (commentsAsked[path]) return;                           // one ask per path per session
-    commentsAsked[path] = true;
-    type Cfg = { ok?: boolean; comments?: { pages?: unknown } };
-    transport.cachedJson('/api/comments/config', undefined, 300000).then(function (d: Cfg) {
-      var listed = d && d.ok && d.comments ? d.comments.pages : null;
-      var pages: string[] = Array.isArray(listed) ? listed : [];
-      if (pages.indexOf(path) === -1) return;                  // closed: the reader pays nothing
-      if (loadedScripts['comments.js']) return;                // a hop got there first
-      loadedScripts['comments.js'] = true;
-      loadScript(window.mcAsset ? window.mcAsset('comments.js') : 'comments.js').then(function (ok) {
-        if (!ok) { delete loadedScripts['comments.js']; delete commentsAsked[path]; }
-      });
-    }).catch(function () { delete commentsAsked[path]; });     // unreachable reads as closed, and may be asked again
-  }
-
-  /* Boot the client for a LOCALLY built platform page. Every platform document
-     carries the same one script (comments.js), and on any platform hop it is
-     already loaded — so there is nothing to fetch, only a boot to call, and it
-     can happen in the click event itself. Returns false when the script has
-     never been loaded in this session (a first hop from Home, say), which is
-     the one case that still needs the real document to find the script tag. */
-  function bootLoaded() {
-    var reg = REG['comments.js'];
-    if (!loadedScripts['comments.js'] || !reg) return false;
-    var fn = (window as any)[reg.boot];
-    if (typeof fn !== 'function') return false;
-    try { fn(); } catch (e) { /* boot failed; the reconcile below still runs */ }
-    return true;
+      return true;
+    }));
   }
 
   function navScript(doc: Document) {
@@ -764,28 +738,26 @@ customElements.define('mc-audio-dock', McAudioDock);
 
   var NAV_WAITS = [400, 1200];
   var NAV_TIMEOUT = 9000;
-  function navSleep(ms: number) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  const navSleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
   function fetchDoc(path: string, outer: AbortSignal | null): Promise<string> {
     function attempt(i: number): Promise<string> {
-      if (outer && outer.aborted) return Promise.reject(new Error('superseded'));
-      var ctrl: AbortController | null = null;
-      var timer = 0;
-      var onOuter: (() => void) | null = null;
+      if (outer?.aborted) return Promise.reject(new Error('superseded'));
+      var ctrl: AbortController | null = null, timer = 0, onOuter: (() => void) | null = null;
       var init: RequestInit = {};
       if (typeof AbortController === 'function') {
         ctrl = new AbortController();
         init.signal = ctrl.signal;
-        timer = window.setTimeout(function () { if (ctrl) ctrl.abort(); }, NAV_TIMEOUT);
+        timer = window.setTimeout(() => ctrl?.abort(), NAV_TIMEOUT);
         if (outer) {
-          onOuter = function () { if (ctrl) ctrl.abort(); };
+          onOuter = () => ctrl?.abort();
           outer.addEventListener('abort', onOuter);
         }
       }
-      var cleanup = function () {
+      var cleanup = () => {
         if (timer) { clearTimeout(timer); timer = 0; }
         if (outer && onOuter) { outer.removeEventListener('abort', onOuter); onOuter = null; }
       };
-      return fetch(path, init).then(function (res) {
+      return fetch(path, init).then((res) => {
         if (!res.ok) {
           var httpErr = new Error('status ' + res.status) as Error & { retryable?: boolean };
           httpErr.retryable = res.status === 429 || res.status >= 500;
@@ -797,18 +769,12 @@ customElements.define('mc-audio-dock', McAudioDock);
           big.terminal = true;
           throw big;
         }
-        /* the timer stays armed through the body read so a stalled body is a
-           timeout too, not a forever-hang */
-        return res.text().then(function (t) { cleanup(); return t; });
-      }).catch(function (err: Error & { retryable?: boolean; terminal?: boolean }) {
+        return res.text().then((t) => (cleanup(), t));
+      }).catch((err: Error & { retryable?: boolean; terminal?: boolean }) => {
         cleanup();
-        if (err && err.terminal) throw err;                    // oversize: ordinary road now
-        if (outer && outer.aborted) throw err;                 // superseded: stop cold
-        var httpish = err && /^status /.test(err.message || '');
-        var retryable = httpish ? !!err.retryable : true;      // network/timeout always retries
-        if (retryable && i < NAV_WAITS.length) {
-          return navSleep(NAV_WAITS[i]).then(function () { return attempt(i + 1); });
-        }
+        if (err?.terminal || outer?.aborted) throw err;
+        var retryable = err && /^status /.test(err.message || '') ? !!err.retryable : true;
+        if (retryable && i < NAV_WAITS.length) return navSleep(NAV_WAITS[i]).then(() => attempt(i + 1));
         throw err;
       });
     }
@@ -901,9 +867,11 @@ customElements.define('mc-audio-dock', McAudioDock);
       if (instant) {
         /* Reconcile only. The client is already live in the local <main>;
            re-swapping it would destroy a booted view (and any data it has
-           already painted) for no gain. The served title is the authority. */
+           already painted) for no gain. The served title only fills in when
+           the view itself has not already chosen a more specific one. */
         disarmDocSkeleton();
-        if (doc.title) document.title = doc.title;
+        var meta = platformPage(url.pathname);
+        if (doc.title && (!meta || document.title === meta.title)) document.title = doc.title;
         progress.active = false;
         disarmNavload();
         return;
@@ -916,7 +884,7 @@ customElements.define('mc-audio-dock', McAudioDock);
       lastPath = location.pathname;
       lastSearch = location.search;
       if (!url.hash) window.scrollTo(0, 0);
-      return bootPage(doc).then(function () {
+      return bootPage(doc, url).then(function () {
         if (seq !== navSeq) return;             // superseded mid-boot: the newer nav repaints
         boots();
         progress.active = false;
@@ -932,6 +900,7 @@ customElements.define('mc-audio-dock', McAudioDock);
          our template wrote it. Only a genuine navigation failure takes the
          ordinary road. */
       if (instant) return;
+      cache.delete(key);
       /* A full page load, and until now an anonymous one: the crumb ring showed
          only 'pagehide' with no cause. Name it. */
       try { if (window.mcCrumb) window.mcCrumb('shell: soft-nav failed -> hard load ' + url.pathname); } catch (e) { /* ignore */ }
@@ -998,4 +967,5 @@ customElements.define('mc-audio-dock', McAudioDock);
      win the load-order race deterministically instead of by luck. */
   window.__mcShellReady = true;
   document.dispatchEvent(new CustomEvent('mc-shell-ready'));
+  commentsClientIfOpen();
 })();

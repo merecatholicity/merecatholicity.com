@@ -35,7 +35,7 @@
 declare const self: ServiceWorkerGlobalScope;
 var VERSION = 'mc-shell-v5';
 var SHELL: Record<string, number> = {
-  'app.js': 1, 'nav.js': 1, 'deeplink.js': 1, 'style.css': 1,
+  'app.js': 1, 'chrome.js': 1, 'nav.js': 1, 'deeplink.js': 1, 'style.css': 1,
   'manifest.webmanifest': 1, 'icon-192.png': 1, 'icon-512.png': 1,
 };
 /* The app's own screens: the tab destinations' static skeletons, cached by
@@ -254,13 +254,13 @@ self.addEventListener('fetch', function (e) {
     var name = url.pathname.split('/').pop()!;
     if (!SHELL[name]) return;
     if (!known || !known.has(url.href)) return;         // not ours: fully native
-    /* nav.js and style.css are UNVERSIONED and decide which ?v= keys the
-       session runs: when cached they go network-first (2.5s race, cache as
+    /* An UNVERSIONED nav.js or style.css decides which ?v= keys the session
+       runs: when cached without ?v= they go network-first (2.5s race, cache as
        the fallback). ?v=-versioned assets are immutable by law: cache-first,
        no revalidation. The unversioned rest (manifest, icons) serve from
        cache with a background refresh. */
-    var networkFirst = name === 'nav.js' || name === 'style.css';
     var versioned = /(^|[?&])v=\d/.test(url.search);
+    var networkFirst = (name === 'nav.js' || name === 'style.css') && !versioned;
     e.respondWith(
       caches.open(VERSION).then(function (cache) {
         return cache.match(e.request).then(function (hit) {

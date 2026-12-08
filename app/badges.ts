@@ -74,9 +74,14 @@ export function installBadges() {
         .then((r) => r.json())
         .then((d: any) => { if (d && d.ok && typeof d.unread === 'number') cacheSet(name, d.unread); })
         .catch(() => { /* the next frame or the next page settles it */ });
-    }, 300);
+    }, wait);
   }
-  function stale(name: string) { const c = cacheGet(name); return !c || Date.now() - c.at > TTL; }
+  function stale(name: string) {
+    const c = cacheGet(name);
+    if (!c) return true;
+    const age = Date.now() - (Number(c.at) || 0);
+    return window.mcCore && window.mcCore.cacheBadgeShows ? !window.mcCore.cacheBadgeShows(age) : age >= TTL;
+  }
   /* A count the chrome may not paint (older than its TTL — Domain.Cache.badgeShows,
      the one rule both halves read) is asked for AT ONCE on a fresh open: the
      bar carries no badge until it lands, so the wait is what the reader sees.

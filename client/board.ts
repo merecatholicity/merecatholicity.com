@@ -219,7 +219,7 @@ export function installBoard(B: Boot) {
         .then(function (r) { return r.json(); })
         .then(function (d) {
           if (!d.ok) throw new Error(d.error || 'Could not save the edit.');
-          try { localStorage.setItem('mc-posted-at', String(Date.now())); } catch (e) {}
+          stampFresh();
           c.body = newBody;
           c.edited_at = d.edited_at;
           if (ta.mcDraftDone) ta.mcDraftDone();
@@ -310,7 +310,7 @@ trace('submit: page comment');
       if (!d.ok) throw new Error(d.error || 'Something went wrong. Please try again.');
       var list = section.querySelector('.comments-list') as HTMLElement;
       list.appendChild(commentNode(d.comment, d.status === 'pending', { page: pageHref() }));
-      try { localStorage.setItem('mc-posted-at', String(Date.now())); } catch (e) {}
+      stampFresh();
       textarea.value = '';
       if (textarea.mcDraftDone) textarea.mcDraftDone();
       if (textarea.mcPreview) textarea.mcPreview.off();
@@ -560,7 +560,7 @@ trace('submit: board post');
     wrap.appendChild(skeleton());
     var kit: JournalKit | null = null;
     Promise.all([
-      fetchRetry(API + '/journal?p=' + pageNum, {}, [1000, 3000]).then(function (r) { return r.json(); }),
+      fetchRetry(API + '/journal?p=' + pageNum + freshParam('&'), freshOpts(), [1000, 3000]).then(function (r) { return r.json(); }),
       /* the teaser's kernel (Domain.Journal) is a chunk of its own, fetched with the list */
       import('../app/journal_kit.ts').then(function (k) { kit = k; }),
     ])
@@ -586,7 +586,7 @@ trace('submit: board post');
     section.appendChild(wrap);
     wrap.appendChild(skeleton('short'));
     if (!Number.isInteger(id) || id < 1) { wrap.textContent = ''; wrap.appendChild(el('p', 'comments-status', 'That entry could not be found.')); return; }
-    fetchRetry(API + '/journal?id=' + id, {}, [1000, 3000])
+    fetchRetry(API + '/journal?id=' + id + freshParam('&'), freshOpts(), [1000, 3000])
       .then(function (r) { return r.json(); })
       .then(function (d) {
         wrap.textContent = '';
@@ -921,7 +921,7 @@ trace('submit: board post');
     var box = el('div', 'board-topics');
     box.appendChild(el('p', 'comments-status', 'Loading…'));
     section.appendChild(box);
-    cachedJson(API + '/recent?p=' + p, undefined, 45000).then(function (d: any) {
+    cachedJson(API + '/recent?p=' + p + freshParam('&'), undefined, 45000).then(function (d: any) {
       if (!d || !d.ok) throw new Error((d && d.error) || 'failed');
       box.textContent = '';
       if (!d.items.length) { box.appendChild(el('p', 'comments-status', 'Nothing here yet.')); return; }

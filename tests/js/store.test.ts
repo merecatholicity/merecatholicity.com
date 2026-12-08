@@ -130,10 +130,10 @@ function stubEnv() {
     mcCore: {
       /* The real rules come from Domain.Cache; this mirrors them narrowly so a
          drift in the kernel shows up in cache.test.ts, not here. */
-      cachePersistable: (k: string) => !/\/dm\/|\/merecat\/|\/admin|\/meta|\/rdns/.test(k),
+      cachePersistable: (k: string) => k.endsWith('|') && !/\/dm\/|\/merecat\/|\/admin|\/meta|\/rdns/.test(k),
       cacheClassify: (age: number, ttl: number) => (age < ttl ? 'fresh' : age < 86400000 ? 'stale' : 'expired'),
       cacheMaxBytes: 524288,
-      cacheSchema: 1,
+      cacheSchema: 3,
     },
   } as unknown as Window & typeof globalThis;
   return store;
@@ -216,4 +216,61 @@ test('hydrate: last visit comes back, and a foreign identity does not', async ()
   hydrate('dave');
   assert.equal(peek(keyFor('/api/comments/board')), null,
     "dave must not see carol's pages");
+});
+
+test('keyed POST reads never write raw identity keys to disk', async () => {
+  invalidate();
+  const disk = stubEnv();
+  hydrate('erin');
+  await fetchJson(mkFetcher({ ok: true, total: 2 }).fn, '/api/comments/board/unread',
+    { method: 'POST', body: JSON.stringify({ key: 'RAW_SECRET_KEY' }) }, { ttl: 10000 });
+  await fetchJson(mkFetcher({ ok: true, v: 'board' }).fn, '/api/comments/board', undefined, { ttl: 10000 });
+  invalidate('/nothing');
+  const raw = disk.get('mc-store:erin') || '';
+  assert.ok(!raw.includes('RAW_SECRET_KEY'), 'raw secret key must never reach localStorage');
+  assert.ok(raw.includes('/api/comments/board|'), 'empty-body GET reads still persist');
+});
+
+test('bypass does not dedup onto a stale non-bypass flight, and invalidated flights cannot repopulate entries', async () => {
+  invalidate();
+  let releaseOld: (() => void) | undefined;
+  const oldGate = new Promise<void>((r) => { releaseOld = r; });
+  const staleFn = () => ({ json: () => oldGate.then(() => ({ ok: true, v: 'stale' })) }) as unknown as Response;
+  const pOld = fetchJson(staleFn, '/race', undefined, { ttl: 10000 });
+  const fresh = mkFetcher({ ok: true, v: 'fresh' });
+  const pFresh = fetchJson(fresh.fn, '/race', undefined, { ttl: 10000, bypass: true });
+  assert.notStrictEqual(pOld, pFresh, 'bypass launched a fresh flight rather than sharing the non-bypass one');
+  assert.deepEqual(await pFresh, { ok: true, v: 'fresh' });
+  releaseOld!();
+  await pOld;
+  assert.deepEqual(peek(keyFor('/race'))!.json, { ok: true, v: 'fresh' }, 'stale flight did not overwrite fresh entry');
+
+  let releaseInv: (() => void) | undefined;
+  const invGate = new Promise<void>((r) => { releaseInv = r; });
+  const pInv = fetchJson(() => ({ json: () => invGate.then(() => ({ ok: true, v: 'before-inv' })) }) as unknown as Response,
+    '/inv', undefined, { ttl: 10000 });
+  invalidate('/inv');
+  releaseInv!();
+  await pInv;
+  assert.equal(peek(keyFor('/inv')), null, 'a flight invalidated mid-air does not repopulate the store');
+});
+
+test('forget sweeps mc-store:* even when the tab has not hydrated diskKey yet', () => {
+  invalidate();
+  const disk = new Map<string, string>([
+    ['mc-store:old1', '{"v":3,"e":{}}'],
+    ['mc-store:old2', '{"v":3,"e":{}}'],
+    ['mc-comment-key', 'KEEP_ME'],
+  ]);
+  globalThis.localStorage = {
+    getItem: (k: string) => (disk.has(k) ? disk.get(k)! : null),
+    setItem: (k: string, v: string) => { disk.set(k, String(v)); },
+    removeItem: (k: string) => { disk.delete(k); },
+    get length() { return disk.size; },
+    key: (i: number) => Array.from(disk.keys())[i] || null,
+  } as unknown as Storage;
+  forget();
+  assert.equal(disk.has('mc-store:old1'), false);
+  assert.equal(disk.has('mc-store:old2'), false);
+  assert.equal(disk.get('mc-comment-key'), 'KEEP_ME');
 });

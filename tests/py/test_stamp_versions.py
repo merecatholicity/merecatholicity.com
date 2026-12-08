@@ -164,13 +164,23 @@ class References(unittest.TestCase):
         """The circularity guard. A key written into client/comments.ts changes
         comments.js, which changes comments.js's own key — a fixpoint with no
         solution. Those keys live in nav.js's MC_ASSETS and are read at runtime."""
-        for rel in sorted(glob.glob(os.path.join(ROOT, 'client', '*.ts'))) + [os.path.join(ROOT, 'app', 'appchrome.ts'), os.path.join(ROOT, 'app', 'richtext.ts')]:
+        for rel in sorted(glob.glob(os.path.join(ROOT, 'client', '*.ts'))) + [
+                os.path.join(ROOT, 'app', 'appchrome.ts'),
+                os.path.join(ROOT, 'app', 'richtext.ts'),
+                os.path.join(ROOT, 'app', 'views', 'board_door.ts')]:
             with open(rel, encoding='utf-8') as f:
                 src = f.read()
             for name in stamp_versions.RUNTIME_ASSETS:
                 self.assertNotIn(name + '?v=', src,
                                  rel + ' hardcodes a key for ' + name
                                  + ' — read it from window.mcAsset instead')
+
+    def test_support_css_is_versioned_for_pages_and_runtime(self):
+        self.assertIn('support.css', stamp_versions.PAGE_ASSETS)
+        self.assertIn('support.css', stamp_versions.RUNTIME_ASSETS)
+        with open(os.path.join(ROOT, 'app', 'views', 'board_door.ts'), encoding='utf-8') as f:
+            door = f.read()
+        self.assertIn("window.mcAsset('support.css')", door)
 
 
 class InvisibleToMake(unittest.TestCase):

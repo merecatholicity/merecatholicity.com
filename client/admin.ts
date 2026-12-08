@@ -107,7 +107,16 @@ export function installAdmin(B: Boot) {
                   .then(function (x) { return x.json(); })
                   /* Removing yourself ends your access, so leave for the board as a
                      plain member rather than reload a list you can no longer see. */
-                  .then(function (x) { if (x.ok) { if (mine) { go('community.html'); } else { load(); } } else { addNote.textContent = x.error || 'Could not remove.'; } })
+                  .then(function (x) {
+                    if (x.ok) {
+                      stampFresh();
+                      if (mine) {
+                        try { localStorage.removeItem('mc-admin'); } catch (e2) {}
+                        state.myAdmin = state.adminHint = false;
+                        go('community.html');
+                      } else { load(); }
+                    } else { addNote.textContent = x.error || 'Could not remove.'; }
+                  })
                   .catch(function () { addNote.textContent = 'Network error. Try again.'; });
               });
             });
@@ -126,6 +135,7 @@ export function installAdmin(B: Boot) {
         .then(function (r) { return r.json(); })
         .then(function (d) {
           if (!d.ok) { addNote.textContent = d.error || 'Could not add that admin.'; return; }
+          stampFresh();
           input.value = ''; addNote.textContent = 'Added.'; load();
         })
         .catch(function () { addNote.textContent = 'Network error. Try again.'; });
@@ -162,7 +172,7 @@ export function installAdmin(B: Boot) {
           fetch(API + '/delete', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ key: state.key, id: id }),
-          }).then(function (r) { return r.json(); }).then(function (r) { if (r.ok) row.remove(); }).catch(function () {});
+          }).then(function (r) { return r.json(); }).then(function (r) { if (r.ok) { stampFresh(); row.remove(); } }).catch(function () {});
         });
       });
       return a;
@@ -352,7 +362,7 @@ export function installAdmin(B: Boot) {
             busy(app, fetch(API + '/approve', { method: 'POST', headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(Object.assign({ key: state.key, id: c.id }, approve)) })
               .then(function (r) { return r.json(); }).then(function (r) {
-                if (r.ok) { row.remove(); return; }
+                if (r.ok) { stampFresh(); row.remove(); return; }
                 app.title = r.error || 'Could not approve.';
               })).catch(function () { app.title = 'Could not approve — check your connection.'; });
           });
@@ -365,7 +375,7 @@ export function installAdmin(B: Boot) {
               busy(del, fetch(API + delOpts.path, { method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(Object.assign({ key: state.key, id: c.id }, delOpts.body || {})) })
                 .then(function (r) { return r.json(); }).then(function (r) {
-                  if (r.ok) { row.remove(); return; }
+                  if (r.ok) { stampFresh(); row.remove(); return; }
                   del.title = r.error || 'Could not delete.';
                 })).catch(function () { del.title = 'Could not delete — check your connection.'; });
             });
@@ -441,7 +451,7 @@ export function installAdmin(B: Boot) {
               e.preventDefault();
               fetch(API + '/ipban', { method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ key: state.key, ip: b.ip, banned: false }) })
-                .then(function (x) { return x.json(); }).then(function (x) { if (x.ok) load(); }).catch(function () {});
+                .then(function (x) { return x.json(); }).then(function (x) { if (x.ok) { stampFresh(); load(); } }).catch(function () {});
             });
             r.appendChild(rm);
             list.appendChild(r);
@@ -512,7 +522,7 @@ export function installAdmin(B: Boot) {
               e.preventDefault();
               fetch(API + '/shadowban', { method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ key: state.key, hash: b.hash, on: false }) })
-                .then(function (x) { return x.json(); }).then(function (x) { if (x.ok) load(); }).catch(function () {});
+                .then(function (x) { return x.json(); }).then(function (x) { if (x.ok) { stampFresh(); load(); } }).catch(function () {});
             });
             r.appendChild(document.createTextNode(' '));
             r.appendChild(rm);
@@ -530,6 +540,7 @@ export function installAdmin(B: Boot) {
         .then(function (r) { return r.json(); })
         .then(function (d) {
           if (!d.ok) { addNote.textContent = d.error || 'Could not shadow ban that member.'; return; }
+          stampFresh();
           input.value = ''; addNote.textContent = 'Done.'; load();
         })
         .catch(function () { addNote.textContent = 'Network error. Try again.'; });
@@ -681,6 +692,7 @@ export function installAdmin(B: Boot) {
                 body: JSON.stringify({ key: state.key }) }).then(function (r) { return r.json(); }).then(function (d3) {
                 btn.disabled = false;
                 if (!d3 || !d3.ok) { note.textContent = ' Purge failed.'; return; }
+                stampFresh();
                 /* A big store purges in bounded bites (free-tier budget) —
                    the server reports what is left, the admin clicks on. */
                 note.textContent = (d3.remaining > 0)
@@ -1106,7 +1118,18 @@ export function installAdmin(B: Boot) {
           fetch(API + '/admin/settings', { method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ key: state.key, set: set }) }).then(function (r) { return r.json(); }).then(function (d2) {
             saveBtn.disabled = false;
-            saveStatus.textContent = d2 && d2.ok ? 'Saved.' : ((d2 && d2.error) || 'Save failed.');
+            if (d2 && d2.ok) {
+              stampFresh();
+              try {
+                if (socCb.checked) localStorage.removeItem('mc-social'); else localStorage.setItem('mc-social', '0');
+                if (mcCb.checked) localStorage.setItem('mc-merecat', '1'); else localStorage.removeItem('mc-merecat');
+              } catch (e) {}
+              document.dispatchEvent(new CustomEvent('mc-social-change', { detail: { on: socCb.checked } }));
+              document.dispatchEvent(new CustomEvent('mc-merecat-change', { detail: { on: mcCb.checked } }));
+              saveStatus.textContent = 'Saved.';
+            } else {
+              saveStatus.textContent = (d2 && d2.error) || 'Save failed.';
+            }
           }).catch(function () { saveBtn.disabled = false; saveStatus.textContent = 'Save failed.'; });
         });
         wrap.appendChild(el('hr', 'admin-set-rule'));

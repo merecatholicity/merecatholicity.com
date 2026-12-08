@@ -179,11 +179,12 @@ export function installPtr() {
     const started = Date.now();
     let handled = false;
     try {
-      const ev = new CustomEvent('mc-refresh', { detail: { done: () => { handled = true; } } });
-      document.dispatchEvent(ev);
+      if (window.mcTransport) window.mcTransport.stampFresh();
+      else if (window.mcStore) window.mcStore.invalidate();
     } catch (e) { /* ignore */ }
     try {
-      if (window.mcStore) window.mcStore.invalidate();
+      const ev = new CustomEvent('mc-refresh', { detail: { done: () => { handled = true; } } });
+      document.dispatchEvent(ev);
     } catch (e) { /* ignore */ }
     try {
       const kit: any = window.mcKit;

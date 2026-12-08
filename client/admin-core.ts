@@ -150,7 +150,7 @@ export function installAdminCore(B: Boot) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ key: state.key, hash: hash, on: !on }),
           }).then(function (r) { return r.json(); }).then(function (d) {
-            if (d && d.ok) render(!!d.shadowbanned);
+            if (d && d.ok) { stampFresh(); render(!!d.shadowbanned); }
           }).catch(function () {});
         };
         if (on) doShadow();
