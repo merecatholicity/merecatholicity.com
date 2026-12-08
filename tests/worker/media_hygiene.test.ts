@@ -16,7 +16,7 @@
  * key was read before the row went. Only the cron chain stays a source rule. */
 import { test, before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { sweepExpiredDms, sweepWallOrphanMedia, runWallPrune } from '../../comments-worker/src/lib.ts';
+import { sweepExpiredDms, sweepWallOrphanMedia, runWallPrune, purgeWallMedia } from '../../comments-worker/src/lib.ts';
 import { loadWorker, makeEnv, client, freshDb, identity, establish, publishKey, resetCaches, netSpy, routesSource } from '../_support/worker.ts';
 import type { Worker, Row, TestEnv } from '../_support/worker.ts';
 import type { DatabaseSync } from 'node:sqlite';
@@ -214,4 +214,38 @@ test('delete user, through the road: their feed posts (with everyone\'s comments
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM profiles WHERE hash = ?').get(gone.hash)!.n, 0, 'the profile is gone');
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM locks WHERE hash = ?').get(gone.hash)!.n, 1, 'and the hash is locked');
   db.close();
+});
+
+test('purgeWallMedia evicts caches.default entries for <= 25 keys and skips subrequest bursts > 25', async () => {
+  const { db, env, api } = setup();
+  const g = globalThis as unknown as { caches: { default: { match: unknown; put: unknown; delete?: (u: string) => Promise<boolean> } } };
+  const prevDelete = g.caches.default.delete;
+  const evicted: string[] = [];
+  g.caches.default.delete = async (u: string) => {
+    evicted.push(u);
+    if (u.endsWith('throwme')) throw new Error('cache hiccup');
+    return true;
+  };
+  try {
+    db.prepare("INSERT INTO comments (id, page, parent_id, title, author_hash, body, created_at, media_key, media_size) VALUES (1, 'board:pub', NULL, 'T', ?, 'b', 100, 'wall/i/back1', 10)").run(A.hash);
+    wallMedia(db, 'wall/i/back1', 'board', 1);
+    const r = await api.post('/api/comments/move', { key: ADM.key, id: 1, cat: 'adminsonly' });
+    assert.equal(r.status, 200);
+    assert.deepEqual(evicted, ['https://merecatholicity.com/api/comments/wall/media?key=wall%2Fi%2Fback1']);
+
+    /* Best-effort on cache delete errors */
+    evicted.length = 0;
+    await purgeWallMedia(env as unknown as Env, ['wall/i/throwme']);
+    assert.deepEqual(evicted, ['https://merecatholicity.com/api/comments/wall/media?key=wall%2Fi%2Fthrowme']);
+
+    /* Bulk purges (> 25 keys) skip caches.default.delete to preserve the invocation subrequest budget */
+    evicted.length = 0;
+    const bulk = Array.from({ length: 26 }, (_, i) => `wall/i/bulk-${i}`);
+    await purgeWallMedia(env as unknown as Env, bulk);
+    assert.deepEqual(evicted, []);
+  } finally {
+    if (prevDelete === undefined) delete g.caches.default.delete;
+    else g.caches.default.delete = prevDelete;
+    db.close();
+  }
 });

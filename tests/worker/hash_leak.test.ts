@@ -14,11 +14,11 @@
  * sentinel fills it), so every id served is a pubid. */
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { runSweep } from '../_support/sweep.ts';
+import { runSweep, wire } from '../_support/sweep.ts';
 import type { SweepCall, SweepCron } from '../_support/sweep.ts';
 import * as Pseudonym from '../../purescript/output/Domain.Pseudonym/index.js';
 
-let calls: SweepCall[] = [], crons: SweepCron[] = [], hashes: [string, string][] = [];
+let calls: SweepCall[] = [], crons: SweepCron[] = [], hashes: [string, string][] = [], memberPubid = '';
 before(async () => {
   const log = console.log;
   console.log = () => {};
@@ -27,6 +27,7 @@ before(async () => {
     calls = sweep.calls;
     crons = sweep.crons;
     hashes = Object.entries(sweep.who).map(([name, id]) => [name, id.hash]);
+    memberPubid = wire(sweep.who.member);
   } finally { console.log = log; }
 });
 
@@ -105,4 +106,14 @@ test('no answer NAMES a member by the pseudonym their account hash mints', () =>
   }
   assert.deepEqual([...new Set(leaks)], [],
     'a pseudonym minted from an account hash reached a client: ' + JSON.stringify([...new Set(leaks)].slice(0, 20)));
+});
+
+test('/@handle share card embeds the member pubid (never raw prof.hash) in og:image and twitter:image', () => {
+  const card = calls.find((c) => c.road === 'handle' && c.p === '/@sweepmember');
+  assert.ok(card, 'sweep ran /@sweepmember');
+  assert.equal(card.status, 200);
+  assert.ok(
+    card.text.includes(`/api/comments/avatar?hash=${memberPubid}&amp;v=1784160000`),
+    'handle share card rewrote og:image/twitter:image with pubid avatar URL',
+  );
 });

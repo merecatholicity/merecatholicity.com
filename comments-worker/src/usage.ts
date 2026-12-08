@@ -194,7 +194,8 @@ export async function turnGuard(env: Env, meter: TurnMeter | null, nowMs = Date.
   } else {
     await forget.run();
   }
-  if (act !== 'forget') { appSettingsCache.at = 0; appSettingsCache.s = null; }
+  appSettingsCache.at = 0;
+  appSettingsCache.s = null;
   console.log(JSON.stringify({ event: 'turn_guard', act, month, pct }));
   if (act === 'trip' && meter) {
     const shown = Math.floor((meter.used * 1000) / meter.limit) / 10;

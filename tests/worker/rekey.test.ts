@@ -9,12 +9,13 @@
 import { test, before, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadWorker, makeEnv, freshDb, identity, establish, publishKey, call, resetCaches } from '../_support/worker.ts';
-import { sha256hex } from '../../comments-worker/src/lib.ts';
+import { sha256hex, serveId, resolveId, clearIdCaches, evictIdCache } from '../../comments-worker/src/lib.ts';
 import { REKEY_COLS } from '../../comments-worker/src/routes/rekey.ts';
-import type { Worker, Row } from '../_support/worker.ts';
+import type { Worker, TestEnv, Row } from '../_support/worker.ts';
 import type { DatabaseSync } from 'node:sqlite';
 
 type Id = { key: string; hash: string };
+type LibEnv = Parameters<typeof serveId>[0];
 
 const STRONG = 'a-brand-new-strong-key-2026!';   // 20+ chars, 3 classes: clears the floor
 let worker: Worker, ann: Id, bob: Id;
@@ -22,7 +23,10 @@ before(async () => {
   ({ worker } = await loadWorker());
   [ann, bob] = await Promise.all(['ann', 'bob'].map(identity));
 });
-beforeEach(resetCaches);
+beforeEach(() => {
+  resetCaches();
+  clearIdCaches();
+});
 
 /* ann, established, with a post, a profile, a pair DM with bob (she sent one
    word and holds a sealed key for it), a published pubkey and a reaction. */
@@ -124,5 +128,66 @@ test('the same key is refused (a rotation must change the secret)', async () => 
   seedAnn(db);
   const r = await call(worker, env, 'POST', '/api/comments/profile/rekey', rekeyBody({ newkey: ann.key }));
   assert.equal(r.status, 400);
+  db.close();
+});
+
+test('with PUBLIC_ID_PEPPER set, rotation advances profiles.rowid for warm isolates, evicts old pubid cache, and migrates R2 avatar', async () => {
+  const db = freshDb();
+  const env = makeEnv({ db, vars: { PUBLIC_ID_PEPPER: 'rekey-pepper-2026' } }) as TestEnv & LibEnv;
+  seedAnn(db);
+  db.prepare("UPDATE profiles SET avatar = 'abc123def456' WHERE hash = ?").run(ann.hash);
+  const avBytes = new Uint8Array([0xFF, 0xD8, 1, 2, 3, 0xFF, 0xD9]);
+  await env.AVATARS.put('avatars/' + ann.hash, avBytes, { httpMetadata: { contentType: 'image/jpeg' } });
+
+  const hNew = await sha256hex(STRONG);
+  const oldPub = await serveId(env, ann.hash);
+  assert.ok(oldPub && oldPub !== ann.hash);
+  /* Warm the isolate's reverse map BEFORE rotation (`_revLoaded = true`, `_revRowid = maxBefore`) */
+  assert.equal(await resolveId(env, oldPub), ann.hash);
+  const maxBefore = Number((db.prepare('SELECT MAX(rowid) AS r FROM profiles').get() as Row).r);
+
+  const r = await call(worker, env, 'POST', '/api/comments/profile/rekey', rekeyBody());
+  assert.equal(r.status, 200, JSON.stringify(r.json));
+  const newPub = String(r.json.hash);
+  assert.notEqual(newPub, hNew, 'cloakIds served the new pubid, not the raw account hash');
+  assert.equal(newPub, await serveId(env, hNew));
+
+  /* SQLite rowid advanced strictly past maxBefore so other warm isolates pick up `(hNew, newPub)` */
+  const rowAfter = db.prepare('SELECT rowid AS r, avatar FROM profiles WHERE hash = ?').get(hNew) as Row;
+  assert.ok(Number(rowAfter.r) > maxBefore, `expected rowid ${rowAfter.r} > ${maxBefore}`);
+  assert.equal(rowAfter.avatar, 'abc123def456', 'avatar stamp preserved when R2 object exists');
+
+  /* Simulate a second warm isolate whose `_revLoaded = true` and `_revRowid = maxBefore` predates the rekey
+     (before any miss on this isolate advances `_revRowid` to `rowAfter.r`) */
+  evictIdCache(hNew);
+  assert.equal(await resolveId(env, newPub), hNew, 'warm isolate resolves newPub via WHERE rowid > _revRowid');
+
+  /* Old pubid was evicted from `_h2p`/`_p2h` on the rotating isolate and is never resurrected */
+  assert.equal(await resolveId(env, oldPub), null, 'evictIdCache dropped (hOld, oldPub)');
+
+  /* R2 avatar migrated to avatars/<hNew> and deleted from avatars/<hOld> */
+  assert.equal(await env.AVATARS.head('avatars/' + ann.hash), null, 'old R2 avatar object deleted');
+  assert.ok(await env.AVATARS.head('avatars/' + hNew), 'new R2 avatar object written');
+  const avRes = await call(worker, env, 'GET', `/api/comments/avatar?hash=${newPub}&v=abc123def456`);
+  assert.equal(avRes.status, 200);
+  assert.equal(avRes.res.headers.get('Content-Type'), 'image/jpeg');
+  assert.equal(avRes.res.headers.get('Cache-Control'), 'public, max-age=86400');
+
+  const oldAvRes = await call(worker, env, 'GET', `/api/comments/avatar?hash=${oldPub}&v=abc123def456`);
+  assert.equal(oldAvRes.status, 400, 'retired pubid no longer resolves');
+  db.close();
+});
+
+test('rotation clears profiles.avatar to NULL when no R2 avatar object exists', async () => {
+  const db = freshDb();
+  const env = makeEnv({ db, vars: { PUBLIC_ID_PEPPER: 'rekey-pepper-2026' } }) as TestEnv & LibEnv;
+  seedAnn(db);
+  db.prepare("UPDATE profiles SET avatar = '1700000000' WHERE hash = ?").run(ann.hash);
+  const hNew = await sha256hex(STRONG);
+
+  const r = await call(worker, env, 'POST', '/api/comments/profile/rekey', rekeyBody());
+  assert.equal(r.status, 200, JSON.stringify(r.json));
+  const row = db.prepare('SELECT avatar FROM profiles WHERE hash = ?').get(hNew) as Row;
+  assert.equal(row.avatar, null, 'dangling avatar stamp cleared when R2 object is absent');
   db.close();
 });

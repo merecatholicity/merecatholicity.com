@@ -449,11 +449,12 @@ async function handleAvatarUpload(request: Request, env: Env) {
   }
   await env.AVATARS.put('avatars/' + authorHash, bytes, { httpMetadata: { contentType: img.mime } });
   const now = Math.floor(Date.now() / 1000);
+  const stamp = (await sha256hex(bytes)).slice(0, 12);
   await env.DB.prepare(
     'INSERT INTO profiles (hash, avatar, created_at, updated_at) VALUES (?1, ?2, ?3, ?3) ' +
     'ON CONFLICT(hash) DO UPDATE SET avatar = ?2, updated_at = ?3'
-  ).bind(authorHash, String(now), now).run();
-  return json({ ok: true, avatar: String(now) }, 200);
+  ).bind(authorHash, stamp, now).run();
+  return json({ ok: true, avatar: stamp }, 200);
 }
 
 /* Owner removes their own avatar: the object is deleted and the profile flag
@@ -514,13 +515,21 @@ async function handleHandleCard(request: Request, env: Env, url: URL) {
         .first<{ hash: string; nick: string | null; bio: string | null; avatar: string | null; handle: string }>();
       if (row && row.hash) prof = row;
     }
-    if (!prof) return originResp;   // unknown handle: the plain page (client shows "No such profile")
+    const pageResp = (body: ReadableStream<Uint8Array> | null) => new Response(body, {
+      status: 200,
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'public, max-age=300',
+      },
+    });
+    if (!prof) return pageResp(originResp.body);   // unknown handle: the plain page (client shows "No such profile")
     const name = await publicName(env, prof.hash, prof.nick);
     const title = name + ' (@' + prof.handle + ')';
     const desc = (prof.bio ? String(prof.bio).replace(/\s+/g, ' ').trim().slice(0, 200) : '')
       || ('A member of the Mere Catholicity community. @' + prof.handle);
+    const pub = (await serveId(env, prof.hash)) || prof.hash;
     const image = prof.avatar
-      ? url.origin + '/api/comments/avatar?hash=' + prof.hash + '&v=' + encodeURIComponent(prof.avatar)
+      ? url.origin + '/api/comments/avatar?hash=' + pub + '&v=' + encodeURIComponent(prof.avatar)
       : url.origin + '/cover.jpg';
     const pageUrl = url.origin + '/@' + prof.handle;
     return new HTMLRewriter()
@@ -534,7 +543,7 @@ async function handleHandleCard(request: Request, env: Env, url: URL) {
       .on('meta[property="og:url"]', new MetaAttr(pageUrl))
       .on('meta[property="og:type"]', new MetaAttr('profile'))
       .on('title', new TitleText(title + ' | Mere Catholicity'))
-      .transform(originResp);
+      .transform(pageResp(originResp.body));
   } catch {
     /* Never break /@handle: serve the plain page, or redirect to the ?u= form. */
     try {
