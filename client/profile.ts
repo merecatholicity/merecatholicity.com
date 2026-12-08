@@ -118,13 +118,12 @@ export function installProfile(B: Boot) {
       }
     } catch (e) {}
   }
+  function jsonPost(body: unknown): RequestInit {
+    return { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
+  }
   function syncInitialFaith(key: string, code: string, detail: unknown) {
     if (!key || !code) return;
-    fetch(API + '/prefs', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ key: key, set: { faith: code, faith_detail: detail ?? null } }),
-    }).catch(function () {});
+    fetch(API + '/prefs', jsonPost({ key: key, set: { faith: code, faith_detail: detail ?? null } })).catch(function () {});
   }
   function isFreshProfile(p: Record<string, unknown>) {
     return !p.faith && !p.posts && !p.nick && !p.bio && !p.signature && !p.avatar && !p.handle && !p.links;
@@ -153,10 +152,7 @@ export function installProfile(B: Boot) {
      written through here, best effort. */
   function syncMutedUp() {
     if (!state.key) return;
-    fetch(API + '/prefs', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ key: state.key, set: { muted: getMuted().slice(0, 200) } }),
-    }).catch(function () { /* best effort */ });
+    fetch(API + '/prefs', jsonPost({ key: state.key, set: { muted: getMuted().slice(0, 200) } })).catch(function () { /* best effort */ });
   }
   function toggleMute(hash: any) {
     if (!hash) return false;
@@ -181,10 +177,9 @@ export function installProfile(B: Boot) {
     if (!on && i !== -1) a.splice(i, 1);
     try { localStorage.setItem(MUTED_STORE, JSON.stringify(a)); } catch (e) { /* hide-list is best effort */ }
     syncMutedUp();
-    fetch(API + '/dm/block', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ key: state.key, hash: hash, blocked: !!on }),
-    }).then(function (r) { return r.json(); })
+    fetch(API + '/dm/block', jsonPost({ key: state.key, hash: hash, blocked: !!on }))
+      .then(function (r) { return r.json(); })
+      .then(function () { try { localStorage.removeItem(DM_CACHE); } catch (e) {} dmUnreadCheck(true); })
       .catch(function () { /* the hide half already stands; the DM half heals on the next toggle */ })
       .then(function () { if (done) done(); });
   }
@@ -318,11 +313,7 @@ export function installProfile(B: Boot) {
   function annotateProfileMeta(hash: any, card: any) {
     if (!isAdmin()) return;
     if (card.querySelector('.comment-meta')) return;
-    fetch(API + '/meta', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ hash: hash, key: state.key }),
-    }).then(function (r) { return r.json(); }).then(function (d) {
+    fetch(API + '/meta', jsonPost({ hash: hash, key: state.key })).then(function (r) { return r.json(); }).then(function (d) {
       if (!d.ok || !d.meta || !d.meta.length || card.querySelector('.comment-meta')) return;
       card.appendChild(buildFingerprint(d.meta[0], d.identities));
     }).catch(function () {});
@@ -342,20 +333,16 @@ export function installProfile(B: Boot) {
   var notifAsking = false;
   function notifUnreadCheck(force?: boolean) {
     if (!state.key) return;
+    var c = notifCacheGet();
+    if (!force && c && (window.mcCore ? window.mcCore.cacheBadgeShows(Date.now() - (Number(c.at) || 0)) : Date.now() - c.at < 90000)) return;
     /* the shell's badges own this read where they stand (app/badges.ts) */
     if (window.mcBadges) { window.mcBadges.refresh('notif', force ? 300 : 0); return; }
-    var c = notifCacheGet();
-    if (!force && c && Date.now() - c.at < 90000) return;
     /* an in-flight flag, never a re-stamp of the stored count: the stamp is
        when the number was learned (2026-09-17) */
     if (notifAsking) return;
     notifAsking = true;
     readMark();
-    fetch(API + '/notifications/unread', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ key: state.key }),
-    }).then(function (r) { return r.json(); }).then(function (d) {
+    fetch(API + '/notifications/unread', jsonPost({ key: state.key })).then(function (r) { return r.json(); }).then(function (d) {
       notifAsking = false;
       if (blockedOut(d)) return;
       if (readThrottled(d)) readEase();
@@ -384,8 +371,6 @@ export function installProfile(B: Boot) {
     clearKey();
     state.key = '';
     state.myHash = '';
-    try { localStorage.removeItem(DM_CACHE); } catch (e) {}
-    try { localStorage.removeItem(NOTIF_CACHE); } catch (e) {}
     /* Deliberately a FULL load, not go(): the identity this page was built
        around has just been revoked, and a fresh document is the only way to
        be sure nothing keyed to it survives — an open live socket, a cached
@@ -422,7 +407,7 @@ export function installProfile(B: Boot) {
     if (loggedIn) {
       /* First line: where to go, grouped — your activity (the two badge feeds),
          then people (you, then the roster), then search over it all. */
-      var links: [string, string, { n?: number } | null][] = [
+      var links: [string, string, { n?: number; at?: number } | null][] = [
         ['Notifications', 'community.html?notifications=1', notifCacheGet()],
         ['Inbox', 'messages.html', dmCacheGet()],
         ['View My Profile', profileHref(state.myHash), null],
@@ -434,7 +419,9 @@ export function installProfile(B: Boot) {
         var a = el('a', 'identity-action', it[0]);
         a.href = it[1];
         line.appendChild(a);
-        if (it[2] && it[2].n && it[2].n > 0) line.appendChild(el('span', 'dm-unread', ' (' + it[2].n + ')'));
+        if (it[2] && it[2].n && it[2].n > 0 && window.mcCore && window.mcCore.cacheBadgeShows(Date.now() - (Number(it[2].at) || 0))) {
+          line.appendChild(el('span', 'dm-unread', ' (' + it[2].n + ')'));
+        }
       });
       /* merecat is NOT listed here — it has its own tab in the app rail / bottom
          bar and is clearly marked there; a second entry on this line is redundant. */
@@ -596,9 +583,6 @@ export function installProfile(B: Boot) {
       setKey(key);
       state.key = key;
       setFaith('');
-      /* Fresh login must be re-checked against lock/ban at once, not ride a
-         stale badge cache. */
-      try { localStorage.removeItem(DM_CACHE); } catch (e) {}
       /* On the board the cleanest login is the og one: reload, and the
          current view returns with the right name, buttons, and links. */
       trace('key import -> reload'); if (BOARD) { location.reload(); return; }
@@ -657,7 +641,6 @@ export function installProfile(B: Boot) {
       setFaith('');
       setKey(key);
       state.key = key;
-      try { localStorage.removeItem(DM_CACHE); } catch (e) {}
       return resolveMyId().then(function () {
         enableMemberLive();
         return true;
@@ -680,7 +663,7 @@ export function installProfile(B: Boot) {
       let newPub: string;
       try { newPub = dmNewPubkey(newKey); } catch (e) { cb(false, 'Could not prepare the new key.'); return; }
       /* fetch every sealed DM key and re-seal it to the new key first */
-      fetchRetry(API + '/dm/mykeys', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: oldKey }) }, [1000, 3000])
+      fetchRetry(API + '/dm/mykeys', jsonPost({ key: oldKey }), [1000, 3000])
         .then(function (r) { return r.json(); })
         .then(function (d: { ok?: boolean; keys?: Array<{ msg_id: number; sealed: string; sender_pubkey: string | null }> }) {
           if (!d || !d.ok) { cb(false, 'Could not read your message keys — try again.'); return; }
@@ -692,7 +675,7 @@ export function installProfile(B: Boot) {
           });
           /* a key we cannot re-open must not be dropped: abort rather than lose it */
           if (failed) { cb(false, 'Some messages could not be re-sealed, so your key was NOT changed. Nothing was lost — try again in a moment.'); return; }
-          fetchRetry(API + '/profile/rekey', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: oldKey, newkey: newKey, pubkey: newPub, resealed: resealed }) }, [1000, 3000])
+          fetchRetry(API + '/profile/rekey', jsonPost({ key: oldKey, newkey: newKey, pubkey: newPub, resealed: resealed }), [1000, 3000])
             .then(function (r) { return r.json(); })
             .then(function (rr: { ok?: boolean; hash?: string; error?: string }) {
               if (rr && rr.ok) {
@@ -701,12 +684,14 @@ export function installProfile(B: Boot) {
                 setKey(newKey);          // clears the cached public id of the OLD key
                 state.key = newKey;
                 setMyId(rr.hash || '');  // the server's word on the NEW one
-                try { localStorage.removeItem(DM_CACHE); } catch (e) { /* memory only */ }
-                /* every cached read still names the old public id; drop it, and
-                   re-auth the live socket under the new key so frames and
-                   presence resume for the new identity */
-                try { if (window.mcStore && window.mcStore.invalidate) window.mcStore.invalidate(); } catch (e) { /* no store: memory only */ }
+                try {
+                  ['mc-push-owner', 'mc-push-resub'].forEach(function (k) {
+                    if (localStorage.getItem(k) === oldKey) localStorage.setItem(k, newKey);
+                  });
+                } catch (e) {}
+                stampFresh();
                 enableMemberLive();
+                loadMyProfile();
                 cb(true);
               } else { cb(false, (rr && rr.error) || 'The rotation was refused.'); }
             })
@@ -904,6 +889,7 @@ export function installProfile(B: Boot) {
     if (window.mcLive && window.mcLive.board) window.mcLive.board.sub(['presence:' + hash]);
   }
   function renderProfile(card: any, p: any, editable: any) {
+    card.__mcRseq = (card.__mcRseq || 0) + 1;
     card.textContent = '';
     /* A blocked member's profile is closed to you — no card, no wall, no
        posts; just the honest line and the way back (the block unification). */
@@ -1096,6 +1082,7 @@ export function installProfile(B: Boot) {
        text, so the focusin net alone would miss it. Opening the editor is
        intent enough. */
     warmToken();
+    card.__mcRseq = (card.__mcRseq || 0) + 1;
     card.textContent = '';
     card.appendChild(el('p', 'key-note',
       'Your assigned name ' + p.assigned + ' always stays as your identifier. ' +
@@ -1301,11 +1288,7 @@ export function installProfile(B: Boot) {
         e.preventDefault();
         appConfirm('Remove your avatar?', { okLabel: 'Remove', danger: true }, function (ok: any) {
           if (!ok) return;
-          fetchRetry(API + '/avatar/delete', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ key: state.key }),
-          }, [1500]).then(function (r) { return r.json(); }).then(function (d) {
+          fetchRetry(API + '/avatar/delete', jsonPost({ key: state.key }), [1500]).then(function (r) { return r.json(); }).then(function (d) {
             if (!d.ok) throw new Error(d.error || 'Could not remove it.');
             stampFresh();
             p.avatar = null;
@@ -1328,13 +1311,9 @@ export function installProfile(B: Boot) {
       note.textContent = 'Verifying...';
       getToken().then(function (token) {
         note.textContent = 'Saving...';
-        return fetchRetry(API + '/profile', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ key: state.key, nick: nickIn.value, bio: bioIn.value, signature: sigIn.value,
-            faith: chosenFaith, faith_detail: chosenDetail, handle: handleIn.value,
-            links: readLinks(), token: token }),
-        }, [1500], function () { note.textContent = 'Network hiccup, retrying...'; })
+        return fetchRetry(API + '/profile', jsonPost({ key: state.key, nick: nickIn.value, bio: bioIn.value, signature: sigIn.value,
+          faith: chosenFaith, faith_detail: chosenDetail, handle: handleIn.value,
+          links: readLinks(), token: token }), [1500], function () { note.textContent = 'Network hiccup, retrying...'; })
           .then(function (r) { return r.json(); });
       })
         .then(function (d) {
@@ -1365,14 +1344,15 @@ export function installProfile(B: Boot) {
        reappears, untouched, when the switch goes back on. The mirror answers
        synchronously so the card never renders a wall it must then take away. */
     if (!socialRead()) return;
+    var rseq = card.__mcRseq;
     function mountWall() {
+      if (card.__mcRseq !== rseq) return;
       card.appendChild(el('h3', null, editable ? 'Your wall' : 'Wall'));
       if (editable) {
         card.appendChild(wallComposer('post', {}, function (row: any) { if (row) wrap.wrap.insertBefore(wallPostNode(row), wrap.wrap.firstChild); }));
       }
       var wrap = wallInfiniteList(function (cursor: any) {
-        return fetch(API + '/wall', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ key: state.key, hash: hash, cursor: cursor }) }).then(function (r) { return r.json(); });
+        return fetch(API + '/wall', jsonPost({ key: state.key, hash: hash, cursor: cursor })).then(function (r) { return r.json(); });
       });
       card.appendChild(wrap.wrap);
     }

@@ -82,6 +82,7 @@ class Places(unittest.TestCase):
         book = LEDGER['books'][LEDGER['places']['community']]
         url = m.amazon_url(book['asin'], book['link_id']).replace('&amp;', '&')
         self.assertEqual(src.count(url), 1, 'board_door.ts must carry the ledger\'s community book once')
+        self.assertIn("mcAsset('support.css')", src)
         self.assertIn('rel="sponsored noopener"', src)
         self.assertIn('As an Amazon Associate we earn from qualifying purchases.', src)
         # only the index renders it: the category view and its threads stay clean

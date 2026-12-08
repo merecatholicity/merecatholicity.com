@@ -14,12 +14,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as api from '../../app/api.ts';
 import * as store from '../../app/store.ts';
+import { cachedJson, stampFresh } from '../../app/transport.ts';
 
 // Stub the global fetch, fix the identity key, start from a clean store.
 function harness(reply?: unknown) {
-  const calls: { url: string; init: { method: string; body: string } }[] = [];
-  globalThis.fetch = ((url: string, init: { method: string; body: string }) => {
-    calls.push({ url, init });
+  const calls: { url: string; init: RequestInit & { method?: string; body?: string } }[] = [];
+  globalThis.fetch = ((url: string, init: RequestInit & { method?: string; body?: string }) => {
+    calls.push({ url, init: init || {} });
     return Promise.resolve({ json: () => Promise.resolve(reply || { ok: true }) });
   }) as unknown as typeof fetch;
   api.configure({ key: () => 'MYKEY' });
@@ -49,7 +50,7 @@ test('a keyed POST-read carries the identity key in the body', async () => {
   const c = h.last();
   assert.equal(c.url, '/api/comments/board/admin');
   assert.equal(c.init.method, 'POST');
-  assert.deepEqual(JSON.parse(c.init.body), { key: 'MYKEY', p: 3 });
+  assert.deepEqual(JSON.parse(c.init.body!), { key: 'MYKEY', p: 3 });
 });
 
 test('a write injects the key and posts to the right endpoint', async () => {
@@ -58,7 +59,7 @@ test('a write injects the key and posts to the right endpoint', async () => {
   const c = h.last();
   assert.equal(c.url, '/api/comments');
   assert.equal(c.init.method, 'POST');
-  const body = JSON.parse(c.init.body);
+  const body = JSON.parse(c.init.body!);
   assert.equal(body.key, 'MYKEY');
   assert.equal(body.body, 'hi');
 });
@@ -84,4 +85,34 @@ test('a targeted write invalidates only its prefix (markRead: board, not profile
   await api.boardIndex();     // board was invalidated -> refetch
   await api.profile('h1');    // profile untouched -> still cached
   assert.equal(h.calls.length, base + 2, 'markRead + one board refetch; profile stayed cached');
+});
+
+test('empty invalidate [] preserves cached entries, while full writes stampFresh and bypass browser HTTP cache', async () => {
+  const mem = new Map<string, string>();
+  const prevLs = globalThis.localStorage;
+  globalThis.localStorage = {
+    getItem: (k: string) => (mem.has(k) ? mem.get(k)! : null),
+    setItem: (k: string, v: string) => { mem.set(k, String(v)); },
+    removeItem: (k: string) => { mem.delete(k); },
+  } as unknown as Storage;
+  try {
+    const h = harness();
+    await api.boardIndex();
+    const base = h.calls.length;
+    await api.report(9, 'spam');   // invalidate = [] -> must NOT wipe store
+    await api.boardIndex();
+    assert.equal(h.calls.length, base + 1, 'report sent 1 POST and left boardIndex cached');
+
+    await api.saveProfile({ nick: 'Athanasius' });   // invalidate = [''] -> stampFresh()
+    assert.ok(Number(mem.get('mc-posted-at')) > 0, 'saveProfile stamped mc-posted-at');
+    await api.boardIndex();
+    assert.equal(h.last().init.cache, 'no-store', 'mcApi.get forwards cache:no-store after a write');
+    await cachedJson('/api/comments/config', undefined, 300000);
+    assert.equal(h.last().init.cache, 'no-store', 'cachedJson merges freshOpts() centrally when init is undefined');
+    assert.ok(store.peek(store.keyFor('/api/comments/config')), 'config stays under its canonical empty-body store key');
+    stampFresh();
+    assert.equal(store.peek(store.keyFor('/api/comments/config')), null);
+  } finally {
+    globalThis.localStorage = prevLs;
+  }
 });

@@ -51,28 +51,20 @@ export function configure(opts: { key?: () => string }) {
    own AbortSignal keep it; the timeout only guards unsignalled calls. */
 export const FETCH_TIMEOUT = 15000;
 export function fetchRetry(url: string, opts: RequestInit | undefined, delays: number[], onRetry?: () => void): Promise<Response> {
-  function attempt(i: number): Promise<Response> {
-    var init = opts;
-    var timer = 0;
-    if (typeof AbortController === 'function' && !(opts && opts.signal)) {
-      var ctrl = new AbortController();
-      init = Object.assign({}, opts, { signal: ctrl.signal });
-      /* bare setTimeout, not window.setTimeout: identical in a browser (the
-         clearTimeout below was already bare) and it lets this module run under
-         Node, which is what tests/js/api.test.ts drives it with. */
-      timer = setTimeout(function () { ctrl.abort(); }, FETCH_TIMEOUT) as unknown as number;
+  const attempt = (i: number): Promise<Response> => {
+    let init = opts, timer = 0;
+    if (typeof AbortController === 'function' && !opts?.signal) {
+      const ctrl = new AbortController();
+      init = { ...opts, signal: ctrl.signal };
+      timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT) as unknown as number;
     }
-    return fetch(url, init).then(function (res) {
-      if (timer) clearTimeout(timer);
-      return res;
-    }, function (err) {
+    return fetch(url, init).then((res) => (timer && clearTimeout(timer), res), () => {
       if (timer) clearTimeout(timer);
       if (i >= delays.length) throw new Error('Network error. Check your connection and try again.');
-      if (onRetry) onRetry();
-      return new Promise(function (resolve) { setTimeout(resolve, delays[i]); })
-        .then(function () { return attempt(i + 1); });
+      onRetry?.();
+      return new Promise((r) => setTimeout(r, delays[i])).then(() => attempt(i + 1));
     });
-  }
+  };
   return attempt(0);
 }
 
@@ -80,48 +72,36 @@ export function fetchRetry(url: string, opts: RequestInit | undefined, delays: n
    cache makes their own change vanish on reload, so recent writers
    bypass it until the cache would be fresh again. */
 export function freshOpts(): RequestInit | undefined {
-  var posted = 0;
-  try { posted = Number(localStorage.getItem('mc-posted-at')) || 0; } catch (e) {}
-  return (Date.now() - posted < 90000) ? { cache: 'no-store' } : undefined;
+  let posted = 0;
+  try { posted = Number(localStorage.getItem('mc-posted-at')) || 0; } catch {}
+  return Date.now() - posted < 90000 ? { cache: 'no-store' } : undefined;
 }
 
 export function stampFresh() {
-  try { localStorage.setItem('mc-posted-at', String(Date.now())); } catch (e) {}
+  try { localStorage.setItem('mc-posted-at', String(Date.now())); } catch {}
   store.invalidate();
 }
 
 /* Keyed visitors ask the server for the short-cache profile and keep
    today's behavior to the letter. Anonymous readers ride a five-minute
    browser cache, their repeat views never reaching the worker. */
-export function freshParam(sep: string): string {
-  return keyFn() ? sep + 'fresh=1' : '';
-}
+export const freshParam = (sep: string): string => keyFn() ? sep + 'fresh=1' : '';
 
 /* Reads route through the store: in-memory TTL + in-flight dedup — the
    free-tier budget law's second half, so rapid view hops render from memory
    instead of drawing keyed reads from the shared rate bucket. WRITES never
-   come through here. (The `if (window.mcStore)` fallback this carried in the
-   boot is gone with the move: the store is imported, so it always stands.) */
-/* `Promise<any>` is the honest type here: the answer is whatever the endpoint
-   returns, and every caller narrows it at the `.then`. (app/api.ts is where a
-   read gets a real wire type — app/wire.ts — and it does not come through
-   this door.) */
+   come through here. */
 export function cachedJson(url: string, init: RequestInit | undefined, ttl: number): Promise<any> {
-  return store.fetchJson(function (u, i) { return fetchRetry(u, i, [1000, 3000]); },
-    url, init, { ttl: ttl, bypass: !!freshOpts() });
+  const f = freshOpts();
+  return store.fetchJson((u, i) => fetchRetry(u, i, [1000, 3000]),
+    url, f && !init?.cache ? { ...f, ...init } : init, { ttl, bypass: !!f });
 }
 
 /* The synchronous half of cachedJson: what do we ALREADY know for this exact
    read? Returns the stored answer (from this tab, or from disk if the reader
-   was here before) or null. A view seeds its first render from this, so a
-   revisit paints real content in the first frame instead of a placeholder
-   that is replaced a moment later — the "it was already there" feel.
-   Null whenever nothing is stored, so every caller falls back to its
-   ordinary loading state. */
+   was here before) or null. */
 export function peekJson(url: string, init?: RequestInit): any {
   try {
-    if (freshOpts()) return null;      // the reader just wrote: never show them stale
-    var hit = store.peek(store.keyFor(url, init));
-    return hit ? hit.json : null;
-  } catch (e) { return null; }
+    return freshOpts() ? null : store.peek(store.keyFor(url, init))?.json ?? null;
+  } catch { return null; }
 }

@@ -518,16 +518,19 @@ class McSettings extends LitElement {
   connectedCallback() { super.connectedCallback(); document.addEventListener('mc-install-available', this._onInstall); document.addEventListener('mc-push-healed', this._onPushHealed); this._loadPrefs(); this._reflectPush(); }
   disconnectedCallback() { super.disconnectedCallback(); document.removeEventListener('mc-install-available', this._onInstall); document.removeEventListener('mc-push-healed', this._onPushHealed); }
   _api() { return '/api/comments'; }
+  _post(path: string, body: unknown) {
+    return fetch(this._api() + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  }
   _loadPrefs() {
     const k = readKey(); if (!k) return;
-    fetch(this._api() + '/prefs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: k }) })
+    this._post('/prefs', { key: k })
       .then((r) => r.json()).then((d) => { if (d && d.ok) { this.prefs = d.prefs; window.mcPrefs = d.prefs; } }).catch(() => { /* keep defaults */ });
   }
   _setPref(patch: Record<string, unknown>) {
     const k = readKey(); if (!k) return;
     this.prefs = Object.assign({ receipts: 'auto', notify_reply: 1, notify_mention: 1, notify_dm: 1 }, this.prefs, patch);
     window.mcPrefs = this.prefs;
-    fetch(this._api() + '/prefs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: k, set: patch }) }).catch(() => { /* best effort */ });
+    this._post('/prefs', { key: k, set: patch }).catch(() => { /* best effort */ });
   }
   _notifyOn(kind: string) { return !this.prefs || this.prefs['notify_' + kind] !== 0; }
   _callsOn() { return !this.prefs || this.prefs.calls !== 0; }
@@ -554,7 +557,7 @@ class McSettings extends LitElement {
       return out;
     };
     const k = readKey(); if (!k) { this.blocked = merge([]); return; }
-    fetch(this._api() + '/dm/blocked', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: k }) })
+    this._post('/dm/blocked', { key: k })
       .then((r) => r.json()).then((d) => { this.blocked = merge((d && d.ok) ? d.blocked : []); }).catch(() => { this.blocked = merge([]); });
   }
   /* Unblock undoes BOTH halves: the DM shadow-block and the hide-list (with
@@ -566,8 +569,14 @@ class McSettings extends LitElement {
     list = list.filter((h) => h !== hash);
     try { localStorage.setItem('mc-muted', JSON.stringify(list)); } catch (e) { /* hide-list is best effort */ }
     const k = readKey(); if (!k) return;
-    fetch(this._api() + '/dm/block', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: k, hash, blocked: false }) }).catch(() => { /* best effort */ });
-    fetch(this._api() + '/prefs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: k, set: { muted: list.slice(0, 200) } }) }).catch(() => { /* best effort */ });
+    this._post('/dm/block', { key: k, hash, blocked: false })
+      .then(() => {
+        try { localStorage.removeItem('mc-dm-unread'); } catch {}
+        window.mcBadges?.refresh('dm', 300);
+        window.mcKit?.reroute?.();
+      })
+      .catch(() => { /* best effort */ });
+    this._post('/prefs', { key: k, set: { muted: list.slice(0, 200) } }).catch(() => { /* best effort */ });
   }
   _install() { if (window.mcInstall) window.mcInstall.prompt(); this.canInstall = false; }
 
@@ -632,10 +641,7 @@ class McSettings extends LitElement {
       const live = await reg.pushManager.getSubscription().catch(() => null);
       if (!live) { this.pushOn = false; return; }
       this.pushOn = true;
-      fetch(this._api() + '/push/register', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ key, platform: 'web', token: JSON.stringify(live.toJSON()) }),
-      }).catch(() => { /* best-effort refresh */ });
+      this._post('/push/register', { key, platform: 'web', token: JSON.stringify(live.toJSON()) }).catch(() => { /* best-effort refresh */ });
     } catch (e) { this.pushOn = false; }
   }
   async _togglePush() {
@@ -679,16 +685,10 @@ class McSettings extends LitElement {
     let prevOwner = '';
     try { prevOwner = localStorage.getItem('mc-push-owner') || ''; } catch (e) { prevOwner = ''; }
     if (prevOwner && prevOwner !== key) {
-      fetch(this._api() + '/push/unregister', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ key: prevOwner, token }),
-      }).catch(() => { /* best-effort */ });
+      this._post('/push/unregister', { key: prevOwner, token }).catch(() => { /* best-effort */ });
     }
     // 5) register the token to this identity
-    const res = await fetch(this._api() + '/push/register', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ key, platform: 'web', token }),
-    }).then((r) => r.json()).catch(() => null);
+    const res = await this._post('/push/register', { key, platform: 'web', token }).then((r) => r.json()).catch(() => null);
     if (!res || !res.ok) { this.pushMsg = "Couldn't register for notifications. Try again."; this.pushOn = false; return; }
     try { localStorage.setItem('mc-push-owner', key); } catch (e) { /* blocked */ }
     this.pushMsg = ''; this.pushOn = true;
@@ -699,10 +699,7 @@ class McSettings extends LitElement {
     if (sub) {
       const token = JSON.stringify(sub.toJSON());
       try { await sub.unsubscribe(); } catch (e) { /* keep going — still unregister */ }
-      fetch(this._api() + '/push/unregister', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ key, token }),
-      }).catch(() => { /* best-effort */ });
+      this._post('/push/unregister', { key, token }).catch(() => { /* best-effort */ });
     }
     try { localStorage.removeItem('mc-push-owner'); } catch (e) { /* blocked */ }
     this.pushMsg = ''; this.pushOn = false;
@@ -891,8 +888,8 @@ class McSettings extends LitElement {
     if (!ok) return;
     /* Exact keys, and prefixes for the families. Everything else survives. */
     const CLEARABLE = ['mc-dm-unread', 'mc-notif-unread', 'mc-admin', 'mc-social', 'mc-merecat',
-      'mc-presence', 'mc-flash', 'mc-posted-at', 'mc-merecat-prefill'];
-    const CLEARABLE_PREFIX = ['mc-altip-fail:'];
+      'mc-my-id', 'mc-flash', 'mc-posted-at', 'mc-merecat-prefill'];
+    const CLEARABLE_PREFIX = ['mc-altip-fail:', 'mc-store:'];
     try {
       const doomed: string[] = [];
       for (let i = 0; i < localStorage.length; i++) {
@@ -929,10 +926,9 @@ class McSettings extends LitElement {
         /* The cached pages belong to the identity, not the device: the next
            person to use this browser must inherit none of them. */
         try { if (window.mcStore && window.mcStore.forget) window.mcStore.forget(); } catch (e) { /* ignore */ }
-        localStorage.removeItem('mc-comment-key');
-        localStorage.removeItem('mc-dm-unread');
-        localStorage.removeItem('mc-notif-unread');
-        localStorage.removeItem('mc-admin');
+        ['mc-comment-key', 'mc-dm-unread', 'mc-notif-unread', 'mc-admin', 'mc-muted', 'mc-my-id',
+          'mc-dm-verified', 'mc-faith-v2', 'mc-faith-d2', 'mc-key-nudged', 'mc-key-boots']
+          .forEach((k) => localStorage.removeItem(k));
       } catch (e) { /* blocked */ }
       /* Deliberately a FULL load: the identity everything on this page was
          built around is gone, and only a fresh document is certain to leave

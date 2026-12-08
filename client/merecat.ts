@@ -38,6 +38,7 @@ export function installMerecat(B: Boot) {
   let section: any;
   let skeleton: (kind?: string) => any;
   let stale: any;
+  let stampFresh: () => void;
   let state: any;
   let swipeDismissesKeyboard: (ta: any, composer: any) => any;
 
@@ -927,6 +928,7 @@ export function installMerecat(B: Boot) {
             body: JSON.stringify({ key: state.key, chat: chatId, msg: msgSel, topic: pickedTopic.id }),
           }, [1000]).then(function (r) { return r.json(); }).then(function (d) {
             if (d.ok) {
+              stampFresh();
               var v = el('a', 'identity-action', 'forwarded \u2713 view it');
               v.href = 'community.html?topic=' + d.topic + '#comment-' + d.id;
               whoDiv.replaceChild(v, f);
@@ -1817,6 +1819,7 @@ export function installMerecat(B: Boot) {
     section = B.section;
     skeleton = B.skeleton;
     stale = B.stale;
+    stampFresh = B.stampFresh;
     state = B.state;
     swipeDismissesKeyboard = B.swipeDismissesKeyboard;
   }

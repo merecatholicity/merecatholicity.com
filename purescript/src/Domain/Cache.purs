@@ -34,6 +34,7 @@ module Domain.Cache
 import Prelude
 import Data.Foldable (any)
 import Data.String (Pattern(..), contains)
+import Data.String.CodeUnits (takeRight)
 
 -- | How a stored entry stands relative to now.
 data Freshness
@@ -54,10 +55,10 @@ staleMaxMs = 86400000.0
 -- | entry is not evidence of anything wrong, and refusing to show it would
 -- | punish the reader for their clock.
 classify :: Number -> Number -> Freshness
-classify age ttl
-  | age < ttl = Fresh
-  | age < staleMaxMs = Stale
-  | otherwise = Expired
+classify age ttl =
+  if age < ttl then Fresh
+  else if age < staleMaxMs then Stale
+  else Expired
 
 -- | An unread count's own TTL: the window the chrome may paint a stored number
 -- | in without asking again (the same ninety seconds the clients have always
@@ -72,13 +73,14 @@ badgeTtlMs = 90000.0
 -- | the honest answer until the read lands — the rungs below Fresh serve
 -- | CONTENT while it refreshes, and a count is not content.
 badgeShows :: Number -> Boolean
-badgeShows age = classify age badgeTtlMs == Fresh
+badgeShows age = age < badgeTtlMs
 
 -- | The membrane wants a string, not an ADT (see app/core.ts).
 freshnessTag :: Freshness -> String
-freshnessTag Fresh = "fresh"
-freshnessTag Stale = "stale"
-freshnessTag Expired = "expired"
+freshnessTag v = case v of
+  Fresh -> "fresh"
+  Stale -> "stale"
+  _ -> "expired"
 
 -- | May this read be written to disk?
 -- |
@@ -88,9 +90,12 @@ freshnessTag Expired = "expired"
 -- | a DM endpoint added tomorrow is excluded the day it is written rather than
 -- | the day someone remembers.
 -- |
--- | `key` is the store's own cache key, which begins with the request URL.
+-- | `key` is the store's own cache key (`url + "|" + body`). Requiring a
+-- | trailing `"|"` admits only empty-body reads (GETs), so a keyed POST body
+-- | carrying the member's raw secret `mc-comment-key` can never reach disk.
 persistable :: String -> Boolean
-persistable key = not (any (\p -> contains (Pattern p) key) forbidden)
+persistable key =
+  takeRight 1 key == "|" && not (any (\p -> contains (Pattern p) key) forbidden)
   where
   forbidden =
     [ "/dm/"          -- end-to-end encrypted; plaintext must never reach disk
@@ -110,6 +115,7 @@ maxBytes = 524288
 -- | no longer read instead of trying to interpret it — or when what was stored
 -- | must not stay on a device: 2 (2026-09-17) drops every member's copy of the
 -- | `/api/comments/recent` answers that carried the worker's env for six
--- | weeks (the secrets are rotated; the copies go too).
+-- | weeks; 3 (2026-12-08) drops `mc-store:*` blobs whose POST keys carried the
+-- | caller's raw identity key before `persistable` required an empty body.
 schema :: Int
-schema = 2
+schema = 3

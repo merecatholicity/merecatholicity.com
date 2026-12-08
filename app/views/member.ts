@@ -48,7 +48,7 @@ class McUsers extends LitElement {
         if (!d.ok) throw new Error(d.error || 'failed');
         this.roster = d.users || [];
       })
-      .catch(() => { this.err = 'The member list could not be loaded.'; });
+      .catch(() => { if (this.roster === null) this.err = 'The member list could not be loaded.'; });
   }
   visible() {
     const kit = this.kit;

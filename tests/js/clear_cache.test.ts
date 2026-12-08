@@ -57,6 +57,7 @@ test('the identity key and unsent drafts can never be cleared', () => {
     /* Reading positions and preferences are the reader's too — not caches. */
     assert.ok(!'mc-readpos:/bishop-presbyter.html'.startsWith(entry), `${entry} would sweep reading positions`);
     assert.ok(!'mc-agreed-at'.startsWith(entry), `${entry} would sweep the terms agreement`);
+    assert.ok(!'mc-presence'.startsWith(entry), `${entry} would reset the client-only online-visibility setting`);
   }
 });
 
@@ -65,7 +66,7 @@ test('every clearable entry really is derived data', () => {
      losing it costs a refetch and nothing else. Anything added here later
      should be able to pass the same sentence. */
   const DERIVED = new Set(['mc-dm-unread', 'mc-notif-unread', 'mc-admin', 'mc-social', 'mc-merecat',
-    'mc-presence', 'mc-flash', 'mc-posted-at', 'mc-merecat-prefill', 'mc-altip-fail:']);
+    'mc-my-id', 'mc-flash', 'mc-posted-at', 'mc-merecat-prefill', 'mc-altip-fail:', 'mc-store:']);
   for (const entry of listed('CLEARABLE').concat(listed('CLEARABLE_PREFIX'))) {
     assert.ok(DERIVED.has(entry),
       `${entry} was added to the clearable set — confirm it is derived data that the ` +

@@ -63,11 +63,11 @@ export function installDmInbox(B: Boot) {
   var dmAsking = false;
   function dmUnreadCheck(force?: boolean) {
     if (!state.key) return;
+    var c = dmCacheGet();
+    if (!force && c && (window.mcCore ? window.mcCore.cacheBadgeShows(Date.now() - (Number(c.at) || 0)) : Date.now() - c.at < 90000)) return;
     /* The shell's badges own this read where they stand (app/badges.ts): one
        road, one answer. */
     if (window.mcBadges) { window.mcBadges.refresh('dm', force ? 300 : 0); return; }
-    var c = dmCacheGet();
-    if (!force && c && Date.now() - c.at < 90000) return;
     /* An in-flight flag keeps parallel boots quiet. It used to re-stamp the
        stored count instead, which made last visit's number look fresh — and
        the chrome painted it (2026-09-17). The stamp is when the number was

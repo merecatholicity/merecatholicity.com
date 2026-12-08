@@ -16,7 +16,7 @@
    Exposed as window.mcApi by the shell. */
 
 import * as store from './store.ts';
-import { fetchRetry, freshOpts, configure as configureTransport } from './transport.ts';
+import { fetchRetry, freshOpts, stampFresh, configure as configureTransport } from './transport.ts';
 import type { DmRosterPayload, DmThreadPayload, DmThreadsPayload } from './wire.ts';
 
 const API = '/api/comments';
@@ -38,7 +38,7 @@ function q(sep: string) { return keyFn() && freshFn() ? sep + 'fresh=1' : ''; }
 
 /* a cached GET (through the store) */
 function get<T = any>(url: string, ttl: number): Promise<T> {
-  return store.fetchJson(tx, url, undefined, { ttl, bypass: freshFn() }) as Promise<T>;
+  return store.fetchJson(tx, url, freshOpts(), { ttl, bypass: freshFn() }) as Promise<T>;
 }
 /* a cached POST-read (keyed reads that are still safe to memo briefly) */
 function postRead<T = any>(path: string, body: unknown, ttl: number): Promise<T> {
@@ -53,8 +53,10 @@ function write<T = any>(base: string, path: string, body: unknown, invalidate?: 
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   })).then((r) => r.json()).then((d) => {
-    if (d && d.ok && invalidate) (invalidate.length ? invalidate : [null])
-      .forEach((p: string | null) => store.invalidate(p == null ? undefined : p));
+    if (d && d.ok && invalidate) {
+      if (invalidate.indexOf('') !== -1) stampFresh();
+      else invalidate.forEach((p: string | null) => store.invalidate(p == null ? undefined : p));
+    }
     return d as T;
   });
 }
@@ -102,7 +104,7 @@ export const notifications = (p?: number) => postRead('/notifications', { key: k
 export const notificationsRead = () => write(API, '/notifications/read', { key: keyFn() }, [API + '/notifications']);
 
 /* ---- profiles ---- */
-export const saveProfile = (fields: Record<string, unknown>) => write(API, '/profile', { ...fields, key: keyFn() }, [API + '/profile']);
+export const saveProfile = (fields: Record<string, unknown>) => write(API, '/profile', { ...fields, key: keyFn() }, ['']);
 
 /* ---- merecat (the librarian) ---- */
 export const merecatUsage = () => write(MERECAT, '/usage', { key: keyFn() }, []);

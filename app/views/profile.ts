@@ -46,7 +46,7 @@ class McProfile extends LitElement {
         if (!d.ok) throw new Error(d.error || 'failed');
         this.profile = d.profile;
       })
-      .catch(() => { this.err = 'load'; });
+      .catch(() => { if (!this.profile) this.err = 'load'; });
   }
   updated() {
     if (!this.profile) return;
@@ -254,7 +254,7 @@ class McInbox extends LitElement {
     if (this.err === 'load') return html`${head}<div class="mc-dmsearch"></div><p class="comments-status">The inbox could not be loaded.${retryTpl(this, { kit: this.kit })}</p>`;
     if (!this.d) return html`${head}<div class="mc-dmsearch"></div>${skelTpl()}`;
     const d = this.d;
-    const href = (i: number) => 'messages.html&p=' + i;
+    const href = (i: number) => 'messages.html?p=' + i;
     return html`${head}
       <div class="mc-dmsearch"></div>
       ${d.threads.length ? pagerTpl(d.total, d.per, d.page, href) : nothing}

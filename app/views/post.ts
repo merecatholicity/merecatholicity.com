@@ -6,7 +6,7 @@
    2026-09-16 (One UI): client/board.ts's commentNode is a one-line door here. */
 
 import * as Core from '../core.ts';
-import { fetchRetry } from '../transport.ts';
+import { fetchRetry, stampFresh } from '../transport.ts';
 
 function el(tag: string, cls?: string, text?: string): HTMLElement {
   var node = document.createElement(tag);
@@ -149,8 +149,8 @@ function el(tag: string, cls?: string, text?: string): HTMLElement {
             if (d.ok) {
               article.remove();
               /* Same freshness stamp as posting: the deleter's own reloads
-                 must not resurrect the comment from the list cache. */
-              try { localStorage.setItem('mc-posted-at', String(Date.now())); } catch (e2) {}
+                 must not resurrect the comment from the list or SWR cache. */
+              stampFresh();
             } else kit.setStatus(d.error || 'Could not delete the comment.');
           }).catch(function () {
             kit.setStatus('Network error. The comment was not deleted.');

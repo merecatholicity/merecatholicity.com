@@ -35,6 +35,7 @@ export function installDmMessage(B: Boot) {
   let dmForwardPicker: (m: unknown, ctx: unknown) => any;
   let dmPlain: (m: unknown, ctx: unknown) => any;
   let dmReseal: (plaintext: unknown, m: unknown) => any;
+  let dmUnreadCheck: (force?: boolean) => void;
 
   /* ---- Disappearing messages: the expiry note + chooser, and the per-message
      save toggle. The lifetime is per-conversation; either party changes it and
@@ -456,6 +457,7 @@ export function installDmMessage(B: Boot) {
         body: JSON.stringify(Object.assign({ key: state.key }, target)) })
         .then(function (r) { return r.json(); })
         .then(function (d) { if (d && typeof d.notif_unread === 'number') notifCacheSet(d.notif_unread); })   // the bells it read
+        .then(function () { dmUnreadCheck(true); })
         .catch(function () { /* next open settles it */ });
     }, 1200);
   }
@@ -838,6 +840,7 @@ export function installDmMessage(B: Boot) {
     dmForwardPicker = B.dmForwardPicker;
     dmPlain = B.dmPlain;
     dmReseal = B.dmReseal;
+    dmUnreadCheck = B.dmUnreadCheck;
   }
   function run() { /* nothing of this module ran at the boot's top level */ }
   return { bind, run, exports: { dmDayNode, dmExpiryNode, dmFlash, dmMakeRedacted, dmMarkEdited, dmMediaEncryptFile, dmParseText, dmQuoteText, dmReadByInfo, dmRenderMsg, dmReplyClean, dmReplyRef, dmSaveEdit, dmSeenPing, dmTtlChoices, dmTtlLabel, dmWrapText, fmtBytes, playSound, swipeDismissesKeyboard } };

@@ -26,6 +26,7 @@ export function installSurface(B: Boot) {
   let emojiImg: (path: any, code: any) => any;
   let profileHref: (hash: any) => any;
   let skeleton: (kind?: string) => any;
+  let stampFresh: () => void;
   let state: any;
   let wallAvatarInto: (host: any, hash: any, avatar: any) => any;
 
@@ -448,7 +449,11 @@ export function installSurface(B: Boot) {
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (blockedOut(d)) return;
-        if (d && d.ok) { ent.cells = (d.reacts || []).map(function (c: any) { return { e: String(c.e), n: Number(c.n) || 0 }; }); ent.mine = String(d.emoji || ''); }
+        if (d && d.ok) {
+          ent.cells = (d.reacts || []).map(function (c: any) { return { e: String(c.e), n: Number(c.n) || 0 }; });
+          ent.mine = String(d.emoji || '');
+          if (target === 'post') stampFresh();
+        }
         else { ent.cells = before; ent.mine = was; }
         repaint(target, id);
       })
@@ -604,6 +609,7 @@ export function installSurface(B: Boot) {
     emojiImg = B.emojiImg;
     profileHref = B.profileHref;
     skeleton = B.skeleton;
+    stampFresh = B.stampFresh;
     state = B.state;
     wallAvatarInto = B.wallAvatarInto;
   }

@@ -17,6 +17,7 @@
    hangup during a gap surfaces as pc failure within the ~10 s grace). A full
    page reload kills the pc and the call ends: the honest story. */
 import * as core from './core.ts';
+import { cachedJson, freshOpts } from './transport.ts';
 
 declare global {
   interface Window {
@@ -153,7 +154,7 @@ export function installCall() {
     try { return (core as any).displayName(hash); } catch (e) { return hash.slice(0, 8); }
   }
   function fetchNick(hash: string, callId: string) {
-    fetch(API + '/profile?hash=' + hash).then((r) => r.json()).then((d: any) => {
+    fetch(API + '/profile?hash=' + hash, freshOpts()).then((r) => r.json()).then((d: any) => {
       if (d && d.ok && d.profile && d.profile.nick) {
         nickCache[hash] = d.profile.nick;
         if (CALL.id === callId) {
@@ -318,7 +319,7 @@ export function installCall() {
      this and race to the same verdict; Ended is absorbing, and the loser of
      the race just sees the other's plain 'end' signal. */
   function startIdleWatch(pc: any) {
-    fetch(API + '/config').then((r) => r.json()).then((cfg: any) => {
+    cachedJson(API + '/config', undefined, 300000).then((cfg: any) => {
       const c = (cfg && cfg.calls) || {};
       if (!c.idle_hangup) return;
       if (CALL.pc !== pc || CALL.state !== 'Active') return;

@@ -72,12 +72,21 @@ test('persistable: private and moderation surfaces stay off the device', () => {
   for (const k of no) assert.equal(Cache.persistable(k), false, k);
 });
 
+test('persistable: keyed POST bodies never write raw identity keys to disk', () => {
+  const no = [
+    '/api/comments/board/unread|{"key":"SECRET_KEY"}',
+    '/api/comments/board/reads|{"key":"SECRET_KEY","cat":"pub"}',
+    '/api/comments/notifications|{"key":"SECRET_KEY","p":1}',
+  ];
+  for (const k of no) assert.equal(Cache.persistable(k), false, k);
+});
+
 test('the store has a ceiling and a schema stamp', () => {
   /* The ceiling keeps the synchronous hydrate cheap; the schema lets a deploy
      discard a shape it can no longer read instead of interpreting it. */
   assert.equal(Cache.maxBytes, 524288);
   assert.equal(typeof Cache.schema, 'number');
-  assert.ok(Cache.schema >= 2, 'schema 2 (2026-09-17) drops the stored /recent answers that carried the worker env');
+  assert.equal(Cache.schema, 3, 'schema 3 (2026-12-08) discards blobs whose POST keys carried raw identity keys');
 });
 
 test('badgeShows: an unread count is painted only while it is fresh (2026-09-17)', () => {

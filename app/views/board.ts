@@ -111,6 +111,7 @@ class McBoardIndex extends LitElement {
     if (this._refetchT) clearTimeout(this._refetchT);
     const kit = this.kit;
     this._refetchT = setTimeout(() => {
+      if (window.mcStore) window.mcStore.invalidate(kit.API + '/board');
       fetchRetry(kit.API + '/board?cb=' + Date.now(), {}, [1000])
         .then((r: Response) => r.json()).then((d: any) => { if (d && d.ok) this.stats = d.cats; }).catch(() => {});
     }, 1500);
@@ -276,7 +277,7 @@ class McBoardCat extends LitElement {
           }).catch(() => {});
         }
       })
-      .catch(() => { this.err = 'Could not load the topics.'; });
+      .catch(() => { if (!this.payload) this.err = 'Could not load the topics.'; });
     /* Live: new topics appear and rows re-sort as posts happen (page 1 only —
        new activity always lands on the first page). The back room isn't broadcast. */
     if (window.mcLive && this.catKey !== 'adminsonly') window.mcLive.board.sub(['cat:' + this.catKey]);
@@ -293,6 +294,7 @@ class McBoardCat extends LitElement {
     if (this._refetchT) clearTimeout(this._refetchT);
     const kit = this.kit;
     this._refetchT = setTimeout(() => {
+      if (window.mcStore) window.mcStore.invalidate(kit.API + '/board/cat?cat=' + this.catKey);
       fetchRetry(kit.API + '/board/cat?cat=' + this.catKey + '&p=1&cb=' + Date.now(), {}, [1000])
         .then((r: Response) => r.json()).then((d: any) => { if (d && d.ok) this.payload = d; }).catch(() => {});
     }, 1500);
@@ -368,14 +370,19 @@ class McBoardCat extends LitElement {
       section.querySelector('.comment-form .board-title'));
   }
   updated() {
-    /* admin corners are Wave E machinery: mount imperatively per row, once */
+    /* admin corners are Wave E machinery: mount imperatively per row, and
+       refresh if SWR or live moderation changed the topic's flags/title */
     const kit = this.kit;
     if (!kit.isAdmin() || !this.payload) return;
     this.querySelectorAll('.board-topic[data-tid]').forEach((row) => {
-      if (row.hasAttribute('data-corner')) return;
-      row.setAttribute('data-corner', '1');
       const t = this.payload.topics.find((x: any) => String(x.id) === row.getAttribute('data-tid'));
-      if (t) row.appendChild(kit.topicAdminCorner(t, this.catKey));
+      if (!t) return;
+      const sig = [t.sticky, t.locked, t.readonly, t.title].join('|');
+      if (row.getAttribute('data-corner') === sig) return;
+      row.setAttribute('data-corner', sig);
+      const old = row.querySelector('.board-admin-corner');
+      if (old) old.remove();
+      row.appendChild(kit.topicAdminCorner(t, this.catKey));
     });
   }
   /* The whole topic row is a click target into the topic; a nested link (the
