@@ -72,7 +72,7 @@ never in any committed file. The identity hashes and Turnstile sitekeys in the r
 ## Repository layout
 
 The root holds only tool-convention files (`Makefile`, `package.json` + lock,
-`tsconfig.json`, `globals.d.ts`, `.gitignore`, `README.md`, `CLAUDE.md`, `LICENSE*`); a review or a
+`tsconfig.json`, `globals.d.ts`, `.gitignore`, `README.md`, `CLAUDE.md` + `AGENTS.md`, `LICENSE*`); a review or a
 hand-over note is a dated file under `docs/architecture/reviews/`; `local/` is the box's own and
 ignored. **`docs/` is the served site and a MIXTURE**: hand-maintained source is tracked, everything
 the build writes is git-ignored and rebuilt, `tests/py/test_docs_sources.py` enforces the split; a

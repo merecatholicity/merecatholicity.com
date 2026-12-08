@@ -17,7 +17,6 @@ export function installAdminCore(B: Boot) {
   let isSharedV4Client: (ip: any) => any;
   let pageKey: any;
   let postMenu: (opts: any) => any;
-  let profileLimits: () => any;
   let renderTrustLine: (line: any, hash: any, trusted: any) => any;
   let section: any;
   let skeleton: (kind?: string) => any;
@@ -120,7 +119,7 @@ export function installAdminCore(B: Boot) {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ key: state.key, hash: hash, locked: !locked }),
         }).then(function (r) { return r.json(); }).then(function (d) {
-          if (d.ok) location.reload();
+          if (d.ok) { stampFresh(); location.reload(); }
         }).catch(function () {});
       };
       if (locked) doLock();
@@ -231,7 +230,7 @@ export function installAdminCore(B: Boot) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ key: state.key, ips: keys, banned: banned }),
     }).then(function (r) { return r.json(); }).then(function (d) {
-      if (d.ok) location.reload();
+      if (d.ok) { stampFresh(); location.reload(); }
     }).catch(function () {});
   }
 
@@ -284,7 +283,7 @@ export function installAdminCore(B: Boot) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ key: state.key, hash: hash }),
           }).then(function (r) { return r.json(); }).then(function (d) {
-            if (d.ok) location.reload();
+            if (d.ok) { stampFresh(); location.reload(); }
           }).catch(function () {});
         });
       });
@@ -368,51 +367,7 @@ export function installAdminCore(B: Boot) {
     card.appendChild(slot);
     open.addEventListener('click', function (e: any) {
       e.preventDefault();
-      slot.textContent = '';
-      function field(label: any, value: any, max: any, tag?: any) {
-        slot.appendChild(el('div', 'profile-label', label));
-        var inp = el(tag || 'input', 'key-input');
-        if (!tag) inp.type = 'text';
-        inp.value = value || '';
-        inp.maxLength = max;
-        slot.appendChild(inp);
-        return inp;
-      }
-      var PLIM = profileLimits();
-      var nick = field('Nickname', prof.nick, PLIM.nick);
-      var bio = field('Bio', prof.bio, PLIM.bio, 'textarea');
-      var sig = field('Signature', prof.signature, PLIM.sig, 'textarea');
-      var avRow = el('label', 'profile-label');
-      var avChk = el('input');
-      avChk.type = 'checkbox';
-      avRow.appendChild(avChk);
-      avRow.appendChild(document.createTextNode(' Remove their avatar'));
-      slot.appendChild(avRow);
-      var note = el('p', 'comments-status', '');
-      var save = el('button', 'btn btn-send', 'Save (admin)');
-      var cancel = el('a', 'identity-action', 'Cancel');
-      cancel.href = '#';
-      slot.appendChild(save);
-      slot.appendChild(document.createTextNode(' '));
-      slot.appendChild(cancel);
-      slot.appendChild(note);
-      cancel.addEventListener('click', function (ev: any) { ev.preventDefault(); location.reload(); });
-      save.addEventListener('click', function () {
-        save.disabled = true;
-        note.textContent = 'Saving…';
-        fetchRetry(API + '/profile/admin', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ key: state.key, hash: hash, nick: nick.value,
-            bio: bio.value, signature: sig.value, clear_avatar: avChk.checked }),
-        }, [1000]).then(function (r) { return r.json(); }).then(function (d) {
-          if (d.ok) { location.reload(); return; }
-          save.disabled = false;
-          note.textContent = 'Could not save: ' + (d.error || 'try again.');
-        }).catch(function () {
-          save.disabled = false;
-          note.textContent = 'Network hiccup. Try again.';
-        });
-      });
+      B.ensure('admin').then(function () { B.openAdminProfileForm(slot, hash, prof); });
     });
   }
 
@@ -427,7 +382,6 @@ export function installAdminCore(B: Boot) {
     isSharedV4Client = B.isSharedV4Client;
     pageKey = B.pageKey;
     postMenu = B.postMenu;
-    profileLimits = B.profileLimits;
     renderTrustLine = B.renderTrustLine;
     section = B.section;
     skeleton = B.skeleton;
