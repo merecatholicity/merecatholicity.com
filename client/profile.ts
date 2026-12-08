@@ -76,8 +76,8 @@ export function installProfile(B: Boot) {
      profile. Codes are stored; labels and order come from the PureScript
      kernel (Domain.Faith via window.mcCore), the same source the worker
      reads — single-sourced, nothing to keep in step by hand. */
-  var FAITH_STORE = 'mc-faith';
-  var FAITH_DETAIL_STORE = 'mc-faith-detail';
+  var FAITH_STORE = 'mc-faith-v2';
+  var FAITH_DETAIL_STORE = 'mc-faith-d2';
 
   /* Faith code↔label + display order, single-sourced from the PureScript
      Domain.Faith via window.mcCore. The bundle is required (Wave F, 2026-08-01):
@@ -125,6 +125,13 @@ export function installProfile(B: Boot) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ key: key, set: { faith: code, faith_detail: detail ?? null } }),
     }).catch(function () {});
+  }
+  function isFreshProfile(p: Record<string, unknown>) {
+    return !p.faith && !p.posts && !p.nick && !p.bio && !p.signature && !p.avatar && !p.handle && !p.links;
+  }
+  function profileFaith(p: Record<string, unknown>): [string, unknown] {
+    var local = p.hash === state.myHash && isFreshProfile(p);
+    return [(p.faith as string) || (local && getFaith()) || '', p.faith_detail || (local ? getFaithDetail() : null)];
   }
 
   /* Mute is self-moderation for a pseudonymous room: a purely local list of
@@ -415,29 +422,20 @@ export function installProfile(B: Boot) {
     if (loggedIn) {
       /* First line: where to go, grouped — your activity (the two badge feeds),
          then people (you, then the roster), then search over it all. */
-      var notifLink = el('a', 'identity-action', 'Notifications');
-      notifLink.href = 'community.html?notifications=1';
-      line.appendChild(notifLink);
-      var nc = notifCacheGet();
-      if (nc && nc.n > 0) line.appendChild(el('span', 'dm-unread', ' (' + nc.n + ')'));
-      line.appendChild(document.createTextNode(' · '));
-      var inboxLink = el('a', 'identity-action', 'Inbox');
-      inboxLink.href = 'messages.html';
-      line.appendChild(inboxLink);
-      var dmc = dmCacheGet();
-      if (dmc && dmc.n > 0) line.appendChild(el('span', 'dm-unread', ' (' + dmc.n + ')'));
-      line.appendChild(document.createTextNode(' · '));
-      var viewProfileLink = el('a', 'identity-action', 'View My Profile');
-      viewProfileLink.href = profileHref(state.myHash);
-      line.appendChild(viewProfileLink);
-      line.appendChild(document.createTextNode(' · '));
-      var usersLink = el('a', 'identity-action', 'User List');
-      usersLink.href = 'community.html?users=1';
-      line.appendChild(usersLink);
-      line.appendChild(document.createTextNode(' · '));
-      var searchLink = el('a', 'identity-action', 'Search');
-      searchLink.href = 'community.html?q=';
-      line.appendChild(searchLink);
+      var links: [string, string, { n?: number } | null][] = [
+        ['Notifications', 'community.html?notifications=1', notifCacheGet()],
+        ['Inbox', 'messages.html', dmCacheGet()],
+        ['View My Profile', profileHref(state.myHash), null],
+        ['User List', 'community.html?users=1', null],
+        ['Search', 'community.html?q=', null],
+      ];
+      links.forEach(function (it, i) {
+        if (i) line.appendChild(document.createTextNode(' · '));
+        var a = el('a', 'identity-action', it[0]);
+        a.href = it[1];
+        line.appendChild(a);
+        if (it[2] && it[2].n && it[2].n > 0) line.appendChild(el('span', 'dm-unread', ' (' + it[2].n + ')'));
+      });
       /* merecat is NOT listed here — it has its own tab in the app rail / bottom
          bar and is clearly marked there; a second entry on this line is redundant. */
       /* The platform-level identity controls (who you are, Show my key, Logout)
@@ -597,6 +595,7 @@ export function installProfile(B: Boot) {
       if (key.length < 16) { input.focus(); return; }
       setKey(key);
       state.key = key;
+      setFaith('');
       /* Fresh login must be re-checked against lock/ban at once, not ride a
          stale badge cache. */
       try { localStorage.removeItem(DM_CACHE); } catch (e) {}
@@ -655,6 +654,7 @@ export function installProfile(B: Boot) {
     /* resolves true | 'declined' | false — see the note above */
     return asked.then(function (ok: boolean): boolean | string | Promise<boolean> {
       if (!ok) return 'declined';
+      setFaith('');
       setKey(key);
       state.key = key;
       try { localStorage.removeItem(DM_CACHE); } catch (e) {}
@@ -739,6 +739,8 @@ export function installProfile(B: Boot) {
         if (d && d.ok && d.profile) {
           state.myNick = d.profile.nick || '';
           state.myAdmin = !!d.profile.admin;
+          if (d.profile.faith) setFaith(d.profile.faith, d.profile.faith_detail);
+          else if (!isFreshProfile(d.profile)) setFaith('');
         }
         state.profileLoaded = true;
         /* Bridge admin status to the platform chrome (the Settings gear reads this
@@ -940,11 +942,9 @@ export function installProfile(B: Boot) {
     if (p.nick) names.appendChild(el('div', 'profile-assigned', p.assigned));
     if (p.handle) names.appendChild(el('div', 'profile-assigned profile-handle', '@' + p.handle));
     if (p.admin) names.appendChild(el('span', 'comment-admin', '(admin)'));
-    /* The faith declaration. For one's own profile it falls back to the local
-       choice before the first post has carried it to the server. */
-    var useLocalFaith = !p.faith && p.hash === state.myHash;
-    var faithCode = p.faith || (useLocalFaith ? getFaith() : '');
-    var faithDetail = p.faith_detail || (useLocalFaith ? getFaithDetail() : null);
+    /* The faith declaration. For one's own brand-new profile it falls back to
+       the local choice before the first post has carried it to the server. */
+    var pf = profileFaith(p), faithCode = pf[0], faithDetail = pf[1];
     if (faithCode || faithDetail) {
       var faithSlot = el('div');
       names.appendChild(faithSlot);
@@ -1082,7 +1082,9 @@ export function installProfile(B: Boot) {
       host.appendChild(row);
     });
     return function () {
-      return { website: linkInputs.website.value, x: linkInputs.x.value, facebook: linkInputs.facebook.value, instagram: linkInputs.instagram.value, tiktok: linkInputs.tiktok.value };
+      var out: Record<string, string> = {};
+      SOCIAL_ORDER.forEach(function (plat: string) { out[plat] = linkInputs[plat].value; });
+      return out;
     };
   }
 
@@ -1098,9 +1100,7 @@ export function installProfile(B: Boot) {
     card.appendChild(el('p', 'key-note',
       'Your assigned name ' + p.assigned + ' always stays as your identifier. ' +
       'A custom nickname simply shows first.'));
-    var useLocal = !p.faith && p.hash === state.myHash;
-    var chosenFaith = p.faith || (useLocal ? getFaith() : '') || '';
-    var chosenDetail: unknown = p.faith_detail || (useLocal ? getFaithDetail() : null);
+    var pf = profileFaith(p), chosenFaith = pf[0], chosenDetail: unknown = pf[1];
     card.appendChild(faithRadios(chosenFaith, chosenDetail, true, function (code: any, detail: unknown) {
       chosenFaith = code;
       chosenDetail = detail;

@@ -320,8 +320,8 @@ async function handlePost(request: Request, env: Env, ctx: ExecutionContext) {
   if (authorHash && fi.faith) {
     await env.DB.prepare(
       'INSERT INTO profiles (hash, faith, faith_detail, created_at, updated_at) VALUES (?1, ?2, ?3, ?4, ?4) ' +
-      "ON CONFLICT(hash) DO UPDATE SET faith = CASE WHEN profiles.faith IS NULL OR profiles.faith IN ('nicene', 'indo-european') THEN ?2 ELSE profiles.faith END, " +
-      "faith_detail = CASE WHEN profiles.faith IS NULL OR profiles.faith IN ('nicene', 'indo-european') THEN COALESCE(?3, profiles.faith_detail) ELSE profiles.faith_detail END"
+      "ON CONFLICT(hash) DO UPDATE SET faith = CASE WHEN profiles.faith IS NULL OR profiles.faith IN ('nicene', 'indo-european', 'seeker') THEN ?2 ELSE profiles.faith END, " +
+      "faith_detail = CASE WHEN profiles.faith IS NULL OR profiles.faith IN ('nicene', 'indo-european', 'seeker') THEN COALESCE(?3, profiles.faith_detail) ELSE profiles.faith_detail END"
     ).bind(authorHash, fi.faith, fi.detailJson, createdAt).run();
   }
 

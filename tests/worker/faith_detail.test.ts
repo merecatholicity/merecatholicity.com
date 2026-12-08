@@ -4,8 +4,8 @@
  * admin governance via /profile/admin and /profile/clear (2026-12-08).
  *
  * What would break silently:
- *  - /config serving retired 'nicene' or 'indo-european', or GET /profile
- *    leaking legacy 'nicene' / 'indo-european' rows before re-selection;
+ *  - /config serving retired 'nicene', 'indo-european', or 'seeker', or GET /profile
+ *    leaking legacy 'nicene' / 'indo-european' / 'seeker' rows before re-selection;
  *  - POST /prefs accepting unscreened free text in faith_detail.note or
  *    stamping profiles.verified_at;
  *  - POST /profile failing to normalize/strip stale cross-tradition fields,
@@ -57,10 +57,11 @@ test('GET /api/comments/config serves the 9 top-level faiths and excludes retire
     'anglican',
     'reformed',
     'christian',
-    'seeker',
+    'seeking',
   ]);
   assert.equal(codes.includes('nicene'), false, 'retired nicene must not be served');
   assert.equal(codes.includes('indo-european'), false, 'retired indo-european must not be served');
+  assert.equal(codes.includes('seeker'), false, 'retired seeker must not be served');
   for (let i = 0; i < res.json.faiths.length; i++) {
     assert.equal(res.json.faiths[i].order, i);
     assert.equal(typeof res.json.faiths[i].label, 'string');
@@ -70,15 +71,21 @@ test('GET /api/comments/config serves the 9 top-level faiths and excludes retire
   db.close();
 });
 
-test('GET /api/comments/profile hides legacy nicene and indo-european faith rows as null', async () => {
+test('GET /api/comments/profile hides legacy nicene, indo-european, and seeker faith rows as null', async () => {
   const { db, env } = setupDb();
   establish(db, alice.hash);
   establish(db, bob.hash);
+  establish(db, carol.hash);
   db.prepare("UPDATE profiles SET faith = 'nicene', faith_detail = NULL WHERE hash = ?").run(alice.hash);
   db.prepare("UPDATE profiles SET faith = 'indo-european', faith_detail = NULL WHERE hash = ?").run(bob.hash);
+  db.prepare("UPDATE profiles SET faith = 'seeker', faith_detail = NULL WHERE hash = ?").run(carol.hash);
 
-  const [alicePub, bobPub] = await Promise.all([serveId(env, alice.hash), serveId(env, bob.hash)]);
-  assert.ok(alicePub && bobPub);
+  const [alicePub, bobPub, carolPub] = await Promise.all([
+    serveId(env, alice.hash),
+    serveId(env, bob.hash),
+    serveId(env, carol.hash),
+  ]);
+  assert.ok(alicePub && bobPub && carolPub);
 
   const r1 = await call(worker, env, 'GET', `/api/comments/profile?hash=${alicePub}&fresh=1`);
   assert.equal(r1.status, 200);
@@ -89,6 +96,11 @@ test('GET /api/comments/profile hides legacy nicene and indo-european faith rows
   assert.equal(r2.status, 200);
   assert.equal(r2.json.profile.faith, null, 'legacy indo-european hidden on GET /profile');
   assert.equal(r2.json.profile.faith_detail, null);
+
+  const r3 = await call(worker, env, 'GET', `/api/comments/profile?hash=${carolPub}&fresh=1`);
+  assert.equal(r3.status, 200);
+  assert.equal(r3.json.profile.faith, null, 'legacy seeker hidden on GET /profile');
+  assert.equal(r3.json.profile.faith_detail, null);
 
   db.close();
 });

@@ -302,7 +302,7 @@ async function handlePrefs(request: Request, env: Env) {
       const fi = cleanFaithInput(set.faith, set.faith_detail, { allowNote: false });
       if (fi.faith) {
         await env.DB.prepare(
-          "UPDATE profiles SET faith = ?2, faith_detail = ?3, updated_at = ?4 WHERE hash = ?1 AND (faith IS NULL OR faith IN ('nicene', 'indo-european'))"
+          "UPDATE profiles SET faith = ?2, faith_detail = ?3, updated_at = ?4 WHERE hash = ?1 AND (faith IS NULL OR faith IN ('nicene', 'indo-european', 'seeker'))"
         ).bind(me, fi.faith, fi.detailJson, now).run();
       }
     }

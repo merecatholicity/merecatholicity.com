@@ -34,12 +34,16 @@ test('faith membrane: 9 traditions, legacy codes hidden, normalize/hydrate/profi
   assert.equal(FaithKit.faithSchema.length, 9);
   assert.equal(FaithKit.faithNoteMax, 280);
   assert.equal(Core.faithLabel('eastern-orthodox:antiochian'), 'Eastern Orthodox · Antiochian');
+  assert.equal(Core.faithLabel('seeking'), 'Seeker');
   assert.equal(Core.faithLabel('nicene'), '');
   assert.equal(Core.faithLabel('indo-european'), '');
+  assert.equal(Core.faithLabel('seeker'), '');
   assert.equal(Core.faithLabel('bogus'), '', 'Nothing -> ""');
   assert.equal(Core.faithLabel(null as never), '', 'nullish -> ""');
   assert.equal(Core.faithIsValidCode('catholic:rome:latin-trad'), true);
+  assert.equal(Core.faithIsValidCode('seeking'), true);
   assert.equal(Core.faithIsValidCode('nicene'), false);
+  assert.equal(Core.faithIsValidCode('seeker'), false);
 
   const norm = FaithKit.faithNormalize({
     tradition: 'lutheran',

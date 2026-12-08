@@ -1,7 +1,7 @@
 /* Domain.Faith & Domain.FaithDetail — the 9-tradition faith declaration schema,
    compact badge labels, normalization, hydration, and profile card view. Legacy
-   `"nicene"` and `"indo-european"` codes are absent and display nothing until a
-   member picks a new tradition in Edit Profile. */
+   `"nicene"`, `"indo-european"`, and `"seeker"` codes are absent and display nothing
+   until a member picks a new tradition in Edit Profile. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as Faith from '../../purescript/output/Domain.Faith/index.js';
@@ -48,7 +48,7 @@ const EXPECTED_BADGES: Array<[string, string]> = [
   ['reformed:ref-catholic', 'Reformed · Reformed Catholic'],
   ['christian', 'Christian'],
   ['christian:nicene', 'Nicene Christian'],
-  ['seeker', 'Seeker'],
+  ['seeking', 'Seeker'],
 ];
 
 test('faithList and faithSchema: 9 traditions in exact order', () => {
@@ -65,7 +65,7 @@ test('faithList and faithSchema: 9 traditions in exact order', () => {
       ['anglican', 'Anglican'],
       ['reformed', 'Reformed'],
       ['christian', 'Christian (just Christian / unsure)'],
-      ['seeker', 'Seeker'],
+      ['seeking', 'Seeker'],
     ],
   );
   assert.deepEqual(
@@ -74,8 +74,8 @@ test('faithList and faithSchema: 9 traditions in exact order', () => {
   );
 });
 
-test('legacy "nicene" and "indo-european" and unknown codes display nothing', () => {
-  for (const bad of ['', 'nicene', 'indo-european', 'bogus', 'catholic:rome:bogus', 'lutheran:bogus']) {
+test('legacy "nicene", "indo-european", "seeker" and unknown codes display nothing', () => {
+  for (const bad of ['', 'nicene', 'indo-european', 'seeker', 'bogus', 'catholic:rome:bogus', 'lutheran:bogus']) {
     assert.equal(flabel(bad), '', `${bad} -> no label`);
     assert.equal(Faith.isValidCode(bad), false, `${bad} -> invalid`);
     assert.deepEqual(FaithDetail.seedFromCode(bad), FaithDetail.emptyRaw, `${bad} -> empty seed`);
@@ -205,11 +205,11 @@ test('normalize: validates across all 9 traditions and strips cross-tradition fi
   assert.equal(FaithDetail.normalize({ ...FaithDetail.emptyRaw, tradition: 'christian', catholic: 'no' }).code, 'christian');
 
   // Seeker strips note (hasNote: false)
-  const seeker = FaithDetail.normalize({ ...FaithDetail.emptyRaw, tradition: 'seeker', note: 'exploring' });
+  const seeker = FaithDetail.normalize({ ...FaithDetail.emptyRaw, tradition: 'seeking', note: 'exploring' });
   assert.deepEqual(seeker, {
     ok: true,
-    code: 'seeker',
-    detail: { ...FaithDetail.emptyRaw, tradition: 'seeker' },
+    code: 'seeking',
+    detail: { ...FaithDetail.emptyRaw, tradition: 'seeking' },
     hasDetail: false,
   });
 
