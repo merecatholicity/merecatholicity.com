@@ -10,6 +10,7 @@
 import { LitElement, html, nothing } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { pagerTpl, retryTpl, skelTpl, goto } from './util.ts';
+import { ICON } from '../chromebits.ts';
 import * as Core from '../core.ts';
 import { cachedJson, fetchRetry, freshOpts, freshParam, peekJson, stampFresh } from '../transport.ts';
 
@@ -24,6 +25,10 @@ const TRADITION_CATS = ['rc', 'eo', 'lutheran', 'anglican', 'presbyterian', 'pro
 function sortTopics(arr: any[]) {
   return arr.slice().sort((a: any, b: any) => Core.topicCompare(a, b));
 }
+
+/* A topic's state as quiet word tags (docs/architecture/SOCIAL_UI.md). */
+const tags = (t: any) => [t.sticky && 'Pinned', t.locked && 'Locked', t.readonly && 'Read only']
+  .map((w) => w ? html` <span class="mc-tag">${w}</span>` : nothing);
 
 class McBoardIndex extends LitElement {
   declare kit: any;
@@ -119,17 +124,19 @@ class McBoardIndex extends LitElement {
   firstUpdated() {
     const kit = this.kit;
     kit.renderIdentity();
-    /* admin status can land after first paint (the profile fetch): watch the
-       identity block exactly as the old view did and re-take the answer */
+    /* admin/member status can land after first paint (the profile fetch): watch
+       the identity block and re-take the answer so search, Saved/Members and
+       the back room appear as soon as the identity resolves */
     const idBlock = this.querySelector('.comment-identity');
     if (idBlock) {
-      new MutationObserver(() => { this.adminOn = kit.isAdmin(); })
+      new MutationObserver(() => { this.adminOn = kit.isAdmin(); this.requestUpdate(); })
         .observe(idBlock, { childList: true });
     }
-    const searchSlot = this.querySelector('.mc-index-search');
-    if (searchSlot && kit.state.key && kit.state.myHash) {
-      searchSlot.appendChild(kit.indexSearchBox());
-    }
+  }
+  updated() {
+    /* the search pill's field is the kit's; Lit reserved its 40px at first paint */
+    const pill = this.querySelector('.mc-search');
+    if (pill && !pill.querySelector('input')) this.kit.indexSearchBox(pill);
   }
   markAllRead(e: Event) {
     e.preventDefault();
@@ -152,10 +159,10 @@ class McBoardIndex extends LitElement {
   }
   statsCell(catKey: string) {
     const kit = this.kit;
-    if (catKey === 'adminsonly') return html`<div class="board-stats">🔒 admins alone</div>`;
+    if (catKey === 'adminsonly') return html`<div class="board-stats"><span class="mc-tag">Admins only</span></div>`;
     const c = this.stats && this.stats[catKey];
     if (this.stats === null) return html`<div class="board-stats">—</div>`;
-    if (!c) return html`<div class="board-stats board-stats-empty">Be the first to post →</div>`;
+    if (!c) return html`<div class="board-stats board-stats-empty">No posts yet</div>`;
     const latest = c.latest && c.latest.title
       && !(c.latest.author_hash && kit.isMuted(c.latest.author_hash)) ? (() => {
       const t = String(c.latest.title);
@@ -172,19 +179,20 @@ class McBoardIndex extends LitElement {
   render() {
     const kit = this.kit;
     if (!kit) return nothing;
+    const n = this.unreadTotal;
+    /* A top-level screen: the bar's title is the header (docs/architecture/SOCIAL_UI.md).
+       The admin door lives in the gear's Settings. */
     return html`
-      <p class="board-intro"><small>A board for exploring what it means to be merely catholic.</small></p>
-      <div class="comment-identity comment-identity-nav"></div>
+      <div class="comment-identity"></div>
       <div class="key-box" hidden></div>
-      <div class="mc-index-search"></div>
-      <p class="board-intro"><a class="identity-action" href="community.html?recent=1">Recent activity</a> across every room.</p>
-      ${this.unreadTotal > 0 ? html`<p class="board-intro">
-          ${this.unreadTotal + (this.unreadTotal === 1 ? ' new thread since your last visit. ' : ' new threads since your last visit. ')}
-          <a class="identity-action" href="#" @click=${this.markAllRead}>Mark all read</a></p>` : nothing}
+      ${kit.state.key && kit.state.myHash ? html`<form class="mc-search">${ICON.search}</form>` : nothing}
+      <nav class="mc-seg">${[['Rooms', ''], ['Recent', '?recent=1'], ['Saved', '?saved=1'], ['Members', '?users=1']]
+        .slice(0, kit.state.key ? 4 : 2).map(([t, q]) => html`<a href=${'community.html' + q} aria-current=${q ? nothing : 'page'}>${t}</a>`)}</nav>
+      ${n > 0 ? html`<p class="mc-note">${n + (n === 1 ? ' new thread' : ' new threads')}
+          <button class="mc-btn mc-btn-g" type="button" @click=${this.markAllRead}>Mark all read</button></p>` : nothing}
       ${this._catGroup('Common rooms', kit.CATS.filter((c: any) => c[0] !== 'adminsonly' && TRADITION_CATS.indexOf(c[0]) < 0))}
       ${this._catGroup('In-house, by tradition', kit.CATS.filter((c: any) => TRADITION_CATS.indexOf(c[0]) >= 0))}
       ${this.adminOn ? this._catGroup('', kit.CATS.filter((c: any) => c[0] === 'adminsonly')) : nothing}
-      <p class="board-audit-link">${this.adminOn ? html`<a class="identity-action" href="community.html?admin=1">Administrative options</a>` : nothing}</p>
       ${this.door}
     `;
   }
@@ -205,7 +213,7 @@ class McBoardIndex extends LitElement {
           return html`<div class=${isBack ? 'board-cat board-cat-admin mc-cardnav' : 'board-cat mc-cardnav'}
               @click=${this._catNav}>
             <div class="board-cat-left">
-              <a class="board-cat-name" href=${'community.html?cat=' + cat[0]}>${cat[1]}</a>${unread ? html`<span class="dm-unread"> (${unread} new)</span>` : nothing}
+              <a class="board-cat-name" href=${'community.html?cat=' + cat[0]}>${cat[1]}</a>${unread ? html` <span class="mc-badge">${unread}</span>` : nothing}
               <div class="board-cat-desc">${cat[2]}${cat[3] ? html`<a href=${cat[4]}>${cat[3]}</a>.` : nothing}</div>
             </div>
             ${this.statsCell(cat[0])}
@@ -402,12 +410,8 @@ class McBoardCat extends LitElement {
     const who = t.author_hash ? (t.nick || kit.displayName(t.author_hash)) : 'Anonymous';
     return html`<div class="board-topic mc-cardnav" data-tid=${t.id} @click=${this._topicNav}>
       <div class="board-topic-left">
-        <a class=${isNew ? 'board-topic-title dm-unread' : 'board-topic-title'}
-           href=${'community.html?topic=' + t.id}>${t.title}</a>${isNew ? html`<span class="dm-unread"> ● new</span>` : nothing}
-        ${t.sticky ? html`<span class="board-sticky">(sticky)</span>` : nothing}
-        ${t.locked ? html`<span class="board-locked">(locked)</span>` : nothing}
-        ${t.readonly ? html`<span class="board-locked">(read only)</span>` : nothing}
-        ${pagerTpl(t.replies, 20, 0, (i) => 'community.html?topic=' + t.id + '&p=' + i, 'board-pages topic-pages')}
+        ${isNew ? html`<span class="mc-dot"></span> ` : nothing}<a class=${isNew ? 'board-topic-title dm-unread' : 'board-topic-title'}
+           href=${'community.html?topic=' + t.id}>${t.title}</a>${tags(t)}
         <div class="board-row-sub" title=${kit.fmtDateTime(t.last)}>
           <a href=${'community.html?topic=' + t.id + '#comment-' + (t.last_id || t.id)}>${who}</a>${' · ' + kit.fmtTimeCompact(t.last)}
         </div>
@@ -421,16 +425,20 @@ class McBoardCat extends LitElement {
     const cat = kit.catByKey(this.catKey);
     const hrefFor = (i: number) => 'community.html?cat=' + this.catKey + '&p=' + i;
     return html`
-      <p class="board-crumb"><a href="community.html">Community</a> › <span>${cat[1]}</span>
-        ${this.catKey === 'adminsonly' ? nothing : html` <a class="comments-rss" href=${kit.API + '/feed?cat=' + this.catKey} title="Follow this category with a feed reader">RSS</a>`}</p>
+      <a class="mc-up" href="community.html">‹ Community</a>
       <h1 class="mc-screen-title">${cat[1]}</h1>
+      <div class="mc-head">${this.catKey === 'adminsonly' ? nothing : html`<a class="mc-btn mc-btn-g" href=${kit.API + '/feed?cat=' + this.catKey} title="Follow this room with a feed reader">RSS</a>`}
+        <button class="mc-btn mc-btn-p" type="button" @click=${() => {
+          const f = this.parentElement?.querySelector('.board-title') as HTMLElement | null;
+          if (f) { f.scrollIntoView({ block: 'center' }); f.focus(); }
+        }}>New topic</button></div>
       <p class="board-cat-desc">${cat[2]}${cat[3] ? html`<a href=${cat[4]}>${cat[3]}</a>.` : nothing}</p>
       ${this.payload ? pagerTpl(this.payload.total, this.payload.per, this.payload.page, hrefFor) : nothing}
       <div class="board-topics">
         ${this.err ? html`<p class="comments-status">${this.err}${retryTpl(this, { kit: this.kit, catKey: this.catKey })}</p>`
         : !this.payload ? skelTpl()
         : this.payload.topics.length === 0
-          ? html`<p class="comments-status">No topics yet. Yours can be the first.</p>`
+          ? html`<p class="comments-status mc-empty">No topics yet</p>`
           : repeat(this.payload.topics, (t: any) => t.id, (t: any) => this.topicRow(t))}
       </div>
       ${this.payload ? pagerTpl(this.payload.total, this.payload.per, this.payload.page, hrefFor) : nothing}

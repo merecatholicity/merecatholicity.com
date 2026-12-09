@@ -25,7 +25,6 @@ export function installBoard(B: Boot) {
   let cachedJson: (url: any, init: any, ttl: any) => Promise<any>;
   let collectAltIps: () => any;
   let collectMentions: (text: any) => any;
-  let crumb: (parts: any) => any;
   let displayName: (hash: any) => any;
   let dmLabel: (hash: any, nick: any) => any;
   let dmScore: (q: any, name: any) => any;
@@ -49,6 +48,7 @@ export function installBoard(B: Boot) {
   let markThreadRead: (topicId: any) => any;
   let mdEditor: (textarea: any, titleInput?: any) => any;
   let mountComments: (host: HTMLElement) => any;
+  let myAvatar: () => string;
   let notifCacheSet: (n: any) => any;
   let pageBar: (total: number, per: number, curPage: number, hrefFor: ((n: number) => string) | null, onGo?: (n: number) => void) => HTMLElement | null;
   let pageHref: any;
@@ -357,6 +357,10 @@ trace('submit: page comment');
   function buildBoardForm(withTitle: any, heading: any) {
     var form = el('div', 'comment-form');
     form.appendChild(el('h3', 'board-form-head', heading));
+    /* who is writing: populated in boardButtons() once identity/profile lands */
+    var who = el('div', 'board-form-who');
+    who.hidden = true;
+    form.appendChild(who);
     form.appendChild(el('div', 'comment-identity'));
     var keyBox = el('div', 'key-box');
     keyBox.hidden = true;
@@ -398,8 +402,20 @@ trace('submit: page comment');
     if (!row) return;
     row.textContent = '';
     var keyed = isMember();
-    var label = keyed ? labelBase + ' as ' + (state.myNick || displayName(state.myHash)).split(' ')[0] : labelBase;
-    var button = el('button', 'btn btn-send', label);
+    var who = section.querySelector('.board-form-who') as HTMLElement | null;
+    if (who) {
+      who.textContent = '';
+      who.hidden = !keyed;
+      if (keyed) {
+        var name = state.myNick || displayName(state.myHash), av = myAvatar();
+        var pic = el(av ? 'img' : 'span', av ? 'mc-av' : 'mc-av mc-av-ph', av ? null : name.charAt(0).toUpperCase());
+        if (av) { pic.src = API + '/avatar?hash=' + state.myHash + '&v=' + encodeURIComponent(av); pic.alt = ''; }
+        else pic.setAttribute('aria-hidden', 'true');
+        who.appendChild(pic);
+        who.appendChild(el('span', null, name));
+      }
+    }
+    var button = el('button', 'btn btn-send', labelBase);
     button.type = 'button';
     if (keyed || state.anonAllowed) {
       button.addEventListener('click', submit);
@@ -608,7 +624,7 @@ trace('submit: board post');
           wrap.appendChild(host);
           mountComments(host);
         }
-        var more = el('a', 'journal-back journal-back-foot', 'Read more entries →');
+        var more = el('a', 'journal-back journal-back-foot', 'Read more entries');
         more.href = 'journal.html';
         wrap.appendChild(more);
       })
@@ -681,7 +697,6 @@ trace('submit: board post');
      the back room and the worker's own /wall* refusals take. */
   function viewNoSuchPage() {
     document.title = 'Not found | Mere Catholicity';
-    crumb([['Community', 'community.html']]);
     section.appendChild(el('p', 'comments-status', 'No such page.'));
     var back = el('p');
     var a = el('a', null, 'Go to Community') as HTMLAnchorElement;
@@ -691,11 +706,14 @@ trace('submit: board post');
   }
 
   function viewPost(id: any) {
-    if (!(id > 0)) { crumb([['Community', 'community.html'], ['Feed', 'feed.html']]); section.appendChild(el('p', 'comments-status', 'No such post.')); return; }
+    /* a sub-screen: ONE parent chip, to the Feed (docs/architecture/SOCIAL_UI.md) */
+    var up = el('a', 'mc-up', '‹ Feed');
+    up.href = 'feed.html';
+    section.appendChild(up);
+    if (!(id > 0)) { section.appendChild(el('p', 'comments-status', 'No such post.')); return; }
     /* A single post is PUBLIC: no identity needed to read it and its interactions.
        Liking/commenting is gated inside wallPostNode (it opens onboarding). */
     document.title = 'Post | Community';
-    crumb([['Community', 'community.html'], ['Feed', 'feed.html'], ['Post']]);
     var holder = el('div', 'wall-list'); section.appendChild(holder);
     holder.appendChild(skeleton());
     fetch(API + '/wall/post/get', { method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -714,7 +732,7 @@ trace('submit: board post');
      a thread; this lets a reader follow one they have not answered, or stop
      following one they have. Its label reflects the current state, read once. */
   function watchToggle(topicId: any) {
-    var a = el('a', 'trust-toggle board-watch', 'Watch');
+    var a = el('a', 'mc-btn mc-btn-g board-watch', 'Watch');
     a.href = '#';
     a.title = 'Get a notification when someone replies here';
     function setLabel(w: any) { a.textContent = w ? 'Unwatch' : 'Watch'; a.setAttribute('data-w', w ? '1' : '0'); }
@@ -817,23 +835,18 @@ trace('submit: board post');
     };
   }
 
-  /* The compact search box on the board index: one query field to the results. */
-  function indexSearchBox() {
-    var form = el('form', 'board-search');
-    var row = el('div', 'key-row');
-    var input = el('input', 'key-input');
+  /* The board index's search pill (the form is the Lit view's, its icon and
+     40px already painted): one field, Enter submits, no button. */
+  function indexSearchBox(form: any) {
+    var input = el('input');
     input.type = 'search';
-    input.placeholder = 'Search the board...';
-    row.appendChild(input);
-    var btn = el('button', 'btn btn-send', 'Search');
-    btn.type = 'submit';
-    row.appendChild(btn);
-    form.appendChild(row);
+    input.placeholder = 'Search the forum';
+    input.setAttribute('aria-label', 'Search the forum');
+    form.appendChild(input);
     form.addEventListener('submit', function (e: any) {
       e.preventDefault();
       go('community.html?q=' + encodeURIComponent(input.value.trim()));
     });
-    return form;
   }
 
   /* Full-text search over the forum, driven entirely by the URL so a result set
@@ -913,11 +926,25 @@ trace('submit: board post');
   /* Recent activity: the last live posts across every public room, newest
      first — "what happened since I left" for members and visitors alike.
      One cacheable keyless GET. */
+  /* Community's four top-level views, one segmented control: Rooms · Recent,
+     and Saved · Members for a keyed reader. The Lit index and member list
+     draw the same four links. */
+  function segNav(cur: number) {
+    var nav = el('nav', 'mc-seg');
+    [['Rooms', ''], ['Recent', '?recent=1'], ['Saved', '?saved=1'], ['Members', '?users=1']].forEach(function (s, i) {
+      if (i > 1 && !state.key) return;
+      var a = el('a', null, s[0]);
+      a.href = 'community.html' + s[1];
+      if (i === cur) a.setAttribute('aria-current', 'page');
+      nav.appendChild(a);
+    });
+    section.appendChild(nav);
+  }
+
   function viewRecent(p: any) {
     section.textContent = '';
     document.title = 'Recent activity | Community';
-    section.appendChild(crumb([['Community', 'community.html'], ['Recent activity']]));
-    section.appendChild(el('p', 'board-intro', 'The latest posts across every room, newest first.'));
+    segNav(1);
     var box = el('div', 'board-topics');
     box.appendChild(el('p', 'comments-status', 'Loading…'));
     section.appendChild(box);
@@ -955,7 +982,7 @@ trace('submit: board post');
   function viewSaved(p: any) {
     section.textContent = '';
     document.title = 'Saved posts | Community';
-    section.appendChild(crumb([['Community', 'community.html'], ['Saved posts']]));
+    segNav(2);
     var box = el('div', 'board-topics');
     box.appendChild(el('p', 'comments-status', 'Loading…'));
     section.appendChild(box);
@@ -968,7 +995,7 @@ trace('submit: board post');
       box.textContent = '';
       if (!d.items.length) {
         box.appendChild(el('p', 'comments-status',
-          'Nothing saved yet. Use the save link on a topic, or Save post in a feed post’s share menu.'));
+          'Nothing saved yet. Use Save on a topic, or Save post in a feed post’s share menu.'));
         return;
       }
       d.items.forEach(function (it: any) {
@@ -980,10 +1007,9 @@ trace('submit: board post');
         left.appendChild(el('div', 'board-cat-desc', it.kind === 'topic' ? 'Forum topic' : 'Feed post'));
         row.appendChild(left);
         var right = el('div', 'board-stats');
-        var un = el('a', 'identity-action', 'remove');
-        un.href = '#';
-        un.addEventListener('click', function (ev: any) {
-          ev.preventDefault();
+        var un = el('button', 'mc-btn mc-btn-g', 'Remove');
+        un.type = 'button';
+        un.addEventListener('click', function () {
           bookmarkToggle(it.kind, it.ref, false).then(function () { row.remove(); });
         });
         right.appendChild(un);
@@ -1016,7 +1042,6 @@ trace('submit: board post');
     cachedJson = B.cachedJson;
     collectAltIps = B.collectAltIps;
     collectMentions = B.collectMentions;
-    crumb = B.crumb;
     displayName = B.displayName;
     dmLabel = B.dmLabel;
     dmScore = B.dmScore;
@@ -1040,6 +1065,7 @@ trace('submit: board post');
     markThreadRead = B.markThreadRead;
     mdEditor = B.mdEditor;
     mountComments = B.mountComments;
+    myAvatar = B.myAvatar;
     notifCacheSet = B.notifCacheSet;
     pageBar = B.pageBar;
     pageHref = B.pageHref;

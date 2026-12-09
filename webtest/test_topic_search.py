@@ -29,12 +29,12 @@ def main():
         soft = f.assert_soft('topic hop')
         st = json.loads(f.js1("""var t=document.querySelector('mc-topic');
           return JSON.stringify({
-            crumb: !!t.querySelector('.board-crumb'),
+            up: !!t.querySelector('.mc-up'),
             head: !!t.querySelector('.board-topic-head'),
             posts: t.querySelectorAll('article.comment').length,
             composer: !!document.querySelector('.comment-form .comment-text'),
             scripture: !!t.querySelector('.comment-body a.scripture-link, .comment-body')});"""))
-        checks.append(('topic renders (crumb+head+posts)', st['crumb'] and st['head'] and st['posts'] >= 1))
+        checks.append(('topic renders (up+head+posts)', st['up'] and st['head'] and st['posts'] >= 1))
         checks.append(('topic hop soft', soft))
         checks.append(('reply composer mounts', st['composer']))
         topic_id = f.js1("return Number(new URLSearchParams(location.search).get('topic'));")

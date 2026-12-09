@@ -2915,5 +2915,21 @@ a.mc-row { color: inherit; text-decoration: none; }
 .wall-who .comment-author-link + :is(.comment-faith, .comment-rank, .comment-date)::before { content: none; }
 
 /* social:S1 */
+.mc-search > svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+img.mc-av { margin: 0; }
+.board-cat-desc a { color: var(--maroon); }
+.board-topic-head { gap: 8px; }
+.board-topic .board-admin-corner { flex-basis: auto; margin-top: 0; }
+.mc-watch-slot { display: contents; }
+.mc-acts { display: flex; align-items: center; gap: 4px; margin-top: 8px; }
+.mc-acts .mc-btn { font-size: 0.85rem; padding: 0 10px; }
+.board-form-who { display: flex; align-items: center; gap: 8px; margin: 0.2rem 0 0.6rem; color: var(--muted-c); font-size: 0.9rem; }
+.board-form-who .mc-av { --av: 32px; }
+mc-topic .comment { border-radius: var(--radius-lg); padding: 14px 16px; }
+mc-topic .comment-head { gap: 10px; }
+.wall-who .comment-edited { margin: 0; font-size: 0.8rem; color: var(--muted-c); }
+.board-topic-left .mc-dot { vertical-align: 1px; margin-right: 4px; }
+.board-cat-left .mc-badge { vertical-align: 1px; margin-left: 4px; }
+a.mc-row.user-row { align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 0; }
 /* social:S2 */
 /* social:S3 */
