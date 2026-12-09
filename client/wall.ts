@@ -20,7 +20,7 @@ export function installWall(B: Boot) {
   let canEditPost: (authorHash: any) => boolean;
   let clampBody: (bodyEl: any, lines: any) => any;
   let collectMentions: (text: any) => any;
-  let crumb: (parts: any) => any;
+  let displayName: (hash: string) => string;
   let el: (tag: string, cls?: string | null, text?: string | number | null) => any;
   let ensureDmStyles: () => any;
   let fillBody: (node: HTMLElement, text: any, plain?: boolean) => any;
@@ -34,7 +34,7 @@ export function installWall(B: Boot) {
   let isBlocked: any;
   let isMember: () => any;
   let loginToInteract: (what: any) => any;
-  let mdEditor: (textarea: any, titleInput?: any) => any;
+  let mdEditor: (textarea: HTMLTextAreaElement, titleInput?: HTMLInputElement | null, opts?: { fold?: boolean }) => HTMLElement;
   let mediaCfg: () => Promise<any>;
   let mediaDownloadLink: (url: any, filename: any, label: any, cls: any) => any;
   let mediaGateFile: (f: any, cfg: any, sec: any, statusEl: any) => any;
@@ -49,7 +49,6 @@ export function installWall(B: Boot) {
   let reactPillInto: (host: any, target: any, id: any, cells: any[], mine: string) => any;
   let reactRegister: (target: any, id: any, host: any, seed: any, paint?: any) => any;
   let reactSend: (target: any, id: any, emoji: any) => any;
-  let previewButton: (ta: any) => any;
   let profileHref: (hash: any) => any;
   let section: any;
   let skeleton: (kind?: string) => any;
@@ -146,6 +145,23 @@ export function installWall(B: Boot) {
     link.appendChild(img);
     head.appendChild(link);
   }
+  /* A feed avatar: the member's picture, or the initial of their name on a quiet
+     disc when none is set (a post, a comment and the composer card all start with one). */
+  function wallAv(head: HTMLElement, hash: string, avatar: string, nick: string) {
+    var pic = !!(hash && avatar), av = el(pic ? 'img' : 'span', pic ? 'mc-av' : 'mc-av mc-av-ph',
+      pic ? null : (String(nick || (hash && displayName(hash)) || '?').match(/[\p{L}\p{N}]/u) || ['?'])[0].toUpperCase());
+    if (pic) { av.src = API + '/avatar?hash=' + hash + '&v=' + encodeURIComponent(avatar); av.alt = ''; av.width = 40; av.height = 40; }
+    else av.setAttribute('aria-hidden', 'true');
+    if (!hash) { head.appendChild(av); return; }
+    var link = el('a', 'comment-avatar-link'); link.href = profileHref(hash);
+    link.appendChild(av); head.appendChild(link);
+  }
+  /* The two-line head: the name over a muted line of Admin tag · faith · rank · time. */
+  function wallWho(head: HTMLElement, hash: string, nick: string, faith: string, posts: number, date: HTMLElement, admin: unknown) {
+    var who = el('div', 'wall-who'), by = authorNode(hash, nick, true, faith, posts);
+    if (admin) by.insertBefore(el('span', 'mc-tag', 'Admin'), by.children[1] || null);   // the worker's word (wallEnrich)
+    who.appendChild(by); who.appendChild(date); head.appendChild(who);
+  }
   /* ================= Feed / wall: Facebook-style cards ================= */
   /* Inline SVG icons — CSP-safe (no innerHTML), crisp at any DPI. Stroked by
      default; the brand marks (X, Facebook) and the filled heart use fill, keyed
@@ -159,6 +175,8 @@ export function installWall(B: Boot) {
       copy: 'M15.5 8.5v-2a2 2 0 00-2-2h-7a2 2 0 00-2 2v7a2 2 0 002 2h2M10.5 8.5h7a2 2 0 012 2v7a2 2 0 01-2 2h-7a2 2 0 01-2-2v-7a2 2 0 012-2z',
       expand: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
       close: 'M6 6l12 12M18 6L6 18',
+      clip: 'M21.4 11.1l-9.2 9.2a6 6 0 01-8.5-8.5l9.2-9.2a4 4 0 015.7 5.7l-9.2 9.2a2 2 0 01-2.8-2.8l8.5-8.5',
+      link: 'M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7.1-7.1l-1.7 1.7M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007.1 7.1l1.7-1.7',
       check: 'M5 12.5l4.5 4.5L19 7',   // the composer's Send while editing a message (2026-09-12)
       /* the DM chat screen's line icons (Feather-shaped, hand-drawn) */
       plus: 'M12 5v14M5 12h14',
@@ -346,7 +364,7 @@ export function installWall(B: Boot) {
       mel = el('img', 'wall-media-el'); mel.src = src; mel.alt = ''; mel.loading = 'lazy'; mel.style.cursor = 'pointer';
       mel.addEventListener('click', open);
     }
-    mel.addEventListener('error', function () { holder.textContent = ''; holder.appendChild(el('span', 'wall-media-gone', '🖼️ media unavailable')); });
+    mel.addEventListener('error', function () { holder.textContent = ''; holder.appendChild(el('span', 'wall-media-gone', 'Media unavailable')); });
     holder.appendChild(mel);
     /* the expand affordance (image + video; audio has no theater) */
     if (kind !== 'a') {
@@ -462,12 +480,10 @@ export function installWall(B: Boot) {
     var node = el('article', 'comment wall-comment');
     node.id = 'wc-' + c.id;   // a reaction's bell lands here (feed.html?post=P#wc-C)
     var head = el('div', 'comment-head');
-    wallAvatarInto(head, c.author_hash, c.avatar);
-    head.appendChild(authorNode(c.author_hash, c.nick, true, c.faith, c.posts));
-    if (c.author_admin) head.appendChild(el('span', 'comment-admin', '(admin)'));
+    wallAv(head, c.author_hash, c.avatar, c.nick);
     var cdate = el('a', 'comment-date', fmtTimeCompact(c.created_at));
     cdate.title = fmtDateTime(c.created_at);
-    head.appendChild(cdate);
+    wallWho(head, c.author_hash, c.nick, c.faith, c.posts, cdate, c.author_admin);
     var citems: any[] = [];
     if (canEditPost(c.author_hash)) citems.push(wallEditLink(c, 'comment', node));   // yours, or any as an admin
     if (wallCanDelete(c.author_hash)) citems.push(wallDeleteLink(c.id, 'comment', node));
@@ -507,16 +523,14 @@ export function installWall(B: Boot) {
       });
     }
     var head = el('div', 'comment-head');
-    wallAvatarInto(head, p.author_hash, p.avatar);
-    head.appendChild(authorNode(p.author_hash, p.nick, true, p.faith, p.posts));
-    if (p.author_admin) head.appendChild(el('span', 'comment-admin', '(admin)'));   // the worker's word (wallEnrich)
+    wallAv(head, p.author_hash, p.avatar, p.nick);
     var permalink = el('a', 'comment-date', fmtTimeCompact(p.created_at));
     permalink.title = fmtDateTime(p.created_at);
     permalink.href = 'feed.html?post=' + p.id;
-    head.appendChild(permalink);
+    wallWho(head, p.author_hash, p.nick, p.faith, p.posts, permalink, p.author_admin);
     var pitems: any[] = [];
     if (p.author_hash && state.myHash && p.author_hash !== state.myHash && p.author_hash !== MERECAT_BOT_HASH) {
-      var dm = el('a', 'comment-dm', 'Direct Message'); dm.href = 'messages.html?dm=' + p.author_hash; pitems.push(dm);
+      var dm = el('a', 'comment-dm', 'Message'); dm.href = 'messages.html?dm=' + p.author_hash; pitems.push(dm);
     }
     if (canEditPost(p.author_hash)) pitems.push(wallEditLink(p, 'post', node));   // yours, or any as an admin
     if (wallCanDelete(p.author_hash)) pitems.push(wallDeleteLink(p.id, 'post', node));
@@ -554,33 +568,35 @@ export function installWall(B: Boot) {
      Reuses mdEditor + preview + drafts + @mentions + Turnstile + a media attach,
      uploading to /wall/media then posting to /wall/post|/wall/comment. onDone gets
      the created row (enriched enough to render) when it went live, or null. */
-  function wallComposer(kind: any, extra: any, onDone: any) {
+  function wallComposer(kind: string, extra: { post?: number }, onDone?: (row: object | null) => void) {
     var form = el('div', 'comment-form wall-composer');
     var ta = el('textarea', 'comment-text');
     ta.maxLength = 4000; ta.rows = kind === 'comment' ? 2 : 3;
-    ta.placeholder = kind === 'comment' ? 'Write a comment…' : 'Share something with the community…';
-    form.appendChild(mdEditor(ta));
+    ta.placeholder = kind === 'comment' ? 'Write a comment…' : 'What\'s on your mind?';
+    form.appendChild(mdEditor(ta, null, { fold: true }));
     /* The wall/feed composer keeps a draft like every other composer now: a
        long post must survive a crashed tab. Keyed per place, so the feed box,
        a wall box, and each comment box restore to their own spots. */
     attachDraft(ta, kind === 'comment' ? 'wallc:' + (extra.post || 0) : 'wall:' + location.pathname);
     attachMentions(ta);
     form.appendChild(el('div', 'ts-slot'));
-    var btnRow = el('div', 'comment-buttons');
-    var send = el('button', 'btn btn-send', kind === 'comment' ? 'Comment' : 'Post'); send.type = 'button';
-    btnRow.appendChild(send);
-    var pv = previewButton(ta); if (pv) btnRow.appendChild(pv);
+    /* The action row: Aa (desktop), attach, voice, then Post at the far end. Preview
+       lives in the Aa strip. */
+    var btnRow = el('div', 'wall-acts');
+    var send = el('button', 'btn-send mc-btn mc-btn-p', kind === 'comment' ? 'Comment' : 'Post'); send.type = 'button';
+    if (ta.mcAa) btnRow.appendChild(ta.mcAa);
     var pendingFile: any = null;
     var wplace = kind === 'comment' ? 'wallc:' + (extra.post || 0) : 'wall:' + location.pathname;
     var fileInput = el('input'); fileInput.type = 'file'; fileInput.style.display = 'none';
-    var attach = utilBtnLabel(el('button', 'btn btn-attach'), '📎', 'Attach'); attach.type = 'button';
+    var attach = utilBtnLabel(el('button', 'btn-attach mc-btn mc-btn-i'), 'clip', 'Attach'); attach.type = 'button';
     var chip = el('span', 'dm-attach-chip'); chip.style.display = 'none';
     function clearAttach() { pendingFile = null; fileInput.value = ''; chip.style.display = 'none'; chip.textContent = ''; mediaStash('del', wplace); }
     attach.addEventListener('click', function () { fileInput.click(); });
     function holdWallFile(out: any) {
       pendingFile = out; chip.textContent = '';
-      chip.appendChild(document.createTextNode('📎 ' + (out.name || 'attachment') + ' · ' + fmtBytes(out.size) + '  '));
-      var x = el('a', null, '✕'); x.href = '#'; x.addEventListener('click', function (e: any) { e.preventDefault(); clearAttach(); });
+      if (form.mcExpand) form.mcExpand();   // a held file opens the feed's collapsed card
+      chip.appendChild(document.createTextNode((out.name || 'attachment') + ' · ' + fmtBytes(out.size) + '  '));
+      var x = el('a', null, '✕'); x.href = '#'; x.title = 'Remove'; x.setAttribute('aria-label', 'Remove'); x.addEventListener('click', function (e: any) { e.preventDefault(); clearAttach(); });
       chip.appendChild(x); chip.style.display = '';
     }
     /* Gate + hold one picked (or recorded) file: kind and size from the FEED
@@ -610,7 +626,7 @@ export function installWall(B: Boot) {
       var f = fileInput.files && fileInput.files[0]; if (!f) return;
       takeWallFile(f);
     });
-    btnRow.appendChild(attach);
+    btnRow.appendChild(attach); btnRow.appendChild(send);
     /* One config tap governs the whole attach row: hidden outright when the
        feed takes no media (the board composer always behaved this way), accept
        derived from the section's own kinds, 🎙 behind its voice flag. */
@@ -618,7 +634,10 @@ export function installWall(B: Boot) {
       var sec = cfg.sections.wall;
       if (!cfg.enabled || !sec.kinds.length) { attach.style.display = 'none'; return; }
       fileInput.accept = (window.mcCore as any).mediaAcceptFor(sec.kinds);
-      if (sec.voice && sec.kinds.indexOf('audio') !== -1) btnRow.appendChild(voiceControl(form, cfg, sec, status, takeWallFile));
+      if (sec.voice && sec.kinds.indexOf('audio') !== -1) {
+        var mic = voiceControl(form, cfg, sec, status, takeWallFile); mic.classList.add('mc-btn', 'mc-btn-i');
+        btnRow.insertBefore(mic, send);
+      }
     });
     form.appendChild(chip); form.appendChild(fileInput); form.appendChild(btnRow);
     var status = el('p', 'form-status'); form.appendChild(status);
@@ -648,6 +667,7 @@ trace('submit: feed post');
               if (ta.mcPreview) ta.mcPreview.off();
               if (d.status === 'pending') { status.textContent = 'Held for review. It will appear once approved.'; return; }
               status.textContent = '';
+              if (form.mcCollapse) form.mcCollapse();   // posted: the feed's card folds back up
               /* Build a local row to render immediately (author = me). */
               var row = { id: d.id, author_hash: state.myHash, nick: myNick(), avatar: myAvatar(), faith: getFaith(),
                 body: body, created_at: Math.floor(Date.now() / 1000), media_key: mediaKey || null, comments: 0,
@@ -668,7 +688,40 @@ trace('submit: feed post');
         return post(null);
       }).catch(function () { send.disabled = false; status.textContent = 'Could not post. Try again.'; });
     });
-    return form;
+    /* The collapsed card's hooks: focus (and optionally pick a file), and say whether
+       the composer holds anything that a fold would lose. */
+    form.mcOpen = function (pick?: boolean) { ta.focus(); if (pick) fileInput.click(); };
+    form.mcKeep = function () { return !!(pendingFile || send.disabled || ta.value.trim() || status.textContent || (ta.mcPreview && ta.mcPreview.active)); };
+    if (kind !== 'post') return form;
+    /* A post box (the Feed, a wall) is a card that opens collapsed — avatar, a "What's on
+       your mind?" pill, an attach button — and EXPANDS IN PLACE into this same form, built
+       once, so the draft, @mentions, the .ts-slot focus net, the media stash and
+       Turnstile-on-intent all work as ever. It starts open when a draft or a stashed file
+       comes back, and folds again on a successful post, or when left empty and untouched. */
+    var card = el('div', 'mc-card wall-start'), row = el('div', 'wall-start-row');
+    wallAv(row, state.myHash, myAvatar(), myNick());
+    var pill = el('button', 'wall-start-pill', 'What\'s on your mind?'); pill.type = 'button';
+    var clip = utilBtnLabel(el('button', 'mc-btn mc-btn-i'), 'clip', 'Attach'); clip.type = 'button';
+    row.appendChild(pill); row.appendChild(clip);
+    card.appendChild(row); card.appendChild(form);
+    function expand(pick?: boolean) { card.classList.add('wall-open'); form.mcOpen(pick); }
+    form.mcExpand = function () { card.classList.add('wall-open'); };
+    form.mcCollapse = function () { card.classList.remove('wall-open'); var ed = form.querySelector('.md-fold'); if (ed) ed.classList.remove('md-open'); if (ta.mcAa) ta.mcAa.setAttribute('aria-expanded', 'false'); };
+    pill.addEventListener('click', function () { expand(); });
+    clip.addEventListener('click', function () { expand(true); });
+    mediaCfg().then(function (cfg) { if (!cfg.enabled || !cfg.sections.wall.kinds.length) clip.style.display = 'none'; });
+    if (ta.value.trim()) form.mcExpand();
+    /* Left empty and untouched, it folds. A press inside the card (a toolbar button the
+       phone never focuses) is not leaving, and the check waits a beat for focus to land. */
+    var down = 0;
+    card.addEventListener('pointerdown', function () { down = Date.now(); });
+    card.addEventListener('focusout', function () {
+      setTimeout(function () {
+        if (Date.now() - down < 500 || card.contains(document.activeElement) || form.mcKeep()) return;
+        form.mcCollapse();
+      }, 200);
+    });
+    return card;
   }
 
   /* A reusable infinite-scroll list: `fetcher(cursor)` returns {ok, posts, next}. */
@@ -711,7 +764,7 @@ trace('submit: feed post');
         (d.posts || []).forEach(function (p: any) { any = true; wrap.insertBefore(wallPostNode(p), sentinel); });
         next = Number(d.next) || 0;
         if (!next) {
-          if (!any) { done = true; status.textContent = 'Nothing here yet. Be the first to post.'; }
+          if (!any) { done = true; status.textContent = 'No posts yet'; }
           else if (opts.loop && fills()) {
             /* endless scroll: mark the wrap-around and re-read from the top */
             wrap.insertBefore(el('div', 'wall-loopmark', '· You’re all caught up — earlier posts follow ·'), sentinel);
@@ -747,11 +800,9 @@ trace('submit: feed post');
   }
 
   function viewFeed() {
-    document.title = 'Feed | Community';
-    crumb([['Community', 'community.html'], ['Feed']]);
+    document.title = 'Feed | Mere Catholicity';
     if (!isMember()) { viewJoin('see and post to the community feed'); return; }
-    section.appendChild(el('p', 'board-intro', 'Everything the community is sharing. Your posts appear here and on your profile.'));
-    section.appendChild(wallComposer('post', {}, function (row: any) { if (row && list) list.prepend(row); }));
+    section.appendChild(wallComposer('post', {}, function (row) { if (row && list) list.prepend(row); }));
     var list = wallInfiniteList(function (cursor: any) {
       return fetch(API + '/wall/feed', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ key: state.key, cursor: cursor }) }).then(function (r) { return r.json(); });
@@ -787,7 +838,7 @@ trace('submit: feed post');
     canEditPost = B.canEditPost;
     clampBody = B.clampBody;
     collectMentions = B.collectMentions;
-    crumb = B.crumb;
+    displayName = B.displayName;
     el = B.el;
     ensureDmStyles = B.ensureDmStyles;
     fillBody = B.fillBody;
@@ -816,7 +867,6 @@ trace('submit: feed post');
     reactPillInto = B.reactPillInto;
     reactRegister = B.reactRegister;
     reactSend = B.reactSend;
-    previewButton = B.previewButton;
     profileHref = B.profileHref;
     section = B.section;
     skeleton = B.skeleton;
