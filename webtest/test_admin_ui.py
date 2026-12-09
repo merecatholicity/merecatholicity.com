@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Admin UI system headless suite (Admin UI S0, 2026-12-08, docs/architecture/ADMIN_UI.md).
+"""Admin UI system headless suite (Admin UI S-D, 2026-12-08, docs/architecture/ADMIN_UI.md).
 
 Data-driven sweep of the Administration hub and every live `.adm` screen at both
 390x844 (phone) and 1280x900 (desktop). Read-only (nightly-safe).
-Per v2 D2: legacy pages without an `.adm` root are logged and skipped during
-incremental slices; Slice D removes the skip.
+Per v2 D2 & S-D: zero legacy skips — every hub door MUST render inside `.adm`
+with `.adm-title` matching its registry title; `?settings=1` redirects to the
+hub; `?users=1` mounts `<mc-users>` directly.
 Per #22 Note (2): asserts `.adm-title`, never `document.title`.
 Per #22 Note (3): proves selectRow (`mcSelectSheet`), item `⋯` (`postMenu` built
 once with guarded `ref()`), and the hub's `customElements.get` filter.
@@ -59,8 +60,7 @@ def check_adm_invariants(f, expected_title, label):
     """)
     info = json.loads(raw)
     if info.get('legacy'):
-        print('SKIP  %s (legacy — no .adm root yet)' % label)
-        return []
+        return [('%s: renders inside .adm root (no legacy fallback)' % label, False)]
     out = []
     if expected_title:
         out.append(('%s: .adm-title matches "%s"' % (label, expected_title),
@@ -83,16 +83,15 @@ def prove_s0_kit_widgets(f):
     raw = f.js1("""
       var res = { hubFilter: false, selectSheet: false, postMenuOnce: false };
       try {
-        /* 1. Hub customElements.get filter proof */
+        /* 1. Hub customElements.get filter proof (all 14 non-sub screens live, 0 legacy doors) */
         var hub = document.querySelector('mc-adm-hub');
         if (hub) {
           var before = Array.from(hub.querySelectorAll('a.adm-item-link')).map(function(a) { return a.getAttribute('href'); });
+          res.hubCount = before.length;
+          res.hubGroups = hub.querySelectorAll('section.adm-group').length;
           res.hubHasUsage = before.indexOf('admin.html?usage=1') !== -1;
-          res.hubHasLegacySettings = before.indexOf('admin.html?settings=1') !== -1;
-          res.hubHidesUndefinedFeatures = !customElements.get('mc-adm-features')
-            ? before.indexOf('admin.html?settings=features') === -1
-            : true;
-          res.hubFilter = !!(res.hubHasUsage && res.hubHidesUndefinedFeatures);
+          res.hubNoLegacySettings = before.indexOf('admin.html?settings=1') === -1;
+          res.hubFilter = !!(res.hubHasUsage && res.hubNoLegacySettings && res.hubCount === 14 && res.hubGroups === 5);
         }
 
         /* 2. selectRow (mcSelectSheet) proof */
@@ -181,7 +180,7 @@ def main():
             return { href: a.getAttribute('href'), title: t ? t.textContent.trim() : '' };
           }));
         """))
-        checks.append(('hub lists at least 7 doors', len(links) >= 7))
+        checks.append(('hub lists all 14 live non-sub screens (0 legacy doors)', len(links) == 14))
 
         # Check hub at 390x844
         set_viewport(f, 390, 844)
@@ -199,6 +198,20 @@ def main():
 
             set_viewport(f, 1280, 900)
             checks += check_adm_invariants(f, title, '%s@1280' % href)
+
+        # D2: ?settings=1 redirects to the Administration hub
+        set_viewport(f, 1280, 900)
+        f.goto('admin.html?settings=1')
+        f.wait("!!document.querySelector('mc-adm-hub .adm-item-link')", timeout=15)
+        redir = json.loads(f.js1("return JSON.stringify({ path: location.pathname, search: location.search, hub: !!document.querySelector('mc-adm-hub') });"))
+        checks.append(('?settings=1 redirects to admin.html hub (%s)' % redir,
+                       redir['hub'] and redir['path'].endswith('/admin.html') and redir['search'] == ''))
+
+        # D11: ?users=1 member directory mounts <mc-users> directly outside admin
+        f.goto('community.html?users=1')
+        f.wait("!!document.querySelector('mc-users')", timeout=15)
+        uok = f.js1("return !!document.querySelector('mc-users') && !document.querySelector('.adm');")
+        checks.append(('?users=1 mounts member directory directly without .adm', bool(uok)))
 
         checks.append(('admin UI console clean', f.assert_console_clean('admin-ui')))
         fails = list(f.failures)

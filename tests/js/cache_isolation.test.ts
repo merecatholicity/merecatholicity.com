@@ -103,15 +103,23 @@ test('C-19 & C-20: write-busting, __mcRseq profile wall guard, mcDown teardown, 
 });
 
 test('C-21..C-25: admin/merecat write-busting, shell early hydrate + comments loader, and SW chrome.js / versioned fast-path', () => {
-  const settingsBody = admin.slice(admin.indexOf('function viewPlatformSettings()'), admin.indexOf('function viewDiscordHooks()'));
-  const saveTail = settingsBody.slice(settingsBody.indexOf("fetch(API + '/admin/settings', { method: 'POST', headers: { 'Content-Type': 'application/json' },\n            body: JSON.stringify({ key: state.key, set: set })"));
-  assert.match(saveTail, /\bstampFresh\(\);/, 'Platform settings save calls stampFresh()');
-  assert.ok(saveTail.includes("'mc-social-change'") && saveTail.includes("'mc-merecat-change'"),
-    'Platform settings save syncs mc-social / mc-merecat mirrors and dispatches bar events');
+  const adminKit = read('app/views/admin_kit.ts');
+  const writeBody = adminKit.slice(adminKit.indexOf('export async function adminWrite'), adminKit.indexOf('export interface HubPillData'));
+  assert.match(writeBody, /\bstampFresh\(\);/, 'adminWrite automatically calls stampFresh() on every admin write');
 
-  const adminsBody = admin.slice(admin.indexOf('function viewAdmins()'), admin.indexOf('function viewAudit()'));
-  assert.equal((adminsBody.match(/\bstampFresh\(\);/g) || []).length, 2, 'viewAdmins busts cache on both remove and add');
-  assert.match(adminsBody, /removeItem\('mc-admin'\)/, 'self-demoting admin clears mc-admin hint before leaving');
+  const adminSettings = read('app/views/admin_settings.ts');
+  assert.match(adminSettings, /adminWrite<[^>]+>\(kit,\s*'\/admin\/settings'/, 'Platform settings saves through adminWrite (stamps fresh)');
+  assert.ok(adminSettings.includes("'mc-social-change'"), 'Features screen syncs mc-social mirror and dispatches mc-social-change');
+
+  const adminMerecat = read('app/views/admin_merecat.ts');
+  assert.match(adminMerecat, /adminWrite\(this\.kit,\s*'\/admin\/settings'/, 'merecat master switch saves through adminWrite (stamps fresh)');
+  assert.ok(adminMerecat.includes("'mc-merecat-change'"), 'merecat settings screen syncs mc-merecat mirror and dispatches mc-merecat-change');
+
+  const adminPeople = read('app/views/admin_people.ts');
+  assert.equal((adminPeople.match(/adminWrite\(kit,\s*'\/admin',/g) || []).length, 2, 'Admins screen uses adminWrite on both add and remove');
+  assert.match(adminPeople, /removeItem\('mc-admin'\)/, 'self-demoting admin clears mc-admin hint before leaving');
+
+  assert.match(admin, /stampFresh\(\);\s*location\.reload\(\)/, 'openAdminProfileForm busts cache before reloading');
 
   const shadowLine = adminCore.slice(adminCore.indexOf('function modShadowLine('), adminCore.indexOf('function modIpBlock('));
   assert.match(shadowLine, /\bstampFresh\(\);/, 'fingerprint shadowban busts cache');

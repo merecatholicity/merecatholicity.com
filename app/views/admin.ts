@@ -2,7 +2,7 @@
    Registers window.mcViews.admin = mountAdmin, statically imports the five
    screen modules (Slices A, B, C, E), and defines the four S0 screens on the
    closed adm-* primitive set:
-     - <mc-adm-hub>             Administration hub (registry + LEGACY_DOORS + live pills)
+     - <mc-adm-hub>             Administration hub (registry + live pills)
      - <mc-adm-usage>           Usage (Cloudflare free-tier meters)
      - <mc-adm-merecat-threads> merecat questions (observe list)
      - <mc-adm-merecat-thread>  Conversation N (observe transcript) */

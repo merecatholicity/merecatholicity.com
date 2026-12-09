@@ -10,17 +10,14 @@ export function installMerecat(B: Boot) {
   let MERECAT_BOT_HASH: string;
   let API: any;
   let CATS: any;
-  let adminGate: (rerender: any) => any;
   let appConfirm: (msg: any, opts: any, cb: any) => any;
   let attachDraft: (ta: any, ctx: string, titleInput?: any, overwrite?: boolean) => any;
   let blockedOut: (d: any) => any;
   let bootSig: any;
-  let crumb: (parts: any) => any;
   let displayName: (hash: any) => any;
   let el: (tag: string, cls?: string | null, text?: string | number | null) => any;
   let fetchRetry: (url: string, opts: RequestInit | undefined, delays: number[], onRetry?: () => void) => Promise<Response>;
   let fillBody: (node: HTMLElement, text: any, plain?: boolean) => any;
-  let fmtDateTime: (epoch: any) => any;
   let freshOpts: () => RequestInit | undefined;
   let freshParam: (sep: any) => any;
   let go: (href: string, replace?: boolean) => any;
@@ -28,8 +25,6 @@ export function installMerecat(B: Boot) {
   let isMember: () => any;
   let loadingLine: (text: string, cls?: string) => any;
   let mcIcon: (name: any) => any;
-  let pageBar: (total: number, per: number, curPage: number, hrefFor: ((n: number) => string) | null, onGo?: (n: number) => void) => HTMLElement | null;
-  let profileHref: (hash: any) => any;
   let readEase: any;
   let readMark: any;
   let readThrottled: any;
@@ -54,7 +49,7 @@ export function installMerecat(B: Boot) {
      them, the answers as the librarian gave them (its markdown neutralised the
      same as everywhere), sources shown. No composer, no forward, no controls. */
   function viewMerecatThread(id: number) {
-    return window.mcViews!.admin(section, window.mcKit, 'merecat-thread', undefined, id);
+    return window.mcViews!.admin(section, window.mcKit, 'merecat-thread', id);
   }
 
   /* ---- merecat, the librarian ----------------------------------------
@@ -120,8 +115,6 @@ export function installMerecat(B: Boot) {
       '.merecat-form .btn-send{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border-radius:22px;flex:none}' +
       '.merecat-form .btn-send .mc-ic{width:1.2rem;height:1.2rem;vertical-align:0}' +
       '.merecat-quota{color:var(--faint);font-size:.85rem;margin:.15rem 0 .9rem}' +
-      '.merecat-persona-edit{width:100%;min-height:26em;font:inherit;font-size:.9rem;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:.6rem .7rem;margin:.4rem 0;resize:vertical;white-space:pre-wrap}' +
-      '.merecat-persona-edit:focus{outline:1px solid var(--maroon);border-color:var(--maroon)}' +
       '.merecat-quota strong{color:var(--maroon)}' +
       '.merecat-working{display:inline-flex;align-items:center;gap:.5em;color:var(--faint);font-style:italic}' +
       '.merecat-working .mc-cat-work{font-style:normal;display:inline-block;font-size:1.15em;animation:mc-bob 1s ease-in-out infinite}' +
@@ -1549,234 +1542,22 @@ export function installMerecat(B: Boot) {
     }
   }
 
-  /* The librarian's administration page: one dial for now, the per-member
-     daily cap, on or off and how many. Off means members draw freely until
-     the community's shared daily budget answers for everyone. Saved through
-     the admin-keyed /config, the same door the make-librarian push uses;
-     other edge isolates pick a change up within about five minutes. */
-  /* The librarian's dials (Domain.Merecat): whether readers may ask it to
-     reason, the level a new reader starts at, the highest any reader may
-     pick, and the level a thread mention reasons at — plus the file-owned
-     values (temperature, band weights) shown for the record. Saved through
-     the admin-keyed /config, the door the pipeline's push uses too; every
-     edge isolate picks a change up within about five minutes. */
-  function renderMerecatDials(body: any) {
-    var core: any = window.mcCore;
-    body.appendChild(el('h3', null, 'The librarian'));
-    var wrap = el('div', 'merecat-backends');
-    wrap.appendChild(el('p', 'comments-status', 'Checking…'));
-    body.appendChild(wrap);
-    function saveCfg(obj: any, label: any) {
-      var note = el('p', 'comments-status', 'Saving…'); wrap.appendChild(note);
-      fetchRetry(MERECAT_API + '/config', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ key: state.key, config: obj }) }, [1000])
-        .then(function (r) { return r.json(); }).then(function (dd) {
-          note.textContent = dd.ok ? (label + ' saved. Live across the edge within about five minutes.')
-            : (dd.error || 'Could not save.');
-        }).catch(function () { note.textContent = 'Could not save.'; });
-    }
-    function levelSelect(current: string, onPick: (lv: string) => void) {
-      var sel = el('select', 'scripture-sel');
-      core.merecatEffortLadder.forEach(function (lv: string) {
-        var op = el('option', null, core.merecatEffortLabel(lv)); op.value = lv; sel.appendChild(op);
-      });
-      sel.value = core.merecatEffortParse('off', current);
-      sel.addEventListener('change', function () { onPick(sel.value); });
-      return sel;
-    }
-    fetchRetry(MERECAT_API + '/backends', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ key: state.key }) }, [1000])
-      .then(function (r) { return r.json(); }).then(function (b) {
-        if (!b.ok) throw new Error(b.error || 'failed');
-        var r = b.reasoning || {};
-        wrap.textContent = '';
-        wrap.appendChild(el('p', null, 'Answers come from Cloudflare Workers AI, model ' + (b.model || '(default)') +
-          '. Today: ' + b.cloudflare.today + ' of ' + b.cloudflare.gcap + ' shared questions.'));
-        wrap.appendChild(el('h4', null, 'Reasoning'));
-        var onRow = el('p', 'admin-set-row');
-        var onCb = el('input'); onCb.type = 'checkbox'; onCb.checked = !!r.on;
-        onRow.appendChild(onCb); onRow.appendChild(document.createTextNode(' Let the librarian reason (Qwen3 thinking)'));
-        wrap.appendChild(onRow);
-        wrap.appendChild(el('p', 'board-cat-desc',
-          'Off is how the site always answered: the model is told not to think and replies at once. On, a reader may pick a level ' +
-          'from the selector under the composer, up to the ceiling below; the thinking streams inside think-tags the worker strips, ' +
-          'so nothing of it reaches a reader, but every level above Off spends more output tokens (the headroom grows with the level) ' +
-          'and more neurons from the shared daily budget. Watch Platform usage after turning it on.'));
-        onCb.addEventListener('change', function () { saveCfg({ reasoning_on: onCb.checked ? 1 : 0 }, 'Reasoning switch'); });
-        var defRow = el('p', 'admin-set-row'); defRow.appendChild(document.createTextNode('Level a new reader starts at: '));
-        defRow.appendChild(levelSelect(r['default'] || 'low', function (lv) { saveCfg({ reasoning_default: lv }, 'Default level'); }));
-        wrap.appendChild(defRow);
-        var maxRow = el('p', 'admin-set-row'); maxRow.appendChild(document.createTextNode('Highest level a reader may pick: '));
-        maxRow.appendChild(levelSelect(r.max || 'high', function (lv) { saveCfg({ reasoning_max: lv }, 'Ceiling'); }));
-        wrap.appendChild(maxRow);
-        var mrow = el('p', 'admin-set-row'); mrow.appendChild(document.createTextNode('@merecat mention reasoning: '));
-        mrow.appendChild(levelSelect(r.mention || b.mention_effort || 'high', function (lv) { saveCfg({ mention_effort: lv }, 'Mention reasoning'); }));
-        wrap.appendChild(mrow);
-        wrap.appendChild(el('p', 'board-cat-desc',
-          'A mention in a thread reasons at this level, under the same switch and ceiling. The ceiling clamps every ask on the ' +
-          'server, whatever a reader\u2019s device remembers.'));
-        /* The AI budget guard: the account's Workers AI meter against a line,
-           on by default at 95 (Domain.Merecat). It reads through the usage
-           token; without one it has no meter, and says so. */
-        wrap.appendChild(el('h4', null, 'The AI budget guard'));
-        var g = b.quota || {};
-        var gRow = el('p', 'admin-set-row');
-        var gCb = el('input'); gCb.type = 'checkbox'; gCb.checked = !!g.on;
-        gRow.appendChild(gCb);
-        gRow.appendChild(document.createTextNode(' Rest the librarian once the day\u2019s Workers AI spend reaches '));
-        var gPct = el('input', 'key-input'); gPct.type = 'number'; gPct.min = '10'; gPct.max = '99';
-        gPct.value = String(g.pct || core.merecatQuotaGuardDefaults.pct); gPct.style.width = '4.5em';
-        gRow.appendChild(gPct);
-        gRow.appendChild(document.createTextNode('% of the free day'));
-        wrap.appendChild(gRow);
-        gCb.addEventListener('change', function () { saveCfg({ quota_guard_on: gCb.checked ? 1 : 0 }, 'Budget guard'); });
-        gPct.addEventListener('change', function () {
-          var n = core.merecatQuotaGuardPctFrom(gPct.value); gPct.value = String(n);
-          saveCfg({ quota_guard_pct: n }, 'Guard line');
-        });
-        var gStatus;
-        if (!g.configured) gStatus = 'The guard has no meter to read: the usage token is not set (CF_USAGE_TOKEN beside CF_ACCOUNT_ID; Platform usage shows the steps). Until it stands the guard does nothing and the question caps are the only wall.';
-        else if (!g.on) gStatus = 'Off: the librarian answers until Cloudflare itself refuses or bills. The question caps still apply.';
-        else if (g.unread) gStatus = 'The meter could not be read just now; the guard stands open until a read succeeds (worker log: merecat_quota_unread).';
-        else gStatus = 'Workers AI today: ' + g.meter_pct + '% of the free day\u2019s ' + Number(g.limit).toLocaleString() + ' neurons (' +
-          Math.round(Number(g.used)) + ' spent' + (g.stale ? ', from a reading up to fifteen minutes old' : '') + '). ' +
-          (g.resting ? 'merecat is resting; the day renews in about ' + g.reset_in_h + ' hours.' : 'merecat rests at ' + g.pct + '%.');
-        wrap.appendChild(el('p', 'comments-status', gStatus));
-        wrap.appendChild(el('p', 'board-cat-desc',
-          'On by default. Before every question and every @merecat mention the worker reads the account\u2019s Workers AI meter (the figure ' +
-          'Platform usage draws) and, at the line, rests the librarian and tells the asker how many hours until the day renews at midnight UTC. ' +
-          'The line is a margin, not the wall: the analytics run a minute or two behind, one plain question is about half a percent of the day ' +
-          '(several times that with reasoning on), and the board\u2019s own screening spends from the same budget. Admins are held to it too, ' +
-          'since it guards the account rather than the ration; switch it off here to ask past the line.'));
-        wrap.appendChild(el('p', 'comments-status',
-          'From librarian/config.yml, pushed by the pipeline: temperature ' + b.temperature + ', top-k ' + b.topk +
-          ', answer ceiling ' + b.max_tokens + ' tokens, band weights ' + (b.band_weights || '(default)') + '.'));
-        wrap.appendChild(el('p', 'comments-status', b.last_ingest
-          ? 'Shelf last pushed ' + b.last_ingest + ' by ' + (b.last_ingest_by === 'local' ? 'a hand run' : 'pipeline run ' + b.last_ingest_by) + '.'
-          : 'The shelf has not been pushed through the pipeline yet.'));
-      }).catch(function () {
-        wrap.textContent = '';
-        wrap.appendChild(el('p', 'comments-status', 'Could not reach the status endpoint.'));
-      });
-  }
-
   function viewMerecatAdmin() {
-    return window.mcViews!.admin(section, window.mcKit, 'merecat-settings', legacyMerecatAdmin);
-  }
-
-  function legacyMerecatAdmin() {
-    document.title = 'merecat administration | Community';
-    crumb([['Community', 'community.html'], ['Administrative options', 'admin.html'], ['merecat']]);
-    if (adminGate(viewMerecatAdmin)) return;
-    ensureMerecatStyles();
-    var box = el('div', 'merecat-about');
-    box.setAttribute('open', '');
-    var body = el('div', 'merecat-about-body');
-    box.appendChild(body);
-    section.appendChild(box);
-    body.textContent = 'Loading the librarian’s dials…';
-    fetchRetry(MERECAT_API + '/about', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ key: state.key }),
-    }, [1000, 3000]).then(function (r) { return r.json(); }).then(function (d) {
-      if (!d.ok) throw new Error(d.error || 'failed');
-      body.textContent = '';
-      renderMerecatDials(body);
-      body.appendChild(el('h3', null, 'Usage today'));
-      body.appendChild(el('p', null,
-        'The community has used ' + d.today + ' of its ' + d.global_daily +
-        ' shared questions. Counters renew at ' + merecatResetLocal() + ' your time.'));
-      body.appendChild(el('h3', null, 'The per-member daily cap'));
-      var row = el('p');
-      var chk = el('input'); chk.type = 'checkbox'; chk.id = 'mc-cap-on';
-      chk.checked = !!d.user_cap_on;
-      row.appendChild(chk);
-      var lbl = el('label', null, ' Limit each member to ');
-      lbl.htmlFor = 'mc-cap-on';
-      row.appendChild(lbl);
-      var num = el('input', 'key-input'); num.type = 'number'; num.min = '1'; num.max = '500';
-      num.value = d.user_daily; num.style.width = '5em';
-      row.appendChild(num);
-      row.appendChild(document.createTextNode(' questions per day. Unchecked, members draw freely until the community budget is spent. Admins are never capped either way. These caps guard the community’s Workers AI budget.'));
-      body.appendChild(row);
-      var save = el('button', 'btn btn-send', 'Save');
-      save.type = 'button';
-      var note = el('p', 'comments-status', '');
-      save.addEventListener('click', function () {
-        var n = Math.max(1, Math.min(500, Math.floor(Number(num.value) || 10)));
-        num.value = n;
-        save.disabled = true;
-        note.textContent = 'Saving…';
-        fetchRetry(MERECAT_API + '/config', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ key: state.key, config: { user_cap_on: chk.checked ? 1 : 0, user_daily: n } }),
-        }, [1000]).then(function (r) { return r.json(); }).then(function (dd) {
-          note.textContent = dd.ok
-            ? 'Saved. The change reaches every corner of the edge within about five minutes.'
-            : (dd.error || 'Could not save.');
-        }).catch(function () { note.textContent = 'Could not save. Try again.'; })
-          .then(function () { save.disabled = false; });
-      });
-      body.appendChild(save);
-      body.appendChild(note);
-      body.appendChild(el('p', 'comments-status',
-        'Note: caps changed here also govern @merecat mentions in threads. The librarian’s open-book panel updates itself to match.'));
-
-      /* The standing instructions, live-editable: what is saved here IS the
-         system prompt, for every answer, within about five minutes. It
-         stands until librarian/persona.md in the repo is itself next
-         edited, whose push then takes over (the daily ingest pushes the
-         file only when the file changed). */
-      body.appendChild(el('h3', null, 'The standing instructions, verbatim, as the model receives them'));
-      body.appendChild(el('p', null,
-        'Edit and save, and the librarian answers under the new instructions within about five minutes, everywhere at once. A save here stands until librarian/persona.md in the repo is next edited, whose push then replaces it. The open-book panel always shows whatever stands.'));
-      var pTa = el('textarea', 'merecat-persona-edit');
-      pTa.value = d.persona || '';
-      body.appendChild(pTa);
-      var pSave = el('button', 'btn btn-send', 'Save the instructions');
-      pSave.type = 'button';
-      var pNote = el('p', 'comments-status', '');
-      pSave.addEventListener('click', function () {
-        var text = pTa.value.trim();
-        if (!text) { pNote.textContent = 'The instructions cannot be empty.'; return; }
-        var doSave = function () {
-          pSave.disabled = true;
-          pNote.textContent = 'Saving…';
-          fetchRetry(MERECAT_API + '/config', {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ key: state.key, persona: text }),
-          }, [1000]).then(function (r) { return r.json(); }).then(function (dd) {
-            pNote.textContent = dd.ok
-              ? 'Saved. The librarian answers under these instructions within about five minutes.'
-              : (dd.error || 'Could not save.');
-          }).catch(function () { pNote.textContent = 'Could not save. Try again.'; })
-            .then(function () { pSave.disabled = false; });
-        };
-        if (text.length < 200) appConfirm('These instructions are very short. Replace the librarian’s whole standing instructions with them?', { okLabel: 'Replace', danger: true }, function (ok: any) { if (ok) doSave(); });
-        else doSave();
-      });
-      body.appendChild(pSave);
-      body.appendChild(pNote);
-    }).catch(function () {
-      body.textContent = 'Could not load the dials. Reload to retry.';
-    });
+    return window.mcViews!.admin(section, window.mcKit, 'merecat-settings');
   }
   function bind() {
     MERECAT_API = B.MERECAT_API;
     MERECAT_BOT_HASH = B.MERECAT_BOT_HASH;
     API = B.API;
     CATS = B.CATS;
-    adminGate = B.adminGate;
     appConfirm = B.appConfirm;
     attachDraft = B.attachDraft;
     blockedOut = B.blockedOut;
     bootSig = B.bootSig;
-    crumb = B.crumb;
     displayName = B.displayName;
     el = B.el;
     fetchRetry = B.fetchRetry;
     fillBody = B.fillBody;
-    fmtDateTime = B.fmtDateTime;
     freshOpts = B.freshOpts;
     freshParam = B.freshParam;
     go = B.go;
@@ -1784,8 +1565,6 @@ export function installMerecat(B: Boot) {
     isMember = B.isMember;
     loadingLine = B.loadingLine;
     mcIcon = B.mcIcon;
-    pageBar = B.pageBar;
-    profileHref = B.profileHref;
     readEase = B.readEase;
     readMark = B.readMark;
     readThrottled = B.readThrottled;
