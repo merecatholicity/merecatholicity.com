@@ -552,5 +552,93 @@ class DesktopPreShellPaint(unittest.TestCase):
                          "keyed on main.mc-app-home, the grid reflowed under the reader when mountHome ran")
 
 
+class SocialAppVocabulary(unittest.TestCase):
+    """Slice S0 of the social UI (docs/architecture/SOCIAL_UI.md): the closed mc-* vocabulary
+    and the mapped hooks that give TODAY's markup the app look with no JS.
+
+    What breaks silently: a link underlined in a list (the 2000s-forum look), a second
+    competing pager or card definition left in the cascade (the later one quietly wins, and
+    the look depends on source order), a hex literal or an `!important` creeping into the
+    vocabulary, an emoji painted through `::before`, a slice marker deleted so S1-S3 have
+    nowhere to put their CSS.
+    """
+
+    def setUp(self):
+        self.css = read(BUILT)
+        self.src = read(ENTRY)
+        i = self.src.find("The social app's vocabulary")
+        self.assertGreater(i, -1, "the S0 vocabulary block is gone from styles/main.css")
+        self.block = self.src[i:]
+
+    def test_anchors_underline_only_in_member_written_rich_text(self):
+        # D-B4: the link is the key — richtext marks every link it makes a.body-link
+        self.assertIn("section.comments.board a{text-decoration:none}", self.css)
+        self.assertIn("section.comments.board a.body-link{text-decoration:underline}", self.css)
+
+    def test_the_retired_site_menu_is_gone_but_its_net_stays(self):
+        self.assertNotIn("nav.site .nav-list", self.css)
+        self.assertIn("nav.site{display:none!important}", self.css, "the net under the retired menu must stay")
+
+    def test_one_pager_one_definition(self):
+        self.assertEqual(self.css.count(".board-pages a{"), 1, "a second .board-pages a rule is back in the cascade")
+        self.assertEqual(len(re.findall(r"(?:^|})\.board-pages\{", self.css)), 1)
+
+    def test_the_vocabulary_is_present(self):
+        for sel in (".mc-btn", ".mc-btn-p", ".mc-btn-s", ".mc-btn-g", ".mc-btn-i", ".mc-card", "a.mc-row",
+                    ".mc-row-lead", ".mc-row-main", ".mc-row-t", ".mc-row-s", ".mc-row-end", ".mc-row-go",
+                    ".mc-up", ".mc-head", ".mc-seg", ".mc-badge", ".mc-tag", ".mc-dot", ".mc-av", ".mc-av-ph",
+                    ".mc-search", ".mc-empty", ".wall-who", ".mc-note", ".mc-list"):
+            self.assertIn(sel, self.css, sel + " is missing from the build")
+
+    def test_today_s_hooks_are_mapped_onto_it(self):
+        # primary / secondary / icon / ghost, and retryTpl's anchor — all in the one rule
+        self.assertRegex(self.css, r"\.mc-btn,a\.mc-retry,section\.comments\.board :is\(\.btn-anon,\.btn-attach,\.btn-preview\),section\.comments\.board \.btn-send:not\(")
+        # and the rows: the room tile and the topic row ARE rows
+        self.assertRegex(self.css, r"\.board-cat,\.board-topic,\.mc-row\{[^}]*display:flex")
+        self.assertRegex(self.css, r"\.board-cats,\.board-topics,\.mc-list\{[^}]*overflow:hidden")
+
+    def test_a_button_has_no_hover_lift(self):
+        self.assertRegex(self.css, r"\.mc-btn:hover,[^{]*\{[^}]*transform:none")
+
+    def test_no_hex_and_no_important_in_the_vocabulary(self):
+        body = re.sub(r"/\*.*?\*/", "", self.block, flags=re.S)
+        self.assertNotRegex(body, r"#[0-9a-fA-F]{3,8}\b", "the vocabulary uses existing tokens only")
+        self.assertNotIn("!important", body)
+
+    def test_an_empty_state_has_no_emoji_and_a_group_head_no_caps(self):
+        self.assertNotRegex(self.css, r"\.mc-empty::?before\{[^}]*content:attr\(")
+        self.assertNotIn("attr(data-ico)", self.css)
+        head = re.search(r"\.board-group-head\{([^}]*)}", self.css)
+        self.assertIsNotNone(head)
+        self.assertNotIn("uppercase", head.group(1))
+        self.assertNotIn("letter-spacing", head.group(1))
+
+    def test_the_screen_title_is_visually_hidden_on_both_breakpoints(self):
+        self.assertRegex(self.css, r"\.mc-screen-title\{[^}]*clip:rect\(0 0 0 0\)")
+        self.assertNotRegex(self.css, r"\.mc-screen-title\{[^}]*display:block")
+
+    def test_widths_follow_the_shells_tab(self):
+        self.assertRegex(self.css, r"body\[data-mc-tab=feed\] section\.board,body\[data-mc-tab=profile\] section\.board,body\[data-mc-tab=messages\] section\.board\{max-width:42rem}")
+        self.assertIn("body[data-mc-tab=community] section.board{max-width:56rem}", self.css)
+
+    def test_the_rail_is_sans_serif(self):
+        self.assertRegex(self.css, r"mc-settings,mc-sidebar,[^{]*\{font-family:var\(--font-sans\)")
+
+    def test_a_signature_is_hidden_on_posts(self):
+        self.assertIn(".comment>.comment-sig{display:none}", self.css)
+
+    def test_the_slice_markers_exist_for_the_next_slices(self):
+        for n in (1, 2, 3):
+            self.assertIn(f"/* social:S{n} */", self.src)
+        self.assertLess(self.src.find("/* social:S1 */"), self.src.find("/* social:S2 */"))
+        self.assertLess(self.src.find("/* social:S2 */"), self.src.find("/* social:S3 */"))
+
+    def test_the_four_hand_pages_carry_their_tab_for_the_first_paint(self):
+        # S5: widths are right before app.js arrives; the shell's stamp then agrees
+        for page, tab in (("feed", "feed"), ("community", "community"), ("messages", "messages"), ("profile", "profile")):
+            html = read(ROOT / "docs" / f"{page}.html")
+            self.assertIn(f'<body data-mc-tab="{tab}">', html, page + ".html lost its data-mc-tab")
+
+
 if __name__ == "__main__":
     unittest.main()

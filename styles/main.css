@@ -286,223 +286,8 @@ body {
 @media (min-width: 1400px) { body { max-width: 1320px; } :root { --frame: 1320px; } }
 
 /* ============================ 03-nav.css ============================ */
-/* Site navigation */
-nav.site {
-  font-size: 1rem;
-  letter-spacing: 0.04em;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 1.5rem;
-}
-nav.site .nav-list { list-style: none; margin: 0; padding: 0; }
-nav.site li { position: relative; }
-nav.site .nav-toggle { display: none; }
-
-nav.site .sub-toggle {
-  font: inherit;
-  letter-spacing: inherit;
-  background: none;
-  border: none;
-  padding: 0;
-  color: var(--maroon);
-  cursor: pointer;
-}
-nav.site .sub-toggle:hover { color: var(--maroon-dark); }
-
-/* Desktop bar. About, Book, Resources sit top level. Book drops a panel
-   below itself, deeper menus cascade down and to the right, and JS clamps
-   any panel that would leave the window. */
-@media (min-width: 601px) {
-  nav.site { position: relative; text-align: center; }
-  /* The item row may grow wider than the text column: it sizes to its
-     content and centers itself over the page, wrapping only when the
-     viewport truly runs out. The nav box and its rule stay put. */
-  nav.site .nav-list {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    column-gap: 1.4rem;
-    width: max-content;
-    max-width: calc(100vw - 2rem);
-    position: relative;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-  nav.site .nav-list > li { white-space: nowrap; }
-  nav.site .nav-list > li > a, nav.site .sub-toggle {
-    display: block;
-    width: 100%;
-    padding: 0.45em 1.1em;
-    border-radius: 6px;
-    font-size: 1.05rem;
-    text-decoration: none;
-    transition: background-color 0.15s ease;
-  }
-  nav.site .nav-list > li > a:hover, nav.site .sub-toggle:hover { background: rgba(139, 26, 26, 0.07); color: var(--maroon-dark); }
-  nav.site .sub-toggle span { display: none; }
-  nav.site .sub-toggle::after { content: " \203A"; }
-}
-nav.site a.here, nav.site .sub-toggle.here { color: var(--faint); text-decoration: none; }
-nav.site .sub { list-style: none; margin: 0; padding: 0; display: none; }
-nav.site .sub-row, nav.site .sub-col { list-style: none; margin: 0; padding: 0; }
-nav.site .sub li { list-style: none; }
-nav.site .sub-back { display: none; }
-
-/* Desktop dropdown, scoped to wide screens so nothing here can leak into
-   the mobile sheet, which lays out the same markup its own way below. */
-@media (min-width: 601px) {
-  nav.site .sub {
-    display: block;
-    position: absolute;
-    top: 1.6rem;
-    left: calc(100% - 1.2rem);
-    transform: translate(-0.4rem, 0);
-    padding: 1.8rem 2.4rem;
-    font-size: 1.05rem;
-    background: var(--glass);
-    backdrop-filter: blur(3px);
-    -webkit-backdrop-filter: blur(3px);
-    border: none;
-    border-radius: 8px;
-    box-shadow: 0 10px 36px rgba(0, 0, 0, 0.28), 0 2px 10px rgba(0, 0, 0, 0.12);
-    min-width: 17rem;
-    text-align: center;
-    z-index: 12;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
-  }
-  nav.site .sub li { margin: 0.7em 0; }
-  nav.site .sub a, nav.site .sub .soon {
-    display: block;
-    padding: 0.75em 1.4em;
-    border-radius: 6px;
-    text-decoration: none;
-    transition: background-color 0.15s ease;
-  }
-  nav.site .sub a:hover { background: rgba(139, 26, 26, 0.07); color: var(--maroon-dark); }
-  /* Column layout inside a panel, driven by col numbers in nav.yml. */
-  nav.site .sub-row { display: flex; align-items: flex-start; gap: 0 1.6rem; margin: 0; padding: 0; }
-  nav.site .sub-col { flex: 1; list-style: none; margin: 0; padding: 0; min-width: 9rem; }
-  nav.site .nav-list > li > .sub { top: calc(100% + 0.55rem); left: 0; transform: translate(0, -0.4rem); }
-  /* Invisible bridge over the visual gap between a bar item and its panel,
-     so mousing slowly across the gap never leaves the hover subtree. */
-  nav.site .nav-list > li > .sub::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: -0.7rem;
-    height: 0.7rem;
-  }
-  nav.site .has-sub.open > .sub { opacity: 1; visibility: visible; transform: none; }
-}
-@media (max-width: 600px) {
-  /* The bar disappears. A fixed thumb-reach hamburger opens a bottom sheet
-     with the whole menu flattened, over a dimmed scrim. */
-  nav.site { border-bottom: none; padding-bottom: 0; margin-bottom: 0.4rem; }
-  nav.site .nav-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: fixed;
-    right: 1rem;
-    top: calc(0.8rem + env(safe-area-inset-top, 0px));
-    width: 3.4rem;
-    height: 3.4rem;
-    border: none;
-    border-radius: 50%;
-    background: var(--maroon);
-    color: #fff;
-    font-size: 1.45rem;
-    line-height: 1;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-    cursor: pointer;
-    z-index: 30;
-  }
-  nav.site .nav-toggle:active { background: var(--maroon-dark); }
-  nav.site .nav-toggle .nav-label { display: none; }
-  nav.site .nav-list { display: none; }
-  nav.site.open {
-    position: fixed;
-    inset: 0;
-    margin: 0;
-    background: rgba(0, 0, 0, 0.4);
-    z-index: 25;
-  }
-  nav.site.open .nav-list {
-    display: flex;
-    flex-direction: column;
-    position: fixed;
-    left: 0.9rem;
-    right: 0.9rem;
-    top: calc(5rem + env(safe-area-inset-top, 0px));
-    margin: 0;
-    padding: 0.7rem 0.6rem;
-    background: var(--glass);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    border-radius: 12px;
-    box-shadow: 0 10px 36px rgba(0, 0, 0, 0.3);
-    text-align: center;
-  }
-  nav.site.open .nav-list > li { margin: 0; }
-  nav.site.open .nav-list a, nav.site.open .nav-list .soon {
-    display: block;
-    padding: 0.8em 1em;
-    border-radius: 8px;
-    font-size: 1.05rem;
-    text-decoration: none;
-  }
-  nav.site.open .nav-list a:active { background: rgba(139, 26, 26, 0.08); }
-  /* Drill-down sheet. Level one is About, Book, Resources. Tapping Book
-     slides in level two, the book items and a back row, nothing else. */
-  nav.site.open .sub-toggle {
-    display: block;
-    width: 100%;
-    font: inherit;
-    letter-spacing: inherit;
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: var(--maroon);
-    padding: 0.8em 1em;
-    border-radius: 8px;
-    font-size: 1.05rem;
-  }
-  nav.site.open .sub-toggle:active { background: rgba(139, 26, 26, 0.08); }
-  nav.site.open .sub-toggle span { display: none; }
-  nav.site.open .sub-toggle::after { content: " \203A"; }
-  nav.site.open ul:has(> li.has-sub.open) > li { display: none; }
-  nav.site.open ul:has(> li.has-sub.open) > li.has-sub.open { display: block; }
-  nav.site.open .has-sub.open > .sub-toggle { display: none; }
-  nav.site.open .has-sub.open > .sub { display: block; animation: drillin 0.22s ease; }
-  nav.site.open .sub-back { display: block; }
-  /* One step back at a time: while a deeper level is open, the
-     ancestor levels' back rows stay hidden. */
-  nav.site.open .sub:has(.has-sub.open) > .sub-back { display: none; }
-  nav.site.open .sub-back .back-btn {
-    display: block;
-    width: 100%;
-    font: inherit;
-    letter-spacing: inherit;
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: var(--faint);
-    text-align: left;
-    padding: 0.55em 1em 0.75em;
-    font-size: 0.95rem;
-  }
-  nav.site.open .sub-back .back-btn:active { color: var(--maroon-dark); }
-  /* Columns are a desktop notion. The sheet flattens the wrappers away
-     and keeps the plain nav.yml order. */
-  nav.site .sub-row, nav.site .sub-col { display: contents; }
-}
-@keyframes drillin {
-  from { opacity: 0; transform: translateX(1.5rem); }
-  to { opacity: 1; transform: none; }
-}
+/* The old site menu (nav.site) is retired (2026-08-02) and its rules are gone; the net
+   `nav.site { display: none !important }` stays in 14-desktop-platform. git has the rest. */
 /* Placeholder for a link that is not live yet, in the nav or the doors list */
 .soon { color: var(--faint); }
 
@@ -777,9 +562,6 @@ footer, .colophon {
   .prose :where(nav#TOC, nav.mc-subtoc) { font-size: 0.9rem; }
 }
 
-/* Current page in the nav: present but not a link */
-nav.site .here { color: var(--faint); }
-
 /* ============================ 06-content.css ============================ */
 /* The confession, as the PDF's parchment box. .creed on the home page,
    .creedbox in the pandoc book edition. */
@@ -930,7 +712,6 @@ table.reception {
 .objections td:first-child { width: 34%; }
 
 @media print {
-  nav.site, .nav-toggle { display: none; }
   h1, h2, h3, h4, p.part { break-after: avoid; break-inside: avoid; }
   p { orphans: 3; widows: 3; }
   body { max-width: none; padding: 0 0.5in; }
@@ -1032,28 +813,21 @@ a.comment-quote-link:hover { text-decoration: underline; color: var(--maroon); }
 .comment-editor .comment-text:focus-visible { border-color: var(--maroon); }
 .comment-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .comment-form .ts-slot { margin: 0.6em 0; }
-/* Markdown compose: a button row above the plain-text box, a legend below. */
-.md-toolbar { display: flex; flex-wrap: wrap; gap: 0.35em; margin: 0 0 0.45em; }
-/* The markdown helpers (B / I / Quote / List / Link / Emoji / Scripture) are
-   DESKTOP-ONLY, sitewide (the owner's ruling, 2026-08-03: too much noise on a
-   phone). Every composer builds through mdEditor, so this one gate is the
-   whole policy; typed markdown, :emoji: autocomplete, and @mentions still
-   work on phones — only the button row goes. */
-@media (max-width: 600px) { .md-toolbar { display: none; } }
-.md-btn {
-  font: inherit;
-  font-size: 0.85rem;
-  line-height: 1;
-  padding: 0.35em 0.6em;
-  color: var(--maroon);
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  cursor: pointer;
+/* Markdown compose: a quiet glyph strip above the plain-text box. Phones get no
+   strip and no Aa (the owner's 2026-08-03 ruling: typed markdown, :emoji: and
+   @mentions still work); a FOLDED editor (.md-fold, the feed's) keeps the strip
+   behind Aa (.md-aa), which toggles .md-open on the editor. */
+.md-toolbar { display: flex; flex-wrap: wrap; gap: 2px; margin: 0 0 0.45em; }
+.md-btn, .md-aa {
+  font: inherit; font-size: 0.95rem; line-height: 1; min-width: 32px; height: 32px; padding: 0 8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--muted-c); background: none; border: 0; border-radius: 8px; cursor: pointer;
 }
-.md-btn:hover { border-color: var(--maroon); background: rgba(139, 26, 26, 0.06); }
+.md-btn:hover, .md-aa:hover, .md-open .md-aa { background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); }
 .md-btn.md-b { font-weight: 700; }
 .md-btn.md-i { font-style: italic; }
+.md-fold:not(.md-open) .md-toolbar { display: none; }
+@media (max-width: 600px) { .md-toolbar, .md-aa { display: none; } }
 /* Off-site link warning page (away.html). */
 .away { max-width: 34rem; margin: 2.5rem auto; text-align: center; }
 .away-head { font-size: 1.4rem; margin: 0 0 0.6em; border-bottom: none; }
@@ -1075,7 +849,18 @@ section.comments .btn { min-width: 0; }
 .btn-anon { background: transparent; border-color: var(--maroon); color: var(--maroon); font: inherit; cursor: pointer; }
 .btn-anon:hover { background: var(--maroon); color: #fff; }
 .identity-line { font-size: 0.95rem; color: var(--muted); }
-a.identity-action { color: var(--maroon); }
+a.identity-action {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 0 10px; border-radius: 10px;
+  color: var(--muted-c); font-weight: 500; text-decoration: none; transition: background-color 120ms, color 120ms;
+}
+a.identity-action:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); }
+/* The logged-out line is the join card: primary "Create an identity", secondary "I have a key".
+   (The logged-in strip stays hidden on phones, as it always was; S1/S3 delete it.) */
+.identity-line-out { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; margin: 0.8rem 0; padding: 16px; text-align: center; color: var(--muted-c); background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg); }
+.identity-line-out a.identity-action { height: var(--mc-h); padding: 0 14px; }
+.identity-line-out a.identity-action:first-of-type, .identity-line-out a.identity-action:first-of-type:hover { background: var(--accent-fill); color: var(--accent-on); }
+.identity-line-out a.identity-action:last-of-type { background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); }
+@media (max-width: 600px) { .identity-line-in { display: none; } }
 .key-box { border: 1px solid var(--rule); border-radius: 6px; padding: 0.8em 0.9em; margin: 0.8em 0; font-size: 0.95rem; }
 .key-note { margin-top: 0; color: var(--muted); font-size: 0.9rem; }
 .key-row { display: flex; gap: 0.5em; margin-bottom: 0.5em; }
@@ -1129,43 +914,40 @@ section.comments.board { min-height: 100vh; }
 .board-intro { color: var(--muted-c); margin: 0.4em 0; }
 .board-crumb { color: var(--muted-c); font-size: 0.95rem; }
 .board-crumb a { color: var(--maroon); }
-.board-cats, .board-topics { border: 1px solid var(--rule); border-radius: 6px; margin: 1rem 0; }
+/* ONE list design on both breakpoints (mc-list / mc-row): a card of hairline-separated rows. */
+.board-cats, .board-topics, .mc-list { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg); overflow: hidden; margin: 0.8rem 0; padding: 0; }
 /* P3-c: labelled group headers over the room lists (Common rooms / In-house by
    tradition), so the 14-room wall reads as a map. */
-.board-group-head { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--faint); margin: 1.4rem 0 0.4rem; font-weight: 600; }
+.board-group-head { font-size: 0.95rem; color: var(--muted-c); margin: 1.4rem 0 0.4rem; font-weight: 600; }
 .board-group-head:first-child { margin-top: 0.6rem; }
-/* an empty room's stat cell reads as an invitation, not a dead-end (P4) */
-.board-stats-empty { color: var(--maroon); }
 /* merecat past-conversations group headers (Saved / Kept thirty days), above the
    card rows that reuse the community/inbox .board-topics + .mc-cardnav look. */
 .mc-past-head { margin: 1.1rem 0 0.4rem; color: var(--muted-c); font-size: 0.92rem; }
 .mc-past-head:first-child { margin-top: 0.3rem; }
-.board-cat, .board-topic { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.65em 0.9em; border-top: 1px solid var(--rule); }
-.board-cat:first-child, .board-topic:first-child { border-top: 0; }
+.board-cat, .board-topic, .mc-row { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 16px; border-top: 1px solid var(--rule); }
+.board-cat:first-child, .board-topic:first-child, .mc-row:first-child { border-top: 0; }
+.board-cat-left, .board-topic-left { flex: 1 1 0; min-width: 0; }
 /* The back room's tile: deliberately off-shade from its siblings (--cream sits a
    step off --surface in every theme, so it reads distinct in light, charcoal,
    slate, and ink alike — no per-theme literals needed). */
-.board-cat-admin { background: var(--cream); border: 1px solid var(--rule); border-radius: 4px; }
-a.board-cat-name { font-weight: bold; color: var(--maroon); text-decoration: none; }
-a.board-cat-name:hover { text-decoration: underline; }
-.board-cat-desc { color: var(--muted-b); font-size: 0.92rem; }
-.board-stats { color: var(--faintest); font-size: 0.8rem; text-align: right; white-space: nowrap; flex-shrink: 0; }
+.board-cat-admin { background: var(--cream); }
+a.board-cat-name { font-weight: 600; color: var(--ink); text-decoration: none; }
+.board-cat-desc { color: var(--muted-c); font-size: 0.86rem; }
+.board-cat .board-cat-desc { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.board-stats { color: var(--muted-c); font-size: 0.8rem; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; flex-shrink: 0; }
+.board-stats .board-row-sub { max-width: 18rem; }
 /* The one dim secondary line under a list row's title (the readability
    standard): "lastposter · Jul 31" — quiet, single-line, ellipsized. */
-.board-row-sub { color: var(--faintest); font-size: 0.8rem; margin-top: 0.1em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 30rem; }
-.board-row-sub a { color: var(--faintest); text-decoration: none; }
-.board-row-sub a:hover { color: var(--maroon); text-decoration: underline; }
-.board-topic .board-pages { font-size: 0.75rem; }
-a.board-topic-title { color: var(--ink); text-decoration: none; font-weight: bold; overflow-wrap: anywhere; }
-a.board-topic-title:hover { color: var(--maroon); text-decoration: underline; }
-/* The whole category tile / topic row is a click target into the category or
-   topic (board.js synthesizes a click on the primary link, so the shell
-   soft-navigates; a nested link and a text selection still win). The cursor and
-   a soft hover — a light tint plus a maroon left accent — make the card legible,
-   applied only to the forum's own listing rows via the mc-cardnav marker so the
-   reused .board-topic in search/notifications/inbox is untouched. */
-.mc-cardnav { cursor: pointer; transition: background 0.14s ease, box-shadow 0.14s ease; }
-.mc-cardnav:hover { background: var(--cream); box-shadow: inset 3px 0 0 var(--maroon); }
+.board-row-sub { color: var(--muted-c); font-size: 0.8rem; margin-top: 0.1em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 30rem; }
+.board-row-sub a { color: var(--muted-c); text-decoration: none; }
+a.board-topic-title { color: var(--ink); text-decoration: none; font-weight: 600; overflow-wrap: anywhere; }
+a.board-topic-title.dm-unread { font-weight: 700; }
+/* The whole room tile / topic row is a tap target (board.ts synthesizes a click on the primary
+   link, so the shell soft-navigates; a nested link and a text selection still win). A step of
+   background says so, on hover where there is one and on press everywhere. */
+.mc-cardnav, a.mc-row { cursor: pointer; transition: background-color var(--tap); }
+@media (hover: hover) { .mc-cardnav:hover, a.mc-row:hover { background: var(--cream); } }
+.mc-cardnav:active, a.mc-row:active { background: var(--rule); }
 .board-topics .comments-status { padding: 0.65em 0.9em; margin: 0; }
 .board-form-head { margin-bottom: 0.3em; }
 .board-topic-head { overflow-wrap: anywhere; display: flex; align-items: baseline; flex-wrap: wrap; }
@@ -1199,27 +981,16 @@ section.board { max-width: 52rem; }
 @media (min-width: 992px)  { section.board { max-width: 60rem; } }
 @media (min-width: 1200px) { section.board { max-width: 66rem; } }
 @media (max-width: 600px) {
-  .board-cat, .board-topic { flex-direction: column; gap: 0.15rem; }
-  .board-stats { text-align: left; white-space: normal; }
-  /* Column direction keeps the row layout's align-items: baseline, which on
-     the cross axis means SHRINK-WRAP: a nowrap .board-row-sub (latest-post
-     title · author) then sizes .board-stats to the full unwrapped line,
-     poking out of the card and dragging the whole page into horizontal
-     scroll (live iPhone report, 2026-08-03). Cap the chain at the card so
-     the sub-line's own overflow/ellipsis can do its job. */
-  .board-stats, .board-row-sub { max-width: 100%; }
-  /* A clear, tappable pager on phones: page numbers as roomy targets in the link
-     colour (not muted), so jumping to page 1/2/3 and seeing how many pages a
-     thread has is as obvious as on desktop. */
-  .board-pages { font-size: 1rem; margin-top: 0.4rem; }
-  .board-pages a, .board-pages strong { display: inline-block; min-width: 2.1em; padding: 0.35em 0.15em; margin-right: 0.25em; text-align: center; }
-  .board-pages a { color: var(--maroon); }
+  /* A room's stats (and its latest line) drop under its description; a topic's stay at the end.
+     Every cell is capped at the row, so a nowrap sub-line ellipsizes instead of poking out of the
+     card and dragging the page into sideways scroll (live iPhone report, 2026-08-03). */
+  .board-cat { flex-wrap: wrap; row-gap: 4px; }
+  .board-stats { white-space: normal; flex: 0 1 auto; max-width: 45%; }
+  .board-cat .board-stats { flex-basis: 100%; max-width: 100%; text-align: left; }
+  .board-row-sub { max-width: 100%; }
 }
 .board-latest { white-space: normal; margin-top: 0.15em; max-width: 26rem; }
-.board-latest a { color: var(--maroon); text-decoration: none; }
-.board-latest a:hover { text-decoration: underline; }
-.board-stats a { color: var(--maroon); text-decoration: none; }
-.board-stats a:hover { text-decoration: underline; }
+.board-latest a, .board-stats a { color: var(--muted-c); text-decoration: none; }
 section.board .comment-identity { margin-bottom: 0.4rem; }
 .board-audit-link { margin: 0.6rem 0 0; font-size: 0.9rem; text-align: right; }
 .audit-where { overflow-wrap: anywhere; font-size: 0.95rem; }
@@ -1238,9 +1009,13 @@ a.trust-toggle:hover { text-decoration: underline; }
 .board-move { font: inherit; font-size: 0.82em; color: var(--brown); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 0.05em 0.25em; vertical-align: middle; max-width: 11rem; }
 .board-move:hover { border-color: var(--maroon); }
 .board-topic-left { min-width: 0; }
-.board-pages { color: var(--muted-c); }
-.board-pages a { margin-right: 0.4em; }
-.board-pages strong { margin-right: 0.4em; color: var(--ink); }
+/* The ONE pager: pills (36px, 44px on phones); the current page takes the accent. Tolerates
+   pageBar's leading "Pages: " text node. */
+.board-pages { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0.8rem 0; color: var(--muted-c); }
+.board-pages a, .board-pages strong { display: inline-flex; align-items: center; justify-content: center; min-width: var(--mc-h); height: var(--mc-h); padding: 0 10px; margin: 0; border-radius: 22px; font-weight: 500; text-decoration: none; }
+.board-pages a { color: var(--ink); }
+.board-pages a:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.board-pages strong { background: var(--accent-fill); color: var(--accent-on); }
 .user-list { margin: 0.5rem 0 1rem; }
 a.user-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.5em 0.2em; border-bottom: 1px solid var(--rule); text-decoration: none; }
 a.user-row:hover { background: var(--cream); }
@@ -1271,16 +1046,20 @@ a.comment-author-link:hover { text-decoration: underline; }
 .comment-avatar-link { display: flex; align-items: center; margin-right: 0; flex: none; }
 .comment-avatar { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; border: 1px solid var(--rule); display: block; margin: 0; }
 .profile { max-width: 34rem; margin: 1rem 0; }
-.profile-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
-.profile-avatar { width: 72px; height: 72px; flex-shrink: 0; border: 1px solid var(--rule); border-radius: 8px; background: var(--cream-2); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.profile-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.5rem; margin-bottom: 1rem; }
+.profile-avatar { width: 96px; height: 96px; flex: none; border: 1px solid var(--rule); border-radius: 50%; background: var(--cream-2); display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .profile-avatar img { width: 100%; height: 100%; object-fit: cover; margin: 0; display: block; }
 /* a profile picture pops out full size in the bare theater on a tap (2026-09-12) */
 .profile-avatar-zoom { cursor: zoom-in; }
 .profile-avatar-zoom:focus-visible { outline: 2px solid var(--maroon); outline-offset: 2px; }
-.profile-names { min-width: 0; }
-.profile-name { font-weight: bold; color: var(--maroon); font-size: 1.2rem; overflow-wrap: anywhere; }
-.profile-assigned { color: var(--faintest); font-size: 0.85rem; overflow-wrap: anywhere; }
-.profile-faith { color: var(--maroon); font-size: 0.9rem; margin-top: 0.2rem; }
+.profile-names { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 0.15rem; }
+.profile-name { font-weight: 600; color: var(--ink); font-size: 1.5rem; line-height: 1.15; overflow-wrap: anywhere; }
+.profile-assigned { color: var(--muted-c); font-size: 0.85rem; overflow-wrap: anywhere; }
+.profile-faith { color: var(--muted-c); font-size: 0.9rem; }
+@media (min-width: 601px) {
+  .profile-head { flex-direction: row; text-align: left; gap: 1.25rem; }
+  .profile-names { align-items: flex-start; }
+}
 .profile-empty { color: var(--faintest); font-style: italic; overflow-wrap: anywhere; }
 .profile-bio { white-space: pre-wrap; overflow-wrap: break-word; color: var(--ink); margin-top: 0; }
 label.profile-label { display: block; margin: 0.9rem 0 0.25rem; font-size: 0.9rem; color: var(--muted); }
@@ -1373,8 +1152,7 @@ a.trust-toggle.danger { color: #b3261e; }
 .audit-row .board-topic-title { font-weight: normal; }
 .audit-snippet { color: var(--muted-d); font-size: 0.85rem; overflow-wrap: anywhere; margin-top: 0.1em; }
 a.body-link { color: var(--maroon); overflow-wrap: anywhere; }
-.topic-pages { margin: 0.15em 0 0; font-size: 0.8rem; color: var(--faintest); }
-.topic-pages a { margin-right: 0.35em; }
+.topic-pages { display: none; }
 
 
 /* A couple of dark-mode surface touches for panels that carried their own light
@@ -1481,9 +1259,12 @@ mc-appbar, mc-tabbar, mc-sheet, mc-home { display: none; }
   background: var(--surface); border: 1px solid var(--rule); border-radius: 10px;
 }
 .mc-cat-sample-note { margin: 0; color: var(--faint); font-size: 0.88rem; text-align: center; }
-/* The mobile screen-title replaces the breadcrumb on phones; it is in the shared
-   Lit template, so it must be hidden on desktop (the media query turns it on). */
-.mc-screen-title { display: none; }
+/* The screen title is the page's one h1 for a11y, visually hidden on BOTH breakpoints:
+   the chrome bar carries the title (the P2-b rule). */
+.mc-screen-title {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
 
 @media (max-width: 600px) {
   :root { --mc-appbar-h: 3rem; --mc-tabbar-h: 3.6rem; }
@@ -1503,9 +1284,6 @@ mc-appbar, mc-tabbar, mc-sheet, mc-home { display: none; }
     .comment { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     .comment textarea, .comment input { -webkit-user-select: text; user-select: text; }
   }
-
-  /* gated off on mobile: the app chrome replaces the site menu */
-  nav.site { display: none !important; }
 
   /* room for the fixed bars */
   body {
@@ -1810,11 +1588,6 @@ html.mc-cont .mc-home-cont, .mc-home-cont.mc-on { display: flex; }
     font-size: 16px; border-radius: 10px;
   }
   .comment-text, .merecat-q { padding: 0.7rem; }
-  .comment-buttons .btn-send, .comment-buttons .btn-anon, .merecat-form .btn-send {
-    min-height: 46px; padding-left: 1.3rem; padding-right: 1.3rem; font-size: 1rem;
-  }
-  /* composer toolbar buttons reach the 44px touch target on phones */
-  .md-btn { min-height: 44px; }
   /* The composer button row, organized (the owner's 2026-08-03 ruling: five
      different-sized buttons wrapping onto two lines felt cluttered). On
      phones: Preview is desktop-only like the rest of the markdown helpers,
@@ -1823,14 +1596,8 @@ html.mc-cont .mc-home-cont, .mc-home-cont.mc-on { display: flex; }
      the title/aria-label), and a row that carries utilities holds ONE line —
      Send grows to fill what remains. Rows without utilities (the article
      pages' Post / Post-anonymously pair) keep their wrap. */
-  .btn-preview { display: none; }
   .comment-buttons:has(.btn-attach) { flex-wrap: nowrap; align-items: center; gap: 0.5em; }
   .comment-buttons:has(.btn-attach) .btn-send { flex: 1 1 auto; min-width: 0; }
-  .comment-buttons .btn-attach, .mc-media-row .btn-attach {
-    flex: none; width: 46px; min-height: 46px; padding: 0; margin-left: 0;
-    border-radius: 50%; display: inline-flex; align-items: center;
-    justify-content: center; font-size: 1.25rem;
-  }
 }
 
 /* ---- Onboarding / faith cards — BOTH breakpoints (P2-e) ----
@@ -1872,45 +1639,11 @@ html.mc-cont .mc-home-cont, .mc-home-cont.mc-on { display: flex; }
 /* ---- Phase 3: the high-touch member screens (phones only) ---- */
 @media (max-width: 600px) {
 
-  /* onboarding: faith as tappable cards, a prominent key reveal */
-  .faith-radios { margin: 0.6rem 0; }
-  .faith-legend { font-weight: 600; margin-bottom: 0.5rem; color: var(--ink); }
-  .faith-option {
-    display: flex; align-items: center; gap: 0.6rem; padding: 0.9rem 1rem;
-    border: 1px solid var(--rule); border-radius: 12px; margin-bottom: 0.55rem; cursor: pointer;
-    color: var(--ink);
-  }
-  .faith-option:has(input:checked) { border-color: var(--maroon); background: var(--cream-2); box-shadow: inset 0 0 0 1px var(--maroon); }
-  .faith-option input { width: 1.25rem; height: 1.25rem; flex: none; accent-color: var(--maroon); }
-
   .key-box { border-radius: 14px; padding: 1rem; }
   .key-note { font-size: 0.95rem; }
   .key-row { gap: 0.5rem; }
   .key-input { font-size: 16px; padding: 0.75rem; border-radius: 10px; }  /* 16px floor: sub-16 zooms iOS */
   .key-copy { min-height: 46px; font-size: 1rem; padding-left: 1.2rem; padding-right: 1.2rem; }
-  .agree-row { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.6rem 0; font-size: 0.98rem; }
-  .agree-row input[type="checkbox"] { width: 1.35rem; height: 1.35rem; flex: none; accent-color: var(--maroon); margin-top: 0.05rem; }
-
-  /* profile: an app profile screen — big centered avatar, stacked identity,
-     full-width actions */
-  .profile .profile-head { flex-direction: column; align-items: center; text-align: center; gap: 0.5rem; }
-  .profile .profile-avatar { width: 96px; height: 96px; flex: none; }
-  .profile .profile-avatar img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
-  .profile .profile-avatar:empty {
-    border-radius: 50%; background: var(--cream-2); border: 1px solid var(--rule);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .profile .profile-avatar:empty::before { content: "\1F464"; font-size: 2.6rem; opacity: 0.5; }
-  .profile .profile-names { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; }
-  .profile .profile-name { font-size: 1.5rem; font-weight: 700; line-height: 1.15; }
-  .profile .profile-assigned { font-size: 0.85rem; }
-  .profile .profile-faith { font-size: 0.9rem; }
-  .profile .profile-rank { color: var(--maroon); }
-  .profile .btn-send, .profile .btn-anon {
-    display: block; width: 100%; min-height: 46px; margin: 0.5rem 0 0;
-    border-radius: 12px; font-size: 1rem;
-  }
-  .profile h3.profile-label { margin-top: 1.1rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint); }
 
   /* merecat: a chat-style screen — a sticky composer above the tab bar and
      iMessage-like bubbles. The section reserves room so the fixed composer never
@@ -1990,55 +1723,6 @@ html.mc-cont .mc-home-cont, .mc-home-cont.mc-on { display: flex; }
   .mc-cat-chip:active { background: var(--rule); }
 }
 
-/* ---- The forum as Home-style tap cards (phones only) ----
-   The community board's category tiles and topic rows read like the Home
-   launcher's big tappable cards instead of a 2000s list: each is a rounded card
-   on the page background with a chevron, the whole card a tap target (the
-   board.js handler). Scoped to the forum's own rows via .mc-cardnav (so the
-   reused .board-topic in search/notifications/inbox keeps its plain list look),
-   and to phones — desktop is unchanged. :has() scopes the container reset to a
-   listing that actually holds cards. */
-@media (max-width: 600px) {
-  .board-cats:has(.mc-cardnav), .board-topics:has(.mc-cardnav) {
-    border: 0; border-radius: 0; margin: 0.7rem 0; background: none;
-  }
-  .mc-cardnav {
-    position: relative; flex-direction: column; gap: 0.2rem;
-    border: 1px solid var(--rule); border-radius: 14px; background: var(--cream-2);
-    margin-bottom: 0.6rem; padding: 0.85rem 2.3rem 0.85rem 1rem;
-    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
-  }
-  /* beat 08-board.css's `.board-cat:first-child{border-top:0}` (equal specificity,
-     later source) so the first card keeps its full border */
-  .mc-cardnav:first-child { border-top: 1px solid var(--rule); }
-  .mc-cardnav:hover { box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05); }   /* no desktop hover-tint on touch */
-  .mc-cardnav:active { background: var(--rule); }
-  .mc-cardnav::after {
-    content: "›"; position: absolute; right: 0.9rem; top: 50%; transform: translateY(-50%);
-    color: var(--faint); font-size: 1.5rem; line-height: 1;
-  }
-  .mc-cardnav .board-cat-name, .mc-cardnav a.board-cat-name { font-size: 1.08rem; }
-  .mc-cardnav a.board-topic-title { font-size: 1.05rem; }
-  .mc-cardnav .board-cat-desc { font-size: 0.86rem; }
-  .mc-cardnav .board-stats { text-align: left; white-space: normal; font-size: 0.82rem; margin-top: 0.15rem; }
-  .mc-cardnav .board-latest { max-width: none; }
-}
-
-/* ---- Phase 4: empty states (phones only) ----
-   The read views render their empties as <p class="comments-status mc-empty"
-   data-ico="…">; desktop has no rule for the extra class/attr, so it is byte
-   unchanged, while phones get a centered icon + roomy text that reads as an app
-   blank slate rather than a stray status line. */
-.comments-status.mc-empty { display: block; }
-@media (max-width: 600px) {
-  .comments-status.mc-empty {
-    text-align: center; padding: 2.6rem 1.6rem; color: var(--faint);
-    font-size: 1rem; line-height: 1.5; border: 0;
-  }
-  .comments-status.mc-empty::before {
-    content: attr(data-ico); display: block; font-size: 2.9rem; margin-bottom: 0.55rem; opacity: 0.85;
-  }
-}
 
 /* The keyboard shackle (2026-09-12): a sheet holding a field (the report prompt,
    the onboarding key) is lifted onto the soft keyboard while it stands, its
@@ -2073,57 +1757,11 @@ body.mc-kb-open .mc-sheet {
   .merecat-msg, .dm-msg { animation: mc-bubblein 0.22s ease; }
 }
 
-/* ---- Phase 5: app-native content (phones only) ----
-   The in-content desktop chrome is stripped and replaced app-native: the redundant
-   logged-in identity line is hidden, the logged-out create line becomes fat buttons,
-   breadcrumbs give way to a clean screen title, pagination grows fat tap targets,
-   and the join sheet + back-dim are styled. Desktop (≥601px) renders none of it. */
+/* ---- Phase 5 (phones only): breadcrumbs give way to the app bar's title ---- */
 @media (max-width: 600px) {
-  /* identity line: hide the logged-in nav (all of it is in the tab bar / app bar /
-     settings sheet); keep the logged-out create line, restyled as fat buttons. */
-  .identity-line-in { display: none !important; }
-  .identity-line-out { margin: 0.6rem 0; text-align: center; color: var(--faint); font-size: 0.95rem; }
-  .identity-line-out .identity-action {
-    display: inline-block; margin: 0.4rem 0.3rem 0; min-height: 44px; line-height: 44px;
-    padding: 0 1.3rem; border-radius: 12px; text-decoration: none; font-weight: 600;
-  }
-  .identity-line-out .identity-action:first-of-type { background: var(--accent-fill); color: var(--accent-on); }
-  .identity-line-out .identity-action:last-of-type { border: 1px solid var(--rule); color: var(--maroon); }
-
-  /* breadcrumbs → a single clean screen title (category/search render it; topics
-     keep their H2; the desktop "Board › … › …" trail is dropped). */
   .board-crumb { display: none !important; }
-  .mc-screen-title { display: block; margin: 0.2rem 0 0.6rem; font-size: 1.5rem; font-weight: 700; color: var(--ink); line-height: 1.15; }
-
-  /* pagination: fat ≥44px tap pills (category lists AND within threads). Tolerates
-     pageBar's leading "Pages: " text node. */
-  .board-pages { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0.8rem 0; }
-  .board-pages a, .board-pages strong {
-    display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px;
-    padding: 0 0.6rem; margin: 0; border-radius: 12px; font-size: 1rem; text-decoration: none;
-  }
-  .board-pages a { background: var(--cream-2); border: 1px solid var(--rule); color: var(--maroon); }
-  .board-pages a:active { background: var(--rule); }
-  .board-pages strong { background: var(--accent-fill); color: var(--accent-on); }
-  /* the cramped per-row mini-pager inside a tap-card is clutter — the card opens the thread */
-  .mc-cardnav .topic-pages { display: none; }
-
   /* dim the back arrow at the very start of history */
   .mc-ab-dim { opacity: 0.35; }
-
-  /* the join / onboarding sheet */
-  .mc-onboard-intro { margin: 0.2rem 0 0.9rem; font-size: 1.02rem; color: var(--ink); line-height: 1.45; }
-  .mc-onboard-faiths { margin: 0 0 0.4rem; }
-  .mc-onboard-faiths .faith-option small { color: var(--faint); font-size: 0.82rem; }
-  .mc-onboard-agree { margin: 0.4rem 0 0.9rem; }
-  .mc-onboard-create { display: block; width: 100%; min-height: 50px; font-size: 1.05rem; border-radius: 14px; margin: 0.2rem 0; }
-  .mc-onboard-note { margin: 0.5rem 0 0; color: var(--faint); font-size: 0.9rem; text-align: center; min-height: 1em; }
-  .mc-onboard-havekey {
-    display: block; width: 100%; margin: 0.7rem 0 0; padding: 0.5rem; background: none; border: 0;
-    color: var(--maroon); font: inherit; font-size: 0.95rem; text-decoration: underline; cursor: pointer;
-  }
-  .mc-onboard-paste { display: flex; gap: 0.5rem; margin: 0.5rem 0 0; }
-  .mc-onboard-keyin { flex: 1; min-width: 0; }
 }
 
 /* ============================ 14-desktop-platform.css ============================ */
@@ -2204,11 +1842,10 @@ nav.site { display: none !important; }
 /* ---- system-sans on the platform UI (ungated) ---- */
 /* Applied to UI CONTAINERS; their descendants inherit. Long-form article prose is
    NOT in any of these containers, so it keeps the body serif. */
-nav.site,
 .btn, .btn-read, .btn-pdf, .btn-amazon, .btn-send, .btn-anon, .md-btn,
 section.comments, .board-cats, .board-topics, .board-crumb, .board-pages,
 .user-list, .profile, .mc-cardnav, .mc-screen-title,
-mc-deskbar, mc-appbar, mc-tabbar, mc-sheet, mc-home, mc-settings,
+mc-deskbar, mc-appbar, mc-tabbar, mc-sheet, mc-home, mc-settings, mc-sidebar,
 .bible-bar, .bible-player, .bp-time, .bible-chapters,
 .bible-chap, .bible-chap-grid, .bible-step, .bible-lbl, .bible-loading, .bible-hit {
   font-family: var(--font-sans);
@@ -2407,54 +2044,6 @@ body.mc-app > footer { display: none; }
   }
   .btn:hover, .btn-send:hover, .btn-anon:hover { transform: translateY(var(--lift)); box-shadow: var(--shadow-2); }
   .btn:active, .btn-send:active, .btn-anon:active { transform: none; box-shadow: var(--shadow-1); }
-
-  /* the desktop identity actions become real pills, not bare maroon text */
-  .identity-line-in { line-height: 2.4; }
-  a.identity-action {
-    display: inline-flex; align-items: center; min-height: 2rem; padding: 0.1rem 0.9rem; margin: 0 0.15rem;
-    border: 1px solid var(--rule); border-radius: 999px; text-decoration: none; color: var(--maroon);
-    background: var(--surface); transition: background var(--tap), border-color var(--tap), transform var(--tap), box-shadow var(--tap);
-  }
-  a.identity-action:hover { border-color: var(--maroon); transform: translateY(var(--lift)); box-shadow: var(--shadow-1); text-decoration: none; }
-  /* P4: the primary CTA gets a filled emphasis over the secondary "I have a key"
-     pill (the two were identical outlines; the mobile filled-primary was never
-     carried up). Filled via the accent token, so no maroon-on-maroon state. */
-  .identity-line-out .identity-action:first-of-type { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-on); }
-  .identity-line-out .identity-action:first-of-type:hover { color: var(--accent-on); border-color: var(--accent-fill); }
-
-  /* ---- forum cards: a real, obviously-clickable hover ---- */
-  .board-cats, .board-topics { border-radius: var(--radius); overflow: hidden; }
-  .board-cat, .board-topic { padding: 0.9em 1.05em; }
-  .mc-cardnav { position: relative; transition: background var(--tap), box-shadow var(--tap), transform var(--tap); }
-  .mc-cardnav:hover {
-    background: var(--cream); box-shadow: var(--shadow-2), inset 3px 0 0 var(--maroon);
-    transform: translateY(var(--lift)); z-index: 1;
-  }
-  /* P4: a low-contrast persistent chevron so a board row reads as clickable at
-     rest on desktop too (the chevron was mobile-only). */
-  .board-cats .mc-cardnav, .board-topics .mc-cardnav { padding-right: 2.2rem; }
-  .board-cats .mc-cardnav::after, .board-topics .mc-cardnav::after {
-    content: "›"; position: absolute; right: 1rem; top: 50%; transform: translateY(-50%);
-    color: var(--faint); font-size: 1.4rem; line-height: 1; opacity: 0.5; transition: opacity var(--tap), color var(--tap);
-  }
-  .board-cats .mc-cardnav:hover::after, .board-topics .mc-cardnav:hover::after { opacity: 1; color: var(--maroon); }
-  a.user-row { padding: 0.7em 0.6em; border-radius: var(--radius); transition: background var(--tap); }
-  a.user-row:hover { background: var(--cream); }
-
-  /* ---- fatter pager pills on desktop ---- */
-  .board-pages a, .board-pages strong {
-    display: inline-flex; align-items: center; justify-content: center; min-width: 2.2rem; height: 2.2rem;
-    margin: 0 0.15rem 0 0; padding: 0 0.5rem; border-radius: 8px; text-decoration: none;
-  }
-  .board-pages a { border: 1px solid var(--rule); color: var(--maroon); transition: background var(--tap), border-color var(--tap); }
-  .board-pages a:hover { background: var(--cream); border-color: var(--maroon); }
-  .board-pages strong { background: var(--accent-fill); color: var(--accent-on); }
-
-  /* ---- the content nav, modernized to read as one header with the deskbar ---- */
-  nav.site .nav-list > li > a {
-    border-radius: 8px; transition: background var(--tap), color var(--tap);
-  }
-  nav.site .nav-list > li > a:hover { background: var(--cream); }
 
   /* ---- the LEFT app-bar: the mobile tabs stood up as a floating, vertically-
      centered rail (GNOME/Facebook-inspired). Wide with labels by default; the
@@ -3197,3 +2786,134 @@ html, body { overscroll-behavior-y: contain; }
 .mc-about-site li { margin: 0; }
 .mc-about-site a { color: var(--maroon); text-decoration: none; }
 .mc-about-site a:hover { text-decoration: underline; }
+
+/* ============================================================================
+   The social app's vocabulary (slice S0 of docs/architecture/SOCIAL_UI.md).
+   Feed, Community, Inbox and Profile are ONE app, built from this closed mc-*
+   set in existing tokens only: no hex, no new colour. Maroon is the rubric: the
+   primary action, the selected segment, unread marks; never link text in a list.
+   TODAY's hooks (.btn-send, .board-cat, .board-topic, .wall-post, ...) are
+   mapped onto it here and in the 08-board rules, so the look needs no JS.
+   Slices S1-S3 append to their own marker at the foot, never above it.
+   ============================================================================ */
+
+/* Anchors: underline lives only on links in member-written rich text, which
+   app/richtext.ts marks a.body-link. Names, stats and row titles take ink or muted. */
+section.comments.board a { text-decoration: none; }
+section.comments.board a.body-link { text-decoration: underline; }
+/* A post's signature is shown on the profile's About card, not under every post. */
+.comment > .comment-sig { display: none; }
+
+/* Widths, keyed by the shell's body[data-mc-tab] (stamped in the four hand pages
+   too, so the first paint is right): a single FB-like column, wider for the forum. */
+body[data-mc-tab="feed"] section.board, body[data-mc-tab="profile"] section.board, body[data-mc-tab="messages"] section.board { max-width: 42rem; }
+body[data-mc-tab="community"] section.board { max-width: 56rem; }
+
+/* Buttons: primary · secondary · ghost · icon. --mc-h tall (44px on phones), radius 10,
+   no shadow, no hover lift. The variants set the colours as variables, so the mapped
+   hooks (.btn-send primary, .btn-anon secondary, .btn-attach icon, .btn-preview ghost, and
+   retryTpl's a.mc-retry) and the classes read the same. The merecat form's round Ask button
+   keeps its own look (:not). */
+:root { --mc-h: 36px; }
+@media (max-width: 600px) { :root { --mc-h: 44px; } }
+.mc-btn, a.mc-retry,
+section.comments.board :is(.btn-anon, .btn-attach, .btn-preview),
+section.comments.board .btn-send:not(.merecat-form *) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: var(--mc-h); min-height: 0; min-width: 0; padding: 0 14px;
+  border: 1px solid transparent; border-radius: 10px; box-shadow: none; transform: none; filter: none;
+  background: var(--mc-bg, transparent); color: var(--mc-fg, var(--muted-c));
+  font: 500 0.95rem/1 var(--font-sans); letter-spacing: 0; text-decoration: none; cursor: pointer;
+  transition: background-color 120ms, color 120ms;
+}
+.mc-btn:hover, a.mc-retry:hover,
+section.comments.board :is(.btn-anon, .btn-attach, .btn-preview):hover,
+section.comments.board .btn-send:not(.merecat-form *):hover {
+  background: var(--mc-bg-h, color-mix(in srgb, var(--ink) 7%, transparent)); color: var(--mc-fg-h, var(--ink));
+  transform: none; box-shadow: none; filter: none;
+}
+.mc-btn:focus-visible, a.mc-retry:focus-visible,
+section.comments.board :is(.btn-send, .btn-anon, .btn-attach, .btn-preview):focus-visible { outline: 2px solid var(--accent-fill); outline-offset: 2px; }
+.mc-btn-p, section.comments.board .btn-send:not(.merecat-form *) {
+  --mc-bg: var(--accent-fill); --mc-fg: var(--accent-on);
+  --mc-bg-h: color-mix(in srgb, var(--accent-fill) 88%, var(--ink)); --mc-fg-h: var(--accent-on);
+}
+.mc-btn-s, section.comments.board .btn-anon {
+  --mc-bg: color-mix(in srgb, var(--ink) 7%, transparent); --mc-fg: var(--ink);
+  --mc-bg-h: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.mc-btn-g { --mc-bg: transparent; --mc-fg: var(--muted-c); }
+.mc-btn:disabled, section.comments.board :is(.btn-send, .btn-anon, .btn-attach, .btn-preview):disabled {
+  --mc-bg: var(--rule); --mc-fg: var(--muted-c); --mc-bg-h: var(--rule); --mc-fg-h: var(--muted-c);
+  cursor: not-allowed; opacity: 1;
+}
+/* icon: a circle at the control height (a pill while a word still rides it); `:is()` keeps
+   the mapped hook level with the rule above. Always carries aria-label + title. */
+.mc-btn-i, section.comments.board :is(.btn-attach) { min-width: var(--mc-h); padding: 0 10px; border-radius: var(--mc-h); font-size: 1.1rem; }
+.mc-btn-i { width: var(--mc-h); padding: 0; }
+.mc-btn-i svg, section.comments.board .btn-attach svg { width: 20px; height: 20px; }
+@media (max-width: 600px) { section.comments.board .btn-preview { display: none; } }
+
+/* Card and list. A list is a card that holds rows; both breakpoints, one design. */
+.mc-card, .comment.wall-post { border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 16px; }
+.mc-card { background: var(--surface); margin: 0.8rem 0; }
+@media (max-width: 600px) { .mc-card, .comment.wall-post { padding: 14px; } }
+a.mc-row { color: inherit; text-decoration: none; }
+.mc-row-lead { flex: none; display: flex; align-items: center; }
+.mc-row-main { flex: 1 1 0; min-width: 0; }
+.mc-row-t { font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mc-row-s { color: var(--muted-c); font-size: 0.85rem; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.mc-row-end { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; color: var(--muted-c); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.mc-row-go { flex: none; color: var(--faint); font-size: 1.4rem; line-height: 1; }
+
+/* Header pieces. The parent chip is desktop only (the app bar's Back does it on phones). */
+.mc-up { display: inline-flex; align-items: center; height: 32px; padding: 0 10px; margin: 0 0 0.5rem; border-radius: 10px; color: var(--muted-c); font-size: 0.9rem; font-weight: 500; text-decoration: none; }
+.mc-up:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); }
+@media (max-width: 600px) { .mc-up { display: none; } }
+.mc-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin: 0.4rem 0 0.8rem; }
+.mc-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0.4rem 0; color: var(--muted-c); font-size: 0.9rem; }
+
+/* Segments and tabs: equal items (flex 1 1 0, min-width 0 — the six-tab lesson), the
+   current one tinted in the accent. A nav of links or a tablist of buttons. */
+.mc-seg { display: flex; gap: 4px; margin: 0.8rem 0; }
+.mc-seg > a, .mc-seg > button {
+  flex: 1 1 0; min-width: 0; height: 36px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 10px; background: none; color: var(--muted-c); font: 500 0.95rem/1 var(--font-sans);
+  text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+}
+.mc-seg > [aria-current="page"], .mc-seg > [aria-selected="true"] { background: color-mix(in srgb, var(--maroon) 12%, transparent); color: var(--maroon); }
+
+/* Badge, tag, dot. */
+.mc-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--accent-fill); color: var(--accent-on); font-size: 0.75rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.mc-tag { display: inline-block; padding: 1px 6px; border: 1px solid var(--rule); border-radius: 6px; color: var(--muted-c); font-size: 0.75rem; font-weight: 500; line-height: 1.4; vertical-align: middle; }
+.mc-dot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-fill); }
+
+/* Avatar: round, sized by --av (32 comments · 40 posts · 48 inbox · 96 profiles). */
+.mc-av { --av: 40px; display: block; flex: none; width: var(--av); height: var(--av); border-radius: 50%; object-fit: cover; }
+.wall-comment .mc-av { --av: 32px; }
+.dm-row .mc-av { --av: 48px; }
+.mc-phead .mc-av { --av: 96px; }
+.mc-av-ph { display: inline-flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--muted-c); font-weight: 600; font-size: calc(var(--av) * 0.42); }
+
+/* Search: a pill field with a leading icon and no submit button. */
+.mc-search { position: relative; display: flex; align-items: center; height: 40px; margin: 0.8rem 0; border-radius: 20px; background: var(--cream-2); }
+.mc-search > svg { position: absolute; left: 14px; width: 18px; height: 18px; color: var(--muted-c); pointer-events: none; }
+.mc-search input { flex: 1; min-width: 0; height: 100%; padding: 0 16px 0 40px; border: 0; border-radius: 20px; background: none; color: var(--ink); font: inherit; font-size: 16px; }
+.mc-search input:focus-visible { outline: 2px solid var(--accent-fill); }
+
+/* Empty, error: centred, muted, an optional single .mc-btn under it. No emoji. */
+.mc-empty { display: block; padding: 40px 24px; border: 0; text-align: center; color: var(--muted-c); font-size: 1rem; line-height: 1.5; }
+.mc-empty .mc-btn { margin-top: 12px; }
+
+/* A post's head, in two lines: the name over a muted line of tag · faith · rank · time.
+   The `· ` separators stay pseudo-content, so textContent is what the webtests assert. */
+.wall-who { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.35em; }
+.wall-who .comment-author { display: contents; }
+.wall-who .comment-author-link { flex-basis: 100%; color: var(--ink); font-weight: 600; }
+.wall-who :is(.comment-faith, .comment-rank, .comment-date) { margin: 0; font-size: 0.8rem; font-weight: 400; color: var(--muted-c); }
+.wall-who .comment-date::before { content: "· "; }
+.wall-who .comment-author-link + :is(.comment-faith, .comment-rank, .comment-date)::before { content: none; }
+
+/* social:S1 */
+/* social:S2 */
+/* social:S3 */
