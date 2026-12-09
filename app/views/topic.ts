@@ -1,5 +1,5 @@
 /* The topic view (interior campaign, Wave B4): <mc-topic>. Renders one
-   thread — crumb, head (sticky/locked marks, RSS), watch toggle, the posts
+   thread — parent chip, head (state tags), Watch · Save · RSS, the posts
    through the shared renderer (window.mcViews.commentNode), and the pagers —
    reactively over the store; the reply composer, watch control, mentions,
    and draft are the kit's proven machinery mounted in place (Wave C owns the
@@ -11,9 +11,13 @@
    knocks once and the server judges. */
 
 import { LitElement, html, nothing } from 'lit';
-import { pagerTpl, crumbTpl, retryTpl, skelTpl, goto, mountView} from './util.ts';
+import { pagerTpl, retryTpl, skelTpl, goto, mountView} from './util.ts';
 import * as Core from '../core.ts';
 import { cachedJson, fetchRetry, freshOpts, freshParam, peekJson } from '../transport.ts';
+
+/* A sub-screen's ONE parent chip (desktop; the app bar's Back on phones). */
+const upTo = (href: string, label: string) => html`<a class="mc-up" href=${href}>‹ ${label}</a>`;
+const COMMUNITY = upTo('community.html', 'Community');
 
 class McTopic extends LitElement {
   static properties = { d: { attribute: false }, err: { attribute: false },
@@ -212,17 +216,16 @@ class McTopic extends LitElement {
       watchSlot.textContent = '';
       watchSlot.appendChild(kit.watchToggle(d.topic.id));
       if (kit.bookmarkToggle) {
-        watchSlot.appendChild(document.createTextNode(' · '));
-        const sv = kit.el('a', 'identity-action', 'save') as HTMLAnchorElement;
+        const sv = kit.el('a', 'mc-btn mc-btn-g', 'Save') as HTMLAnchorElement;
         sv.href = '#';
         sv.title = 'Save this topic to your saved posts';
         let on = false;
         sv.addEventListener('click', (e: Event) => {
           e.preventDefault();
           on = !on;
-          sv.textContent = on ? 'saved ✓' : 'save';
+          sv.textContent = on ? 'Saved' : 'Save';
           kit.bookmarkToggle('topic', d.topic.id, on).then((r: any) => {
-            if (!r || !r.ok) { on = !on; sv.textContent = on ? 'saved ✓' : 'save'; }
+            if (!r || !r.ok) { on = !on; sv.textContent = on ? 'Saved' : 'Save'; }
           });
         });
         watchSlot.appendChild(sv);
@@ -287,22 +290,24 @@ class McTopic extends LitElement {
     const kit = this.kit;
     if (!kit) return nothing;
     if (this.err) {
-      return html`${crumbTpl([['Community', 'community.html'], ['Topic']])}
+      return html`${COMMUNITY}
         <p class="comments-status">${this.err === 'No such topic.'
           ? 'No such topic. It may have been removed.'
           : html`The topic could not be loaded.${retryTpl(this, { kit: this.kit, topicId: this.topicId })}`}</p>`;
     }
     if (!this.d) {
-      return html`${crumbTpl([['Community', 'community.html'], ['Topic']])}
+      return html`${COMMUNITY}
         ${skelTpl()}`;
     }
     const d = this.d;
     const cat = kit.catByKey(d.cat);
     const href = (i: number) => 'community.html?topic=' + this.topicId + '&p=' + i;
     return html`
-      ${crumbTpl([['Community', 'community.html'], [cat[1], 'community.html?cat=' + d.cat], [d.topic.title]])}
-      <h2 class="board-topic-head">${d.topic.title}${d.topic.sticky ? html`<span class="board-sticky">(sticky)</span>` : nothing}${d.topic.locked ? html`<span class="board-locked">(locked)</span>` : nothing}${d.topic.readonly ? html`<span class="board-locked">(read only)</span>` : nothing}${d.cat === 'adminsonly' ? nothing : html`<a class="comments-rss" href=${kit.API + '/feed?topic=' + d.topic.id} title="Follow this topic with a feed reader">RSS</a>`}</h2>
-      ${kit.state.key ? html`<p class="board-intro mc-watch-slot"></p>` : nothing}
+      ${upTo('community.html?cat=' + d.cat, cat[1])}
+      <h2 class="board-topic-head">${d.topic.title}${[d.topic.sticky && 'Pinned', d.topic.locked && 'Locked', d.topic.readonly && 'Read only']
+        .map((w) => w ? html`<span class="mc-tag">${w}</span>` : nothing)}</h2>
+      <div class="mc-head">${kit.state.key ? html`<span class="mc-watch-slot"></span>` : nothing}${d.cat === 'adminsonly' ? nothing
+        : html`<a class="mc-btn mc-btn-g" href=${kit.API + '/feed?topic=' + d.topic.id} title="Follow this topic with a feed reader">RSS</a>`}</div>
       ${this.newAway ? html`<a class="mc-live-pill" href=${href(this.newLastPage)}>↓ ${this.newAway} new repl${this.newAway === 1 ? 'y' : 'ies'} — go to page ${this.newLastPage}</a>` : nothing}
       ${pagerTpl(d.total, d.per, d.page, href)}
       <div class="comments-list"></div>
@@ -409,7 +414,7 @@ class McSearch extends LitElement {
     const kit = this.kit;
     if (!kit) return nothing;
     if (this.count === 'gate') {
-      return html`${crumbTpl([['Community', 'community.html'], ['Search']])}
+      return html`${COMMUNITY}
         <p class="comments-status">Search is for logged-in members. Create an identity or paste your key above, then search the board.</p>`;
     }
     const href = (i: number) => {
@@ -424,12 +429,12 @@ class McSearch extends LitElement {
        search glyph + roomy text); every other status (Searching…, "3 results.")
        stays the plain inline line. */
     const status = this.count === 'Nothing found for that search.'
-      ? html`<p class="comments-status mc-empty" data-ico="🔍">Nothing found for that search. Try fewer or different words.</p>`
+      ? html`<p class="comments-status mc-empty">Nothing found for that search. Try fewer or different words.</p>`
       : this.count === 'Type a search above. Put "quotes" around an exact phrase.'
-        ? html`<p class="comments-status mc-empty" data-ico="🔍">Search the board. Put "quotes" around an exact phrase.</p>`
+        ? html`<p class="comments-status mc-empty">Search the board. Put "quotes" around an exact phrase.</p>`
         : html`<p class="comments-status">${this.count}</p>`;
     return html`
-      ${crumbTpl([['Community', 'community.html'], ['Search']])}
+      ${COMMUNITY}
       <h1 class="mc-screen-title">Search</h1>
       <form class="board-search">
         <div class="key-row">

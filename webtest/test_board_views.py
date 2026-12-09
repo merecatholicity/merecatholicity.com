@@ -67,12 +67,13 @@ def main():
         f.wait("!!document.querySelector('mc-board-cat')")
         time.sleep(3)
         st3 = f.js1("""return JSON.stringify({
-          crumb: (document.querySelector('.board-crumb')||{}).textContent||'',
+          up: (document.querySelector('.mc-up')||{}).textContent||'',
+          title: (document.querySelector('mc-board-cat .mc-screen-title')||{}).textContent||'',
           status: (document.querySelector('.comments-status')||{}).textContent||'',
           topics: document.querySelectorAll('.board-topic').length});""")
         import json as _j2
         st3 = _j2.loads(st3)
-        ok_back = 'Admins only' in st3['crumb'] and (st3['topics'] >= 0) and 'Could not' not in st3['status']
+        ok_back = 'Community' in st3['up'] and 'Admins only' in st3['title'] and (st3['topics'] >= 0) and 'Could not' not in st3['status']
         checks.append(('admin: back room renders via component', ok_back))
         checks.append(('admin: console clean', f.assert_console_clean('admin')))
         afail = list(f.failures)
