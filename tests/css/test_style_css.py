@@ -303,8 +303,9 @@ class SentAndReceivedReadApart(unittest.TestCase):
         self.assertNotRegex(self.css, r"data-theme=light\] \.dm-msg\.dm-mine[^{]*\{[^}]*color:#fff")
 
     def test_an_unread_inbox_row_draws_the_eye(self):
-        self.assertRegex(self.css, r"\.board-topic\.dm-row-unread\{[^}]*border-left:3px solid var\(--maroon\)")
-        self.assertRegex(self.css, r"\.dm-unread-badge\{[^}]*background:var\(--maroon\)")
+        self.assertRegex(self.css, r"\.mc-dot\{[^}]*background:var\(--accent-fill\)")
+        self.assertRegex(self.css, r"\.dm-t\.dm-unread\{[^}]*font-weight:700")
+        self.assertRegex(self.css, r"\.mc-badge\{[^}]*background:var\(--accent-fill\)")
 
     def test_every_palette_defines_its_sent_bubble_pair(self):
         for prefix, (bg, rule) in self.PALETTES.items():
@@ -627,11 +628,15 @@ class SocialAppVocabulary(unittest.TestCase):
     def test_a_signature_is_hidden_on_posts(self):
         self.assertIn(".comment>.comment-sig{display:none}", self.css)
 
-    def test_the_slice_markers_exist_for_the_next_slices(self):
+    def test_legacy_rules_and_slice_markers_are_retired(self):
         for n in (1, 2, 3):
-            self.assertIn(f"/* social:S{n} */", self.src)
-        self.assertLess(self.src.find("/* social:S1 */"), self.src.find("/* social:S2 */"))
-        self.assertLess(self.src.find("/* social:S2 */"), self.src.find("/* social:S3 */"))
+            self.assertNotIn(f"/* social:S{n} */", self.src)
+        for retired in (".comment-admin{", ".board-locked{", ".board-audit-link{", ".topic-pages{",
+                        ".dm-unread-badge{", ".board-topic.dm-row-unread{", ".board-topic-head .comments-rss"):
+            self.assertNotIn(retired, self.css, retired + " should be retired from the build")
+        for m in re.finditer(r"([^{};]*:hover[^{};]*)\{([^}]*text-decoration:underline[^}]*)\}", self.css):
+            self.assertNotRegex(m.group(1), r"\.(?:board|wall|comment|user|identity)-",
+                                f"social selector underlines on hover: {m.group(1)}")
 
     def test_the_four_hand_pages_carry_their_tab_for_the_first_paint(self):
         # S5: widths are right before app.js arrives; the shell's stamp then agrees

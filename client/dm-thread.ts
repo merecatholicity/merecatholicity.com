@@ -90,7 +90,7 @@ export function installDmThread(B: Boot) {
   }
 
   function callButton(other: string, label: string) {
-    var b = utilBtnLabel(el('button', 'btn btn-attach mc-call-btn'), '📞', 'Call');
+    var b = utilBtnLabel(el('button', 'btn btn-attach mc-call-btn'), 'phone', 'Call');
     b.type = 'button';
     b.title = 'Voice call (end-to-end encrypted)';
     b.addEventListener('click', function () { placeCall(other, label); });
@@ -304,20 +304,20 @@ export function installDmThread(B: Boot) {
           box.appendChild(card);
           var enc = el('div', 'dm-info-row');
           enc.appendChild(el('div', 'dm-info-row-title', '🔒 End-to-end encrypted'));
-          var encP = el('p', 'dm-info-row-text');
-          encP.appendChild(document.createTextNode('Messages here are encrypted on your own device; we hold only ciphertext. '));
-          var how = el('a', null, 'How it works');
+          var encP = el('p', 'dm-info-row-text', 'Messages here are encrypted on your own device; we hold only ciphertext.');
+          enc.appendChild(encP);
+          var encActs = el('div', 'mc-acts');
+          var how = el('a', 'mc-btn mc-btn-g', 'How it works');
           how.href = '#';
           how.addEventListener('click', function (ev: any) { ev.preventDefault(); dmE2eExplainer(); });
-          encP.appendChild(how);
+          encActs.appendChild(how);
           if (kind === 0 && otherPub) {
-            encP.appendChild(document.createTextNode(' · '));
-            var v = el('a', null, dmVerified(other) ? '✓ verified' : 'Verify safety number');
+            var v = el('a', 'mc-btn mc-btn-g', dmVerified(other) ? '✓ verified' : 'Verify safety number');
             v.href = '#';
             v.addEventListener('click', function (ev: any) { ev.preventDefault(); dmVerifyPanel(other, otherPub, v); });
-            encP.appendChild(v);
+            encActs.appendChild(v);
           }
-          enc.appendChild(encP);
+          enc.appendChild(encActs);
           box.appendChild(enc);
           /* The members (2026-09-13): who is here, online or not, each with
              the safety number to verify; Add members (a pair forks into a new

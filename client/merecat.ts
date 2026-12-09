@@ -318,8 +318,8 @@ export function installMerecat(B: Boot) {
             if (expired) appConfirm('This conversation is older than thirty days. Unsaving lets it expire, and it may be removed at once. Continue?', { okLabel: 'Unsave' }, function (ok: any) { if (ok) proceed(); });
             else proceed();
           });
+          sv.style.marginRight = '0.75em';
           corner.appendChild(sv);
-          corner.appendChild(document.createTextNode(' · '));
           var del = el('a', 'trust-toggle danger', 'delete');
           del.href = '#';
           del.addEventListener('click', function (e: any) {
@@ -681,7 +681,6 @@ export function installMerecat(B: Boot) {
       /* One-tap copy of the answer text (the rendered words, without the
          sources footer) — quoting the librarian should never mean hand
          selecting inside a styled bubble on a phone. */
-      whoDiv.appendChild(document.createTextNode(' · '));
       var cp = el('a', 'identity-action', 'copy');
       cp.href = '#';
       cp.addEventListener('click', function (e: any) {
@@ -698,7 +697,6 @@ export function installMerecat(B: Boot) {
         } catch (e2) { /* no clipboard */ }
       });
       whoDiv.appendChild(cp);
-      whoDiv.appendChild(document.createTextNode(' · '));
       var f = el('a', 'identity-action', 'forward to the board');
       f.href = '#';
       var open: any = null;
@@ -1008,7 +1006,7 @@ export function installMerecat(B: Boot) {
       pendingBox.appendChild(el('strong', null,
         askQueue.length + (askQueue.length === 1 ? ' question' : ' questions') + ' queued (waiting to be asked): '));
       askQueue.forEach(function (it, i) {
-        if (i) pendingBox.appendChild(document.createTextNode(' · '));
+        if (i) pendingBox.appendChild(document.createTextNode(', '));
         pendingBox.appendChild(document.createTextNode(
           it.text.slice(0, 40) + (it.text.length > 40 ? '…' : '') + ' '));
         var x = el('a', 'body-link', '✕');
@@ -1052,7 +1050,6 @@ export function installMerecat(B: Boot) {
          server (the DO cancels its model read and keeps what streamed), which
          also spares the budget and frees the single local GPU for others. */
       if (onStop) {
-        wrap.appendChild(document.createTextNode(' · '));
         var st = el('a', 'body-link', 'stop');
         st.setAttribute('href', '#');
         st.addEventListener('click', function (ev: any) {
