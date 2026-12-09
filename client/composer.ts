@@ -43,9 +43,6 @@ export function installComposer(B: Boot) {
      serves at /config); the inline copy is the no-app fallback. */
   var EMOJI_PACKS: Record<string, [string, string][]> = window.mcCore!.emojiPacks;
   var CUSTOM_EMOJI: Record<string, string> = {};
-  /* Tab 1 of the picker: the common Unicode emoji, inserted as characters and
-     stored as UTF-8 like any other text. Split on spaces (no emoji holds one). */
-  var STANDARD_EMOJI = ('😀 😃 😄 😁 😆 😅 😂 🤣 🙂 🙃 😉 😊 😇 🥰 😍 🤩 😘 😗 😚 😙 😋 😛 😜 🤪 😝 🤗 🤭 🤫 🤔 🤐 🤨 😐 😑 😶 😏 😒 🙄 😬 😌 😔 😪 🤤 😴 😷 🤒 🤕 🤢 🤮 🤧 🥵 🥶 🥴 😵 🤯 🤠 🥳 😎 🤓 🧐 😕 😟 🙁 😮 😯 😲 😳 🥺 😦 😧 😨 😰 😥 😢 😭 😱 😖 😣 😞 😓 😩 😫 🥱 😤 😡 😠 🤬 😈 👿 💀 💩 🤡 👻 👽 🤖 😺 😸 😹 😻 😼 😽 🙀 😿 😾 👋 🤚 ✋ 🖖 👌 🤌 🤏 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 👇 ☝️ 👍 👎 ✊ 👊 🤛 🤜 👏 🙌 👐 🤲 🙏 🤝 💪 🖕 ❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 💕 💞 💓 💗 💖 💘 💝 💯 💢 💥 💫 💦 💨 💬 💭 💤 🔥 ⭐ 🌟 ✨ ⚡ 💧 🌈 ☀️ 🎉 🎊 🎁 🏆 🥇 🎯 ✅ ❌ ⭕ ❗ ❓ ⚠️ 🔔 💡 🔑 🔒 🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🙈 🙉 🙊 🐔 🐧 🐦 🦆 🦉 🐺 🐗 🐴 🦄 🐝 🐛 🦋 🐌 🐢 🐍 🐙 🦀 🐟 🐬 🐳 🍎 🍌 🍉 🍇 🍓 🍒 🍑 🍍 🥝 🍅 🥑 🌽 🍄 🍞 🧀 🍔 🍟 🍕 🌭 🌮 🍿 🍩 🍪 🎂 🍰 🍫 🍬 🍭 🍺 🍻 🥂 🍷 ☕ 🍵').split(' ');
   /* Named standard emoji: the subset reachable by a :shortcode:, so the : helper
      and manual typing resolve common names (:fire:, :joy:) to a character, the
      same path custom pack codes take. name/char pairs, char never holding a
@@ -448,21 +445,18 @@ export function installComposer(B: Boot) {
      browser has one, otherwise the capture file input riding the same attach
      path (takeFile = that composer's own picked-file handler). `sec` is the
      composer's own cfg.sections.* — its caps and its voice flag govern. */
-  /* Phone composers show the utility buttons (📎 🎙 📞) as icon-only circles
-     (the mobile CSS sizes them equal); the word survives in title +
-     aria-label. Desktop keeps "icon word". Decided at build time — composers
-     are rebuilt on every view, so a rotated/resized session heals itself. */
+  /* A composer's utility buttons (attach, voice, call) are icon-only on every
+     breakpoint: `icon` is an mcIcon name (a bare glyph still works), and the word
+     lives in title + aria-label. */
   function utilBtnLabel(btn: any, icon: string, word: string) {
-    var phone = false;
-    try { phone = window.matchMedia('(max-width: 600px)').matches; } catch (e) { /* desktop */ }
-    btn.textContent = phone ? icon : icon + ' ' + word;
+    if (/^[a-z]+$/.test(icon)) btn.appendChild(mcIcon(icon)); else btn.textContent = icon;
     btn.title = word;
     btn.setAttribute('aria-label', word);
     return btn;
   }
 
   function voiceControl(form: any, cfg: any, sec: any, statusEl: any, takeFile: any) {
-    var btn = utilBtnLabel(el('button', 'btn btn-attach mc-voice-btn'), '🎙', 'Voice');
+    var btn = utilBtnLabel(el('button', 'btn btn-attach mc-voice-btn'), 'mic', 'Voice');
     btn.type = 'button';
     if (!voiceSupported()) {
       btn.addEventListener('click', function () { voiceFallbackInput(form, takeFile).click(); });
@@ -524,10 +518,14 @@ export function installComposer(B: Boot) {
     afterEdit(ta);
   }
 
+  /* `label` is a glyph or an icon node; the words live in title (a double space
+     ends the name — "Bold  **text**" — the rest is the markdown hint) and aria-label. */
   function mdButton(label: any, title: any, cls: any, handler: any) {
-    var btn = el('button', 'md-btn' + (cls ? ' ' + cls : ''), label);
+    var btn = el('button', 'md-btn' + (cls ? ' ' + cls : ''));
+    if (typeof label === 'string') btn.textContent = label; else btn.appendChild(label);
     btn.type = 'button';
     btn.title = title;
+    btn.setAttribute('aria-label', String(title).split('  ')[0]);
     btn.addEventListener('click', function (e: any) { e.preventDefault(); handler(); });
     return btn;
   }
@@ -735,7 +733,8 @@ export function installComposer(B: Boot) {
         });
       } else {
         var g2 = el('div', 'emoji-grid');
-        STANDARD_EMOJI.forEach(function (ch) { g2.appendChild(cellChar(ch, ch)); });
+        /* Tab 1's grid while the full set loads: app/richtext.ts's list (one copy, in app.js). */
+        ((window.mcRich && window.mcRich.STANDARD_EMOJI) || []).forEach(function (ch: string) { g2.appendChild(cellChar(ch, ch)); });
         body.appendChild(g2);
         loadEmojiData().then(function () { if (active === 'standard' && !search.value.trim() && !panel.hidden) draw(); });
       }
@@ -963,7 +962,7 @@ export function installComposer(B: Boot) {
      returning the wrapper to mount where the textarea would have gone. The
      textarea itself is unchanged, so .comment-text lookups still resolve.
      A topic form passes its title input too, so the preview can wear it. */
-  function mdEditor(textarea: any, titleInput?: any) {
+  function mdEditor(textarea: any, titleInput?: any, opts?: { fold?: boolean }) {
     /* EVERY composer on the site is wrapped by this, so warming here reaches
        the forum, the feed, direct messages and the page-comment box alike —
        nothing to remember to add at each call site. */
@@ -973,17 +972,27 @@ export function installComposer(B: Boot) {
     var bar = el('div', 'md-toolbar');
     bar.appendChild(mdButton('B', 'Bold  **text**', 'md-b', function () { wrapSel(textarea, '**', '**'); }));
     bar.appendChild(mdButton('I', 'Italic  *text*', 'md-i', function () { wrapSel(textarea, '*', '*'); }));
-    bar.appendChild(mdButton('” Quote', 'Blockquote  > line', null, function () { linePrefix(textarea, '> '); }));
-    bar.appendChild(mdButton('• List', 'Bulleted list  - item', null, function () { linePrefix(textarea, '- '); }));
-    bar.appendChild(mdButton('Link', 'Link  [text](url) — merecatholicity.com only', null, function () { insertLink(textarea); }));
+    bar.appendChild(mdButton('“', 'Quote  > line', null, function () { linePrefix(textarea, '> '); }));
+    bar.appendChild(mdButton('•', 'List  - item', null, function () { linePrefix(textarea, '- '); }));
+    bar.appendChild(mdButton(mcIcon('link'), 'Link  [text](url) — merecatholicity.com only', null, function () { insertLink(textarea); }));
     var panel = buildEmojiPanel(textarea);
     var scripture = buildScripturePanel(textarea);
-    bar.appendChild(mdButton('😊 Emoji', 'Insert an emoji', 'md-emoji', function () { scripture.closePanel(); panel.toggle(); }));
-    bar.appendChild(mdButton('✝ Scripture', 'Insert a Bible passage', 'md-scripture', function () { panel.closePanel(); scripture.toggle(); }));
+    bar.appendChild(mdButton(mcIcon('smile'), 'Emoji', 'md-emoji', function () { scripture.closePanel(); panel.toggle(); }));
+    bar.appendChild(mdButton('✝', 'Scripture', 'md-scripture', function () { panel.closePanel(); scripture.toggle(); }));
     wrap.appendChild(bar);
     wrap.appendChild(textarea);
     wrap.appendChild(panel);
     wrap.appendChild(scripture);
+    /* A FOLDED editor (the feed's) starts with the strip hidden: its Aa (textarea.mcAa,
+       placed by the caller in its action row) toggles md-open. Forum composers pass no
+       fold and keep the quiet strip visible. */
+    if (opts && opts.fold) {
+      wrap.classList.add('md-fold');
+      var aa = el('button', 'md-aa', 'Aa'); aa.type = 'button';
+      aa.title = 'Formatting'; aa.setAttribute('aria-label', 'Formatting'); aa.setAttribute('aria-expanded', 'false');
+      aa.addEventListener('click', function () { aa.setAttribute('aria-expanded', String(wrap.classList.toggle('md-open'))); });
+      textarea.mcAa = aa;
+    }
     /* Preview rides the composer: the whole editor swaps for the post as it
        will render, drawn by the same fillBody that draws every published
        comment, and one click swaps back. The state lives on the textarea
@@ -1024,6 +1033,7 @@ export function installComposer(B: Boot) {
         pvBtns.forEach(function (b) { b.textContent = on ? 'Edit' : 'Preview'; });
       }
     };
+    if (opts && opts.fold) { var pv = previewButton(textarea); pv.className = 'md-btn md-pv'; bar.appendChild(pv); }   // Preview: the Aa strip's last item
     attachEmoji(textarea);
     textarea.addEventListener('focus', prefetchEmoji, { once: true });
     return wrap;
@@ -1121,12 +1131,12 @@ export function installComposer(B: Boot) {
         mediaStash('del', place);
       }
       state.boardMedia = held;
-      var attach = utilBtnLabel(el('button', 'btn btn-attach'), '📎', 'Attach');
+      var attach = utilBtnLabel(el('button', 'btn btn-attach'), 'clip', 'Attach');
       attach.type = 'button';
       attach.addEventListener('click', function () { fileInput.click(); });
       function showChip(name: any, size: any) {
         chip.textContent = '';
-        chip.appendChild(document.createTextNode('📎 ' + (name || 'attachment') + ' · ' + fmtBytes(size) + '  '));
+        chip.appendChild(document.createTextNode((name || 'attachment') + ' · ' + fmtBytes(size) + '  '));
         var x = el('a', null, '✕');
         x.href = '#';
         x.addEventListener('click', function (e: any) { e.preventDefault(); clearHeld(); });
