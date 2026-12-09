@@ -982,8 +982,8 @@ export function installProfile(B: Boot) {
       avPrevImg.alt = '';
       avPrev.appendChild(avPrevImg);
       card.appendChild(avPrev);
-      var avDel = el('a', 'identity-action', 'Remove avatar');
-      avDel.href = '#';
+      var avDel = el('button', 'mc-btn mc-btn-g', 'Remove avatar');
+      avDel.type = 'button';
       avDel.addEventListener('click', function (e: any) {
         e.preventDefault();
         appConfirm('Remove your avatar?', { okLabel: 'Remove', danger: true }, function (ok: any) {

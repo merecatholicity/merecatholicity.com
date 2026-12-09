@@ -27,6 +27,7 @@ import {
   ADMIN_CSS,
   SettingsCard,
   act,
+  adminPage,
   adminWrite,
   card,
   empty,
@@ -442,6 +443,41 @@ test('6. CSS invariants and card() commit cue ("Applies at once" iff action card
     const htmlStr = flattenTemplate(card({ kind, title: 'Read', body: empty('ok') }));
     assert.equal(htmlStr.includes('adm-card-commit'), false, `${kind} card has no commit cue`);
     assert.equal(htmlStr.includes('adm-savebar'), false, `${kind} card has no savebar`);
+  }
+
+  /* adminPage() anatomy: no crumbTpl / '| Community', no .mc-up on hub, single .mc-up on sub-screens */
+  const kitSrc = stripComments(read('app/views/admin_kit.ts'));
+  assert.doesNotMatch(kitSrc, /\bcrumbTpl\b/, 'admin_kit.ts must not import or call crumbTpl');
+  assert.equal(kitSrc.includes('Community'), false, 'admin_kit.ts must not reference Community');
+  assert.equal(kitSrc.includes('| Community'), false, 'admin_kit.ts must not use | Community title');
+
+  const fakeHost = { requestUpdate() {} } as unknown as import('lit').LitElement;
+  const fakeKit = {
+    state: { key: 'k', myHash: 'abcdef', myAdmin: true, adminHint: true, profileLoaded: true },
+    isAdmin: () => true,
+    onProfile: () => {},
+  } as unknown as AdminKit;
+  const origDoc = (globalThis as Record<string, unknown>).document;
+  const mockDoc = { title: '' };
+  (globalThis as Record<string, unknown>).document = mockDoc;
+  try {
+    const hubHtml = flattenTemplate(adminPage(fakeKit, fakeHost, HUB_SCREEN, empty('ok')));
+    assert.equal(mockDoc.title, 'Administration | Mere Catholicity', 'hub document.title');
+    assert.equal(hubHtml.includes('mc-up'), false, 'hub renders no .mc-up parent chip');
+    assert.equal(hubHtml.includes('board-crumb'), false, 'hub renders no .board-crumb');
+
+    const usageSpec = SCREENS.find((s) => s.id === 'usage')!;
+    const usageHtml = flattenTemplate(adminPage(fakeKit, fakeHost, usageSpec, empty('ok')));
+    assert.equal(mockDoc.title, 'Usage | Administration', 'sub-screen document.title');
+    assert.match(usageHtml, /<a class="mc-up" href="admin\.html">‹ Administration<\/a>/, 'sub-screen renders Administration .mc-up');
+
+    const threadSpec = SCREENS.find((s) => s.id === 'merecat-thread')!;
+    const threadHtml = flattenTemplate(adminPage(fakeKit, fakeHost, threadSpec, empty('ok'), { title: 'Conversation 42' }));
+    assert.equal(mockDoc.title, 'Conversation 42 | Administration', 'merecat-thread document.title');
+    assert.match(threadHtml, /<a class="mc-up" href="admin\.html\?merecatthreads=1">‹ merecat questions<\/a>/, 'merecat-thread renders merecat questions .mc-up');
+  } finally {
+    if (origDoc === undefined) delete (globalThis as Record<string, unknown>).document;
+    else (globalThis as Record<string, unknown>).document = origDoc;
   }
 });
 

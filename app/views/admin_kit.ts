@@ -6,7 +6,7 @@
 
 import { html, nothing } from 'lit';
 import type { LitElement, ReactiveController, ReactiveControllerHost, TemplateResult } from 'lit';
-import { crumbTpl, mountView, pagerTpl, skelTpl } from './util.ts';
+import { mountView, pagerTpl, skelTpl } from './util.ts';
 import { fetchRetry, stampFresh } from '../transport.ts';
 import { findScreen } from './admin_registry.ts';
 import type { AdminHubSpec, AdminScreenSpec } from './admin_registry.ts';
@@ -405,13 +405,15 @@ export function adminPage(
   ensureAdminCss();
   const title = opts?.title || screen.title;
   const purpose = opts?.purpose || screen.purpose;
-  if (typeof document !== 'undefined') document.title = title + ' | Community';
-  const crumbs: Array<[string] | [string, string]> =
+  if (typeof document !== 'undefined') {
+    document.title = screen.id === 'hub' ? 'Administration | Mere Catholicity' : title + ' | Administration';
+  }
+  const up =
     screen.id === 'hub'
-      ? [['Community', 'community.html'], ['Administration']]
+      ? nothing
       : screen.id === 'merecat-thread'
-        ? [['Community', 'community.html'], ['Administration', 'admin.html'], ['merecat questions', 'admin.html?merecatthreads=1'], [title]]
-        : [['Community', 'community.html'], ['Administration', 'admin.html'], [title]];
+        ? html`<a class="mc-up" href="admin.html?merecatthreads=1">‹ merecat questions</a>`
+        : html`<a class="mc-up" href="admin.html">‹ Administration</a>`;
 
   const g = opts?.denied ? 'no' : adminGate(kit, host);
   const inner =
@@ -422,7 +424,7 @@ export function adminPage(
         : body;
 
   return html`<div class="adm" data-adm-screen=${screen.id} data-adm-kind=${screen.kind}>
-    ${crumbTpl(crumbs)}
+    ${up}
     <header class="adm-head">
       <div class="adm-head-row">
         <div class="adm-head-text">

@@ -40,16 +40,20 @@ def main():
         # --- notifications ---
         f.goto('community.html?notifications=1')
         f.wait("!!document.querySelector('mc-notifications')", timeout=20)
-        f.wait("((document.querySelector('mc-notifications .comments-status')||{}).textContent||'').length>0 || document.querySelectorAll('mc-notifications .board-topic').length>0", timeout=20)
+        f.wait("((document.querySelector('mc-notifications .comments-status')||{}).textContent||'').length>0 || document.querySelectorAll('mc-notifications .mc-row').length>0", timeout=20)
         time.sleep(1)
         nt = json.loads(f.js1("""var n=document.querySelector('mc-notifications');
-          var rows=n.querySelectorAll('.board-topic');
+          var rows=n.querySelectorAll('.mc-row');
           return JSON.stringify({rows: rows.length,
+            ups: n.querySelectorAll('.mc-up').length,
+            docTitle: document.title,
             status: (n.querySelector('.comments-status')||{}).textContent||'',
-            firstHref: rows.length? rows[0].querySelector('a.board-topic-title').getAttribute('href'):''});"""))
-        # either has notifications (rows link to #comment-) or the empty note
+            firstHref: rows.length? rows[0].getAttribute('href'):''});"""))
+        checks.append(('notifications has zero .mc-up and Mere Catholicity title',
+                       nt['ups'] == 0 and nt['docTitle'] == 'Notifications | Mere Catholicity'))
+        # either has notifications (rows link to #comment- or feed) or the empty note
         if nt['rows'] > 0:
-            checks.append(('notifications render + link to post', '#comment-' in (nt['firstHref'] or '')))
+            checks.append(('notifications render + link to post', bool(nt['firstHref'])))
         else:
             checks.append(('notifications empty-state renders', 'No notifications' in nt['status'] or 'Loading' not in nt['status']))
         checks.append(('member views console clean', f.assert_console_clean('member')))
@@ -60,7 +64,7 @@ def main():
         f.wait("!!document.querySelector('mc-notifications')", timeout=20)
         time.sleep(1)
         gate = f.js1("return (document.querySelector('mc-notifications .comments-status')||{}).textContent||'';")
-        checks.append(('logged-out notifications gated', 'need an identity' in gate))
+        checks.append(('logged-out notifications gated', 'create an identity' in gate))
         fails += list(f.failures)
     for x in fails:
         print('FAIL', x)

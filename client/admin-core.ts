@@ -394,8 +394,8 @@ export function installAdminCore(B: Boot) {
 
   function adminProfileEditor(card: any, hash: any, prof: any) {
     var slot = el('div', 'profile-admin-edit');
-    var open = el('a', 'identity-action', 'Edit this profile');
-    open.href = '#';
+    var open = el('button', 'mc-btn mc-btn-s', 'Edit this profile');
+    open.type = 'button';
     slot.appendChild(open);
     card.appendChild(slot);
     open.addEventListener('click', function (e: any) {

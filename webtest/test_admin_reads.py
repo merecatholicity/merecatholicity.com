@@ -22,9 +22,16 @@ def main():
         f.goto('admin.html')
         f.wait("!!document.querySelector('mc-adm-hub .adm-item-link')", timeout=15)
         doors = f.js1("return document.querySelectorAll('mc-adm-hub .adm-item-link').length;")
-        hub_title = f.js1("return (document.querySelector('mc-adm-hub .adm-title')||{}).textContent||'';")
+        hub_meta = json.loads(f.js1("""return JSON.stringify({
+          title: (document.querySelector('mc-adm-hub .adm-title')||{}).textContent||'',
+          docTitle: document.title,
+          crumbs: document.querySelectorAll('.board-crumb').length,
+          ups: document.querySelectorAll('mc-adm-hub .mc-up').length
+        });"""))
         checks.append(('admin hub shows all doors', (doors or 0) >= 5))
-        checks.append(('admin hub title is Administration', hub_title.strip() == 'Administration'))
+        checks.append(('admin hub title is Administration', hub_meta['title'].strip() == 'Administration'))
+        checks.append(('admin hub has no crumb/.mc-up and Mere Catholicity title',
+                       hub_meta['crumbs'] == 0 and hub_meta['ups'] == 0 and hub_meta['docTitle'] == 'Administration | Mere Catholicity'))
         # --- merecat questions list ---
         f.goto('admin.html?merecatthreads=1')
         f.wait("!!document.querySelector('mc-adm-merecat-threads')", timeout=15)
@@ -33,10 +40,14 @@ def main():
         lst = json.loads(f.js1("""var t=document.querySelector('mc-adm-merecat-threads');
           var rows=t.querySelectorAll('.adm-item');
           return JSON.stringify({rows: rows.length,
+            up: (t.querySelector('.mc-up')||{}).textContent||'',
+            docTitle: document.title,
             empty: (t.querySelector('.adm-empty')||{}).textContent||'',
             firstHref: rows.length? rows[0].querySelector('a.adm-item-title').getAttribute('href'):''});"""))
         has_threads = lst['rows'] > 0
         checks.append(('merecat questions list renders', has_threads or 'No conversations' in lst['empty']))
+        checks.append(('merecat questions has Administration .mc-up and title',
+                       'Administration' in lst['up'] and lst['docTitle'].endswith(' | Administration')))
         if has_threads:
             checks.append(('questions row links to observe view', 'merecatthread=' in (lst['firstHref'] or '')))
             tid = lst['firstHref'].split('merecatthread=')[1].split('&')[0]
@@ -46,10 +57,14 @@ def main():
             time.sleep(1)
             obs = json.loads(f.js1("""var t=document.querySelector('mc-adm-merecat-thread');
               return JSON.stringify({msgs: t.querySelectorAll('.adm-turn').length,
+                up: (t.querySelector('.mc-up')||{}).textContent||'',
+                docTitle: document.title,
                 observeNote: (t.textContent||'').indexOf('Read only')!==-1,
                 composer: !!t.querySelector('textarea')});"""))
             checks.append(('conversation renders messages', obs['msgs'] >= 1))
             checks.append(('observe note present, no composer', obs['observeNote'] and not obs['composer']))
+            checks.append(('conversation has merecat questions .mc-up and Administration title',
+                           'merecat questions' in obs['up'] and obs['docTitle'].endswith(' | Administration')))
         # --- usage (the free-tier health bars) ---
         f.goto('admin.html?usage=1')
         f.wait("!!document.querySelector('mc-adm-usage')", timeout=15)

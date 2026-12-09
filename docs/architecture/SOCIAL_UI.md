@@ -25,6 +25,7 @@ The chrome bar's title is the header; `<h1 class="mc-screen-title">` stays visua
 - `messages.html` (`Inbox | Mere Catholicity`, `body[data-mc-tab="messages"]`, `max-width: 42rem`)
 - `profile.html` (own profile, `Profile | Mere Catholicity`, `body[data-mc-tab="profile"]`, `max-width: 42rem`)
 - `merecat-ai.html` (peer librarian chat)
+- `community.html?notifications=1` (app-wide `McNotifications`, `Notifications | Mere Catholicity`, reached from the top-bar bell on every screen — no `.mc-up`)
 
 ### Sub-screens (at most ONE parent chip `.mc-up` on desktop)
 On phones (`<=600px`), `.mc-up` is hidden (`display: none`) because `mc-appbar` provides Back. On desktop (`>=601px`), a sub-screen with a hierarchical parent shows ONE ghost parent chip `a.mc-up`:
@@ -34,12 +35,12 @@ On phones (`<=600px`), `.mc-up` is hidden (`display: none`) because `mc-appbar` 
 | Room (`?cat=`) | `McBoardCat` (`app/views/board.ts`) | `‹ Community` |
 | Topic (`?topic=`, `/t/…`) | `McTopic` (`app/views/topic.ts`) | `‹ <room>` |
 | Search (`?q=`) | `McSearch` (`app/views/topic.ts`) | `‹ Community` |
-| Notifications (`?notifications=1`) | `McNotifications` (`app/views/member.ts`) | `‹ Community` |
 | Feed post (`feed.html?post=`) | `viewPost` (`client/board.ts`) | `‹ Feed` |
 | DM thread (`?dm=`, `?thread=`) | `viewDm` (`client/dm-thread.ts`) | `‹ Inbox` |
 | Another member's profile (`?u=`, `/@handle`) | `McProfile` (`app/views/profile.ts`) | **none** (no hierarchical parent; Back only) |
+| Admin sub-screen (`admin.html?*`) | `adminPage` (`app/views/admin_kit.ts`) | `‹ Administration` (or `‹ merecat questions` on `merecat-thread`) |
 
-- Breadcrumbs (`crumb()` / `crumbTpl()`) are retired from all social surfaces and remain admin-only (`app/views/admin*.ts`, `client/admin*.ts`, `viewMerecatAdmin`).
+- Breadcrumbs (`crumb()`, `crumbTpl()`, and `.board-crumb`) are retired completely across the entire codebase.
 - Chrome bars (`mc-appbar` on phone, `mc-deskbar` + `mc-sidebar` on desktop) keep Back/Forward in their standing slots.
 
 ---

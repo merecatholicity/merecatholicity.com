@@ -85,7 +85,8 @@ export function installMerecat(B: Boot) {
          the same pair the DM bubbles keep (main.css), so the two chats agree */
       '.merecat-msg.you{margin-left:auto;background:var(--bubble-mine,var(--cream));border-color:var(--bubble-mine-rule,var(--rule))}' +
       '.merecat-msg.cat{background:var(--surface)}' +
-      '.merecat-who{font-size:.78rem;color:var(--faint);margin-bottom:.3rem}' +
+      '.merecat-who{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;font-size:.78rem;color:var(--faint);margin-bottom:.3rem}' +
+      '.merecat-who .mc-btn{height:auto;min-height:28px;padding:2px 8px;font-size:.78rem}' +
       /* fillBody leaves raw newlines in place, the board renders them with
          pre-wrap (.comment-body does the same), so the bot's paragraphs need it too */
       '.merecat-body{white-space:pre-wrap;overflow-wrap:break-word}' +
@@ -668,8 +669,8 @@ export function installMerecat(B: Boot) {
       /* One-tap copy of the answer text (the rendered words, without the
          sources footer) — quoting the librarian should never mean hand
          selecting inside a styled bubble on a phone. */
-      var cp = el('a', 'identity-action', 'copy');
-      cp.href = '#';
+      var cp = el('button', 'mc-btn mc-btn-g', 'Copy');
+      cp.type = 'button';
       cp.addEventListener('click', function (e: any) {
         e.preventDefault();
         var bodyEl = bubbleMsg.querySelector('.merecat-body');
@@ -677,15 +678,15 @@ export function installMerecat(B: Boot) {
         try {
           if (navigator.clipboard && text) {
             navigator.clipboard.writeText(text).then(function () {
-              cp.textContent = 'copied';
-              setTimeout(function () { cp.textContent = 'copy'; }, 1500);
+              cp.textContent = 'Copied';
+              setTimeout(function () { cp.textContent = 'Copy'; }, 1500);
             });
           }
         } catch (e2) { /* no clipboard */ }
       });
       whoDiv.appendChild(cp);
-      var f = el('a', 'identity-action', 'forward to the board');
-      f.href = '#';
+      var f = el('button', 'mc-btn mc-btn-g', 'Forward to the board');
+      f.type = 'button';
       var open: any = null;
       f.addEventListener('click', function (e: any) {
         e.preventDefault();
@@ -715,8 +716,8 @@ export function installMerecat(B: Boot) {
 
       var head = el('div', 'mc-fwd-head');
       head.appendChild(el('strong', null, 'Forward to the board'));
-      var close = el('a', 'identity-action', 'cancel');
-      close.href = '#';
+      var close = el('button', 'mc-btn mc-btn-g', 'Cancel');
+      close.type = 'button';
       close.addEventListener('click', function (e: any) { e.preventDefault(); panel.remove(); });
       head.appendChild(close);
       panel.appendChild(head);
@@ -772,8 +773,8 @@ export function installMerecat(B: Boot) {
       function stepTopics() {
         pickedTopic = null;
         crumbLine.textContent = '';
-        var back = el('a', 'identity-action', '\u2039 categories');
-        back.href = '#';
+        var back = el('button', 'mc-btn mc-btn-g', 'Categories');
+        back.type = 'button';
         back.addEventListener('click', function (e: any) { e.preventDefault(); stepCats(); });
         crumbLine.appendChild(back);
         crumbLine.appendChild(document.createTextNode(' \u00b7 ' + pickedCat[1] + ' \u2014 pick the topic:'));
@@ -824,7 +825,7 @@ export function installMerecat(B: Boot) {
             b.appendChild(el('strong', null, t.title));
             b.appendChild(el('span', 'mc-fwd-meta', ' \u00b7 ' +
               t.replies + (t.replies === 1 ? ' reply' : ' replies') +
-              (t.sticky ? ' \u00b7 sticky' : '') + (t.locked ? ' \u00b7 locked' : '')));
+              (t.sticky ? ' \u00b7 pinned' : '') + (t.locked ? ' \u00b7 locked' : '')));
             if (t.locked) b.disabled = true;
             else {
               b.addEventListener('click', function () {
@@ -837,11 +838,11 @@ export function installMerecat(B: Boot) {
           var left = d.total - d.page * d.per;
           if (left > 0) {
             var more = el('button', 'mc-fwd-row mc-fwd-more',
-              'show more (' + left + ' more)');
+              'Show more (' + left + ' more)');
             more.type = 'button';
             more.addEventListener('click', function () {
               more.disabled = true;
-              more.textContent = 'loading\u2026';
+              more.textContent = 'Loading\u2026';
               loadTopics(lastQ, lastP + 1, true);
             });
             listBox.appendChild(more);
@@ -887,14 +888,14 @@ export function installMerecat(B: Boot) {
         go.type = 'button';
         go.addEventListener('click', function () {
           go.disabled = true;
-          note.textContent = 'forwarding\u2026';
+          note.textContent = 'Forwarding\u2026';
           fetchRetry(MERECAT_API + '/forward', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ key: state.key, chat: chatId, msg: msgSel, topic: pickedTopic.id }),
           }, [1000]).then(function (r) { return r.json(); }).then(function (d) {
             if (d.ok) {
               stampFresh();
-              var v = el('a', 'identity-action', 'forwarded \u2713 view it');
+              var v = el('a', 'mc-btn mc-btn-g', 'Forwarded \u2014 view post');
               v.href = 'community.html?topic=' + d.topic + '#comment-' + d.id;
               whoDiv.replaceChild(v, f);
               panel.remove();
@@ -907,8 +908,8 @@ export function installMerecat(B: Boot) {
             note.textContent = 'Network hiccup. Try again.';
           });
         });
-        var back = el('a', 'identity-action', 'back to the topics');
-        back.href = '#';
+        var back = el('button', 'mc-btn mc-btn-g', 'Back to topics');
+        back.type = 'button';
         back.addEventListener('click', function (e: any) {
           e.preventDefault();
           pickedTopic = null;
