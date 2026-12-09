@@ -157,7 +157,7 @@ export function installWall(B: Boot) {
     link.appendChild(av); head.appendChild(link);
   }
   /* The two-line head: the name over a muted line of Admin tag · faith · rank · time. */
-  function wallWho(head: HTMLElement, hash: string, nick: string, faith: string, posts: number, admin: unknown, date: HTMLElement) {
+  function wallWho(head: HTMLElement, hash: string, nick: string, faith: string, posts: number, date: HTMLElement, admin: unknown) {
     var who = el('div', 'wall-who'), by = authorNode(hash, nick, true, faith, posts);
     if (admin) by.insertBefore(el('span', 'mc-tag', 'Admin'), by.children[1] || null);   // the worker's word (wallEnrich)
     who.appendChild(by); who.appendChild(date); head.appendChild(who);
@@ -483,7 +483,7 @@ export function installWall(B: Boot) {
     wallAv(head, c.author_hash, c.avatar, c.nick);
     var cdate = el('a', 'comment-date', fmtTimeCompact(c.created_at));
     cdate.title = fmtDateTime(c.created_at);
-    wallWho(head, c.author_hash, c.nick, c.faith, c.posts, c.author_admin, cdate);
+    wallWho(head, c.author_hash, c.nick, c.faith, c.posts, cdate, c.author_admin);
     var citems: any[] = [];
     if (canEditPost(c.author_hash)) citems.push(wallEditLink(c, 'comment', node));   // yours, or any as an admin
     if (wallCanDelete(c.author_hash)) citems.push(wallDeleteLink(c.id, 'comment', node));
@@ -527,7 +527,7 @@ export function installWall(B: Boot) {
     var permalink = el('a', 'comment-date', fmtTimeCompact(p.created_at));
     permalink.title = fmtDateTime(p.created_at);
     permalink.href = 'feed.html?post=' + p.id;
-    wallWho(head, p.author_hash, p.nick, p.faith, p.posts, p.author_admin, permalink);
+    wallWho(head, p.author_hash, p.nick, p.faith, p.posts, permalink, p.author_admin);
     var pitems: any[] = [];
     if (p.author_hash && state.myHash && p.author_hash !== state.myHash && p.author_hash !== MERECAT_BOT_HASH) {
       var dm = el('a', 'comment-dm', 'Message'); dm.href = 'messages.html?dm=' + p.author_hash; pitems.push(dm);
