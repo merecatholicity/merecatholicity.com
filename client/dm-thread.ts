@@ -17,7 +17,6 @@ export function installDmThread(B: Boot) {
   let bootSig: AbortSignal;
   let buildEmojiPanel: (textarea: any, onPick?: (it: any) => void) => any;
   let cachedJson: (url: any, init: any, ttl: any) => Promise<any>;
-  let crumb: (parts: any) => any;
   let displayName: (hash: any) => any;
   let el: (tag: string, cls?: string | null, text?: string | number | null) => any;
   let fetchRetry: (url: string, opts: RequestInit | undefined, delays: number[], onRetry?: () => void) => Promise<Response>;
@@ -116,6 +115,12 @@ export function installDmThread(B: Boot) {
     return b;
   }
 
+  function inboxBack() {
+    var a = el('a', 'mc-up', '‹ Inbox');
+    a.href = 'messages.html';
+    section.appendChild(a);
+  }
+
   function viewDm(target: any) {
     /* A conversation by its id (messages.html?t=<id>, the only door a group
        has and the resolved form of a pair's) or a pair by its other (?dm=<hash>,
@@ -125,17 +130,20 @@ export function installDmThread(B: Boot) {
     if (typeof target === 'string') other = String(target);
     else if (target && typeof target === 'object') { other = String(target.with || ''); threadWant = Math.floor(Number(target.thread) || 0); }
     if (!threadWant && !/^[0-9a-f]{64}$/.test(other)) {
-      crumb([['Community', 'community.html'], ['Messages']]);
+      document.title = 'Inbox | Mere Catholicity';
+      inboxBack();
       section.appendChild(el('p', 'comments-status', 'No such member.'));
       return;
     }
     if (!state.key) {
-      crumb([['Community', 'community.html'], ['Messages']]);
+      document.title = 'Inbox | Mere Catholicity';
+      inboxBack();
       section.appendChild(el('p', 'comments-status', 'Messages need an identity. Create one on the board front page.'));
       return;
     }
     if (other && other === state.myHash) {
-      crumb([['Community', 'community.html'], ['Messages']]);
+      document.title = 'Inbox | Mere Catholicity';
+      inboxBack();
       section.appendChild(el('p', 'comments-status', 'That would be a soliloquy. Pick another member.'));
       return;
     }
@@ -150,7 +158,8 @@ export function installDmThread(B: Boot) {
     else if (mWant > 0) payload.find = mWant;
     /* Same as viewTopic: this rendered nothing at all until the thread AND the
        crypto library had both arrived — the longest blank wait in the app. */
-    crumb([['Community', 'community.html'], ['Messages', 'messages.html'], ['Conversation']]);
+    document.title = 'Inbox | Mere Catholicity';
+    inboxBack();
     section.appendChild(skeleton());
     Promise.all([
       ensureNacl(),
@@ -209,7 +218,7 @@ export function installDmThread(B: Boot) {
         var label = kind === 1 ? ((thr && thr.name) || othersNames().join(', ') || 'Group') : dmLabel(other, otherRow && otherRow.nick);
         var shortName = kind === 1 ? label : ((otherRow && otherRow.nick) || displayName(other));
         document.title = shortName + ' | Inbox';
-        crumb([['Community', 'community.html'], ['Inbox', 'messages.html'], [shortName]]);
+        inboxBack();
         /* The resolved door: a pair opened by its other takes its id in the
            address (never a navigation — that re-boots), so a reload, a share
            and the badge all speak of the same conversation. */
@@ -1252,8 +1261,9 @@ export function installDmThread(B: Boot) {
         }
       })
       .catch(function (err: any) {
-        section.textContent = '';        // drop the placeholder crumb + skeleton
-        crumb([['Community', 'community.html'], ['Inbox', 'messages.html'], ['Conversation']]);
+        section.textContent = '';        // drop the placeholder back link + skeleton
+        document.title = 'Inbox | Mere Catholicity';
+        inboxBack();
         /* "No such conversation": it ended (nothing saved, everything expired,
            nobody remains), or I left it. */
         var gone = err && /No such conversation|gone/.test(String(err.message || ''));
@@ -1272,7 +1282,6 @@ export function installDmThread(B: Boot) {
     bootSig = B.bootSig;
     buildEmojiPanel = B.buildEmojiPanel;
     cachedJson = B.cachedJson;
-    crumb = B.crumb;
     displayName = B.displayName;
     el = B.el;
     fetchRetry = B.fetchRetry;

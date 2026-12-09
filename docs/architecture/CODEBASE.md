@@ -116,7 +116,7 @@ duplicated, and the shape they moved toward.
 | `client/board.ts` | 1,052 | The forum views, the comment renderer, quoting/editing, the board form, the journal, search, the post menu. |
 | `client/admin.ts` | 1,526 | The acting consoles. |
 | `client/composer.ts` | 1,607 | The markdown editor, emoji, Scripture, drafts, the media gate + compression + voice, mentions, the stash. |
-| `client/profile.ts` | 1,368 | Identity, faith, mute/block, prefs, the profile card and editor, avatars, notifications. |
+| `client/profile.ts` | 1,154 | Identity, faith, mute/block, prefs, the profile editor (`editProfile`), avatars, notifications (the profile read card moved to `app/views/profile.ts` in Social UI S3). |
 | `client/wall.ts` | 844 | Feed + walls. |
 | `client/boot.ts` | 6 | The `Boot` bag type the factories take. (All of `client/` bundles to `docs/comments.js`, 349 KB.) |
 | `comments-worker/src/index.ts` | 654 | The composition root: imports · `Env` · `handleConfig`/`handleLive` · the `ROUTES` table · `fetch`/`scheduled`. |
@@ -145,7 +145,7 @@ duplicated, and the shape they moved toward.
 | `app/push.ts` | 166 | Keeps a member's push subscription on the worker's current VAPID key, once per app open (shell) and from Settings; a move a browser will not make without a gesture finishes on the next tap. |
 | `app/artwarm.ts` | 142 | The nineteen art pages' background paintings, walked into the browser's cache once the page in hand has loaded and the main thread is idle (2026-09-18) — the six tabs first, one at a time, at `fetchPriority: 'low'`, and only the -m or -d half this viewport will use. The lazy load in `styles/main.css` is untouched and still does the showing; the art switched off, Save-Data or a 2g link downloads nothing. `tests/js/art_warm.test.ts` sweeps the stylesheet both ways so the two lists cannot drift. |
 | `comments-worker/src/{pure,webpush}.js` | 268 / 138 | Extracted pure helpers (tested) / VAPID push crypto. |
-| `app/views/{admin,library,member,post,profile}.ts` | 186–321 ea. | One Lit view per feature (`util.ts` 67). |
+| `app/views/{admin,library,member,post,profile}.ts` | 180–788 ea. | One Lit view per feature (`util.ts` 67; `profile.ts` owns the profile read card and Messenger inbox). |
 | `app/{store,ptr,api}.ts` | 218 / 194 / 101 | Request cache + persisted SWR / pull-to-refresh / typed API client. |
 | `app/wirecheck.ts` | 49 | The shell's `fetch` wrapper (2026-09-17): an `/api/` answer whose listed field (`Domain.Wire`) is neither a list nor null makes `json()` reject, so a view says "could not be loaded", never "nothing here". |
 | `app/transport.ts` | 118 | The read transport, out of the classic boot (P1, 2026-09-18): `fetchRetry` (the bounded network retry with its per-attempt timeout), the fresh-bypass pair `freshOpts`/`stampFresh`, `freshParam`, and the two store-backed reads `cachedJson`/`peekJson`. The Lit views and `app/api.ts` import it; the classic client reaches it at `window.mcTransport` — never by import, because `client/` is a separate esbuild graph and a value import would bundle a SECOND `app/store.ts` (`tests/js/transport.test.ts` sweeps for both that and a captured `fetch`). |

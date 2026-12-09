@@ -15,7 +15,7 @@ import { clientModule } from '../_support/client.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const composer = clientModule('composer');
-const profile = clientModule('profile');
+const profileView = readFileSync(join(root, 'app', 'views', 'profile.ts'), 'utf8');
 const css = readFileSync(join(root, 'styles', 'main.css'), 'utf8');
 
 test('the theater takes a URL and a filename; openMedia and openImage are two doors to the one lightbox', () => {
@@ -27,10 +27,10 @@ test('the theater takes a URL and a filename; openMedia and openImage are two do
 });
 
 test('the profile avatar is a button that opens the picture full size', () => {
-  const rp = profile.slice(profile.indexOf('function renderProfile('), profile.indexOf('function renderProfileWall('));
-  assert.ok(/avatar\.classList\.add\('profile-avatar-zoom'\);/.test(rp));
-  assert.ok(/avatar\.setAttribute\('role', 'button'\); avatar\.tabIndex = 0;/.test(rp), 'reachable by keyboard');
-  assert.ok(/openImage\(img\.src, 'avatar-' \+ String\(p\.hash \|\| ''\)\.slice\(0, 8\) \+ '\.jpg'\)/.test(rp), 'the very URL the head shows, a short filename');
-  assert.ok(/avatar\.addEventListener\('click', zoom\);/.test(rp) && /e\.key === 'Enter' \|\| e\.key === ' '/.test(rp));
+  const rp = profileView.slice(profileView.indexOf('class McProfile'), profileView.indexOf("customElements.define('mc-profile'"));
+  assert.ok(/profile-avatar-zoom/.test(rp));
+  assert.ok(/role="button" tabindex="0"/.test(rp), 'reachable by keyboard');
+  assert.ok(/kit\.openImage\(avatarSrc, 'avatar-' \+ String\(p\.hash \|\| ''\)\.slice\(0, 8\) \+ '\.jpg'\)/.test(rp), 'the very URL the head shows, a short filename');
+  assert.ok(/@click=\$\{zoom\}/.test(rp) && /e\.key === 'Enter' \|\| e\.key === ' '/.test(rp));
   assert.ok(/\.profile-avatar-zoom \{ cursor: zoom-in; \}/.test(css));
 });

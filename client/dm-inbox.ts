@@ -213,16 +213,28 @@ export function installDmInbox(B: Boot) {
      once per session at the third character; every keystroke after that is
      scored locally and costs no request. */
   function dmSearchBox() {
-    var box = el('div', 'key-box dm-search');
-    box.hidden = false;
-    box.appendChild(el('p', 'key-note', 'New message: type a name to write to one member, or start a group with several.'));
-    var row = el('div', 'key-row');
-    var input = el('input', 'key-input');
-    input.type = 'text';
-    input.placeholder = 'To: a nickname or an assigned name';
-    input.setAttribute('aria-label', 'To');
-    row.appendChild(input);
-    box.appendChild(row);
+    var box = el('div', 'dm-search');
+    var form = el('form', 'mc-search');
+    form.addEventListener('submit', function (e: Event) { e.preventDefault(); });
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    var pth = document.createElementNS(ns, 'path');
+    pth.setAttribute('d', 'M21 21l-4.3-4.3M11 19a8 8 0 100-16 8 8 0 000 16z');
+    svg.appendChild(pth);
+    form.appendChild(svg);
+    var input = el('input');
+    input.type = 'search';
+    input.placeholder = 'Search or start a conversation';
+    input.setAttribute('aria-label', 'Search or start a conversation');
+    form.appendChild(input);
+    box.appendChild(form);
     var sug = el('div', 'dm-suggest');
     sug.hidden = true;
     box.appendChild(sug);
@@ -266,8 +278,8 @@ export function installDmInbox(B: Boot) {
       var r = el('a', 'dm-suggest-row dm-suggest-group' + (selected ? ' dm-suggest-sel' : ''));
       r.href = '#';
       r.title = 'Start a group: pick several members';
-      r.appendChild(el('span', null, '👥 New group'));
-      r.appendChild(el('span', 'dm-suggest-go', 'pick members →'));
+      r.appendChild(el('span', null, 'New group'));
+      r.appendChild(el('span', 'dm-suggest-go', 'Pick members'));
       r.addEventListener('mousedown', function (e: any) { e.preventDefault(); openNewGroup(); });
       return r;
     }
@@ -279,7 +291,7 @@ export function installDmInbox(B: Boot) {
         r.href = 'messages.html?dm=' + u.hash;
         r.title = 'Open the conversation';
         r.appendChild(el('span', null, dmLabel(u.hash, u.nick)));
-        r.appendChild(el('span', 'dm-suggest-go', 'message →'));
+        r.appendChild(el('span', 'dm-suggest-go', 'Message'));
         r.addEventListener('mousedown', function (e: any) {
           e.preventDefault();
           go('messages.html?dm=' + u.hash);
@@ -348,7 +360,11 @@ export function installDmInbox(B: Boot) {
        so a badge prepended here survives above the list. The Lit view is THE screen (2026-09-16): the bundle always stands — docs/nav.js
        injects it on every page and this boot waits for it — so the classic body that
        once stood in for it is gone; only the door remains. */
-    section.appendChild(dmE2eBadge());
+    var e2e = dmE2eBadge();
+    if (e2e.firstChild && e2e.firstChild.nodeType === 3) {
+      e2e.firstChild.nodeValue = String(e2e.firstChild.nodeValue || '').replace(/^🔒\s*/, '');
+    }
+    section.appendChild(e2e);
     return window.mcViews!.inbox(section, window.mcKit);
   }
 

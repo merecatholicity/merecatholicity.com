@@ -64,7 +64,7 @@ test('typing shows wherever the reader is: the header line, a three-dot bubble a
     'the bubble keeps the foot in view when the reader is there');
   assert.ok(/setTypist\(msg\.sender_hash, false\); typingOn = Object\.keys\(typists\)\.length > 0; paintSub\(\); typingBubble\(typingOn\);   \/\/ a real message ends "typing"/.test(view));
   assert.ok(/else if \(det\.t === 'typing' && det\.from\) this\._typing\(String\(det\.from\), det\.state !== 'stop', Number\(det\.thread\) \|\| 0\);/.test(inbox), 'the Lit inbox hears it');
-  assert.ok(/if \(this\.typing && this\.typing\[h\]\) return html`<div class="board-row-sub dm-row-pres"><span class="dm-row-dot on"><\/span><span class="dm-sub-typing">typing…<\/span><\/div>`;/.test(inbox),
+  assert.ok(/if \(this\.typing && this\.typing\[h\]\) return html`<div class="mc-row-s dm-row-pres"><span class="dm-row-dot on"><\/span><span class="dm-sub-typing">typing…<\/span><\/div>`;/.test(inbox),
     'the Lit inbox row reads typing…');
   assert.ok(/@keyframes dm-typing\{/.test(dmCss) && /\.dm-typing-dot:nth-child\(2\)\{animation-delay:\.2s\}/.test(dmCss));
   const css = readFileSync(join(root, 'styles', 'main.css'), 'utf8');
@@ -72,5 +72,5 @@ test('typing shows wherever the reader is: the header line, a three-dot bubble a
 });
 
 test('the inbox badge is the count', () => {
-  assert.ok(/<span class="dm-unread-badge">\$\{t\.unread\}<\/span>/.test(inbox), 'Lit');
+  assert.ok(/<span class="mc-badge">\$\{t\.unread\}<\/span>/.test(inbox), 'Lit');
 });

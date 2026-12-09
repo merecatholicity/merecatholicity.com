@@ -87,17 +87,16 @@ test('C-19 & C-20: write-busting, __mcRseq profile wall guard, mcDown teardown, 
   assert.match(board, /\/journal\?id=' \+ id \+ freshParam\('&'\),\s*freshOpts\(\)/, 'viewJournalArticle passes freshParam and freshOpts');
   assert.match(board, /\/recent\?p=' \+ p \+ freshParam\('&'\)/, 'viewRecent passes freshParam');
 
-  const renderProf = profile.slice(profile.indexOf('function renderProfile('), profile.indexOf('function profileLinkFields('));
-  assert.match(renderProf, /card\.__mcRseq\s*=\s*\(card\.__mcRseq \|\| 0\) \+ 1/, 'renderProfile increments card.__mcRseq');
-  const renderWall = profile.slice(profile.indexOf('function renderProfileWall('), profile.indexOf('function viewNotifications('));
-  assert.match(renderWall, /if \(card\.__mcRseq !== rseq\) return;/, 'renderProfileWall guards against racing socialCfg double-mount');
+  const profView = read('app/views/profile.ts');
+  const mountWall = profView.slice(profView.indexOf('_mountWall()'), profView.indexOf('_forumPagerTpl('));
+  assert.match(mountWall, /if \(this\._wallMounted === wk && host\.firstChild\) return;/, 'McProfile guards against SWR / socialCfg wall double-mount');
 
   const mcDown = comments.slice(comments.indexOf('mcDown = function ()'), comments.indexOf('var API ='));
   assert.match(mcDown, /window\.mcKit = undefined;/, 'mcDown clears detached window.mcKit');
   assert.match(comments, /notifClear: function \(\) \{ notifCacheSet\(0\); \}/, 'notifClear zeroes badge cache without an extra POST');
 
   const idRender = profile.slice(profile.indexOf('function renderIdentity()'), profile.indexOf('function identityAction('));
-  assert.match(idRender, /cacheBadgeShows/, 'renderIdentity honors Domain.Cache.badgeShows');
+  assert.doesNotMatch(idRender, /View My Profile|User List/, 'renderIdentity retired the logged-in five-link badge strip');
 
   const seenBody = dmMsg.slice(dmMsg.indexOf('function dmSeenPing('), dmMsg.indexOf('function fmtBytes('));
   assert.match(seenBody, /dmUnreadCheck\(true\)/, 'dmSeenPing refreshes DM unread badge after clearing DM_CACHE');

@@ -574,7 +574,7 @@ customElements.define('mc-audio-dock', McAudioDock);
     'community.html': { h1: 'Community', title: 'Community | Mere Catholicity' },
     'feed.html': { h1: 'Feed', title: 'Feed | Mere Catholicity' },
     'profile.html': { h1: 'Profile', title: 'Profile | Mere Catholicity' },
-    'messages.html': { h1: 'Direct messages', title: 'Messages | Mere Catholicity' },
+    'messages.html': { h1: 'Inbox', title: 'Inbox | Mere Catholicity' },
     /* merecat's page serves no name (2026-12-03): it is the same document with
        the switch off, so the client (client/comments.ts) names it only once
        /config says merecat is on. */
