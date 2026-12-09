@@ -308,6 +308,7 @@ async function handlePrefs(request: Request, env: Env) {
     }
     if ('nick' in set) {
       if (!(await throttle(env, 'POST_LIMIT', ip, { key }))) return json({ ok: false, error: 'Too many changes at once. Wait a minute and try again.' }, 429);
+      { const floor = await keyFloor(env, 'POST_LIMIT', key); if (floor) return floor; }
       const nick = cleanField(set.nick, MAX_NICK);
       if (nick.error) return json({ ok: false, error: 'That profile is too long or has stray characters.' }, 400);
       if (/merecat/i.test(String(nick.value || '').replace(/\s+/g, ''))) {
