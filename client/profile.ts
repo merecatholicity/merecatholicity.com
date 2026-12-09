@@ -13,7 +13,6 @@ export function installProfile(B: Boot) {
   let MERECAT_BOT_HASH: any;
   let SOCIAL_LABEL: any;
   let SOCIAL_ORDER: any;
-  let adminProfileEditor: (card: any, hash: any, prof: any) => any;
   let appConfirm: (msg: any, opts: any, cb: any) => any;
   let ensureNacl: (cb: () => void) => void;
   let dmRekeyReseal: (sealed: string, senderPub: string | null, newKey: string) => string | null;
@@ -28,49 +27,30 @@ export function installProfile(B: Boot) {
   let bootSig: any;
   let buildFingerprint: (m: any, identities: any) => any;
   let cachedJson: (url: any, init: any, ttl: any) => Promise<any>;
-  let catByKey: (key: any) => any;
   let clearKey: () => any;
-  let crumb: (parts: any) => any;
-  let displayName: (hash: any) => any;
-  let dmCacheGet: () => any;
-  let dmSeenLabel: (epoch: any) => any;
   let dmUnreadCheck: (force?: boolean) => any;
   let el: (tag: string, cls?: string | null, text?: string | number | null) => any;
-  let openImage: (src: any, filename: any) => any;
   let enableMemberLive: () => any;
-  let ensureDmStyles: () => any;
   let ensureEmojiStyles: () => any;
   let fetchRetry: (url: string, opts: RequestInit | undefined, delays: number[], onRetry?: () => void) => Promise<Response>;
-  let fmtDateTime: (epoch: any) => any;
-  let fmtTimeCompact: (epoch: any) => any;
   let freshOpts: () => RequestInit | undefined;
   let freshParam: (sep: any) => any;
   let getToken: () => Promise<any>;
-  let go: (href: string, replace?: boolean) => any;
   let isAdmin: () => any;
   let load: () => any;
   let makeKey: () => any;
   let mcSocialIcon: (name: any) => any;
-  let pageBar: (total: number, per: number, curPage: number, hrefFor: ((n: number) => string) | null, onGo?: (n: number) => void) => HTMLElement | null;
   let playSound: (name: any, loop?: any) => any;
-  let rankLine: (posts: any) => any;
   let readEase: any;
   let readMark: any;
   let readThrottled: any;
   let route: () => any;
   let section: any;
   let setKey: (key: any) => any;
-  let sha256hex: (text: any) => Promise<string>;
-  let skelInto: (node: any, kind?: string) => any;
   let skeleton: (kind?: string) => any;
-  let socialCfg: () => Promise<any>;
-  let socialRead: () => any;
   let stampFresh: () => any;
   let state: any;
   let trace: (why: string) => any;
-  let wallComposer: (kind: any, extra: any, onDone: any) => any;
-  let wallInfiniteList: (fetcher: any, opts?: any) => any;
-  let wallPostNode: (p: any, expand?: boolean) => any;
   let warmToken: () => any;
   /* The faith declaration a member picks at signup and may change in their
      profile. Codes are stored; labels and order come from the PureScript
@@ -185,6 +165,9 @@ export function installProfile(B: Boot) {
   }
   var BLOCK_CONFIRM = 'Block this member? They can no longer message you (they are never told), and their posts and profile are hidden from you. You can unblock them any time in Settings or from their profile.';
   function faithKit() { return import('../app/faith_kit.ts'); }
+  function faithProfileView(code: string, detail: unknown) {
+    return faithKit().then(function (k) { return k.faithProfileView(code, detail); });
+  }
   function mountFaithPicker(
     host: HTMLElement,
     init: { code?: string | null; detail?: unknown; allowClear?: boolean; legend?: string },
@@ -385,67 +368,32 @@ export function installProfile(B: Boot) {
     var box = section.querySelector('.comment-identity');
     if (!box) return;
     box.textContent = '';
-    /* The -in / -out modifier lets the mobile CSS hide the redundant logged-in nav
-       line (every link is in the tab bar / app-bar / settings sheet) while keeping
-       the logged-out create line, which is the only join path on article pages. */
     var loggedIn = !!(isMember());
-    var line = el('p', 'identity-line ' + (loggedIn ? 'identity-line-in' : 'identity-line-out'));
-    if (loggedIn && !box.classList.contains('comment-identity-nav')) {
-      /* Readability standard: the logged-in five-link utilities row renders
-         ONLY into the box the board index marks (comment-identity-nav). Every
-         other page already reaches those doors through the deskbar/tab-bar and
-         the gear, and the duplicated pill rows were half the visual noise on
-         category/topic pages. A hidden stamp keeps every standing
-         MutationObserver on .comment-identity firing on login/logout; the
-         logged-out create-identity branch below is untouched everywhere (it is
-         the one join path on article pages). */
+    if (loggedIn) {
+      /* A hidden stamp keeps every standing MutationObserver on .comment-identity
+         firing on login/logout; the old five-link strip is retired (every door
+         lives in the app chrome or Community's segment bar). */
       var stamp = el('span', 'identity-stamp');
       stamp.hidden = true;
       box.appendChild(stamp);
       return;
     }
-    if (loggedIn) {
-      /* First line: where to go, grouped — your activity (the two badge feeds),
-         then people (you, then the roster), then search over it all. */
-      var links: [string, string, { n?: number; at?: number } | null][] = [
-        ['Notifications', 'community.html?notifications=1', notifCacheGet()],
-        ['Inbox', 'messages.html', dmCacheGet()],
-        ['View My Profile', profileHref(state.myHash), null],
-        ['User List', 'community.html?users=1', null],
-        ['Search', 'community.html?q=', null],
-      ];
-      links.forEach(function (it, i) {
-        if (i) line.appendChild(document.createTextNode(' · '));
-        var a = el('a', 'identity-action', it[0]);
-        a.href = it[1];
-        line.appendChild(a);
-        if (it[2] && it[2].n && it[2].n > 0 && window.mcCore && window.mcCore.cacheBadgeShows(Date.now() - (Number(it[2].at) || 0))) {
-          line.appendChild(el('span', 'dm-unread', ' (' + it[2].n + ')'));
-        }
-      });
-      /* merecat is NOT listed here — it has its own tab in the app rail / bottom
-         bar and is clearly marked there; a second entry on this line is redundant. */
-      /* The platform-level identity controls (who you are, Show my key, Logout)
-         moved OUT of the forum line into the platform chrome / Settings gear, now
-         that the site is a platform and not only a forum. Forum controls stay. */
-    } else {
-      line.appendChild(document.createTextNode(state.anonAllowed
-        ? 'Commenting anonymously. '
-        : 'To comment, create an identity. One click, no signup. '));
-      /* Both actions open the app-native onboarding modal (a slide-up sheet on
-         phones, a centered popup on desktop) — the same slick animation the tab
-         gates use. Only ?app=0 (no shell) falls back to the classic inline drawer.
-         "I have a key" opens the modal straight to its paste-your-key box. */
-      line.appendChild(identityAction('Create an identity', function () {
-        if (window.mcOnboard) window.mcOnboard();
-        else showAgreeBox();
-      }));
-      line.appendChild(document.createTextNode(' · '));
-      line.appendChild(identityAction('I have a key', function () {
-        if (window.mcOnboard) window.mcOnboard(null, { key: true });
-        else showPasteBox();
-      }));
-    }
+    var line = el('p', 'identity-line identity-line-out');
+    line.appendChild(el('span', 'identity-copy', state.anonAllowed
+      ? 'Commenting anonymously'
+      : 'Create an identity to post. One click, no signup'));
+    /* Both actions open the app-native onboarding modal (a slide-up sheet on
+       phones, a centered popup on desktop) — the same slick animation the tab
+       gates use. Only ?app=0 (no shell) falls back to the classic inline drawer.
+       "I have a key" opens the modal straight to its paste-your-key box. */
+    line.appendChild(identityAction('Create an identity', function () {
+      if (window.mcOnboard) window.mcOnboard();
+      else showAgreeBox();
+    }));
+    line.appendChild(identityAction('I have a key', function () {
+      if (window.mcOnboard) window.mcOnboard(null, { key: true });
+      else showPasteBox();
+    }));
     box.appendChild(line);
   }
 
@@ -750,7 +698,6 @@ export function installProfile(B: Boot) {
      normal way (both the classic path and the Lit view take a hash). The URL
      keeps the handle so the shared link stays pretty. */
   function viewProfileByHandle(handle: any) {
-    crumb([['Community', 'community.html'], ['Profile']]);
     var status = skeleton('card');
     section.appendChild(status);
     fetchRetry(API + '/profile?handle=' + encodeURIComponent(handle) + freshParam('&'), freshOpts(), [1000, 3000])
@@ -783,253 +730,6 @@ export function installProfile(B: Boot) {
      1000 while the worker rejects anything over 500. See CLAUDE.md. */
   function profileLimits() {
     return window.mcCore!.profileLimits;
-  }
-
-  /* Read view: an avatar placeholder, the primary name (nick or assigned) with
-     the assigned pseudonym muted beneath when a nick is set, then bio and
-     signature. The owner gets an Edit button that swaps in the form. */
-  /* The "recent posts" list on a profile: a member's own live forum posts,
-     newest first, each linking to the exact post, paged in place. */
-  function renderProfilePosts(card: any, hash: any) {
-    card.appendChild(el('h3', 'profile-label', 'Recent Community Posts'));
-    var wrap = el('div', 'profile-posts');
-    card.appendChild(wrap);
-    /* Deferred behind a click (no worker call until asked), and RE-collapsible: a
-       reader can expand it, then close it again to get back down to the wall. */
-    var toggle = el('button', 'btn btn-anon profile-posts-toggle', 'Show recent posts');
-    toggle.type = 'button';
-    wrap.appendChild(toggle);
-    var panel = el('div', 'profile-posts-panel');
-    panel.style.display = 'none';
-    wrap.appendChild(panel);
-    var loaded = false;
-    var list: any, pagerHost: any;
-    var st = { page: 1 };
-    function draw() {
-      skelInto(list, 'short');
-      pagerHost.textContent = '';
-      fetchRetry(API + '/board/author?hash=' + hash + '&p=' + st.page + freshParam('&'), freshOpts(), [1000, 3000])
-        .then(function (r) { return r.json(); })
-        .then(function (d) {
-          if (!d.ok) throw new Error('failed');
-          list.textContent = '';
-          if (!d.items.length) {
-            list.appendChild(el('p', 'comments-status', st.page > 1 ? 'No more posts.' : 'No forum posts yet.'));
-            return;
-          }
-          d.items.forEach(function (it: any) {
-            var row = el('div', 'board-topic');
-            var left = el('div', 'board-topic-left');
-            var a = el('a', 'board-topic-title', it.title || 'a thread');
-            a.href = 'community.html?topic=' + it.topic_id + '#comment-' + it.comment_id;
-            left.appendChild(a);
-            if (it.snippet) left.appendChild(el('div', 'board-intro', it.snippet));
-            row.appendChild(left);
-            var ce = catByKey(it.cat);
-            var rcs = el('div', 'board-stats', (ce ? ce[1] : it.cat) + ' · ' + fmtTimeCompact(it.created_at));
-            rcs.title = fmtDateTime(it.created_at);
-            row.appendChild(rcs);
-            list.appendChild(row);
-          });
-          var bar = pageBar(d.total, d.per, d.page, null, function (n) { st.page = n; draw(); window.scrollTo(0, 0); });
-          if (bar) pagerHost.appendChild(bar);
-        })
-        .catch(function () { list.textContent = ''; list.appendChild(el('p', 'comments-status', 'Recent posts could not be loaded.')); });
-    }
-    toggle.addEventListener('click', function (e: any) {
-      e.preventDefault();
-      if (panel.style.display === 'none') {
-        panel.style.display = '';
-        toggle.textContent = 'Hide recent posts';
-        if (!loaded) {
-          loaded = true;
-          list = el('div', 'board-topics');
-          panel.appendChild(list);
-          pagerHost = el('div');
-          panel.appendChild(pagerHost);
-          draw();
-        }
-      } else {
-        panel.style.display = 'none';
-        toggle.textContent = 'Show recent posts';
-      }
-    });
-  }
-
-  /* Online or offline, under another member's name (2026-09-11): one keyed
-     read of /dm/presence on open, then the live presence:<hash> frames the
-     hub seeds and fans. Not for yourself, not for the bot, never without an
-     identity. A member who chose "appear offline" reads Offline — the hub
-     honours the choice before it answers, so nothing here can leak it. */
-  function profilePresenceInto(names: any, hash: any) {
-    if (!state.key || !hash || hash === state.myHash || hash === MERECAT_BOT_HASH || !/^[0-9a-f]{64}$/.test(String(hash))) return;
-    ensureDmStyles();
-    var line = el('div', 'profile-presence');
-    line.hidden = true;
-    names.appendChild(line);
-    var seenAt = 0, wasOn: boolean | null = null;
-    function paint(on: boolean) {
-      if (wasOn === true && !on) seenAt = Math.floor(Date.now() / 1000);   // went offline before our eyes
-      wasOn = on;
-      line.textContent = '';
-      line.appendChild(el('span', 'dm-dot ' + (on ? 'dm-dot-on' : 'dm-dot-off')));
-      line.appendChild(document.createTextNode(on ? 'Online' : (seenAt ? 'Last seen ' + dmSeenLabel(seenAt) : 'Offline')));
-      line.hidden = false;
-    }
-    state.profilePresence = function (h: any, on: any) { if (h === hash && line.isConnected) paint(!!on); };
-    fetch(API + '/dm/presence', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ key: state.key, hashes: [hash] }) })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        if (!(d && d.ok && Array.isArray(d.online)) || !line.isConnected) return;
-        seenAt = Number((d.seen && d.seen[hash]) || 0);   // absent for a member who hides their presence
-        paint(d.online.indexOf(hash) !== -1);
-      })
-      .catch(function () { /* no line, no harm */ });
-    if (window.mcLive && window.mcLive.board) window.mcLive.board.sub(['presence:' + hash]);
-  }
-  function renderProfile(card: any, p: any, editable: any) {
-    card.__mcRseq = (card.__mcRseq || 0) + 1;
-    card.textContent = '';
-    /* A blocked member's profile is closed to you — no card, no wall, no
-       posts; just the honest line and the way back (the block unification). */
-    if (!editable && p.hash !== state.myHash && isBlocked(p.hash)) {
-      card.appendChild(el('p', 'comments-status', 'You have blocked this member. Their profile and posts are hidden from you.'));
-      var ub = el('button', 'btn btn-anon', 'Unblock this member');
-      ub.type = 'button';
-      ub.addEventListener('click', function () {
-        setBlock(p.hash, false, function () { renderProfile(card, p, editable); });
-      });
-      card.appendChild(ub);
-      return;
-    }
-    var headRow = el('div', 'profile-head');
-    var avatar = el('div', 'profile-avatar');
-    if (p.avatar) {
-      var img = el('img');
-      img.src = API + '/avatar?hash=' + p.hash + '&v=' + encodeURIComponent(p.avatar);
-      img.alt = '';
-      img.width = 72;
-      img.height = 72;
-      avatar.appendChild(img);
-      /* The picture pops out full size in the bare theater (2026-09-12): as
-         large as the viewport allows, a download beside it; a tap, or Enter. */
-      avatar.classList.add('profile-avatar-zoom');
-      avatar.setAttribute('role', 'button'); avatar.tabIndex = 0;
-      avatar.title = 'View picture'; avatar.setAttribute('aria-label', 'View the profile picture full size');
-      var zoom = function () { openImage(img.src, 'avatar-' + String(p.hash || '').slice(0, 8) + '.jpg'); };
-      avatar.addEventListener('click', zoom);
-      avatar.addEventListener('keydown', function (e: any) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zoom(); } });
-    }
-    headRow.appendChild(avatar);
-    var names = el('div', 'profile-names');
-    names.appendChild(el('div', 'profile-name', p.nick || p.assigned));
-    profilePresenceInto(names, p.hash);
-    if (p.nick) names.appendChild(el('div', 'profile-assigned', p.assigned));
-    if (p.handle) names.appendChild(el('div', 'profile-assigned profile-handle', '@' + p.handle));
-    if (p.admin) names.appendChild(el('span', 'comment-admin', '(admin)'));
-    /* The faith declaration. For one's own brand-new profile it falls back to
-       the local choice before the first post has carried it to the server. */
-    var pf = profileFaith(p), faithCode = pf[0], faithDetail = pf[1];
-    if (faithCode || faithDetail) {
-      var faithSlot = el('div');
-      names.appendChild(faithSlot);
-      var quick = faithCode && faithLabel(faithCode);
-      if (quick) faithSlot.appendChild(el('div', 'profile-faith', 'I hold to: ' + quick));
-      faithKit().then(function (k) {
-        var fv = k.faithProfileView(faithCode, faithDetail);
-        faithSlot.textContent = '';
-        if (fv.headline) faithSlot.appendChild(el('div', 'profile-faith', 'I hold to: ' + fv.headline));
-        if (fv.subline) faithSlot.appendChild(el('div', 'profile-faith', fv.subline));
-        if (fv.note) {
-          var fn = el('div', 'profile-faith', 'Exceptions / notes: ' + fv.note);
-          fn.style.opacity = '0.82';
-          fn.style.fontStyle = 'italic';
-          faithSlot.appendChild(fn);
-        }
-      }).catch(function () {});
-    }
-    /* Standing on the board: the total post count and the rank it earns. */
-    if (p.posts != null) names.appendChild(el('div', 'profile-faith profile-rank', rankLine(Number(p.posts) || 0)));
-    headRow.appendChild(names);
-    card.appendChild(headRow);
-    /* Share: one tap copies this member's public profile link (the pretty
-       /@handle when they have one, else the ?u= form) to the clipboard. */
-    var shareUrl = location.origin + (p.handle ? ('/@' + p.handle) : ('/' + profileHref(p.hash)));
-    var shareLink = el('button', 'btn btn-anon profile-share', '🔗 Share profile');
-    shareLink.type = 'button';
-    shareLink.addEventListener('click', function (e: any) {
-      e.preventDefault();
-      var done = function () {
-        var was = shareLink.textContent;
-        shareLink.textContent = '✓ Link copied';
-        setTimeout(function () { shareLink.textContent = was; }, 2000);
-      };
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(shareUrl).then(done).catch(function () { window.prompt('Copy this link:', shareUrl); });
-        } else { window.prompt('Copy this link:', shareUrl); }
-      } catch (err) { window.prompt('Copy this link:', shareUrl); }
-    });
-    card.appendChild(shareLink);
-    /* Offsite links (website + socials) as brand-icon buttons. Server-sanitized to
-       safe https URLs, so rendering as an href is safe; still noopener/nofollow. */
-    if (p.links && typeof p.links === 'object') {
-      var socials = el('div', 'profile-socials');
-      SOCIAL_ORDER.forEach(function (plat: any) {
-        var url = p.links[plat];
-        if (!url || typeof url !== 'string') return;
-        var a = el('a', 'profile-social');
-        a.href = url; a.target = '_blank'; a.rel = 'noopener nofollow noreferrer';
-        a.title = SOCIAL_LABEL[plat] || plat;
-        a.appendChild(mcSocialIcon(plat));
-        socials.appendChild(a);
-      });
-      if (socials.firstChild) card.appendChild(socials);
-    }
-    if (p.bio) {
-      card.appendChild(el('h3', 'profile-label', 'Bio'));
-      card.appendChild(el('p', 'profile-bio', p.bio));
-    } else if (!editable) {
-      card.appendChild(el('p', 'profile-bio profile-empty', 'No bio yet.'));
-    }
-    if (p.signature) {
-      card.appendChild(el('h3', 'profile-label', 'Signature'));
-      card.appendChild(el('div', 'comment-sig', p.signature));
-    }
-    if (editable) {
-      var edit = el('button', 'btn btn-send', 'Edit profile');
-      edit.type = 'button';
-      edit.addEventListener('click', function () { editProfile(card, p); });
-      card.appendChild(edit);
-    } else if (isMember() && p.hash !== state.myHash) {
-      /* The librarian gets neither door: no DMs (it holds no inbox) and no
-         mute (it speaks only when summoned). */
-      if (p.hash !== MERECAT_BOT_HASH) {
-        var dmBtn = el('button', 'btn btn-send', 'Send a Direct Message');
-        dmBtn.type = 'button';
-        dmBtn.addEventListener('click', function () {
-          go('messages.html?dm=' + p.hash);
-        });
-        card.appendChild(dmBtn);
-        var blockBtn = el('button', 'btn btn-anon', 'Block this member');
-        blockBtn.type = 'button';
-        blockBtn.addEventListener('click', function () {
-          appConfirm(BLOCK_CONFIRM, { okLabel: 'Block', danger: true }, function (ok: any) {
-            if (ok) setBlock(p.hash, true, function () { renderProfile(card, p, editable); });
-          });
-        });
-        card.appendChild(blockBtn);
-      }
-    }
-    /* The member's public wall — their own posts, with a composer on your own. */
-    /* Recent Community Posts sit ABOVE the wall so heavy wall posting never buries
-       the way to look up someone's forum history; it stays collapsed by default. */
-    renderProfilePosts(card, p.hash);
-    renderProfileWall(card, p.hash, editable);
-    /* Admins get the very same user-fingerprint drawer here as on a post,
-       driven by this identity's hash. Everyone else sees nothing. */
-    annotateProfileMeta(p.hash, card);
   }
 
   /* Offsite links: your website + socials. Each accepts a full URL or a bare
@@ -1076,7 +776,7 @@ export function installProfile(B: Boot) {
 
   /* The edit form. Every save is re-screened by the server; a flagged save is
      refused with its reason and the fields survive so nothing is retyped. */
-  function editProfile(card: any, p: any) {
+  function editProfile(card: any, p: any, done?: (p2: any) => void) {
     /* Both actions here are Turnstile-gated — the save AND the avatar upload —
        and the avatar rides a file input that can be used without focusing any
        text, so the focusin net alone would miss it. Opening the editor is
@@ -1215,7 +915,7 @@ export function installProfile(B: Boot) {
           if (!d.ok) throw new Error(d.error || 'Could not upload the avatar.');
           stampFresh();
           p.avatar = d.avatar;
-          editProfile(card, p);
+          editProfile(card, p, done);
         }).catch(function (err) {
           avNote.textContent = err.message || 'Network error. Try again in a moment.';
         });
@@ -1292,7 +992,7 @@ export function installProfile(B: Boot) {
             if (!d.ok) throw new Error(d.error || 'Could not remove it.');
             stampFresh();
             p.avatar = null;
-            editProfile(card, p);
+            editProfile(card, p, done);
           }).catch(function (err) { avNote.textContent = err.message; });
         });
       });
@@ -1305,7 +1005,7 @@ export function installProfile(B: Boot) {
     card.appendChild(row);
     var note = el('p', 'form-status');
     card.appendChild(note);
-    card.appendChild(identityAction('Cancel', function () { renderProfile(card, p, true); }));
+    card.appendChild(identityAction('Cancel', function () { if (done) done(p); }));
     save.addEventListener('click', function () {
       save.disabled = true;
       note.textContent = 'Verifying...';
@@ -1321,7 +1021,7 @@ export function installProfile(B: Boot) {
           stampFresh();
           state.myNick = d.profile.nick || '';
           setFaith(d.profile.faith || '', d.profile.faith_detail || null);
-          renderProfile(card, d.profile, true);
+          if (done) done(d.profile);
         })
         .catch(function (err) {
           note.textContent = err.message || 'Network error. Try again in a moment.';
@@ -1334,30 +1034,6 @@ export function installProfile(B: Boot) {
      authoritative on the next load). */
   function myNick() { try { return (state.profile && state.profile.nick) || ''; } catch (e) { return ''; } }
   function myAvatar() { try { return (state.profile && state.profile.avatar) || ''; } catch (e) { return ''; } }
-
-  /* The wall section on a profile: the member's own posts, with a composer when
-     it is your own profile. Called from renderProfile. */
-  function renderProfileWall(card: any, hash: any, editable: any) {
-    if (!isMember()) return;   // profiles are members-only now; a guest never gets here
-    /* Social off: the profile keeps its identity, bio, links, rank, and Recent
-       Community Posts — it simply has no wall. Every post is still in D1 and
-       reappears, untouched, when the switch goes back on. The mirror answers
-       synchronously so the card never renders a wall it must then take away. */
-    if (!socialRead()) return;
-    var rseq = card.__mcRseq;
-    function mountWall() {
-      if (card.__mcRseq !== rseq) return;
-      card.appendChild(el('h3', null, editable ? 'Your wall' : 'Wall'));
-      if (editable) {
-        card.appendChild(wallComposer('post', {}, function (row: any) { if (row) wrap.wrap.insertBefore(wallPostNode(row), wrap.wrap.firstChild); }));
-      }
-      var wrap = wallInfiniteList(function (cursor: any) {
-        return fetch(API + '/wall', jsonPost({ key: state.key, hash: hash, cursor: cursor })).then(function (r) { return r.json(); });
-      });
-      card.appendChild(wrap.wrap);
-    }
-    socialCfg().then(function (on: boolean) { if (on) mountWall(); });
-  }
 
   /* The notification list. Opening it is reading it: the server marks every row
      read and the badge clears. Each row says who did what in which thread and
@@ -1419,7 +1095,7 @@ export function installProfile(B: Boot) {
       bar.remove();
     });
     bar.appendChild(show);
-    bar.appendChild(document.createTextNode(' · '));
+    bar.appendChild(document.createTextNode(' '));
     var dis = el('a', 'body-link', 'Dismiss');
     dis.setAttribute('href', '#');
     dis.addEventListener('click', function (ev: any) { ev.preventDefault(); bar.remove(); });
@@ -1433,7 +1109,6 @@ export function installProfile(B: Boot) {
     MERECAT_BOT_HASH = B.MERECAT_BOT_HASH;
     SOCIAL_LABEL = B.SOCIAL_LABEL;
     SOCIAL_ORDER = B.SOCIAL_ORDER;
-    adminProfileEditor = B.adminProfileEditor;
     appConfirm = B.appConfirm;
     ensureNacl = B.ensureNacl;
     dmRekeyReseal = B.dmRekeyReseal;
@@ -1445,49 +1120,30 @@ export function installProfile(B: Boot) {
     bootSig = B.bootSig;
     buildFingerprint = B.buildFingerprint;
     cachedJson = B.cachedJson;
-    catByKey = B.catByKey;
     clearKey = B.clearKey;
-    crumb = B.crumb;
-    displayName = B.displayName;
-    dmCacheGet = B.dmCacheGet;
-    dmSeenLabel = B.dmSeenLabel;
     dmUnreadCheck = B.dmUnreadCheck;
     el = B.el;
-    openImage = B.openImage;
     enableMemberLive = B.enableMemberLive;
-    ensureDmStyles = B.ensureDmStyles;
     ensureEmojiStyles = B.ensureEmojiStyles;
     fetchRetry = B.fetchRetry;
-    fmtDateTime = B.fmtDateTime;
-    fmtTimeCompact = B.fmtTimeCompact;
     freshOpts = B.freshOpts;
     freshParam = B.freshParam;
     getToken = B.getToken;
-    go = B.go;
     isAdmin = B.isAdmin;
     load = B.load;
     makeKey = B.makeKey;
     mcSocialIcon = B.mcSocialIcon;
-    pageBar = B.pageBar;
     playSound = B.playSound;
-    rankLine = B.rankLine;
     readEase = B.readEase;
     readMark = B.readMark;
     readThrottled = B.readThrottled;
     route = B.route;
     section = B.section;
     setKey = B.setKey;
-    sha256hex = B.sha256hex;
-    skelInto = B.skelInto;
     skeleton = B.skeleton;
-    socialCfg = B.socialCfg;
-    socialRead = B.socialRead;
     stampFresh = B.stampFresh;
     state = B.state;
     trace = B.trace;
-    wallComposer = B.wallComposer;
-    wallInfiniteList = B.wallInfiniteList;
-    wallPostNode = B.wallPostNode;
     warmToken = B.warmToken;
   }
   /* What ran at boot time in the old file, in the old order, after every
@@ -1497,5 +1153,5 @@ export function installProfile(B: Boot) {
        identity line too; the classic's own writes already do. */
     document.addEventListener('mc-badge', function (ev: any) { if (ev && ev.detail && ev.detail.from === 'shell') renderIdentity(); }, { signal: bootSig });
   }
-  return { bind, run, exports: { BLOCK_CONFIRM, MUTED_STORE, NOTIF_CACHE, annotateProfileMeta, authSig, blockedOut, faithLabel, getFaith, getMuted, identityAction, isBlocked, isMember, isMuted, keyFromFragment, keyNudge, loadMyProfile, loginWithKey, mintIdentity, mountFaithPicker, myAvatar, myNick, notifCacheSet, notifUnreadCheck, onLiveNotif, profileHref, profileLimits, profileLinkFields, renderIdentity, renderProfile, rotateKey, setBlock, syncMutedUp, toggleMute, viewNotifications, viewProfile, viewProfileByHandle } };
+  return { bind, run, exports: { BLOCK_CONFIRM, MUTED_STORE, NOTIF_CACHE, annotateProfileMeta, authSig, blockedOut, editProfile, faithLabel, faithProfileView, getFaith, getMuted, identityAction, isBlocked, isMember, isMuted, keyFromFragment, keyNudge, loadMyProfile, loginWithKey, mintIdentity, mountFaithPicker, myAvatar, myNick, notifCacheSet, notifUnreadCheck, onLiveNotif, profileFaith, profileHref, profileLimits, profileLinkFields, renderIdentity, rotateKey, setBlock, syncMutedUp, toggleMute, viewNotifications, viewProfile, viewProfileByHandle } };
 }

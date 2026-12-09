@@ -36,21 +36,21 @@ def main():
             name: !!p.querySelector('.profile-name'),
             rank: !!p.querySelector('.profile-rank'),
             edit: !!Array.prototype.find.call(p.querySelectorAll('button'), function(b){return b.textContent==='Edit profile';}),
-            recent: !!Array.prototype.find.call(p.querySelectorAll('a,button'), function(a){return (a.textContent||'').indexOf('Show recent posts')!==-1;})});"""))
+            recent: !!Array.prototype.find.call(p.querySelectorAll('[role="tab"]'), function(a){return (a.textContent||'').indexOf('Forum activity')!==-1;})});"""))
         checks.append(('own profile card renders (name+rank)', st['name'] and st['rank']))
-        checks.append(('own profile has Edit + recent-posts', st['edit'] and st['recent']))
+        checks.append(('own profile has Edit + Forum activity tab', st['edit'] and st['recent']))
         # opening Edit swaps in the editor (reused write machinery still wires)
         opened = f.js1("""var p=document.querySelector('mc-profile');
           var b=Array.prototype.find.call(p.querySelectorAll('button'),function(x){return x.textContent==='Edit profile';});
           if(!b) return false; b.click();
           return !!p.querySelector('.profile textarea, .profile .key-input');""")
         checks.append(('Edit opens the editor', bool(opened)))
-        # recent posts reveal (re-navigate since Edit consumed the card)
+        # Forum activity tab reveal (re-navigate since Edit consumed the card)
         f.goto('community.html?profile=%s' % myhash)
         f.wait("!!document.querySelector('mc-profile .profile .profile-name')", timeout=20)
-        f.js1("""var a=Array.prototype.find.call(document.querySelectorAll('mc-profile a,mc-profile button'),function(x){return (x.textContent||'').indexOf('Show recent posts')!==-1;}); if(a) a.click(); return 1;""")
-        got_posts = f.wait("document.querySelectorAll('mc-profile .profile-posts .board-topic').length>0 || (document.querySelector('mc-profile .profile-posts .comments-status')||{}).textContent", timeout=15)
-        checks.append(('recent posts load on reveal', bool(got_posts)))
+        f.js1("""var a=Array.prototype.find.call(document.querySelectorAll('mc-profile [role="tab"]'),function(x){return (x.textContent||'').indexOf('Forum activity')!==-1;}); if(a) a.click(); return 1;""")
+        got_posts = f.wait("document.querySelectorAll('mc-profile .profile-posts .mc-row').length>0 || (document.querySelector('mc-profile .profile-posts .comments-status')||{}).textContent", timeout=15)
+        checks.append(('Forum activity loads on tab select', bool(got_posts)))
         checks.append(('profile console clean', f.assert_console_clean('profile')))
         # --- inbox ---
         f.goto('community.html?inbox=1')
@@ -59,7 +59,7 @@ def main():
         time.sleep(1)
         ib = json.loads(f.js1("""var x=document.querySelector('mc-inbox');
           return JSON.stringify({search: !!x.querySelector('.dm-search'),
-            threads: x.querySelectorAll('.board-topic').length,
+            threads: x.querySelectorAll('.dm-row').length,
             status: (x.querySelector('.comments-status')||{}).textContent||''});"""))
         checks.append(('inbox: DM search box mounts', ib['search']))
         checks.append(('inbox: list or empty-state renders', ib['threads'] >= 1 or 'No messages' in ib['status']))

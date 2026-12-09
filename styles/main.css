@@ -860,7 +860,6 @@ a.identity-action:hover { background: color-mix(in srgb, var(--ink) 7%, transpar
 .identity-line-out a.identity-action { height: var(--mc-h); padding: 0 14px; }
 .identity-line-out a.identity-action:first-of-type, .identity-line-out a.identity-action:first-of-type:hover { background: var(--accent-fill); color: var(--accent-on); }
 .identity-line-out a.identity-action:last-of-type { background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); }
-@media (max-width: 600px) { .identity-line-in { display: none; } }
 .key-box { border: 1px solid var(--rule); border-radius: 6px; padding: 0.8em 0.9em; margin: 0.8em 0; font-size: 0.95rem; }
 .key-note { margin-top: 0; color: var(--muted); font-size: 0.9rem; }
 .key-row { display: flex; gap: 0.5em; margin-bottom: 0.5em; }
@@ -1045,7 +1044,6 @@ a.comment-author-link:hover { text-decoration: underline; }
 .comment-sig { margin-top: 0.45em; padding-top: 0; border-top: 0; color: var(--faintest); font-size: 0.8rem; white-space: pre-wrap; overflow-wrap: break-word; }
 .comment-avatar-link { display: flex; align-items: center; margin-right: 0; flex: none; }
 .comment-avatar { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; border: 1px solid var(--rule); display: block; margin: 0; }
-.profile { max-width: 34rem; margin: 1rem 0; }
 .profile-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.5rem; margin-bottom: 1rem; }
 .profile-avatar { width: 96px; height: 96px; flex: none; border: 1px solid var(--rule); border-radius: 50%; background: var(--cream-2); display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .profile-avatar img { width: 100%; height: 100%; object-fit: cover; margin: 0; display: block; }
@@ -1063,7 +1061,6 @@ a.comment-author-link:hover { text-decoration: underline; }
 .profile-empty { color: var(--faintest); font-style: italic; overflow-wrap: anywhere; }
 .profile-bio { white-space: pre-wrap; overflow-wrap: break-word; color: var(--ink); margin-top: 0; }
 label.profile-label { display: block; margin: 0.9rem 0 0.25rem; font-size: 0.9rem; color: var(--muted); }
-h3.profile-label { margin: 1rem 0 0.2rem; font-size: 0.95rem; color: var(--muted); }
 .profile .comment-text, .profile .key-input {
   width: 100%; padding: 0.5em 0.7em; font: inherit; color: var(--ink);
   background: var(--surface); border: 1px solid var(--rule); border-radius: 6px;
@@ -2088,7 +2085,7 @@ body.mc-app > footer { display: none; }
   .mc-sb-lbl { font-size: 0.98rem; opacity: 0; width: 0; transition: opacity var(--tap); }
   .mc-sidebar.mc-sb-wide .mc-sb-lbl { opacity: 1; width: auto; }
   .mc-sb-item .mc-tab-badge {
-    position: absolute; top: 0.15rem; left: 1.95rem; min-width: 1.05rem; height: 1.05rem; padding: 0 0.22rem;
+    position: absolute; top: -0.15rem; right: -0.2rem; min-width: 1.05rem; height: 1.05rem; padding: 0 0.22rem;
     border-radius: 0.55rem; background: #d33; color: #fff; font-size: 0.62rem; line-height: 1.05rem; text-align: center; font-weight: 700;
   }
   /* Lérins Press under the rail (app/appchrome.ts press()): the press's masthead on
@@ -2951,3 +2948,18 @@ a.mc-row.user-row { align-items: center; gap: 12px; padding: 12px 16px; border-b
 .md-editor.md-fold.md-previewing > .md-toolbar { display: flex; }
 .md-editor.md-fold.md-previewing .md-toolbar > :not(.md-pv) { display: none; }
 /* social:S3 */
+.mc-phead .profile-head { margin: 0; }
+.mc-phead .mc-head { justify-content: center; margin: 12px 0 0; }
+@media (min-width: 601px) { .mc-phead .mc-head { justify-content: flex-start; } }
+.profile-about h2 { margin: 0 0 8px; font-size: 1rem; }
+.identity-copy { flex: 1 0 100%; }
+.dm-search .dm-suggest { inset: auto 0; border-radius: 12px; }
+.dm-t { display: block; }
+.dm-t .mc-dot { margin-right: 6px; }
+.dm-t.dm-unread { font-weight: 700; color: var(--ink); }
+.mc-row-s.dm-row-pres { display: flex; white-space: nowrap; }
+.dm-col { display: grid; gap: 1px; background: var(--rule); overflow: hidden; }
+.dm-col-2, .dm-col-3 { grid-template-columns: 1fr 1fr; }
+.dm-col-3 > :first-child { grid-row: span 2; }
+.dm-col img { width: 100%; height: 100%; object-fit: cover; margin: 0; }
+.dm-col-ph { display: grid; place-items: center; background: var(--cream-2); color: var(--muted-c); font-size: 0.75rem; font-weight: 600; }

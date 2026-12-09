@@ -150,8 +150,11 @@ import type { Boot } from './boot';
   let CATS: any;
   let MUTED_STORE: any;
   let NOTIF_CACHE: any;
+  let SOCIAL_LABEL: Record<string, string>;
+  let SOCIAL_ORDER: string[];
   let adminProfileEditor: (card: any, hash: any, prof: any) => any;
   let annotateMeta: (forPage?: any) => any;
+  let annotateProfileMeta: (hash: string, card: HTMLElement) => void;
   let armBoardForm: () => any;
   let attachAuthorPicker: (input: any, actionLabel?: any) => any;
   let attachDraft: (ta: any, ctx: string, titleInput?: any, overwrite?: boolean) => any;
@@ -170,9 +173,11 @@ import type { Boot } from './boot';
   let dmSearchBox: () => any;
   let dmSeenLabel: (epoch: any) => any;
   let dmUnreadCheck: (force?: boolean) => any;
+  let editProfile: (card: HTMLElement, p: Record<string, unknown>, done?: (p2: Record<string, unknown>) => void) => void;
   let ensureEmojiStyles: () => any;
   let ensureNacl: () => Promise<any>;
   let faithLabel: (code: any) => any;
+  let faithProfileView: (code: string, detail: unknown) => Promise<{ headline: string; subline: string; note: string }>;
   let getMuted: () => any;
   let identityAction: (label: any, onClick: any) => any;
   let indexSearchBox: () => any;
@@ -184,6 +189,7 @@ import type { Boot } from './boot';
   let keyNudge: () => any;
   let loadMyProfile: () => any;
   let loginWithKey: (key: any) => any;
+  let mcSocialIcon: (name: string) => SVGElement;
   let mdEditor: (textarea: any, titleInput?: any) => any;
   let mintIdentity: (faith: any) => any;
   let mountFaithPicker: (host: HTMLElement, init: { code?: string | null; detail?: unknown; allowClear?: boolean; legend?: string }, onChange: (sel: { code: string; detail: unknown }) => void) => void;
@@ -194,15 +200,16 @@ import type { Boot } from './boot';
   let postMenu: (opts: any) => any;
   let armHold: (node: any, open: (at: any) => void, opts?: any) => any;
   let openActs: (spec: any) => any;
+  let openImage: (src: string, filename: string) => void;
   let reactLoadMine: (target: any, ids: any[]) => any;
   let reactMine: (target: any, id: any) => string;
   let reactRegister: (target: any, id: any, host: any, seed: any, paint?: any) => any;
   let reactSend: (target: any, id: any, emoji: any) => any;
+  let profileFaith: (p: Record<string, unknown>) => [string, unknown];
   let profileHref: (hash: any) => any;
   let quoteInto: (c: any, excerpt: any, url: any) => any;
   let renderButtons: () => any;
   let renderIdentity: () => any;
-  let renderProfile: (card: any, p: any, editable: any) => any;
   let scriptureDecor: (a: any, url: any) => any;
   let searchSnippet: (snip: any) => any;
   let selectionInPost: (c: any) => any;
@@ -231,7 +238,10 @@ import type { Boot } from './boot';
   let viewSaved: (p: any) => any;
   let viewSearch: () => any;
   let viewTopic: (id: any) => any;
+  let wallComposer: (kind: string, extra: Record<string, unknown>, onDone: (row: unknown) => void) => HTMLElement;
+  let wallInfiniteList: (fetcher: (cursor: unknown) => Promise<unknown>, opts?: Record<string, unknown>) => { wrap: HTMLElement };
   let wallMediaNode: (mediaKey: any, post: any) => any;
+  let wallPostNode: (p: unknown, expand?: boolean) => HTMLElement;
   let watchToggle: (topicId: any) => any;
   if (mcDown) { try { mcDown(); } catch (e) { /* half-torn is still torn */ } mcDown = null; }
   var epoch = ++MC_EPOCH;
@@ -660,7 +670,7 @@ import type { Boot } from './boot';
     anonAllowed: false,
     altIps: { ipv4: '', ipv6: '' },
     dmView: null,   // set by viewDm: the open thread's live drop-in hook
-    profilePresence: null,   // set by renderProfile: the open profile's presence line
+    profilePresence: null,   // set by McProfile: the open profile's presence line
   };
 
 
@@ -1743,8 +1753,11 @@ import type { Boot } from './boot';
   CATS = B.CATS;
   MUTED_STORE = B.MUTED_STORE;
   NOTIF_CACHE = B.NOTIF_CACHE;
+  SOCIAL_LABEL = B.SOCIAL_LABEL;
+  SOCIAL_ORDER = B.SOCIAL_ORDER;
   adminProfileEditor = B.adminProfileEditor;
   annotateMeta = B.annotateMeta;
+  annotateProfileMeta = B.annotateProfileMeta;
   armBoardForm = B.armBoardForm;
   attachAuthorPicker = B.attachAuthorPicker;
   attachDraft = B.attachDraft;
@@ -1763,9 +1776,11 @@ import type { Boot } from './boot';
   dmSearchBox = B.dmSearchBox;
   dmSeenLabel = B.dmSeenLabel;
   dmUnreadCheck = B.dmUnreadCheck;
+  editProfile = B.editProfile;
   ensureEmojiStyles = B.ensureEmojiStyles;
   ensureNacl = B.ensureNacl;
   faithLabel = B.faithLabel;
+  faithProfileView = B.faithProfileView;
   getMuted = B.getMuted;
   identityAction = B.identityAction;
   indexSearchBox = B.indexSearchBox;
@@ -1777,6 +1792,7 @@ import type { Boot } from './boot';
   keyNudge = B.keyNudge;
   loadMyProfile = B.loadMyProfile;
   loginWithKey = B.loginWithKey;
+  mcSocialIcon = B.mcSocialIcon;
   mdEditor = B.mdEditor;
   mintIdentity = B.mintIdentity;
   mountFaithPicker = B.mountFaithPicker;
@@ -1787,15 +1803,16 @@ import type { Boot } from './boot';
   postMenu = B.postMenu;
   armHold = B.armHold;
   openActs = B.openActs;
+  openImage = B.openImage;
   reactLoadMine = B.reactLoadMine;
   reactMine = B.reactMine;
   reactRegister = B.reactRegister;
   reactSend = B.reactSend;
+  profileFaith = B.profileFaith;
   profileHref = B.profileHref;
   quoteInto = B.quoteInto;
   renderButtons = B.renderButtons;
   renderIdentity = B.renderIdentity;
-  renderProfile = B.renderProfile;
   scriptureDecor = B.scriptureDecor;
   searchSnippet = B.searchSnippet;
   selectionInPost = B.selectionInPost;
@@ -1824,7 +1841,10 @@ import type { Boot } from './boot';
   viewSaved = B.viewSaved;
   viewSearch = B.viewSearch;
   viewTopic = B.viewTopic;
+  wallComposer = B.wallComposer;
+  wallInfiniteList = B.wallInfiniteList;
   wallMediaNode = B.wallMediaNode;
+  wallPostNode = B.wallPostNode;
   watchToggle = B.watchToggle;
   for (const m of mods) m.bind();
   for (const m of mods) m.run();
@@ -1866,9 +1886,13 @@ import type { Boot } from './boot';
     /* member read views (Wave C-reads) */
     dmScore: dmScore,
     notifClear: function () { notifCacheSet(0); },
-    /* profile + inbox read views (Wave C-reads 2) */
-    el: el,
-    renderProfile: renderProfile, adminProfileEditor: adminProfileEditor,
+    /* profile + inbox read views (Wave C-reads 2 / Social UI S3) */
+    el: el, go: go, isMember: isMember,
+    editProfile: editProfile, annotateProfileMeta: annotateProfileMeta, adminProfileEditor: adminProfileEditor,
+    profileFaith: profileFaith, faithProfileView: faithProfileView, openImage: openImage,
+    socialCfg: socialCfg, socialRead: socialRead,
+    wallComposer: wallComposer, wallInfiniteList: wallInfiniteList, wallPostNode: wallPostNode,
+    SOCIAL_ORDER: SOCIAL_ORDER, SOCIAL_LABEL: SOCIAL_LABEL, mcSocialIcon: mcSocialIcon,
     dmSearchBox: dmSearchBox, dmLabel: dmLabel, dmSeenLabel: dmSeenLabel,
     dmCacheSet: dmCacheSet, dmUnreadCheck: dmUnreadCheck, markThreadRead: markThreadRead,
     mintIdentity: mintIdentity, loginWithKey: loginWithKey, mountFaithPicker: mountFaithPicker,

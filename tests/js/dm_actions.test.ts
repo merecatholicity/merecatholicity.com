@@ -111,14 +111,14 @@ test('a downward swipe over the page dismisses the keyboard; the thread names On
   for (const step of ["'just now'", "' min ago'", "'today at '", "'yesterday at '", "' at ' + time", "month: 'short', day: 'numeric', year: 'numeric'"]) {
     assert.ok(label.includes(step), 'the last-seen ladder has ' + step);
   }
-  const prof = src.slice(src.indexOf('function profilePresenceInto('), src.indexOf('function renderProfile('));
-  assert.ok(/hash === state\.myHash \|\| hash === MERECAT_BOT_HASH/.test(prof), 'not for yourself, not for the bot');
-  assert.ok(/API \+ '\/dm\/presence'/.test(prof) && /board\.sub\(\['presence:' \+ hash\]\)/.test(prof), 'one keyed read, then the live frames');
-  assert.ok(/seenAt = Number\(\(d\.seen && d\.seen\[hash\]\) \|\| 0\);/.test(prof) && /'Last seen ' \+ dmSeenLabel\(seenAt\) : 'Offline'/.test(prof),
+  const inbox = readFileSync(join(root, 'app', 'views', 'profile.ts'), 'utf8');
+  const prof = inbox.slice(inbox.indexOf('class McProfile'), inbox.indexOf("customElements.define('mc-profile'"));
+  assert.ok(/hash === kit\.state\.myHash \|\| hash === kit\.MERECAT_BOT_HASH/.test(prof), 'not for yourself, not for the bot');
+  assert.ok(/kit\.API \+ '\/dm\/presence'/.test(prof) && /board\.sub\(\['presence:' \+ hash\]\)/.test(prof), 'one keyed read, then the live frames');
+  assert.ok(/seenAt = Number\(\(d\.seen && d\.seen\[hash\]\) \|\| 0\);/.test(prof) && /'Last seen ' \+ kit\.dmSeenLabel\(this\.pres\.seenAt\) : 'Offline'/.test(prof),
     'the profile line reads Last seen … from the presence read, Offline without a stamp');
   assert.ok(/if \(state\.profilePresence\) state\.profilePresence\(m\.hash, !!m\.online\);/.test(src), 'the live frame reaches the open profile');
   /* The inbox rows carry the same line (the owner's ninth look). */
-  const inbox = readFileSync(join(root, 'app', 'views', 'profile.ts'), 'utf8');
   const cls = inbox.slice(inbox.indexOf('class McInbox'), inbox.indexOf("customElements.define('mc-inbox'"));
   assert.ok(/kit\.API \+ '\/dm\/presence'/.test(cls), 'the inbox reads presence for the page\'s members once the threads arrive');
   assert.ok(/kit\.state\.inboxPresence = /.test(cls), 'and takes the live frames');
@@ -126,8 +126,7 @@ test('a downward swipe over the page dismisses the keyboard; the thread names On
      a transition may stamp "just now" over the read's real last-seen. */
   assert.ok(/const wasOn = !!online\[h\];\s*if \(on\) online\[h\] = true; else \{ delete online\[h\]; if \(wasOn\) seen\[h\] = Math\.floor/.test(cls),
     'the inbox stamps "just now" only on an online → offline transition');
-  const profile = src.slice(src.indexOf('function profilePresenceInto('), src.indexOf('function renderProfile('));
-  assert.ok(/if \(wasOn === true && !on\) seenAt = Math\.floor/.test(profile), 'and the profile line');
+  assert.ok(/if \(wasOn === true && !on\) seenAt = Math\.floor/.test(prof), 'and the profile line');
   assert.ok(/\.slice\(0, 5\)\.map\(\(h: string\) => 'presence:' \+ h\)/.test(cls), 'watches the first five rows live (the socket\'s scope cap)');
   assert.ok(/dm-row-pres/.test(cls) && /kit\.dmSeenLabel\(/.test(cls), 'renders Online / Last seen … / Offline under the name');
   assert.ok(/dmSeenLabel: dmSeenLabel,/.test(src), 'the label rides the kit');

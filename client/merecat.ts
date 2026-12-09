@@ -168,28 +168,8 @@ export function installMerecat(B: Boot) {
 
   function viewMerecat() {
     document.title = 'Ask Merecat AI | Mere Catholicity';
-    var crumbP = crumb([['Community', 'community.html'], ['merecat']]);
-    /* Inside a conversation the trail grows a third step naming the thread —
-       Community › merecat › <the question that opened it> — and
-       "merecat" becomes the way back to the main page. The tail updates as
-       the truth arrives: a placeholder from the URL, the stored title when a
-       reopened thread loads, the question itself when a fresh thread mints. */
     function setCrumb(tail: any) {
-      crumbP.textContent = '';
       var short = tail ? (tail.length > 48 ? tail.slice(0, 48) + '…' : tail) : '';
-      var parts = [['Community', 'community.html']];
-      if (short) { parts.push(['merecat', 'merecat-ai.html']); parts.push([short]); }
-      else parts.push(['merecat']);
-      parts.forEach(function (part, i) {
-        if (i) crumbP.appendChild(document.createTextNode(' › '));
-        if (part[1]) {
-          var a = el('a', null, part[0]);
-          a.href = part[1];
-          crumbP.appendChild(a);
-        } else {
-          crumbP.appendChild(el('span', null, part[0]));
-        }
-      });
       document.title = (short ? short + ' | ' : '') + 'Ask Merecat AI | Mere Catholicity';
     }
     /* The page is open to everyone; asking needs a free identity, made in
