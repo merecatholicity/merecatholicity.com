@@ -31,31 +31,45 @@ export function installAdmin(B: Boot) {
   let wallMediaNode: (mediaKey: any, post: any) => any;
   let adminGate: (rerender: unknown) => any;
   let topicAdminCorner: (topic: unknown, curCat: unknown) => any;
+  let topicAdminItems: (topic: { id: unknown; title: unknown; sticky?: unknown; locked?: unknown; readonly?: unknown }, curCat: unknown) => HTMLElement[];
   let mountFaithPicker: (host: HTMLElement, init: { code?: string | null; detail?: unknown; allowClear?: boolean; legend?: string }, onChange: (sel: { code: string; detail: unknown }) => void) => void;
 
-  /* Platform usage & limits: the Cloudflare free-tier health bars. A
-     bundle-only Lit view (mc-usage in app/views/admin.ts) — admin pages
-     require the app anyway, so there is no classic body to fall back to. */
+  /* The admin kit handed to the Lit admin screens (Admin UI S0, 2026-12-08):
+     built here in the lazy admin chunk so docs/comments.js grows 0 bytes. */
+  function adminKit() {
+    return Object.assign({}, window.mcKit, {
+      attachAuthorPicker: attachAuthorPicker,
+      annotateProfileMeta: annotateProfileMeta,
+      wallMediaNode: wallMediaNode,
+      dmTtlChoices: dmTtlChoices,
+      fmtBytes: fmtBytes,
+      catByKey: catByKey,
+      topicAdminItems: topicAdminItems,
+      go: go,
+      stampFresh: stampFresh,
+    });
+  }
+
+  function adminScreen(id: string, legacy?: () => unknown) {
+    return window.mcViews!.admin(section, adminKit(), id, legacy);
+  }
+
+  /* Platform usage & limits: the Cloudflare free-tier health bars. */
   function viewUsage() {
-    /* The Lit view is THE screen (2026-09-16): the bundle always stands — docs/nav.js
-       injects it on every page and this boot waits for it — so the classic body that
-       once stood in for it is gone; only the door remains. */
-    return window.mcViews!.usage(section, window.mcKit);
+    return adminScreen('usage');
   }
 
-  /* The admin hub: one door from the board that gathers the three admin pages,
-     so a member of staff picks a task rather than hunting scattered links. */
+  /* The Administration hub: renders live screens + transition legacy doors from the registry. */
   function viewAdminHome() {
-    /* The Lit view is THE screen (2026-09-16): the bundle always stands — docs/nav.js
-       injects it on every page and this boot waits for it — so the classic body that
-       once stood in for it is gone; only the door remains. */
-    return window.mcViews!.adminHome(section, window.mcKit);
+    return adminScreen('hub');
   }
 
-  /* Add or remove admins. Owners (set in the worker config) show as permanent;
-     everyone else carries a (remove). Adding is by the same @-mention picker as
-     the rest of the site: type a name, pick a member, add. */
+  /* Add or remove admins. */
   function viewAdmins() {
+    return adminScreen('admins', legacyAdmins);
+  }
+
+  function legacyAdmins() {
     document.title = 'Add / Remove Admins | Community';
     crumb([['Community', 'community.html'], ['Administrative options', 'admin.html'], ['Add / Remove Admins']]);
     if (adminGate(viewAdmins)) return;
@@ -144,6 +158,10 @@ export function installAdmin(B: Boot) {
   }
 
   function viewAudit() {
+    return adminScreen('audit', legacyAudit);
+  }
+
+  function legacyAudit() {
     document.title = 'Activity audit | Community';
     crumb([['Community', 'community.html'], ['Administrative options', 'admin.html'], ['Activity audit']]);
     if (adminGate(viewAudit)) return;
@@ -410,6 +428,10 @@ export function installAdmin(B: Boot) {
   /* The admin IP-ban list: add or remove IPv4/IPv6 entries by hand, beside the
      one-click bans from the fingerprint dropdown. */
   function viewIpBans() {
+    return adminScreen('ipbans', legacyIpBans);
+  }
+
+  function legacyIpBans() {
     document.title = 'IP ban list | Community';
     crumb([['Community', 'community.html'], ['Administrative options', 'admin.html'], ['IP ban list']]);
     if (adminGate(viewIpBans)) return;
@@ -478,6 +500,10 @@ export function installAdmin(B: Boot) {
      a member (@name), remove with one click. The same reversible action lives in
      each post's fingerprint drawer; this gathers every mute in one place. */
   function viewShadowbans() {
+    return adminScreen('shadowbans', legacyShadowbans);
+  }
+
+  function legacyShadowbans() {
     document.title = 'Shadow bans | Community';
     crumb([['Community', 'community.html'], ['Administrative options', 'admin.html'], ['Shadow bans']]);
     if (adminGate(viewShadowbans)) return;
@@ -575,6 +601,17 @@ export function installAdmin(B: Boot) {
   }
 
   function viewPlatformSettings() {
+    var s = new URLSearchParams(location.search).get('settings') || '';
+    if (s === 'features') return adminScreen('features', legacyPlatformSettings);
+    if (s === 'comments') return adminScreen('comments', legacyPlatformSettings);
+    if (s === 'media') return adminScreen('media', legacyPlatformSettings);
+    if (s === 'calls') return adminScreen('calls', legacyPlatformSettings);
+    if (s === 'health') return adminScreen('health', legacyPlatformSettings);
+    if (s === 'alerts') return adminScreen('alerts', legacyPlatformSettings);
+    return legacyPlatformSettings();
+  }
+
+  function legacyPlatformSettings() {
     document.title = 'Platform settings | Community';
     crumb([['Community', 'community.html'], ['Administrative options', 'admin.html'], ['Platform settings']]);
     if (adminGate(viewPlatformSettings)) return;
@@ -1145,6 +1182,10 @@ export function installAdmin(B: Boot) {
      ?page= — and a Discord channel webhook, and that feed alone posts there).
      Admin-only, server-enforced. */
   function viewDiscordHooks() {
+    return adminScreen('discord', legacyDiscordHooks);
+  }
+
+  function legacyDiscordHooks() {
     document.title = 'Discord webhooks | Community';
     crumb([['Community', 'community.html'], ['Administrative options', 'admin.html'], ['Discord webhooks']]);
     if (adminGate(viewDiscordHooks)) return;
@@ -1384,6 +1425,7 @@ export function installAdmin(B: Boot) {
     wallMediaNode = B.wallMediaNode;
     adminGate = B.adminGate;
     topicAdminCorner = B.topicAdminCorner;
+    topicAdminItems = B.topicAdminItems;
     mountFaithPicker = B.mountFaithPicker;
   }
   function run() {
