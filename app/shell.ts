@@ -64,10 +64,7 @@ import './views/board.js';
    is app/lazyviews.ts, with the hold that lets a late mount land only for the
    route that asked for it (2026-11-04). */
 const LAZY_VIEWS: Record<string, () => Promise<unknown>> = {
-  adminHome: () => import('./views/admin.ts'),
-  merecatThreads: () => import('./views/admin.ts'),
-  merecatThread: () => import('./views/admin.ts'),
-  usage: () => import('./views/admin.ts'),
+  admin: () => import('./views/admin.ts'),
   topic: () => import('./views/topic.ts'),
   search: () => import('./views/topic.ts'),
   users: () => import('./views/member.ts'),

@@ -47,20 +47,14 @@ export function installMerecat(B: Boot) {
      short (what to teach it next). The terms disclose this review. The admin
      observes; there is no composer, no way to ask or reply, nothing to change. */
   function viewMerecatThreads() {
-    /* The Lit view is THE screen (2026-09-16): the bundle always stands — docs/nav.js
-       injects it on every page and this boot waits for it — so the classic body that
-       once stood in for it is gone; only the door remains. */
-    return window.mcViews!.merecatThreads(section, window.mcKit);
+    return window.mcViews!.admin(section, window.mcKit, 'merecat-threads');
   }
 
   /* One conversation, observed. Read-only: the questions as the member wrote
      them, the answers as the librarian gave them (its markdown neutralised the
      same as everywhere), sources shown. No composer, no forward, no controls. */
-  function viewMerecatThread(id: any) {
-    /* The Lit view is THE screen (2026-09-16): the bundle always stands — docs/nav.js
-       injects it on every page and this boot waits for it — so the classic body that
-       once stood in for it is gone; only the door remains. */
-    return window.mcViews!.merecatThread(section, window.mcKit, id);
+  function viewMerecatThread(id: number) {
+    return window.mcViews!.admin(section, window.mcKit, 'merecat-thread', undefined, id);
   }
 
   /* ---- merecat, the librarian ----------------------------------------
@@ -1667,6 +1661,10 @@ export function installMerecat(B: Boot) {
   }
 
   function viewMerecatAdmin() {
+    return window.mcViews!.admin(section, window.mcKit, 'merecat-settings', legacyMerecatAdmin);
+  }
+
+  function legacyMerecatAdmin() {
     document.title = 'merecat administration | Community';
     crumb([['Community', 'community.html'], ['Administrative options', 'admin.html'], ['merecat']]);
     if (adminGate(viewMerecatAdmin)) return;

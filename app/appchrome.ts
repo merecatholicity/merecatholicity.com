@@ -1085,7 +1085,7 @@ class McSettings extends LitElement {
       ` : ''}
 
       ${isAdmin() ? html`<h3 class="mc-set-sec">Administration</h3>
-      ${link('admin.html', 'Administrative options', 'Moderation, platform settings, audit')}` : ''}
+      ${link('admin.html', 'Administration', 'Moderation, people, platform, operations, merecat')}` : ''}
 
       <h3 class="mc-set-sec">Troubleshooting</h3>
       ${this._switch('Debug overlay',

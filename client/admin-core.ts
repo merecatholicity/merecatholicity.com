@@ -314,15 +314,12 @@ export function installAdminCore(B: Boot) {
     return a;
   }
 
-  /* The full admin corner for one topic: a Move dropdown plus sticky, lock, and
-     delete. Shared by the category listing and the moderation console, so a topic
-     is governed the same way wherever it shows. `curCat` is the topic's own
-     category key, greyed in the Move list. Every act reloads the view on success. */
-  function topicAdminCorner(topic: any, curCat: any) {
-    var admin = el('span', 'board-admin-links board-admin-corner');
+  /* The governance controls for one topic (Move select + sticky/lock/read-only/delete),
+     shared by topicAdminCorner (board) and the Lit moderation queue (adminKit). */
+  function topicAdminItems(topic: { id: unknown; title: unknown; sticky?: unknown; locked?: unknown; readonly?: unknown }, curCat: unknown) {
     var moveSel = el('select', 'board-move');
     var movePh = el('option', null, 'Move'); movePh.value = ''; moveSel.appendChild(movePh);
-    CATS.forEach(function (c: any) {
+    CATS.forEach(function (c: string[]) {
       var o = el('option', null, c[1]); o.value = c[0];
       if (c[0] === curCat) o.disabled = true;
       moveSel.appendChild(o);
@@ -332,7 +329,7 @@ export function installAdminCore(B: Boot) {
       var target = moveSel.value;
       if (!target) return;
       var name = catByKey(target)![1];
-      appConfirm('Move "' + topic.title + '" to ' + name + '? The original poster will be notified by DM.', { okLabel: 'Move' }, function (ok: any) {
+      appConfirm('Move "' + topic.title + '" to ' + name + '? The original poster will be notified by DM.', { okLabel: 'Move' }, function (ok: boolean) {
         if (!ok) { resetMove(); return; }
         fetch(API + '/move', {
           method: 'POST',
@@ -344,18 +341,28 @@ export function installAdminCore(B: Boot) {
       });
     });
     moveSel.setAttribute('aria-label', 'Move to category');
-    /* The whole governance kit folds into one row-level ⋯ (the readability
-       standard) — the Move select and every mod link keep their classes and
-       handlers, they just live in the menu now. mcSelectSheet wraps the select
-       AFTER it is parented inside the menu. */
-    admin.appendChild(postMenu({ items: [
+    return [
       moveSel,
       modLinkEl(topic.id, topic.sticky ? 'unsticky' : 'sticky', topic.sticky ? '(unsticky)' : '(sticky)'),
       modLinkEl(topic.id, topic.locked ? 'unlock' : 'lock', topic.locked ? '(unlock)' : '(lock)'),
       modLinkEl(topic.id, topic.readonly ? 'unreadonly' : 'readonly', topic.readonly ? '(un-read-only)' : '(read-only)'),
       modLinkEl(topic.id, 'delete', '(delete)'),
-    ] }));
-    if (window.mcSelectSheet) window.mcSelectSheet(moveSel);
+    ];
+  }
+
+  /* The full admin corner for one topic: a Move dropdown plus sticky, lock, and
+     delete. Shared by the category listing and the moderation console, so a topic
+     is governed the same way wherever it shows. `curCat` is the topic's own
+     category key, greyed in the Move list. Every act reloads the view on success. */
+  function topicAdminCorner(topic: { id: unknown; title: unknown; sticky?: unknown; locked?: unknown; readonly?: unknown }, curCat: unknown) {
+    var admin = el('span', 'board-admin-links board-admin-corner');
+    var items = topicAdminItems(topic, curCat);
+    /* The whole governance kit folds into one row-level ⋯ (the readability
+       standard) — the Move select and every mod link keep their classes and
+       handlers, they just live in the menu now. mcSelectSheet wraps the select
+       AFTER it is parented inside the menu. */
+    admin.appendChild(postMenu({ items: items }));
+    if (window.mcSelectSheet) window.mcSelectSheet(items[0]);
     return admin;
   }
 
@@ -389,5 +396,5 @@ export function installAdminCore(B: Boot) {
     state = B.state;
   }
   function run() { /* nothing of this module ran at the boot's top level */ }
-  return { bind, run, exports: { adminGate, adminProfileEditor, annotateMeta, buildFingerprint, isAdmin, topicAdminCorner } };
+  return { bind, run, exports: { adminGate, adminProfileEditor, annotateMeta, buildFingerprint, isAdmin, topicAdminCorner, topicAdminItems } };
 }
