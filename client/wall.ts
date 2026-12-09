@@ -706,7 +706,7 @@ trace('submit: feed post');
     card.appendChild(row); card.appendChild(form);
     function expand(pick?: boolean) { card.classList.add('wall-open'); form.mcOpen(pick); }
     form.mcExpand = function () { card.classList.add('wall-open'); };
-    form.mcCollapse = function () { card.classList.remove('wall-open'); };
+    form.mcCollapse = function () { card.classList.remove('wall-open'); var ed = form.querySelector('.md-fold'); if (ed) ed.classList.remove('md-open'); if (ta.mcAa) ta.mcAa.setAttribute('aria-expanded', 'false'); };
     pill.addEventListener('click', function () { expand(); });
     clip.addEventListener('click', function () { expand(true); });
     mediaCfg().then(function (cfg) { if (!cfg.enabled || !cfg.sections.wall.kinds.length) clip.style.display = 'none'; });

@@ -990,7 +990,7 @@ export function installComposer(B: Boot) {
       wrap.classList.add('md-fold');
       var aa = el('button', 'md-aa', 'Aa'); aa.type = 'button';
       aa.title = 'Formatting'; aa.setAttribute('aria-label', 'Formatting'); aa.setAttribute('aria-expanded', 'false');
-      aa.addEventListener('click', function () { aa.setAttribute('aria-expanded', String(wrap.classList.toggle('md-open'))); });
+      aa.addEventListener('click', function () { if (textarea.mcPreview && textarea.mcPreview.active) textarea.mcPreview.off(); aa.setAttribute('aria-expanded', String(wrap.classList.toggle('md-open'))); });
       textarea.mcAa = aa;
     }
     /* Preview rides the composer: the whole editor swaps for the post as it
