@@ -83,6 +83,7 @@ class McProfile extends LitElement {
     forumErr: { attribute: false },
     forumLoading: { attribute: false },
     shareMsg: { attribute: false },
+    badAv: { attribute: false },
   };
   declare kit: NonNullable<Window['mcKit']>;
   declare hash: string;
@@ -97,6 +98,7 @@ class McProfile extends LitElement {
   declare forumErr: boolean;
   declare forumLoading: boolean;
   declare shareMsg: string;
+  declare badAv: string;
   declare _painted: string;
   declare _wallMounted: string;
   declare _faithKey: string;
@@ -120,6 +122,7 @@ class McProfile extends LitElement {
     this.forumErr = false;
     this.forumLoading = false;
     this.shareMsg = '';
+    this.badAv = '';
     this._painted = '';
     this._wallMounted = '';
     this._faithKey = '';
@@ -166,6 +169,7 @@ class McProfile extends LitElement {
         if (!res.ok) throw new Error(res.error || 'failed');
         if (this.editing) return;
         this.profile = res.profile || null;
+        if (this.editable() && kit.syncMyProfile && res.profile) kit.syncMyProfile(res.profile);
       })
       .catch(() => { if (!this.profile) this.err = 'load'; });
     this._startPresence(this.hash);
@@ -484,23 +488,24 @@ class McProfile extends LitElement {
 
     const socialOrder: string[] = kit.SOCIAL_ORDER || [];
     const hasLinks = !!(p.links && typeof p.links === 'object' && socialOrder.some((plat) => p.links && typeof p.links[plat] === 'string' && p.links[plat]));
-    const hasAbout = !!(p.bio || faithNote || p.signature || hasLinks);
+    const hasAbout = !!(p.bio || p.signature || hasLinks);
 
     const canMessage = !editable && !!kit.isMember() && p.hash !== kit.state.myHash && p.hash !== kit.MERECAT_BOT_HASH;
 
     return html`
       <div class="mc-card mc-phead">
         <div class="profile-head">
-          ${avatarSrc
+          ${avatarSrc && this.badAv !== avatarSrc
             ? html`<div class="profile-avatar mc-av profile-avatar-zoom" role="button" tabindex="0" title="View picture" aria-label="View the profile picture full size"
                 @click=${zoom}
-                @keydown=${(e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zoom(); } }}><img src=${avatarSrc} alt="" width="96" height="96"></div>`
+                @keydown=${(e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zoom(); } }}><img src=${avatarSrc} alt="" width="96" height="96" @error=${() => { this.badAv = avatarSrc; }}></div>`
             : html`<div class="profile-avatar mc-av mc-av-ph" aria-hidden="true">${initial}</div>`}
           <div class="profile-names">
             <div class="profile-name">${name}${p.admin ? html` <span class="mc-tag">Admin</span>` : nothing}</div>
             ${subLine ? html`<div class="profile-assigned">${subLine}</div>` : nothing}
-            ${faithHeadline ? html`<div class="profile-faith">${faithHeadline}</div>` : nothing}
-            ${faithSubline ? html`<div class="profile-faith">${faithSubline}</div>` : nothing}
+            ${faithHeadline ? html`<div class="profile-faith">${faithHeadline}${!faithSubline && faithNote ? html` · <span class="profile-faith-note">${faithNote}</span>` : nothing}</div>` : nothing}
+            ${faithSubline ? html`<div class="profile-faith">${faithSubline}${faithNote ? html` · <span class="profile-faith-note">${faithNote}</span>` : nothing}</div>` : nothing}
+            ${!faithHeadline && !faithSubline && faithNote ? html`<div class="profile-faith"><span class="profile-faith-note">${faithNote}</span></div>` : nothing}
             ${rank ? html`<div class="profile-faith profile-rank">${rank}</div>` : nothing}
             ${this.pres ? html`<div class="profile-presence profile-assigned dm-row-pres"><span class=${'dm-row-dot' + (this.pres.on ? ' on' : '')}></span>${this.pres.on ? 'Online' : (this.pres.seenAt ? 'Last seen ' + kit.dmSeenLabel(this.pres.seenAt) : 'Offline')}</div>` : nothing}
           </div>
@@ -518,7 +523,6 @@ class McProfile extends LitElement {
       ${(hasAbout || !editable) ? html`<div class="mc-card profile-about">
         <h2 class="mc-row-t">About</h2>
         ${p.bio ? html`<p class="profile-bio">${p.bio}</p>` : (!hasAbout && !editable ? html`<p class="profile-bio profile-empty">No bio yet</p>` : nothing)}
-        ${faithNote ? html`<p class="profile-faith profile-empty profile-faith-note">${faithNote}</p>` : nothing}
         ${p.signature ? html`<div class="comment-sig">${p.signature}</div>` : nothing}
         ${hasLinks ? html`<div class="profile-socials"></div>` : nothing}
       </div>` : nothing}

@@ -16,6 +16,7 @@ export function installWall(B: Boot) {
   let authorNode: (hash: any, nick: any, withSub: any, faith?: any, posts?: any) => any;
   let blockedOut: (d: any) => any;
   let bookmarkToggle: (kind: any, ref: any, on: any) => any;
+  let bootSig: AbortSignal;
   let cachedJson: (url: any, init: any, ttl: any) => Promise<any>;
   let canEditPost: (authorHash: any) => boolean;
   let clampBody: (bodyEl: any, lines: any) => any;
@@ -52,6 +53,7 @@ export function installWall(B: Boot) {
   let profileHref: (hash: any) => any;
   let section: any;
   let skeleton: (kind?: string) => any;
+  let stampFresh: () => void;
   let state: any;
   let trace: (why: string) => any;
   let utilBtnLabel: (btn: any, icon: string, word: string) => any;
@@ -148,10 +150,16 @@ export function installWall(B: Boot) {
   /* A feed avatar: the member's picture, or the initial of their name on a quiet
      disc when none is set (a post, a comment and the composer card all start with one). */
   function wallAv(head: HTMLElement, hash: string, avatar: string, nick: string) {
-    var pic = !!(hash && avatar), av = el(pic ? 'img' : 'span', pic ? 'mc-av' : 'mc-av mc-av-ph',
-      pic ? null : (String(nick || (hash && displayName(hash)) || '?').match(/[\p{L}\p{N}]/u) || ['?'])[0].toUpperCase());
-    if (pic) { av.src = API + '/avatar?hash=' + hash + '&v=' + encodeURIComponent(avatar); av.alt = ''; av.width = 40; av.height = 40; }
-    else av.setAttribute('aria-hidden', 'true');
+    var pic = !!(hash && avatar),
+      init = (String(nick || (hash && displayName(hash)) || '?').match(/[\p{L}\p{N}]/u) || ['?'])[0].toUpperCase(),
+      av = el(pic ? 'img' : 'span', pic ? 'mc-av' : 'mc-av mc-av-ph', pic ? null : init);
+    if (pic) {
+      av.src = API + '/avatar?hash=' + hash + '&v=' + encodeURIComponent(avatar); av.alt = ''; av.width = 40; av.height = 40;
+      av.addEventListener('error', function () {
+        var ph = el('span', 'mc-av mc-av-ph', init); ph.setAttribute('aria-hidden', 'true');
+        av.replaceWith(ph);
+      });
+    } else av.setAttribute('aria-hidden', 'true');
     if (!hash) { head.appendChild(av); return; }
     var link = el('a', 'comment-avatar-link'); link.href = profileHref(hash);
     link.appendChild(av); head.appendChild(link);
@@ -390,7 +398,7 @@ export function installWall(B: Boot) {
         fetch(API + '/wall/delete', { method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ key: state.key, id: id, kind: kind }) })
           .then(function (r) { return r.json(); })
-          .then(function (d) { if (d && d.ok && node && node.parentNode) node.parentNode.removeChild(node); })
+          .then(function (d) { if (d && d.ok) { stampFresh(); if (node && node.parentNode) node.parentNode.removeChild(node); } })
           .catch(function () {});
       });
     });
@@ -430,6 +438,7 @@ export function installWall(B: Boot) {
           save.disabled = false;
           if (blockedOut(d)) return;
           if (!d || !d.ok) { status.textContent = (d && d.error) || 'Could not save.'; return; }
+          stampFresh();
           item.body = body;
           bodyEl.textContent = '';
           fillBody(bodyEl, body);
@@ -663,6 +672,7 @@ trace('submit: feed post');
               send.disabled = false;
               if (blockedOut(d)) return;
               if (!d || !d.ok) { status.textContent = (d && d.error) || 'Could not post.'; return; }
+              stampFresh();
               ta.value = ''; if (ta.mcDraftDone) ta.mcDraftDone(); clearAttach();
               if (ta.mcPreview) ta.mcPreview.off();
               if (d.status === 'pending') { status.textContent = 'Held for review. It will appear once approved.'; return; }
@@ -670,6 +680,7 @@ trace('submit: feed post');
               if (form.mcCollapse) form.mcCollapse();   // posted: the feed's card folds back up
               /* Build a local row to render immediately (author = me). */
               var row = { id: d.id, author_hash: state.myHash, nick: myNick(), avatar: myAvatar(), faith: getFaith(),
+                author_admin: !!isAdmin(),
                 body: body, created_at: Math.floor(Date.now() / 1000), media_key: mediaKey || null, comments: 0,
                 likes: 0, liked: false, posts: myPostCount() };
               if (onDone) onDone(row);
@@ -704,6 +715,12 @@ trace('submit: feed post');
     var clip = utilBtnLabel(el('button', 'mc-btn mc-btn-i'), 'clip', 'Attach'); clip.type = 'button';
     row.appendChild(pill); row.appendChild(clip);
     card.appendChild(row); card.appendChild(form);
+    document.addEventListener('mc-my-profile', function () {
+      if (!row.isConnected) return;
+      var cur = row.firstElementChild, tmp = el('div');
+      wallAv(tmp, state.myHash, myAvatar(), myNick());
+      if (cur && tmp.firstElementChild) cur.replaceWith(tmp.firstElementChild);
+    }, { signal: bootSig });
     function expand(pick?: boolean) { card.classList.add('wall-open'); form.mcOpen(pick); }
     form.mcExpand = function () { card.classList.add('wall-open'); };
     form.mcCollapse = function () { card.classList.remove('wall-open'); var ed = form.querySelector('.md-fold'); if (ed) ed.classList.remove('md-open'); if (ta.mcAa) ta.mcAa.setAttribute('aria-expanded', 'false'); };
@@ -834,6 +851,7 @@ trace('submit: feed post');
     authorNode = B.authorNode;
     blockedOut = B.blockedOut;
     bookmarkToggle = B.bookmarkToggle;
+    bootSig = B.bootSig;
     cachedJson = B.cachedJson;
     canEditPost = B.canEditPost;
     clampBody = B.clampBody;
@@ -870,6 +888,7 @@ trace('submit: feed post');
     profileHref = B.profileHref;
     section = B.section;
     skeleton = B.skeleton;
+    stampFresh = B.stampFresh;
     state = B.state;
     trace = B.trace;
     utilBtnLabel = B.utilBtnLabel;
@@ -880,5 +899,5 @@ trace('submit: feed post');
      module is bound: listeners, deferred initializers. */
   function run() {
   }
-  return { bind, run, exports: { SOCIAL_LABEL, SOCIAL_ORDER, closePop, mcIcon, mcSocialIcon, mediaFilename, showShareMenu, socialCfg, socialRead, viewFeed, wallActions, wallAvatarInto, wallCommentsSection, wallComposer, wallInfiniteList, wallMediaNode, wallPostNode } };
+  return { bind, run, exports: { SOCIAL_LABEL, SOCIAL_ORDER, closePop, mcIcon, mcSocialIcon, mediaFilename, showShareMenu, socialCfg, socialRead, viewFeed, wallActions, wallAv, wallAvatarInto, wallCommentsSection, wallComposer, wallInfiniteList, wallMediaNode, wallPostNode, wallWho } };
 }

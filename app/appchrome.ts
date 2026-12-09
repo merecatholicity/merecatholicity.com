@@ -888,7 +888,7 @@ class McSettings extends LitElement {
     if (!ok) return;
     /* Exact keys, and prefixes for the families. Everything else survives. */
     const CLEARABLE = ['mc-dm-unread', 'mc-notif-unread', 'mc-admin', 'mc-social', 'mc-merecat',
-      'mc-my-id', 'mc-flash', 'mc-posted-at', 'mc-merecat-prefill'];
+      'mc-my-id', 'mc-my-prof', 'mc-flash', 'mc-posted-at', 'mc-merecat-prefill'];
     const CLEARABLE_PREFIX = ['mc-altip-fail:', 'mc-store:'];
     try {
       const doomed: string[] = [];
@@ -926,7 +926,7 @@ class McSettings extends LitElement {
         /* The cached pages belong to the identity, not the device: the next
            person to use this browser must inherit none of them. */
         try { if (window.mcStore && window.mcStore.forget) window.mcStore.forget(); } catch (e) { /* ignore */ }
-        ['mc-comment-key', 'mc-dm-unread', 'mc-notif-unread', 'mc-admin', 'mc-muted', 'mc-my-id',
+        ['mc-comment-key', 'mc-dm-unread', 'mc-notif-unread', 'mc-admin', 'mc-muted', 'mc-my-id', 'mc-my-prof',
           'mc-dm-verified', 'mc-faith-v2', 'mc-faith-d2', 'mc-key-nudged', 'mc-key-boots']
           .forEach((k) => localStorage.removeItem(k));
       } catch (e) { /* blocked */ }
@@ -1027,10 +1027,17 @@ class McSettings extends LitElement {
     const link = (href: string, label: string, note?: any) => html`<a class="mc-set-row" href=${href}>
       <span>${label}${note ? html`<small>${note}</small>` : ''}</span><span class="mc-set-go">›</span></a>`;
     const blockedRows = this.blocked == null ? null : this.blocked.map((b) => ({ hash: b.hash, name: b.nick || b.assigned || (b.hash || '').slice(0, 8) }));
+    let profNote = 'Edit your name, faith, avatar';
+    try {
+      const id = localStorage.getItem('mc-my-id') || '', p = JSON.parse(localStorage.getItem('mc-my-prof') || 'null');
+      const asg = id && window.mcCore ? window.mcCore.displayName(id) : '', nick = p && p.h === id ? String(p.nick || '') : '';
+      if (nick && asg) profNote = `${nick} · ${asg}`;
+      else if (asg) profNote = `${asg} · Set a nickname, faith, avatar`;
+    } catch {}
     return html`<div class="mc-settings">
       <h3 class="mc-set-sec">Account</h3>
       ${k ? html`
-        ${link('profile.html', 'My profile', 'Edit your name, faith, avatar')}
+        ${link('profile.html', 'My profile', profNote)}
         ${link('community.html?saved=1', 'Saved posts', socialOn() ? 'Topics and feed posts you saved' : 'Topics you saved')}
         <button class="mc-set-row mc-set-btn" @click=${() => { this.keyShown = !this.keyShown; }}>
           <span>Show my key<small>Your one login secret — save it somewhere safe</small></span><span class="mc-set-go">${this.keyShown ? '▾' : '›'}</span></button>
@@ -1426,19 +1433,28 @@ function mcSelectSheet(sel: any) {
    Desktop / ?app=0 never see it (no mcSheet, isMobile() false). */
 function mcOnboard(onDone?: any, opts?: any) {
   if (!window.mcSheet) return;   // the sheet is a centered modal on desktop, a bottom sheet on phones
-  const wrap = document.createElement('div');
-  wrap.className = 'mc-onboard';
+  const mk = <K extends keyof HTMLElementTagNameMap>(t: K, c?: string, tx?: string) => {
+    const n = document.createElement(t); if (c) n.className = c; if (tx) n.textContent = tx;
+    if (t === 'button') (n as unknown as HTMLButtonElement).type = 'button';
+    return n;
+  };
+  const wrap = mk('div', 'mc-onboard');
   const done = function () { window.mcSheet!.close(); if (onDone) { try { onDone(); } catch (e) { /* caller */ } } location.reload(); };
 
-  const intro = document.createElement('p');
-  intro.className = 'mc-onboard-intro';
-  intro.textContent = 'Join with no email or password — pick where you stand:';
-  wrap.appendChild(intro);
+  wrap.appendChild(mk('p', 'mc-onboard-intro', 'Join with no email or password — pick where you stand:'));
+
+  const nickLab = mk('label', 'profile-label', 'Nickname (optional)');
+  const nickIn = mk('input', 'key-input');
+  nickIn.type = 'text';
+  nickIn.maxLength = window.mcCore ? window.mcCore.profileLimits.nick : 40;
+  nickIn.placeholder = 'Shown first; assigned hash name stays secondary';
+  try { nickIn.value = sessionStorage.getItem('mc-onboard-nick') || ''; } catch (e) {}
+  wrap.appendChild(nickLab);
+  wrap.appendChild(nickIn);
 
   let chosenFaith = '';
   let chosenDetail: unknown = null;
-  const faiths = document.createElement('div');
-  faiths.className = 'faith-radios mc-onboard-faiths';
+  const faiths = mk('div', 'faith-radios mc-onboard-faiths');
   if (window.mcKit && window.mcKit.mountFaithPicker) {
     window.mcKit.mountFaithPicker(faiths, {}, function (sel: { code: string; detail: unknown }) {
       chosenFaith = sel.code;
@@ -1446,14 +1462,10 @@ function mcOnboard(onDone?: any, opts?: any) {
       refresh();
     });
   } else {
-    const leg = document.createElement('div');
-    leg.className = 'faith-legend';
-    leg.textContent = 'I hold to:';
-    faiths.appendChild(leg);
+    faiths.appendChild(mk('div', 'faith-legend', 'I hold to:'));
     (window.mcCore ? window.mcCore.faiths : []).forEach((f) => {
-      const lab = document.createElement('label');
-      lab.className = 'faith-option';
-      const rad = document.createElement('input');
+      const lab = mk('label', 'faith-option');
+      const rad = mk('input');
       rad.type = 'radio';
       rad.name = 'mc-onboard-faith';
       rad.value = f.code;
@@ -1467,71 +1479,70 @@ function mcOnboard(onDone?: any, opts?: any) {
   }
   wrap.appendChild(faiths);
 
-  const agreeRow = document.createElement('label');
-  agreeRow.className = 'agree-row mc-onboard-agree';
-  const agree = document.createElement('input'); agree.type = 'checkbox';
+  const agreeRow = mk('label', 'agree-row mc-onboard-agree');
+  const agree = mk('input'); agree.type = 'checkbox';
   agree.addEventListener('change', refresh);
-  const agreeTxt = document.createElement('span');
+  const agreeTxt = mk('span');
   agreeTxt.appendChild(document.createTextNode('I agree to the '));
-  const termsLink = document.createElement('a'); termsLink.href = 'terms.html'; termsLink.target = '_blank'; termsLink.textContent = 'terms';
+  const termsLink = mk('a', '', 'terms'); termsLink.href = 'terms.html'; termsLink.target = '_blank';
   agreeTxt.appendChild(termsLink); agreeTxt.appendChild(document.createTextNode('.'));
   agreeRow.appendChild(agree); agreeRow.appendChild(agreeTxt);
   wrap.appendChild(agreeRow);
 
   /* This place is for adults only (terms + privacy): confirming 18+ is
      required to mint an identity, like the terms agreement. */
-  const ageRow = document.createElement('label');
-  ageRow.className = 'agree-row mc-onboard-agree';
-  const age = document.createElement('input'); age.type = 'checkbox';
+  const ageRow = mk('label', 'agree-row mc-onboard-agree');
+  const age = mk('input'); age.type = 'checkbox';
   age.addEventListener('change', refresh);
-  const ageTxt = document.createElement('span');
-  ageTxt.appendChild(document.createTextNode('I am at least 18 years old.'));
-  ageRow.appendChild(age); ageRow.appendChild(ageTxt);
+  ageRow.appendChild(age); ageRow.appendChild(mk('span', '', 'I am at least 18 years old.'));
   wrap.appendChild(ageRow);
 
-  const createBtn = document.createElement('button');
-  createBtn.type = 'button'; createBtn.className = 'btn btn-send mc-onboard-create';
-  createBtn.textContent = 'Create my identity'; createBtn.disabled = true;
+  const createBtn = mk('button', 'btn btn-send mc-onboard-create', 'Create my identity');
+  createBtn.disabled = true;
   wrap.appendChild(createBtn);
 
-  const note = document.createElement('p'); note.className = 'mc-onboard-note'; wrap.appendChild(note);
+  const note = mk('p', 'mc-onboard-note'); wrap.appendChild(note);
 
-  const haveKey = document.createElement('button');
-  haveKey.type = 'button'; haveKey.className = 'mc-onboard-havekey'; haveKey.textContent = 'I already have a key';
+  const haveKey = mk('button', 'mc-onboard-havekey', 'I already have a key');
   wrap.appendChild(haveKey);
-  const pasteWrap = document.createElement('div'); pasteWrap.className = 'mc-onboard-paste'; pasteWrap.hidden = true;
-  const pasteIn = document.createElement('input'); pasteIn.type = 'text'; pasteIn.className = 'key-input mc-onboard-keyin'; pasteIn.placeholder = 'Paste your key';
-  const pasteBtn = document.createElement('button'); pasteBtn.type = 'button'; pasteBtn.className = 'btn btn-send'; pasteBtn.textContent = 'Log in';
+  const pasteWrap = mk('div', 'mc-onboard-paste'); pasteWrap.hidden = true;
+  const pasteIn = mk('input', 'key-input mc-onboard-keyin'); pasteIn.type = 'text'; pasteIn.placeholder = 'Paste your key';
+  const pasteBtn = mk('button', 'btn btn-send', 'Log in');
   pasteWrap.appendChild(pasteIn); pasteWrap.appendChild(pasteBtn);
   wrap.appendChild(pasteWrap);
 
-  function refresh() { createBtn.disabled = !(chosenFaith && agree.checked && age.checked); }
+  const librarianErr = 'That name belongs to the librarian — pick another.';
+  function refresh() {
+    const badNick = /merecat/i.test(nickIn.value.replace(/\s+/g, ''));
+    if (badNick) note.textContent = librarianErr;
+    else if (note.textContent === librarianErr) note.textContent = '';
+    createBtn.disabled = !(chosenFaith && agree.checked && age.checked && !badNick);
+  }
+  nickIn.addEventListener('input', refresh);
   haveKey.addEventListener('click', function () { pasteWrap.hidden = !pasteWrap.hidden; if (!pasteWrap.hidden) pasteIn.focus(); });
 
-  function revealKey(key: string) {
+  function revealKey(key: string, nickError?: string) {
     wrap.textContent = '';
-    const h = document.createElement('p'); h.className = 'mc-onboard-intro';
-    h.textContent = 'You’re in. Save your key now. It is the only way back to this identity, and there is no recovery if it is lost.';
-    wrap.appendChild(h);
-    const keyRow = document.createElement('div'); keyRow.className = 'mc-set-key';
-    const keyIn = document.createElement('input'); keyIn.className = 'mc-set-keyin'; keyIn.readOnly = true; keyIn.value = key || '';
+    wrap.appendChild(mk('p', 'mc-onboard-intro', 'You’re in. Save your key now. It is the only way back to this identity, and there is no recovery if it is lost.'));
+    if (nickError) wrap.appendChild(mk('p', 'mc-onboard-note', 'Nickname not saved (' + nickError + ') — set one in Profile.'));
+    const keyRow = mk('div', 'mc-set-key');
+    const keyIn = mk('input', 'mc-set-keyin'); keyIn.readOnly = true; keyIn.value = key || '';
     keyIn.addEventListener('focus', function () { keyIn.select(); });
-    const copyBtn = document.createElement('button'); copyBtn.type = 'button'; copyBtn.className = 'btn btn-send mc-set-copy'; copyBtn.textContent = 'Copy';
+    const copyBtn = mk('button', 'btn btn-send mc-set-copy', 'Copy');
     keyRow.appendChild(keyIn); keyRow.appendChild(copyBtn);
     wrap.appendChild(keyRow);
     /* The save gate: Continue stays disabled until the reader has actually
        copied or downloaded the key (or sworn to the checkbox). Tapping
        Continue past an unsaved key was the whole account-loss cliff. */
-    const dlRow = document.createElement('div'); dlRow.className = 'mc-onboard-paste';
-    const dlBtn = document.createElement('button'); dlBtn.type = 'button'; dlBtn.className = 'btn'; dlBtn.textContent = 'Download key file';
+    const dlRow = mk('div', 'mc-onboard-paste');
+    const dlBtn = mk('button', 'btn', 'Download key file');
     dlRow.appendChild(dlBtn);
     wrap.appendChild(dlRow);
-    const savedRow = document.createElement('label'); savedRow.className = 'agree-row mc-onboard-agree';
-    const savedCk = document.createElement('input'); savedCk.type = 'checkbox';
-    const savedTxt = document.createElement('span'); savedTxt.textContent = 'I have saved my key somewhere safe.';
-    savedRow.appendChild(savedCk); savedRow.appendChild(savedTxt);
+    const savedRow = mk('label', 'agree-row mc-onboard-agree');
+    const savedCk = mk('input'); savedCk.type = 'checkbox';
+    savedRow.appendChild(savedCk); savedRow.appendChild(mk('span', '', 'I have saved my key somewhere safe.'));
     wrap.appendChild(savedRow);
-    const cont = document.createElement('button'); cont.type = 'button'; cont.className = 'btn btn-send mc-onboard-create'; cont.textContent = 'Continue';
+    const cont = mk('button', 'btn btn-send mc-onboard-create', 'Continue');
     cont.disabled = true;
     let saved = false;
     const markSaved = function () { saved = true; cont.disabled = false; };
@@ -1552,13 +1563,17 @@ function mcOnboard(onDone?: any, opts?: any) {
         if (chosenFaith) localStorage.setItem('mc-faith-v2', chosenFaith);
         if (chosenDetail) localStorage.setItem('mc-faith-d2', JSON.stringify(chosenDetail));
         else localStorage.removeItem('mc-faith-d2');
+        if (nickIn.value.trim()) sessionStorage.setItem('mc-onboard-nick', nickIn.value.trim());
+        else sessionStorage.removeItem('mc-onboard-nick');
       } catch (e) { /* storage unavailable */ }
       location.href = 'profile.html';
       return;
     }
+    try { sessionStorage.removeItem('mc-onboard-nick'); } catch (e) {}
     createBtn.disabled = true; note.textContent = 'Creating…';
-    kit.mintIdentity(chosenFaith, chosenDetail).then(function (res: any) { revealKey(res && res.key); })
-      .catch(function () { note.textContent = 'Could not create. Try again.'; createBtn.disabled = false; });
+    kit.mintIdentity(chosenFaith, chosenDetail, nickIn.value).then(function (res: { key?: string; nickError?: string } | null) {
+      revealKey(res?.key || '', res?.nickError);
+    }).catch(function () { note.textContent = 'Could not create. Try again.'; createBtn.disabled = false; });
   });
   pasteBtn.addEventListener('click', function () {
     const kit = window.mcKit;

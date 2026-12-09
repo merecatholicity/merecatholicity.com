@@ -50,9 +50,18 @@ function commentNode(kit: any, c: any, pending?: boolean, quoteCtx?: any, reveal
   const head = el('div', 'comment-head');
   /* Every post wears a round avatar — photo when set, initial placeholder
      when not — linked to the profile for keyed authors. */
+  const avInit = (c.nick || (c.author_hash ? kit.displayName(c.author_hash) : 'A'))[0].toUpperCase();
   let av: HTMLElement = c.avatar && c.author_hash
-    ? Object.assign(el('img', 'mc-av'), { src: `${kit.API}/avatar?hash=${c.author_hash}&v=${encodeURIComponent(c.avatar)}`, alt: '' })
-    : el('span', 'mc-av mc-av-ph', (c.nick || (c.author_hash ? kit.displayName(c.author_hash) : 'A'))[0].toUpperCase());
+    ? (() => {
+        const img = Object.assign(el('img', 'mc-av'), { src: `${kit.API}/avatar?hash=${c.author_hash}&v=${encodeURIComponent(c.avatar)}`, alt: '' });
+        img.addEventListener('error', () => {
+          const ph = el('span', 'mc-av mc-av-ph', avInit);
+          ph.setAttribute('aria-hidden', 'true');
+          img.replaceWith(ph);
+        });
+        return img;
+      })()
+    : el('span', 'mc-av mc-av-ph', avInit);
   if (c.author_hash) {
     const avLink = Object.assign(el('a', 'comment-avatar-link'), { href: kit.profileHref(c.author_hash), tabIndex: -1 });
     avLink.append(av);
