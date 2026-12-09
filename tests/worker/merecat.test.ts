@@ -175,8 +175,11 @@ test('the guard rides the wire, closes the box, and is set from the admin page',
   assert.ok(/if \(!isMember\(\)\) return;/.test(v), 'only a member\'s box: the identity gate owns it until then');
   assert.ok(/if \(u\.quota\) applyGuard\(u\.quota\);/.test(client) && /if \(d\.quota\) applyGuard\(\{ on: true, resting: true \}\);/.test(client),
     'every used object and every refusal feed the guard');
-  const dials = client.slice(client.indexOf('function renderMerecatDials('), client.indexOf('function viewMerecatAdmin('));
-  assert.ok(/saveCfg\(\{ quota_guard_on: gCb\.checked \? 1 : 0 \}/.test(dials) && /saveCfg\(\{ quota_guard_pct: n \}/.test(dials), 'the admin page saves both dials');
-  assert.ok(/core\.merecatQuotaGuardPctFrom\(gPct\.value\)/.test(dials), 'the line is clamped by the kernel before it is saved');
-  assert.ok(/if \(!g\.configured\) gStatus = /.test(dials) && /else if \(g\.unread\) gStatus = /.test(dials), 'no meter, and an unread meter, are both said out loud');
+  const adm = readFileSync(join(root, 'app', 'views', 'admin_merecat.ts'), 'utf8');
+  assert.ok(/key:\s*'quota_guard_on'[\s\S]*?write:\s*\(v\)\s*=>\s*\(v\s*\?\s*1\s*:\s*0\)/.test(adm)
+    && /key:\s*'quota_guard_pct'[\s\S]*?write:\s*\(v\)\s*=>\s*clampGuardPct\(v\)/.test(adm)
+    && /adminWrite\(this\.kit,\s*'\/config',\s*\{\s*config:\s*dirtySet\s*\},\s*'merecat'\)/.test(adm),
+    'the admin page saves both budget guard dials through /config');
+  assert.ok(/core\.merecatQuotaGuardPctFrom\(v\)/.test(adm), 'the line is clamped by the kernel before it is saved');
+  assert.ok(/if \(!g\.configured\)/.test(adm) && /if \(g\.unread\)/.test(adm), 'no meter, and an unread meter, are both said out loud');
 });

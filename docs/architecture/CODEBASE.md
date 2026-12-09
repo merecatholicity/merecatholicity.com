@@ -114,9 +114,9 @@ duplicated, and the shape they moved toward.
 | `client/dm-crypto.ts` | 244 | The nacl loader, base64url, the identity's X25519 pair, the pair's box (E1) and envelope v2's sealed content key (E3), safety numbers, the E2E badge. |
 | `client/dm-styles.ts` | 238 | The DM stylesheet, injected once (it wins over main.css by design). |
 | `client/surface.ts` | 621 | The SHARED press-and-hold surface (2026-09-12): the overlay (`openActs`), the gestures (`armHold`), the public reactions' ledger and its pills (`reactPillInto`, which a DM group paints with its own pick), the wire to `/react`. The DM, every board post and every feed post/comment open this one. |
-| `client/merecat.ts` | 1,826 | The librarian's chat client. |
+| `client/merecat.ts` | 1,585 | The librarian's member chat client and merecat admin doors onto `window.mcViews.admin`. |
 | `client/board.ts` | 1,052 | The forum views, the comment renderer, quoting/editing, the board form, the journal, search, the post menu. |
-| `client/admin.ts` | 1,526 | The acting consoles. |
+| `client/admin.ts` | 215 | Admin doors only (`adminKit()`, `adminScreen(id)` → `window.mcViews.admin`, `?settings=1` hub redirect) and the contextual profile editor `openAdminProfileForm` (Admin UI S-D, 2026-12-08). |
 | `client/composer.ts` | 1,607 | The markdown editor, emoji, Scripture, drafts, the media gate + compression + voice, mentions, the stash. |
 | `client/profile.ts` | 1,154 | Identity, faith, mute/block, prefs, the profile editor (`editProfile`), avatars, notifications (the profile read card moved to `app/views/profile.ts` in Social UI S3). |
 | `client/wall.ts` | 844 | Feed + walls. |
@@ -147,7 +147,11 @@ duplicated, and the shape they moved toward.
 | `app/push.ts` | 166 | Keeps a member's push subscription on the worker's current VAPID key, once per app open (shell) and from Settings; a move a browser will not make without a gesture finishes on the next tap. |
 | `app/artwarm.ts` | 142 | The nineteen art pages' background paintings, walked into the browser's cache once the page in hand has loaded and the main thread is idle (2026-09-18) — the six tabs first, one at a time, at `fetchPriority: 'low'`, and only the -m or -d half this viewport will use. The lazy load in `styles/main.css` is untouched and still does the showing; the art switched off, Save-Data or a 2g link downloads nothing. `tests/js/art_warm.test.ts` sweeps the stylesheet both ways so the two lists cannot drift. |
 | `comments-worker/src/{pure,webpush}.js` | 268 / 138 | Extracted pure helpers (tested) / VAPID push crypto. |
-| `app/views/{admin,library,member,post,profile}.ts` | 180–788 ea. | One Lit view per feature (`util.ts` 67; `profile.ts` owns the profile read card and Messenger inbox). |
+| `app/views/{library,member,post,profile}.ts` | 180–788 ea. | One Lit view per feature (`util.ts` 67; `profile.ts` owns the profile read card and Messenger inbox). |
+| `app/views/admin_registry.ts` | 262 | Pure admin screen registry (`CATEGORIES`, `SCREENS`, `KINDS`, `hubGroupsFor`) — zero imports, Node-testable (`docs/architecture/ADMIN_UI.md`). |
+| `app/views/admin_kit.ts` | 1,566 | Closed 12-primitive `adm-*` kit, `SettingsCard` controller with `sessionStorage` drafts, `adminRead`/`adminWrite`, `ADMIN_CSS`, and `mountAdmin()` dispatcher (zero `any`). |
+| `app/views/admin.ts` | 585 | Lazy admin chunk entry (`window.mcViews.admin = mountAdmin`): Administration hub, Usage, merecat questions & Conversation N; statically imports the five screen modules below. |
+| `app/views/admin_{people,moderation,settings,ops,merecat}.ts` | 635–1,278 ea. | All 11 migrated `mc-adm-*` Lit screens (`people` 635 · `moderation` 865 · `settings` 1,278 · `ops` 935 · `merecat` 789) bundled in the lazy admin chunk. |
 | `app/{store,ptr,api}.ts` | 218 / 194 / 101 | Request cache + persisted SWR / pull-to-refresh / typed API client. |
 | `app/wirecheck.ts` | 49 | The shell's `fetch` wrapper (2026-09-17): an `/api/` answer whose listed field (`Domain.Wire`) is neither a list nor null makes `json()` reject, so a view says "could not be loaded", never "nothing here". |
 | `app/transport.ts` | 118 | The read transport, out of the classic boot (P1, 2026-09-18): `fetchRetry` (the bounded network retry with its per-attempt timeout), the fresh-bypass pair `freshOpts`/`stampFresh`, `freshParam`, and the two store-backed reads `cachedJson`/`peekJson`. The Lit views and `app/api.ts` import it; the classic client reaches it at `window.mcTransport` — never by import, because `client/` is a separate esbuild graph and a value import would bundle a SECOND `app/store.ts` (`tests/js/transport.test.ts` sweeps for both that and a captured `fetch`). |
@@ -335,7 +339,7 @@ app/
   store.ts       request cache               shell.ts   SPA shell
   richtext.ts    THE body renderer           live.ts    WebSocket lifecycle
   appchrome/     sidebar · deskbar · home · settings · footer (split from appchrome.ts)
-  views/         board · topic · post · member · profile · admin · library
+  views/         board · topic · post · member · profile · library · admin + admin_{registry,kit,people,moderation,settings,ops,merecat}
 client/                              the classic client (Wave F, shipped 2026-09-11)
   comments.ts    the boot: page state · core helpers · router · start() · the kit
   boot.ts        the Boot bag type
@@ -345,7 +349,7 @@ client/                              the classic client (Wave F, shipped 2026-09
                  profile fingerprint and editor) — eager; the board, wall and profile bind it (P2-5, 2026-09-16)
   LAZY (own chunks under docs/chunks/, fetched by import() the first time a route needs them, installed by
   B.ensure(name); nothing eager binds their exports — tests/js/client_modules holds the seam):
-  admin.ts (the admin views) · merecat.ts (the librarian's screens) · dm-thread.ts (the chat screen)
+  admin.ts (admin doors + openAdminProfileForm) · merecat.ts (librarian chat + admin doors) · dm-thread.ts (the chat screen)
                  install<Feature>(B) factories: bind() · run() · exports
 comments-worker/src/
   index.ts       the composition root: imports · handleConfig/handleLive · the ROUTES table · route() · fetch/scheduled

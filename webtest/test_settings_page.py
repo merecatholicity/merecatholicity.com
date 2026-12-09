@@ -1,19 +1,17 @@
 #!/usr/bin/env python3
-"""The per-section platform-settings page (?settings=1, media wave 2026-08-02).
+"""The platform settings screens (?settings=features, ?settings=media, and ?settings=1 redirect).
 
-Pure-DOM assertions as the owner (admin): the panel headings in order (the
-social kill switch first, then the media sections), that switch's own master
-checkbox, the DM AI-scan checkbox rendered disabled AND unchecked beside the
-honest E2E note, three per-section storage-budget rows with live usage, the
-three per-section purge danger boxes, and the Save button. No save round-trip,
-no purge click — read-only against prod. NOTE it never TOGGLES the social
-switch: that is global state real readers are living in.
+Pure-DOM assertions as the owner (admin), updated for the unified Lit Admin UI
+(2026-12-08, docs/architecture/ADMIN_UI.md):
+  - ?settings=1 redirects to the Administration hub (admin.html)
+  - ?settings=features renders the live social kill switch matching /api/comments/config
+  - ?settings=media renders the three per-section media cards, the honest E2E DM
+    AI-screening fact row, three storage-budget rows, the Danger zone last with
+    all three purge buttons, and per-card Save bars.
+No save round-trip, no purge click — read-only against prod.
 
-GATED on the test identity being an admin: the page is for the admins, so when
-`webtest/.testkeys` holds only a read-only probe the suite SKIPS (exit 0) and says
-so, rather than crashing on a panel that never renders. (It used to gate on a
-numeric comments.js?v= threshold — a `?v=` key is a content hash, not a counter,
-so that gate skipped or ran at random; 2026-09-11.)
+GATED on the test identity being an admin: when `webtest/.testkeys` holds only a
+read-only probe the suite SKIPS (exit 0).
 Run: python3 webtest/test_settings_page.py
 """
 import json
@@ -23,16 +21,11 @@ import urllib.request
 import flows
 from flows import Flow
 
-H3S = ['Social (Feed & member walls)', 'Comments on our own writings', 'Media platform (global)',
-       'Feed & member walls', 'Community forum', 'Inbox (direct messages)',
-       'Voice calls', 'The Mere Catholicity Journal']
-SOCIAL_LABEL = 'The Feed and member walls are on'
-PURGES = ['Purge all feed & wall media now', 'Purge all forum attachments now',
-          'Purge all DM attachments now']
+PURGES = ['Purge feed media', 'Purge forum media', 'Purge DM media']
 
 
 def config_social_enabled():
-    """What the server says right now — the page must agree with it."""
+    """What the server says right now — the Features switch must agree with it."""
     req = urllib.request.Request(flows.BASE + '/api/comments/config',
                                  headers={'User-Agent': 'curl/8.14.1'})
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -49,53 +42,56 @@ def main():
             print('SKIP  test_settings_page — the .testkeys identity is not an admin, and the page is '
                   'for the admins; run it from a box whose owner key is one')
             sys.exit(0)
+
+        # 1. ?settings=1 redirects to the Administration hub
         f.goto('community.html?settings=1')
-        f.wait("document.querySelectorAll('.admin-settings h3').length >= 8", timeout=25)
-        r = json.loads(f.js1("""
-          var w = document.querySelector('.admin-settings');
-          var h3s = [].map.call(w.querySelectorAll('h3'), function(h){ return h.textContent; });
-          /* The DM scan box: the ONE disabled checkbox on the page, unchecked,
-             with the honest E2E note in the desc right after its row. */
-          var dis = [].filter.call(w.querySelectorAll('input[type=checkbox]'),
-                                   function(c){ return c.disabled; });
-          var note = false;
-          if (dis.length === 1) {
-            var p = dis[0].parentElement && dis[0].parentElement.nextElementSibling;
-            note = !!(p && (p.textContent||'').indexOf('end-to-end encrypted') !== -1);
-          }
-          var budgets = [].filter.call(w.querySelectorAll('.admin-set-row'), function(row){
-            return (row.textContent||'').indexOf('Storage budget (GB)') === 0
-                && (row.textContent||'').indexOf('used') !== -1;
+        f.wait("!!document.querySelector('mc-adm-hub .adm-item-link')", timeout=20)
+        redir = json.loads(f.js1("return JSON.stringify({ path: location.pathname, search: location.search, hub: !!document.querySelector('mc-adm-hub') });"))
+        checks.append(('?settings=1 redirects to admin.html hub',
+                       redir['hub'] and redir['path'].endswith('/admin.html') and redir['search'] == ''))
+
+        # 2. Features screen: live social kill switch agrees with /api/comments/config
+        f.goto('admin.html?settings=features')
+        f.wait("!!document.querySelector('mc-adm-features #adm-features-social-social_enabled')", timeout=25)
+        feat = json.loads(f.js1("""
+          var sw = document.querySelector('mc-adm-features #adm-features-social-social_enabled');
+          var titles = Array.from(document.querySelectorAll('mc-adm-features .adm-card-title')).map(function(h){ return h.textContent.trim(); });
+          return JSON.stringify({
+            titles: titles,
+            soc: !!sw,
+            socOn: !!(sw && sw.checked),
+            socEnabled: !!(sw && !sw.disabled),
+            savebars: document.querySelectorAll('mc-adm-features .adm-savebar').length
+          });"""))
+        checks.append(('features card order: ' + ' / '.join(feat['titles']),
+                       feat['titles'] == ['Social community', 'Journal page', 'Verification']))
+        checks.append(('the social kill switch has its own live, operable switch',
+                       feat['soc'] and feat['socEnabled']))
+        checks.append(('the switch matches /config social.enabled (%s)' % feat['socOn'],
+                       feat['socOn'] == config_social_enabled()))
+
+        # 3. Media and storage screen: DM E2E fact row, 3 storage budgets, Danger zone last with 3 purges
+        f.goto('admin.html?settings=media')
+        f.wait("document.querySelectorAll('mc-adm-media .adm-card').length >= 6", timeout=25)
+        med = json.loads(f.js1("""
+          var root = document.querySelector('mc-adm-media');
+          var cards = Array.from(root.querySelectorAll('.adm-card'));
+          var lastIsDanger = cards.length > 0 && cards[cards.length - 1].getAttribute('data-kind') === 'danger';
+          var e2eFact = Array.from(root.querySelectorAll('.adm-row[data-control="fact"]')).some(function(row){
+            return (row.textContent || '').indexOf('end-to-end encrypted') !== -1;
+          });
+          var budgets = Array.from(root.querySelectorAll('.adm-row-label')).filter(function(el){
+            return el.textContent.trim() === 'Storage budget';
           }).length;
-          var dangers = [].map.call(w.querySelectorAll('.admin-danger-title'),
-                                    function(t){ return t.textContent; });
-          var save = [].some.call(w.querySelectorAll('button'),
-                                  function(b){ return b.textContent === 'Save settings'; });
-          /* The social kill switch: its own row, enabled (not the DM scan box),
-             and reflecting the LIVE state rather than a hardcoded tick. */
-          var soc = [].filter.call(w.querySelectorAll('.admin-set-row'), function(row){
-            return (row.textContent||'').indexOf('%s') !== -1; })[0];
-          var socCb = soc && soc.querySelector('input[type=checkbox]');
-          return JSON.stringify({h3s: h3s, disN: dis.length,
-            disUnchecked: dis.length === 1 ? !dis[0].checked : false,
-            note: note, budgets: budgets, dangers: dangers, save: save,
-            soc: !!socCb, socOn: !!(socCb && socCb.checked),
-            socEnabled: !!(socCb && !socCb.disabled)});""" % SOCIAL_LABEL))
-        checks.append(('panel h3 order: ' + ' / '.join(r['h3s']), r['h3s'] == H3S))
-        checks.append(('exactly one disabled checkbox (the DM AI-scan box), unchecked',
-                       r['disN'] == 1 and r['disUnchecked']))
-        checks.append(('the honest E2E note follows it', r['note']))
-        checks.append(('three per-section storage-budget rows with usage (%d)' % r['budgets'],
-                       r['budgets'] == 3))
-        checks.append(('all three purge danger boxes present',
-                       all(p in r['dangers'] for p in PURGES)))
-        checks.append(('Save settings button present', r['save']))
-        checks.append(('the social kill switch has its own live, operable checkbox',
-                       r['soc'] and r['socEnabled']))
-        # Its STATE is whatever the owner has set — assert only that the page
-        # agrees with the server, never that it is on.
-        checks.append(('the switch matches /config social.enabled (%s)' % r['socOn'],
-                       r['socOn'] == config_social_enabled()))
+          var dangers = Array.from(root.querySelectorAll('.adm-danger-title')).map(function(t){ return t.textContent.trim(); });
+          var savebars = root.querySelectorAll('.adm-savebar').length;
+          return JSON.stringify({ lastIsDanger: lastIsDanger, e2eFact: e2eFact, budgets: budgets, dangers: dangers, savebars: savebars });"""))
+        checks.append(('the honest E2E DM screening fact row is present', med['e2eFact']))
+        checks.append(('three per-section storage-budget rows (%d)' % med['budgets'], med['budgets'] == 3))
+        checks.append(('Danger zone is last with all three purge actions',
+                       med['lastIsDanger'] and all(p in med['dangers'] for p in PURGES)))
+        checks.append(('per-card Save bars present (%d)' % med['savebars'], med['savebars'] >= 5))
+
         checks.append(('console clean', f.assert_console_clean('settings-page')))
         fails = list(f.failures)
     for x in fails:

@@ -205,68 +205,9 @@ export const SCREENS: ReadonlyArray<AdminScreenSpec> = [
   },
 ];
 
-/* Legacy doors shown on the hub during the incremental migration (D2).
-   Each door disappears once EVERY screen id in `replacedBy` has its custom
-   element registered. Platform settings stays until both Platform (S-B) and
-   Operations (S-C) land. Deleted in Slice D. */
-export const LEGACY_DOORS: ReadonlyArray<LegacyDoorSpec> = [
-  {
-    id: 'legacy-audit',
-    cat: 'Moderation',
-    title: 'Activity audit',
-    purpose: 'Reported posts, the review queue, and recent activity across the site',
-    href: 'admin.html?audit=1',
-    replacedBy: ['audit'],
-  },
-  {
-    id: 'legacy-admins',
-    cat: 'People',
-    title: 'Add / Remove Admins',
-    purpose: 'Grant admin powers to a member or take them back',
-    href: 'admin.html?admins=1',
-    replacedBy: ['admins'],
-  },
-  {
-    id: 'legacy-shadowbans',
-    cat: 'People',
-    title: 'Shadow bans',
-    purpose: 'Quietly hide a member’s public posts without telling them',
-    href: 'admin.html?shadowbans=1',
-    replacedBy: ['shadowbans'],
-  },
-  {
-    id: 'legacy-ipbans',
-    cat: 'People',
-    title: 'IP ban list',
-    purpose: 'Block signed-in access from specific IP addresses',
-    href: 'admin.html?ipbans=1',
-    replacedBy: ['ipbans'],
-  },
-  {
-    id: 'legacy-settings',
-    cat: 'Platform',
-    title: 'Platform settings',
-    purpose: 'Site switches, comments sections, media limits, calls, alerts, and health',
-    href: 'admin.html?settings=1',
-    replacedBy: ['features', 'comments', 'media', 'calls', 'health', 'alerts'],
-  },
-  {
-    id: 'legacy-discord',
-    cat: 'Operations',
-    title: 'Discord webhooks',
-    purpose: 'Global post announcements and per-feed Discord channel subscriptions',
-    href: 'admin.html?discord=1',
-    replacedBy: ['discord'],
-  },
-  {
-    id: 'legacy-merecat-settings',
-    cat: 'merecat',
-    title: 'merecat administration',
-    purpose: 'Daily caps, reasoning levels, budget guard, and standing instructions',
-    href: 'admin.html?merecatadmin=1',
-    replacedBy: ['merecat-settings'],
-  },
-];
+/* Legacy doors retired in Slice S-D (all 15 screens are live on adm-*
+   primitives). Kept as an empty export for hubGroupsFor() & test symmetry. */
+export const LEGACY_DOORS: ReadonlyArray<LegacyDoorSpec> = [];
 
 export function findScreen(id: string): AdminScreenSpec | AdminHubSpec | null {
   if (id === 'hub') return HUB_SCREEN;

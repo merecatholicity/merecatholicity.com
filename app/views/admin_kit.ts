@@ -242,6 +242,7 @@ export const ADMIN_CSS = [
     '.adm-danger-item{flex-direction:column;align-items:stretch}' +
     '.adm-danger-acts{align-items:flex-start}' +
     '.adm-add{flex-direction:column;align-items:stretch}' +
+    '.adm-add-field,.adm-danger-main{flex:0 0 auto}' +
   '}',
 ].join('\n');
 
@@ -1544,18 +1545,17 @@ export function pager(total: number, per: number, active: number, hrefFor: (n: n
   return pagerTpl(total, per, active, hrefFor, 'adm-pager');
 }
 
-/* ---- Dispatcher (D2 + D6) ---- */
+/* ---- Dispatcher (D2 + D6, legacy fallback retired in S-D) ---- */
 
 export function mountAdmin(
   section: Element,
   kit: AdminKit,
   id: string,
-  legacy?: () => unknown,
   extra?: unknown,
 ): unknown {
   const screen = findScreen(id);
   if (!screen || typeof customElements === 'undefined' || !customElements.get(screen.tag)) {
-    return legacy ? legacy() : undefined;
+    return undefined;
   }
   ensureAdminCss();
   const node = document.createElement(screen.tag) as AdminScreenElement;

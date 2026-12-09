@@ -47,7 +47,7 @@ const read = (rel: string): string => readFileSync(join(root, rel), 'utf8');
 const stripComments = (s: string): string =>
   s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/[^\n]*/g, '$1');
 
-/* Classic files still awaiting copy migration in S-A (admin-core, board) and S-D (legacy bodies). */
+/* Classic files swept by Test 4 copy rules; PAREN_LEGACY retired empty in S-D. */
 const CLASSIC_COPY_FILES = [
   'client/admin-core.ts',
   'client/board.ts',
@@ -55,7 +55,7 @@ const CLASSIC_COPY_FILES = [
   'client/merecat.ts',
 ] as const;
 
-export const PAREN_LEGACY: ReadonlyArray<string> = [...CLASSIC_COPY_FILES];
+export const PAREN_LEGACY: ReadonlyArray<string> = [];
 
 const PROPER_NOUNS = new Set(['merecat', 'Discord', 'Cloudflare', 'Turnstile', 'IP', 'DM']);
 const CAPS_ALLOW = new Set([
@@ -170,6 +170,17 @@ test('2. doors <-> registry <-> router parity', () => {
     assert.match(router, new RegExp(`case '${tag}':\\s*return lazyView\\('(?:admin|merecat)',\\s*'${fn}'`),
       `router tag ${tag} reaches ${fn}`);
   }
+  /* D11: ?users=1 is a member view, not admin — routed directly without loading client/admin.ts. */
+  assert.match(router, /case 'Users':\s*return isMember\(\)\s*\?\s*window\.mcViews!\.users\(section,\s*window\.mcKit\)/,
+    'Users route mounts window.mcViews.users directly without loading admin chunk (D11)');
+  assert.doesNotMatch(adminClient, /\bviewUsers\b/, 'client/admin.ts no longer owns viewUsers (D11)');
+  /* D2: ?settings=1 and unknown ?settings= values redirect to the hub. */
+  assert.match(adminClient, /return go\('admin\.html',\s*true\)/,
+    'viewPlatformSettings redirects ?settings=1 / unknown values to admin.html (D2)');
+  /* S-D: no legacy fallback parameter or legacy* bodies remain in client/admin.ts or admin_kit.ts. */
+  assert.doesNotMatch(adminClient, /\bfunction legacy[A-Z]/, 'client/admin.ts has no legacy* view bodies');
+  assert.doesNotMatch(merecatClient, /\bfunction (?:legacyMerecatAdmin|renderMerecatDials)\b/,
+    'client/merecat.ts has no legacy admin bodies');
 
   const shell = stripComments(read('app/shell.ts'));
   assert.match(shell, /admin:\s*\(\)\s*=>\s*import\('\.\/views\/admin\.ts'\)/, 'shell registers single admin lazy key');
@@ -233,7 +244,17 @@ test('4. copy rules in admin view/kit/registry files', () => {
 
   const hits: string[] = [];
   for (const rel of files) {
-    const code = stripComments(read(rel));
+    let code = stripComments(read(rel));
+    if (rel === 'client/board.ts') {
+      /* viewJoin holds the non-admin merecat onboarding card with the brand 🐈 mark;
+         sweep the rest of client/board.ts (including renderTrustLine) in full. */
+      code = code.replace(/function viewJoin\b[\s\S]*?(?=function segNav\b)/, '');
+    }
+    if (rel === 'client/merecat.ts') {
+      /* viewMerecat is the member chat UI (holds the brand 🐈 mark and member chat copy);
+         sweep all admin doors and helpers outside viewMerecat in full. */
+      code = code.replace(/function viewMerecat\b[\s\S]*?(?=function viewMerecatAdmin\b)/, '');
+    }
     let m: RegExpExecArray | null;
     while ((m = strRe.exec(code)) !== null) {
       const inner = m[0].slice(1, -1);
@@ -424,49 +445,24 @@ test('6. CSS invariants and card() commit cue ("Applies at once" iff action card
   }
 });
 
-/* 7. Hub customElements.get filter & LEGACY_DOORS validity (D2 + D12) */
-test('7. hub filters by customElements.get and LEGACY_DOORS replacedBy ids all exist in SCREENS', () => {
-  const screenIds = new Set(SCREENS.map((s) => s.id));
-  const cats = new Set<string>(CATEGORIES);
-  const legacyHrefs = new Set<string>();
-  for (const d of LEGACY_DOORS) {
-    assert.ok(cats.has(d.cat), `legacy door ${d.id}: valid cat`);
-    assert.ok(d.replacedBy.length > 0, `legacy door ${d.id}: non-empty replacedBy`);
-    assert.equal(legacyHrefs.has(d.href), false, `legacy door ${d.id}: unique href`);
-    legacyHrefs.add(d.href);
-    for (const rid of d.replacedBy) {
-      assert.ok(screenIds.has(rid), `legacy door ${d.id}: replacedBy "${rid}" exists in SCREENS`);
-    }
-  }
+/* 7. Hub customElements.get filter & retired LEGACY_DOORS (D2 + D12 + S-D) */
+test('7. hub filters by customElements.get and LEGACY_DOORS is retired empty', () => {
+  assert.equal(LEGACY_DOORS.length, 0, 'all legacy doors retired in Slice S-D');
+  assert.equal(PAREN_LEGACY.length, 0, 'PAREN_LEGACY retired empty in Slice S-D');
 
   const adminSrc = stripComments(read('app/views/admin.ts'));
   assert.match(adminSrc, /customElements\.get\(/, 'admin.ts filters hub entries via customElements.get');
 
-  /* S0 state: only usage, merecat-threads, merecat-thread defined */
-  const s0Defined = new Set(['mc-adm-usage', 'mc-adm-merecat-threads', 'mc-adm-merecat-thread']);
-  const s0Groups = hubGroupsFor((tag) => s0Defined.has(tag));
-  const s0Ids = s0Groups.flatMap((g) => g.entries.map((e) => e.id));
-  assert.ok(s0Ids.includes('usage'), 'S0 hub shows new Usage screen');
-  assert.ok(s0Ids.includes('merecat-threads'), 'S0 hub shows new merecat questions screen');
-  assert.equal(s0Ids.includes('merecat-thread'), false, 'sub-screen merecat-thread never listed on hub');
-  assert.ok(s0Ids.includes('legacy-settings'), 'S0 hub shows legacy Platform settings');
-  assert.equal(s0Ids.includes('features'), false, 'undefined screen features hidden on S0 hub');
+  /* Partial definition still filters to only defined non-sub screens */
+  const subset = new Set(['mc-adm-usage', 'mc-adm-merecat-threads', 'mc-adm-merecat-thread']);
+  const subIds = hubGroupsFor((tag) => subset.has(tag)).flatMap((g) => g.entries.map((e) => e.id));
+  assert.deepEqual(subIds, ['usage', 'merecat-threads'], 'hub lists only defined non-sub screens');
 
-  /* S-C lands without S-B: Operations gets health/alerts/discord, legacy Platform settings STAYS until S-B too */
-  const scDefined = new Set([...s0Defined, 'mc-adm-health', 'mc-adm-alerts', 'mc-adm-discord']);
-  const scIds = hubGroupsFor((tag) => scDefined.has(tag)).flatMap((g) => g.entries.map((e) => e.id));
-  assert.ok(scIds.includes('health') && scIds.includes('alerts') && scIds.includes('discord'));
-  assert.equal(scIds.includes('legacy-discord'), false, 'legacy Discord disappears once discord lands');
-  assert.ok(scIds.includes('legacy-settings'), 'Platform settings stays until BOTH B and C land (D2)');
-
-  /* S-B + S-C both landed: Platform settings disappears */
-  const sbcDefined = new Set([...scDefined, 'mc-adm-features', 'mc-adm-comments', 'mc-adm-media', 'mc-adm-calls']);
-  const sbcIds = hubGroupsFor((tag) => sbcDefined.has(tag)).flatMap((g) => g.entries.map((e) => e.id));
-  assert.equal(sbcIds.includes('legacy-settings'), false, 'Platform settings retires once B and C both land');
-
-  /* All screens defined: zero legacy doors remain, all 14 non-sub screens shown */
+  /* All 15 screens defined: zero legacy doors, all 14 non-sub screens across all 5 groups */
   const allDefined = new Set(SCREENS.map((s) => s.tag));
-  const allEntries = hubGroupsFor((tag) => allDefined.has(tag)).flatMap((g) => g.entries);
+  const allGroups = hubGroupsFor((tag) => allDefined.has(tag));
+  const allEntries = allGroups.flatMap((g) => g.entries);
+  assert.equal(allGroups.length, CATEGORIES.length, 'all 5 hub groups populated');
   assert.equal(allEntries.some((e) => e.legacy), false, 'zero legacy doors once all screens defined');
-  assert.equal(allEntries.length, SCREENS.filter((s) => !s.sub).length, 'all non-sub registry screens on hub');
+  assert.equal(allEntries.length, SCREENS.filter((s) => !s.sub).length, 'all 14 non-sub registry screens on hub');
 });

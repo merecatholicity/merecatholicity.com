@@ -1571,8 +1571,10 @@ import type { Boot } from './boot';
       case 'MerecatThreads': return lazyView('merecat', 'viewMerecatThreads');
       case 'Notifications': return viewNotifications();
       /* The roster is keyed since 2026-09-18 (the P0 chain): the screen asks
-         for an identity rather than showing a member list that cannot load. */
-      case 'Users': return isMember() ? lazyView('admin', 'viewUsers') : viewJoin('see who else is here');
+         for an identity rather than showing a member list that cannot load.
+         Not an admin screen (Admin UI D11) — mounts directly without loading
+         the lazy admin chunk. */
+      case 'Users': return isMember() ? window.mcViews!.users(section, window.mcKit) : viewJoin('see who else is here');
       case 'Search': return viewSearch();
       case 'Audit': return lazyView('admin', 'viewAudit');
       case 'Feed': go('feed.html' + location.hash, true); return;

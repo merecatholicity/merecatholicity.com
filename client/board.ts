@@ -252,19 +252,29 @@ export function installBoard(B: Boot) {
     line.appendChild(document.createTextNode(trusted
       ? 'Trusted. Posts skip the AI spam screen. '
       : 'Untrusted. Posts are AI-screened for spam. '));
-    var a = el('a', 'trust-toggle', trusted ? '(toggle-untrusted)' : '(toggle-trusted)');
+    var a = el('a', 'trust-toggle', trusted ? 'Untrust' : 'Trust');
     a.href = '#';
+    var showErr = function (msg: string) {
+      var s = line.querySelector('.mod-err');
+      if (!s) { s = el('span', 'mod-err'); line.appendChild(s); }
+      s.textContent = ' ' + msg;
+    };
     a.addEventListener('click', function (e: any) {
       e.preventDefault();
+      var verb = trusted ? 'untrust' : 'trust';
       fetch(API + '/trust', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ key: state.key, hash: hash, trusted: !trusted }),
       }).then(function (r) { return r.json(); }).then(function (d) {
-        if (!d.ok) return;
+        if (!d || !d.ok) {
+          showErr('Could not ' + verb + ': ' + ((d && d.error) || 'request failed'));
+          return;
+        }
+        stampFresh();
         section.querySelectorAll('.trust-line[data-hash="' + hash + '"]')
           .forEach(function (l: any) { renderTrustLine(l, hash, d.trusted); });
-      }).catch(function () {});
+      }).catch(function () { showErr('Could not ' + verb + ' — check your connection'); });
     });
     line.appendChild(a);
   }
