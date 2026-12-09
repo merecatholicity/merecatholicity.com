@@ -183,6 +183,7 @@ on page one.)
 - **A thread showed twice for an admin: a lazy view mounted once for every route that called it, and every admin's boot routed twice (2026-11-04)** — `log/2026-11.md`
 - **The journal's overview is teasers, the entry's page the whole (2026-11-11)** — `log/2026-11.md`
 - **The social layer is an app, not a forum — S0 through S4 (2026-12-08)** — `log/2026-12.md`
+- **The admin is one system, and `ADMIN_UI.md` is its rulebook (2026-12-08)** — `log/2026-12.md`
 
 ### Testing policy
 

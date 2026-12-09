@@ -591,7 +591,7 @@ would fight forever. Worker config lives in `wrangler.jsonc`; secrets in `wrangl
 - **Renaming an applied migration file** makes wrangler see it as pending: rename the row in
   `d1_migrations` too (prod AND local miniflare), or the next apply fails on a duplicate
   column.
-- **Alerts (2026-09-16):** the worker speaks through Admin → Platform settings → Alerts — an
+- **Alerts (2026-09-16):** the worker speaks through Administration → Alerts — an
   email address (the `send_email` binding `EMAIL`, from `alerts@merecatholicity.com`; the
   `ALERT_FROM` var overrides) and a Discord webhook, each with a switch. The address must be a
   **verified destination**: Cloudflare dashboard → Email Routing → Destination addresses → add
