@@ -53,14 +53,20 @@ export function installAdminCore(B: Boot) {
      opened twice never looks the same IP up twice. */
   var rdnsCache: Record<string, any> = {};
 
-  /* Build the admin user-fingerprint drawer from one meta row and the
+  function lineErr(line: HTMLElement, msg: string) {
+    let s = line.querySelector('.mod-err') as HTMLElement | null;
+    if (!s) { s = el('span', 'mod-err') as HTMLElement; line.appendChild(s); }
+    s.textContent = ' ' + msg;
+  }
+
+  /* Build the admin moderation drawer from one meta row and the
      identity->IPs map. Identical whether it hangs under a comment or on a
      profile, so both surfaces carry the very same controls. */
   function buildFingerprint(m: any, identities: any) {
     var details = el('details', 'comment-meta');
-    details.appendChild(el('summary', null, 'user-fingerprint'));
+    details.appendChild(el('summary', null, 'Moderation'));
     details.appendChild(el('div', null,
-      (m.ip ? (m.ip.indexOf(':') !== -1 ? 'IPv6 ' : 'IPv4 ') + m.ip : 'ip?') +
+      (m.ip ? (m.ip.indexOf(':') !== -1 ? 'IPv6 ' : 'IPv4 ') + m.ip : 'IP unknown') +
       (m.os ? ' · ' + m.os : '') + (m.tz ? ' · ' + m.tz : '') +
       (m.lang ? ' · ' + m.lang : '')));
     if (m.ua) details.appendChild(el('div', null, m.ua));
@@ -109,18 +115,20 @@ export function installAdminCore(B: Boot) {
   function modLockLine(hash: any, locked: any) {
     var line = el('div', 'trust-line');
     line.appendChild(document.createTextNode(locked ? 'Locked. ' : 'Unlocked. '));
-    var a = el('a', 'trust-toggle', locked ? '(toggle-unlocked)' : '(toggle-locked)');
+    var a = el('a', 'trust-toggle', locked ? 'Unlock' : 'Lock');
     a.href = '#';
     a.addEventListener('click', function (e: any) {
       e.preventDefault();
+      var verb = locked ? 'unlock' : 'lock';
       var doLock = function () {
         fetch(API + '/lock', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ key: state.key, hash: hash, locked: !locked }),
         }).then(function (r) { return r.json(); }).then(function (d) {
-          if (d.ok) { stampFresh(); location.reload(); }
-        }).catch(function () {});
+          if (d && d.ok) { stampFresh(); location.reload(); return; }
+          lineErr(line, 'Could not ' + verb + ': ' + ((d && d.error) || 'request failed'));
+        }).catch(function () { lineErr(line, 'Could not ' + verb + ' — check your connection'); });
       };
       if (locked) doLock();
       else appConfirm('Lock this identity? They will be logged out and unable to interact until you unlock them.', { okLabel: 'Lock', danger: true }, function (ok: any) { if (ok) doLock(); });
@@ -140,18 +148,20 @@ export function installAdminCore(B: Boot) {
       line.appendChild(document.createTextNode(on
         ? 'Shadow banned. Their posts are muted globally — hidden from everyone else, and they are not told. '
         : 'Not shadow banned. '));
-      var a = el('a', 'trust-toggle', on ? '(un-shadowban)' : '(shadow ban)');
+      var a = el('a', 'trust-toggle', on ? 'Lift shadow ban' : 'Shadow ban');
       a.href = '#';
       a.addEventListener('click', function (e: any) {
         e.preventDefault();
+        var verb = on ? 'lift shadow ban' : 'shadow ban';
         var doShadow = function () {
           fetch(API + '/shadowban', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ key: state.key, hash: hash, on: !on }),
           }).then(function (r) { return r.json(); }).then(function (d) {
-            if (d && d.ok) { stampFresh(); render(!!d.shadowbanned); }
-          }).catch(function () {});
+            if (d && d.ok) { stampFresh(); render(!!d.shadowbanned); return; }
+            lineErr(line, 'Could not ' + verb + ': ' + ((d && d.error) || 'request failed'));
+          }).catch(function () { lineErr(line, 'Could not ' + verb + ' — check your connection'); });
         };
         if (on) doShadow();
         else appConfirm('Shadow ban this identity? Their posts will be hidden from everyone else site-wide, but they can keep posting and will not be told. Undo it here any time.', { okLabel: 'Shadow ban', danger: true }, function (ok: any) { if (ok) doShadow(); });
@@ -176,11 +186,11 @@ export function installAdminCore(B: Boot) {
       var allBanned = rows.every(function (r: any) { return r.banned; });
       var head = el('div', 'trust-line');
       head.appendChild(document.createTextNode('Known IPs (' + rows.length + '). '));
-      var all = el('a', 'trust-toggle', allBanned ? '(unban all)' : '(ban all IPs)');
+      var all = el('a', 'trust-toggle', allBanned ? 'Unban all' : 'Ban all');
       all.href = '#';
       all.addEventListener('click', function (e: any) {
         e.preventDefault();
-        var doBan = function () { ipbanRequest(rows.map(function (r: any) { return r.ip_key; }), !allBanned); };
+        var doBan = function () { ipbanRequest(rows.map(function (r: any) { return r.ip_key; }), !allBanned, head); };
         if (allBanned) doBan();
         else appConfirm(banAllPrompt(rows), { okLabel: 'Ban all', danger: true }, function (ok: any) { if (ok) doBan(); });
       });
@@ -200,14 +210,14 @@ export function installAdminCore(B: Boot) {
     rd.setAttribute('data-ip', r.ip_display);
     if (rdnsCache[r.ip_display]) rd.textContent = rdnsCache[r.ip_display] + ' ';
     line.appendChild(rd);
-    var a = el('a', 'trust-toggle', r.banned ? '(unban)' : '(ban)');
+    var a = el('a', 'trust-toggle', r.banned ? 'Unban' : 'Ban');
     a.href = '#';
     a.addEventListener('click', function (e: any) {
       e.preventDefault();
-      var doBan = function () { ipbanRequest([r.ip_key], !r.banned); };
+      var doBan = function () { ipbanRequest([r.ip_key], !r.banned, line); };
       if (r.banned) { doBan(); return; }
       appConfirm('Ban ' + r.ip_display + '?' +
-        (isSharedV4Client(r.ip_display) ? ' This looks like carrier-grade NAT, shared by many users; banning it may block innocents.' : '') +
+        (isSharedV4Client(r.ip_display) ? ' This looks like a shared carrier network used by many people; banning it may block innocents.' : '') +
         '\n\nLogged-in users from it will be blocked and sent to the terms page.',
       { okLabel: 'Ban', danger: true }, function (ok: any) { if (ok) doBan(); });
     });
@@ -219,19 +229,21 @@ export function installAdminCore(B: Boot) {
     var shared = rows.filter(function (r: any) { return isSharedV4Client(r.ip_display); });
     return 'Ban all ' + rows.length + ' IPs for this identity?\n\n' +
       rows.map(function (r: any) { return (r.family === 6 ? 'IPv6 ' : 'IPv4 ') + r.ip_display; }).join('\n') +
-      (shared.length ? '\n\nWARNING: ' + shared.map(function (r: any) { return r.ip_display; }).join(', ') +
-        ' looks like carrier-grade NAT (shared by many users); banning may block innocents.' : '') +
+      (shared.length ? '\n\nNote: ' + shared.map(function (r: any) { return r.ip_display; }).join(', ') +
+        ' looks like a shared carrier network used by many people; banning may block innocents.' : '') +
       '\n\nLogged-in users from any of them will be blocked and sent to the terms page.';
   }
 
-  function ipbanRequest(keys: any, banned: any) {
+  function ipbanRequest(keys: any, banned: any, line: HTMLElement) {
+    var verb = banned ? 'ban' : 'unban';
     fetch(API + '/ipban', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ key: state.key, ips: keys, banned: banned }),
     }).then(function (r) { return r.json(); }).then(function (d) {
-      if (d.ok) { stampFresh(); location.reload(); }
-    }).catch(function () {});
+      if (d && d.ok) { stampFresh(); location.reload(); return; }
+      lineErr(line, 'Could not ' + verb + ': ' + ((d && d.error) || 'request failed'));
+    }).catch(function () { lineErr(line, 'Could not ' + verb + ' — check your connection'); });
   }
 
   /* Reverse-DNS the identity's addresses the first time its drawer opens, then
@@ -274,7 +286,7 @@ export function installAdminCore(B: Boot) {
     a.href = '#';
     a.addEventListener('click', function (e: any) {
       e.preventDefault();
-      appConfirm('DELETE THIS USER? This permanently deletes ALL of their posts, their profile, and their avatar, and locks the identity so they cannot post again. This cannot be undone. Continue?', { okLabel: 'Continue', danger: true }, function (ok1: any) {
+      appConfirm('Delete this user? This permanently deletes all of their posts, their profile, and their avatar, and locks the identity so they cannot post again. This cannot be undone.', { okLabel: 'Continue', danger: true }, function (ok1: any) {
         if (!ok1) return;
         appConfirm('Are you sure? There is no undo.', { okLabel: 'Delete user', danger: true }, function (ok2: any) {
           if (!ok2) return;
@@ -283,8 +295,9 @@ export function installAdminCore(B: Boot) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ key: state.key, hash: hash }),
           }).then(function (r) { return r.json(); }).then(function (d) {
-            if (d.ok) { stampFresh(); location.reload(); }
-          }).catch(function () {});
+            if (d && d.ok) { stampFresh(); location.reload(); return; }
+            lineErr(line, 'Could not delete user: ' + ((d && d.error) || 'request failed'));
+          }).catch(function () { lineErr(line, 'Could not delete user — check your connection'); });
         });
       });
     });
@@ -294,9 +307,13 @@ export function installAdminCore(B: Boot) {
 
   /* Admin topic controls on the category page. Reload after the act so
      the list, markers, and counts return true. */
-  function modLinkEl(id: any, act: any, label: any) {
-    var a = el('a', 'trust-toggle', label);
+  function modLinkEl(id: any, act: any, label: any, onErr?: (msg: string) => void) {
+    var a = el('a', 'trust-toggle' + (act === 'delete' ? ' danger' : ''), label);
     a.href = '#';
+    var reportErr = function (msg: string) {
+      if (onErr) onErr(msg);
+      else a.textContent = label + ' — ' + msg;
+    };
     a.addEventListener('click', function (e: any) {
       e.preventDefault();
       var doAct = function () {
@@ -305,18 +322,20 @@ export function installAdminCore(B: Boot) {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ key: state.key, id: id, act: act }),
         }).then(function (r) { return r.json(); }).then(function (d) {
-          if (d.ok) { stampFresh(); location.reload(); }
-        }).catch(function () {});
+          if (d && d.ok) { stampFresh(); location.reload(); return; }
+          reportErr('Could not ' + label.toLowerCase() + ': ' + ((d && d.error) || 'request failed'));
+        }).catch(function () { reportErr('Could not ' + label.toLowerCase() + ' — check your connection'); });
       };
-      if (act === 'delete') appConfirm('Delete this topic?', { okLabel: 'Delete', danger: true }, function (ok: any) { if (ok) doAct(); });
+      if (act === 'delete') appConfirm('Delete this topic? This cannot be undone.', { okLabel: 'Delete topic', danger: true }, function (ok: any) { if (ok) doAct(); });
+      else if (act === 'lock') appConfirm('Lock this topic? Members will not be able to reply.', { okLabel: 'Lock', danger: true }, function (ok: boolean) { if (ok) doAct(); });
       else doAct();
     });
     return a;
   }
 
-  /* The governance controls for one topic (Move select + sticky/lock/read-only/delete),
+  /* The governance controls for one topic (Move select + pin/lock/read-only/delete),
      shared by topicAdminCorner (board) and the Lit moderation queue (adminKit). */
-  function topicAdminItems(topic: { id: unknown; title: unknown; sticky?: unknown; locked?: unknown; readonly?: unknown }, curCat: unknown) {
+  function topicAdminItems(topic: { id: unknown; title: unknown; sticky?: unknown; locked?: unknown; readonly?: unknown }, curCat: unknown, onErr?: (msg: string) => void) {
     var moveSel = el('select', 'board-move');
     var movePh = el('option', null, 'Move'); movePh.value = ''; moveSel.appendChild(movePh);
     CATS.forEach(function (c: string[]) {
@@ -336,39 +355,46 @@ export function installAdminCore(B: Boot) {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ key: state.key, id: topic.id, cat: target, catName: name }),
         }).then(function (r) { return r.json(); }).then(function (d) {
-          if (d.ok) { stampFresh(); location.reload(); } else resetMove();
-        }).catch(function () { resetMove(); });
+          if (d && d.ok) { stampFresh(); location.reload(); return; }
+          resetMove();
+          if (onErr) onErr('Could not move topic: ' + ((d && d.error) || 'request failed'));
+        }).catch(function () {
+          resetMove();
+          if (onErr) onErr('Could not move topic — check your connection');
+        });
       });
     });
     moveSel.setAttribute('aria-label', 'Move to category');
     return [
       moveSel,
-      modLinkEl(topic.id, topic.sticky ? 'unsticky' : 'sticky', topic.sticky ? '(unsticky)' : '(sticky)'),
-      modLinkEl(topic.id, topic.locked ? 'unlock' : 'lock', topic.locked ? '(unlock)' : '(lock)'),
-      modLinkEl(topic.id, topic.readonly ? 'unreadonly' : 'readonly', topic.readonly ? '(un-read-only)' : '(read-only)'),
-      modLinkEl(topic.id, 'delete', '(delete)'),
+      modLinkEl(topic.id, topic.sticky ? 'unsticky' : 'sticky', topic.sticky ? 'Unpin' : 'Pin', onErr),
+      modLinkEl(topic.id, topic.locked ? 'unlock' : 'lock', topic.locked ? 'Unlock' : 'Lock', onErr),
+      modLinkEl(topic.id, topic.readonly ? 'unreadonly' : 'readonly', topic.readonly ? 'Allow replies' : 'Make read-only', onErr),
+      modLinkEl(topic.id, 'delete', 'Delete topic', onErr),
     ];
   }
 
-  /* The full admin corner for one topic: a Move dropdown plus sticky, lock, and
+  /* The full admin corner for one topic: a Move dropdown plus pin, lock, and
      delete. Shared by the category listing and the moderation console, so a topic
      is governed the same way wherever it shows. `curCat` is the topic's own
      category key, greyed in the Move list. Every act reloads the view on success. */
   function topicAdminCorner(topic: { id: unknown; title: unknown; sticky?: unknown; locked?: unknown; readonly?: unknown }, curCat: unknown) {
     var admin = el('span', 'board-admin-links board-admin-corner');
-    var items = topicAdminItems(topic, curCat);
+    var note = el('span', 'mod-err');
+    var items = topicAdminItems(topic, curCat, function (msg: string) { note.textContent = msg ? ' ' + msg : ''; });
     /* The whole governance kit folds into one row-level ⋯ (the readability
        standard) — the Move select and every mod link keep their classes and
        handlers, they just live in the menu now. mcSelectSheet wraps the select
        AFTER it is parented inside the menu. */
     admin.appendChild(postMenu({ items: items }));
+    admin.appendChild(note);
     if (window.mcSelectSheet) window.mcSelectSheet(items[0]);
     return admin;
   }
 
   function adminProfileEditor(card: any, hash: any, prof: any) {
     var slot = el('div', 'profile-admin-edit');
-    var open = el('a', 'identity-action', 'Edit this profile (admin)');
+    var open = el('a', 'identity-action', 'Edit this profile');
     open.href = '#';
     slot.appendChild(open);
     card.appendChild(slot);

@@ -95,12 +95,19 @@ test('the page asks /config before anything renders, and off is "No such page."'
 });
 
 test('the admin slider writes the key the worker allows, read through the kernel', () => {
-  const a = read('client', 'admin.ts');
+  const a = read('app', 'views', 'admin_merecat.ts');
+  const kit = read('app', 'views', 'admin_kit.ts');
   assert.ok(/merecatSwitchOnFrom\(s\.merecat_enabled\)/.test(a), 'the slider shows the stored value as the kernel reads it');
-  assert.ok(/mcOn \? 'merecat is on' : 'merecat is off'/.test(a), 'the slider label reflects whether merecat is currently on or off');
-  assert.ok(/mcCb\.checked \? ' merecat is on' : ' merecat is off'/.test(a), 'toggling the slider updates its live status text');
-  assert.ok(/merecat_enabled: mcCb\.checked \? '1' : '0',/.test(a), 'and the save sends it');
-  assert.ok(/mcCb\.setAttribute\('role', 'switch'\)/.test(a), 'a slider, announced as a switch');
+  assert.ok(/on \? 'merecat is on' : 'merecat is off'/.test(a), 'the slider label reflects whether merecat is currently on or off');
+  assert.ok(/key:\s*'merecat_enabled'[\s\S]*?write:\s*\(v\)\s*=>\s*\(v\s*\?\s*'1'\s*:\s*'0'\)/.test(a), 'and the save sends 1 or 0');
+  assert.ok(/adminWrite\(this\.kit,\s*'\/admin\/settings',\s*\{\s*set:\s*dirtySet\s*\}\)/.test(a), 'saves through /admin/settings');
+  assert.ok(/localStorage\.setItem\('mc-merecat', '1'\)/.test(a)
+    && /localStorage\.removeItem\('mc-merecat'\)/.test(a)
+    && /document\.dispatchEvent\(new CustomEvent\('mc-merecat-change', \{ detail: \{ on \} \}\)\)/.test(a),
+    'syncs the client mirror and dispatches mc-merecat-change on save');
+  assert.ok(/switchRow\(this\._masterCard,\s*\{[\s\S]*?key:\s*'merecat_enabled'/.test(a), 'uses the kit switchRow primitive');
+  assert.ok(/role="switch"/.test(kit), 'switchRow announces the control as role="switch"');
+  assert.ok(/confirmOff:/.test(a), 'turning merecat off asks for confirmation before saving');
 });
 
 /* "There should be no mention of merecat anywhere if its gated" (2026-12-03).

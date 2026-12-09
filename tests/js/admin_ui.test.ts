@@ -47,7 +47,7 @@ const read = (rel: string): string => readFileSync(join(root, rel), 'utf8');
 const stripComments = (s: string): string =>
   s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/[^\n]*/g, '$1');
 
-/* Classic files still awaiting copy migration in S-A (admin-core, board) and S-D (legacy bodies). */
+/* Classic files still awaiting copy migration in S-D (legacy bodies). */
 const CLASSIC_COPY_FILES = [
   'client/admin-core.ts',
   'client/board.ts',
@@ -55,7 +55,10 @@ const CLASSIC_COPY_FILES = [
   'client/merecat.ts',
 ] as const;
 
-export const PAREN_LEGACY: ReadonlyArray<string> = [...CLASSIC_COPY_FILES];
+export const PAREN_LEGACY: ReadonlyArray<string> = [
+  'client/admin.ts',
+  'client/merecat.ts',
+];
 
 const PROPER_NOUNS = new Set(['merecat', 'Discord', 'Cloudflare', 'Turnstile', 'IP', 'DM']);
 const CAPS_ALLOW = new Set([
@@ -233,7 +236,12 @@ test('4. copy rules in admin view/kit/registry files', () => {
 
   const hits: string[] = [];
   for (const rel of files) {
-    const code = stripComments(read(rel));
+    let code = stripComments(read(rel));
+    if (rel === 'client/board.ts') {
+      /* viewJoin holds the non-admin merecat onboarding card with the brand 🐈 mark;
+         sweep the rest of client/board.ts (including renderTrustLine) in full. */
+      code = code.replace(/function viewJoin\b[\s\S]*?(?=function segNav\b)/, '');
+    }
     let m: RegExpExecArray | null;
     while ((m = strRe.exec(code)) !== null) {
       const inner = m[0].slice(1, -1);
