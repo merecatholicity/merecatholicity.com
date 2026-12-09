@@ -770,11 +770,6 @@ a.comment-delete { color: var(--muted-c); margin-left: 0.9em; font-size: 0.85em;
   background: color-mix(in srgb, var(--maroon) 8%, transparent); color: var(--maroon);
 }
 .comment-menu-pop a.comment-delete { color: var(--maroon); }
-.comment-menu-sheet a, .comment-menu-sheet button {
-  display: block; width: 100%; text-align: left; font: inherit; font-size: 1rem;
-  color: var(--ink); background: none; border: 0; cursor: pointer; text-decoration: none;
-  padding: 0.65rem 0.5rem; margin: 0;
-}
 /* A quoted excerpt inside a comment body: runs of ">"-prefixed lines that
    fillBody turns into a blockquote. Overrides the article blockquote look. */
 blockquote.comment-quote {
@@ -788,7 +783,7 @@ blockquote.comment-quote {
   overflow-wrap: break-word;
 }
 a.comment-quote-link { color: var(--muted-c); margin-left: 0.9em; font-size: 0.85em; text-decoration: none; }
-a.comment-quote-link:hover { text-decoration: underline; color: var(--maroon); }
+a.comment-quote-link:hover { color: var(--maroon); }
 /* Inline and list markdown fillBody renders inside a body or signature. */
 .comment-body strong, .comment-sig strong { font-weight: 700; }
 .comment-body em, .comment-sig em { font-style: italic; }
@@ -871,7 +866,6 @@ a.identity-action:hover { background: color-mix(in srgb, var(--ink) 7%, transpar
 /* Comment permalinks. The date is the shareable anchor, and the targeted
    comment is tinted so an arriving reader sees which one was meant. */
 a.comment-date { text-decoration: none; }
-a.comment-date:hover { text-decoration: underline; }
 /* The cream tint alone is invisible against a white CARD in light paper —
    the maroon outline does the pointing now. */
 .comment:target { background: var(--cream); outline: 2px solid var(--maroon); outline-offset: 2px; }
@@ -949,18 +943,7 @@ a.board-topic-title.dm-unread { font-weight: 700; }
 .mc-cardnav:active, a.mc-row:active { background: var(--rule); }
 .board-topics .comments-status { padding: 0.65em 0.9em; margin: 0; }
 .board-form-head { margin-bottom: 0.3em; }
-.board-topic-head { overflow-wrap: anywhere; display: flex; align-items: baseline; flex-wrap: wrap; }
-.board-topic-head .comments-rss {
-  margin-left: auto;
-  font-size: 0.7rem;
-  font-weight: normal;
-  text-decoration: none;
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  padding: 0.15em 0.55em;
-  color: var(--brown);
-}
-.board-topic-head .comments-rss:hover { border-color: var(--maroon); color: var(--maroon); }
+.board-topic-head { overflow-wrap: anywhere; display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
 .board-title {
   width: 100%;
   padding: 0.5em 0.7em;
@@ -988,15 +971,11 @@ section.board { max-width: 52rem; }
   .board-cat .board-stats { flex-basis: 100%; max-width: 100%; text-align: left; }
   .board-row-sub { max-width: 100%; }
 }
-.board-latest { white-space: normal; margin-top: 0.15em; max-width: 26rem; }
-.board-latest a, .board-stats a { color: var(--muted-c); text-decoration: none; }
+.board-stats a { color: var(--muted-c); text-decoration: none; }
 section.board .comment-identity { margin-bottom: 0.4rem; }
-.board-audit-link { margin: 0.6rem 0 0; font-size: 0.9rem; text-align: right; }
 .audit-where { overflow-wrap: anywhere; font-size: 0.95rem; }
-.comment-admin { color: var(--faintest); font-style: italic; font-size: 0.8em; margin-left: 0.45em; }
 a.trust-toggle { color: var(--brown); font-size: 0.85em; text-decoration: none; display: inline-block; margin-top: 0.2em; }
 a.trust-toggle:hover { text-decoration: underline; }
-.board-locked { color: var(--faintest); font-style: italic; font-size: 0.8em; margin-left: 0.5em; }
 .board-sticky { color: var(--maroon); font-weight: bold; font-size: 0.8em; margin-left: 0.5em; }
 .board-admin-links { display: block; margin-top: 0.1em; }
 /* On a category row the admin controls drop to a full-width line and hug the
@@ -1015,13 +994,6 @@ a.trust-toggle:hover { text-decoration: underline; }
 .board-pages a { color: var(--ink); }
 .board-pages a:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
 .board-pages strong { background: var(--accent-fill); color: var(--accent-on); }
-.user-list { margin: 0.5rem 0 1rem; }
-a.user-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.5em 0.2em; border-bottom: 1px solid var(--rule); text-decoration: none; }
-a.user-row:hover { background: var(--cream); }
-.user-names { min-width: 0; }
-.user-nick { font-weight: bold; color: var(--maroon); overflow-wrap: anywhere; }
-.user-assigned { color: var(--faintest); font-size: 0.85rem; margin-left: 0.5em; }
-.user-go { color: var(--faintest); font-size: 0.85rem; white-space: nowrap; }
 .trust-line { margin-top: 0.25em; }
 
 /* Profiles. Author names link to a profile. The head is ONE quiet line now
@@ -1030,7 +1002,6 @@ a.user-row:hover { background: var(--cream); }
    profile page. */
 .comment-author { display: inline-flex; align-items: baseline; gap: 0.35em; min-width: 0; overflow: hidden; font-weight: bold; color: var(--maroon); }
 a.comment-author-link { color: var(--maroon); font-weight: bold; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-a.comment-author-link:hover { text-decoration: underline; }
 /* faith + rank: dim inline suffixes; the `· ` separators are pseudo-content so
    textContent stays exactly what the webtests assert. */
 .comment-author .comment-faith,
@@ -1083,16 +1054,11 @@ label.profile-label { display: block; margin: 0.9rem 0 0.25rem; font-size: 0.9re
 /* ============================ 09-dm-moderation.css ============================ */
 /* Direct messages */
 a.comment-dm { color: var(--brown); margin-left: 0.9em; font-size: 0.85em; text-decoration: none; }
-a.comment-dm:hover { text-decoration: underline; color: var(--maroon); }
-.dm-unread { color: var(--maroon); font-weight: bold; }
-/* An inbox row with unread words draws the eye (2026-09-11): the accent edge,
-   a step of cream, the name bold, and a small badge in place of a word. */
-.board-topic.dm-row-unread { border-left: 3px solid var(--maroon); background: var(--cream-2); }
+a.comment-dm:hover { color: var(--maroon); }
 /* "typing…" under a name (the inbox rows, 2026-09-11) — the thread header's own word; the
    DM client's injected block carries the same declarations for the thread. */
 .dm-sub-typing { color: #3ba55d; font-style: italic; animation: dm-typing-pulse 1.2s infinite ease-in-out; }
 @keyframes dm-typing-pulse { 50% { opacity: 0.55; } }
-.dm-unread-badge { display: inline-block; margin-left: 0.45em; padding: 0.08em 0.6em; border-radius: 999px; background: var(--maroon); color: #fff; font-size: 0.72rem; font-weight: 700; line-height: 1.5; vertical-align: middle; }
 /* The inbox row's presence line (2026-09-11): Online / Last seen … / Offline
    under the name, the thread header's own line — self-styled, since the
    DM block's dots are injected only on a thread. */
@@ -1103,7 +1069,6 @@ a.comment-dm:hover { text-decoration: underline; color: var(--maroon); }
 .dm-suggest { position: absolute; left: 0.9em; right: 0.9em; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); z-index: 5; }
 a.dm-suggest-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; padding: 0.45em 0.7em; cursor: pointer; font-size: 0.95rem; color: var(--maroon); text-decoration: none; }
 a.dm-suggest-row:hover, .dm-suggest-sel { background: var(--cream); }
-a.dm-suggest-row:hover span:first-child { text-decoration: underline; }
 .dm-suggest-go { color: var(--brown); font-size: 0.85em; white-space: nowrap; }
 /* the list's first row is the New group door (2026-09-13): one list, two roads */
 a.dm-suggest-row.dm-suggest-group { font-weight: 600; border-bottom: 1px solid var(--rule); }
@@ -1149,7 +1114,6 @@ a.trust-toggle.danger { color: #b3261e; }
 .audit-row .board-topic-title { font-weight: normal; }
 .audit-snippet { color: var(--muted-d); font-size: 0.85rem; overflow-wrap: anywhere; margin-top: 0.1em; }
 a.body-link { color: var(--maroon); overflow-wrap: anywhere; }
-.topic-pages { display: none; }
 
 
 /* A couple of dark-mode surface touches for panels that carried their own light
@@ -1841,7 +1805,7 @@ nav.site { display: none !important; }
    NOT in any of these containers, so it keeps the body serif. */
 .btn, .btn-read, .btn-pdf, .btn-amazon, .btn-send, .btn-anon, .md-btn,
 section.comments, .board-cats, .board-topics, .board-crumb, .board-pages,
-.user-list, .profile, .mc-cardnav, .mc-screen-title,
+.profile, .mc-cardnav, .mc-screen-title,
 mc-deskbar, mc-appbar, mc-tabbar, mc-sheet, mc-home, mc-settings, mc-sidebar,
 .bible-bar, .bible-player, .bp-time, .bible-chapters,
 .bible-chap, .bible-chap-grid, .bible-step, .bible-lbl, .bible-loading, .bible-hit {
@@ -2458,7 +2422,7 @@ body[data-art]:not(.mc-no-art) main.prose:not(:has(section.board, mc-home, mc-li
 .wall-actions { margin-top: 0.5rem; }
 .wall-summary { display: flex; justify-content: space-between; align-items: center; font-size: 0.86rem; color: var(--faint); padding: 0.1rem 0.1rem 0.45rem; }
 .wall-sum-likes, .wall-sum-comments { background: none; border: 0; font: inherit; color: var(--faint); cursor: pointer; padding: 0.1rem 0.2rem; display: inline-flex; align-items: center; gap: 0.25rem; border-radius: 6px; }
-.wall-sum-likes:hover, .wall-sum-comments:hover { color: var(--maroon); text-decoration: underline; }
+.wall-sum-likes:hover, .wall-sum-comments:hover { color: var(--maroon); }
 .wall-sum-likes .mc-ic { color: var(--maroon); }
 .wall-btnrow { display: flex; border-top: 1px solid var(--rule); }
 .wall-act { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; background: none; border: 0; font: inherit; font-size: 0.92rem; font-weight: 600; color: var(--muted-c); cursor: pointer; padding: 0.55rem 0.3rem; margin-top: 0.25rem; border-radius: 8px; transition: background var(--tap), color var(--tap); }
@@ -2487,14 +2451,14 @@ body[data-art]:not(.mc-no-art) main.prose:not(:has(section.board, mc-home, mc-li
    longer read. See-more expands in place. */
 .wall-clamp { display: -webkit-box; -webkit-line-clamp: var(--wall-lines, 8); line-clamp: var(--wall-lines, 8); -webkit-box-orient: vertical; overflow: hidden; }
 .wall-seemore { background: none; border: 0; font: inherit; font-weight: 600; color: var(--maroon); cursor: pointer; padding: 0.1rem 0; margin-top: 0.15rem; }
-.wall-seemore:hover { text-decoration: underline; }
+.wall-seemore:hover { opacity: 0.82; }
 
 /* Comment like (compact, Facebook-style under each comment). */
 .wall-comment-actions { margin-top: 0.2rem; font-size: 0.82rem; }
 .wall-clike-wrap { display: inline-flex; align-items: center; gap: 0.5rem; }
 .wall-clike { background: none; border: 0; font: inherit; font-size: 0.82rem; font-weight: 600; color: var(--faint); cursor: pointer; padding: 0; }
 .wall-clike.on { color: var(--maroon); }
-.wall-clike:hover { text-decoration: underline; }
+.wall-clike:hover { color: var(--maroon); }
 .wall-clike-count { background: none; border: 0; font: inherit; font-size: 0.8rem; color: var(--maroon); cursor: pointer; padding: 0; }
 
 /* Popovers: who-liked + share menu. */
@@ -2785,13 +2749,12 @@ html, body { overscroll-behavior-y: contain; }
 .mc-about-site a:hover { text-decoration: underline; }
 
 /* ============================================================================
-   The social app's vocabulary (slice S0 of docs/architecture/SOCIAL_UI.md).
+   The social app's vocabulary (docs/architecture/SOCIAL_UI.md).
    Feed, Community, Inbox and Profile are ONE app, built from this closed mc-*
    set in existing tokens only: no hex, no new colour. Maroon is the rubric: the
    primary action, the selected segment, unread marks; never link text in a list.
-   TODAY's hooks (.btn-send, .board-cat, .board-topic, .wall-post, ...) are
-   mapped onto it here and in the 08-board rules, so the look needs no JS.
-   Slices S1-S3 append to their own marker at the foot, never above it.
+   Legacy hooks (.btn-send, .board-cat, .board-topic, .wall-post, ...) map onto
+   the same primitives here and in 08-board.
    ============================================================================ */
 
 /* Anchors: underline lives only on links in member-written rich text, which
@@ -2894,7 +2857,7 @@ a.mc-row { color: inherit; text-decoration: none; }
 
 /* Search: a pill field with a leading icon and no submit button. */
 .mc-search { position: relative; display: flex; align-items: center; height: 40px; margin: 0.8rem 0; border-radius: 20px; background: var(--cream-2); }
-.mc-search > svg { position: absolute; left: 14px; width: 18px; height: 18px; color: var(--muted-c); pointer-events: none; }
+.mc-search > svg { position: absolute; left: 14px; width: 18px; height: 18px; color: var(--muted-c); pointer-events: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .mc-search input { flex: 1; min-width: 0; height: 100%; padding: 0 16px 0 40px; border: 0; border-radius: 20px; background: none; color: var(--ink); font: inherit; font-size: 16px; }
 .mc-search input:focus-visible { outline: 2px solid var(--accent-fill); }
 
@@ -2909,13 +2872,13 @@ a.mc-row { color: inherit; text-decoration: none; }
 .wall-who .comment-author-link { flex-basis: 100%; color: var(--ink); font-weight: 600; }
 .wall-who :is(.comment-faith, .comment-rank, .comment-date) { margin: 0; font-size: 0.8rem; font-weight: 400; color: var(--muted-c); }
 .wall-who .comment-date::before { content: "· "; }
-.wall-who .comment-author-link + :is(.comment-faith, .comment-rank, .comment-date)::before { content: none; }
+.wall-who .comment-author-link + :is(.comment-faith, .comment-rank, .comment-date)::before,
+.wall-who .comment-author:has(> :only-child) + .comment-date::before { content: none; }
+.wall-who .comment-edited { margin: 0; font-size: 0.8rem; color: var(--muted-c); }
 
-/* social:S1 */
-.mc-search > svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* Community, topic & member views. */
 img.mc-av { margin: 0; }
 .board-cat-desc a { color: var(--maroon); }
-.board-topic-head { gap: 8px; }
 .board-topic .board-admin-corner { flex-basis: auto; margin-top: 0; }
 .mc-watch-slot { display: contents; }
 .mc-acts { display: flex; align-items: center; gap: 4px; margin-top: 8px; }
@@ -2924,14 +2887,11 @@ img.mc-av { margin: 0; }
 .board-form-who .mc-av { --av: 32px; }
 mc-topic .comment { border-radius: var(--radius-lg); padding: 14px 16px; }
 mc-topic .comment-head { gap: 10px; }
-.wall-who .comment-edited { margin: 0; font-size: 0.8rem; color: var(--muted-c); }
 .board-topic-left .mc-dot { vertical-align: 1px; margin-right: 4px; }
 .board-cat-left .mc-badge { vertical-align: 1px; margin-left: 4px; }
-a.mc-row.user-row { align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 0; }
-/* social:S2 */
+
 /* The feed's composer: a collapsed card (avatar · pill · attach) that opens in place into
    the one form, whose action row is Aa · attach · voice · Post. */
-.wall-who .comment-author:has(> :only-child) + .comment-date::before { content: none; }
 .wall-start { padding: 12px 16px; }
 .wall-start-row, .wall-acts { display: flex; align-items: center; gap: 10px; }
 .wall-start-pill { flex: 1 1 0; min-width: 0; height: 40px; padding: 0 16px; border: 0; border-radius: 20px; background: var(--cream-2); color: var(--muted-c); font: inherit; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
@@ -2947,7 +2907,8 @@ a.mc-row.user-row { align-items: center; gap: 12px; padding: 12px 16px; border-b
 .md-aa[aria-expanded="true"] { background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); }
 .md-editor.md-fold.md-previewing > .md-toolbar { display: flex; }
 .md-editor.md-fold.md-previewing .md-toolbar > :not(.md-pv) { display: none; }
-/* social:S3 */
+
+/* Profile & Messenger inbox views. */
 .mc-phead .profile-head { margin: 0; }
 .mc-phead .mc-head { justify-content: center; margin: 12px 0 0; }
 @media (min-width: 601px) { .mc-phead .mc-head { justify-content: flex-start; } }

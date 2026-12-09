@@ -6,10 +6,10 @@ the build/deploy system. This file is the **rulebook and the map**, kept short o
 design decision and postmortem since July 2026 — is the dated log under **`docs/architecture/log/`**, indexed by
 `docs/architecture/INFRASTRUCTURE.md`: before changing a subsystem, read its passage. The other documents:
 `docs/architecture/CICD.md` (**how work ships** — read before deploying, changing infra or touching a secret),
-`docs/architecture/CODEBASE.md` (the code map and reading order), `README.md` (the operating manual:
-prerequisites, targets, recipes), `comments-worker/API.md` (the wire contract), `librarian/README.md`,
-`tests/README.md`, `terraform/README.md`. If `CONTEXT_DUMP.txt` is present in the root and you work on text
-content, ingest it first.
+`docs/architecture/CODEBASE.md` (the code map and reading order), `docs/architecture/SOCIAL_UI.md` (the social app
+design system), `README.md` (the operating manual: prerequisites, targets, recipes), `comments-worker/API.md` (the
+wire contract), `librarian/README.md`, `tests/README.md`, `terraform/README.md`. If `CONTEXT_DUMP.txt` is present
+in the root and you work on text content, ingest it first.
 
 **Keep the documents current in the same change**: this file for rules; the log for the why (a dated passage
 with a bold lead-in appended to `docs/architecture/log/<this month>.md`, then `scripts/infra_index.py --write`);
@@ -18,11 +18,10 @@ README when the human story changes.
 
 ## Standing authorization, and the only road
 
-The owner has granted standing permission to ship — commit, push a branch, merge its pull request,
-deploy, apply migrations, purge — as often as the work needs, **without asking each time**. Do not end
-a turn asking "want me to push/deploy?". Two exceptions: commit attribution follows the harness's
-instruction only; give a heads-up before destructive or irreversible acts beyond a normal
-deploy (dropping a database, force-pushing history, deleting a bucket, revoking a credential).
+The owner has granted standing permission to ship — commit, push a branch, merge its pull request, deploy, apply migrations,
+purge — as often as the work needs, **without asking each time**. Do not end a turn asking "want me to push/deploy?". Two
+exceptions: commit attribution follows the harness's instruction only; give a heads-up before destructive or irreversible acts
+beyond a normal deploy (dropping a database, force-pushing history, deleting a bucket, revoking a credential).
 
 **Two agents never share a checkout** (2026-09-16). The second works in its own worktree —
 `scripts/agent_worktree.sh <name>` makes `local/wt/<name>` on `origin/main` (git-ignored, `node_modules` shared,
@@ -35,18 +34,16 @@ only ever fast-forwarded. A migration ships in the pull request of the worker th
    pull request, merged only when `build`, `check` and `plan` pass. Ship with `scripts/ship.sh` (branch → PR →
    auto-merge → wait); the PR's one bot comment (`ci_pr_report.py`) reports its checks, its deploy, a gate's wait.
 2. **CI's `check` job runs the gates** (`make tests`, `jscheck`, `check`): run only the test you touched, ship, fix what CI reports.
-3. **CI is the build of record** — the site artifact, the worker bundle and the PDFs in R2 are
-   what the runner built. Local builds preview and run gates; their bytes do not ship. A local
-   PDF that reads "rebuilt but unpublished" is the dev box differing from CI, not a reason to upload.
-   The restored site cache supplies ONLY build output: right after the restore the workflow
-   re-asserts every tracked file under `docs/` from the commit and fails if one still differs
-   (the cache once shipped the previous commit's hand files — 2026-09-09).
+3. **CI is the build of record** — the site artifact, the worker bundle and the PDFs in R2 are what the runner built. Local
+   builds preview and run gates; their bytes do not ship. A local PDF that reads "rebuilt but unpublished" is the dev box
+   differing from CI, not a reason to upload. The restored site cache supplies ONLY build output: right after the restore the
+   workflow re-asserts every tracked file under `docs/` from the commit and fails if one still differs (the cache once shipped
+   the previous commit's hand files — 2026-09-09).
 4. **No secret is ever present on a `pull_request` event**, in any workflow.
-5. **Infrastructure is declared, never clicked.** Cloudflare and GitHub settings live in
-   `terraform/`; a change is a pull request; the apply waits on the `terraform-production` gate.
-   Review the plan summary, then `scripts/ci_approve.sh <run-id> --approve "why"` (a human
-   presses *Review deployments*). Anything made by hand gets an `import` block in the same
-   change, or a written exception.
+5. **Infrastructure is declared, never clicked.** Cloudflare and GitHub settings live in `terraform/`; a change is a pull
+   request; the apply waits on the `terraform-production` gate. Review the plan summary, then `scripts/ci_approve.sh <run-id>
+   --approve "why"` (a human presses *Review deployments*). Anything made by hand gets an `import` block in the same change, or
+   a written exception.
 6. **Never a destroy or replace from CI** — the plan fails on any delete; only a
    `workflow_dispatch` with `allow_destroy=true` gets past, deliberately.
 7. **Workers ship on merge** when anything they are built from changed since their last deploy
@@ -55,11 +52,10 @@ only ever fast-forwarded. A migration ships in the pull request of the worker th
    the emergency road; `wrangler secret put` the only home for worker secrets. **Rollback** (`make
    worker-rollback`, then a `git revert` shipped as a PR) and **staged rollout** (`workflow_dispatch`
    `mode=stage|promote`) are CICD §12; `ops-watch.yml` asks the worker daily how it is.
-8. **Never hand-edit or commit the generated half of `docs/`**; never bump a `?v=` by hand
-   (the build stamps them, preserving mtimes so a stamp never hides a source change from
-   make); never fetch a freshly stamped `?v=N` URL mid-deploy — probe a throwaway query
-   (`app.js?probe123`) instead. To force a cold site rebuild in CI, bump the cache
-   generation (`site-2-`) in both workflows.
+8. **Never hand-edit or commit the generated half of `docs/`**; never bump a `?v=` by hand (the build stamps them, preserving
+   mtimes so a stamp never hides a source change from make); never fetch a freshly stamped `?v=N` URL mid-deploy — probe a
+   throwaway query (`app.js?probe123`) instead. To force a cold site rebuild in CI, bump the cache generation (`site-2-`) in
+   both workflows.
 9. Every `uses:` is SHA-pinned — the repository requires it, nested references included;
    Dependabot bumps the pins and the npm toolchain by PR; secret scanning and push protection are on.
 10. The manual exceptions are enumerated in CICD.md §10. A manual act not on that list is drift.
@@ -84,9 +80,8 @@ CODEBASE.md's; `librarian/private/` is a separate PRIVATE clone, never a submodu
 
 ## Build and verify
 
-- **Gates**: `make tests` (the unit suite: PureScript, JS, worker, Python, CSS; runs `psbuild`
-  first); `make jscheck` (tsc + psbuild); `make check` (jscheck + linkcheck);
-  `make check-pdfs` (bucket vs manifest vs local PDFs; CI runs it with the site token).
+- **Gates**: `make tests` (the unit suite: PureScript, JS, worker, Python, CSS; runs `psbuild` first); `make jscheck`
+  (tsc + psbuild); `make check` (jscheck + linkcheck); `make check-pdfs` (bucket vs manifest vs local PDFs; CI runs it with the site token).
 - **Build**: `make css` · `bundle` (purs + esbuild + the version stamp) · `html` (a target per work; an oversized volume becomes an index over its parts) ·
   `pdf` · `migrate` · `serve` (binds 127.0.0.1 only — load-bearing) · the rest: README's target reference.
 - Builds are pinned to `SOURCE_DATE_EPOCH=1784160000` and byte-deterministic: a double
@@ -109,10 +104,9 @@ Each has a fuller passage in INFRASTRUCTURE.md — read it before touching the a
   pseudonym carries four hex of whatever minted it). The client cannot compute one: `/prefs` `me`, cached by `setMyId`,
   dropped by `setKey`. The BoardHub is the one egress `cloakIds` never sees: `#wireIn`/`#wireOut` translate at its edge.
   Either in the other's job throws NOTHING — it routes into space, in silence. No keyless roster; `weak` cannot write.
-- **`?v=` keys are stamped** (`scripts/stamp_versions.py`: nav.js, the pages, `partials/*`,
-  content.py; keys are content hashes; runtime keys via `window.mcAsset`); only `sw.js` is unkeyed.
-  Cloudflare treats a `?v=N` URL as immutable — a probe mid-deploy freezes old bytes under the new
-  key for ever. The deploy job purges `sw.js` + `version.json`; HTML is never edge-cached.
+- **`?v=` keys are stamped** (`scripts/stamp_versions.py`: nav.js, the pages, `partials/*`, content.py; keys are content
+  hashes; runtime keys via `window.mcAsset`); only `sw.js` is unkeyed. Cloudflare treats a `?v=N` URL as immutable — a probe
+  mid-deploy freezes old bytes under the new key for ever. The deploy job purges `sw.js` + `version.json`; HTML is never edge-cached.
 - **Never block what Cloudflare injects** (2026-10-09, `test_csp.py`): the CSP ENFORCES only script-free directives; script-src (our
   inline scripts by hash, a moving one via `csp_hashes.OVERLAP`) and Trusted Types REPORT — script URLs via the `default` policy
   atop `nav.js` (origins = `script-src`'s hosts), the HTML parse via `mc-doc`. COOP `same-origin`; HSTS preloaded.
@@ -158,13 +152,9 @@ Each has a fuller passage in INFRASTRUCTURE.md — read it before touching the a
   ships OFF, `Domain.Merecat.switchOnFrom`) answer every public read as nonexistence — "no such page", never a hint. A new merecat
   surface asks the switch first (`merecat_switch.test`, `merecat_on.test`); off, it is named nowhere a member looks (`shadowExcl`, `notifHideMerecat`).
 - A symptom that moves with the code is the code's fault — stop relocating it (the Turnstile postmortem).
-- **A touch on an overlay must never reach the page behind it**: `mc-sheet` contains its own
-  overscroll, its scrim is `touch-action:none`, and it locks the document while open
-  (`html.mc-sheet-open`, body fixed at the saved offset). A new overlay reuses the sheet or
-  the same three layers.
-- **A DM message's acts live on ONE surface**, the press-and-hold (right-click, the hover ⌄, or
-  the reaction pill on desktop): react · reply · copy · edit · save · delete — never a link row or
-  a ⋯ on the bubble.
+- **A touch on an overlay must never reach the page behind it**: `mc-sheet` contains its own overscroll, its scrim is
+  `touch-action:none`, and it locks the document while open (`html.mc-sheet-open`, body fixed at the saved offset). A new
+  overlay reuses the sheet or the same three layers.
 - **Every unread number is WORDS, from one fragment** (`dmUnreadCount` in the worker's `lib.ts`):
   the inbox row's badge, `/dm/threads`'s `unread_total`, the thread's unread line and the tab bar's
   own `/dm/unread` all sum it — the tab and the rows it opens onto must add up, and both roads feed
@@ -187,10 +177,11 @@ Each has a fuller passage in INFRASTRUCTURE.md — read it before touching the a
   hero (a six-item bar cannot centre one). Each is `flex: 1 1 0; min-width: 0` with a nowrap, viewport-scaled label:
   a tab left at the default `min-width: auto` lets its longest word refuse to shrink and eat its neighbours' width on
   a narrow phone. A tab carrying a badge says the count in its `aria-label` (`badgeLabel`) — a red disc reads as nothing.
-- **ONE press-and-hold surface, ONE reaction grammar, ONE bell** (2026-09-12). The surface is
-  `client/surface.ts` (`openActs` the overlay — bar · lit hole · acts — `armHold` the gestures);
-  the DM, every board post (topic head, reply, article-page comment) and every feed post and
-  comment open THAT one — a post through `postMenu` (the ⋯, and the hold it arms on `opts.hold`), never a menu of its own.
+- **ONE press-and-hold surface, ONE reaction grammar, ONE bell** (2026-09-12). The surface is `client/surface.ts`
+  (`openActs` the overlay — bar · lit hole · acts — `armHold` the gestures); the DM, every board post (topic head, reply,
+  article-page comment) and every feed post and comment open THAT one — a post through `postMenu` (the ⋯, and the hold it
+  arms on `opts.hold`), never a menu of its own; a DM's acts (right-click, hover ⌄, or reaction pill on desktop: react ·
+  reply · copy · edit · save · delete) live there alone, never a link row or a ⋯ on the bubble.
 - **DMs are never AI-screened** — text, edits, media, system notices: none. A message is E2E
   ciphertext (the server could not read it) and privacy is the point; Turnstile on the send
   stays (a bot gate, not a reader). `tests/worker/dm_privacy.test.ts` sweeps every DM
@@ -202,19 +193,17 @@ Each has a fuller passage in INFRASTRUCTURE.md — read it before touching the a
   whose URL carries the call's id, and the engine (`app/call.ts` `wake`) fetches the offer and
   rings an answerable panel — as far as a web app on a phone can go (no CallKit for the web; the
   notification is the swipe). A late answer re-sends the caller's ICE. The ring is 45 s.
-- **Haptics are the shell's one engine** (`app/haptic.ts`, `window.mcHaptic`): a hold, a pick,
-  an armed swipe or pull, the ring's pattern — the Vibration API where it exists (Android);
-  iOS has none and no road around it; never before the first real tap, never elsewhere by
-  hand. Tastefully: small numbers, no buzz on a send or a release.
+- **Haptics are the shell's one engine** (`app/haptic.ts`, `window.mcHaptic`): a hold, a pick, an armed swipe or pull, the
+  ring's pattern — the Vibration API where it exists (Android); iOS has none and no road around it; never before the first
+  real tap, never elsewhere by hand. Tastefully: small numbers, no buzz on a send or a release.
 - **Badges are the shell's, reading marks read, a count paints only while FRESH** (`Domain.Cache.badgeShows`:
   past its TTL it is last visit's number — the bar shows none, `app/badges.ts` asks at once). Both refresh on
   every page the socket reaches (a `dm` frame not for the thread shown, a `notification` unless its list is
   open, a stale cache on reconnect) — never in a boot, never a poller, never re-stamped.
-- **Phones show no footer except on the home tab** (`body.mc-app:not([data-mc-tab="home"])
-  mc-footer`; the shell stamps `data-mc-tab` on every navigation); the footer's information lives
-  in Settings → About, a themed dialog (`mcDialog`: the overlay's three layers, Escape taken on
-  the window so the sheet under it stays). `FOOTER_LINKS` is the one list — a new footer door goes
-  there. Desktop keeps its footers. A chat screen scrolls to ITS foot (`endGap`), never the document's.
+- **Phones show no footer except on the home tab** (`body.mc-app:not([data-mc-tab="home"]) mc-footer`; the shell stamps
+  `data-mc-tab` on every navigation); the footer's information lives in Settings → About, a themed dialog (`mcDialog`: the
+  overlay's three layers, Escape taken on the window so the sheet under it stays). `FOOTER_LINKS` is the one list — a new
+  footer door goes there. Desktop keeps its footers. A chat screen scrolls to ITS foot (`endGap`), never the document's.
 - **Presence is the hub's word alone, and the hub is SHARDED** (`Domain.Hub`, 2026-09-17): online is a live socket under mode
   "auto" (`Domain.Presence.isVisible`); `profiles.last_seen_at` is the BoardHub's alone (the last disconnect under "auto" stamps,
   an "off" auth clears; the mode rides the auth frame, never a column — served as-is, which IS the privacy rule). `HUB_SHARDS`
@@ -223,10 +212,13 @@ Each has a fuller passage in INFRASTRUCTURE.md — read it before touching the a
   synthesizes the click after the finger lifts and withholds it at will (iOS: a tap that stops a
   decelerating page; a tap whose hover it judges to have changed content — live: Inbox pressed,
   the tab tinted, the page never moved, a second press worked).
-- **Nothing scrolls sideways on a phone**: `body{overflow-x:clip}` is the net, not the fix. A
-  new surface must fit 390px — a flex row wraps or its items may shrink, an edge-to-edge
-  pull uses `var(--page-pad)`, and a JS-injected style block must agree with the
-  stylesheet (it is injected later and wins). Sweep with `webtest/test_hscroll.py`.
+- **Nothing scrolls sideways on a phone**: `body{overflow-x:clip}` is the net, not the fix. A new surface must fit 390px — a
+  flex row wraps or its items may shrink, an edge-to-edge pull uses `var(--page-pad)`, and a JS-injected style block must agree
+  with the stylesheet (it is injected later and wins). Sweep with `webtest/test_hscroll.py`.
+- **The social layer is an app, not a forum** (2026-12-08, `docs/architecture/SOCIAL_UI.md`): Feed, Community, Inbox, Profile and
+  Merecat are PEERS — the bar's title is the header, no crumb or intro line; a sub-screen adds at most ONE parent chip (`.mc-up`).
+  Controls, rows and cards come only from the closed `mc-*` set; underline only on `a.body-link`; no "·" action strip, no "(state)"
+  label, no emoji label; feed composers open collapsed, formatting behind Aa. `app_not_forum.test` sweeps.
 
 ## Architecture in brief
 

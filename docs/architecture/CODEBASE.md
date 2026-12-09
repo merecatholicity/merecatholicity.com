@@ -3,7 +3,8 @@
 *A newcomer's first document. It answers six questions honestly, with measured
 numbers, and lays out where every piece of logic lives (and is moving). If you
 read one file before touching the code, read this one, then `CLAUDE.md` (the
-rulebook), `docs/architecture/INFRASTRUCTURE.md` (the infra reference) and `README.md` (how
+rulebook), `docs/architecture/SOCIAL_UI.md` (the social app design system),
+`docs/architecture/INFRASTRUCTURE.md` (the infra reference) and `README.md` (how
 the site is built).*
 
 Status: this is a living document. It was written mid-refactor (the "full TypeScript
