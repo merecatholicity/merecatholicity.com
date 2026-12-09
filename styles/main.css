@@ -1053,7 +1053,7 @@ a.comment-author-link:hover { text-decoration: underline; }
 .profile-avatar-zoom { cursor: zoom-in; }
 .profile-avatar-zoom:focus-visible { outline: 2px solid var(--maroon); outline-offset: 2px; }
 .profile-names { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 0.15rem; }
-.profile-name { font-weight: 700; color: var(--ink); font-size: 1.5rem; line-height: 1.15; overflow-wrap: anywhere; }
+.profile-name { font-weight: 600; color: var(--ink); font-size: 1.5rem; line-height: 1.15; overflow-wrap: anywhere; }
 .profile-assigned { color: var(--muted-c); font-size: 0.85rem; overflow-wrap: anywhere; }
 .profile-faith { color: var(--muted-c); font-size: 0.9rem; }
 @media (min-width: 601px) {
