@@ -2,9 +2,9 @@
 """test_app_surfaces.py — Layer-2 check for the social app surfaces (SOCIAL_UI.md).
 
 Verifies at 390px (phone) and 1280px (desktop) across Feed, Community, Inbox,
-Profile, Room, and Topic:
-  - Top-level screens (Feed, Community, Inbox, Profile) have zero .board-crumb
-    and zero .mc-up.
+Profile, Notifications, Room, and Topic:
+  - Top-level / app-wide screens (Feed, Community, Inbox, Profile, Notifications)
+    have zero .board-crumb and zero .mc-up.
   - No visible element inside section.board outside a.body-link carries a
     computed text-decoration-line of 'underline'.
   - When keyed, Feed renders the collapsed .wall-start composer card; on
@@ -34,6 +34,7 @@ TOP_LEVEL = [
     ('Community', 'community.html'),
     ('Inbox', 'messages.html'),
     ('Profile', 'profile.html'),
+    ('Notifications', 'community.html?notifications=1'),
 ]
 
 SURFACE_PROBE = r"""

@@ -632,7 +632,8 @@ class SocialAppVocabulary(unittest.TestCase):
         for n in (1, 2, 3):
             self.assertNotIn(f"/* social:S{n} */", self.src)
         for retired in (".comment-admin{", ".board-locked{", ".board-audit-link{", ".topic-pages{",
-                        ".dm-unread-badge{", ".board-topic.dm-row-unread{", ".board-topic-head .comments-rss"):
+                        ".dm-unread-badge{", ".board-topic.dm-row-unread{", ".board-topic-head .comments-rss",
+                        ".board-crumb"):
             self.assertNotIn(retired, self.css, retired + " should be retired from the build")
         for m in re.finditer(r"([^{};]*:hover[^{};]*)\{([^}]*text-decoration:underline[^}]*)\}", self.css):
             self.assertNotRegex(m.group(1), r"\.(?:board|wall|comment|user|identity)-",

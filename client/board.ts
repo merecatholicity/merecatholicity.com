@@ -723,7 +723,7 @@ trace('submit: board post');
     if (!(id > 0)) { section.appendChild(el('p', 'comments-status', 'No such post.')); return; }
     /* A single post is PUBLIC: no identity needed to read it and its interactions.
        Liking/commenting is gated inside wallPostNode (it opens onboarding). */
-    document.title = 'Post | Community';
+    document.title = 'Post | Mere Catholicity';
     var holder = el('div', 'wall-list'); section.appendChild(holder);
     holder.appendChild(skeleton());
     fetch(API + '/wall/post/get', { method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -955,31 +955,30 @@ trace('submit: board post');
     section.textContent = '';
     document.title = 'Recent activity | Community';
     segNav(1);
-    var box = el('div', 'board-topics');
-    box.appendChild(el('p', 'comments-status', 'Loading…'));
+    var box = el('div', 'mc-list');
+    box.appendChild(skeleton('short'));
     section.appendChild(box);
     cachedJson(API + '/recent?p=' + p + freshParam('&'), undefined, 45000).then(function (d: any) {
       if (!d || !d.ok) throw new Error((d && d.error) || 'failed');
       box.textContent = '';
       if (!d.items.length) { box.appendChild(el('p', 'comments-status', 'Nothing here yet.')); return; }
       d.items.forEach(function (it: any) {
-        var row = el('div', 'board-topic');
-        var left = el('div', 'board-topic-left');
-        var a = el('a', 'board-topic-title', it.topic_title || 'A topic');
-        a.href = 'community.html?topic=' + it.topic_id + (it.parent_id ? '#comment-' + it.id : '');
-        left.appendChild(a);
+        var row = el('a', 'mc-row');
+        row.href = 'community.html?topic=' + it.topic_id + (it.parent_id ? '#comment-' + it.id : '');
+        var main = el('div', 'mc-row-main');
+        main.appendChild(el('div', 'mc-row-t', it.topic_title || 'A topic'));
         var who = it.nick || (it.author_hash ? displayName(it.author_hash) : 'Anonymous');
-        left.appendChild(el('div', 'board-cat-desc', who + (it.parent_id ? ' replied' : ' opened the topic')));
-        if (it.body) left.appendChild(el('div', 'board-intro', String(it.body).slice(0, 160)));
-        row.appendChild(left);
-        var svs = el('div', 'board-stats', fmtTimeCompact(it.created_at));
+        main.appendChild(el('div', 'mc-row-s', who + (it.parent_id ? ' replied' : ' opened the topic')));
+        if (it.body) main.appendChild(el('div', 'mc-row-s', String(it.body).slice(0, 160)));
+        row.appendChild(main);
+        var svs = el('div', 'mc-row-end', fmtTimeCompact(it.created_at));
         svs.title = fmtDateTime(it.created_at);
         row.appendChild(svs);
         box.appendChild(row);
       });
       var pager = el('p', 'board-pages');
-      if (p > 1) { var pv = el('a', null, '‹ Newer'); pv.href = 'community.html?recent=1&p=' + (p - 1); pager.appendChild(pv); pager.appendChild(document.createTextNode(' ')); }
-      if (d.more) { var nx = el('a', null, 'Older ›'); nx.href = 'community.html?recent=1&p=' + (p + 1); pager.appendChild(nx); }
+      if (p > 1) { var pv = el('a', null, 'Newer'); pv.href = 'community.html?recent=1&p=' + (p - 1); pager.appendChild(pv); pager.appendChild(document.createTextNode(' ')); }
+      if (d.more) { var nx = el('a', null, 'Older'); nx.href = 'community.html?recent=1&p=' + (p + 1); pager.appendChild(nx); }
       if (pager.firstChild) section.appendChild(pager);
     }).catch(function () {
       box.textContent = '';
@@ -993,8 +992,8 @@ trace('submit: board post');
     section.textContent = '';
     document.title = 'Saved posts | Community';
     segNav(2);
-    var box = el('div', 'board-topics');
-    box.appendChild(el('p', 'comments-status', 'Loading…'));
+    var box = el('div', 'mc-list');
+    box.appendChild(skeleton('short'));
     section.appendChild(box);
     fetchRetry(API + '/bookmarks', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -1009,14 +1008,13 @@ trace('submit: board post');
         return;
       }
       d.items.forEach(function (it: any) {
-        var row = el('div', 'board-topic');
-        var left = el('div', 'board-topic-left');
-        var a = el('a', 'board-topic-title', it.label || (it.kind === 'topic' ? 'A topic' : 'A feed post'));
-        a.href = it.kind === 'topic' ? ('community.html?topic=' + it.ref) : ('feed.html?post=' + it.ref);
-        left.appendChild(a);
-        left.appendChild(el('div', 'board-cat-desc', it.kind === 'topic' ? 'Forum topic' : 'Feed post'));
-        row.appendChild(left);
-        var right = el('div', 'board-stats');
+        var row = el('div', 'mc-row');
+        var main = el('a', 'mc-row-main');
+        main.href = it.kind === 'topic' ? ('community.html?topic=' + it.ref) : ('feed.html?post=' + it.ref);
+        main.appendChild(el('div', 'mc-row-t', it.label || (it.kind === 'topic' ? 'A topic' : 'A feed post')));
+        main.appendChild(el('div', 'mc-row-s', it.kind === 'topic' ? 'Forum topic' : 'Feed post'));
+        row.appendChild(main);
+        var right = el('div', 'mc-row-end');
         var un = el('button', 'mc-btn mc-btn-g', 'Remove');
         un.type = 'button';
         un.addEventListener('click', function () {
@@ -1027,8 +1025,8 @@ trace('submit: board post');
         box.appendChild(row);
       });
       var pager = el('p', 'board-pages');
-      if (p > 1) { var pv = el('a', null, '‹ Back'); pv.href = 'community.html?saved=1&p=' + (p - 1); pager.appendChild(pv); pager.appendChild(document.createTextNode(' ')); }
-      if (d.more) { var nx = el('a', null, 'More ›'); nx.href = 'community.html?saved=1&p=' + (p + 1); pager.appendChild(nx); }
+      if (p > 1) { var pv = el('a', null, 'Previous'); pv.href = 'community.html?saved=1&p=' + (p - 1); pager.appendChild(pv); pager.appendChild(document.createTextNode(' ')); }
+      if (d.more) { var nx = el('a', null, 'Next'); nx.href = 'community.html?saved=1&p=' + (p + 1); pager.appendChild(nx); }
       if (pager.firstChild) section.appendChild(pager);
     }).catch(function () {
       box.textContent = '';

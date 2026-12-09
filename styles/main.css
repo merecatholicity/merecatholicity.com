@@ -905,8 +905,6 @@ section.comments.board { margin-top: 1rem; }
    untouched. */
 section.comments.board { min-height: 100vh; }
 .board-intro { color: var(--muted-c); margin: 0.4em 0; }
-.board-crumb { color: var(--muted-c); font-size: 0.95rem; }
-.board-crumb a { color: var(--maroon); }
 /* ONE list design on both breakpoints (mc-list / mc-row): a card of hairline-separated rows. */
 .board-cats, .board-topics, .mc-list { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg); overflow: hidden; margin: 0.8rem 0; padding: 0; }
 /* P3-c: labelled group headers over the room lists (Common rooms / In-house by
@@ -1711,9 +1709,8 @@ body.mc-kb-open .mc-sheet {
   .merecat-msg, .dm-msg { animation: mc-bubblein 0.22s ease; }
 }
 
-/* ---- Phase 5 (phones only): breadcrumbs give way to the app bar's title ---- */
+/* ---- Phase 5 (phones only) ---- */
 @media (max-width: 600px) {
-  .board-crumb { display: none !important; }
   /* dim the back arrow at the very start of history */
   .mc-ab-dim { opacity: 0.35; }
 }
@@ -1797,7 +1794,7 @@ nav.site { display: none !important; }
 /* Applied to UI CONTAINERS; their descendants inherit. Long-form article prose is
    NOT in any of these containers, so it keeps the body serif. */
 .btn, .btn-read, .btn-pdf, .btn-amazon, .btn-send, .btn-anon, .md-btn,
-section.comments, .board-cats, .board-topics, .board-crumb, .board-pages,
+section.comments, .board-cats, .board-topics, .board-pages,
 .profile, .mc-cardnav, .mc-screen-title,
 mc-deskbar, mc-appbar, mc-tabbar, mc-sheet, mc-home, mc-settings, mc-sidebar,
 .bible-bar, .bible-player, .bp-time, .bible-chapters,

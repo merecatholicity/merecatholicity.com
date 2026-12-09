@@ -1,9 +1,11 @@
 /* The social layer is an app, not a forum (2026-12-08, docs/architecture/SOCIAL_UI.md).
  * Layer-1 textual sweep locking the seven app-surface invariants across every
  * social client/view file and the built docs/style.css:
- *   1. Zero crumb() / crumbTpl() calls in social files (admin-only).
- *   2. mc-up appears ONLY in the six sub-screen renderers (D-B6):
- *      McBoardCat, McTopic, McSearch, McNotifications, viewPost, viewDm.
+ *   1. crumb() / crumbTpl() / .board-crumb are completely retired across social,
+ *      admin, util, comments, and style.css.
+ *   2. mc-up appears ONLY in the five social sub-screen renderers (D-B6):
+ *      McBoardCat, McTopic, McSearch, viewPost, viewDm (plus admin_kit.ts
+ *      sub-screens, never Admin hub or McNotifications).
  *   3. Zero createTextNode(' · ') action-strip joins in social files.
  *   4. Zero banned forum copy literals in social files.
  *   5. Zero emoji (\p{Extended_Pictographic}) in UI button/anchor/utilBtnLabel/
@@ -59,19 +61,19 @@ function sliceBetween(src: string, startMarker: string, endMarker?: string): str
   return src.slice(start, end);
 }
 
-/* 1. Zero crumb() / crumbTpl() calls across all social files. */
-test('1. zero crumb() / crumbTpl() calls across social files', () => {
+/* 1. crumb() / crumbTpl() / .board-crumb are completely retired across the codebase. */
+test('1. crumb() / crumbTpl() / .board-crumb are completely retired', () => {
   const hits: string[] = [];
-  for (const rel of SOCIAL_FILES) {
-    const code = readSocial(rel);
-    const m = code.match(/\b(?:crumb|crumbTpl)\s*\(/g);
+  for (const rel of [...SOCIAL_FILES, 'app/views/admin_kit.ts', 'app/views/util.ts', 'client/comments.ts']) {
+    const code = stripComments(readFileSync(join(root, rel), 'utf8'));
+    const m = code.match(/\b(?:crumb|crumbTpl)\s*\(|board-crumb/g);
     if (m) hits.push(`${rel}: ${m.join(', ')}`);
   }
-  assert.deepEqual(hits, [], 'crumbs are admin-only; social surfaces use chrome titles or at most one .mc-up');
+  assert.deepEqual(hits, [], 'crumb(), crumbTpl(), and .board-crumb are completely retired');
 });
 
-/* 2. mc-up appears ONLY inside the six sub-screen renderers (D-B6). */
-test('2. mc-up appears only inside sub-screen renderers (McBoardCat, McTopic, McSearch, McNotifications, viewPost, viewDm)', () => {
+/* 2. mc-up appears ONLY inside the five social sub-screen renderers (D-B6) and admin sub-screens. */
+test('2. mc-up appears only inside sub-screen renderers (McBoardCat, McTopic, McSearch, viewPost, viewDm, admin sub-screens)', () => {
   const noUpFiles = [
     'client/wall.ts',
     'client/composer.ts',
@@ -100,12 +102,15 @@ test('2. mc-up appears only inside sub-screen renderers (McBoardCat, McTopic, Mc
   assert.ok(/upTo\(/.test(topicClass), 'McTopic must emit its parent chip via upTo()');
   assert.ok(/\bCOMMUNITY\b/.test(searchClass), 'McSearch must emit its parent chip');
 
-  // app/views/member.ts: McNotifications only, never McUsers
+  // app/views/member.ts: neither McUsers nor McNotifications emits mc-up
   const memberView = readSocial('app/views/member.ts');
-  const usersClass = sliceBetween(memberView, 'class McUsers', 'class McNotifications');
-  const notifsClass = sliceBetween(memberView, 'class McNotifications');
-  assert.equal(usersClass.includes('mc-up') || /\bUP\b/.test(usersClass), false, 'McUsers must not emit mc-up');
-  assert.equal(notifsClass.includes('mc-up') || /\bUP\b/.test(notifsClass), true, 'McNotifications must emit mc-up');
+  assert.equal(memberView.includes('mc-up'), false, 'McUsers and McNotifications are top-level/app-wide and must not emit mc-up');
+
+  // app/views/admin_kit.ts: sub-screens only, never hub
+  const adminKit = stripComments(readFileSync(join(root, 'app/views/admin_kit.ts'), 'utf8'));
+  const adminPageBody = sliceBetween(adminKit, 'export function adminPage', 'export type PillTone =');
+  assert.match(adminPageBody, /screen\.id === 'hub'\s*\?\s*nothing/, 'admin hub renders no mc-up');
+  assert.equal(adminPageBody.includes('mc-up'), true, 'admin sub-screens render mc-up');
 
   // client/board.ts: viewPost only, never viewRecent / viewSaved / viewJoin
   const boardClient = readSocial('client/board.ts');

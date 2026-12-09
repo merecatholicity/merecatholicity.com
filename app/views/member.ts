@@ -14,11 +14,10 @@ import { cachedJson, fetchRetry, peekJson } from '../transport.ts';
 const PER_USERS = 20;
 
 /* Community's four top-level views, Members current (the index and the classic
-   Recent/Saved draw the same four); Notifications is a sub-screen with ONE parent chip. */
+   Recent/Saved draw the same four). */
 const segTpl = (keyed: boolean) => html`<nav class="mc-seg">${[['Rooms', ''], ['Recent', '?recent=1'], ['Saved', '?saved=1'], ['Members', '?users=1']]
   .slice(0, keyed ? 4 : 2)
   .map(([t, q]) => html`<a href=${'community.html' + q} aria-current=${t === 'Members' ? 'page' : nothing}>${t}</a>`)}</nav>`;
-const UP = html`<a class="mc-up" href="community.html">‹ Community</a>`;
 
 class McUsers extends LitElement {
   declare kit: any;
@@ -125,7 +124,7 @@ class McNotifications extends LitElement {
   createRenderRoot() { return this; }
   connectedCallback() {
     super.connectedCallback();
-    document.title = 'Notifications | Community';
+    document.title = 'Notifications | Mere Catholicity';
     if (!this.kit.state.key) { this.err = 'gate'; return; }
     this.load();
     /* Live: a notification pushed over the private user scope reloads the list
@@ -157,24 +156,27 @@ class McNotifications extends LitElement {
   render() {
     const kit = this.kit;
     if (!kit) return nothing;
-    const head = UP;
-    if (this.err === 'gate') return html`${head}<p class="comments-status">Notifications need an identity. Create one on the board front page.</p>`;
-    if (this.err === 'load') return html`${head}<p class="comments-status">Notifications could not be loaded.${retryTpl(this, { kit: this.kit })}</p>`;
-    if (!this.d) return html`${head}${skelTpl()}`;
+    if (this.err === 'gate') return html`<p class="comments-status">Sign in or create an identity to view notifications.</p>`;
+    if (this.err === 'load') return html`<p class="comments-status">Notifications could not be loaded.${retryTpl(this, { kit: this.kit })}</p>`;
+    if (!this.d) return html`${skelTpl()}`;
     const d = this.d;
-    if (!d.items.length) return html`${head}<p class="comments-status mc-empty">No notifications yet. Post in a thread to follow it; you will hear when someone replies or names you.</p>`;
+    if (!d.items.length) return html`<p class="comments-status mc-empty">No notifications yet. Post in a thread to follow it; you will hear when someone replies or names you.</p>`;
     const href = (i: number) => 'community.html?notifications=1&p=' + i;
-    return html`${head}
+    return html`
       ${pagerTpl(d.total, d.per, d.page, href)}
-      <div class="board-topics">${d.items.map((it: any) => {
+      <div class="mc-list">${d.items.map((it: any) => {
         /* The sentence and the door are the kernel's (Domain.Notif) — the one
            map the classic list and the bell sheet render from too. */
         const label = notifLabel(it);
         const to = notifHref(it);
-        return html`<div class="board-topic"><div class="board-topic-left">
-          ${it.read_at ? nothing : html`<span class="mc-dot"></span> `}<a class=${'board-topic-title' + (it.read_at ? '' : ' dm-unread')} href=${to}>${label}</a>
-          ${it.snippet && notifHasSnippet(it.kind) ? html`<div class="board-intro">${it.snippet}</div>` : nothing}
-          </div><div class="board-stats" title=${kit.fmtDateTime(it.created_at)}>${kit.fmtTimeCompact(it.created_at)}</div></div>`;
+        return html`<a class="mc-row" href=${to}>
+          ${it.read_at ? nothing : html`<span class="mc-dot"></span>`}
+          <div class="mc-row-main">
+            <div class=${'mc-row-t' + (it.read_at ? '' : ' dm-unread')}>${label}</div>
+            ${it.snippet && notifHasSnippet(it.kind) ? html`<div class="mc-row-s">${it.snippet}</div>` : nothing}
+          </div>
+          <div class="mc-row-end" title=${kit.fmtDateTime(it.created_at)}>${kit.fmtTimeCompact(it.created_at)}</div>
+        </a>`;
       })}</div>
       ${pagerTpl(d.total, d.per, d.page, href)}`;
   }

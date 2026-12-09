@@ -1248,22 +1248,6 @@ import type { Boot } from './boot';
 
   /* ---- The Community ---- */
 
-  function crumb(parts: any) {
-    var p = el('p', 'board-crumb');
-    parts.forEach(function (part: any, i: any) {
-      if (i) p.appendChild(document.createTextNode(' › '));
-      if (part[1]) {
-        var a = el('a', null, part[0]);
-        a.href = part[1];
-        p.appendChild(a);
-      } else {
-        p.appendChild(el('span', null, part[0]));
-      }
-    });
-    section.appendChild(p);
-    return p;
-  }
-
   /* The placeholder every view stands up while it waits: a spinner, centred in
      the space the content will fill. It replaced shaped grey blocks, which the
      owner reported reading as "no spinner" on exactly the screens that had
@@ -1489,7 +1473,7 @@ import type { Boot } from './boot';
          /config decides before anything renders (one cached GET).
          Logged-out merecat gets the SAME clean join prompt + registration modal as
          Profile/Inbox — not the old inline identity drawer embedded in the page. */
-      section.appendChild(el('p', 'comments-status', 'Loading…'));
+      section.appendChild(skeleton('short'));
       merecatCfg().then(function (on: boolean) {
         section.textContent = '';
         if (!on) return viewNoSuchPage();
@@ -1516,7 +1500,7 @@ import type { Boot } from './boot';
          one edge-cached GET, usually already in mcStore's per-URL cache. */
       var fpost = params.get('post');
       if (!socialRead()) return viewNoSuchPage();
-      section.appendChild(el('p', 'comments-status', 'Loading…'));
+      section.appendChild(skeleton('short'));
       socialCfg().then(function (on: boolean) {
         section.textContent = '';
         if (!on) return viewNoSuchPage();
@@ -1719,7 +1703,7 @@ import type { Boot } from './boot';
     });
   }
   /* ---- Wave F: the feature modules, installed per boot ---- */
-  Object.assign(B, { API, BOARD, MERECAT_API, MERECAT_BOT_HASH, NACL_SRC, appConfirm, asset, authorNode, badgeChanged, bootSig, browserTz, busy, cachedJson, clampBody, clearKey, collectAltIps, crumb, displayName, el, enableMemberLive, fetchRetry, fillBody, fmtDateTime, fmtSecs, fmtTimeCompact, freshOpts, freshParam, getToken, go, isSharedV4Client, load, loadingLine, loginToInteract, makeKey, markThreadRead, mcDmBlobGet, mcDmBlobPut, mcDmBlobs, mountComments, myPostCount, resolveMyId, setMyId, pageBar, pageHref, pageKey, rankLine, readEase, readMark, readThrottled, route, section, setKey, sha256hex, skelInto, skeleton, stale, stampFresh, state, trace, warmToken });
+  Object.assign(B, { API, BOARD, MERECAT_API, MERECAT_BOT_HASH, NACL_SRC, appConfirm, asset, authorNode, badgeChanged, bootSig, browserTz, busy, cachedJson, clampBody, clearKey, collectAltIps, displayName, el, enableMemberLive, fetchRetry, fillBody, fmtDateTime, fmtSecs, fmtTimeCompact, freshOpts, freshParam, getToken, go, isSharedV4Client, load, loadingLine, loginToInteract, makeKey, markThreadRead, mcDmBlobGet, mcDmBlobPut, mcDmBlobs, mountComments, myPostCount, resolveMyId, setMyId, pageBar, pageHref, pageKey, rankLine, readEase, readMark, readThrottled, route, section, setKey, sha256hex, skelInto, skeleton, stale, stampFresh, state, trace, warmToken });
   /* Fetch a lazy module's chunk (once per document), install it into THIS boot,
      bind and run it, and put its exports on B. A later boot installs it eagerly. */
   B.ensure = function (name: string): Promise<void> {

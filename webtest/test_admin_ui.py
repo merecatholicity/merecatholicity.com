@@ -27,13 +27,18 @@ def set_viewport(f, w, h):
     time.sleep(0.3)
 
 
-def check_adm_invariants(f, expected_title, label):
-    """Verify `.adm` anatomy, 390px overflow, legacy class bans, and label wiring."""
+def check_adm_invariants(f, expected_title, label, is_hub=False, desktop=True):
+    """Verify `.adm` anatomy, 390px overflow, legacy class bans, `.mc-up`, `document.title`, and label wiring."""
     raw = f.js1("""
       var adm = document.querySelector('.adm');
       if (!adm) return JSON.stringify({ legacy: true });
       var titleEl = adm.querySelector('.adm-title');
       var title = titleEl ? titleEl.textContent.trim() : '';
+      var crumbs = document.querySelectorAll('.board-crumb').length;
+      var ups = Array.from(adm.querySelectorAll('.mc-up')).map(function(el) {
+        var cs = getComputedStyle(el);
+        return { text: (el.textContent || '').trim(), vis: cs.display !== 'none' && cs.visibility !== 'hidden' };
+      });
       var hscroll = document.documentElement.scrollWidth > window.innerWidth + 1;
       var badLegacy = [];
       ['.trust-toggle', '.board-topic', '.key-box'].forEach(function(sel) {
@@ -51,6 +56,9 @@ def check_adm_invariants(f, expected_title, label):
       return JSON.stringify({
         legacy: false,
         title: title,
+        docTitle: document.title,
+        crumbs: crumbs,
+        ups: ups,
         hscroll: hscroll,
         scrollWidth: document.documentElement.scrollWidth,
         innerWidth: window.innerWidth,
@@ -65,6 +73,19 @@ def check_adm_invariants(f, expected_title, label):
     if expected_title:
         out.append(('%s: .adm-title matches "%s"' % (label, expected_title),
                     info['title'] == expected_title))
+    out.append(('%s: zero .board-crumb' % label, info['crumbs'] == 0))
+    if is_hub:
+        out.append(('%s: hub has zero .mc-up' % label, len(info['ups']) == 0))
+        out.append(('%s: hub document.title is "Administration | Mere Catholicity"' % label,
+                    info['docTitle'] == 'Administration | Mere Catholicity'))
+    else:
+        has_up = len(info['ups']) == 1 and 'Administration' in info['ups'][0]['text']
+        if desktop:
+            out.append(('%s: sub-screen .mc-up visible at 1280px' % label, has_up and info['ups'][0]['vis']))
+        else:
+            out.append(('%s: sub-screen .mc-up hidden at 390px' % label, has_up and not info['ups'][0]['vis']))
+        out.append(('%s: sub-screen document.title ends with "| Administration"' % label,
+                    info['docTitle'].endswith(' | Administration')))
     out.append(('%s: no horizontal overflow (%s <= %s)' % (label, info['scrollWidth'], info['innerWidth']),
                 not info['hscroll']))
     out.append(('%s: no legacy classes inside .adm (%s)' % (label, info['badLegacy']),
@@ -171,7 +192,7 @@ def main():
         f.wait("!!document.querySelector('mc-adm-hub .adm-item-link')", timeout=15)
         time.sleep(0.8)
 
-        checks += check_adm_invariants(f, 'Administration', 'hub@1280')
+        checks += check_adm_invariants(f, 'Administration', 'hub@1280', is_hub=True, desktop=True)
         checks += prove_s0_kit_widgets(f)
 
         links = json.loads(f.js1("""
@@ -184,7 +205,7 @@ def main():
 
         # Check hub at 390x844
         set_viewport(f, 390, 844)
-        checks += check_adm_invariants(f, 'Administration', 'hub@390')
+        checks += check_adm_invariants(f, 'Administration', 'hub@390', is_hub=True, desktop=False)
 
         # Sweep every hub link at 390x844 and 1280x900
         for link in links:
@@ -194,10 +215,10 @@ def main():
             f.goto(href)
             f.wait("!!document.querySelector('section.comments > *')", timeout=20)
             time.sleep(0.8)
-            checks += check_adm_invariants(f, title, '%s@390' % href)
+            checks += check_adm_invariants(f, title, '%s@390' % href, is_hub=False, desktop=False)
 
             set_viewport(f, 1280, 900)
-            checks += check_adm_invariants(f, title, '%s@1280' % href)
+            checks += check_adm_invariants(f, title, '%s@1280' % href, is_hub=False, desktop=True)
 
         # D2: ?settings=1 redirects to the Administration hub
         set_viewport(f, 1280, 900)

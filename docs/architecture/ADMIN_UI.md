@@ -26,20 +26,23 @@ cards, no pulsing. Polish, not a rebrand: an admin should never wonder whose sit
 
 ```html
 <div class="adm" data-adm-screen="{id}" data-adm-kind="{kind}">
-  <p class="board-crumb">Community › Administration › {Title}</p>   <!-- desktop only (crumbTpl; hidden ≤600px) -->
+  <a class="mc-up" href="admin.html">‹ Administration</a>           <!-- sub-screens only (desktop only; hidden ≤600px) -->
   <header class="adm-head">
-    <h1 class="adm-title">{Title}</h1>                              <!-- shown on phone too: the crumb is gone there -->
+    <h1 class="adm-title">{Title}</h1>                              <!-- shown on phone too: .mc-up is gone there -->
     <p class="adm-purpose">{one line, ≤140 chars, no period}</p>
   </header>
   {cards, in the template's order for the kind}
 </div>
-<!-- document.title = "{Title} | Community" -->
+<!-- Hub: no crumb and no .mc-up; document.title = "Administration | Mere Catholicity" -->
+<!-- Sub-screens: document.title = "{Title} | Administration" (Conversation N uses <a class="mc-up" href="admin.html?merecatthreads=1">‹ merecat questions</a>) -->
 ```
 
 - **One area name: "Administration"** — the shell `<h1>`, the Settings-sheet door (`"Administration"` /
   `"Moderation, people, platform, operations, merecat"` in `app/appchrome.ts`), the hub title, and
-  every crumb. "Administrative options", "merecat administration" as a door label and "Platform
-  settings" as a catch-all are retired names; do not reintroduce them.
+  every parent chip. Administration is a top-level app area reached from Settings → Administration,
+  never a child of Community; `.board-crumb` and `crumbTpl()` are retired. "Administrative options",
+  "merecat administration" as a door label and "Platform settings" as a catch-all are retired names;
+  do not reintroduce them.
 - **A screen never writes its own crumb, title or `document.title`.** `adminPage()` does, from the
   registry entry. A screen is a body handed to `adminPage()`; nothing else.
 - **There is NO screen-level mode line** (v2 D4: `adm-mode` is retired). Mixed screens — Alerts,

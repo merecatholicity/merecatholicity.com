@@ -137,10 +137,10 @@ export function installAdmin(B: Boot) {
     var note = el('p', 'comments-status', '');
     note.setAttribute('role', 'status');
     note.setAttribute('aria-live', 'polite');
-    var save = el('button', 'btn btn-send', 'Save profile') as HTMLButtonElement;
+    var save = el('button', 'mc-btn mc-btn-p', 'Save profile') as HTMLButtonElement;
     save.type = 'button';
-    var cancel = el('a', 'identity-action', 'Cancel') as HTMLAnchorElement;
-    cancel.href = '#';
+    var cancel = el('button', 'mc-btn mc-btn-g', 'Cancel') as HTMLButtonElement;
+    cancel.type = 'button';
     slot.appendChild(save);
     slot.appendChild(document.createTextNode(' '));
     slot.appendChild(cancel);
