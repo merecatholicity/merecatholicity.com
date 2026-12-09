@@ -409,3 +409,63 @@ test('admin governance: /profile/admin updates or clears faith & faith_detail, a
 
   db.close();
 });
+
+test('POST /api/comments/prefs sets initial signup nick once with AI screening, rejects merecat, and keeps verified_at NULL', async () => {
+  const db = freshDb();
+  const aiSeen: string[] = [];
+  const env = makeEnv({ db, vars: { PUBLIC_ID_PEPPER: PEPPER, MODERATION_MODE: 'ai' } });
+  env.AI = {
+    run: async (_model: string, input: { messages: Array<{ role: string; content: string }> }) => {
+      const text = input.messages.map((m) => m.content).join('\n');
+      aiSeen.push(text);
+      return { response: text.includes('bad-flagged-nick') ? 'unsafe\nS10' : 'safe' };
+    },
+  };
+
+  // 1. Flagged nickname is rejected 400 and leaves nick NULL (while saving closed-enum faith)
+  const freshUser = await identity('nick-signup-user');
+  const flagged = await call(worker, env, 'POST', '/api/comments/prefs', {
+    key: freshUser.key,
+    set: { faith: 'catholic', nick: 'bad-flagged-nick' },
+  });
+  assert.equal(flagged.status, 400, JSON.stringify(flagged.json));
+  assert.equal(flagged.json.error, 'That text was flagged. Please revise it.');
+  assert.equal(aiSeen.length, 1);
+  assert.ok(aiSeen[0].includes('bad-flagged-nick'));
+
+  const rowAfterFlag = db.prepare('SELECT nick, faith, verified_at FROM profiles WHERE hash = ?').get(freshUser.hash) as Row;
+  assert.equal(rowAfterFlag.nick, null);
+  assert.equal(rowAfterFlag.faith, 'catholic');
+  assert.equal(rowAfterFlag.verified_at, null);
+
+  // 2. Librarian name 'merecat' is rejected 400
+  const libNick = await call(worker, env, 'POST', '/api/comments/prefs', {
+    key: freshUser.key,
+    set: { nick: 'Mere Cat' },
+  });
+  assert.equal(libNick.status, 400);
+  assert.equal(libNick.json.error, 'That name belongs to the librarian. Pick another.');
+
+  // 3. Valid initial nickname is saved and verified_at remains NULL
+  const ok = await call(worker, env, 'POST', '/api/comments/prefs', {
+    key: freshUser.key,
+    set: { faith: 'catholic', nick: 'Thomas' },
+  });
+  assert.equal(ok.status, 200, JSON.stringify(ok.json));
+  assert.equal(ok.json.turnstile.spared, false);
+
+  const rowAfterOk = db.prepare('SELECT nick, verified_at FROM profiles WHERE hash = ?').get(freshUser.hash) as Row;
+  assert.equal(rowAfterOk.nick, 'Thomas');
+  assert.equal(rowAfterOk.verified_at, null, '/prefs must never stamp verified_at');
+
+  // 4. Subsequent /prefs call does NOT overwrite an already-set nick
+  const overwrite = await call(worker, env, 'POST', '/api/comments/prefs', {
+    key: freshUser.key,
+    set: { nick: 'Augustine' },
+  });
+  assert.equal(overwrite.status, 200);
+  const rowAfterOverwrite = db.prepare('SELECT nick FROM profiles WHERE hash = ?').get(freshUser.hash) as Row;
+  assert.equal(rowAfterOverwrite.nick, 'Thomas', 'already-set nick is immutable via /prefs');
+
+  db.close();
+});

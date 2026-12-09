@@ -417,10 +417,15 @@ trace('submit: page comment');
       who.textContent = '';
       who.hidden = !keyed;
       if (keyed) {
-        var name = state.myNick || displayName(state.myHash), av = myAvatar();
-        var pic = el(av ? 'img' : 'span', av ? 'mc-av' : 'mc-av mc-av-ph', av ? null : name.charAt(0).toUpperCase());
-        if (av) { pic.src = API + '/avatar?hash=' + state.myHash + '&v=' + encodeURIComponent(av); pic.alt = ''; }
-        else pic.setAttribute('aria-hidden', 'true');
+        var name = state.myNick || displayName(state.myHash), av = myAvatar(), initChar = name.charAt(0).toUpperCase();
+        var pic = el(av ? 'img' : 'span', av ? 'mc-av' : 'mc-av mc-av-ph', av ? null : initChar);
+        if (av) {
+          pic.src = API + '/avatar?hash=' + state.myHash + '&v=' + encodeURIComponent(av); pic.alt = '';
+          pic.addEventListener('error', function () {
+            var ph = el('span', 'mc-av mc-av-ph', initChar); ph.setAttribute('aria-hidden', 'true');
+            pic.replaceWith(ph);
+          });
+        } else pic.setAttribute('aria-hidden', 'true');
         who.appendChild(pic);
         who.appendChild(el('span', null, name));
       }

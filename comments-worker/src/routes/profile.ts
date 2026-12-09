@@ -306,6 +306,26 @@ async function handlePrefs(request: Request, env: Env) {
         ).bind(me, fi.faith, fi.detailJson, now).run();
       }
     }
+    if ('nick' in set) {
+      if (!(await throttle(env, 'POST_LIMIT', ip, { key }))) return json({ ok: false, error: 'Too many changes at once. Wait a minute and try again.' }, 429);
+      { const floor = await keyFloor(env, 'POST_LIMIT', key); if (floor) return floor; }
+      const nick = cleanField(set.nick, MAX_NICK);
+      if (nick.error) return json({ ok: false, error: 'That profile is too long or has stray characters.' }, 400);
+      if (/merecat/i.test(String(nick.value || '').replace(/\s+/g, ''))) {
+        return json({ ok: false, error: 'That name belongs to the librarian. Pick another.' }, 400);
+      }
+      if (nick.value) {
+        const cur = await env.DB.prepare('SELECT nick FROM profiles WHERE hash = ?1').bind(me).first<{ nick: string | null }>();
+        if (!cur || !cur.nick) {
+          const { status, verdict } = await screen(env, nick.value, await isTrusted(env, me));
+          if (status !== 'live' && verdict !== 'ai-error') {
+            return json({ ok: false, error: 'That text was flagged. Please revise it.' }, 400);
+          }
+          await env.DB.prepare("UPDATE profiles SET nick = ?2, updated_at = ?3 WHERE hash = ?1 AND (nick IS NULL OR nick = '')")
+            .bind(me, nick.value, now).run();
+        }
+      }
+    }
   }
   const row = await env.DB.prepare('SELECT receipts_mode, notify_reply, notify_mention, notify_dm, calls_ok, muted, verified_at FROM profiles WHERE hash = ?1')
     .bind(me).first<PrefsRow>();

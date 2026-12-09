@@ -66,7 +66,7 @@ test('every clearable entry really is derived data', () => {
      losing it costs a refetch and nothing else. Anything added here later
      should be able to pass the same sentence. */
   const DERIVED = new Set(['mc-dm-unread', 'mc-notif-unread', 'mc-admin', 'mc-social', 'mc-merecat',
-    'mc-my-id', 'mc-flash', 'mc-posted-at', 'mc-merecat-prefill', 'mc-altip-fail:', 'mc-store:']);
+    'mc-my-id', 'mc-my-prof', 'mc-flash', 'mc-posted-at', 'mc-merecat-prefill', 'mc-altip-fail:', 'mc-store:']);
   for (const entry of listed('CLEARABLE').concat(listed('CLEARABLE_PREFIX'))) {
     assert.ok(DERIVED.has(entry),
       `${entry} was added to the clearable set — confirm it is derived data that the ` +

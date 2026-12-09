@@ -191,7 +191,7 @@ import type { Boot } from './boot';
   let loginWithKey: (key: any) => any;
   let mcSocialIcon: (name: string) => SVGElement;
   let mdEditor: (textarea: any, titleInput?: any) => any;
-  let mintIdentity: (faith: any) => any;
+  let mintIdentity: (faith: string, detail?: unknown, nick?: string) => Promise<{ key: string; hash: string; nickError?: string }>;
   let mountFaithPicker: (host: HTMLElement, init: { code?: string | null; detail?: unknown; allowClear?: boolean; legend?: string }, onChange: (sel: { code: string; detail: unknown }) => void) => void;
   let myDmKeypair: () => any;
   let notifCacheSet: (n: any) => any;
@@ -219,6 +219,7 @@ import type { Boot } from './boot';
   let socialRead: () => any;
   let startEdit: (c: any, article: any) => any;
   let syncMutedUp: () => any;
+  let syncMyProfile: (p: Record<string, unknown> | null) => void;
   let toggleMute: (hash: any) => any;
   let topicAdminCorner: (topic: any, curCat: any) => any;
   let truncate: (s: any, n: any) => any;
@@ -544,11 +545,13 @@ import type { Boot } from './boot';
     if (window.mcStore) { if (window.mcStore.forget) window.mcStore.forget(); else window.mcStore.invalidate(); }
     try {
       localStorage.removeItem('mc-admin');
-      ['mc-dm-unread', 'mc-notif-unread', 'mc-muted', 'mc-dm-verified', 'mc-key-nudged', 'mc-key-boots']
+      ['mc-dm-unread', 'mc-notif-unread', 'mc-muted', 'mc-dm-verified', 'mc-key-nudged', 'mc-key-boots', 'mc-my-prof']
         .forEach((k) => localStorage.removeItem(k));
     } catch {}
     mcPrefsFor = mcPubkeyFor = null;
     window.mcPrefs = undefined;
+    state.profile = null;
+    state.myNick = '';
     while (mcDmBlobs.length) { try { URL.revokeObjectURL(mcDmBlobs.pop()!.url); } catch {} }
   }
   function clearKey() {
@@ -662,6 +665,7 @@ import type { Boot } from './boot';
     key: getKey(),
     myHash: '',
     myNick: '',
+    profile: null,
     myAdmin: false,
     adminHint: lastAdminAnswer(),
     profileLoaded: false,
@@ -1403,7 +1407,7 @@ import type { Boot } from './boot';
     });
     return more;
   }
-  function myPostCount() { try { return (state.profile && state.profile.posts) || 0; } catch (e) { return 0; } }
+  function myPostCount() { try { return Number(state.profile && state.profile.posts) || 0; } catch (e) { return 0; } }
 
   /* The transparency panel's content. Live numbers (the shelf, the counts,
      the persona) come from /about; when that fetch fails the account still
@@ -1703,7 +1707,7 @@ import type { Boot } from './boot';
     });
   }
   /* ---- Wave F: the feature modules, installed per boot ---- */
-  Object.assign(B, { API, BOARD, MERECAT_API, MERECAT_BOT_HASH, NACL_SRC, appConfirm, asset, authorNode, badgeChanged, bootSig, browserTz, busy, cachedJson, clampBody, clearKey, collectAltIps, displayName, el, enableMemberLive, fetchRetry, fillBody, fmtDateTime, fmtSecs, fmtTimeCompact, freshOpts, freshParam, getToken, go, isSharedV4Client, load, loadingLine, loginToInteract, makeKey, markThreadRead, mcDmBlobGet, mcDmBlobPut, mcDmBlobs, mountComments, myPostCount, resolveMyId, setMyId, pageBar, pageHref, pageKey, rankLine, readEase, readMark, readThrottled, route, section, setKey, sha256hex, skelInto, skeleton, stale, stampFresh, state, trace, warmToken });
+  Object.assign(B, { API, BOARD, MERECAT_API, MERECAT_BOT_HASH, NACL_SRC, appConfirm, asset, authorNode, badgeChanged, bootSig, browserTz, busy, cachedJson, clampBody, clearKey, collectAltIps, displayName, el, enableMemberLive, fetchRetry, fillBody, fmtDateTime, fmtSecs, fmtTimeCompact, freshOpts, freshParam, getToken, go, isSharedV4Client, load, loadingLine, loginToInteract, makeKey, markThreadRead, mcDmBlobGet, mcDmBlobPut, mcDmBlobs, mountComments, myPostCount, peekJson, resolveMyId, setMyId, pageBar, pageHref, pageKey, rankLine, readEase, readMark, readThrottled, route, section, setKey, sha256hex, skelInto, skeleton, stale, stampFresh, state, trace, warmToken });
   /* Fetch a lazy module's chunk (once per document), install it into THIS boot,
      bind and run it, and put its exports on B. A later boot installs it eagerly. */
   B.ensure = function (name: string): Promise<void> {
@@ -1808,6 +1812,7 @@ import type { Boot } from './boot';
   socialRead = B.socialRead;
   startEdit = B.startEdit;
   syncMutedUp = B.syncMutedUp;
+  syncMyProfile = B.syncMyProfile;
   toggleMute = B.toggleMute;
   topicAdminCorner = B.topicAdminCorner;
   truncate = B.truncate;
@@ -1881,7 +1886,7 @@ import type { Boot } from './boot';
     SOCIAL_ORDER: SOCIAL_ORDER, SOCIAL_LABEL: SOCIAL_LABEL, mcSocialIcon: mcSocialIcon,
     dmSearchBox: dmSearchBox, dmLabel: dmLabel, dmSeenLabel: dmSeenLabel,
     dmCacheSet: dmCacheSet, dmUnreadCheck: dmUnreadCheck, markThreadRead: markThreadRead,
-    mintIdentity: mintIdentity, loginWithKey: loginWithKey, mountFaithPicker: mountFaithPicker,
+    mintIdentity: mintIdentity, loginWithKey: loginWithKey, mountFaithPicker: mountFaithPicker, syncMyProfile: syncMyProfile,
     /* admin read/observe cluster (Wave C-reads 3) */
     MERECAT_API: MERECAT_API,
     onProfile: function (cb: any) { B.profileWaiters.push(cb); },

@@ -40,6 +40,7 @@ export function installProfile(B: Boot) {
   let load: () => any;
   let makeKey: () => any;
   let mcSocialIcon: (name: any) => any;
+  let peekJson: (url: string, init?: RequestInit) => unknown;
   let playSound: (name: any, loop?: any) => any;
   let readEase: any;
   let readMark: any;
@@ -101,9 +102,21 @@ export function installProfile(B: Boot) {
   function jsonPost(body: unknown): RequestInit {
     return { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
   }
-  function syncInitialFaith(key: string, code: string, detail: unknown) {
-    if (!key || !code) return;
-    fetch(API + '/prefs', jsonPost({ key: key, set: { faith: code, faith_detail: detail ?? null } })).catch(function () {});
+  function syncInitialProfile(key: string, code: string, detail: unknown, nick?: string): Promise<{ nickError?: string }> {
+    var set: Record<string, unknown> = {};
+    if (code) { set.faith = code; set.faith_detail = detail ?? null; }
+    if (nick) set.nick = nick;
+    if (!key || (!code && !nick)) return Promise.resolve({});
+    return fetch(API + '/prefs', jsonPost({ key: key, set: set }))
+      .then(function (r) { return r.json(); })
+      .then(function (d: { ok?: boolean; error?: string }) {
+        if (d && !d.ok && nick) {
+          if (code) fetch(API + '/prefs', jsonPost({ key: key, set: { faith: code, faith_detail: detail ?? null } })).catch(function () {});
+          return { nickError: d.error || 'Could not save nickname.' };
+        }
+        return {};
+      })
+      .catch(function () { return {}; });
   }
   function isFreshProfile(p: Record<string, unknown>) {
     return !p.faith && !p.posts && !p.nick && !p.bio && !p.signature && !p.avatar && !p.handle && !p.links;
@@ -414,6 +427,16 @@ export function installProfile(B: Boot) {
       'Elsewhere it is declined, for security, spam, relevance, and quality.'));
     /* A faith declaration is required to join.
        It is kept in the browser and shown on your posts and profile. */
+    var PLIM = profileLimits();
+    box.appendChild(el('label', 'profile-label', 'Nickname (optional — shown first; your assigned hash name stays secondary)'));
+    var nickIn = el('input', 'key-input');
+    nickIn.type = 'text';
+    nickIn.maxLength = PLIM.nick;
+    nickIn.placeholder = 'Choose a nickname';
+    try { nickIn.value = sessionStorage.getItem('mc-onboard-nick') || ''; } catch (e) {}
+    box.appendChild(nickIn);
+    var nickNote = el('p', 'form-status');
+    box.appendChild(nickNote);
     var chosenFaith = getFaith() || '';
     var chosenDetail: unknown = getFaithDetail();
     box.appendChild(faithRadios(chosenFaith, chosenDetail, false, function (code: any, detail: unknown) {
@@ -442,14 +465,24 @@ export function installProfile(B: Boot) {
     var create = el('button', 'btn btn-send key-copy', 'Create');
     create.type = 'button';
     create.disabled = true;
-    function refresh() { create.disabled = !(check.checked && ageCheck.checked && chosenFaith); }
+    function refresh() {
+      var badNick = /merecat/i.test(nickIn.value.replace(/\s+/g, ''));
+      nickNote.textContent = badNick ? 'That name belongs to the librarian.' : '';
+      create.disabled = !(check.checked && ageCheck.checked && chosenFaith && !badNick);
+    }
+    nickIn.addEventListener('input', refresh);
     check.addEventListener('change', refresh);
     ageCheck.addEventListener('change', refresh);
     create.addEventListener('click', function () {
-      if (!check.checked || !ageCheck.checked || !chosenFaith) return;
-      mintIdentity(chosenFaith, chosenDetail).then(function () {
+      if (!check.checked || !ageCheck.checked || !chosenFaith || /merecat/i.test(nickIn.value.replace(/\s+/g, ''))) return;
+      try { sessionStorage.removeItem('mc-onboard-nick'); } catch (e) {}
+      mintIdentity(chosenFaith, chosenDetail, nickIn.value).then(function (res) {
         renderIdentity();
         showKeyBox();
+        if (res && res.nickError) {
+          var b = section.querySelector('.key-box');
+          if (b) b.appendChild(el('p', 'key-note', 'Nickname not saved (' + res.nickError + ') — you can set one in Profile.'));
+        }
       });
     });
     row.appendChild(create);
@@ -553,16 +586,21 @@ export function installProfile(B: Boot) {
      phones). Same steps as showAgreeBox's Create and showPasteBox's Use it; the
      sheet reloads on success (like the classic BOARD login), so these only mint,
      store, set state, and resolve — they do not repaint. */
-  function mintIdentity(faith: any, detail?: unknown) {
+  function mintIdentity(faith: string, detail?: unknown, nick?: string) {
     try { localStorage.setItem('mc-agreed-at', String(Date.now())); } catch (e) {}
     if (faith) setFaith(faith, detail);
+    var cleanNick = String(nick || '').trim().slice(0, profileLimits().nick);
+    if (/merecat/i.test(cleanNick.replace(/\s+/g, ''))) cleanNick = '';
     var key = makeKey();
     setKey(key);
     state.key = key;
     return resolveMyId().then(function (h: string) {
-      syncInitialFaith(key, faith || '', detail ?? null);
-      enableMemberLive();
-      return { key: key, hash: h };
+      if (cleanNick) syncMyProfile({ hash: h, nick: cleanNick, avatar: null, posts: 0, admin: false });
+      return syncInitialProfile(key, faith || '', detail ?? null, cleanNick).then(function (res) {
+        if (res.nickError) syncMyProfile({ hash: h, nick: '', avatar: null, posts: 0, admin: false });
+        enableMemberLive();
+        return { key: key, hash: h, nickError: res.nickError };
+      });
     });
   }
   /* The ONE road a pasted key takes into an identity — the key box here, the
@@ -655,11 +693,53 @@ export function installProfile(B: Boot) {
     box.textContent = '';
   }
 
+  function syncMyProfile(p: Record<string, unknown> | null) {
+    state.profile = p ? Object.assign({}, state.profile || {}, p) : null;
+    state.myNick = (state.profile && state.profile.nick) || '';
+    if (p && 'admin' in p) state.myAdmin = !!p.admin;
+    if (state.myHash) {
+      try {
+        localStorage.setItem('mc-my-prof', JSON.stringify({
+          h: state.myHash,
+          nick: state.myNick,
+          avatar: (state.profile && state.profile.avatar) || '',
+          posts: Number(state.profile && state.profile.posts) || 0,
+        }));
+      } catch (e) {}
+    }
+    document.dispatchEvent(new CustomEvent('mc-my-profile'));
+  }
+
+  function seedMyProfile() {
+    if (!state.myHash) return;
+    var peeked = peekJson(API + '/profile?hash=' + state.myHash + '&fresh=1') as { ok?: boolean; profile?: Record<string, unknown> } | null;
+    if (peeked && peeked.ok && peeked.profile) {
+      state.profile = peeked.profile;
+      state.myNick = (peeked.profile.nick as string) || '';
+      state.myAdmin = !!peeked.profile.admin;
+      return;
+    }
+    try {
+      var raw = localStorage.getItem('mc-my-prof');
+      var parsed = raw ? JSON.parse(raw) : null;
+      if (parsed && parsed.h === state.myHash) {
+        state.profile = {
+          hash: state.myHash,
+          nick: parsed.nick || '',
+          avatar: parsed.avatar || null,
+          posts: Number(parsed.posts) || 0,
+        };
+        state.myNick = parsed.nick || '';
+      }
+    } catch (e) {}
+  }
+
   /* Load the signed-in reader's own nick once, so their name reads the same
      to them as to everyone else (the identity line, the post buttons). Purely
      cosmetic: it only refreshes label text, never the login state. */
   function loadMyProfile() {
     if (!state.myHash) return;
+    seedMyProfile();
     cachedJson(API + '/profile?hash=' + state.myHash + '&fresh=1', undefined, 180000)
       .then(function (d) {
         /* Learn admin status from the server, the sole authority. Compare the
@@ -670,8 +750,7 @@ export function installProfile(B: Boot) {
            waiting admin view redraw itself. */
         var wasAdmin = isAdmin();
         if (d && d.ok && d.profile) {
-          state.myNick = d.profile.nick || '';
-          state.myAdmin = !!d.profile.admin;
+          syncMyProfile(d.profile);
           if (d.profile.faith) setFaith(d.profile.faith, d.profile.faith_detail);
           else if (!isFreshProfile(d.profile)) setFaith('');
         }
@@ -915,6 +994,7 @@ export function installProfile(B: Boot) {
           if (!d.ok) throw new Error(d.error || 'Could not upload the avatar.');
           stampFresh();
           p.avatar = d.avatar;
+          syncMyProfile(Object.assign({}, p, { avatar: d.avatar }));
           editProfile(card, p, done);
         }).catch(function (err) {
           avNote.textContent = err.message || 'Network error. Try again in a moment.';
@@ -992,6 +1072,7 @@ export function installProfile(B: Boot) {
             if (!d.ok) throw new Error(d.error || 'Could not remove it.');
             stampFresh();
             p.avatar = null;
+            syncMyProfile(Object.assign({}, p, { avatar: null }));
             editProfile(card, p, done);
           }).catch(function (err) { avNote.textContent = err.message; });
         });
@@ -1019,7 +1100,7 @@ export function installProfile(B: Boot) {
         .then(function (d) {
           if (!d.ok) throw new Error(d.error || 'Could not save.');
           stampFresh();
-          state.myNick = d.profile.nick || '';
+          syncMyProfile(d.profile);
           setFaith(d.profile.faith || '', d.profile.faith_detail || null);
           if (done) done(d.profile);
         })
@@ -1032,7 +1113,7 @@ export function installProfile(B: Boot) {
 
   /* Best-effort "my own" display bits for an optimistic render (the server is
      authoritative on the next load). */
-  function myNick() { try { return (state.profile && state.profile.nick) || ''; } catch (e) { return ''; } }
+  function myNick() { try { return state.myNick || (state.profile && state.profile.nick) || ''; } catch (e) { return ''; } }
   function myAvatar() { try { return (state.profile && state.profile.avatar) || ''; } catch (e) { return ''; } }
 
   /* The notification list. Opening it is reading it: the server marks every row
@@ -1133,6 +1214,7 @@ export function installProfile(B: Boot) {
     load = B.load;
     makeKey = B.makeKey;
     mcSocialIcon = B.mcSocialIcon;
+    peekJson = B.peekJson;
     playSound = B.playSound;
     readEase = B.readEase;
     readMark = B.readMark;
@@ -1153,5 +1235,5 @@ export function installProfile(B: Boot) {
        identity line too; the classic's own writes already do. */
     document.addEventListener('mc-badge', function (ev: any) { if (ev && ev.detail && ev.detail.from === 'shell') renderIdentity(); }, { signal: bootSig });
   }
-  return { bind, run, exports: { BLOCK_CONFIRM, MUTED_STORE, NOTIF_CACHE, annotateProfileMeta, authSig, blockedOut, editProfile, faithLabel, faithProfileView, getFaith, getMuted, identityAction, isBlocked, isMember, isMuted, keyFromFragment, keyNudge, loadMyProfile, loginWithKey, mintIdentity, mountFaithPicker, myAvatar, myNick, notifCacheSet, notifUnreadCheck, onLiveNotif, profileFaith, profileHref, profileLimits, profileLinkFields, renderIdentity, rotateKey, setBlock, syncMutedUp, toggleMute, viewNotifications, viewProfile, viewProfileByHandle } };
+  return { bind, run, exports: { BLOCK_CONFIRM, MUTED_STORE, NOTIF_CACHE, annotateProfileMeta, authSig, blockedOut, editProfile, faithLabel, faithProfileView, getFaith, getMuted, identityAction, isBlocked, isMember, isMuted, keyFromFragment, keyNudge, loadMyProfile, loginWithKey, mintIdentity, mountFaithPicker, myAvatar, myNick, notifCacheSet, notifUnreadCheck, onLiveNotif, profileFaith, profileHref, profileLimits, profileLinkFields, renderIdentity, rotateKey, setBlock, syncMutedUp, syncMyProfile, toggleMute, viewNotifications, viewProfile, viewProfileByHandle } };
 }

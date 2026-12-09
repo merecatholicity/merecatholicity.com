@@ -15,7 +15,7 @@ import {
   blockedReason,
   cacheHeader,
   deliverWallNotifications,
-  displayName,
+  publicName,
   getAppSettings,
   mediaKindsFor,
   isAdminHash,
@@ -268,9 +268,9 @@ async function handleReactWho(request: Request, env: Env) {
   ).bind(target, id, LIMIT + 1).all<{ author_hash: string; emoji: string; nick: string | null; avatar: string | null }>();
   const all = rows.results || [];
   const more = all.length > LIMIT;
-  const who = all.slice(0, LIMIT).map((r) => ({
-    hash: r.author_hash, nick: r.nick || displayName(r.author_hash), avatar: r.avatar || null, emoji: String(r.emoji || ''),
-  }));
+  const who = await Promise.all(all.slice(0, LIMIT).map(async (r) => ({
+    hash: r.author_hash, nick: await publicName(env, r.author_hash, r.nick), avatar: r.avatar || null, emoji: String(r.emoji || ''),
+  })));
   return json(await cloakIds(env, { ok: true, target, id, who, likers: who, more }), 200);
 }
 

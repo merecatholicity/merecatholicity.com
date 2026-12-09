@@ -2592,7 +2592,7 @@ export const WALL_COMMENT_COLS = 'c.id, c.post_id, c.author_hash, pr.nick, pr.av
 export async function wallEnrich(env: Env, rows: readonly AuthoredRow[], me: string | null): Promise<AuthoredRow[]> {
   const counts = await postCountsFor(env, rows.map((r) => r.author_hash));
   const admins = await adminSet(env);
-  const out = await Promise.all(rows.map((r) => withNames({ ...r, faith: cleanFaith(r.faith) }, counts[r.author_hash || ''] || 0, (h) => serveId(env, h), admins)));
+  const out = await Promise.all(rows.map((r) => withNames({ ...r, faith: cleanFaith(r.faith) }, counts[r.author_hash || ''] || 0, undefined, admins)));
   await stampReactions(env, 'wall', out.filter((r) => r.post_id === undefined), me);
   await stampReactions(env, 'wallc', out.filter((r) => r.post_id !== undefined), me);
   return out;

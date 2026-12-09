@@ -185,6 +185,7 @@ on page one.)
 - **The social layer is an app, not a forum — S0 through S4 (2026-12-08)** — `log/2026-12.md`
 - **The admin is one system, and `ADMIN_UI.md` is its rulebook (2026-12-08)** — `log/2026-12.md`
 - **Legacy breadcrumbs and forum subordination are retired across Admin and Social UI (2026-12-08)** — `log/2026-12.md`
+- **Single-cloaked wall avatars, primary nickname hydration, inline faith notes, and signup nicknames (2026-12-09)** — `log/2026-12.md`
 
 ### Testing policy
 

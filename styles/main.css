@@ -2470,6 +2470,7 @@ body[data-art]:not(.mc-no-art) main.prose:not(:has(section.board, mc-home, mc-li
 .wall-lb-audio { width: min(90vw, 480px); }
 .wall-lb-rail { flex: 0 0 22rem; max-width: 22rem; background: var(--bg); overflow-y: auto; padding: 1.1rem 1.15rem 2rem; }
 .wall-lb-rail .comment-head { margin-bottom: 0.4rem; }
+@media (min-width: 801px) { .wall-lb-rail > .comment-head { padding-right: 2.8rem; } }
 .wall-lb-rail .wall-comments { display: block; }
 .wall-lb-mini { padding: 0.5rem 0; }
 .wall-lb-x { position: absolute; top: 0.7rem; right: 0.9rem; width: 2.4rem; height: 2.4rem; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: rgba(0,0,0,0.55); color: #fff; cursor: pointer; z-index: 2; }

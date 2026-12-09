@@ -10,7 +10,6 @@ export function installComposer(B: Boot) {
      order of installation never matters and every body reads as it did. */
   let API: any;
   let asset: any;
-  let authorNode: (hash: any, nick: any, withSub: any, faith?: any, posts?: any) => any;
   let blockedOut: (d: any) => any;
   let bootSig: any;
   let cachedJson: (url: any, init: any, ttl: any) => Promise<any>;
@@ -24,6 +23,7 @@ export function installComposer(B: Boot) {
   let fmtBytes: (n: any) => any;
   let fmtDateTime: (epoch: any) => any;
   let fmtSecs: (s: any) => any;
+  let fmtTimeCompact: (epoch: unknown) => string;
   let freshParam: (sep: any) => any;
   let loadingLine: (text: string, cls?: string) => any;
   let mcIcon: (name: any) => any;
@@ -31,8 +31,9 @@ export function installComposer(B: Boot) {
   let showShareMenu: (anchor: any, shareUrl: any, mediaDl: any, saveRef?: any) => any;
   let state: any;
   let wallActions: (post: any) => any;
-  let wallAvatarInto: (head: any, hash: any, avatar: any) => any;
+  let wallAv: (head: HTMLElement, hash: string, avatar: string, nick: string) => void;
   let wallCommentsSection: (post: any, onCount: any) => any;
+  let wallWho: (head: HTMLElement, hash: string, nick: string, faith: string, posts: number, date: HTMLElement, admin: unknown) => void;
   let warmToken: () => any;
 
   /* Custom emoji: image packs a member can drop into a post as :shortcode:. The
@@ -1327,9 +1328,11 @@ export function installComposer(B: Boot) {
     var rail = el('div', 'wall-lb-rail');
     if (post) {
       var head = el('div', 'comment-head');
-      wallAvatarInto(head, post.author_hash, post.avatar);
-      head.appendChild(authorNode(post.author_hash, post.nick, true, post.faith, post.posts));
-      head.appendChild(el('span', 'comment-date', ' ' + fmtDateTime(post.created_at)));
+      wallAv(head, post.author_hash, post.avatar, post.nick);
+      var ldate = el('a', 'comment-date', fmtTimeCompact(post.created_at));
+      ldate.title = fmtDateTime(post.created_at);
+      ldate.href = 'feed.html?post=' + post.id;
+      wallWho(head, post.author_hash, post.nick, post.faith, post.posts, ldate, post.author_admin);
       rail.appendChild(head);
       if (post.body) rail.appendChild(fillBody(el('div', 'comment-body'), post.body));
       var acts = wallActions(post);
@@ -1378,7 +1381,6 @@ export function installComposer(B: Boot) {
   function bind() {
     API = B.API;
     asset = B.asset;
-    authorNode = B.authorNode;
     blockedOut = B.blockedOut;
     bootSig = B.bootSig;
     cachedJson = B.cachedJson;
@@ -1392,6 +1394,7 @@ export function installComposer(B: Boot) {
     fmtBytes = B.fmtBytes;
     fmtDateTime = B.fmtDateTime;
     fmtSecs = B.fmtSecs;
+    fmtTimeCompact = B.fmtTimeCompact;
     freshParam = B.freshParam;
     loadingLine = B.loadingLine;
     mcIcon = B.mcIcon;
@@ -1399,8 +1402,9 @@ export function installComposer(B: Boot) {
     showShareMenu = B.showShareMenu;
     state = B.state;
     wallActions = B.wallActions;
-    wallAvatarInto = B.wallAvatarInto;
+    wallAv = B.wallAv;
     wallCommentsSection = B.wallCommentsSection;
+    wallWho = B.wallWho;
     warmToken = B.warmToken;
   }
   /* What ran at boot time in the old file, in the old order, after every

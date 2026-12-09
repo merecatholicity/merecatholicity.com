@@ -16,7 +16,7 @@ import { test, before, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { loadWorker, makeEnv, freshDb, identity, establish, publishKey, call, resetCaches } from '../_support/worker.ts';
-import { pubidOf, resolveId, clearIdCaches } from '../../comments-worker/src/lib.ts';
+import { pubidOf, resolveId, clearIdCaches, serveId, displayName } from '../../comments-worker/src/lib.ts';
 import type { Worker, TestEnv, Row } from '../_support/worker.ts';
 import type { DatabaseSync } from 'node:sqlite';
 
@@ -132,5 +132,53 @@ test('GET /board/author?hash=<pubid> returns that member\'s posts', async () => 
   assert.equal(r.status, 200);
   assert.equal(r.json.total, 1, 'ann\'s post was found by her pubid');
   assert.ok(!JSON.stringify(r.json).includes(ann.hash), 'and no account hash leaked back');
+  db.close();
+});
+
+test('wall feed, member wall, post/get, react/who, and avatar GET use single-cloaked pubid (never double-cloaked)', async () => {
+  const db = freshDb();
+  const e = env(db);
+  for (const who of [ann, bob]) establish(db, who.hash);
+  db.prepare("UPDATE profiles SET avatar = 'av1' WHERE hash = ?").run(ann.hash);
+  await e.AVATARS.put('avatars/' + ann.hash, new Uint8Array([0xff, 0xd8, 0xff]), {
+    httpMetadata: { contentType: 'image/jpeg' },
+  });
+  db.prepare("INSERT INTO wall_posts (id, author_hash, body, created_at, status, comments) VALUES (1, ?, 'Hello feed', 100, 'live', 1)").run(ann.hash);
+  db.prepare("INSERT INTO wall_comments (id, post_id, author_hash, body, created_at, status) VALUES (1, 1, ?, 'Hello reply', 101, 'live')").run(bob.hash);
+  db.prepare("INSERT INTO reactions (target, target_id, author_hash, emoji, created_at) VALUES ('wall', 1, ?, '❤️', 102)").run(bob.hash);
+
+  const annPid = await serveId(e, ann.hash);
+  const bobPid = await serveId(e, bob.hash);
+  assert.ok(annPid && bobPid);
+
+  const feed = await call(worker, e, 'POST', '/api/comments/wall/feed', { key: bob.key, cursor: 0 });
+  assert.equal(feed.status, 200, JSON.stringify(feed.json));
+  assert.equal(feed.json.posts.length, 1);
+  assert.equal(feed.json.posts[0].author_hash, annPid, 'feed post author_hash is single-cloaked pubid');
+  assert.equal(feed.json.posts[0].assigned, displayName(annPid), 'feed post assigned matches single-cloaked pubid');
+
+  const wall = await call(worker, e, 'POST', '/api/comments/wall', { key: bob.key, hash: annPid, cursor: 0 });
+  assert.equal(wall.status, 200, JSON.stringify(wall.json));
+  assert.equal(wall.json.posts.length, 1);
+  assert.equal(wall.json.posts[0].author_hash, annPid, 'member wall post author_hash is single-cloaked pubid');
+  assert.equal(wall.json.posts[0].assigned, displayName(annPid));
+
+  const postGet = await call(worker, e, 'POST', '/api/comments/wall/post/get', { key: ann.key, id: 1 });
+  assert.equal(postGet.status, 200, JSON.stringify(postGet.json));
+  assert.equal(postGet.json.post.author_hash, annPid, 'post/get post author_hash is single-cloaked pubid');
+  assert.equal(postGet.json.post.assigned, displayName(annPid));
+  assert.equal(postGet.json.comments[0].author_hash, bobPid, 'post/get comment author_hash is single-cloaked pubid');
+  assert.equal(postGet.json.comments[0].assigned, displayName(bobPid));
+
+  const who = await call(worker, e, 'POST', '/api/comments/react/who', { target: 'wall', id: 1 });
+  assert.equal(who.status, 200, JSON.stringify(who.json));
+  assert.equal(who.json.who.length, 1);
+  assert.equal(who.json.who[0].hash, bobPid, 'react/who hash is single-cloaked pubid');
+  assert.equal(who.json.who[0].nick, displayName(bobPid), 'react/who fallback nick uses pubid, never raw account hash');
+
+  const av = await call(worker, e, 'GET', `/api/comments/avatar?hash=${feed.json.posts[0].author_hash}&v=av1`);
+  assert.equal(av.status, 200);
+  assert.equal(av.res.headers.get('content-type'), 'image/jpeg');
+
   db.close();
 });
