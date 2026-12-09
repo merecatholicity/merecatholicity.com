@@ -4,6 +4,7 @@
 numbers, and lays out where every piece of logic lives (and is moving). If you
 read one file before touching the code, read this one, then `CLAUDE.md` (the
 rulebook), `docs/architecture/SOCIAL_UI.md` (the social app design system),
+`docs/architecture/ADMIN_UI.md` (the admin UI rulebook),
 `docs/architecture/INFRASTRUCTURE.md` (the infra reference) and `README.md` (how
 the site is built).*
 
@@ -373,7 +374,7 @@ comments-worker/src/
 
 **Newcomer reading order** (a handler's home is `routes/<feature>.ts`; `index.ts` is the table):
 
-1. **This file**, then `README.md` (build), `CLAUDE.md` (rules) and `docs/architecture/INFRASTRUCTURE.md` (the standing rules and the index of the dated log under `docs/architecture/log/`).
+1. **This file**, then `README.md` (build), `CLAUDE.md` (rules), `docs/architecture/SOCIAL_UI.md` (social UI), `docs/architecture/ADMIN_UI.md` (admin UI) and `docs/architecture/INFRASTRUCTURE.md` (the standing rules and the index of the dated log under `docs/architecture/log/`).
 2. `purescript/src/Domain/Route.purs` + `Auth.purs` + `Access.purs` — the rules
    that decide what a URL shows and who may do what. Small, pure, readable.
 3. `app/core.ts` — how those rules cross into JS.

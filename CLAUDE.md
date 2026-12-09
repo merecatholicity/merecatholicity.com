@@ -7,9 +7,10 @@ design decision and postmortem since July 2026 — is the dated log under **`doc
 `docs/architecture/INFRASTRUCTURE.md`: before changing a subsystem, read its passage. The other documents:
 `docs/architecture/CICD.md` (**how work ships** — read before deploying, changing infra or touching a secret),
 `docs/architecture/CODEBASE.md` (the code map and reading order), `docs/architecture/SOCIAL_UI.md` (the social app
-design system), `README.md` (the operating manual: prerequisites, targets, recipes), `comments-worker/API.md` (the
-wire contract), `librarian/README.md`, `tests/README.md`, `terraform/README.md`. If `CONTEXT_DUMP.txt` is present
-in the root and you work on text content, ingest it first.
+design system), `docs/architecture/ADMIN_UI.md` (the admin UI rulebook), `README.md` (the operating manual:
+prerequisites, targets, recipes), `comments-worker/API.md` (the wire contract), `librarian/README.md`,
+`tests/README.md`, `terraform/README.md`. If `CONTEXT_DUMP.txt` is present in the root and you work on text content,
+ingest it first.
 
 **Keep the documents current in the same change**: this file for rules; the log for the why (a dated passage
 with a bold lead-in appended to `docs/architecture/log/<this month>.md`, then `scripts/infra_index.py --write`);
@@ -136,7 +137,7 @@ Each has a fuller passage in INFRASTRUCTURE.md — read it before touching the a
   (`MEDIA`/`WALLMEDIA` are outside it on purpose; LIBDB is derived). **The backup is daily (03:15
   UTC) and self-checked**: every cron is a `runChain` chain (`ops.ts`) — a failed step never skips
   the next, and each races a deadline so a HUNG one cannot take the heartbeat with it — and the
-  findings alert through `sendAlert`: THREE channels, Platform settings → Alerts (email · Discord ·
+  findings alert through `sendAlert`: THREE channels, Administration → Alerts (email · Discord ·
   a DM to every admin), Health card the truth, `ops-watch.yml` the outside leg.
 - **Every road that removes a message takes its media with it** — the object AND its accounting
   row (`purgeMediaKeys` for DMs, `purgeWallMedia` for the feed and board attachments), keys read
@@ -219,6 +220,11 @@ Each has a fuller passage in INFRASTRUCTURE.md — read it before touching the a
   Merecat are PEERS — the bar's title is the header, no crumb or intro line; a sub-screen adds at most ONE parent chip (`.mc-up`).
   Controls, rows and cards come only from the closed `mc-*` set; underline only on `a.body-link`; no "·" action strip, no "(state)"
   label, no emoji label; feed composers open collapsed, formatting behind Aa. `app_not_forum.test` sweeps.
+- **Admin is ONE system** (2026-12-08, `docs/architecture/ADMIN_UI.md`): every admin.html screen is a registry entry
+  (`app/views/admin_registry.ts`) drawn by `adminPage()` from the CLOSED `adm-*` set in `admin_kit.ts` — card, setting row
+  (switch · number · select · text · fact), item with one verb + the ⋯, pill, states, danger zone, transcript. Settings save
+  PER CARD (never on change; drafts survive navigation); every other card says "Applies at once"; feedback is the card's
+  status line; the irreversible asks `appConfirm` — rules the in-page tools (fingerprint, topic ⋯) obey too. `admin_ui.test`.
 
 ## Architecture in brief
 
