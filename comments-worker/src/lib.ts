@@ -1602,22 +1602,27 @@ export async function ensurePairThread(env: Env, h1: string, h2: string, now: nu
 }
 
 /* The current members of a thread with their published keys, joined-first. */
-export async function dmCurrentMembers(env: Env, threadId: number): Promise<{ hash: string; pubkey: string | null }[]> {
+export async function dmCurrentMembers(env: Env, threadId: number): Promise<{ hash: string; pubkey: string | null; pq_pubkey: string | null }[]> {
   const r = await env.DB.prepare(
-    'SELECT mb.hash, pk.pubkey FROM dm_members mb LEFT JOIN dm_pubkeys pk ON pk.hash = mb.hash ' +
+    'SELECT mb.hash, pk.pubkey, pk.pq_pubkey FROM dm_members mb LEFT JOIN dm_pubkeys pk ON pk.hash = mb.hash ' +
     'WHERE mb.thread_id = ?1 AND mb.left_at IS NULL ORDER BY mb.joined_at, mb.hash'
-  ).bind(threadId).all<{ hash: string; pubkey: string | null }>();
-  return (r.results || []).map((m) => ({ hash: String(m.hash), pubkey: m.pubkey || null }));
+  ).bind(threadId).all<{ hash: string; pubkey: string | null; pq_pubkey: string | null }>();
+  return (r.results || []).map((m) => ({ hash: String(m.hash), pubkey: m.pubkey || null, pq_pubkey: m.pq_pubkey || null }));
 }
 
 /* These members' published keys (an unmade pair's room: the two of them). */
-export async function dmPubkeysOf(env: Env, hashes: readonly string[]): Promise<{ hash: string; pubkey: string | null }[]> {
+export async function dmPubkeysOf(env: Env, hashes: readonly string[]): Promise<{ hash: string; pubkey: string | null; pq_pubkey: string | null }[]> {
   const list = hashes.filter((h) => /^[0-9a-f]{64}$/.test(h));
   if (!list.length) return [];
-  const r = await env.DB.prepare('SELECT hash, pubkey FROM dm_pubkeys WHERE hash IN (' + inList(list.length) + ')').bind(...list).all<{ hash: string; pubkey: string }>();
-  const by: Record<string, string> = {};
-  for (const row of (r.results || [])) by[row.hash] = row.pubkey;
-  return list.map((h) => ({ hash: h, pubkey: by[h] || null }));
+  const r = await env.DB.prepare('SELECT hash, pubkey, pq_pubkey FROM dm_pubkeys WHERE hash IN (' + inList(list.length) + ')').bind(...list)
+    .all<{ hash: string; pubkey: string | null; pq_pubkey: string | null }>();
+  const by: Record<string, { pubkey: string | null; pq_pubkey: string | null }> = {};
+  for (const row of (r.results || [])) by[row.hash] = { pubkey: row.pubkey || null, pq_pubkey: row.pq_pubkey || null };
+  return list.map((h) => ({
+    hash: h,
+    pubkey: (by[h] && by[h].pubkey) || null,
+    pq_pubkey: (by[h] && by[h].pq_pubkey) || null,
+  }));
 }
 
 /* Who a word from `me` reaches: every current member but me, minus any who
@@ -1638,15 +1643,15 @@ export async function dmRecipients(env: Env, threadId: number, me: string): Prom
 /* A member row as a thread shows it (dmMembersPayload, dmPairRoomRows). */
 export type DmMemberRow = {
   hash: string; joined_at: number | null; left_at: number | null; read_at: number | null; added_by: string | null;
-  nick: string | null; avatar: string | null; last_seen_at: number | null; receipts_mode: string | null; pubkey: string | null;
+  nick: string | null; avatar: string | null; last_seen_at: number | null; receipts_mode: string | null; pubkey: string | null; pq_pubkey: string | null;
 };
 export async function dmMembersPayload(env: Env, threadId: number): Promise<DmMemberRow[]> {
   const r = await env.DB.prepare(
-    'SELECT mb.hash, mb.joined_at, mb.left_at, mb.read_at, mb.added_by, pr.nick, pr.avatar, pr.last_seen_at, pr.receipts_mode, pk.pubkey ' +
+    'SELECT mb.hash, mb.joined_at, mb.left_at, mb.read_at, mb.added_by, pr.nick, pr.avatar, pr.last_seen_at, pr.receipts_mode, pk.pubkey, pk.pq_pubkey ' +
     'FROM dm_members mb LEFT JOIN profiles pr ON pr.hash = mb.hash LEFT JOIN dm_pubkeys pk ON pk.hash = mb.hash ' +
     'WHERE mb.thread_id = ?1 ORDER BY mb.joined_at, mb.hash'
   ).bind(threadId).all<DmMemberRow>();
-  return r.results || [];
+  return (r.results || []).map((row) => ({ ...row, pq_pubkey: row.pq_pubkey || null }));
 }
 
 /* An unmade pair's room: its two would-be members in the same shape, no stamps. */
@@ -1655,9 +1660,11 @@ export async function dmPairRoomRows(env: Env, me: string, other: string): Promi
   for (const h of [me, other]) {
     const pr = await env.DB.prepare('SELECT nick, avatar, last_seen_at, receipts_mode FROM profiles WHERE hash = ?1').bind(h)
       .first<{ nick: string | null; avatar: string | null; last_seen_at: number | null; receipts_mode: string | null }>();
-    const pk = await env.DB.prepare('SELECT pubkey FROM dm_pubkeys WHERE hash = ?1').bind(h).first<{ pubkey: string }>();
+    const pk = await env.DB.prepare('SELECT pubkey, pq_pubkey FROM dm_pubkeys WHERE hash = ?1').bind(h)
+      .first<{ pubkey: string | null; pq_pubkey: string | null }>();
     out.push({ hash: h, joined_at: null, left_at: null, read_at: null, added_by: null, nick: pr && pr.nick || null, avatar: pr && pr.avatar || null,
-      last_seen_at: (pr && pr.last_seen_at) || null, receipts_mode: (pr && pr.receipts_mode) || null, pubkey: pk ? pk.pubkey : null });
+      last_seen_at: (pr && pr.last_seen_at) || null, receipts_mode: (pr && pr.receipts_mode) || null,
+      pubkey: (pk && pk.pubkey) || null, pq_pubkey: (pk && pk.pq_pubkey) || null });
   }
   return out;
 }

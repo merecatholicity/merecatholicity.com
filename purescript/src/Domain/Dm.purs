@@ -36,8 +36,10 @@ module Domain.Dm
   , encPair
   , encSystem
   , encSealed
+  , encPqSealed
   , envPairTag
   , envSealedTag
+  , envPqSealedTag
   , membersEqual
   , SysLine(..)
   , sysAddLine
@@ -168,11 +170,17 @@ encSystem = 2
 encSealed :: Int
 encSealed = 3
 
+encPqSealed :: Int
+encPqSealed = 4
+
 envPairTag :: String
 envPairTag = "E1."
 
 envSealedTag :: String
 envSealedTag = "E3."
+
+envPqSealedTag :: String
+envPqSealedTag = "E4."
 
 -- | Whether two member lists name the same set (order and repeats aside): the
 -- | worker's check that a sealed message covers exactly the current members,

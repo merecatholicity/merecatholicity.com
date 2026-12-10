@@ -12,6 +12,7 @@ export interface DmMember {
   avatar: string | null;
   assigned: string;             // the pseudonym the hash derives (Domain.Pseudonym)
   pubkey: string | null;        // their X25519 public key, null until they signed in under the encrypted client
+  pq_pubkey?: string | null;    // their hybrid X-Wing (MLKEM768-X25519) public key (1,622 b64url chars), null until upgraded
   joined_at: number | null;
   left_at: number | null;
   read_at: number | null;       // withheld (null) when their receipts are off, and for members who never read
@@ -28,9 +29,9 @@ export interface DmReaction { hash: string; emoji: string; }
 export interface DmMessage {
   id: number;
   sender_hash: string;
-  body: string;                 // E1./E3. ciphertext, a system line in the clear (enc 2), or '' once redacted
+  body: string;                 // E1./E3./E4. ciphertext, a system line in the clear (enc 2), or '' once redacted
   created_at: number;
-  enc: number;                  // Domain.Dm: 0 plain, 1 the pair's box, 2 a system line, 3 the sealed envelope
+  enc: number;                  // Domain.Dm: 0 plain, 1 the pair's box, 2 a system line, 3 sealed envelope, 4 PQC hybrid sealed envelope
   saved: number;
   saved_by: string | null;
   mine?: number;                // 1 when the reader sent it — the server's word, so a bubble never has to infer its side
@@ -41,7 +42,7 @@ export interface DmMessage {
   edited_at: number | null;
   opened_at: number | null;
   expires_at: number | null;
-  sealed: string | null;        // MY sealed content key (enc 3), served to me alone
+  sealed: string | null;        // MY sealed content key (enc 3/4: P4. / S3. / legacy X25519), served to me alone
   reactions: DmReaction[];      // the rows alone (a pair's derived react_me / react_other / liked_* retired 2026-10-07)
 }
 export interface DmThreadInfo { id: number | null; kind: number; name: string | null; ttl: number; members: DmMember[]; }
@@ -81,7 +82,7 @@ export interface DmThreadsRow {
 }
 export interface DmThreadsPayload { ok: true; threads: DmThreadsRow[]; total: number; unread_total: number; page: number; per: number; }
 /* POST /dm/roster — the current members' keys, read without a mark */
-export interface DmRosterPayload { ok: true; thread_id: number | null; kind: number; name: string | null; members: { hash: string; pubkey: string | null }[]; }
+export interface DmRosterPayload { ok: true; thread_id: number | null; kind: number; name: string | null; members: { hash: string; pubkey: string | null; pq_pubkey?: string | null }[]; }
 /* POST /dm/send (and each item of /dm/forward) */
 export interface DmSendBody {
   key: string;
@@ -93,7 +94,7 @@ export interface DmSendBody {
   with?: string;
   to?: string;
   body: string;
-  enc: 0 | 3;                   // the pair's box (1) is refused on the wire since 2026-10-07
-  keys?: Record<string, string>; // enc 3: the content key sealed once per current member, the sender included
+  enc: 0 | 3 | 4;               // the pair's box (1) is refused on the wire since 2026-10-07; 3 = sealed, 4 = PQC hybrid sealed
+  keys?: Record<string, string>; // enc 3/4: the content key sealed once per current member, the sender included
   media_key?: string;
 }

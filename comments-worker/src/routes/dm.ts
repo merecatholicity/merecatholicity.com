@@ -75,12 +75,19 @@ import type { DmMessage, DmReaction, DmRosterPayload, DmThreadPayload, DmThreads
 import type { Env } from '../env.ts';
 import type { Body, HubEvent } from '../lib.ts';
 
-/* The envelope a client names on the wire (/dm/send, /dm/edit): the sealed
-   envelope (Domain.Dm.encSealed) or a plain body (encPlain). The pair's box
+const PQ_PUBKEY_RE = /^[A-Za-z0-9_-]{1622}$/;
+const S3_SEAL_RE = /^S3\.[A-Za-z0-9_-]{32}\.[A-Za-z0-9_-]{64}$/;
+const P4_SEAL_RE = /^P4\.[A-Za-z0-9_-]{1494}\.[A-Za-z0-9_-]{32}\.[A-Za-z0-9_-]{64}$/;
+const SEALED_KEY_RE = /^(?:P4\.[A-Za-z0-9_-]{1494}\.[A-Za-z0-9_-]{32}\.[A-Za-z0-9_-]{64}|S3\.[A-Za-z0-9_-]{32}\.[A-Za-z0-9_-]{64}|[A-Za-z0-9_-]{1,160})$/;
+
+/* The envelope a client names on the wire (/dm/send, /dm/edit): the PQC hybrid
+   sealed envelope (Domain.Dm.encPqSealed = 4), the classical sealed envelope
+   (encSealed = 3), or a plain body (encPlain = 0). The pair's box
    (encPair, `E1.`) was accepted one deploy past the member model and was
    retired 2026-10-07 — a stored E1 word stays readable for ever, a new one
    is refused: null, which the handler answers 400. */
-function wireEnc(v: unknown): 3 | 0 | null {
+function wireEnc(v: unknown): 4 | 3 | 0 | null {
+  if (v === Dm.encPqSealed || v === '4') return 4;
   if (v === Dm.encSealed || v === '3') return 3;
   if (v === Dm.encPair || v === true || v === '1') return null;
   return 0;
@@ -163,13 +170,15 @@ async function deliverDmWord(env: Env, ctx: ExecutionContext | undefined, me: st
      (409 'roster'), and the client seals once more. A group takes nothing
      but the envelope. */
   let keys: Record<string, string> | null = null;
-  if (enc === 3) {
+  if (enc === 3 || enc === 4) {
+    if (enc === 4 && !body.startsWith(Dm.envPqSealedTag)) return json({ ok: false, error: 'Bad request.' }, 400);
     const raw = data.keys && typeof data.keys === 'object' && !Array.isArray(data.keys) ? bodyOf(data.keys) : null;
     if (!raw) return json({ ok: false, error: 'Bad request.' }, 400);
     keys = {};
     for (const h of Object.keys(raw)) {
       const v = raw[h];
-      if (!/^[0-9a-f]{64}$/.test(h) || typeof v !== 'string' || !/^[A-Za-z0-9_-]{1,160}$/.test(v)) return json({ ok: false, error: 'Bad request.' }, 400);
+      if (!/^[0-9a-f]{64}$/.test(h) || typeof v !== 'string' || !SEALED_KEY_RE.test(v)) return json({ ok: false, error: 'Bad request.' }, 400);
+      if (enc === 4 && !(P4_SEAL_RE.test(v) || S3_SEAL_RE.test(v))) return json({ ok: false, error: 'Bad request.' }, 400);
       /* the sealed set is keyed by pubid on the wire; store it under the account
          hash so dm_keys stays account-keyed and membersEqual compares hashes */
       const acct = (await resolveId(env, h)) || '';
@@ -346,7 +355,7 @@ async function createDmGroup(env: Env, ctx: ExecutionContext | undefined, me: st
 async function announceDmMembers(env: Env, ctx: ExecutionContext | undefined, threadId: number, by: string, added: string[], left: string[]) {
   const rows = added.length ? (await dmMembersPayload(env, threadId)).filter((r) => added.indexOf(r.hash) !== -1) : [];
   const ev: HubEvent = { v: 1, t: 'dm-members', scopes: (await dmRecipients(env, threadId, by)).map((h) => 'user:' + h), from: by, thread_id: threadId, by,
-    added: rows.map((r) => ({ hash: r.hash, nick: r.nick || null, avatar: r.avatar || null, assigned: displayName(r.hash), pubkey: r.pubkey || null, joined_at: r.joined_at,
+    added: rows.map((r) => ({ hash: r.hash, nick: r.nick || null, avatar: r.avatar || null, assigned: displayName(r.hash), pubkey: r.pubkey || null, pq_pubkey: r.pq_pubkey || null, joined_at: r.joined_at,
       receipts: Prefs.receiptsOn(r.receipts_mode || 'auto') ? 1 : 0 })),
     left };
   if (!ev.scopes.length) return;
@@ -554,7 +563,7 @@ async function handleDmThread(request: Request, env: Env, ctx: ExecutionContext)
      rule. An unmade pair's room lists its two. */
   const memberRows = thread ? await dmMembersPayload(env, thread.id) : await dmPairRoomRows(env, me, other);
   const members = memberRows.map((r) => ({
-    hash: r.hash, nick: r.nick || null, avatar: r.avatar || null, assigned: displayName(r.hash), pubkey: r.pubkey || null,
+    hash: r.hash, nick: r.nick || null, avatar: r.avatar || null, assigned: displayName(r.hash), pubkey: r.pubkey || null, pq_pubkey: r.pq_pubkey || null,
     joined_at: r.joined_at == null ? null : Number(r.joined_at), left_at: r.left_at == null ? null : Number(r.left_at),
     read_at: (r.hash === me || Prefs.receiptsOn(r.receipts_mode || 'auto')) && r.read_at != null ? Number(r.read_at) : null,
     receipts: Prefs.receiptsOn(r.receipts_mode || 'auto') ? 1 : 0,   // whether this member reports reads at all (their stamp is withheld when not), so a group's ✓✓ waits only for those who do
@@ -567,7 +576,7 @@ async function handleDmThread(request: Request, env: Env, ctx: ExecutionContext)
   }));
   /* A pair's `other`, kept one deploy for bundles from before the member model. */
   const otherRow = kind === 0 && other
-    ? (members.find((m) => m.hash === other) || { hash: other, nick: null, avatar: null, assigned: displayName(other), pubkey: null, last_seen: null })
+    ? (members.find((m) => m.hash === other) || { hash: other, nick: null, avatar: null, assigned: displayName(other), pubkey: null, pq_pubkey: null, last_seen: null })
     : null;
   const threadOut = { id: thread ? thread.id : null, kind, name: (thread && thread.name) || null, ttl, members };
   if (!thread) {
@@ -930,6 +939,7 @@ async function handleDmEdit(request: Request, env: Env, ctx: ExecutionContext) {
   if (!body) return json({ ok: false, error: 'The message is empty.' }, 400);
   if (body.length > (enc ? DM_ENC_MAX : MAX_BODY)) return json({ ok: false, error: 'The message is too long.' }, 400);
   if (CONTROL_RE.test(body)) return json({ ok: false, error: 'Bad request.' }, 400);
+  if (enc === 4 && !body.startsWith(Dm.envPqSealedTag)) return json({ ok: false, error: 'Bad request.' }, 400);
   const me = await sha256hex(key);
   const gate = await blockedReason(env, me, ip);
   if (gate) return blockedJson(gate);
@@ -945,6 +955,12 @@ async function handleDmEdit(request: Request, env: Env, ctx: ExecutionContext) {
   if (Number(row.enc) === 2) return json({ ok: false, error: 'That message cannot be edited.' }, 403);
   if (Number(row.enc) === Dm.encPair) return json({ ok: false, error: 'That message cannot be edited.' }, 403);   // a pair's E1 word: no content key to re-seal under
   if (row.expires_at != null && Number(row.expires_at) <= now) return json({ ok: false, error: 'That message has expired.' }, 410);
+  if ((Number(row.enc) === Dm.encSealed || Number(row.enc) === Dm.encPqSealed) && enc === 0) {
+    return json({ ok: false, error: 'Bad request.' }, 400);
+  }
+  if (Number(row.enc) === Dm.encPqSealed && enc !== Dm.encPqSealed) {
+    return json({ ok: false, error: 'Bad request.' }, 400);
+  }
   await env.DB.prepare('UPDATE dms SET body = ?1, enc = ?2, edited_at = ?3 WHERE id = ?4').bind(body, enc, now, id).run();
   /* Push the new ciphertext to every other member's open thread so their
      bubble re-renders (decrypts) live and shows "(edited)". */
@@ -1232,12 +1248,45 @@ async function handleDmPubkey(request: Request, env: Env) {
   if (!key) return json({ ok: false, error: 'Bad request.' }, 400);
   /* 32 raw bytes as unpadded base64url is exactly 43 chars over [A-Za-z0-9_-]. */
   if (!/^[A-Za-z0-9_-]{43}$/.test(pubkey)) return json({ ok: false, error: 'Bad request.' }, 400);
+  const rawPq = data.pq_pubkey;
+  const pqPubkey = rawPq == null || rawPq === '' ? null : (typeof rawPq === 'string' ? rawPq : '');
+  if (rawPq != null && rawPq !== '' && (!pqPubkey || !PQ_PUBKEY_RE.test(pqPubkey))) {
+    return json({ ok: false, error: 'Bad request.' }, 400);
+  }
+  type ResealItem = { mid: number; prev: string; sealed: string };
+  const resealItems: ResealItem[] = [];
+  if (data.reseal !== undefined) {
+    if (!Array.isArray(data.reseal) || data.reseal.length > 200) {
+      return json({ ok: false, error: 'Bad request.' }, 400);
+    }
+    for (const it of data.reseal) {
+      if (!it || typeof it !== 'object' || Array.isArray(it)) {
+        return json({ ok: false, error: 'Bad request.' }, 400);
+      }
+      const o = bodyOf(it);
+      const mid = Math.floor(Number(o.msg_id) || 0);
+      const prev = typeof o.prev === 'string' ? o.prev : '';
+      const sealed = typeof o.sealed === 'string' ? o.sealed : '';
+      if (mid < 1 || prev.length < 1 || prev.length > 1700 || prev.startsWith('S3.') || !S3_SEAL_RE.test(sealed)) {
+        return json({ ok: false, error: 'Bad request.' }, 400);
+      }
+      resealItems.push({ mid, prev, sealed });
+    }
+  }
   const me = await sha256hex(key);
   const now = Math.floor(Date.now() / 1000);
   await env.DB.prepare(
-    'INSERT INTO dm_pubkeys (hash, pubkey, created_at, updated_at) VALUES (?1, ?2, ?3, ?3) ' +
-    'ON CONFLICT(hash) DO UPDATE SET pubkey = ?2, updated_at = ?3'
-  ).bind(me, pubkey, now).run();
+    'INSERT INTO dm_pubkeys (hash, pubkey, pq_pubkey, created_at, updated_at) VALUES (?1, ?2, ?3, ?4, ?4) ' +
+    'ON CONFLICT(hash) DO UPDATE SET pubkey = ?2, pq_pubkey = COALESCE(?3, dm_pubkeys.pq_pubkey), updated_at = ?4'
+  ).bind(me, pubkey, pqPubkey, now).run();
+  if (resealItems.length > 0) {
+    await env.DB.batch(
+      resealItems.map((item) =>
+        env.DB.prepare('UPDATE dm_keys SET sealed = ?1 WHERE msg_id = ?2 AND hash = ?3 AND sealed = ?4')
+          .bind(item.sealed, item.mid, me, item.prev)
+      )
+    );
+  }
   return json({ ok: true }, 200);
 }
 

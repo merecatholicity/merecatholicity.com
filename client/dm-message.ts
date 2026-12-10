@@ -648,12 +648,12 @@ export function installDmMessage(B: Boot) {
       var e = Number(m.enc || 0);
       if (m.media_key) {
         var envInfo = m._env || null;
-        if (!envInfo && (e === 1 || e === 3)) { try { envInfo = JSON.parse(dmPlain(m, ctx) || 'null'); } catch (x) { envInfo = null; } }
+        if (!envInfo && (e === 1 || e === 3 || e === 4)) { try { envInfo = JSON.parse(dmPlain(m, ctx) || 'null'); } catch (x) { envInfo = null; } }
         if (envInfo) { m._env = envInfo; m.reply = dmReplyClean(envInfo.reply); m.fwd = !!envInfo.fwd; m.og = (envInfo.og && typeof envInfo.og === 'object' && !Array.isArray(envInfo.og)) ? envInfo.og : null; node = dmMediaNode(m, ctx, envInfo); }
         else { m.body = '⚠️ could not open media'; node = dmMsgNode(m, ctx, null); }
       } else if (m.media_expired) {
         var cap = '';
-        if (e === 1 || e === 3) {
+        if (e === 1 || e === 3 || e === 4) {
           try { var ev = JSON.parse(dmPlain(m, ctx) || 'null'); if (ev) { m._env = ev; m.reply = dmReplyClean(ev.reply); m.og = (ev.og && typeof ev.og === 'object' && !Array.isArray(ev.og)) ? ev.og : null; cap = ev.caption || ''; } } catch (x2) { cap = ''; }
         }
         node = dmMediaExpiredNode(m, ctx, cap);
@@ -673,7 +673,7 @@ export function installDmMessage(B: Boot) {
         return dmSysLineNode(m, ctx);
       } else {
         var sysLabel = null;
-        if (e === 1 || e === 3) { var pt = dmParseText(dmPlain(m, ctx) || '⚠️ could not decrypt'); m.body = pt.text; m.reply = pt.reply; m.fwd = !!pt.fwd; m.og = pt.og || null; }
+        if (e === 1 || e === 3 || e === 4) { var pt = dmParseText(dmPlain(m, ctx) || '⚠️ could not decrypt'); m.body = pt.text; m.reply = pt.reply; m.fwd = !!pt.fwd; m.og = pt.og || null; }
         else if (e === 2) sysLabel = '⚙️ Automated notice';
         node = dmMsgNode(m, ctx, sysLabel);
       }

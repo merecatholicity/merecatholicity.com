@@ -166,10 +166,10 @@ Each has a fuller passage in INFRASTRUCTURE.md — read it before touching the a
   the client's one target (`ctx.target()`): `thread_id`, or `with` for a room its first word has yet to make. Every read runs from
   the viewer's seat: unheld or their own, after their clear stamp, no older than their joining (a newcomer gets no history), and
   in a group never from a sender they blocked (a PAIR keeps its stored shadow-hold; a blocked sender is never told).
-- **Envelope v2** (`enc` 3, `E3.`): a random content key per message under `nacl.secretbox`, boxed once per current member (the
-  sender included) to their published X25519 key and stored in `dm_keys` — the server serves each reader ONLY their own `sealed`;
-  the key set must equal the roster (`Domain.Dm.membersEqual`) or the send is answered `409 roster` and sealed once more; an edit
-  re-seals under the SAME key; a pair's `E1` words stay readable for ever and are refused on the wire (retired 2026-10-07).
+- **Envelope v2 & hybrid X-Wing PQC** (`enc` 4 `E4.` / `enc` 3 `E3.`, 0026): a random 256-bit `K` per message (`nacl.secretbox`),
+  sealed per member in `dm_keys` — `S3.` self-seal for the sender, `P4.` (`MLKEM768-X25519` / IETF X-Wing, WebCrypto-compatible)
+  for peers with `pq_pubkey`, and classical X25519 (`enc` 3) only for dormant peers without `pq_pubkey`; silent CAS on `/dm/pubkey`
+  migrates legacy `dm_keys` to `S3.`; roster = `Domain.Dm.membersEqual` (`409 roster`); edits keep `K`; `E1` stays readable forever.
 - **An object dies with its LAST reference** (`dm_media_refs`): a forwarded attachment is never uploaded twice — the copy names
   the same object, allowed only to a member who can read it (the media GET's own rule, `dmMediaReadable`) — so every message road
   calls `releaseMediaRefs`, never `purgeMediaKeys` directly; the 30-day cap and the LRU valve take an object from under EVERY

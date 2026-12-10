@@ -141,10 +141,11 @@ test('normalizeGroupName folds, trims, cuts to 60 code points, drops control cha
   assert.equal(orNull(Dm.normalizeGroupName('')), null);
 });
 
-test('the envelope marks: enc 0/1/2/3 and the E1./E3. body tags', () => {
-  assert.deepEqual([Dm.encPlain, Dm.encPair, Dm.encSystem, Dm.encSealed], [0, 1, 2, 3]);
+test('the envelope marks: enc 0/1/2/3/4 and the E1./E3./E4. body tags', () => {
+  assert.deepEqual([Dm.encPlain, Dm.encPair, Dm.encSystem, Dm.encSealed, Dm.encPqSealed], [0, 1, 2, 3, 4]);
   assert.equal(Dm.envPairTag, 'E1.');
   assert.equal(Dm.envSealedTag, 'E3.');
+  assert.equal(Dm.envPqSealedTag, 'E4.');
 });
 
 test('membersEqual is set equality: order and repeats aside, one member more or less breaks it', () => {

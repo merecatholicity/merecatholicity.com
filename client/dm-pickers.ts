@@ -51,7 +51,7 @@ export function installDmPickers(B: Boot) {
             if (!d || !d.ok || !Array.isArray(d.members) || !d.members.length) return null;
             if (d.members.some(function (mm: any) { return !mm.pubkey; })) return null;   // a member without a key: nothing can be sealed to them
             var sealed = dmSealFor(src.plain, d.members);
-            var item: any = { body: sealed.body, enc: 3, keys: sealed.keys };
+            var item: any = { body: sealed.body, enc: sealed.enc, keys: sealed.keys };
             if (d.thread_id) item.thread_id = d.thread_id; else item.to = t.with;
             if (src.media_key) item.media_key = src.media_key;
             return item;

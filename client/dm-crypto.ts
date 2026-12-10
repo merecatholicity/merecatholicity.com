@@ -2,6 +2,7 @@
    Split out of client/dm.ts on 2026-09-16 (the six DM factories); every declaration
    moved verbatim. Names from the boot and the other modules are bound in bind(). */
 import type { Boot } from './boot';
+type DmPqc = typeof import('../app/dm_pqc.ts');
 
 export function installDmCrypto(B: Boot) {
   /* Names this module takes from the boot — the root's helpers and the other
@@ -13,19 +14,25 @@ export function installDmCrypto(B: Boot) {
   let state: Record<string, any>;
 
   var _naclP: any = null;
+  var _pqc: DmPqc | null = null;
+  var _pqByPub: Record<string, string> = {};
 
-  function ensureNacl(): Promise<any> {
-    if (window.nacl) return Promise.resolve(window.nacl);
-    if (_naclP) return _naclP;
-    _naclP = new Promise(function (resolve, reject) {
-      var s = document.createElement('script');
-      s.src = NACL_SRC;
-      s.async = true;
-      s.onload = function () { if (window.nacl) resolve(window.nacl); else { _naclP = null; reject(new Error('nacl')); } };
-      s.onerror = function () { _naclP = null; reject(new Error('nacl load failed')); };
-      document.head.appendChild(s);
-    });
-    return _naclP;
+  function ensureNacl(cb?: () => void): Promise<any> {
+    var ready = (window.nacl && _pqc)
+      ? Promise.resolve(window.nacl)
+      : (_naclP || (_naclP = Promise.all([
+        window.nacl ? Promise.resolve(window.nacl) : new Promise(function (resolve, reject) {
+          var s = document.createElement('script');
+          s.src = NACL_SRC;
+          s.async = true;
+          s.onload = function () { if (window.nacl) resolve(window.nacl); else reject(new Error('nacl')); };
+          s.onerror = function () { reject(new Error('nacl load failed')); };
+          document.head.appendChild(s);
+        }),
+        _pqc ? Promise.resolve(_pqc) : import('../app/dm_pqc.ts').then(function (mod) { _pqc = mod; return mod; }),
+      ]).then(function (res) { return res[0]; }, function (err) { _naclP = null; throw err; })));
+    if (typeof cb === 'function') ready.then(function () { cb(); }, function () {});
+    return ready;
   }
 
   function dmB64uEnc(bytes: any) {
@@ -97,6 +104,12 @@ export function installDmCrypto(B: Boot) {
        wrapped to ME under a symmetric key derived from my account key — no
        sender, so it opens without a sender pubkey. */
     if (typeof sealedB64 === 'string' && sealedB64.slice(0, 3) === 'S3.') return dmOpenSelfKey(sealedB64, state.key);
+    /* A `P4.` post-quantum hybrid X-Wing capsule wrapped to my X-Wing pubkey —
+       asymmetric KEM to me, so it also opens without a sender pubkey. */
+    if (typeof sealedB64 === 'string' && sealedB64.slice(0, 3) === 'P4.') {
+      var pqc = typeof _pqc !== 'undefined' ? _pqc : null;
+      return pqc ? pqc.openPqKey(sealedB64, state.key, nacl) : null;
+    }
     if (!senderPubB64) return null;
     try {
       var raw = dmB64uDec(sealedB64);
@@ -109,34 +122,36 @@ export function installDmCrypto(B: Boot) {
   /* ---- Key rotation (the P0 chain's last piece): the X25519 keypair and the
      re-seal symmetric key both derive from the account key, so a NEW key needs
      both derived from IT, not from state.key. These take the key explicitly. ---- */
-  function dmSymOf(key: string) { return nacl.hash(new TextEncoder().encode('mc/dm/reseal/v1|' + key)).subarray(0, 32); }
   function dmKeypairOf(key: string) { return nacl.box.keyPair.fromSecretKey(new Uint8Array(nacl.hash(new TextEncoder().encode('mc/dm/x25519/v1|' + key)).subarray(0, 32))); }
 
-  /* Open an S3 self-seal with the symmetric key of `key` (the current key when
-     reading, the OLD key when re-sealing during a rotation). */
+  /* Open an S3 self-seal with the symmetric key of `key`. */
   function dmOpenSelfKey(sealedB64: string, key: string) {
-    if (typeof sealedB64 !== 'string' || sealedB64.slice(0, 3) !== 'S3.') return null;
-    var parts = sealedB64.split('.');
-    if (parts.length !== 3) return null;
-    try {
-      var K = nacl.secretbox.open(dmB64uDec(parts[2]), dmB64uDec(parts[1]), dmSymOf(key));
-      return K && K.length === 32 ? K : null;
-    } catch (e) { return null; }
+    var pqc = typeof _pqc !== 'undefined' ? _pqc : null;
+    return pqc ? pqc.openSelfKey(sealedB64, key, nacl) : null;
   }
 
-  /* The new X25519 public key to publish for a rotation. */
+  /* The new X25519 and X-Wing public keys to publish for a rotation. */
   function dmNewPubkey(newKey: string) { return dmB64uEnc(dmKeypairOf(newKey).publicKey); }
+  function dmNewPqPubkey(newKey: string): string { return _pqc ? _pqc.pqPubkeyOf(newKey, nacl) : ''; }
+  function dmMyPqPubkey(): string { return _pqc && state.key ? _pqc.pqPubkeyOf(state.key, nacl) : ''; }
+  function dmPublishAndMigrate(api: string, forKey: string): Promise<boolean> {
+    if (!_pqc) return Promise.resolve(false);
+    return _pqc.publishAndMigrate({
+      api: api,
+      forKey: forKey,
+      pubkey: dmB64uEnc(myDmKeypair().publicKey),
+      getActiveKey: function () { return String(state.key || ''); },
+      openLegacyKey: function (s: string, sp: string | null) { return dmOpenKey(s, sp); },
+      nacl: nacl,
+    });
+  }
 
   /* Re-seal one sealed key for a rotation: open K with the CURRENT (old) key —
-     a box from a sender, or a prior S3 self-seal — then wrap K to myself under
-     the NEW key's symmetric key. Returns the `S3.` self-seal, or null if K could
-     not be opened (a caller aborts the rotation rather than drop the word). */
+     a box from a sender, a P4 X-Wing capsule, or a prior S3 self-seal — then
+     wrap K to myself under the NEW key's symmetric key. */
   function dmRekeyReseal(sealedB64: string, senderPubB64: string | null, newKey: string) {
     var K = dmOpenKey(sealedB64, senderPubB64);
-    if (!K || K.length !== 32) return null;
-    var n = nacl.randomBytes(24);
-    var ct = nacl.secretbox(K, n, dmSymOf(newKey));
-    return 'S3.' + dmB64uEnc(n) + '.' + dmB64uEnc(ct);
+    return _pqc && K && K.length === 32 ? _pqc.sealSelfKey(K, newKey, nacl) : null;
   }
 
   function dmSealBody(plaintext: any, K: any) {
@@ -146,7 +161,8 @@ export function installDmCrypto(B: Boot) {
   }
 
   function dmOpenBody(blob: any, K: any) {
-    if (!K || typeof blob !== 'string' || blob.slice(0, 3) !== 'E3.') return null;
+    var tag = typeof blob === 'string' ? blob.slice(0, 3) : '';
+    if (!K || (tag !== 'E3.' && tag !== 'E4.')) return null;
     var parts = blob.split('.');
     if (parts.length !== 3) return null;
     try {
@@ -162,13 +178,24 @@ export function installDmCrypto(B: Boot) {
   function dmSealFor(plaintext: any, members: any) {
     var K = nacl.randomBytes(32);
     var keys: any = {};
-    (members || []).forEach(function (mm: any) { if (mm && mm.hash && mm.pubkey) keys[mm.hash] = dmSealKeyTo(K, mm.pubkey); });
-    return { body: dmSealBody(plaintext, K), keys: keys, K: K };
+    var pqc = typeof _pqc !== 'undefined' ? _pqc : null;
+    var legacy = !pqc;
+    (members || []).forEach(function (mm: any) {
+      if (!mm || !mm.hash) return;
+      if (pqc && (mm.is_me || mm.hash === state.myHash)) keys[mm.hash] = pqc.sealSelfKey(K, state.key, nacl);
+      else if (pqc && mm.pq_pubkey) keys[mm.hash] = pqc.sealPqKey(K, mm.pq_pubkey, nacl);
+      else if (mm.pubkey) { keys[mm.hash] = dmSealKeyTo(K, mm.pubkey); legacy = true; }
+    });
+    var enc = legacy ? 3 : 4;
+    var raw = dmSealBody(plaintext, K);
+    return { body: enc === 4 ? 'E4.' + raw.slice(3) : raw, keys: keys, K: K, enc: enc };
   }
 
   /* Open a sealed word from my seat: my K (served beside the word as `sealed`,
      or in a live frame's `keys` map) under the SENDER's key, then the body. */
   function dmOpen(m: any, ctx: any) {
+    var want = Number(m.enc || 0) === 4 ? 'E4.' : 'E3.';
+    if (typeof m.body !== 'string' || m.body.slice(0, 3) !== want) return null;
     if (!m._k) {
       var sealed = m.sealed || (m.keys && m.keys[state.myHash]) || null;
       m._k = dmOpenKey(sealed, ctx.pubOf ? ctx.pubOf(m.sender_hash) : null);
@@ -177,11 +204,11 @@ export function installDmCrypto(B: Boot) {
   }
 
   /* The plaintext of a word, whichever envelope it wears: E1 with the pair's
-     key, E3 with mine. Null when it cannot be opened. */
+     key, E3/E4 with mine. Null when it cannot be opened. */
   function dmPlain(m: any, ctx: any) {
     var e = Number(m.enc || 0);
     if (e === 1) return dmDecrypt(m.body, ctx.otherPub);
-    if (e === 3) return dmOpen(m, ctx);
+    if (e === 3 || e === 4) return dmOpen(m, ctx);
     return null;
   }
 
@@ -189,28 +216,22 @@ export function installDmCrypto(B: Boot) {
      /dm/edit takes. A pair's E1 word from before the envelope has no K and is
      never re-sealed (the wire refuses E1 since 2026-10-07): null. */
   function dmReseal(plaintext: any, m: any) {
-    if (m._k) return { body: dmSealBody(plaintext, m._k), enc: 3 };
+    if (m._k) {
+      var e = Number(m.enc || m._enc || 0) === 4 ? 4 : 3;
+      var b = dmSealBody(plaintext, m._k);
+      return { body: e === 4 ? 'E4.' + b.slice(3) : b, enc: e };
+    }
     return null;
   }
 
-  /* A per-conversation safety number: a short fingerprint of the two public keys,
-     ordered the same way on both sides so both compute the identical code. Two
-     people compare it out of band to be sure no key was substituted. */
   function dmSafetyNumber(otherPubB64: any) {
-    try {
-      var mineBytes = myDmKeypair().publicKey;
-      var mineB64 = dmB64uEnc(mineBytes);
-      var theirBytes = dmB64uDec(otherPubB64);
-      var mineFirst = mineB64 < otherPubB64;
-      var f = mineFirst ? mineBytes : theirBytes;
-      var s = mineFirst ? theirBytes : mineBytes;
-      var cat = new Uint8Array(f.length + s.length);
-      cat.set(f, 0); cat.set(s, f.length);
-      var h = nacl.hash(cat);
-      var hex = '';
-      for (var i = 0; i < 10; i++) hex += ('0' + h[i].toString(16)).slice(-2);
-      return hex.toUpperCase().replace(/(.{4})/g, '$1 ').trim();
-    } catch (e) { return ''; }
+    return _pqc && state.key
+      ? _pqc.hybridSafetyNumber(dmB64uEnc(myDmKeypair().publicKey), String(otherPubB64 || ''), String(state.key), _pqByPub[String(otherPubB64 || '')] || null, nacl)
+      : '';
+  }
+
+  function dmNotePqPub(pubB64: string | null | undefined, pqPubB64: string | null | undefined): void {
+    if (pubB64 && pqPubB64) _pqByPub[pubB64] = pqPubB64;
   }
 
   /* Which correspondents this browser has marked "safety number verified". */
@@ -225,30 +246,19 @@ export function installDmCrypto(B: Boot) {
     if (a.indexOf(other) === -1) { a.push(other); try { localStorage.setItem(DM_VERIFIED, JSON.stringify(a)); } catch (e) {} }
   }
 
-  /* The honest "how it works" note behind the badge — confident, scoped to what
-     the design actually guarantees (stored ciphertext, keys never leave you). */
   function dmE2eExplainer() {
-    appConfirm(
-      'End-to-end encrypted. Your messages are encrypted on your own device before they are sent. '
-      + 'We store them only as ciphertext, we do not hold the keys, and we cannot read your inbox — '
-      + 'only you and the person you are writing to can open them. The encryption is standard, open '
-      + 'X25519 + XSalsa20-Poly1305 (NaCl), and the code that runs it is public in our repository. '
-      + 'To be sure no one is in the middle, compare the safety number at the top of a conversation. '
-      + 'One thing to keep in mind: because only you hold your key, a lost key means the encrypted '
-      + 'history cannot be recovered — not even by us.',
-      { okLabel: 'Got it', cancelLabel: 'Close' }, function () {});
+    var show = function () { if (_pqc) appConfirm(_pqc.EXPLAINER_TEXT, { okLabel: 'Got it', cancelLabel: 'Close' }, function () {}); };
+    if (_pqc) show(); else ensureNacl(show);
   }
 
-  /* The tucked-away verify step: reveal the safety number and let the reader mark
-     the pair confirmed (remembered locally, so it never nags again). */
   function dmVerifyPanel(other: any, otherPubB64: any, link: any) {
-    appConfirm(
-      'Safety number: ' + dmSafetyNumber(otherPubB64) + '.  '
-      + 'Read this aloud with the person you are messaging. If it matches on both sides, no one is '
-      + 'intercepting this conversation. This is optional — your messages are encrypted either way.',
-      { okLabel: 'Mark verified', cancelLabel: 'Close' }, function (ok: any) {
+    var show = function () {
+      if (!_pqc) return;
+      appConfirm(_pqc.verifyText(dmSafetyNumber(otherPubB64)), { okLabel: 'Mark verified', cancelLabel: 'Close' }, function (ok: any) {
         if (ok) { dmMarkVerified(other); if (link) link.textContent = '✓ verified'; }
       });
+    };
+    if (_pqc && window.nacl) show(); else ensureNacl(show);
   }
 
   /* The quiet "🔒 End-to-end encrypted" badge, shared by the inbox and the thread
@@ -278,5 +288,5 @@ export function installDmCrypto(B: Boot) {
     state = B.state;
   }
   function run() { /* nothing of this module ran at the boot's top level */ }
-  return { bind, run, exports: { dmB64uDec, dmB64uEnc, dmE2eBadge, dmE2eExplainer, dmNewPubkey, dmPlain, dmReseal, dmRekeyReseal, dmSealFor, dmVerified, dmVerifyPanel, ensureNacl, myDmKeypair } };
+  return { bind, run, exports: { dmB64uDec, dmB64uEnc, dmE2eBadge, dmE2eExplainer, dmMyPqPubkey, dmNewPqPubkey, dmNewPubkey, dmNotePqPub, dmPlain, dmPublishAndMigrate, dmReseal, dmRekeyReseal, dmSealFor, dmVerified, dmVerifyPanel, ensureNacl, myDmKeypair } };
 }

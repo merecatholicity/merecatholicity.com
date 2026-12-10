@@ -192,6 +192,7 @@ on page one.)
 - **Cloudflare D1's 50-byte `LIKE` ceiling (`SQLITE_MAX_LIKE_PATTERN_LENGTH`) enforced in `d1()` (2026-12-10)** — `log/2026-12.md`
 - **Live pre-submit composer OpenGraph previews, trusted/own-host AI screening bypass, and the `PRESS` service binding (2026-12-10)** — `log/2026-12.md`
 - **Transparent 80%-measure ad cards, persistent `×` link-preview suppression (`0025`), and multi-link richness ranking (2026-12-10)** — `log/2026-12.md`
+- **Post-quantum hybrid E2E DMs (`MLKEM768-X25519` / IETF X-Wing, `E4.` / `P4.`) and silent zero-data-loss `dm_keys` migration (2026-12-10)** — `log/2026-12.md`
 
 ### Testing policy
 
