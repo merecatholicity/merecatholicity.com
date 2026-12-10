@@ -18,6 +18,7 @@ export function installBoard(B: Boot) {
   let attachBoardMedia: (form: any) => any;
   let attachDraft: (ta: any, ctx: string, titleInput?: any, overwrite?: boolean) => any;
   let attachMentions: (textarea: any) => any;
+  let attachOg: (host: HTMLElement, text: unknown, before?: Node | null) => void;
   let authorNode: (hash: any, nick: any, withSub: any, faith?: any, posts?: any) => any;
   let blockedOut: (d: any) => any;
   let browserTz: () => any;
@@ -226,6 +227,9 @@ export function installBoard(B: Boot) {
           editor.remove();
           fillBody(bodyDiv, newBody);
           bodyDiv.hidden = false;
+          if (c.author_hash !== MERECAT_BOT_HASH) {
+            attachOg(article, newBody, article.querySelector(':scope > .comment-sig, :scope > .wall-media, :scope > .wall-media-gone, :scope > .comment-note, :scope > .mc-acts'));
+          }
           var head = article.querySelector('.comment-head');
           if (!head.querySelector('.comment-edited')) {
             head.insertBefore(el('span', 'comment-edited', 'edited'),
@@ -1055,6 +1059,7 @@ trace('submit: board post');
     attachBoardMedia = B.attachBoardMedia;
     attachDraft = B.attachDraft;
     attachMentions = B.attachMentions;
+    attachOg = B.attachOg;
     authorNode = B.authorNode;
     blockedOut = B.blockedOut;
     browserTz = B.browserTz;

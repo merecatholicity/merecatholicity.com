@@ -92,16 +92,26 @@ test('4. McProfile renders faithNote inline in .profile-names and not in .profil
   assert.ok(!aboutBlock.includes('profile-faith-note'), 'faithNote is removed from .profile-about');
 });
 
-test('5. mcOnboard and showAgreeBox offer a nickname input wired into mintIdentity', () => {
+test('5. mcOnboard and showAgreeBox require a nickname wired into mintIdentity', () => {
   const chrome = read('app/appchrome.ts');
   const onboard = chrome.slice(chrome.indexOf('function mcOnboard('), chrome.indexOf('export function installChrome()'));
-  assert.match(onboard, /Nickname \(optional\)/);
+  assert.match(onboard, /'Nickname'/);
+  assert.doesNotMatch(onboard, /Nickname \(optional\)/);
+  assert.doesNotMatch(onboard, /assigned hash/i);
+  assert.match(onboard, /nickIn\.required = true;/);
+  assert.match(onboard, /nickIn\.value\.trim\(\)/);
+  assert.match(onboard, /reservedNickError/);
   assert.match(onboard, /mc-onboard-nick/);
   assert.match(onboard, /kit\.mintIdentity\(chosenFaith,\s*chosenDetail,\s*nickIn\.value\)/);
 
   const profile = read('client/profile.ts');
   const agree = profile.slice(profile.indexOf('function showAgreeBox()'), profile.indexOf('function showKeyBox()'));
-  assert.match(agree, /Nickname \(optional/);
+  assert.match(agree, /'Nickname'/);
+  assert.doesNotMatch(agree, /Nickname \(optional/);
+  assert.doesNotMatch(agree, /assigned hash/i);
+  assert.match(agree, /nickIn\.required = true;/);
+  assert.match(agree, /nickIn\.value\.trim\(\)/);
+  assert.match(agree, /reservedNickError/);
   assert.match(agree, /mintIdentity\(chosenFaith,\s*chosenDetail,\s*nickIn\.value\)/);
 });
 

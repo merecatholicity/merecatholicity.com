@@ -1,0 +1,349 @@
+/* OpenGraph link-preview membrane, batcher, card renderer, and E2E DM sender
+   thumbnail builder (Domain.Og + Domain.Links). Imported ONLY via dynamic
+   `import('../app/og_kit.ts')` from client/comments.ts so cold-open bundles
+   (`chrome.js`, `app.js`, `app-chunks`) gain zero bytes and pages without
+   shared links never download this chunk. */
+
+import * as Og from '../purescript/output/Domain.Og/index.js';
+import * as Links from '../purescript/output/Domain.Links/index.js';
+
+export interface OgCard {
+  url: string;
+  title: string;
+  description: string;
+  site_name: string;
+  domain: string;
+  image: string | null;
+}
+
+export interface DmOgEnvelope {
+  url: string;
+  title: string;
+  desc: string;
+  site: string;
+  domain: string;
+  thumb?: string;
+}
+
+type HostWithOg = HTMLElement & { __mcOgSeq?: number };
+
+const ogStr = (v: unknown): string => (typeof v === 'string' ? v : v == null ? '' : String(v));
+
+export const ogExtractFirstUrl = (body: unknown): string => Og.extractFirstUrl(ogStr(body)) || '';
+
+export const ogValidateUrl = (raw: unknown): { ok: boolean; url: string; host: string; path: string; ownHost: boolean; error: string } =>
+  Og.validateFetchUrl(ogStr(raw));
+
+export const ogCleanDmEnvelope = (raw: unknown): DmOgEnvelope | null => {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const r = raw as Record<string, unknown>;
+  const clean = Og.sanitizeMeta({
+    url: ogStr(r.url),
+    title: ogStr(r.title),
+    description: ogStr(r.desc != null ? r.desc : r.description),
+    siteName: ogStr(r.site != null ? r.site : r.site_name),
+  });
+  if (!clean.ok) return null;
+  const rawThumb = ogStr(r.thumb);
+  const out: DmOgEnvelope = {
+    url: clean.url,
+    title: clean.title,
+    desc: clean.description,
+    site: clean.siteName,
+    domain: clean.domain,
+  };
+  if (rawThumb && Og.isSafeInlineThumb(rawThumb)) out.thumb = rawThumb;
+  return out;
+};
+
+const PUB_IMG_RE = /^\/api\/comments\/og\/image\?h=[0-9a-f]{64}$/;
+
+function safeCardImageSrc(card: { image?: string | null; thumb?: string | null }): string {
+  if (card.thumb && Og.isSafeInlineThumb(card.thumb)) return card.thumb;
+  if (card.image && PUB_IMG_RE.test(card.image)) return card.image;
+  return '';
+}
+
+export function ogRenderCard(card: {
+  url: string;
+  title: string;
+  description?: string;
+  desc?: string;
+  site_name?: string;
+  site?: string;
+  domain: string;
+  image?: string | null;
+  thumb?: string | null;
+}): HTMLAnchorElement {
+  const a = document.createElement('a');
+  a.className = 'mc-og';
+  if (Links.isOwnHost(card.url)) {
+    a.href = card.url;
+  } else {
+    a.href = 'away.html?url=' + encodeURIComponent(card.url);
+    a.rel = 'nofollow ugc noopener';
+  }
+
+  const imgSrc = safeCardImageSrc(card);
+  if (imgSrc) {
+    const imgWrap = document.createElement('div');
+    imgWrap.className = 'mc-og-img';
+    const img = document.createElement('img');
+    img.className = 'mc-og-pic';
+    img.src = imgSrc;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.addEventListener('error', () => { imgWrap.remove(); });
+    imgWrap.appendChild(img);
+    a.appendChild(imgWrap);
+  }
+
+  const body = document.createElement('div');
+  body.className = 'mc-og-body';
+
+  const siteLine = document.createElement('div');
+  siteLine.className = 'mc-og-site';
+  const dom = document.createElement('span');
+  dom.className = 'mc-og-dom';
+  dom.textContent = card.domain;
+  siteLine.appendChild(dom);
+  const siteName = ogStr(card.site_name != null ? card.site_name : card.site).trim();
+  if (siteName && siteName.toLowerCase() !== card.domain.toLowerCase()) {
+    const sn = document.createElement('span');
+    sn.className = 'mc-og-name';
+    sn.textContent = siteName;
+    siteLine.appendChild(sn);
+  }
+  body.appendChild(siteLine);
+
+  const titleEl = document.createElement('div');
+  titleEl.className = 'mc-og-title';
+  titleEl.textContent = card.title;
+  body.appendChild(titleEl);
+
+  const desc = ogStr(card.description != null ? card.description : card.desc).trim();
+  if (desc) {
+    const descEl = document.createElement('div');
+    descEl.className = 'mc-og-desc';
+    descEl.textContent = desc;
+    body.appendChild(descEl);
+  }
+
+  a.appendChild(body);
+  return a;
+}
+
+/* Session-scoped public card cache + microtask batcher so a 20-post Feed or
+   Topic screen coalesces up to Domain.Og.maxBatch (5) URLs per POST. */
+const pubCache = new Map<string, OgCard | null>();
+const inflight = new Map<string, Promise<OgCard | null>>();
+let batchQueue: Array<{ url: string; api: string; key: string; resolve: (c: OgCard | null) => void }> = [];
+let batchTimer: ReturnType<typeof setTimeout> | null = null;
+
+function flushBatch(): void {
+  batchTimer = null;
+  const items = batchQueue;
+  batchQueue = [];
+  if (!items.length) return;
+  const api = items[0].api;
+  const key = items.find((x) => x.key)?.key || '';
+  const step = Og.maxBatch;
+  for (let i = 0; i < items.length; i += step) {
+    const slice = items.slice(i, i + step);
+    const urls = slice.map((x) => x.url);
+    const payload: Record<string, unknown> = { urls };
+    if (key) payload.key = key;
+    fetch(api + '/og', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: unknown) => {
+        const byUrl = new Map<string, OgCard>();
+        const rec = d && typeof d === 'object' ? (d as { ok?: boolean; cards?: unknown[] }) : null;
+        if (rec && rec.ok && Array.isArray(rec.cards)) {
+          for (const raw of rec.cards) {
+            if (!raw || typeof raw !== 'object') continue;
+            const c = raw as Record<string, unknown>;
+            const clean = Og.sanitizeMeta({
+              url: ogStr(c.url),
+              title: ogStr(c.title),
+              description: ogStr(c.description),
+              siteName: ogStr(c.site_name),
+            });
+            if (!clean.ok) continue;
+            const img = typeof c.image === 'string' && PUB_IMG_RE.test(c.image) ? c.image : null;
+            byUrl.set(clean.url, {
+              url: clean.url,
+              title: clean.title,
+              description: clean.description,
+              site_name: clean.siteName,
+              domain: clean.domain,
+              image: img,
+            });
+          }
+        }
+        for (const item of slice) {
+          const found = byUrl.get(item.url) || null;
+          pubCache.set(item.url, found);
+          inflight.delete(item.url);
+          item.resolve(found);
+        }
+      })
+      .catch(() => {
+        for (const item of slice) {
+          inflight.delete(item.url);
+          item.resolve(null);
+        }
+      });
+  }
+}
+
+function requestPublicOg(api: string, key: string, url: string): Promise<OgCard | null> {
+  if (pubCache.has(url)) return Promise.resolve(pubCache.get(url) || null);
+  const cur = inflight.get(url);
+  if (cur) return cur;
+  const p = new Promise<OgCard | null>((resolve) => {
+    batchQueue.push({ url, api, key, resolve });
+    if (!batchTimer) batchTimer = setTimeout(flushBatch, 16);
+  });
+  inflight.set(url, p);
+  return p;
+}
+
+function ensureSlot(host: HTMLElement, before?: Node | null): HTMLElement {
+  let slot = host.querySelector(':scope > .mc-og-slot') as HTMLElement | null;
+  if (!slot) {
+    slot = document.createElement('div');
+    slot.className = 'mc-og-slot';
+  }
+  if (before && before.parentNode === host) host.insertBefore(slot, before);
+  else if (slot.parentNode !== host) host.appendChild(slot);
+  return slot;
+}
+
+export function ogAttach(host: HTMLElement, body: unknown, opts: { api: string; key?: string; before?: Node | null }): void {
+  const h = host as HostWithOg;
+  const seq = (h.__mcOgSeq || 0) + 1;
+  h.__mcOgSeq = seq;
+  const existing = host.querySelector(':scope > .mc-og-slot');
+  const url = ogExtractFirstUrl(body);
+  if (!url) {
+    if (existing) existing.remove();
+    return;
+  }
+  if (pubCache.has(url)) {
+    const cached = pubCache.get(url) || null;
+    if (!cached) {
+      if (existing) existing.remove();
+      return;
+    }
+    const slot = ensureSlot(host, opts.before);
+    slot.textContent = '';
+    slot.appendChild(ogRenderCard(cached));
+    return;
+  }
+  void requestPublicOg(opts.api, opts.key || '', url).then((card) => {
+    if (h.__mcOgSeq !== seq || !host.isConnected) return;
+    if (!card) {
+      const stale = host.querySelector(':scope > .mc-og-slot');
+      if (stale) stale.remove();
+      return;
+    }
+    const slot = ensureSlot(host, opts.before);
+    slot.textContent = '';
+    slot.appendChild(ogRenderCard(card));
+  });
+}
+
+/* ---- Sender-side E2E DM unfurl (ephemeral, never written to D1; downscales
+   same-origin proxied thumbnail onto a tiny inline JPEG data: URI so DM
+   recipients never make a network request on message open). ---- */
+const dmPreviewCache = new Map<string, DmOgEnvelope | null>();
+const dmInflight = new Map<string, Promise<DmOgEnvelope | null>>();
+
+function downscaleInlineThumb(srcUrl: string): Promise<string> {
+  if (typeof document === 'undefined' || typeof Image === 'undefined') return Promise.resolve('');
+  return new Promise((resolve) => {
+    const img = new Image();
+    const timer = setTimeout(() => { resolve(''); }, 3000);
+    img.onload = () => {
+      clearTimeout(timer);
+      try {
+        const nw = img.naturalWidth || 0;
+        const nh = img.naturalHeight || 0;
+        if (nw < Og.minImgDim || nh < Og.minImgDim) { resolve(''); return; }
+        const maxW = 240;
+        const maxH = 126;
+        const scale = Math.min(1, maxW / nw, maxH / nh);
+        const w = Math.max(1, Math.round(nw * scale));
+        const h = Math.max(1, Math.round(nh * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx2d = canvas.getContext('2d');
+        if (!ctx2d) { resolve(''); return; }
+        ctx2d.drawImage(img, 0, 0, w, h);
+        let dataUrl = canvas.toDataURL('image/jpeg', 0.55);
+        if (dataUrl.length > 8500) dataUrl = canvas.toDataURL('image/jpeg', 0.36);
+        resolve(dataUrl.length <= 8500 && Og.isSafeInlineThumb(dataUrl) ? dataUrl : '');
+      } catch {
+        resolve('');
+      }
+    };
+    img.onerror = () => { clearTimeout(timer); resolve(''); };
+    img.src = srcUrl;
+  });
+}
+
+export function ogFetchDmPreview(api: string, key: string, url: string): Promise<DmOgEnvelope | null> {
+  const v = Og.validateFetchUrl(url);
+  if (!v.ok || !key) return Promise.resolve(null);
+  const cleanUrl = v.url;
+  if (dmPreviewCache.has(cleanUrl)) return Promise.resolve(dmPreviewCache.get(cleanUrl) || null);
+  const cur = dmInflight.get(cleanUrl);
+  if (cur) return cur;
+  const p = fetch(api + '/og', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ key, urls: [cleanUrl], ephemeral: true }),
+  })
+    .then((r) => (r.ok ? r.json() : null))
+    .then(async (d: unknown): Promise<DmOgEnvelope | null> => {
+      const rec = d && typeof d === 'object' ? (d as { ok?: boolean; cards?: unknown[] }) : null;
+      if (!rec || !rec.ok || !Array.isArray(rec.cards) || !rec.cards.length) {
+        dmPreviewCache.set(cleanUrl, null);
+        return null;
+      }
+      const raw = rec.cards[0] as Record<string, unknown>;
+      const clean = Og.sanitizeMeta({
+        url: ogStr(raw.url || cleanUrl),
+        title: ogStr(raw.title),
+        description: ogStr(raw.description),
+        siteName: ogStr(raw.site_name),
+      });
+      if (!clean.ok) {
+        dmPreviewCache.set(cleanUrl, null);
+        return null;
+      }
+      const env: DmOgEnvelope = {
+        url: clean.url,
+        title: clean.title,
+        desc: clean.description,
+        site: clean.siteName,
+        domain: clean.domain,
+      };
+      if (typeof raw.image === 'string' && raw.image.startsWith('/api/comments/og/image?')) {
+        const thumb = await downscaleInlineThumb(raw.image);
+        if (thumb) env.thumb = thumb;
+      }
+      dmPreviewCache.set(cleanUrl, env);
+      return env;
+    })
+    .catch(() => null)
+    .finally(() => { dmInflight.delete(cleanUrl); });
+  dmInflight.set(cleanUrl, p);
+  return p;
+}

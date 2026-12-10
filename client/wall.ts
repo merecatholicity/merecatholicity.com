@@ -13,6 +13,7 @@ export function installWall(B: Boot) {
   let armHold: (node: any, open: (at: any) => void, opts?: any) => any;
   let attachDraft: (ta: any, ctx: string, titleInput?: any, overwrite?: boolean) => any;
   let attachMentions: (textarea: any) => any;
+  let attachOg: (host: HTMLElement, text: unknown, before?: Node | null) => void;
   let authorNode: (hash: any, nick: any, withSub: any, faith?: any, posts?: any) => any;
   let blockedOut: (d: any) => any;
   let bookmarkToggle: (kind: any, ref: any, on: any) => any;
@@ -443,6 +444,9 @@ export function installWall(B: Boot) {
           bodyEl.textContent = '';
           fillBody(bodyEl, body);
           closeBox();
+          if (item.author_hash !== MERECAT_BOT_HASH) {
+            attachOg(node, body, node.querySelector(':scope > .wall-actions, :scope > .wall-comment-actions'));
+          }
           if (d.status === 'pending') {
             node.appendChild(el('p', 'comments-status', 'Held for review. It will reappear once approved.'));
           }
@@ -504,6 +508,7 @@ export function installWall(B: Boot) {
     var actRow = el('div', 'wall-comment-actions');
     actRow.appendChild(wallCommentLike(c));
     node.appendChild(actRow);
+    if (c.author_hash !== MERECAT_BOT_HASH) attachOg(node, c.body, actRow);
     return node;
   }
   function wallPostNode(p: any, expand?: boolean) {
@@ -557,6 +562,7 @@ export function installWall(B: Boot) {
 
     var acts = wallActions(p);
     node.appendChild(acts.el);
+    if (p.body && p.author_hash !== MERECAT_BOT_HASH) attachOg(node, p.body, acts.el);
     var cs = wallCommentsSection(p, acts.bumpComment);
     cs.wrap.style.display = expand ? '' : 'none';
     node.appendChild(cs.wrap);
@@ -848,6 +854,7 @@ trace('submit: feed post');
     armHold = B.armHold;
     attachDraft = B.attachDraft;
     attachMentions = B.attachMentions;
+    attachOg = B.attachOg;
     authorNode = B.authorNode;
     blockedOut = B.blockedOut;
     bookmarkToggle = B.bookmarkToggle;
