@@ -822,3 +822,31 @@ main > .filter:first-child { margin-top: 18px; }
   .sched-week.now { padding: 14px 10px; }
 }
 
+
+/* The search (src/searchbox.ts, src/search.ts). Its button closes the masthead's doors: a pill
+   with its key on a desktop, a round magnifier beside the brand on a phone. The dialog is a panel
+   high on a desktop's screen, the whole screen on a phone: src/search-shell.css, which the page's
+   script brings and puts in at the first press, so no page's first paint carries it. */
+.nav { align-items: center; }
+.search-btn {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 5px 7px 5px 12px;
+  border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--muted);
+  font: 0.9rem var(--font-sans); cursor: pointer; transition: color 0.15s ease, border-color 0.15s ease;
+}
+.search-btn:hover { color: var(--ink); border-color: var(--muted-c); }
+.search-btn svg { flex: none; color: var(--gold); }
+.search-btn kbd {
+  font: 0.72rem/1.4 var(--font-sans); color: var(--faint); border: 1px solid var(--rule); border-radius: 5px;
+  padding: 0 6px; background: var(--surface);
+}
+@media (hover: none) { .search-btn kbd { display: none; } .search-btn { padding-right: 12px; } }
+@media (max-width: 720px) {
+  .masthead { position: relative; }
+  .brand { margin-right: 52px; }
+  .search-btn {
+    position: absolute; top: 25px; right: var(--page-pad); width: 42px; height: 42px; padding: 0;
+    justify-content: center; background: rgba(25, 28, 32, 0.6);
+  }
+  .search-btn-text, .search-btn kbd { display: none; }
+}
+@media (max-width: 480px) { .search-btn { top: 16px; } }

@@ -14,6 +14,7 @@ import { bindCorner, bindTheme } from "./theme.ts";
 import { bindAnchors, measureStick } from "./anchors.ts";
 import { bindCover, fitCover } from "./cover.ts";
 import { bindSchedule } from "./schedule.ts";
+import { bindSearch } from "./searchbox.ts";
 import { SHELF_BATCH, headIndex, headTags, metaOf, nav, page, routeOf, shelfOrder } from "./views.ts";
 
 const root = document.getElementById("app");
@@ -23,6 +24,12 @@ bindAnchors();
 bindCover();
 bindSchedule();
 const src = root?.dataset.catalogue;
+// The catalogue, fetched once: by the wait below, or sooner when a reader opens the search.
+let catalogue: Promise<Catalogue | null> | undefined;
+const load = () => catalogue ??= src
+  ? fetch(src).then(r => (r.ok ? r.json() as Promise<Catalogue> : null)).catch(() => null)
+  : Promise.resolve(null);
+bindSearch(load);
 /** The id an address's #hash names ("" for none, or one that does not decode). */
 const idOf = (hash: string) => { try { return decodeURIComponent(hash.slice(1)); } catch { return ""; } };
 // A deep link to a head the server did not draw (a part further down the lazy shelf): the reader
@@ -41,9 +48,7 @@ if (!deep) {
 }
 bindArt();
 bindCorner();
-const cat = src
-  ? await fetch(src).then(r => (r.ok ? r.json() as Promise<Catalogue> : null)).catch(() => null)
-  : null;
+const cat = await load();
 
 if (cat && root) {
 
@@ -105,10 +110,12 @@ if (cat && root) {
     if (hash) reveal(hash);
   };
 
-  /** A hop, as a link press makes one: the collection menu uses it too. */
-  const go = (href: string) => {
+  /** A hop, as a link press makes one: the collection menu uses it too. `replace` takes the
+   *  place of the current step in the history (a search result replaces the open search). */
+  const go = (href: string, replace = false) => {
     const url = new URL(href, location.href);
-    if (url.pathname !== location.pathname || url.hash !== location.hash)
+    if (replace) history.replaceState(null, "", url.pathname + url.hash);
+    else if (url.pathname !== location.pathname || url.hash !== location.hash)
       history.pushState(null, "", url.pathname + url.hash);
     show(url.pathname, true, url.hash);
   };

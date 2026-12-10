@@ -100,13 +100,30 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const abs = (p: string) => new URL(p, press.url + "/").href;
 
 // The client bundle.
+// The client bundle, and the search cut from it as a chunk of its own (src/searchbox.ts imports it
+// only when a reader reaches for it). esbuild names both by their bytes, like everything under assets/.
 const js = await build({
-  entryPoints: [join(ROOT, "src/app.ts")], bundle: true, format: "esm", minify: true,
+  entryPoints: [join(ROOT, "src/app.ts")], bundle: true, format: "esm", minify: true, splitting: true,
+  outdir: join(DIST, "assets"), entryNames: "app-[hash]", chunkNames: "chunk-[hash]",
   target: "es2022", write: false, legalComments: "none", logLevel: "warning",
+  // the search's styles ride in the scripts, never in a page: the dialog's in the entry (src/searchbox.ts
+  // puts them in at the first press), the rows' in the search's chunk (src/search.ts)
+  define: {
+    SEARCH_SHELL_CSS: JSON.stringify(transformSync(read("src/search-shell.css"), { loader: "css", minify: true }).code.trim()),
+    SEARCH_CSS: JSON.stringify(transformSync(read("src/search.css"), { loader: "css", minify: true }).code.trim()),
+  },
 });
-const jsText = js.outputFiles[0].text;
-const jsName = `assets/app-${hash(jsText)}.js`;
-writeFileSync(join(DIST, jsName), jsText);
+// The entry keeps the build's own name (press.yml's read-back looks for app-<hex>.js): nothing
+// imports the entry, so renaming it breaks no import; the chunk keeps esbuild's.
+let jsName = "";
+for (const f of js.outputFiles) {
+  if (/[/\\]app-[^/\\]+\.js$/.test(f.path)) {
+    jsName = `assets/app-${hash(f.text)}.js`;
+    writeFileSync(join(DIST, jsName), f.text);
+  } else writeFileSync(f.path, f.text);
+}
+// The search must stay out of the first load: only the entry may be fetched by every page.
+if (!jsName || js.outputFiles.length !== 2) throw new Error(`expected the entry and the search chunk, got ${js.outputFiles.map(f => f.path).join(", ")}`);
 
 // The wordmark's face, cut to the characters the press's and the shelves' names use
 // (content/fonts, scripts/subset-cinzel.sh: 6.8 KB, against the whole Latin face's 15), named by
