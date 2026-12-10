@@ -687,7 +687,9 @@
       "A glossary of some 300 names and terms",
       "English translations of the Latin, Greek, French and Italian phrases",
       "An index of the Scripture cited"
-    ]
+    ],
+    "hardcover": "https://www.amazon.com/dp/B0HVGNHTXN",
+    "released": "2026-12-09"
   },
   {
     "slug": "newman-callista",
@@ -881,7 +883,9 @@
       "A glossary of some 600 names and terms",
       "English translations of the Latin and Greek phrases",
       "An index of the Scripture cited"
-    ]
+    ],
+    "hardcover": "https://www.amazon.com/dp/B0HVGYNV44",
+    "released": "2026-12-09"
   },
   {
     "slug": "newman-norfolk",
@@ -1586,7 +1590,10 @@
       "Explanatory notes on the heretics, councils, bishops and writers he names",
       "A glossary of names and terms",
       "An index of the Scripture cited"
-    ]
+    ],
+    "amazon": "https://www.amazon.com/dp/B0HVHDJK9Z",
+    "kindle": "https://www.amazon.com/dp/B0HVHRLPC4",
+    "released": "2026-12-09"
   },
   {
     "slug": "the-apostolic-fathers",
@@ -2282,7 +2289,10 @@
       "A glossary of some 300 names and terms",
       "English translations of the Latin phrases",
       "An index of the Scripture cited"
-    ]
+    ],
+    "amazon": "https://www.amazon.com/dp/B0HVHRWZCS",
+    "kindle": "https://www.amazon.com/dp/B0HVFX6LGQ",
+    "released": "2026-12-09"
   },
   {
     "slug": "the-interior-castle",
