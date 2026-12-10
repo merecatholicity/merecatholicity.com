@@ -163,7 +163,7 @@ export function headIndex(route: Route, cat: Catalogue, id: string): number {
 
 /** The client's own navigation, which app.ts installs: the collection menu calls it, so a pick
  *  hops like a link. Without the client it is a plain page load. */
-export const nav = { go(path: string) { location.assign(path); } };
+export const nav = { go(path: string, replace = false) { if (replace) location.replace(path); else location.assign(path); } };
 
 /** The path a route lives at. Every page path ends in a slash. */
 export function pathOf(route: Route): string {
@@ -435,11 +435,12 @@ const anchor = (id: string, name: string) => html`<a class="anchor" href="#${id}
   aria-label="Copy link to ${name}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path
   d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></a>`;
 
-/** A part's head: its name and its copy-link control, then its own line where press.json gives
+/** A part's head (an h2 on its collection's page, an h4 on the home shelf): its name and its copy-link control, then its own line where press.json gives
  *  one. A part's words (`about`) are never drawn on a shelf: they stand on its titles' pages,
  *  under the cover (titlePage). */
-const partHead = (c: Collection, p: Part) => html`<div class="head-line"><h4 class="part-head"
-  id=${partId(c, p.slug)}>${p.name}</h4>${anchor(partId(c, p.slug), p.name)}</div>${
+const partHead = (c: Collection, p: Part, top: boolean) => html`<div class="head-line">${top
+  ? html`<h2 class="part-head" id=${partId(c, p.slug)}>${p.name}</h2>`
+  : html`<h4 class="part-head" id=${partId(c, p.slug)}>${p.name}</h4>`}${anchor(partId(c, p.slug), p.name)}</div>${
   p.tagline ? html`<p class="part-tag">${p.tagline}</p>` : nothing}`;
 
 /** One collection's run of the shelf, a head per part: only the cards the reader has scrolled
@@ -457,12 +458,22 @@ function collectionShelf(c: Collection, cat: Catalogue, placed: Placed[], named:
       <p class="collection-tag">${c.tagline}</p>` : nothing}
     ${c.parts.length ? c.parts.map(p => {
       const cards = mine.filter(s => s.part === p.slug);
-      return cards.length ? html`${partHead(c, p)}${run(cards)}` : nothing;
+      // under the collection page's own h1 a part is h2; on the home shelf, under its collection's h3, h4
+      return cards.length ? html`${partHead(c, p, !named)}${run(cards)}` : nothing;
     }) : run(mine)}
   </section>`;
 }
 
-/** The catalogue's filter: All, then each shelf. Links, so every view has its own address;
+/** The search's button (src/searchbox.ts opens the search at its press): a pill with its key on a
+ *  desktop, a round magnifier on a phone. Its home is the filter's bar, on every page that has one;
+ *  the last chip on a desktop, beside the menu on a phone. The masthead carries it on the pages
+ *  without (a book's, About), and hides it where the bar opens the page, so there are never two in sight. */
+const searchButton = (cls: string) => html`<button class=${cls} type="button" data-search aria-label="Search books"
+  aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+  stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><span
+  class="search-btn-text">Search</span><kbd aria-hidden="true">/</kbd></button>`;
+
+/** The catalogue's filter: All, then each shelf, and the search at its end. Links, so every view has its own address;
  *  chips where there is room, a menu on a phone, where a dozen chips would stack. */
 function filter(cat: Catalogue, current?: Collection | Recommendations): TemplateResult {
   const all = "/#books";
@@ -474,6 +485,7 @@ function filter(cat: Catalogue, current?: Collection | Recommendations): Templat
         aria-current=${c === current ? "page" : nothing}>${c.short}</a></li>`)}
       ${cat.press.recommended.map(r => html`<li><a href="/${r.slug}/"
         aria-current=${r === current ? "page" : nothing}>${r.short}</a></li>`)}
+      <li>${searchButton("search-btn search-btn-chip")}</li>
     </ul>
     <label class="filter-menu"><span>Show</span>
       <select @change=${go}>
@@ -483,6 +495,7 @@ function filter(cat: Catalogue, current?: Collection | Recommendations): Templat
         ${cat.press.recommended.map(r => html`<option value="/${r.slug}/" ?selected=${r === current}>${r.name}</option>`)}
       </select>
     </label>
+    ${searchButton("search-btn search-btn-bar")}
   </nav>`;
 }
 
@@ -945,7 +958,9 @@ export function page(route: Route, cat: Catalogue, shown = SHELF_BATCH): Templat
           <span class="brand-tag">${press.tagline}</span>
         </span>
       </a>
-      <nav class="nav" aria-label="Site">${links()}</nav>
+      <nav class="nav" aria-label="Site">${links()}
+        ${searchButton("search-btn search-btn-top")}
+      </nav>
     </header>
     <main id="main">${body}</main>
     ${route.kind === "home" ? nothing : signup(true)}

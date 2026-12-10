@@ -72,11 +72,14 @@ test('the shelf draws a part\'s line but never its words, and a book\'s number o
   assert.match(c, /3 titles<\/p>/);
   assert.equal(count(c, 'href="/titles/lodge-book/"'), 2);
   assert.equal(count(c, 'class="part-tag"'), 1);
-  assert.match(c, /<h4 class="part-head" id=civil-south>South<\/h4><a class="anchor"[^]*?<\/a><\/div><p class="part-tag">The other side<\/p><ul class="shelf">/);
+  // under the collection page's h1 a part's head is an h2; on the home shelf, under its collection's h3,
+  // an h4 (Lighthouse's heading order, 2026-12-10)
+  assert.match(home(), /<h4 class="part-head" id=civil-south>South<\/h4>/);
+  assert.match(c, /<h2 class="part-head" id=civil-south>South<\/h2><a class="anchor"[^]*?<\/a><\/div><p class="part-tag">The other side<\/p><ul class="shelf">/);
   for (const h of [c, home()]) {
     assert.ok(!h.includes('First words.') && !h.includes('part-words') && !h.includes('part-about'));
   }
-  assert.match(c, /<h4 class="part-head" id=civil-north>North<\/h4><a class="anchor"[^]*?<\/a><\/div><ul class="shelf">/);
+  assert.match(c, /<h2 class="part-head" id=civil-north>North<\/h2><a class="anchor"[^]*?<\/a><\/div><ul class="shelf">/);
   const o = draw(other);
   assert.doesNotMatch(o, /lodge-book\/"> ?<picture[^]*?<\/picture> ?<span class="card-no">/);
   assert.match(o, /href="\/titles\/o1\/"> ?<picture[^]*?<\/picture> ?<span class="card-no">No. 1<\/span>/);

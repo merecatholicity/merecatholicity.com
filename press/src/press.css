@@ -822,3 +822,38 @@ main > .filter:first-child { margin-top: 18px; }
   .sched-week.now { padding: 14px 10px; }
 }
 
+
+/* The search's button (src/searchbox.ts, views.ts searchButton). Its home is the filter's bar: the
+   last pill of the chips on a desktop, a round magnifier beside the menu on a phone, so it rides
+   the sticky bar wherever the reader has scrolled. The masthead carries it on the pages with no bar
+   (a book's, About), and drops it where the bar opens the page. The dialog's styles come with the
+   page's script at the first press (src/search-shell.css), never in a page. */
+.nav { align-items: center; }
+.search-btn {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 5px 7px 5px 12px;
+  border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--muted);
+  font: 0.85rem var(--font-sans); cursor: pointer; white-space: nowrap; transition: color 0.15s ease, border-color 0.15s ease;
+}
+.search-btn:hover { color: var(--ink); border-color: var(--muted-c); }
+.search-btn svg { flex: none; color: var(--gold); }
+.search-btn kbd {
+  font: 0.72rem/1.4 var(--font-sans); color: var(--faint); border: 1px solid var(--rule); border-radius: 5px;
+  padding: 0 6px; background: var(--surface);
+}
+@media (hover: none) { .search-btn kbd { display: none; } .search-btn { padding-right: 12px; } }
+:root:has(main > .filter:first-child) .search-btn-top { display: none; }
+/* the bar: on a desktop the search is the chips' last, a chip like them with its key; on a phone,
+   where the chips give way to the menu, a round magnifier beside it */
+.search-btn-chip { padding: 5px 8px 5px 13px; }
+.search-btn-bar { display: none; }
+@media (max-width: 720px) {
+  .filter { display: flex; align-items: center; gap: 10px; }
+  .filter-menu { flex: 1; min-width: 0; }
+  .search-btn-bar { display: inline-flex; flex: none; }
+  .search-btn-bar, .search-btn-top { width: 42px; height: 42px; padding: 0; justify-content: center; }
+  .search-btn-bar .search-btn-text, .search-btn-top .search-btn-text, .search-btn kbd { display: none; }
+  .masthead { position: relative; }
+  .masthead:has(.search-btn-top) .brand { margin-right: 52px; }
+  .search-btn-top { position: absolute; top: 25px; right: var(--page-pad); background: rgba(25, 28, 32, 0.6); }
+}
+@media (max-width: 480px) { .search-btn-top { top: 16px; } }
