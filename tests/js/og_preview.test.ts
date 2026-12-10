@@ -121,7 +121,7 @@ test('4. OG preview surface boundary: approved surfaces wire previews; excluded 
   const dmThread = read('client/dm-thread.ts');
   assert.match(dmMsg, /\bdmPaintOg\(/);
   assert.match(dmMsg, /ogCleanDmEnvelope/);
-  assert.match(dmThread, /ogFetchDmPreview/);
+  assert.match(dmThread, /ogFetchDmBestPreview/);
   assert.match(dmThread, /dm-og-bar/);
 
   assert.doesNotMatch(read('app/views/profile.ts'), /\battachOg\b|\bogAttach\b|\barmComposerOg\b|\bogArmComposer\b/);
@@ -461,6 +461,205 @@ test('7. ogArmComposer unfurls before submit, stays stable while typing prose, h
     assert.equal(typeof resetFn, 'function');
     resetFn!();
     assert.equal(host.querySelector(':scope > .mc-og-slot'), null);
+  } finally {
+    OgKit.ogClearPublicCache();
+    globalThis.fetch = prevFetch;
+    restoreDom();
+  }
+});
+
+test('8. Multi-link extraction picks the highest-information card and breaks ties by post order', async () => {
+  const restoreDom = installFakeDom();
+  const prevFetch = globalThis.fetch;
+  OgKit.ogClearPublicCache();
+  const fetchCalls: Array<{ urls: string[] }> = [];
+
+  const link1 = 'https://no-meta.example.org/empty';
+  const link2 = 'https://bare-title.example.org/index';
+  const link3 = 'https://rich.example.org/essay';
+  const tieA = 'https://tie-first.example.org/a';
+  const tieB = 'https://tie-second.example.org/b';
+  const imgPath = '/api/comments/og/image?h=' + 'a'.repeat(64);
+
+  globalThis.fetch = (async (_input: RequestInfo | URL, init?: RequestInit) => {
+    const body = JSON.parse(String(init?.body || '{}')) as { urls?: string[] };
+    const urls = body.urls || [];
+    fetchCalls.push({ urls });
+    const cards = urls.map((u) => {
+      if (u === link2) {
+        return { url: u, title: 'Index', description: '', site_name: '', image: null };
+      }
+      if (u === link3) {
+        return {
+          url: u,
+          title: 'On the Fathers of the Church',
+          description: 'A detailed historical survey of patristic exegesis.',
+          site_name: 'Patristica',
+          image: imgPath,
+        };
+      }
+      if (u === tieA || u === tieB) {
+        return {
+          url: u,
+          title: 'Same Richness Title',
+          description: 'Identical description length here.',
+          site_name: 'Journal',
+          image: null,
+        };
+      }
+      return null;
+    }).filter(Boolean);
+    return new Response(JSON.stringify({ ok: true, cards }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }) as typeof fetch;
+
+  try {
+    const host = new FakeElement('div');
+    host.isConnected = true;
+    const ta = new FakeElement('textarea') as FakeElement & { mcOgChoice?: () => string | null };
+    host.appendChild(ta);
+
+    OgKit.ogArmComposer(
+      ta as unknown as HTMLTextAreaElement,
+      host as unknown as HTMLElement,
+      { api: '/api/comments', getKey: () => 'test-key' },
+    );
+
+    const postBody = `Compare ${link1} then ${link2} and finally ${link3}`;
+    ta.value = postBody;
+    ta.dispatchEvent('paste');
+
+    await waitFor(() => host.querySelector(':scope > .mc-og-slot > a.mc-og') !== null);
+    assert.equal(fetchCalls.length, 1);
+    assert.deepEqual(fetchCalls[0].urls, [link1, link2, link3]);
+    assert.equal(ta.mcOgChoice?.(), link3);
+    const renderedCard = host.querySelector(':scope > .mc-og-slot > a.mc-og')!;
+    assert.equal(renderedCard.href, 'away.html?url=' + encodeURIComponent(link3));
+
+    // ogAttach on a rendered post also picks Link 3 from cache
+    const postHost = new FakeElement('article');
+    postHost.isConnected = true;
+    OgKit.ogAttach(postHost as unknown as HTMLElement, postBody, { api: '/api/comments' });
+    const postCard = postHost.querySelector(':scope > .mc-og-slot > a.mc-og')!;
+    assert.equal(postCard.href, 'away.html?url=' + encodeURIComponent(link3));
+
+    // Equal richness tie-breaker picks the earlier link in the post
+    const tieHost = new FakeElement('article');
+    tieHost.isConnected = true;
+    OgKit.ogAttach(tieHost as unknown as HTMLElement, `First ${tieA} then ${tieB}`, { api: '/api/comments' });
+    await waitFor(() => tieHost.querySelector(':scope > .mc-og-slot > a.mc-og') !== null);
+    const tieCard = tieHost.querySelector(':scope > .mc-og-slot > a.mc-og')!;
+    assert.equal(tieCard.href, 'away.html?url=' + encodeURIComponent(tieA));
+  } finally {
+    OgKit.ogClearPublicCache();
+    globalThis.fetch = prevFetch;
+    restoreDom();
+  }
+});
+
+test('9. Persistent × dismissal on compose and edit suppresses preview while allowing brand-new URLs', async () => {
+  const restoreDom = installFakeDom();
+  const prevFetch = globalThis.fetch;
+  OgKit.ogClearPublicCache();
+  const fetchCalls: Array<{ urls: string[] }> = [];
+
+  const urlA = 'https://first.example.org/post';
+  const urlB = 'https://second.example.org/essay';
+
+  globalThis.fetch = (async (_input: RequestInfo | URL, init?: RequestInit) => {
+    const body = JSON.parse(String(init?.body || '{}')) as { urls?: string[] };
+    const urls = body.urls || [];
+    fetchCalls.push({ urls });
+    const cards = urls.map((u) => ({
+      url: u,
+      title: u === urlA ? 'First Post Title' : 'Second Essay Title',
+      description: 'Summary text for card.',
+      site_name: 'Example',
+      image: null,
+    }));
+    return new Response(JSON.stringify({ ok: true, cards }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }) as typeof fetch;
+
+  try {
+    // 1. Compose dismissal returns "" (not null) and ogAttach(..., ogUrl: "") renders nothing with 0 fetches
+    const host1 = new FakeElement('div');
+    host1.isConnected = true;
+    const ta1 = new FakeElement('textarea') as FakeElement & { mcOgChoice?: () => string | null };
+    ta1.value = `See ${urlA}`;
+    host1.appendChild(ta1);
+
+    OgKit.ogArmComposer(
+      ta1 as unknown as HTMLTextAreaElement,
+      host1 as unknown as HTMLElement,
+      { api: '/api/comments', getKey: () => 'test-key' },
+    );
+    await waitFor(() => host1.querySelector(':scope > .mc-og-slot > a.mc-og') !== null);
+    assert.equal(ta1.mcOgChoice?.(), urlA);
+
+    host1.querySelector('.mc-og-dismiss')!.dispatchEvent('click');
+    assert.equal(host1.querySelector(':scope > .mc-og-slot'), null);
+    assert.equal(ta1.mcOgChoice?.(), '');
+
+    const suppressedHost = new FakeElement('article');
+    suppressedHost.isConnected = true;
+    const fetchesBeforeSuppressed = fetchCalls.length;
+    OgKit.ogAttach(suppressedHost as unknown as HTMLElement, `See ${urlA}`, {
+      api: '/api/comments',
+      ogUrl: '',
+    });
+    await new Promise((r) => setTimeout(r, 40));
+    assert.equal(suppressedHost.querySelector(':scope > .mc-og-slot'), null);
+    assert.equal(fetchCalls.length, fetchesBeforeSuppressed);
+
+    // 2. Edit with initialOg: "https://..." renders the card and clicking × sets mcOgChoice() to ""
+    const host2 = new FakeElement('div');
+    host2.isConnected = true;
+    const ta2 = new FakeElement('textarea') as FakeElement & { mcOgChoice?: () => string | null };
+    ta2.value = `Editing ${urlA}`;
+    host2.appendChild(ta2);
+
+    OgKit.ogArmComposer(
+      ta2 as unknown as HTMLTextAreaElement,
+      host2 as unknown as HTMLElement,
+      { api: '/api/comments', getKey: () => 'test-key', initialOg: urlA },
+    );
+    await waitFor(() => host2.querySelector(':scope > .mc-og-slot > a.mc-og') !== null);
+    assert.equal(ta2.mcOgChoice?.(), urlA);
+    host2.querySelector('.mc-og-dismiss')!.dispatchEvent('click');
+    assert.equal(ta2.mcOgChoice?.(), '');
+
+    // 3. Edit with initialOg: "" starts hidden with mcOgChoice() === "" and 0 fetches,
+    //    while pasting a second brand-new URL unfurls only the new URL
+    const host3 = new FakeElement('div');
+    host3.isConnected = true;
+    const ta3 = new FakeElement('textarea') as FakeElement & { mcOgChoice?: () => string | null };
+    ta3.value = `Already dismissed ${urlA}`;
+    host3.appendChild(ta3);
+
+    const fetchesBeforeEditDismissed = fetchCalls.length;
+    OgKit.ogArmComposer(
+      ta3 as unknown as HTMLTextAreaElement,
+      host3 as unknown as HTMLElement,
+      { api: '/api/comments', getKey: () => 'test-key', initialOg: '' },
+    );
+    await new Promise((r) => setTimeout(r, 40));
+    assert.equal(host3.querySelector(':scope > .mc-og-slot'), null);
+    assert.equal(ta3.mcOgChoice?.(), '');
+    assert.equal(fetchCalls.length, fetchesBeforeEditDismissed);
+
+    ta3.value = `Already dismissed ${urlA} and added ${urlB}`;
+    ta3.dispatchEvent('paste');
+    await waitFor(() => host3.querySelector(':scope > .mc-og-slot > a.mc-og') !== null);
+    assert.equal(fetchCalls.length, fetchesBeforeEditDismissed + 1);
+    assert.deepEqual(fetchCalls[fetchCalls.length - 1].urls, [urlB]);
+    assert.equal(ta3.mcOgChoice?.(), urlB);
+    const newCard = host3.querySelector(':scope > .mc-og-slot > a.mc-og')!;
+    assert.equal(newCard.href, 'away.html?url=' + encodeURIComponent(urlB));
   } finally {
     OgKit.ogClearPublicCache();
     globalThis.fetch = prevFetch;

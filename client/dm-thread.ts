@@ -855,10 +855,11 @@ export function installDmThread(B: Boot) {
         form.appendChild(editBar);
         var currentOg: DmOgEnvelope | null = null;
         var currentOgUrl = '';
-        var dismissedOgUrl = '';
+        var dismissedOgSet = new Set<string>();
+        var ogDismissed = false;
         var ogDebounceT: ReturnType<typeof setTimeout> | null = null;
         var ogLookupSeq = 0;
-        var ogInflightUrl = '';
+        var ogInflightKey = '';
         var ogInflightP: Promise<DmOgEnvelope | null> | null = null;
         var ogBar = el('div', 'dm-reply-bar dm-og-bar');
         ogBar.hidden = true;
@@ -999,29 +1000,47 @@ export function installDmThread(B: Boot) {
           ogBar.hidden = false;
         }
         function runOgLookup(rawVal: string): Promise<DmOgEnvelope | null> {
-          if (editing || !otherPub || isOpsNotice) return Promise.resolve(null);
+          if (!otherPub || isOpsNotice) return Promise.resolve(null);
           if (!/https?:\/\//i.test(rawVal)) {
+            dismissedOgSet.clear();
+            ogDismissed = false;
             paintOgBar(null, '');
             return Promise.resolve(null);
           }
           var seq = ++ogLookupSeq;
           return loadOgKit().then(function (k) {
             if (seq !== ogLookupSeq) return null;
-            var u = k.ogExtractFirstUrl(rawVal);
-            if (!u || u === dismissedOgUrl) {
+            var urls = k.ogExtractUrls(rawVal);
+            if (!urls.length) {
+              dismissedOgSet.clear();
+              ogDismissed = false;
               paintOgBar(null, '');
               return null;
             }
-            if (currentOg && currentOgUrl === u) return currentOg;
-            ogInflightUrl = u;
-            var p = k.ogFetchDmPreview(API, state.key, u).then(function (env) {
-              if (ogInflightUrl === u) { ogInflightUrl = ''; ogInflightP = null; }
-              if (seq !== ogLookupSeq || dismissedOgUrl === u) return null;
-              if (k.ogExtractFirstUrl(ta.value) !== u) return null;
-              paintOgBar(env, u);
+            var activeUrls = urls.filter(function (u) { return !dismissedOgSet.has(u); });
+            if (!activeUrls.length) {
+              ogDismissed = true;
+              paintOgBar(null, '');
+              return null;
+            }
+            ogDismissed = false;
+            if (currentOg && activeUrls.length === 1 && currentOgUrl === activeUrls[0]) return currentOg;
+            var key = activeUrls.join('\n');
+            ogInflightKey = key;
+            var excl = Array.from(dismissedOgSet);
+            var p = k.ogFetchDmBestPreview(API, state.key, rawVal, excl).then(function (env) {
+              if (ogInflightKey === key) { ogInflightKey = ''; ogInflightP = null; }
+              if (seq !== ogLookupSeq) return null;
+              var curActive = k.ogExtractUrls(ta.value).filter(function (u) { return !dismissedOgSet.has(u); });
+              if (curActive.join('\n') !== key) return null;
+              if (!env) {
+                paintOgBar(null, '');
+                return null;
+              }
+              paintOgBar(env, env.url);
               return env;
             }).catch(function () {
-              if (ogInflightUrl === u) { ogInflightUrl = ''; ogInflightP = null; }
+              if (ogInflightKey === key) { ogInflightKey = ''; ogInflightP = null; }
               return null;
             });
             ogInflightP = p;
@@ -1030,18 +1049,14 @@ export function installDmThread(B: Boot) {
         }
         function scheduleOgLookup() {
           if (ogDebounceT) { clearTimeout(ogDebounceT); ogDebounceT = null; }
-          if (editing || !otherPub || isOpsNotice) {
+          if (!otherPub || isOpsNotice) {
             ogLookupSeq += 1;
             paintOgBar(null, '');
             return;
           }
-          if (!ta.value.trim()) {
-            dismissedOgUrl = '';
-            ogLookupSeq += 1;
-            paintOgBar(null, '');
-            return;
-          }
-          if (!/https?:\/\//i.test(ta.value)) {
+          if (!ta.value.trim() || !/https?:\/\//i.test(ta.value)) {
+            dismissedOgSet.clear();
+            ogDismissed = false;
             ogLookupSeq += 1;
             paintOgBar(null, '');
             return;
@@ -1052,18 +1067,25 @@ export function installDmThread(B: Boot) {
           }, 320);
         }
         function resolveOgForSend(bodyText: string): Promise<DmOgEnvelope | null> {
-          if (!/https?:\/\//i.test(bodyText) || !otherPub || isOpsNotice) return Promise.resolve(null);
+          if (ogDismissed || !/https?:\/\//i.test(bodyText) || !otherPub || isOpsNotice) return Promise.resolve(null);
           return loadOgKit().then(function (k) {
-            var u = k.ogExtractFirstUrl(bodyText);
-            if (!u || u === dismissedOgUrl) return null;
-            if (currentOg && currentOgUrl === u) return currentOg;
-            var fetchP = (ogInflightP && ogInflightUrl === u) ? ogInflightP : k.ogFetchDmPreview(API, state.key, u);
+            var activeUrls = k.ogExtractUrls(bodyText).filter(function (u) { return !dismissedOgSet.has(u); });
+            if (!activeUrls.length) return null;
+            if (currentOg && activeUrls.length === 1 && currentOgUrl === activeUrls[0]) return currentOg;
+            var key = activeUrls.join('\n');
+            var excl = Array.from(dismissedOgSet);
+            var fetchP = (ogInflightP && ogInflightKey === key) ? ogInflightP : k.ogFetchDmBestPreview(API, state.key, bodyText, excl);
             var timeoutP = new Promise<DmOgEnvelope | null>(function (resolve) { setTimeout(function () { resolve(null); }, 900); });
             return Promise.race([fetchP, timeoutP]);
           }).catch(function () { return null; });
         }
         ogX.addEventListener('click', function () {
-          dismissedOgUrl = currentOgUrl || dismissedOgUrl;
+          ogDismissed = true;
+          if (currentOgUrl) dismissedOgSet.add(currentOgUrl);
+          var valAtDismiss = ta.value;
+          void loadOgKit().then(function (k) {
+            k.ogExtractUrls(valAtDismiss).forEach(function (u) { dismissedOgSet.add(u); });
+          });
           ogLookupSeq += 1;
           paintOgBar(null, '');
           ta.focus();
@@ -1077,7 +1099,23 @@ export function installDmThread(B: Boot) {
           editBody.appendChild(el('span', 'dm-quote-who', '✎ Editing message'));
           editBody.appendChild(el('span', 'dm-quote-text', dmQuoteText({ kind: 'text', text: String(m.body || '') })));
           editBar.hidden = false;
-          paintOgBar(null, '');
+          dismissedOgSet.clear();
+          ogLookupSeq += 1;
+          if (m && m.og && m.og.url) {
+            ogDismissed = false;
+            paintOgBar(m.og, String(m.og.url));
+          } else {
+            paintOgBar(null, '');
+            if (/https?:\/\//i.test(String(m.body || ''))) {
+              ogDismissed = true;
+              var origBody = String(m.body || '');
+              void loadOgKit().then(function (k) {
+                k.ogExtractUrls(origBody).forEach(function (u) { dismissedOgSet.add(u); });
+              });
+            } else {
+              ogDismissed = false;
+            }
+          }
           ta.value = String(m.body || '');
           try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) { /* fine */ }
           grow(); refresh(); paintSend();
@@ -1088,9 +1126,13 @@ export function installDmThread(B: Boot) {
           var prev = editing.prev;
           editing = null;
           editBar.hidden = true;
+          dismissedOgSet.clear();
+          ogDismissed = false;
+          ogLookupSeq += 1;
+          paintOgBar(null, '');
           ta.value = restore ? prev : '';
           grow(); refresh(); paintSend();
-          if (restore) scheduleOgLookup();
+          scheduleOgLookup();
         }
         editX.addEventListener('click', function () { clearEdit(true); ta.focus(); });
         ta.addEventListener('keydown', function (e: any) { if (e.key === 'Escape' && editing) { e.preventDefault(); clearEdit(true); } });
@@ -1251,14 +1293,34 @@ export function installDmThread(B: Boot) {
           if (editing) {
             /* ✓: save the edit in place (dmSaveEdit re-wraps the quote it answered) */
             if (!body.trim()) { ta.focus(); return; }
-            if (body === String(editing.m.body || '')) { clearEdit(false); return; }
+            if (ogDebounceT) { clearTimeout(ogDebounceT); ogDebounceT = null; }
+            var editOgP: Promise<DmOgEnvelope | null>;
+            if (ogDismissed || !/https?:\/\//i.test(body)) editOgP = Promise.resolve(null);
+            else if (currentOg && currentOgUrl && body.indexOf(currentOgUrl) !== -1) editOgP = Promise.resolve(currentOg);
+            else editOgP = resolveOgForSend(body);
             send.disabled = true; status.textContent = 'Saving…';
-            dmSaveEdit(editing.m, editing.node, ctx, body).then(function (r) {
-              send.disabled = false;
-              if (!r.ok) { status.textContent = r.error; return; }
-              status.textContent = '';
-              clearEdit(false);
-              if (ta.mcDraftDone) ta.mcDraftDone();
+            editOgP.then(function (nextOg) {
+              if (!editing) { send.disabled = false; return; }
+              var prevOg = editing.m ? editing.m.og : null;
+              var prevOgUrl = (prevOg && prevOg.url) ? String(prevOg.url) : '';
+              var nextOgUrl = (nextOg && nextOg.url) ? String(nextOg.url) : '';
+              if (body === String(editing.m.body || '') && nextOgUrl === prevOgUrl) {
+                send.disabled = false;
+                status.textContent = '';
+                clearEdit(false);
+                return;
+              }
+              editing.m.og = nextOg;
+              return dmSaveEdit(editing.m, editing.node, ctx, body).then(function (r) {
+                send.disabled = false;
+                if (!r.ok) { editing.m.og = prevOg; status.textContent = r.error; return; }
+                status.textContent = '';
+                clearEdit(false);
+                if (ta.mcDraftDone) ta.mcDraftDone();
+              }, function (err) {
+                if (editing && editing.m) editing.m.og = prevOg;
+                throw err;
+              });
             }).catch(function () { send.disabled = false; status.textContent = 'Network error. Try again.'; });
             return;
           }
@@ -1320,7 +1382,8 @@ export function installDmThread(B: Boot) {
             if (sending && d2._media_key) { try { mcDmBlobPut(d2._media_key, URL.createObjectURL(sending), sending.size || 0); } catch (e) {} }
             clearAttach();
             setReply(null);
-            dismissedOgUrl = '';
+            dismissedOgSet.clear();
+            ogDismissed = false;
             ogLookupSeq += 1;
             paintOgBar(null, '');
             grow(); refresh();

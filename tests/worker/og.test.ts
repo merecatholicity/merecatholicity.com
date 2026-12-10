@@ -208,18 +208,14 @@ test('raster image proxy enforces >=32x32 raster formats, rejects SVG/1x1/uncach
     urls: [svgPage, pxPage, okPage],
   });
   assert.equal(r.status, 200);
-  /* maxColdPerCall is 2, so fetch first 2 and then 3rd separately */
-  assert.equal(r.json.cards.length, 2);
+  /* maxColdPerCall is 5, so all 3 fetch in one call */
+  assert.equal(r.json.cards.length, 3);
   assert.equal(r.json.cards[0].image, null, 'SVG image rejected');
   assert.equal(r.json.cards[1].image, null, '1x1 tracking pixel rejected');
-
-  r = await call(worker, env, 'POST', '/api/comments/og', { key: alice.key, urls: [okPage] });
-  assert.equal(r.status, 200);
-  assert.equal(r.json.cards.length, 1);
-  assert.equal(r.json.cards[0].image, '/api/comments/og/image?h=' + sha256(okPage));
+  assert.equal(r.json.cards[2].image, '/api/comments/og/image?h=' + sha256(okPage));
 
   /* Fetch proxied JPEG */
-  const imgResp = await call(worker, env, 'GET', r.json.cards[0].image);
+  const imgResp = await call(worker, env, 'GET', r.json.cards[2].image);
   assert.equal(imgResp.status, 200);
   assert.equal(imgResp.res.headers.get('Content-Type'), 'image/jpeg');
   assert.equal(imgResp.res.headers.get('X-Content-Type-Options'), 'nosniff');
@@ -568,5 +564,238 @@ test('PRESS service binding handles press.merecatholicity.com HTML and images wi
   assert.equal(imgResp.res.headers.get('Content-Type'), 'image/jpeg');
   assert.deepEqual(pressCalls, [ownPage, ownImg, ownImg], '/og/image also uses env.PRESS');
   assert.equal(net.calls.length, 0, 'still zero outbound global fetch calls');
+  db.close();
+});
+
+test('og_url choice (dismiss "", pin URL, reject spoofed, edit clear/preserve) across board, page comments, and wall', async () => {
+  const db = seededDb();
+  db.prepare("INSERT INTO app_settings (k, v, updated_at, updated_by) VALUES ('comments_pages', '/credo.html', 1, 'test')").run();
+  const env = makeEnv({ db });
+  const u1 = 'https://example.org/link-one';
+  const u2 = 'https://example.org/link-two';
+  const spoofed = 'https://evil.example/not-in-body';
+
+  handler = (url) => {
+    if (url === u1 || url === u2) {
+      return new Response('<head><meta property="og:title" content="Link ' + url.slice(-3) + '"></head>', {
+        status: 200, headers: { 'Content-Type': 'text/html' },
+      });
+    }
+    return new Response('nope', { status: 404 });
+  };
+
+  /* 1. Board topic with og_url: "" suppresses warmOgForBody and persists "" */
+  let r = await call(worker, env, 'POST', '/api/comments', {
+    key: alice.key, cat: 'pub', title: 'Dismissed topic', body: 'Check ' + u1, og_url: '',
+  });
+  assert.equal(r.status, 200, r.text);
+  assert.equal(r.json.comment.og_url, '');
+  const topicId: number = r.json.comment.id;
+  await r.ctx.settle();
+  assert.equal(net.calls.length, 0, 'og_url "" skips warmOgForBody');
+
+  /* 2. Board reply with pinned second URL warms ONLY the pinned URL */
+  r = await call(worker, env, 'POST', '/api/comments', {
+    key: alice.key, topic: topicId, body: 'First ' + u1 + ' and second ' + u2, og_url: u2,
+  });
+  assert.equal(r.status, 200, r.text);
+  assert.equal(r.json.comment.og_url, u2);
+  const replyId: number = r.json.comment.id;
+  await r.ctx.settle();
+  assert.deepEqual(net.calls.map((c) => c.url), [u2], 'pinned og_url warms only the pinned URL');
+
+  /* 3. Topic view returns topic.og_url === "" and reply.og_url === u2 */
+  let tv = await call(worker, env, 'GET', '/api/comments/board/topic?id=' + topicId);
+  assert.equal(tv.status, 200);
+  assert.equal(tv.json.topic.og_url, '');
+  assert.equal(tv.json.replies[0].og_url, u2);
+
+  /* 4. Editing reply with og_url: "" clears the pinned preview to "" without network calls */
+  net.calls.length = 0;
+  r = await call(worker, env, 'POST', '/api/comments/edit', {
+    key: alice.key, id: replyId, body: 'First ' + u1 + ' and second ' + u2, og_url: '',
+  });
+  assert.equal(r.status, 200, r.text);
+  assert.equal(r.json.og_url, '');
+  await r.ctx.settle();
+  assert.equal(net.calls.length, 0);
+
+  /* Editing without og_url preserves prior "" dismissal */
+  r = await call(worker, env, 'POST', '/api/comments/edit', {
+    key: alice.key, id: replyId, body: 'Edited body still has ' + u1,
+  });
+  assert.equal(r.status, 200);
+  assert.equal(r.json.og_url, '');
+
+  /* 5. Page comment rejects spoofed og_url absent from body back to null, and GET /api/comments reads og_url */
+  r = await call(worker, env, 'POST', '/api/comments', {
+    key: alice.key, page: '/credo.html', body: 'Page comment ' + u1, og_url: spoofed,
+  });
+  assert.equal(r.status, 200, r.text);
+  assert.equal(r.json.comment.og_url, null, 'spoofed og_url absent from body resets to null');
+  const pageCommentId: number = r.json.comment.id;
+  await r.ctx.settle();
+
+  /* Edit page comment to pin u1, then edit body removing u1 (without og_url) -> drops back to null */
+  r = await call(worker, env, 'POST', '/api/comments/edit', {
+    key: alice.key, id: pageCommentId, body: 'Page comment ' + u1, og_url: u1,
+  });
+  assert.equal(r.status, 200);
+  assert.equal(r.json.og_url, u1);
+  let pg = await call(worker, env, 'GET', '/api/comments?page=/credo.html');
+  assert.equal(pg.status, 200);
+  assert.equal(pg.json.comments[0].og_url, u1);
+
+  r = await call(worker, env, 'POST', '/api/comments/edit', {
+    key: alice.key, id: pageCommentId, body: 'No links anymore',
+  });
+  assert.equal(r.status, 200);
+  assert.equal(r.json.og_url, null, 'pinned URL removed from edited body resets to null');
+
+  /* 6. Wall post & wall comment: dismiss "", spoofed -> null, pin, edit clear */
+  net.calls.length = 0;
+  r = await call(worker, env, 'POST', '/api/comments/wall/post', {
+    key: alice.key, body: 'Wall dismissed ' + u1, og_url: '',
+  });
+  assert.equal(r.status, 200, r.text);
+  assert.equal(r.json.og_url, '');
+  const wallPostId: number = r.json.id;
+  await r.ctx.settle();
+  assert.equal(net.calls.length, 0);
+
+  r = await call(worker, env, 'POST', '/api/comments/wall/comment', {
+    key: bob.key, post: wallPostId, body: 'Comment pinned ' + u2, og_url: u2,
+  });
+  assert.equal(r.status, 200, r.text);
+  assert.equal(r.json.og_url, u2);
+  const wallCommentId: number = r.json.id;
+  await r.ctx.settle();
+
+  const spoofWall = await call(worker, env, 'POST', '/api/comments/wall/post', {
+    key: alice.key, body: 'Wall spoof ' + u1, og_url: spoofed,
+  });
+  assert.equal(spoofWall.status, 200);
+  assert.equal(spoofWall.json.og_url, null);
+  await spoofWall.ctx.settle();
+
+  const feedRes = await call(worker, env, 'POST', '/api/comments/wall/feed', { key: alice.key });
+  assert.equal(feedRes.status, 200);
+  const dismissedPost = feedRes.json.posts.find((p: { id: number }) => p.id === wallPostId);
+  assert.equal(dismissedPost.og_url, '');
+
+  const postGetRes = await call(worker, env, 'POST', '/api/comments/wall/post/get', { id: wallPostId, key: alice.key });
+  assert.equal(postGetRes.status, 200);
+  assert.equal(postGetRes.json.post.og_url, '');
+  assert.equal(postGetRes.json.comments[0].og_url, u2);
+
+  /* Wall edit clears pinned comment preview to "" and suppresses warming */
+  net.calls.length = 0;
+  r = await call(worker, env, 'POST', '/api/comments/wall/edit', {
+    key: bob.key, id: wallCommentId, comment: true, body: 'Comment dismissed ' + u2, og_url: '',
+  });
+  assert.equal(r.status, 200, r.text);
+  assert.equal(r.json.og_url, '');
+  await r.ctx.settle();
+  assert.equal(net.calls.length, 0);
+
+  /* Wall edit omitting og_url preserves "" */
+  r = await call(worker, env, 'POST', '/api/comments/wall/edit', {
+    key: bob.key, id: wallCommentId, comment: true, body: 'Still dismissed ' + u2,
+  });
+  assert.equal(r.status, 200);
+  assert.equal(r.json.og_url, '');
+
+  /* Wall edit on post pins u1 and /wall returns og_url */
+  r = await call(worker, env, 'POST', '/api/comments/wall/edit', {
+    key: alice.key, id: wallPostId, body: 'Now pinned ' + u1, og_url: u1,
+  });
+  assert.equal(r.status, 200);
+  assert.equal(r.json.og_url, u1);
+  const wallRes = await call(worker, env, 'POST', '/api/comments/wall', { key: bob.key, hash: dismissedPost.author_hash });
+  assert.equal(wallRes.status, 200, wallRes.text);
+  const pinnedWallPost = wallRes.json.posts.find((p: { id: number }) => p.id === wallPostId);
+  assert.equal(pinnedWallPost.og_url, u1);
+
+  /* Back-room topic/reply carry og_url on POST /api/comments/board/admin */
+  const adm = await identity('og-choice-admin');
+  establish(db, adm.hash);
+  db.prepare("INSERT INTO admins (hash, added_by, created_at) VALUES (?, 'test', 1)").run(adm.hash);
+  const envAdm = makeEnv({ db, vars: { ADMIN_HASHES: adm.hash } });
+  const backTopic = await call(worker, envAdm, 'POST', '/api/comments', {
+    key: adm.key, cat: 'adminsonly', title: 'Back OG', body: 'Link ' + u1, og_url: '',
+  });
+  assert.equal(backTopic.status, 200);
+  const backAdminView = await call(worker, envAdm, 'POST', '/api/comments/board/admin', {
+    key: adm.key, id: backTopic.json.comment.id,
+  });
+  assert.equal(backAdminView.status, 200);
+  assert.equal(backAdminView.json.topic.og_url, '');
+  db.close();
+});
+
+test('multi-URL warmOgForBody warms up to 5 links and ephemeral: true unfurls multiple DM links skipping dead first links', async () => {
+  const db = seededDb();
+  db.prepare('INSERT INTO trusted (hash, created_at) VALUES (?, 1)').run(alice.hash);
+  const env = makeEnv({ db, vars: { MODERATION_MODE: 'ai', PUBLIC_ID_PEPPER: 'test-pepper-multi' } });
+
+  /* 1. Multi-URL warmOgForBody warms all candidate URLs up to 5 when og_url is null */
+  const urls = [1, 2, 3, 4, 5, 6].map((n) => 'https://example.org/multi-' + n);
+  handler = (url) => {
+    const idx = urls.indexOf(url);
+    if (idx !== -1) {
+      return new Response('<head><meta property="og:title" content="Multi Card ' + (idx + 1) + '"></head>', {
+        status: 200, headers: { 'Content-Type': 'text/html' },
+      });
+    }
+    return new Response('nope', { status: 404 });
+  };
+  const postRes = await call(worker, env, 'POST', '/api/comments/wall/post', {
+    key: alice.key, body: urls.join(' '),
+  });
+  assert.equal(postRes.status, 200, postRes.text);
+  assert.equal(postRes.json.status, 'live');
+  assert.equal(postRes.json.og_url, null);
+  await postRes.ctx.settle();
+
+  for (let i = 0; i < 5; i++) {
+    const row = db.prepare('SELECT ok, title FROM og_cache WHERE url_hash = ?').get(sha256(urls[i])) as { ok: number; title: string } | undefined;
+    assert.equal(row && row.ok, 1, 'URL ' + (i + 1) + ' warmed');
+    assert.equal(row && row.title, 'Multi Card ' + (i + 1));
+  }
+  assert.equal(db.prepare('SELECT 1 FROM og_cache WHERE url_hash = ?').get(sha256(urls[5])), undefined, '6th URL capped by Domain.Og.maxBatch = 5');
+
+  /* 2. Multi-URL ephemeral: true unfurls all valid DM links, skipping broken/non-OG first link, zero og_cache, zero AI */
+  const deadFirst = 'https://example.org/no-og-first';
+  const richSecond = 'https://example.org/rich-second';
+  const richSecondImg = 'https://example.org/rich-second.png';
+  const textThird = 'https://example.org/text-third';
+  const cacheBefore = (db.prepare('SELECT COUNT(*) AS n FROM og_cache').get() as { n: number }).n;
+
+  handler = (url) => {
+    if (url === deadFirst) return new Response('<html><head></head><body>no title</body></html>', { status: 200, headers: { 'Content-Type': 'text/html' } });
+    if (url === richSecond) {
+      return new Response('<head><meta property="og:title" content="Rich Second"><meta property="og:image" content="' + richSecondImg + '"></head>', {
+        status: 200, headers: { 'Content-Type': 'text/html' },
+      });
+    }
+    if (url === richSecondImg) return new Response(PNG_32, { status: 200, headers: { 'Content-Type': 'image/png' } });
+    if (url === textThird) return new Response('<head><meta property="og:title" content="Text Third"></head>', { status: 200, headers: { 'Content-Type': 'text/html' } });
+    return new Response('nope', { status: 404 });
+  };
+
+  const dmRes = await call(worker, env, 'POST', '/api/comments/og', {
+    key: alice.key,
+    urls: [deadFirst, richSecond, textThird],
+    ephemeral: true,
+  });
+  assert.equal(dmRes.status, 200, dmRes.text);
+  assert.equal(dmRes.json.cards.length, 2, 'skips non-OG first link and returns both valid cards');
+  assert.equal(dmRes.json.cards[0].url, richSecond);
+  assert.equal(dmRes.json.cards[0].title, 'Rich Second');
+  assert.match(dmRes.json.cards[0].image, /^\/api\/comments\/og\/image\?u=.*&exp=\d+&sig=[0-9a-f]{64}$/);
+  assert.equal(dmRes.json.cards[1].url, textThird);
+  assert.equal(dmRes.json.cards[1].title, 'Text Third');
+  assert.equal(dmRes.json.cards[1].image, null);
+  assert.equal((db.prepare('SELECT COUNT(*) AS n FROM og_cache').get() as { n: number }).n, cacheBefore, 'ephemeral writes zero og_cache rows');
   db.close();
 });

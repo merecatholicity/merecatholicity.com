@@ -3,7 +3,7 @@
    index.ts keeps the ROUTES table and imports what it mounts. */
 import * as Wall from '../../../purescript/output/Domain.Wall/index.js';
 import { inList, withNames, postCountsFor } from '../db.ts';
-import { warmOgForBody } from './og.ts';
+import { parseOgChoiceInput, warmOgForBody } from './og.ts';
 import {
   ADMIN_CAT,
   CONTROL_RE,
@@ -304,9 +304,10 @@ async function handleWallPost(request: Request, env: Env, ctx: ExecutionContext)
   const trusted = await isTrusted(env, me);
   const { status } = await screen(env, body || '(media post)', trusted);
   const now = Math.floor(Date.now() / 1000);
+  const ogUrl = parseOgChoiceInput(body, data.og_url);
   const ins = await env.DB.prepare(
-    'INSERT INTO wall_posts (author_hash, body, created_at, status, media_key, media_size) VALUES (?1, ?2, ?3, ?4, ?5, ?6) RETURNING id'
-  ).bind(me, body, now, status, media ? media.key : null, media ? media.size : null).first<{ id: number }>() as { id: number };
+    'INSERT INTO wall_posts (author_hash, body, created_at, status, media_key, media_size, og_url) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7) RETURNING id'
+  ).bind(me, body, now, status, media ? media.key : null, media ? media.size : null, ogUrl).first<{ id: number }>() as { id: number };
   if (media) {
     /* ref_id IS NULL closes the double-claim race (the board path's guard, now
        uniform); ctx re-stamps to follow the claiming parent, so accounting
@@ -327,9 +328,9 @@ async function handleWallPost(request: Request, env: Env, ctx: ExecutionContext)
     if (ctx) ctx.waitUntil(notifyDiscordFeed(env, {
       postId: ins.id, authorHash: me, body, hasMedia: !!media, createdAt: now,
     }).catch((e) => console.log(JSON.stringify({ event: 'discord_feed_failed', error: String(e) }))));
-    if (ctx) ctx.waitUntil(warmOgForBody(env, body, undefined, ctx, trusted || (await isAdminHash(env, me))));
+    if (ctx) ctx.waitUntil(warmOgForBody(env, body, undefined, ctx, trusted || (await isAdminHash(env, me)), ogUrl));
   }
-  return json({ ok: true, id: ins.id, status }, 200);
+  return json({ ok: true, id: ins.id, status, og_url: ogUrl }, 200);
 }
 
 /* Comment on a post (text + optional media). Notifies the post author + mentions. */
@@ -361,9 +362,10 @@ async function handleWallComment(request: Request, env: Env, ctx: ExecutionConte
   const trusted = await isTrusted(env, me);
   const { status } = await screen(env, body || '(media comment)', trusted);
   const now = Math.floor(Date.now() / 1000);
+  const ogUrl = parseOgChoiceInput(body, data.og_url);
   const ins = await env.DB.prepare(
-    'INSERT INTO wall_comments (post_id, author_hash, body, created_at, status, media_key, media_size) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7) RETURNING id'
-  ).bind(postId, me, body, now, status, media ? media.key : null, media ? media.size : null).first<{ id: number }>() as { id: number };
+    'INSERT INTO wall_comments (post_id, author_hash, body, created_at, status, media_key, media_size, og_url) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8) RETURNING id'
+  ).bind(postId, me, body, now, status, media ? media.key : null, media ? media.size : null, ogUrl).first<{ id: number }>() as { id: number };
   if (media) {
     /* Same double-claim guard + ctx re-stamp as the post path above. */
     const link = await env.DB.prepare(
@@ -383,9 +385,9 @@ async function handleWallComment(request: Request, env: Env, ctx: ExecutionConte
     /* opt-in: mirror feed-post comments to the Discord feed webhook too */
     if (ctx) ctx.waitUntil(notifyDiscordFeedComment(env, { postId, authorHash: me, body, createdAt: now })
       .catch((e) => console.log(JSON.stringify({ event: 'discord_feed_comment_failed', error: String(e) }))));
-    if (ctx) ctx.waitUntil(warmOgForBody(env, body, undefined, ctx, trusted || (await isAdminHash(env, me))));
+    if (ctx) ctx.waitUntil(warmOgForBody(env, body, undefined, ctx, trusted || (await isAdminHash(env, me)), ogUrl));
   }
-  return json({ ok: true, id: ins.id, status }, 200);
+  return json({ ok: true, id: ins.id, status, og_url: ogUrl }, 200);
 }
 
 /* Edit your own wall post or comment in place (the forum and even the E2E DMs
@@ -406,21 +408,24 @@ async function handleWallEdit(request: Request, env: Env, ctx?: ExecutionContext
   const table = isComment ? 'wall_comments' : 'wall_posts';
   /* Yours, or any when you are an admin (2026-09-12), as on the board. */
   const row = await env.DB.prepare(
-    'SELECT id, author_hash FROM ' + table + " WHERE id = ?1 AND status != 'deleted'"
-  ).bind(id).first();
+    'SELECT id, author_hash, og_url FROM ' + table + " WHERE id = ?1 AND status != 'deleted'"
+  ).bind(id).first<{ id: number; author_hash: string | null; og_url: string | null }>();
   const asAdmin = !!row && row.author_hash !== me;
   if (!row || (asAdmin && !(await isAdminHash(env, me)))) return json({ ok: false, error: 'Not yours, or already gone.' }, 403);
   if (asAdmin) console.log(JSON.stringify({ event: 'admin_post_edit', id, page: table, author: row.author_hash, by: me }));
   const trusted = await isTrusted(env, me);
   const { status } = await screen(env, body, trusted);
   const editedAt = Math.floor(Date.now() / 1000);
+  const ogUrl = data.og_url !== undefined
+    ? parseOgChoiceInput(body, data.og_url)
+    : (row.og_url === '' ? '' : parseOgChoiceInput(body, row.og_url));
   await env.DB.prepare(
-    'UPDATE ' + table + ' SET body = ?1, status = ?2, edited_at = ?3 WHERE id = ?4'
-  ).bind(body, status, editedAt, id).run();
+    'UPDATE ' + table + ' SET body = ?1, status = ?2, edited_at = ?3, og_url = ?4 WHERE id = ?5'
+  ).bind(body, status, editedAt, ogUrl, id).run();
   if (status === 'live' && !(await isShadowBanned(env, me))) {
-    if (ctx) ctx.waitUntil(warmOgForBody(env, body, undefined, ctx, trusted || asAdmin || (await isAdminHash(env, me))));
+    if (ctx) ctx.waitUntil(warmOgForBody(env, body, undefined, ctx, trusted || asAdmin || (await isAdminHash(env, me)), ogUrl));
   }
-  return json({ ok: true, status, edited_at: editedAt }, 200);
+  return json({ ok: true, status, edited_at: editedAt, og_url: ogUrl }, 200);
 }
 
 /* Saved posts: one row per member per item, toggled on and off. kind 'topic'

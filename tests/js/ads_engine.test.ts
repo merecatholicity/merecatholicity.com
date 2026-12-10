@@ -581,3 +581,61 @@ test('syncAds places matched cards on Bible, article, and corpus pages and hides
     else (globalThis as Record<string, unknown>).location = prevLoc;
   }
 });
+
+test('support.css gives .mc-edition cards 80% width on transparent ground and syncSidebarRail excludes topic/feed ad slugs', async () => {
+  const cssSrc = readFileSync(join(root, 'styles', 'support.css'), 'utf8');
+  for (const sel of ['.mc-edition', '.mc-edition-inline', '.mc-edition-feed', 'a.mc-og.mc-edition-og']) {
+    const idx = cssSrc.indexOf(sel + ' {');
+    assert.notEqual(idx, -1, `missing rule for ${sel}`);
+    const block = cssSrc.slice(idx, cssSrc.indexOf('}', idx) + 1);
+    assert.match(block, /background:\s*transparent;/, `${sel} must use transparent background`);
+    if (sel !== 'a.mc-og.mc-edition-og') {
+      assert.match(block, /width:\s*80%;/, `${sel} must use width: 80%`);
+    }
+  }
+  assert.doesNotMatch(cssSrc, /var\(--surface\)|var\(--cream-2\)/);
+
+  const prevLoc = (globalThis as Record<string, unknown>).location;
+  const prevFetch = globalThis.fetch;
+  globalThis.fetch = (async () => ({
+    json: async () => mkPayload(),
+  })) as unknown as typeof fetch;
+
+  try {
+    rootEl.children = [];
+    const rail = new FakeEl('a') as FakeEl & { hidden?: boolean };
+    rail.className = 'mc-sb-press';
+    rail.hidden = true;
+    const topicAd1 = new FakeEl('div');
+    topicAd1.setAttribute('data-mc-topic-ad', ITEMS[0].slug);
+    const topicAd2 = new FakeEl('div');
+    topicAd2.setAttribute('data-mc-topic-ad', ITEMS[1].slug);
+    const feedAd = new FakeEl('div');
+    feedAd.setAttribute('data-mc-feed-ad', ITEMS[2].slug);
+    const main = new FakeEl('main');
+    const h1 = new FakeEl('h1');
+    h1.textContent = 'Community';
+    main.appendChild(h1);
+    rootEl.appendChild(rail);
+    rootEl.appendChild(topicAd1);
+    rootEl.appendChild(topicAd2);
+    rootEl.appendChild(feedAd);
+    rootEl.appendChild(main);
+    doc.title = 'Community | Mere Catholicity';
+    (globalThis as Record<string, unknown>).location = { pathname: '/community.html', search: '' };
+    await Engine.syncAds();
+
+    assert.equal(rail.hidden, false);
+    assert.equal(rail.href, ITEMS[3].url);
+
+    globalThis.fetch = (async () => ({
+      json: async () => mkPayload({ enabled: false }),
+    })) as unknown as typeof fetch;
+    await Engine.syncAds();
+    assert.equal(rail.hidden, true);
+  } finally {
+    globalThis.fetch = prevFetch;
+    if (prevLoc === undefined) delete (globalThis as Record<string, unknown>).location;
+    else (globalThis as Record<string, unknown>).location = prevLoc;
+  }
+});

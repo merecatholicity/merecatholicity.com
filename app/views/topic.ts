@@ -155,7 +155,7 @@ class McTopic extends LitElement {
         setTimeout(() => { bodyEl.classList.remove('mc-live-new'); }, 2200);
         const art = this.querySelector('#comment-' + m.id) as HTMLElement | null;
         if (art && this.kit && this.kit.attachOg && m.author_hash !== this.kit.MERECAT_BOT_HASH) {
-          this.kit.attachOg(art, m.body, art.querySelector(':scope > .comment-sig, :scope > .wall-media, :scope > .wall-media-gone, :scope > .comment-note, :scope > .mc-acts'));
+          this.kit.attachOg(art, m, art.querySelector(':scope > .comment-sig, :scope > .wall-media, :scope > .wall-media-gone, :scope > .comment-note, :scope > .mc-acts'));
         }
       }
     }

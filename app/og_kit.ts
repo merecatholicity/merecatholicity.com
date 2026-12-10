@@ -29,7 +29,33 @@ type HostWithOg = HTMLElement & { __mcOgSeq?: number };
 
 const ogStr = (v: unknown): string => (typeof v === 'string' ? v : v == null ? '' : String(v));
 
+export const ogExtractUrls = (body: unknown): string[] => Og.extractUrls(ogStr(body));
+
 export const ogExtractFirstUrl = (body: unknown): string => Og.extractFirstUrl(ogStr(body)) || '';
+
+export function ogPickBestCard<T extends {
+  url: string;
+  title: string;
+  description?: string;
+  desc?: string;
+  site_name?: string;
+  site?: string;
+  domain: string;
+  image?: string | null;
+  thumb?: string | null;
+}>(cards: T[]): T | null {
+  if (!cards.length) return null;
+  const scoreables = cards.map((c) => ({
+    url: c.url,
+    title: c.title,
+    description: ogStr(c.description != null ? c.description : c.desc),
+    siteName: ogStr(c.site_name != null ? c.site_name : c.site),
+    domain: c.domain,
+    hasImage: Boolean(safeCardImageSrc(c)),
+  }));
+  const idx = Og.pickBestIndex(scoreables);
+  return idx >= 0 ? cards[idx] : null;
+}
 
 export const ogValidateUrl = (raw: unknown): { ok: boolean; url: string; host: string; path: string; ownHost: boolean; error: string } =>
   Og.validateFetchUrl(ogStr(raw));
@@ -217,6 +243,12 @@ function requestPublicOg(api: string, key: string, url: string): Promise<OgCard 
   return p;
 }
 
+export function requestPublicOgBatch(api: string, key: string, urls: string[]): Promise<OgCard[]> {
+  return Promise.all(urls.map((u) => requestPublicOg(api, key, u))).then((res) =>
+    res.filter((c): c is OgCard => c !== null),
+  );
+}
+
 function ensureSlot(host: HTMLElement, before?: Node | null): HTMLElement {
   let slot = host.querySelector(':scope > .mc-og-slot') as HTMLElement | null;
   if (!slot) {
@@ -228,37 +260,48 @@ function ensureSlot(host: HTMLElement, before?: Node | null): HTMLElement {
   return slot;
 }
 
-export function ogAttach(host: HTMLElement, body: unknown, opts: { api: string; key?: string; before?: Node | null }): void {
+export function ogAttach(
+  host: HTMLElement,
+  body: unknown,
+  opts: { api: string; key?: string; before?: Node | null; ogUrl?: string | null },
+): void {
   const h = host as HostWithOg;
   const seq = (h.__mcOgSeq || 0) + 1;
   h.__mcOgSeq = seq;
   const existing = host.querySelector(':scope > .mc-og-slot');
-  const url = ogExtractFirstUrl(body);
-  if (!url) {
+  if (opts.ogUrl === '') {
     if (existing) existing.remove();
     return;
   }
-  if (pubCache.has(url)) {
-    const cached = pubCache.get(url) || null;
-    if (!cached) {
+  const urls = ogExtractUrls(body);
+  if (!urls.length) {
+    if (existing) existing.remove();
+    return;
+  }
+  const targetUrls = opts.ogUrl && urls.includes(opts.ogUrl) ? [opts.ogUrl] : urls;
+  if (targetUrls.every((u) => pubCache.has(u))) {
+    const cards = targetUrls.map((u) => pubCache.get(u) || null).filter((c): c is OgCard => c !== null);
+    const best = ogPickBestCard(cards);
+    if (!best) {
       if (existing) existing.remove();
       return;
     }
     const slot = ensureSlot(host, opts.before);
     slot.textContent = '';
-    slot.appendChild(ogRenderCard(cached));
+    slot.appendChild(ogRenderCard(best));
     return;
   }
-  void requestPublicOg(opts.api, opts.key || '', url).then((card) => {
+  void requestPublicOgBatch(opts.api, opts.key || '', targetUrls).then((cards) => {
     if (h.__mcOgSeq !== seq || !host.isConnected) return;
-    if (!card) {
+    const best = ogPickBestCard(cards);
+    if (!best) {
       const stale = host.querySelector(':scope > .mc-og-slot');
       if (stale) stale.remove();
       return;
     }
     const slot = ensureSlot(host, opts.before);
     slot.textContent = '';
-    slot.appendChild(ogRenderCard(card));
+    slot.appendChild(ogRenderCard(best));
   });
 }
 
@@ -266,6 +309,7 @@ export interface OgComposerHandle {
   sync: () => void;
   reset: () => void;
   setHidden: (hidden: boolean) => void;
+  getChoice: () => string | null;
 }
 
 export function ogClearPublicCache(): void {
@@ -276,11 +320,15 @@ export function ogClearPublicCache(): void {
 export function ogArmComposer(
   textarea: HTMLTextAreaElement,
   host: HTMLElement,
-  opts: { api: string; getKey: () => string; before?: Node | null },
+  opts: { api: string; getKey: () => string; before?: Node | null; initialOg?: string | null },
 ): OgComposerHandle {
-  let activeUrl = '';
-  let renderedUrl = '';
-  let dismissedUrl = '';
+  const initialUrlsKey = ogExtractUrls(textarea.value).join('\n');
+  let dismissed = opts.initialOg === '';
+  let dismissedSet = new Set<string>(dismissed ? ogExtractUrls(textarea.value) : []);
+  let pinnedUrl: string | null = typeof opts.initialOg === 'string' && opts.initialOg !== '' ? opts.initialOg : null;
+  let renderedCard: OgCard | null = null;
+  let activeKey = '';
+  let renderedKey = '';
   let hidden = false;
   let seq = 0;
   let timer: ReturnType<typeof setTimeout> | null = null;
@@ -288,10 +336,11 @@ export function ogArmComposer(
   function removeSlot(): void {
     const slot = host.querySelector(':scope > .mc-og-slot');
     if (slot) slot.remove();
-    renderedUrl = '';
+    renderedKey = '';
+    renderedCard = null;
   }
 
-  function paintCard(url: string, card: OgCard): void {
+  function paintCard(key: string, card: OgCard): void {
     const slot = ensureSlot(host, opts.before);
     slot.style.position = 'relative';
     slot.hidden = hidden;
@@ -325,13 +374,16 @@ export function ogArmComposer(
     btn.addEventListener('click', (ev) => {
       ev.preventDefault();
       ev.stopPropagation();
-      dismissedUrl = url;
-      activeUrl = '';
+      dismissed = true;
+      pinnedUrl = null;
+      dismissedSet = new Set(ogExtractUrls(textarea.value));
+      activeKey = '';
       removeSlot();
       textarea.focus();
     });
     slot.appendChild(btn);
-    renderedUrl = url;
+    renderedKey = key;
+    renderedCard = card;
   }
 
   function sync(): void {
@@ -339,45 +391,57 @@ export function ogArmComposer(
       clearTimeout(timer);
       timer = null;
     }
-    const url = ogExtractFirstUrl(textarea.value);
-    if (!url) {
+    const urls = ogExtractUrls(textarea.value);
+    if (!urls.length) {
       seq++;
-      activeUrl = '';
-      dismissedUrl = '';
+      activeKey = '';
+      dismissed = false;
+      dismissedSet.clear();
+      pinnedUrl = null;
       removeSlot();
       return;
     }
-    if (url === dismissedUrl) {
+    const activeCands = urls.filter((u) => !dismissedSet.has(u));
+    if (!activeCands.length) {
       seq++;
-      activeUrl = '';
+      activeKey = '';
+      dismissed = true;
       removeSlot();
       return;
     }
-    if (url === renderedUrl && host.querySelector(':scope > .mc-og-slot')) {
-      activeUrl = url;
+    dismissed = false;
+    if (pinnedUrl && (!activeCands.includes(pinnedUrl) || urls.join('\n') !== initialUrlsKey)) {
+      pinnedUrl = null;
+    }
+    const cands = pinnedUrl && activeCands.includes(pinnedUrl) ? [pinnedUrl] : activeCands;
+    const key = cands.join('\n');
+    if (key === renderedKey && host.querySelector(':scope > .mc-og-slot')) {
+      activeKey = key;
       return;
     }
-    if (url === activeUrl) return;
-    activeUrl = url;
+    if (key === activeKey) return;
+    activeKey = key;
     const mySeq = ++seq;
-    if (pubCache.has(url)) {
-      const cached = pubCache.get(url) || null;
-      if (!cached) {
-        activeUrl = '';
+    if (cands.every((u) => pubCache.has(u))) {
+      const cards = cands.map((u) => pubCache.get(u) || null).filter((c): c is OgCard => c !== null);
+      const best = ogPickBestCard(cards);
+      if (!best) {
+        activeKey = '';
         removeSlot();
       } else {
-        paintCard(url, cached);
+        paintCard(key, best);
       }
       return;
     }
-    void requestPublicOg(opts.api, opts.getKey(), url).then((card) => {
+    void requestPublicOgBatch(opts.api, opts.getKey(), cands).then((cards) => {
       if (mySeq !== seq || !host.isConnected) return;
-      if (!card) {
-        activeUrl = '';
+      const best = ogPickBestCard(cards);
+      if (!best) {
+        activeKey = '';
         removeSlot();
         return;
       }
-      paintCard(url, card);
+      paintCard(key, best);
     });
   }
 
@@ -386,8 +450,15 @@ export function ogArmComposer(
       sync();
       return;
     }
-    const url = ogExtractFirstUrl(textarea.value);
-    if (url && url === renderedUrl && host.querySelector(':scope > .mc-og-slot')) return;
+    const urls = ogExtractUrls(textarea.value);
+    const activeCands = urls.filter((u) => !dismissedSet.has(u));
+    if (!activeCands.length && dismissed) return;
+    const cands =
+      pinnedUrl && urls.join('\n') === initialUrlsKey && activeCands.includes(pinnedUrl)
+        ? [pinnedUrl]
+        : activeCands;
+    const key = cands.join('\n');
+    if (key && key === renderedKey && host.querySelector(':scope > .mc-og-slot')) return;
     if (timer) clearTimeout(timer);
     timer = setTimeout(sync, delayMs);
   }
@@ -401,8 +472,10 @@ export function ogArmComposer(
       timer = null;
     }
     seq++;
-    activeUrl = '';
-    dismissedUrl = '';
+    activeKey = '';
+    dismissed = false;
+    dismissedSet.clear();
+    pinnedUrl = null;
     removeSlot();
   }
 
@@ -412,9 +485,19 @@ export function ogArmComposer(
     if (slot) slot.hidden = h;
   }
 
-  (textarea as HTMLTextAreaElement & { mcOgReset?: () => void }).mcOgReset = reset;
+  function getChoice(): string | null {
+    const urls = ogExtractUrls(textarea.value);
+    if (dismissed || (urls.length > 0 && urls.every((u) => dismissedSet.has(u)))) return '';
+    if (!urls.length) return null;
+    if (renderedCard && urls.includes(renderedCard.url)) return renderedCard.url;
+    if (pinnedUrl && urls.includes(pinnedUrl)) return pinnedUrl;
+    return null;
+  }
+
+  (textarea as HTMLTextAreaElement & { mcOgReset?: () => void; mcOgChoice?: () => string | null }).mcOgReset = reset;
+  (textarea as HTMLTextAreaElement & { mcOgReset?: () => void; mcOgChoice?: () => string | null }).mcOgChoice = getChoice;
   if (/https?:\/\//i.test(textarea.value)) sync();
-  return { sync, reset, setHidden };
+  return { sync, reset, setHidden, getChoice };
 }
 
 /* ---- Sender-side E2E DM unfurl (ephemeral, never written to D1; downscales
@@ -457,6 +540,28 @@ function downscaleInlineThumb(srcUrl: string): Promise<string> {
   });
 }
 
+async function buildDmEnvelope(raw: Record<string, unknown>, fallbackUrl = ''): Promise<DmOgEnvelope | null> {
+  const clean = Og.sanitizeMeta({
+    url: ogStr(raw.url || fallbackUrl),
+    title: ogStr(raw.title),
+    description: ogStr(raw.description),
+    siteName: ogStr(raw.site_name),
+  });
+  if (!clean.ok) return null;
+  const env: DmOgEnvelope = {
+    url: clean.url,
+    title: clean.title,
+    desc: clean.description,
+    site: clean.siteName,
+    domain: clean.domain,
+  };
+  if (typeof raw.image === 'string' && raw.image.startsWith('/api/comments/og/image?')) {
+    const thumb = await downscaleInlineThumb(raw.image);
+    if (thumb) env.thumb = thumb;
+  }
+  return env;
+}
+
 export function ogFetchDmPreview(api: string, key: string, url: string): Promise<DmOgEnvelope | null> {
   const v = Og.validateFetchUrl(url);
   if (!v.ok || !key) return Promise.resolve(null);
@@ -476,28 +581,7 @@ export function ogFetchDmPreview(api: string, key: string, url: string): Promise
         dmPreviewCache.set(cleanUrl, null);
         return null;
       }
-      const raw = rec.cards[0] as Record<string, unknown>;
-      const clean = Og.sanitizeMeta({
-        url: ogStr(raw.url || cleanUrl),
-        title: ogStr(raw.title),
-        description: ogStr(raw.description),
-        siteName: ogStr(raw.site_name),
-      });
-      if (!clean.ok) {
-        dmPreviewCache.set(cleanUrl, null);
-        return null;
-      }
-      const env: DmOgEnvelope = {
-        url: clean.url,
-        title: clean.title,
-        desc: clean.description,
-        site: clean.siteName,
-        domain: clean.domain,
-      };
-      if (typeof raw.image === 'string' && raw.image.startsWith('/api/comments/og/image?')) {
-        const thumb = await downscaleInlineThumb(raw.image);
-        if (thumb) env.thumb = thumb;
-      }
+      const env = await buildDmEnvelope(rec.cards[0] as Record<string, unknown>, cleanUrl);
       dmPreviewCache.set(cleanUrl, env);
       return env;
     })
@@ -505,4 +589,48 @@ export function ogFetchDmPreview(api: string, key: string, url: string): Promise
     .finally(() => { dmInflight.delete(cleanUrl); });
   dmInflight.set(cleanUrl, p);
   return p;
+}
+
+export function ogFetchDmBestPreview(
+  api: string,
+  key: string,
+  body: unknown,
+  excludeUrls?: string[],
+): Promise<DmOgEnvelope | null> {
+  const excl = new Set(excludeUrls || []);
+  const urls = ogExtractUrls(body).filter((u) => !excl.has(u));
+  if (!urls.length || !key) return Promise.resolve(null);
+  if (urls.every((u) => dmPreviewCache.has(u))) {
+    const cached = urls.map((u) => dmPreviewCache.get(u) || null).filter((c): c is DmOgEnvelope => c !== null);
+    return Promise.resolve(ogPickBestCard(cached));
+  }
+  const uncached = urls.filter((u) => !dmPreviewCache.has(u));
+  return fetch(api + '/og', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ key, urls: uncached, ephemeral: true }),
+  })
+    .then((r) => (r.ok ? r.json() : null))
+    .then(async (d: unknown): Promise<DmOgEnvelope | null> => {
+      const rec = d && typeof d === 'object' ? (d as { ok?: boolean; cards?: unknown[] }) : null;
+      const byUrl = new Map<string, DmOgEnvelope>();
+      if (rec && rec.ok && Array.isArray(rec.cards)) {
+        const built = await Promise.all(
+          rec.cards.map((rawItem) =>
+            rawItem && typeof rawItem === 'object'
+              ? buildDmEnvelope(rawItem as Record<string, unknown>)
+              : Promise.resolve(null),
+          ),
+        );
+        for (const env of built) {
+          if (env) byUrl.set(env.url, env);
+        }
+      }
+      for (const u of uncached) {
+        dmPreviewCache.set(u, byUrl.get(u) || null);
+      }
+      const all = urls.map((u) => dmPreviewCache.get(u) || null).filter((c): c is DmOgEnvelope => c !== null);
+      return ogPickBestCard(all);
+    })
+    .catch(() => null);
 }

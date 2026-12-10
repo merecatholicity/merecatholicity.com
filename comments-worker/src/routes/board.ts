@@ -77,7 +77,7 @@ import {
 import type { HubEvent, Settings, TopicRow } from '../lib.ts';
 import type { AuthoredRow } from '../db.ts';
 import { merecatMentionKick } from './merecat.ts';
-import { warmOgForBody } from './og.ts';
+import { parseOgChoiceInput, warmOgForBody } from './og.ts';
 import type { Env } from '../env.ts';
 import type { Body } from '../lib.ts';
 
@@ -103,13 +103,13 @@ async function handleGet(request: Request, env: Env, url: URL) {
   const page = await commentsPageKey(env, url.searchParams.get('page'));
   if (!page) return json({ ok: false, error: 'Unknown page.' }, 400);
   const rows = await env.DB.prepare(
-    'SELECT c.id, c.author_hash, pr.nick, pr.signature, pr.avatar, pr.faith, c.body, c.created_at, c.edited_at ' +
+    'SELECT c.id, c.author_hash, pr.nick, pr.signature, pr.avatar, pr.faith, c.body, c.created_at, c.edited_at, c.og_url ' +
     'FROM comments c LEFT JOIN profiles pr ON pr.hash = c.author_hash ' +
     "WHERE c.page = ?1 AND c.status = 'live' AND " + shadowExcl('c') + " ORDER BY c.id LIMIT 500"
   ).bind(page).all<AuthoredRow>();
   const counts = await postCountsFor(env, (rows.results || []).map((r) => r.author_hash));
   const admins = await adminSet(env);
-  const comments = await Promise.all((rows.results || []).map((r) => withNames({ ...r, faith: cleanFaith(r.faith) }, counts[r.author_hash || ''] || 0, (h) => serveId(env, h), admins)));
+  const comments = await Promise.all((rows.results || []).map((r) => withNames({ ...r, faith: cleanFaith(r.faith), og_url: (r as { og_url?: string | null }).og_url ?? null }, counts[r.author_hash || ''] || 0, (h) => serveId(env, h), admins)));
   await stampReactions(env, 'post', comments, null);   // the tallies; the viewer's own ride /reacts
   return json({ ok: true, anon: env.ALLOW_ANON === 'true', comments: comments }, 200,
     cacheHeader(url));
@@ -128,7 +128,7 @@ type DeletedRow = { page: string; parent_id: number | null; media_key: string | 
 type PostRow = {
   page: string; parent_id: number | null; title: string | null; author_hash: string;
   ip: string | null; ua: string | null; os: string | null; tz: string | null;
-  lang: string | null; created_at: number;
+  lang: string | null; created_at: number; og_url: string | null;
 };
 
 async function handlePost(request: Request, env: Env, ctx: ExecutionContext) {
@@ -245,11 +245,12 @@ async function handlePost(request: Request, env: Env, ctx: ExecutionContext) {
   const authorTrusted = await isTrusted(env, authorHash);
   const { status, verdict } = await screen(env, title ? title + '\n\n' + screenText : screenText, authorTrusted);
   const createdAt = Math.floor(Date.now() / 1000);
+  const ogUrl = parseOgChoiceInput(body, data.og_url);
   const inserted = await env.DB.prepare(
-    'INSERT INTO comments (page, parent_id, title, author_hash, body, status, created_at, ai_verdict, ip, ua, os, tz, lang, media_key, media_size) ' +
-    'VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15) RETURNING id'
+    'INSERT INTO comments (page, parent_id, title, author_hash, body, status, created_at, ai_verdict, ip, ua, os, tz, lang, media_key, media_size, og_url) ' +
+    'VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16) RETURNING id'
   ).bind(page, parentId, title, authorHash, body, status, createdAt, verdict, ip || null, ua || null, os || null,
-    tz || null, lang || null, media ? media.key : null, media ? media.size : null).first<{ id: number }>() as { id: number };
+    tz || null, lang || null, media ? media.key : null, media ? media.size : null, ogUrl).first<{ id: number }>() as { id: number };
 
   /* Link the attachment as ref_type 'board' ('comment' means a WALL comment —
      the two id spaces are unrelated). The ref_id IS NULL guard closes the
@@ -309,7 +310,7 @@ async function handlePost(request: Request, env: Env, ctx: ExecutionContext) {
     ctx.waitUntil(merecatMentionKick(env, inserted.id));
   }
   if (status === 'live' && !muted && page !== ADMIN_CAT) {
-    ctx.waitUntil(warmOgForBody(env, body, undefined, ctx, authorTrusted || (await isAdminHash(env, authorHash))));
+    ctx.waitUntil(warmOgForBody(env, body, undefined, ctx, authorTrusted || (await isAdminHash(env, authorHash)), ogUrl));
   }
 
   /* Log the IPs behind this identity for the fingerprint drawer and paired
@@ -354,7 +355,7 @@ async function handlePost(request: Request, env: Env, ctx: ExecutionContext) {
           comment: { id: inserted.id, author_hash: authorHash, author_admin: authorAdmin, nick,
             signature: prof && prof.signature || null, avatar: prof && prof.avatar || null,
             faith: cleanFaith(prof && prof.faith), body, created_at: createdAt,
-            media_key: media ? media.key : null } },
+            media_key: media ? media.key : null, og_url: ogUrl } },
         { v: 1, t: 'topic-stats', scopes: ['cat:' + catKey, 'board:index'], cat: catKey,
           topic_id: topicId, title: (stat && stat.title) || null, replies: (stat && stat.replies) || 0,
           last: createdAt, last_id: inserted.id, author_hash: authorHash, nick },
@@ -384,7 +385,7 @@ async function handlePost(request: Request, env: Env, ctx: ExecutionContext) {
   return json(await cloakIds(env, { ok: true, status, comment: { id: inserted.id, title, author_hash: authorHash,
     author_admin: authorAdmin, nick: prof && prof.nick || null, signature: prof && prof.signature || null, avatar: prof && prof.avatar || null,
     faith: cleanFaith(prof && prof.faith),
-    body, created_at: createdAt, media_key: media ? media.key : null } }), 200);
+    body, created_at: createdAt, media_key: media ? media.key : null, og_url: ogUrl } }), 200);
 }
 
 async function handleSelfDelete(request: Request, env: Env, ctx: ExecutionContext) {
@@ -634,7 +635,7 @@ async function handleEdit(request: Request, env: Env, ctx: ExecutionContext) {
      AND delete over every member's post, as over every profile). The refusal
      is one string for "not yours" and "gone" alike. */
   const row = await env.DB.prepare(
-    "SELECT page, parent_id, title, author_hash, ip, ua, os, tz, lang, created_at FROM comments WHERE id = ?1 AND status != 'deleted'"
+    "SELECT page, parent_id, title, author_hash, ip, ua, os, tz, lang, created_at, og_url FROM comments WHERE id = ?1 AND status != 'deleted'"
   ).bind(id).first<PostRow>();
   const asAdmin = !!row && row.author_hash !== authorHash;
   if (!row || (asAdmin && !(await isAdminHash(env, authorHash)))) return json({ ok: false, error: 'Not yours, or already gone.' }, 403);
@@ -647,9 +648,12 @@ async function handleEdit(request: Request, env: Env, ctx: ExecutionContext) {
   const authorTrusted = await isTrusted(env, authorHash);
   const { status, verdict } = await screen(env, body, authorTrusted);
   const editedAt = Math.floor(Date.now() / 1000);
+  const ogUrl = data.og_url !== undefined
+    ? parseOgChoiceInput(body, data.og_url)
+    : (row.og_url === '' ? '' : parseOgChoiceInput(body, row.og_url));
   await env.DB.prepare(
-    'UPDATE comments SET body = ?1, status = ?2, ai_verdict = ?3, edited_at = ?4 WHERE id = ?5'
-  ).bind(body, status, verdict, editedAt, id).run();
+    'UPDATE comments SET body = ?1, status = ?2, ai_verdict = ?3, edited_at = ?4, og_url = ?5 WHERE id = ?6'
+  ).bind(body, status, verdict, editedAt, ogUrl, id).run();
   if (asAdmin) console.log(JSON.stringify({ event: 'admin_post_edit', id, page: row.page, author: row.author_hash, by: authorHash }));
   if (boardKey(row.page)) await refreshTopicStats(env, row.parent_id || id);
   /* Live: an edit to a live PUBLIC board post updates its text for everyone
@@ -658,13 +662,13 @@ async function handleEdit(request: Request, env: Env, ctx: ExecutionContext) {
   if (env.HUB && status === 'live' && boardKey(row.page) && row.page !== ADMIN_CAT &&
       !(await isShadowBanned(env, authorHash))) {
     const topicId = row.parent_id || id;
-    publishLive(env, ctx, { v: 1, t: 'edited', topic_id: topicId, id, body, edited_at: editedAt,
+    publishLive(env, ctx, { v: 1, t: 'edited', topic_id: topicId, id, body, og_url: ogUrl, edited_at: editedAt,
       scopes: ['topic:' + topicId] });
   }
   if (status === 'live' && row.page !== ADMIN_CAT && !(await isShadowBanned(env, authorHash))) {
-    ctx.waitUntil(warmOgForBody(env, body, undefined, ctx, authorTrusted || asAdmin || (await isAdminHash(env, authorHash))));
+    ctx.waitUntil(warmOgForBody(env, body, undefined, ctx, authorTrusted || asAdmin || (await isAdminHash(env, authorHash)), ogUrl));
   }
-  return json({ ok: true, status, edited_at: editedAt }, 200);
+  return json({ ok: true, status, edited_at: editedAt, og_url: ogUrl }, 200);
 }
 
 /* The user-fingerprint for a single identity (the profile drawer): the latest
@@ -879,7 +883,7 @@ async function handleTopicView(request: Request, env: Env, url: URL) {
   const id = Number(url.searchParams.get('id'));
   if (!Number.isInteger(id) || id < 1) return json({ ok: false, error: 'Bad request.' }, 400);
   const topic = await env.DB.prepare(
-    "SELECT c.id, c.page, c.title, c.author_hash, pr.nick, pr.signature, pr.avatar, pr.faith, c.body, c.created_at, c.edited_at, c.locked, c.sticky, COALESCE(c.readonly, 0) AS readonly, c.replies, c.media_key, c.media_expired " +
+    "SELECT c.id, c.page, c.title, c.author_hash, pr.nick, pr.signature, pr.avatar, pr.faith, c.body, c.created_at, c.edited_at, c.locked, c.sticky, COALESCE(c.readonly, 0) AS readonly, c.replies, c.media_key, c.media_expired, c.og_url " +
     "FROM comments c LEFT JOIN profiles pr ON pr.hash = c.author_hash " +
     "WHERE c.id = ?1 AND c.parent_id IS NULL AND c.status = 'live' AND " + shadowExcl('c')
   ).bind(id).first<TopicRow>();
@@ -898,7 +902,7 @@ async function handleBoardAdmin(request: Request, env: Env) {
     const id = Number(data.id);
     if (!Number.isInteger(id) || id < 1) return json({ ok: false, error: 'Bad request.' }, 400);
     const topic = await env.DB.prepare(
-      "SELECT c.id, c.page, c.title, c.author_hash, pr.nick, pr.signature, pr.avatar, pr.faith, c.body, c.created_at, c.edited_at, c.locked, c.sticky, COALESCE(c.readonly, 0) AS readonly, c.replies, c.media_key, c.media_expired " +
+      "SELECT c.id, c.page, c.title, c.author_hash, pr.nick, pr.signature, pr.avatar, pr.faith, c.body, c.created_at, c.edited_at, c.locked, c.sticky, COALESCE(c.readonly, 0) AS readonly, c.replies, c.media_key, c.media_expired, c.og_url " +
       "FROM comments c LEFT JOIN profiles pr ON pr.hash = c.author_hash " +
       "WHERE c.id = ?1 AND c.parent_id IS NULL AND c.status = 'live'"
     ).bind(id).first<TopicRow>();

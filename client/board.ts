@@ -47,7 +47,7 @@ export function installBoard(B: Boot) {
   let isMember: () => any;
   let isMuted: (hash: any) => any;
   let markThreadRead: (topicId: any) => any;
-  let mdEditor: (textarea: any, titleInput?: any) => any;
+  let mdEditor: (textarea: any, titleInput?: any, opts?: { fold?: boolean; initialOg?: string | null }) => any;
   let mountComments: (host: HTMLElement) => any;
   let myAvatar: () => string;
   let notifCacheSet: (n: any) => any;
@@ -82,6 +82,9 @@ export function installBoard(B: Boot) {
      everyone but admins on every path, which is the real lock. */
   var CATS = window.mcCore!.boardCatRows;
 
+  function jsonPost(b: unknown): RequestInit {
+    return { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) };
+  }
   function catByKey(key: any) {
     for (var i = 0; i < CATS.length; i++) if (CATS[i][0] === key) return CATS[i];
     return null;
@@ -184,7 +187,7 @@ export function installBoard(B: Boot) {
     ta.maxLength = 4000;
     ta.rows = 5;
     ta.value = c.body;
-    editor.appendChild(mdEditor(ta));
+    editor.appendChild(mdEditor(ta, null, { initialOg: typeof c.og_url === 'string' ? c.og_url : null }));
     /* An edit keeps a draft too, keyed to the comment, and a saved draft that
        differs from the live body wins over the prefill: the crashed half-edit
        is the newer work. */
@@ -210,25 +213,23 @@ export function installBoard(B: Boot) {
         ta.focus();
         return;
       }
+      var ogChoice = ta.mcOgChoice ? ta.mcOgChoice() : null;
       save.disabled = true;
       note.textContent = 'Saving...';
-      fetchRetry(API + '/edit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: c.id, key: state.key, body: newBody }),
-      }, [1500], function () { note.textContent = 'Network hiccup, retrying...'; })
+      fetchRetry(API + '/edit', jsonPost({ id: c.id, key: state.key, body: newBody, og_url: ogChoice }), [1500], function () { note.textContent = 'Network hiccup, retrying...'; })
         .then(function (r) { return r.json(); })
         .then(function (d) {
           if (!d.ok) throw new Error(d.error || 'Could not save the edit.');
           stampFresh();
           c.body = newBody;
+          c.og_url = d.og_url !== undefined ? d.og_url : ogChoice;
           c.edited_at = d.edited_at;
           if (ta.mcDraftDone) ta.mcDraftDone();
           editor.remove();
           fillBody(bodyDiv, newBody);
           bodyDiv.hidden = false;
           if (c.author_hash !== MERECAT_BOT_HASH) {
-            attachOg(article, newBody, article.querySelector(':scope > .comment-sig, :scope > .wall-media, :scope > .wall-media-gone, :scope > .comment-note, :scope > .mc-acts'));
+            attachOg(article, c, article.querySelector(':scope > .comment-sig, :scope > .wall-media, :scope > .wall-media-gone, :scope > .comment-note, :scope > .mc-acts'));
           }
           var head = article.querySelector('.comment-head');
           if (!head.querySelector('.comment-edited')) {
@@ -266,11 +267,8 @@ export function installBoard(B: Boot) {
     a.addEventListener('click', function (e: any) {
       e.preventDefault();
       var verb = trusted ? 'untrust' : 'trust';
-      fetch(API + '/trust', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ key: state.key, hash: hash, trusted: !trusted }),
-      }).then(function (r) { return r.json(); }).then(function (d) {
+      fetch(API + '/trust', jsonPost({ key: state.key, hash: hash, trusted: !trusted }))
+        .then(function (r) { return r.json(); }).then(function (d) {
         if (!d || !d.ok) {
           showErr('Could not ' + verb + ': ' + ((d && d.error) || 'request failed'));
           return;
@@ -299,16 +297,15 @@ export function installBoard(B: Boot) {
     }
     var buttons = section.querySelectorAll('.comment-buttons button');
     buttons.forEach(function (b: any) { b.disabled = true; });
+    var ogChoice = textarea.mcOgChoice ? textarea.mcOgChoice() : null;
 trace('submit: page comment');
     status.textContent = 'Verifying...';
     getToken().then(function (token) {
       status.textContent = 'Posting...';
-      return fetchRetry(API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      return fetchRetry(API, jsonPost({
           page: pageKey(),
           body: body,
+          og_url: ogChoice,
           token: token,
           key: asKeyed ? state.key : '',
           website: (section.querySelector('.hp') as HTMLInputElement).value,
@@ -316,8 +313,7 @@ trace('submit: page comment');
           faith: getFaith(),
           ipv4: state.altIps.ipv4 || '',
           ipv6: state.altIps.ipv6 || '',
-        }),
-      }, [1500], function () { status.textContent = 'Network hiccup, retrying...'; })
+        }), [1500], function () { status.textContent = 'Network hiccup, retrying...'; })
         .then(function (r) { return r.json(); });
     }).then(function (d) {
       if (blockedOut(d)) return;
@@ -449,6 +445,9 @@ trace('submit: page comment');
 
   function boardPost(payload: any, onSuccess: any) {
     collectAltIps();
+    var fta = section.querySelector('.comment-form .comment-text') as (HTMLTextAreaElement & { mcOgChoice?: () => string | null }) | null;
+    var ogChoice = fta && fta.mcOgChoice ? fta.mcOgChoice() : null;
+    if (payload.og_url === undefined && ogChoice !== null) payload.og_url = ogChoice;
     var status = section.querySelector('.form-status') as HTMLElement;
     var buttons = section.querySelectorAll('.comment-buttons button');
     buttons.forEach(function (b: any) { b.disabled = true; });
@@ -466,11 +465,7 @@ trace('submit: board post');
       payload.ipv6 = state.altIps.ipv6 || '';
       /* An uploaded-but-unposted board attachment rides this post. */
       if (state.boardMedia && state.boardMedia.key) payload.media_key = state.boardMedia.key;
-      return fetchRetry(API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      }, [1500], function () { status.textContent = 'Network hiccup, retrying...'; })
+      return fetchRetry(API, jsonPost(payload), [1500], function () { status.textContent = 'Network hiccup, retrying...'; })
         .then(function (r) { return r.json(); });
     }).then(function (d) {
       if (blockedOut(d)) return;
@@ -711,10 +706,8 @@ trace('submit: board post');
      (community.html?saved=1) is the reader's own shelf of them. */
   function bookmarkToggle(kind: any, ref: any, on: any) {
     if (!state.key) return Promise.resolve({ ok: false });
-    return fetch(API + '/bookmark', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ key: state.key, kind: kind, ref: ref, on: !!on }),
-    }).then(function (r) { return r.json(); }).catch(function () { return { ok: false }; });
+    return fetch(API + '/bookmark', jsonPost({ key: state.key, kind: kind, ref: ref, on: !!on }))
+      .then(function (r) { return r.json(); }).catch(function () { return { ok: false }; });
   }
 
   /* What a reader gets where the social layer used to be: the page the site
@@ -742,8 +735,7 @@ trace('submit: board post');
     document.title = 'Post | Mere Catholicity';
     var holder = el('div', 'wall-list'); section.appendChild(holder);
     holder.appendChild(skeleton());
-    fetch(API + '/wall/post/get', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ key: state.key || '', id: id }) })
+    fetch(API + '/wall/post/get', jsonPost({ key: state.key || '', id: id }))
       .then(function (r) { return r.json(); })
       .then(function (d) {
         holder.textContent = '';
@@ -763,10 +755,8 @@ trace('submit: board post');
     a.title = 'Get a notification when someone replies here';
     function setLabel(w: any) { a.textContent = w ? 'Unwatch' : 'Watch'; a.setAttribute('data-w', w ? '1' : '0'); }
     function call(act: any) {
-      return fetch(API + '/watch', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ key: state.key, topic: topicId, act: act }),
-      }).then(function (r) { return r.json(); });
+      return fetch(API + '/watch', jsonPost({ key: state.key, topic: topicId, act: act }))
+        .then(function (r) { return r.json(); });
     }
     call('status').then(function (d) { if (blockedOut(d)) return; if (d.ok) setLabel(d.watching); }).catch(function () {});
     a.addEventListener('click', function (e: any) {

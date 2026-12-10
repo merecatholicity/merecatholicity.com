@@ -1009,3 +1009,11 @@ WHERE (substr(pair_key, 1, 65) = 'efb94d8de69dc537e2bba1facbd9db3f849f3927593488
     WHERE m.thread_id = dm_threads.id
       AND m.hash != 'cf665e6aeeb0f3aa4bb9915aa8fc8e8f10a2686d5474135196adc9b9f9860d77'
   );
+-- post_og_choice (2026-12-10)
+-- Persist the author's link-preview choice on public posts and comments:
+--   NULL      : automatic resolution (pick highest-information card in body)
+--   ''        : explicitly dismissed via × (display no social preview)
+--   'http...' : canonical URL pinned from body at post/edit time
+ALTER TABLE comments ADD COLUMN og_url TEXT;
+ALTER TABLE wall_posts ADD COLUMN og_url TEXT;
+ALTER TABLE wall_comments ADD COLUMN og_url TEXT;

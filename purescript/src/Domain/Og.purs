@@ -38,9 +38,15 @@ module Domain.Og
   , UrlCheck
   , validateFetchUrl
   , isScriptureUrl
+  , extractUrls
   , extractFirstUrl
   , CleanMeta
   , sanitizeMeta
+  , ScoreableCard
+  , scoreCard
+  , pickBestIndex
+  , OgChoice
+  , sanitizeOgChoice
   , isSafeInlineThumb
   ) where
 
@@ -73,7 +79,7 @@ maxBatch :: Int
 maxBatch = 5
 
 maxColdPerCall :: Int
-maxColdPerCall = 2
+maxColdPerCall = 5
 
 maxRedirects :: Int
 maxRedirects = 3
@@ -250,21 +256,30 @@ tokenToRawUrl tok =
   else
     stripBarePunct tok
 
+fencedCodeRe :: Regex
+fencedCodeRe = unsafeRegex "```[\\s\\S]*?```" global
+
+-- | Extract up to `maxBatch` unique, valid, unquoted, non-Scripture HTTP/HTTPS
+-- | URLs from a markdown post/comment/DM body, in first-appearance order.
+extractUrls :: String -> Array String
+extractUrls body =
+  let withoutFences = replace fencedCodeRe " " body
+      unquoted = joinWith "\n" (A.filter (not <<< test quoteLineRe) (split (Pattern "\n") withoutFences))
+      candidates = map tokenToRawUrl (matches linkTokenRe unquoted)
+  in A.take maxBatch (A.foldl step [] candidates)
+  where
+  step acc raw =
+    if isScriptureUrl raw then acc
+    else
+      let v = validateFetchUrl raw
+      in
+        if v.ok && not (A.elem v.url acc) then A.snoc acc v.url
+        else acc
+
 -- | Extract the first valid, unquoted, non-Scripture HTTP/HTTPS URL from a
 -- | markdown post/comment/DM body, or `""` when none should unfurl.
 extractFirstUrl :: String -> String
-extractFirstUrl body =
-  let unquoted = joinWith "\n" (A.filter (not <<< test quoteLineRe) (split (Pattern "\n") body))
-      candidates = map tokenToRawUrl (matches linkTokenRe unquoted)
-  in firstValid candidates
-  where
-  firstValid arr = case A.uncons arr of
-    Nothing -> ""
-    Just { head: raw, tail: rest } ->
-      if isScriptureUrl raw then firstValid rest
-      else
-        let v = validateFetchUrl raw
-        in if v.ok then v.url else firstValid rest
+extractFirstUrl body = fromMaybe "" (A.head (extractUrls body))
 
 type CleanMeta =
   { ok :: Boolean
@@ -305,6 +320,80 @@ sanitizeMeta r =
       { ok: false, url: if v.ok then v.url else "", title: "", description: "", siteName: "", domain }
     else
       { ok: true, url: v.url, title, description, siteName, domain }
+
+type ScoreableCard =
+  { url :: String
+  , title :: String
+  , description :: String
+  , siteName :: String
+  , domain :: String
+  , hasImage :: Boolean
+  }
+
+-- | Information-richness score for a sanitized OpenGraph card:
+-- |   +400 : vetted preview image (`hasImage`)
+-- |   +200 : non-empty description distinct from title and domain
+-- |   +0..80 : description substance (`min 80 (CP.length desc / 2)`)
+-- |   +100 : title distinct from bare domain
+-- |   +0..30 : title substance (`min 30 (CP.length title / 2)`)
+-- |   +40  : explicit site_name distinct from bare domain and title
+scoreCard :: ScoreableCard -> Int
+scoreCard c =
+  let t = trim c.title
+      d = trim c.description
+      s = trim c.siteName
+      dom = toLower (trim c.domain)
+      tLow = toLower t
+      dLow = toLower d
+      sLow = toLower s
+      imgPts = if c.hasImage then 400 else 0
+      hasDistinctDesc = d /= "" && dLow /= tLow && dLow /= dom
+      descPts = if hasDistinctDesc then 200 + min 80 (CP.length d / 2) else 0
+      hasDistinctTitle = t /= "" && tLow /= dom
+      titlePts = if hasDistinctTitle then 100 + min 30 (CP.length t / 2) else 0
+      hasDistinctSite = s /= "" && sLow /= dom && sLow /= tLow
+      sitePts = if hasDistinctSite then 40 else 0
+  in imgPts + descPts + titlePts + sitePts
+
+-- | Returns the 0-based index of the card carrying the most information in
+-- | `cards` (given in post appearance order), or `-1` when `cards` is empty.
+-- | Ties always break deterministically toward the earlier URL (`score > best`).
+pickBestIndex :: Array ScoreableCard -> Int
+pickBestIndex cards =
+  let res = A.foldl step { idx: 0, bestIdx: -1, bestScore: -1 } cards
+  in res.bestIdx
+  where
+  step st c =
+    let sc = scoreCard c
+        wins = st.bestIdx < 0 || sc > st.bestScore
+    in
+      { idx: st.idx + 1
+      , bestIdx: if wins then st.idx else st.bestIdx
+      , bestScore: if wins then sc else st.bestScore
+      }
+
+type OgChoice =
+  { explicit :: Boolean
+  , url :: String
+  }
+
+-- | Validate an author's `og_url` preference against `body`:
+-- |   - `hasChoice == false`: `{ explicit: false, url: "" }` (store NULL = auto)
+-- |   - `choice` trims to `""`: `{ explicit: true, url: "" }` (store "" = dismissed via ×)
+-- |   - `choice` validates and appears in `extractUrls body`: `{ explicit: true, url: v.url }`
+-- |   - otherwise (spoofed or removed URL): `{ explicit: false, url: "" }` (store NULL = auto)
+sanitizeOgChoice :: { body :: String, hasChoice :: Boolean, choice :: String } -> OgChoice
+sanitizeOgChoice r =
+  if not r.hasChoice then { explicit: false, url: "" }
+  else
+    let c = trim r.choice
+    in
+      if c == "" then { explicit: true, url: "" }
+      else
+        let v = validateFetchUrl c
+        in
+          if v.ok && A.elem v.url (extractUrls r.body) then { explicit: true, url: v.url }
+          else { explicit: false, url: "" }
 
 inlineThumbRe :: Regex
 inlineThumbRe = unsafeRegex "^data:image\\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]{16,}={0,2}$" noFlags

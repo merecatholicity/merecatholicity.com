@@ -278,8 +278,12 @@ resource), `413` (avatar too large), `429` (rate limit), `500` (server), `503`
 | `GET /api/comments/ads/cover` | `slug` (required), `kind` (`card`? for 1200×630 OG card with cover fallback) | Raw raster cover image bytes (WebP, JPEG, or PNG; ≤ 2 MB) for a released book in the synced catalogue, `Cache-Control: public, max-age=604800, immutable`, `nosniff`, `CORP same-origin`. Unknown/unreleased slug → `404`. `READ_LIMIT`. |
 
 **Row shapes.** A comment/reply row is `{id, author_hash, nick, assigned,
-signature, avatar, faith, body, created_at, edited_at, posts, rank}`. A topic
-head adds `title, locked, sticky`. A category topic row is `{id, title,
+signature, avatar, faith, body, created_at, edited_at, posts, rank, og_url}`
+(replies and topic heads on `GET /api/comments/board/topic` and `POST
+/api/comments/board/admin` also carry `media_key, media_expired`; `GET
+/api/comments` comments carry `og_url`). A topic head adds `title, locked, sticky`.
+`og_url` is `null` (auto best-card resolution), `""` (preview dismissed via
+`×`), or the canonical pinned URL from `body`. A category topic row is `{id, title,
 author_hash, nick, assigned, created_at, locked, sticky, replies, last,
 last_id}`. **`assigned` is the server-resolved pseudonym** — present on every
 author-bearing row now (comments, topic, replies, board latest-poster, search
@@ -337,14 +341,16 @@ Common fields: `body` (required unless a valid `media_key` rides along, ≤4000)
 attachment from `POST /board/media` — **board topics and replies only**: an
 article page refuses it, the back room refuses it outright, and the claim
 re-checks the board kinds mask + per-kind cap, so an upload smuggled through
-another context still fails here), `faith` (fill-only into your profile),
+another context still fails here), `og_url` (optional link-preview choice:
+omitted/`null` = automatic best-card, `""` = dismissed, or a canonical URL
+validated in `body`), `faith` (fill-only into your profile),
 `mentions` (array of 64-hex hashes, ≤10 — see the honor-system note in §6),
 `tz` (IANA-ish string, display-only), `ipv4`/`ipv6` (client-fetched
 opposite-family address for ban coverage, §6), and **never** `website`
 (honeypot, §0.3).
 
 Returns `200 {ok:true, status:"live"|"pending", comment:{id,title,author_hash,
-nick,signature,avatar,faith,body,created_at,media_key}}`. `status` is `pending` when the
+author_admin,nick,signature,avatar,faith,body,created_at,media_key,og_url}}`. `status` is `pending` when the
 AI screen (or the ≥3-links rule, or `MODERATION_MODE=hold-all`, or an AI
 error) holds it — a `pending` post is invisible to others until an admin
 approves it. There is **no `held` status for comments**; `pending` *is* held.
@@ -444,6 +450,17 @@ public board reads it is always `''`; ask `/reacts`); `likes` (the total) and
 | `POST /api/comments/reacts` | `{key, target, ids:[…≤60]}` | `{ok, target, mine:{id: emoji}}` — the caller's own reactions over a batch (the board's payloads are cached, so "mine" rides this). A non-admin never learns a back-room id here. | `READ_LIMIT`, gated. |
 | `POST /api/comments/react/who` | `{target, id}` | `{ok, target, id, who:[{hash, nick, avatar, emoji}], more}` — who reacted and with what, capped at 60, muted reactors hidden; a back-room post (or a wall target with the switch off) answers the empty list a missing post gives. `likers` rides beside `who` one deploy. | `READ_LIMIT`, public. |
 
+### Feed & member walls (when `social_enabled` is on)
+
+| Route | Body | Returns | Gate |
+|---|---|---|---|
+| `POST /api/comments/wall/feed` | `{key, cursor?}` | `{ok, posts:[…], next, me}` — each post row includes `id, author_hash, author_admin, nick, assigned, avatar, faith, posts, rank, body, created_at, edited_at, media_key, media_size, media_expired, comments, og_url, reacts, react_me, likes, liked`. | `READ_LIMIT`, keyed. |
+| `POST /api/comments/wall` | `{key, hash, cursor?}` | `{ok, posts:[…], next, me, hash}` — one member's wall, same post row shape (`og_url` included). | `READ_LIMIT`, keyed. |
+| `POST /api/comments/wall/post/get` | `{id, key?}` | `{ok, post:{…}, comments:[…], me, notif_unread?}` — post and comment rows both include `og_url`. | `READ_LIMIT`, public (key optional). |
+| `POST /api/comments/wall/post` | `{key, token, body?, media_key?, og_url?, mentions?}` | `{ok, id, status, og_url}` (`og_url`: `null` auto, `""` dismissed, or pinned URL in `body`). | `POST_LIMIT`, **Turnstile**, gated. |
+| `POST /api/comments/wall/comment` | `{key, token, post, body?, media_key?, og_url?, mentions?}` | `{ok, id, status, og_url}`. | `POST_LIMIT`, **Turnstile**, gated. |
+| `POST /api/comments/wall/edit` | `{key, id, comment?:bool, body, og_url?}` | `{ok, status, edited_at, og_url}` (omitting `og_url` keeps `""` dismissal or re-validates a pinned URL against `body`). | `POST_LIMIT`, gated, no Turnstile. |
+
 ### The social layer's global kill switch
 
 `app_settings.social_enabled` ('1' default; `Domain.Wall.enabledFrom` is the
@@ -506,13 +523,17 @@ hard prune follows. Re-pointing `journal_topic` deletes nothing.
 client mounts a section on the server's word alone. Propagation is the social
 switch's ~5 minutes.
 
-**`POST /api/comments/edit`** — `{id, key, body}`. `POST_LIMIT`, gated, **no
+**`POST /api/comments/edit`** — `{id, key, body, og_url?}`. `POST_LIMIT`, gated, **no
 Turnstile** (despite older docs; the web SDK sends a `token` the server
 ignores). An attachment survives a body edit untouched; a media-only post
 (empty body) cannot be edited at all. The author's, or — since 2026-09-12 — any admin's (an admin keeps edit AND delete over every member's post, as over every profile; an admin edit is logged `admin_post_edit`); the same rule holds for `/wall/edit`. A comment under a CLOSED section (its page
 switched off, or its journal article's) is refused with the same `403`.
+`og_url` follows the same rule as `POST /api/comments` when supplied (`""`
+dismisses, a URL in `body` pins, `null`/absent-from-body resets to `null`);
+omitting `og_url` preserves an existing `""` dismissal or re-validates a
+previously pinned URL against the edited `body`.
 Re-screens; a flagged edit drops the
-post to `pending`. Returns `{ok, status, edited_at}`. `403 "Not yours, or
+post to `pending`. Returns `{ok, status, edited_at, og_url}`. `403 "Not yours, or
 already gone."` otherwise.
 
 **`POST /api/comments/delete`** — `{id, key}`. `POST_LIMIT`, gated, no
@@ -596,7 +617,7 @@ recent-activity window: the last live forum posts across the public categories, 
 `{ok:true, cards:[{url, title, description, site_name, domain, image}]}` (Open Graph link
 previews, `Domain.Og`). SSRF-hardened: allows only `http:`/`https:` public domains (blocks IP
 literals, `localhost`, `.internal`, non-standard ports, own `/api/` paths, and unsafe `30x`
-ports, own `/api/` paths, and unsafe `30x` redirects, ≤ 3 hops), caps HTML at 64 KB (stops at `</head>`) and images at 2 MB (raster ≥ 32×32 only, never SVG). In public mode (`ephemeral` falsy), results come from `og_cache` (24 h positive / 1 h negative TTL), cold-fetching up to 2 misses per call for signed-in members (or own-host URLs for anonymous callers), AI-screening title/description/`site_name` and image unless the caller is trusted/admin or the target is an own-host URL (while `MODERATION_MODE=hold-all` still holds), and returning `image: "/api/comments/og/image?h=<urlHash>" | null`. With `ephemeral: true` (sender-side E2E DM preview), requires a non-blocked keyed member (`403` otherwise), fetches at most 1 URL, writes **nothing** to `og_cache`, skips AI screening, and signs a 5-minute `image: "/api/comments/og/image?u=...&exp=...&sig=..."` URL.
+redirects, ≤ 3 hops), caps HTML at 64 KB (stops at `</head>`) and images at 2 MB (raster ≥ 32×32 only, never SVG). In public mode (`ephemeral` falsy), results come from `og_cache` (24 h positive / 1 h negative TTL), cold-fetching up to 5 misses per call for signed-in members (or own-host URLs for anonymous callers), AI-screening title/description/`site_name` and image unless the caller is trusted/admin or the target is an own-host URL (while `MODERATION_MODE=hold-all` still holds), and returning `image: "/api/comments/og/image?h=<urlHash>" | null`. With `ephemeral: true` (sender-side E2E DM preview), requires a non-blocked keyed member (`403` otherwise; `POST_LIMIT`), unfurls all valid URLs (up to 5) in parallel (skipping any URL that fails or lacks OG tags, preserving order), writes **nothing** to `og_cache`, skips AI screening, and signs a 5-minute `image: "/api/comments/og/image?u=...&exp=...&sig=..."` URL.
 
 ### 3.4 Turnstile (the four gated writes)
 
@@ -822,10 +843,10 @@ only**. Origin-checked (absent Origin OK), `CONNECT_LIMIT`. Upgrade with
 | `t` | Payload |
 |---|---|
 | `new-topic` | `{v:1,t,scopes,cat, topic:{id,title,author_hash,nick,created_at,locked,sticky,replies,last,last_id}}` |
-| `new-reply` | `{v:1,t,scopes:['topic:<id>'],topic_id, comment:{id,author_hash,nick,signature,avatar,faith,body,created_at}}` |
+| `new-reply` | `{v:1,t,scopes:['topic:<id>'],topic_id, comment:{id,author_hash,nick,signature,avatar,faith,body,created_at,media_key,og_url}}` |
 | `topic-stats` | `{v:1,t,scopes,cat,topic_id,title,replies,last,last_id,author_hash,nick}` (always paired after `new-reply`) |
 | `moderation` | `{v:1,t,act:'delete'|'lock'|'unlock'|'sticky'|'unsticky',id,topic_id,cat[,locked|sticky],scopes}` |
-| `edited` | `{v:1,t,topic_id,id,body,edited_at,scopes:['topic:<id>']}` |
+| `edited` | `{v:1,t,topic_id,id,body,og_url,edited_at,scopes:['topic:<id>']}` |
 | `moved` | `{v:1,t,id,from,scopes}` (followed by a `new-topic` into the destination cat, for public destinations) |
 
 The keyed member socket (`/api/comments/live` upgraded with a key, scope

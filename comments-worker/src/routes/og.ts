@@ -444,6 +444,19 @@ async function warmOgUrl(
   return row;
 }
 
+/* Parse an author's link-preview preference from a post/edit payload:
+   - null: automatic best-card resolution across URLs in body
+   - "": explicitly dismissed via × (display no link preview)
+   - "https://...": canonical URL validated to exist in Og.extractUrls(body) */
+export function parseOgChoiceInput(body: string, rawOgUrl: unknown): string | null {
+  const res = Og.sanitizeOgChoice({
+    body: String(body || ''),
+    hasChoice: rawOgUrl !== undefined && rawOgUrl !== null,
+    choice: typeof rawOgUrl === 'string' ? rawOgUrl : '',
+  });
+  return res.explicit ? res.url : null;
+}
+
 /* Best-effort background cache pre-warmer called on live public posts/edits. */
 export async function warmOgForBody(
   env: Env,
@@ -451,26 +464,30 @@ export async function warmOgForBody(
   origin?: string,
   ctx?: ExecutionContext,
   authorTrusted = false,
+  ogChoice: string | null = null,
 ): Promise<void> {
   try {
-    const rawUrl = Og.extractFirstUrl(String(body || ''));
-    if (!rawUrl) return;
-    const v = Og.validateFetchUrl(rawUrl);
-    if (!v.ok) return;
-    const bypassAi = v.ownHost || authorTrusted;
-    const urlHash = await sha256hex(v.url);
+    if (ogChoice === '') return;
+    const urls = ogChoice ? [ogChoice] : Og.extractUrls(String(body || ''));
+    if (!urls.length) return;
     const now = Math.floor(Date.now() / 1000);
-    const existing = await env.DB.prepare(
-      'SELECT ok, fetched_at FROM og_cache WHERE url_hash = ?1',
-    ).bind(urlHash).first<{ ok: number; fetched_at: number }>();
-    if (existing) {
-      if (existing.ok) {
-        if (now - existing.fetched_at < Og.cacheTtlSecs) return;
-      } else {
-        if (!bypassAi && now - existing.fetched_at < Og.negTtlSecs) return;
+    for (const rawUrl of urls) {
+      const v = Og.validateFetchUrl(rawUrl);
+      if (!v.ok) continue;
+      const bypassAi = v.ownHost || authorTrusted;
+      const urlHash = await sha256hex(v.url);
+      const existing = await env.DB.prepare(
+        'SELECT ok, fetched_at FROM og_cache WHERE url_hash = ?1',
+      ).bind(urlHash).first<{ ok: number; fetched_at: number }>();
+      if (existing) {
+        if (existing.ok) {
+          if (now - existing.fetched_at < Og.cacheTtlSecs) continue;
+        } else {
+          if (!bypassAi && now - existing.fetched_at < Og.negTtlSecs) continue;
+        }
       }
+      await warmOgUrl(env, v.url, urlHash, now, origin, ctx, bypassAi);
     }
-    await warmOgUrl(env, v.url, urlHash, now, origin, ctx, bypassAi);
   } catch { /* background warm never fails a post */ }
 }
 
@@ -529,40 +546,44 @@ export async function handleOg(request: Request, env: Env, ctx?: ExecutionContex
     const postFloor = await keyFloor(env, 'POST_LIMIT', rawKey);
     if (postFloor) return postFloor;
     if (!validUrls.length) return json({ ok: true, cards: [] }, 200);
-    const target = validUrls[0];
-    const htmlRes = await fetchSafeBytes(env, target.url, Og.maxHtmlBytes, 'text/html,application/xhtml+xml', true);
-    if (!htmlRes.ok || !isHtmlContentType(htmlRes.contentType)) {
-      return json({ ok: true, cards: [] }, 200);
-    }
-    const parsed = parseOgHtml(htmlRes.bytes, htmlRes.finalUrl, target.url);
-    if (!parsed.clean.ok) {
-      return json({ ok: true, cards: [] }, 200);
-    }
 
-    let proxyPath: string | null = null;
-    if (parsed.imageUrl) {
-      const imgRes = await fetchSafeBytes(env, parsed.imageUrl, Og.maxImgBytes, 'image/*', false);
-      if (imgRes.ok) {
-        const img = sniffOgImage(imgRes.bytes);
-        if (img) {
-          const exp = now + 300;
-          const sig = await signOgImg(env, parsed.imageUrl, exp);
-          proxyPath = '/api/comments/og/image?u=' + encodeURIComponent(parsed.imageUrl) + '&exp=' + exp + '&sig=' + sig;
-          const resp = ogImageResponse(imgRes.bytes, img.mime, 'private, max-age=300');
-          await warmEdgeCache(reqOrigin + proxyPath, resp, ctx);
+    const settled = await Promise.all(validUrls.map(async (target): Promise<OgCard | null> => {
+      const htmlRes = await fetchSafeBytes(env, target.url, Og.maxHtmlBytes, 'text/html,application/xhtml+xml', true);
+      if (!htmlRes.ok || !isHtmlContentType(htmlRes.contentType)) {
+        return null;
+      }
+      const parsed = parseOgHtml(htmlRes.bytes, htmlRes.finalUrl, target.url);
+      if (!parsed.clean.ok) {
+        return null;
+      }
+
+      let proxyPath: string | null = null;
+      if (parsed.imageUrl) {
+        const imgRes = await fetchSafeBytes(env, parsed.imageUrl, Og.maxImgBytes, 'image/*', false);
+        if (imgRes.ok) {
+          const img = sniffOgImage(imgRes.bytes);
+          if (img) {
+            const exp = now + 300;
+            const sig = await signOgImg(env, parsed.imageUrl, exp);
+            proxyPath = '/api/comments/og/image?u=' + encodeURIComponent(parsed.imageUrl) + '&exp=' + exp + '&sig=' + sig;
+            const resp = ogImageResponse(imgRes.bytes, img.mime, 'private, max-age=300');
+            await warmEdgeCache(reqOrigin + proxyPath, resp, ctx);
+          }
         }
       }
-    }
 
-    const card: OgCard = {
-      url: parsed.clean.url,
-      title: parsed.clean.title,
-      description: parsed.clean.description,
-      site_name: parsed.clean.siteName,
-      domain: parsed.clean.domain,
-      image: proxyPath,
-    };
-    return json({ ok: true, cards: [card] }, 200);
+      return {
+        url: parsed.clean.url,
+        title: parsed.clean.title,
+        description: parsed.clean.description,
+        site_name: parsed.clean.siteName,
+        domain: parsed.clean.domain,
+        image: proxyPath,
+      };
+    }));
+
+    const cards = settled.filter((c): c is OgCard => c !== null);
+    return json({ ok: true, cards }, 200);
   }
 
   if (!validUrls.length) return json({ ok: true, cards: [] }, 200);

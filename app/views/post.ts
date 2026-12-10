@@ -195,7 +195,7 @@ function commentNode(kit: any, c: any, pending?: boolean, quoteCtx?: any, reveal
     article.append(acts);
   }
   if (c.author_hash !== kit.MERECAT_BOT_HASH && kit.attachOg) {
-    kit.attachOg(article, c.body, article.querySelector('.wall-media,.mc-acts'));
+    kit.attachOg(article, c, article.querySelector('.wall-media,.mc-acts'));
   }
   return article;
 }
