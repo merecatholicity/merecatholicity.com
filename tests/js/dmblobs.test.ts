@@ -14,6 +14,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { stripTypeScriptTypes } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -105,4 +106,79 @@ test('every document/window listener the boot installs dies with the boot', () =
      moment, which is the whole risk. If a refactor stops it matching anything
      it has quietly stopped testing anything, and should say so. */
   assert.ok(seen >= 3, `the listener scan matched ${seen} listeners — it has lost its grip on the file`);
+});
+
+/* P2-2: an E2E DM attachment's MIME comes from the sender's unscreened
+ * envelope, so a malicious sender could set "text/html" or "image/svg+xml"
+ * and execute script on the site's origin if the recipient opens the blob: URL
+ * in a new tab. Only passive image/video/audio MIMEs are permitted; everything
+ * else becomes application/octet-stream and renders as a download link. */
+test('DM attachment MIME sanitizer blocks scriptable blob types and passes passive media', () => {
+  const start = dmSrc.indexOf('function dmSafeMediaMime');
+  const end = dmSrc.indexOf('function dmMediaDecrypt');
+  assert.ok(start > 0 && end > start, 'dmSafeMediaMime must live right above dmMediaDecrypt');
+  const warn = process.emitWarning;
+  process.emitWarning = () => {};
+  let js: string;
+  try {
+    js = stripTypeScriptTypes(dmSrc.slice(start, end), { mode: 'strip' });
+  } finally {
+    process.emitWarning = warn;
+  }
+  const makeSanitizer = (win: Record<string, unknown>) =>
+    new Function('window', js + '\nreturn dmSafeMediaMime;')(win) as (raw: unknown) => { mime: string; kind: string };
+
+  const whitelist: Record<string, string> = {
+    'image/jpeg': 'image', 'image/png': 'image', 'image/webp': 'image',
+    'video/mp4': 'video', 'video/quicktime': 'video', 'video/webm': 'video',
+    'audio/mpeg': 'audio', 'audio/mp3': 'audio', 'audio/mp4': 'audio',
+    'audio/x-m4a': 'audio', 'audio/aac': 'audio', 'audio/webm': 'audio',
+    'audio/ogg': 'audio', 'audio/wav': 'audio',
+  };
+  const sanitizers = [
+    makeSanitizer({}),
+    makeSanitizer({ mcCore: { mediaKindOfMime: (m: string) => whitelist[m] || null } }),
+  ];
+
+  const xssVectors: unknown[] = [
+    'text/html', 'TEXT/HTML; charset=utf-8', 'application/xhtml+xml',
+    'image/svg+xml', 'IMAGE/SVG+XML;charset=utf-8', 'text/xml',
+    'application/xml', 'text/javascript', 'application/javascript',
+    'application/pdf', '', null,
+  ];
+  const passiveMedia: Array<[string, { mime: string; kind: string }]> = [
+    ['image/jpeg', { mime: 'image/jpeg', kind: 'image' }],
+    ['image/png', { mime: 'image/png', kind: 'image' }],
+    ['image/webp', { mime: 'image/webp', kind: 'image' }],
+    ['image/gif', { mime: 'image/gif', kind: 'image' }],
+    ['video/mp4', { mime: 'video/mp4', kind: 'video' }],
+    ['audio/webm;codecs=opus', { mime: 'audio/webm', kind: 'audio' }],
+    ['audio/mpeg', { mime: 'audio/mpeg', kind: 'audio' }],
+  ];
+
+  for (const dmSafeMediaMime of sanitizers) {
+    for (const bad of xssVectors) {
+      assert.deepEqual(dmSafeMediaMime(bad), { mime: 'application/octet-stream', kind: '' },
+        `unsafe MIME ${JSON.stringify(bad)} must collapse to application/octet-stream`);
+    }
+    for (const [good, expected] of passiveMedia) {
+      assert.deepEqual(dmSafeMediaMime(good), expected,
+        `passive MIME ${good} must be preserved with its kind`);
+    }
+  }
+});
+
+test('loadDmMedia and dmMediaNode never pass raw envInfo.mime to Blob or branch on /^image\\//', () => {
+  const load = dmSrc.slice(dmSrc.indexOf('function loadDmMedia'), dmSrc.indexOf('function whenNear'));
+  assert.ok(/dmSafeMediaMime\(/.test(load), 'loadDmMedia must sanitize envInfo.mime via dmSafeMediaMime');
+  assert.ok(/new Blob\(\[bytes\], \{ type: safeMime \}\)/.test(load),
+    'loadDmMedia must pass safeMime to new Blob, never raw envInfo.mime');
+  assert.ok(!/type:\s*\(?envInfo/.test(load), 'loadDmMedia must not pass raw envInfo.mime to Blob');
+
+  const node = dmSrc.slice(dmSrc.indexOf('function dmMediaNode'), dmSrc.indexOf('function dmMediaExpiredNode'));
+  assert.ok(/var safe = dmSafeMediaMime\(/.test(node), 'dmMediaNode must use dmSafeMediaMime');
+  assert.ok(/safe\.kind === 'image'/.test(node) && /safe\.kind === 'video'/.test(node) && /safe\.kind === 'audio'/.test(node),
+    'dmMediaNode must branch on safe.kind');
+  assert.ok(!/\/\^image\\\//.test(node), 'dmMediaNode must not match loose /^image\\// (which matches image/svg+xml)');
+  assert.ok(/mel\.rel = 'noopener'/.test(node), 'file download link must set rel=noopener');
 });

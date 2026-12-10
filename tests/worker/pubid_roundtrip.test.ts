@@ -182,3 +182,56 @@ test('wall feed, member wall, post/get, react/who, and avatar GET use single-clo
 
   db.close();
 });
+
+test('unmade-pair /dm/thread, /dm/blocked, and /dm/save cloak account hashes and pseudonyms', async () => {
+  const db = freshDb();
+  const e = env(db);
+  for (const who of [ann, bob]) { establish(db, who.hash); publishKey(db, who.hash); }
+  const annPid = await pub(ann.hash);
+  const bobPid = await pub(bob.hash);
+
+  /* 1. Unmade-pair /dm/thread returns ONLY pubids and pubid-minted assigned pseudonyms */
+  const unmade = await call(worker, e, 'POST', '/api/comments/dm/thread', { key: bob.key, with: annPid });
+  assert.equal(unmade.status, 200, JSON.stringify(unmade.json));
+  assert.equal(unmade.json.thread_id, null);
+  const unmadeText = JSON.stringify(unmade.json);
+  assert.ok(!unmadeText.includes(ann.hash), 'ann account hash never leaves unmade /dm/thread');
+  assert.ok(!unmadeText.includes(bob.hash), 'bob account hash never leaves unmade /dm/thread');
+  assert.ok(!unmadeText.includes(displayName(ann.hash)), 'ann raw-hash pseudonym never leaves unmade /dm/thread');
+  assert.ok(!unmadeText.includes(displayName(bob.hash)), 'bob raw-hash pseudonym never leaves unmade /dm/thread');
+  assert.equal(unmade.json.other.hash, annPid);
+  assert.equal(unmade.json.other.assigned, displayName(annPid));
+  const byHash = Object.fromEntries(unmade.json.thread.members.map((m: Row) => [m.hash, m]));
+  assert.equal(byHash[annPid].assigned, displayName(annPid));
+  assert.equal(byHash[bobPid].assigned, displayName(bobPid));
+
+  /* 2. /dm/block + /dm/blocked returns ONLY annPid and pubid-minted assigned, and round-trips to unblock */
+  const blk = await call(worker, e, 'POST', '/api/comments/dm/block', { key: bob.key, hash: annPid, blocked: true });
+  assert.equal(blk.status, 200);
+  const blockedRes = await call(worker, e, 'POST', '/api/comments/dm/blocked', { key: bob.key });
+  assert.equal(blockedRes.status, 200);
+  const blockedText = JSON.stringify(blockedRes.json);
+  assert.ok(!blockedText.includes(ann.hash), 'ann account hash never leaves /dm/blocked');
+  assert.ok(!blockedText.includes(displayName(ann.hash)), 'ann raw-hash pseudonym never leaves /dm/blocked');
+  assert.equal(blockedRes.json.blocked.length, 1);
+  assert.equal(blockedRes.json.blocked[0].hash, annPid);
+  assert.equal(blockedRes.json.blocked[0].assigned, displayName(annPid));
+
+  const unblk = await call(worker, e, 'POST', '/api/comments/dm/block', { key: bob.key, hash: blockedRes.json.blocked[0].hash, blocked: false });
+  assert.equal(unblk.status, 200);
+  assert.equal(unblk.json.blocked, false);
+  const blockedAfter = await call(worker, e, 'POST', '/api/comments/dm/blocked', { key: bob.key });
+  assert.deepEqual(blockedAfter.json.blocked, []);
+
+  /* 3. /dm/save returns saved_by as bobPid, never bob.hash */
+  const keys: Record<string, string> = { [annPid]: 'x'.repeat(43), [bobPid]: 'y'.repeat(43) };
+  const sent = await call(worker, e, 'POST', '/api/comments/dm/send', { key: bob.key, with: annPid, body: 'E3.save-me', enc: 3, keys });
+  assert.equal(sent.status, 200);
+  const saved = await call(worker, e, 'POST', '/api/comments/dm/save', { key: bob.key, id: sent.json.id, saved: true });
+  assert.equal(saved.status, 200, JSON.stringify(saved.json));
+  assert.equal(saved.json.saved, 1);
+  assert.equal(saved.json.saved_by, bobPid);
+  assert.ok(!JSON.stringify(saved.json).includes(bob.hash), 'bob account hash never leaves /dm/save');
+
+  db.close();
+});

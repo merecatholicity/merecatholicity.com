@@ -225,6 +225,8 @@ export function seed(who: Who): { db: DatabaseSync; lib: DatabaseSync; ids: Ids 
     .run(now - 6, who.admin.hash, now - 6, who.admin.hash).lastInsertRowid);
   db.prepare('INSERT INTO dm_members (thread_id, hash, joined_at, added_by) VALUES (?, ?, ?, ?), (?, ?, ?, ?), (?, ?, ?, ?)')
     .run(group, who.admin.hash, now - 6, who.admin.hash, group, who.member.hash, now - 6, who.admin.hash, group, who.author.hash, now - 6, who.admin.hash);
+  /* member blocks author (who never sends or joins dm/groups in the sweep) so /dm/blocked returns a real row to cloak */
+  db.prepare('INSERT INTO dm_blocks (owner_hash, blocked_hash, created_at) VALUES (?, ?, ?)').run(who.member.hash, who.author.hash, now - 5);
 
   /* the member's conversation with the librarian */
   const chat = Number(lib.prepare("INSERT INTO chats (hash, title, created_at, last_at, msgs) VALUES (?, 'a sweep chat', ?, ?, 1)")

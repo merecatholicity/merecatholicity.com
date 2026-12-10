@@ -52,7 +52,7 @@ test('notifyDm coalesces per conversation', () => {
 
 test('the missed-call bell names the pair\'s conversation and opens it by id', () => {
   const miss = libSrc.slice(libSrc.indexOf('export async function notifyMissedCall('), libSrc.indexOf('\n}\n', libSrc.indexOf('export async function notifyMissedCall(')));
-  assert.ok(/url: tid > 0 \? '\/messages\.html\?t=' \+ tid : '\/messages\.html\?dm=' \+ fromHash, tag: 'call:' \+ fromHash/.test(miss), 'the push opens the thread by id when it has one');
+  assert.ok(/url: tid > 0 \? '\/messages\.html\?t=' \+ tid : '\/messages\.html\?dm=' \+ fromPub, tag: 'call:' \+ fromPub/.test(miss), 'the push opens the thread by id when it has one');
   assert.ok(/kind: 'call', topic_id: tid, comment_id: 0, actor_hash: fromHash, created_at: now/.test(miss));
   const send = routesSource();
   assert.ok(/url: '\/messages\.html\?t=' \+ thread\.id \}\);/.test(send), 'a message\'s push opens the conversation by id (the community.html?dm= drift is gone)');

@@ -480,8 +480,7 @@ export function installDmMessage(B: Boot) {
   function dmReplyRef(m: any) {
     var kind = 'text', text = '';
     if (m.media_key || m.media_expired) {
-      var mime = (m._env && m._env.mime) || '';
-      kind = /^image\//.test(mime) ? 'image' : /^video\//.test(mime) ? 'video' : /^audio\//.test(mime) ? 'audio' : 'file';
+      kind = dmSafeMediaMime(m._env && m._env.mime).kind || 'file';
       text = (m._env && m._env.caption) || '';
     } else text = m.body || '';
     var ex = window.mcCore && window.mcCore.dmReplyExcerpt ? window.mcCore.dmReplyExcerpt(text) : truncate(text, 160);
@@ -531,6 +530,18 @@ export function installDmMessage(B: Boot) {
     });
   }
 
+  /* Only passive media types may ride a same-origin blob: URL or render inline;
+     active types (HTML, SVG, XML, scripts) fall back to application/octet-stream
+     so opening a blob: tab can never run script in our origin. */
+  function dmSafeMediaMime(raw: unknown): { mime: string; kind: string } {
+    var base = String(raw == null ? '' : raw).split(';')[0].trim().toLowerCase();
+    var kind = window.mcCore && window.mcCore.mediaKindOfMime
+      ? (window.mcCore.mediaKindOfMime(base) || (base === 'image/gif' ? 'image' : ''))
+      : (/^(image\/(?:jpeg|png|webp|gif)|video\/(?:mp4|quicktime|webm)|audio\/(?:mpeg|mp3|mp4|x-m4a|aac|webm|ogg|wav))$/.test(base) ? base.split('/')[0] : '');
+    return (kind === 'image' || kind === 'video' || kind === 'audio')
+      ? { mime: base, kind: kind } : { mime: 'application/octet-stream', kind: '' };
+  }
+
   function dmMediaDecrypt(ct: any, envInfo: any) {
     return crypto.subtle.importKey('raw', dmB64uDec(envInfo.k), { name: 'AES-GCM' }, false, ['decrypt'])
       .then(function (k) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: dmB64uDec(envInfo.iv) }, k, ct); })
@@ -540,12 +551,13 @@ export function installDmMessage(B: Boot) {
   function loadDmMedia(mediaKey: any, envInfo: any) {
     var held = mcDmBlobGet(mediaKey);
     if (held) return Promise.resolve(held);
+    var safeMime = dmSafeMediaMime(envInfo && envInfo.mime).mime;
     return fetch(API + '/dm/media/get', { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ key: state.key, media_key: mediaKey }) })
       .then(function (r) { if (!r.ok) throw new Error('media ' + r.status); return r.arrayBuffer(); })
       .then(function (buf) { return dmMediaDecrypt(new Uint8Array(buf), envInfo); })
       .then(function (bytes) {
-        var url = URL.createObjectURL(new Blob([bytes], { type: (envInfo && envInfo.mime) || 'application/octet-stream' }));
+        var url = URL.createObjectURL(new Blob([bytes], { type: safeMime }));
         mcDmBlobPut(mediaKey, url, bytes.length);
         return url;
       });
@@ -583,16 +595,17 @@ export function installDmMessage(B: Boot) {
     function paint() {
       loadDmMedia(m.media_key, envInfo).then(function (url) {
         holder.textContent = '';
-        var mime = (envInfo && envInfo.mime) || '';
+        var safe = dmSafeMediaMime(envInfo && envInfo.mime);
+        var dlName = String((envInfo && envInfo.name) || 'download').replace(/[\x00-\x1f\x7f]/g, '') || 'download';
         var mel;
         var isFile = false;
-        if (/^image\//.test(mime)) { mel = el('img', 'dm-media-img'); mel.src = url; mel.alt = envInfo.name || 'image'; mel.loading = 'lazy'; }
+        if (safe.kind === 'image') { mel = el('img', 'dm-media-img'); mel.src = url; mel.alt = dlName; mel.loading = 'lazy'; }
         /* preload='none': a blob src is already bytes in hand, but iOS spins up
            a media decoder per element the moment it may need one, and a thread
            of voice notes is a thread of decoders. The reader presses play. */
-        else if (/^video\//.test(mime)) { mel = el('video', 'dm-media-vid'); mel.preload = 'none'; mel.src = url; mel.controls = true; }
-        else if (/^audio\//.test(mime)) { mel = el('audio', 'dm-media-aud'); mel.preload = 'none'; mel.src = url; mel.controls = true; }
-        else { isFile = true; mel = el('a', 'dm-media-file', (envInfo.name || 'download') + ' · ' + fmtBytes(envInfo.size)); mel.href = url; mel.download = envInfo.name || 'file'; }
+        else if (safe.kind === 'video') { mel = el('video', 'dm-media-vid'); mel.preload = 'none'; mel.src = url; mel.controls = true; }
+        else if (safe.kind === 'audio') { mel = el('audio', 'dm-media-aud'); mel.preload = 'none'; mel.src = url; mel.controls = true; }
+        else { isFile = true; mel = el('a', 'dm-media-file', dlName + ' · ' + fmtBytes(envInfo && envInfo.size)); mel.href = url; mel.download = dlName; mel.rel = 'noopener'; }
         /* The store is bounded, so a blob far up a long thread can be revoked
            while its element still points at it. Fetch it again rather than
            leaving a broken bubble — eviction should cost a moment, not the

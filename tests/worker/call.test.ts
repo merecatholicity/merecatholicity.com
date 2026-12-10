@@ -14,6 +14,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { handlerBody, routesSource } from '../_support/worker_src.ts';
+import { makeEnv, identity, establish, netSpy, resetCaches } from '../_support/worker.ts';
+import { ringCall, notifyMissedCall, pubidOf, clearIdCaches } from '../../comments-worker/src/lib.ts';
+import { bytesToB64u } from '../../comments-worker/src/webpush.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const migrationsDir = join(root, 'comments-worker', 'migrations');
@@ -133,11 +136,14 @@ test('the offer is kept for the ring, and the bell moved from the offer to the m
   assert.ok(/ctx\.waitUntil\(ringCall\(env, to, me, call\)\)/.test(offer), 'the ring\'s push, not a bell');
   assert.ok(!/notifyCall\(|notifyMissedCall\(/.test(offer), 'no bell at the offer');
   const ring = libBodyOf('ringCall');
-  assert.ok(/kind: 'call', title: 'Incoming call'/.test(ring) && /url: '\/messages\.html\?dm=' \+ fromHash \+ '&call=' \+ String\(callId \|\| ''\), tag: 'call:' \+ fromHash/.test(ring),
-    'the push opens the thread WITH the call, tagged per caller');
+  assert.ok(/const fromPub = \(await serveId\(env, fromHash\)\) \|\| fromHash;/.test(ring), 'ringCall resolves caller pubid via serveId before deliverPush');
+  assert.ok(/kind: 'call', title: 'Incoming call'/.test(ring) && /url: '\/messages\.html\?dm=' \+ fromPub \+ '&call=' \+ String\(callId \|\| ''\), tag: 'call:' \+ fromPub/.test(ring),
+    'the push opens the thread WITH the call, tagged per caller pubid');
   assert.ok(!/INSERT INTO notifications/.test(ring), 'the ring writes no bell row');
   const miss = libBodyOf('notifyMissedCall');
-  assert.ok(/kind: 'call-missed', title: 'Missed call'/.test(miss) && /tag: 'call:' \+ fromHash/.test(miss), 'the miss\'s push replaces the ring\'s by its tag');
+  assert.ok(/const fromPub = \(await serveId\(env, fromHash\)\) \|\| fromHash;/.test(miss), 'notifyMissedCall resolves caller pubid via serveId before deliverPush');
+  assert.ok(/kind: 'call-missed', title: 'Missed call'/.test(miss) && /url: tid > 0 \? '\/messages\.html\?t=' \+ tid : '\/messages\.html\?dm=' \+ fromPub, tag: 'call:' \+ fromPub/.test(miss),
+    'the miss\'s push replaces the ring\'s by its caller-pubid tag');
   assert.ok(/if \(opts && opts\.late\) return;/.test(miss), 'the sweep\'s backstop rings no hour-late push');
 });
 
@@ -208,4 +214,90 @@ test('/call/pending serves the offer to its callee alone, fresh and untaken; /ca
   assert.ok(/\['sweepCalls', sweepCalls\]/.test(idxSrc), 'the sweep is a step of a cron chain (the monthly; since 2026-09-16 the chains are step lists ops.ts runs)');
   const sweep = libBodyOf('sweepCalls');
   assert.ok(/created_at < \?1 AND answered_at IS NULL AND missed_at IS NULL AND ended_at IS NULL LIMIT 200/.test(sweep) && /recordMissedCall\(env, row, \{ late: true \}\)/.test(sweep), 'the backstop, late — never a call already ended');
+});
+
+async function decryptPushBody(uaPriv: CryptoKey, uaPubRaw: Uint8Array, auth: Uint8Array, body: Uint8Array) {
+  const hkdf = async (salt: Uint8Array, ikm: Uint8Array, info: Uint8Array, length: number) => {
+    const key = await crypto.subtle.importKey('raw', ikm, 'HKDF', false, ['deriveBits']);
+    return new Uint8Array(await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt, info }, key, length * 8));
+  };
+  const concat = (...arrs: Uint8Array[]) => {
+    const out = new Uint8Array(arrs.reduce((n, a) => n + a.length, 0));
+    let off = 0;
+    for (const a of arrs) { out.set(a, off); off += a.length; }
+    return out;
+  };
+  const enc = new TextEncoder();
+  const salt = body.slice(0, 16);
+  const idlen = body[20];
+  const asPubRaw = body.slice(21, 21 + idlen);
+  const ct = body.slice(21 + idlen);
+  const asPub = await crypto.subtle.importKey('raw', asPubRaw, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+  const ecdh = new Uint8Array(await crypto.subtle.deriveBits({ name: 'ECDH', public: asPub } as SubtleCryptoDeriveKeyAlgorithm, uaPriv, 256));
+  const ikm = await hkdf(auth, ecdh, concat(enc.encode('WebPush: info\0'), uaPubRaw, asPubRaw), 32);
+  const cek = await hkdf(salt, ikm, enc.encode('Content-Encoding: aes128gcm\0'), 16);
+  const nonce = await hkdf(salt, ikm, enc.encode('Content-Encoding: nonce\0'), 12);
+  const cekKey = await crypto.subtle.importKey('raw', cek, { name: 'AES-GCM' }, false, ['decrypt']);
+  const record = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: nonce, tagLength: 128 }, cekKey, ct));
+  return JSON.parse(new TextDecoder().decode(record.slice(0, -1))) as { kind: string; url: string; tag: string };
+}
+
+test('ringCall and notifyMissedCall cloak caller hash to callerPubid in Web Push url and tag', async () => {
+  resetCaches();
+  clearIdCaches();
+  const { db } = freshDb();
+  const caller = await identity('call-caller');
+  const callee = await identity('call-callee');
+  establish(db, caller.hash);
+  establish(db, callee.hash);
+
+  const vapidKp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']) as CryptoKeyPair;
+  const vapidPriv = bytesToB64u(await crypto.subtle.exportKey('pkcs8', vapidKp.privateKey) as ArrayBuffer);
+  const vapidPub = bytesToB64u(await crypto.subtle.exportKey('raw', vapidKp.publicKey) as ArrayBuffer);
+  const uaKp = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']) as CryptoKeyPair;
+  const uaPubRaw = new Uint8Array(await crypto.subtle.exportKey('raw', uaKp.publicKey) as ArrayBuffer);
+  const uaAuth = crypto.getRandomValues(new Uint8Array(16));
+  const endpoint = 'https://push.example/call-test-sub';
+  db.prepare("INSERT INTO push_tokens (hash, platform, token, created_at) VALUES (?, 'web', ?, 1)").run(
+    callee.hash,
+    JSON.stringify({ endpoint, keys: { p256dh: bytesToB64u(uaPubRaw), auth: bytesToB64u(uaAuth) } }),
+  );
+
+  const PEPPER = 'call-push-pepper-2026';
+  const env = makeEnv({
+    db,
+    vars: { PUBLIC_ID_PEPPER: PEPPER, PUSH_ENABLED: 'true', VAPID_PRIVATE_KEY: vapidPriv, VAPID_PUBLIC_KEY: vapidPub },
+  }) as unknown as Parameters<typeof ringCall>[0];
+  const callerPubid = await pubidOf(env, caller.hash);
+  assert.notEqual(callerPubid, caller.hash);
+
+  const pushes: Uint8Array[] = [];
+  const net = netSpy((url, init) => {
+    if (url === endpoint) {
+      pushes.push(init && init.body instanceof Uint8Array ? init.body : new Uint8Array(init?.body as ArrayBuffer));
+      return new Response(null, { status: 201 });
+    }
+    throw new Error('unexpected fetch: ' + url);
+  });
+
+  try {
+    await ringCall(env, callee.hash, caller.hash, 'call1234');
+    await notifyMissedCall(env, callee.hash, caller.hash, undefined, 0);
+    assert.equal(pushes.length, 2);
+
+    const ringPayload = await decryptPushBody(uaKp.privateKey, uaPubRaw, uaAuth, pushes[0]);
+    assert.equal(ringPayload.kind, 'call');
+    assert.equal(ringPayload.url, `/messages.html?dm=${callerPubid}&call=call1234`);
+    assert.equal(ringPayload.tag, `call:${callerPubid}`);
+    assert.ok(!JSON.stringify(ringPayload).includes(caller.hash), 'ringCall push never carries caller account hash');
+
+    const missPayload = await decryptPushBody(uaKp.privateKey, uaPubRaw, uaAuth, pushes[1]);
+    assert.equal(missPayload.kind, 'call-missed');
+    assert.equal(missPayload.url, `/messages.html?dm=${callerPubid}`);
+    assert.equal(missPayload.tag, `call:${callerPubid}`);
+    assert.ok(!JSON.stringify(missPayload).includes(caller.hash), 'notifyMissedCall push never carries caller account hash');
+  } finally {
+    net.restore();
+    db.close();
+  }
 });

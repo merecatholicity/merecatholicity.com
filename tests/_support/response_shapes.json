@@ -987,6 +987,11 @@
  "POST /api/comments/dm/blocked": {
   "json": [
    "blocked:array",
+   "blocked[].assigned:string",
+   "blocked[].avatar:null",
+   "blocked[].hash:string",
+   "blocked[].nick:null",
+   "blocked[]:object",
    "error:string",
    "ok:boolean"
   ],
