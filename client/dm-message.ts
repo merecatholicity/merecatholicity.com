@@ -2,6 +2,7 @@
    Split out of client/dm.ts on 2026-09-16 (the six DM factories); every declaration
    moved verbatim. Names from the boot and the other modules are bound in bind(). */
 import type { Boot } from './boot';
+type OgKit = typeof import('../app/og_kit.ts');
 
 export function installDmMessage(B: Boot) {
   /* Names this module takes from the boot — the root's helpers and the other
@@ -20,6 +21,7 @@ export function installDmMessage(B: Boot) {
   let fmtDateTime: (epoch: any) => any;
   let reactPillInto: (host: unknown, target: unknown, id: unknown, cells: unknown[], mine: string, opts?: unknown) => any;
   let loadingLine: (text: string, cls?: string) => any;
+  let loadOgKit: () => Promise<OgKit>;
   let mcDmBlobGet: (key: string) => string | null;
   let mcDmBlobPut: (key: string, url: string, bytes: number) => void;
   let notifCacheSet: (n: any) => any;
@@ -318,6 +320,7 @@ export function installDmMessage(B: Boot) {
     if (m.fwd) node.appendChild(el('div', 'dm-fwd', '↪ ' + ((window.mcCore && window.mcCore.dmForwardedLabel) || 'Forwarded')));
     if (opts && opts.reply && opts.ctx) node.appendChild(dmQuoteNode(opts.reply, opts.ctx));
     node.appendChild(bodyEl);
+    if (!m.redacted) dmPaintOg(m, node);
     var meta = el('div', 'dm-meta');
     if (m.edited_at) meta.appendChild(el('span', 'dm-edited', 'edited'));
     var dt = el('span', 'comment-date', dmTimeLabel(m.created_at));
@@ -424,10 +427,52 @@ export function installDmMessage(B: Boot) {
       if (o && typeof o === 'object') {
         var out: any = { text: String(o.text == null ? '' : o.text), reply: dmReplyClean(o.reply) };
         if (o.fwd) out.fwd = true;   // the mark, only when it was set
+        if (o.og && typeof o.og === 'object' && !Array.isArray(o.og)) out.og = o.og;
         return out;
       }
     } catch (e) { /* not an envelope after all */ }
     return { text: str.slice(1), reply: null };
+  }
+
+  function dmAttachOgPlain(plain: string, og: unknown): string {
+    if (!og || typeof og !== 'object' || Array.isArray(og)) return plain;
+    var s = String(plain == null ? '' : plain);
+    var sent = dmReplySentinel();
+    if (s.charAt(0) === sent) {
+      try {
+        var o = JSON.parse(s.slice(1));
+        if (o && typeof o === 'object') { o.og = og; return sent + JSON.stringify(o); }
+      } catch (e) {}
+    }
+    return sent + JSON.stringify({ v: 1, text: s, og: og });
+  }
+
+  function dmPaintOg(m: { og?: unknown; _env?: { og?: unknown } | null }, node: HTMLElement & { __mcDmOgSeq?: number; mcDead?: boolean }) {
+    var existing = node.querySelector(':scope > .mc-og-slot');
+    var rawOg = m && m.og ? m.og : (m && m._env && m._env.og ? m._env.og : null);
+    if (!rawOg || typeof rawOg !== 'object') {
+      if (existing) existing.remove();
+      return;
+    }
+    var seq = (node.__mcDmOgSeq || 0) + 1;
+    node.__mcDmOgSeq = seq;
+    void loadOgKit().then(function (k) {
+      if (node.__mcDmOgSeq !== seq || node.mcDead) return;
+      var clean = k.ogCleanDmEnvelope(rawOg);
+      var old = node.querySelector(':scope > .mc-og-slot');
+      if (!clean) {
+        if (old) old.remove();
+        return;
+      }
+      var slot: Element = old || el('div', 'mc-og-slot');
+      if (!old) {
+        var meta = node.querySelector(':scope > .dm-meta');
+        if (meta) node.insertBefore(slot, meta);
+        else node.appendChild(slot);
+      }
+      slot.textContent = '';
+      slot.appendChild(k.ogRenderCard(clean));
+    }).catch(function () {});
   }
 
   /* What a reply to m quotes. The excerpt rule is the kernel's (whitespace
@@ -604,12 +649,12 @@ export function installDmMessage(B: Boot) {
       if (m.media_key) {
         var envInfo = m._env || null;
         if (!envInfo && (e === 1 || e === 3)) { try { envInfo = JSON.parse(dmPlain(m, ctx) || 'null'); } catch (x) { envInfo = null; } }
-        if (envInfo) { m._env = envInfo; m.reply = dmReplyClean(envInfo.reply); m.fwd = !!envInfo.fwd; node = dmMediaNode(m, ctx, envInfo); }
+        if (envInfo) { m._env = envInfo; m.reply = dmReplyClean(envInfo.reply); m.fwd = !!envInfo.fwd; m.og = (envInfo.og && typeof envInfo.og === 'object' && !Array.isArray(envInfo.og)) ? envInfo.og : null; node = dmMediaNode(m, ctx, envInfo); }
         else { m.body = '⚠️ could not open media'; node = dmMsgNode(m, ctx, null); }
       } else if (m.media_expired) {
         var cap = '';
         if (e === 1 || e === 3) {
-          try { var ev = JSON.parse(dmPlain(m, ctx) || 'null'); if (ev) { m._env = ev; m.reply = dmReplyClean(ev.reply); cap = ev.caption || ''; } } catch (x2) { cap = ''; }
+          try { var ev = JSON.parse(dmPlain(m, ctx) || 'null'); if (ev) { m._env = ev; m.reply = dmReplyClean(ev.reply); m.og = (ev.og && typeof ev.og === 'object' && !Array.isArray(ev.og)) ? ev.og : null; cap = ev.caption || ''; } } catch (x2) { cap = ''; }
         }
         node = dmMediaExpiredNode(m, ctx, cap);
       } else if (e === 2 && window.mcCore && window.mcCore.callLine && window.mcCore.callLine(String(m.body || ''))) {
@@ -628,7 +673,7 @@ export function installDmMessage(B: Boot) {
         return dmSysLineNode(m, ctx);
       } else {
         var sysLabel = null;
-        if (e === 1 || e === 3) { var pt = dmParseText(dmPlain(m, ctx) || '⚠️ could not decrypt'); m.body = pt.text; m.reply = pt.reply; m.fwd = !!pt.fwd; }
+        if (e === 1 || e === 3) { var pt = dmParseText(dmPlain(m, ctx) || '⚠️ could not decrypt'); m.body = pt.text; m.reply = pt.reply; m.fwd = !!pt.fwd; m.og = pt.og || null; }
         else if (e === 2) sysLabel = '⚙️ Automated notice';
         node = dmMsgNode(m, ctx, sysLabel);
       }
@@ -680,16 +725,18 @@ export function installDmMessage(B: Boot) {
      other side is told live). One routine for the composer's Editing strip
      (the road since 2026-09-12) and the in-bubble box it replaced. */
   function dmSaveEdit(m: any, node: any, ctx: any, nv: string) {
-    var sealed = dmReseal(dmWrapText(nv, m.reply), m);
+    var nextOg = (m && m.og && /https?:\/\//i.test(nv)) ? m.og : null;
+    var sealed = dmReseal(dmAttachOgPlain(dmWrapText(nv, m.reply), nextOg), m);
     if (!sealed) return Promise.resolve({ ok: false, error: 'Could not seal the edit.' });
     return fetch(API + '/dm/edit', { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(Object.assign({ key: state.key, id: m.id, body: sealed.body, enc: sealed.enc }, ctx.target())) })
       .then(function (r) { return r.json(); }).then(function (d) {
         if (blockedOut(d)) return { ok: false, error: '' };
         if (!d || !d.ok) return { ok: false, error: (d && d.error) || 'Could not save.' };
-        m.body = nv; m.edited_at = d.edited_at || Math.floor(Date.now() / 1000);
+        m.body = nv; m.og = nextOg; m.edited_at = d.edited_at || Math.floor(Date.now() / 1000);
         var bodyEl = node.querySelector(':scope > .comment-body');
         if (bodyEl) { bodyEl.textContent = ''; fillBody(bodyEl, nv); }
+        dmPaintOg(m, node);
         dmMarkEdited(node);
         return { ok: true, error: '' };
       });
@@ -755,7 +802,7 @@ export function installDmMessage(B: Boot) {
       body.className = 'comment-body';
       body.appendChild(el('span', 'dm-redacted', mine ? '<redacted> — you deleted this message' : '<redacted>'));
     }
-    ['.dm-quote', '.dm-react-pill', '.dm-more', '.dm-edit-box', '.dm-receipt', '.dm-savedmark', '.dm-sys-label', '.dm-fwd'].forEach(function (sel) {
+    ['.dm-quote', '.mc-og-slot', '.dm-react-pill', '.dm-more', '.dm-edit-box', '.dm-receipt', '.dm-savedmark', '.dm-sys-label', '.dm-fwd'].forEach(function (sel) {
       var n = node.querySelector(sel); if (n) n.remove();
     });
     closeActsFor(node);
@@ -825,6 +872,7 @@ export function installDmMessage(B: Boot) {
     fmtDateTime = B.fmtDateTime;
     reactPillInto = B.reactPillInto;
     loadingLine = B.loadingLine;
+    loadOgKit = B.loadOgKit;
     mcDmBlobGet = B.mcDmBlobGet;
     mcDmBlobPut = B.mcDmBlobPut;
     notifCacheSet = B.notifCacheSet;
@@ -843,5 +891,5 @@ export function installDmMessage(B: Boot) {
     dmUnreadCheck = B.dmUnreadCheck;
   }
   function run() { /* nothing of this module ran at the boot's top level */ }
-  return { bind, run, exports: { dmDayNode, dmExpiryNode, dmFlash, dmMakeRedacted, dmMarkEdited, dmMediaEncryptFile, dmParseText, dmQuoteText, dmReadByInfo, dmRenderMsg, dmReplyClean, dmReplyRef, dmSaveEdit, dmSeenPing, dmTtlChoices, dmTtlLabel, dmWrapText, fmtBytes, playSound, swipeDismissesKeyboard } };
+  return { bind, run, exports: { dmAttachOgPlain, dmDayNode, dmExpiryNode, dmFlash, dmMakeRedacted, dmMarkEdited, dmMediaEncryptFile, dmPaintOg, dmParseText, dmQuoteText, dmReadByInfo, dmRenderMsg, dmReplyClean, dmReplyRef, dmSaveEdit, dmSeenPing, dmTtlChoices, dmTtlLabel, dmWrapText, fmtBytes, playSound, swipeDismissesKeyboard } };
 }

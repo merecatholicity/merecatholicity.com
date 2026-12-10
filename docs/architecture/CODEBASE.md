@@ -122,7 +122,7 @@ duplicated, and the shape they moved toward.
 | `client/wall.ts` | 844 | Feed + walls. |
 | `client/boot.ts` | 6 | The `Boot` bag type the factories take. (All of `client/` bundles to `docs/comments.js`, 349 KB.) |
 | `comments-worker/src/index.ts` | 654 | The composition root: imports · `Env` · `handleConfig`/`handleLive` · the `ROUTES` table · `fetch`/`scheduled`. |
-| `comments-worker/src/routes/*.ts` | 5,427 | The handlers, one file per feature (2026-09-16): board 1,402 · dm 1,265 · merecat 730 · wall 540 · admin 483 · profile 430 · media 254 · calls 179 · notify 144 — each moved verbatim from `index.ts` behind the table. Since 2026-09-17 `seo.ts` too: the thread page, the site feed and the thread sitemap, the three roads outside the table (with `/@handle`) that answer a document instead of an envelope. |
+| `comments-worker/src/routes/*.ts` | 6,070 | The handlers, one file per feature (2026-09-16): board 1,402 · dm 1,265 · merecat 730 · og 649 · wall 540 · admin 483 · profile 430 · media 254 · calls 179 · notify 144 — each moved verbatim from `index.ts` behind the table. Since 2026-09-17 `seo.ts` too: the thread page, the site feed and the thread sitemap, the three roads outside the table (with `/@handle`) that answer a document instead of an envelope. |
 | `comments-worker/src/lib.ts` | 3,648 | The shared core: constants, crypto, auth/validation, the settings, DB/notification/broadcast helpers, the DM primitives, the media purges, the social gate and the Discord fan-out. A leaf — it references no handler. |
 | `app/appchrome.ts` | 1870 | Desktop+mobile chrome: sidebar, deskbar, home launcher element, settings, footer (Lit). |
 | `app/home.ts` | 157 | The Home launcher's one structure (`homeTree`) and its two renderers: `toHtml`, which `scripts/home_prerender.ts --write` puts into `docs/index.html` so the launcher paints with the stylesheet, and `toDom` for an element that arrives empty; `<mc-home>` adopts the painted nodes and only fills the Continue row (2026-10-08). |
@@ -158,7 +158,8 @@ duplicated, and the shape they moved toward.
 | `contact-worker/src/index.ts` | 138 | The contact form worker. |
 | `comments-worker/src/db.ts` | 83 | The repository layer: typed row mappers, `inList`, the `Query` builder. |
 | `docs/{deeplink,sw,away,contact,flash,index}.js` | 8–161 ea. | Small served-raw scripts. |
-| `purescript/src/Domain/*.purs` | 38 files | The kernel (see the map); plus the generated `Domain.Writings` (`scripts/writings.py`, git-ignored). |
+| `app/og_kit.ts` | 308 | Lazy OpenGraph link-preview membrane (`Domain.Og`), microtask batcher, `.mc-og` card builder, and E2E DM sender `<canvas>` thumbnail downscaler (`import()`ed only when a post carries `http(s)://`). |
+| `purescript/src/Domain/*.purs` | 39 files | The kernel (see the map); plus the generated `Domain.Writings` (`scripts/writings.py`, git-ignored). |
 
 Re-measured 2026-09-08 over 35 hand-written files, **29,968 lines**: the median is
 **286 lines**, and the distribution is still bimodal — a long tail of small,

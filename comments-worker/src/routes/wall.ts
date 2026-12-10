@@ -3,6 +3,7 @@
    index.ts keeps the ROUTES table and imports what it mounts. */
 import * as Wall from '../../../purescript/output/Domain.Wall/index.js';
 import { inList, withNames, postCountsFor } from '../db.ts';
+import { warmOgForBody } from './og.ts';
 import {
   ADMIN_CAT,
   CONTROL_RE,
@@ -325,6 +326,7 @@ async function handleWallPost(request: Request, env: Env, ctx: ExecutionContext)
     if (ctx) ctx.waitUntil(notifyDiscordFeed(env, {
       postId: ins.id, authorHash: me, body, hasMedia: !!media, createdAt: now,
     }).catch((e) => console.log(JSON.stringify({ event: 'discord_feed_failed', error: String(e) }))));
+    if (ctx) ctx.waitUntil(warmOgForBody(env, body, undefined, ctx));
   }
   return json({ ok: true, id: ins.id, status }, 200);
 }
@@ -379,6 +381,7 @@ async function handleWallComment(request: Request, env: Env, ctx: ExecutionConte
     /* opt-in: mirror feed-post comments to the Discord feed webhook too */
     if (ctx) ctx.waitUntil(notifyDiscordFeedComment(env, { postId, authorHash: me, body, createdAt: now })
       .catch((e) => console.log(JSON.stringify({ event: 'discord_feed_comment_failed', error: String(e) }))));
+    if (ctx) ctx.waitUntil(warmOgForBody(env, body, undefined, ctx));
   }
   return json({ ok: true, id: ins.id, status }, 200);
 }
@@ -386,7 +389,7 @@ async function handleWallComment(request: Request, env: Env, ctx: ExecutionConte
 /* Edit your own wall post or comment in place (the forum and even the E2E DMs
    already edit; delete-only walls were the inconsistency). Same re-screen as a
    fresh post, so an edit cannot smuggle past the safety check. */
-async function handleWallEdit(request: Request, env: Env) {
+async function handleWallEdit(request: Request, env: Env, ctx?: ExecutionContext) {
   const pre = await keyedGated(request, env, 'POST_LIMIT');
   if (pre instanceof Response) return pre;
   const { data, me } = pre;
@@ -411,6 +414,9 @@ async function handleWallEdit(request: Request, env: Env) {
   await env.DB.prepare(
     'UPDATE ' + table + ' SET body = ?1, status = ?2, edited_at = ?3 WHERE id = ?4'
   ).bind(body, status, editedAt, id).run();
+  if (status === 'live' && !(await isShadowBanned(env, me))) {
+    if (ctx) ctx.waitUntil(warmOgForBody(env, body, undefined, ctx));
+  }
   return json({ ok: true, status, edited_at: editedAt }, 200);
 }
 

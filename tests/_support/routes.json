@@ -407,7 +407,17 @@
  {
   "m": "POST",
   "p": "/api/comments/wall/edit",
-  "fn": "(request, env, ctx, url) => handleWallEdit(request, env)"
+  "fn": "(request, env, ctx, url) => handleWallEdit(request, env, ctx)"
+ },
+ {
+  "m": "POST",
+  "p": "/api/comments/og",
+  "fn": "(request, env, ctx, url) => handleOg(request, env, ctx)"
+ },
+ {
+  "m": "GET",
+  "p": "/api/comments/og/image",
+  "fn": "(request, env, ctx, url) => handleOgImage(request, env, url, ctx)"
  },
  {
   "m": "POST",

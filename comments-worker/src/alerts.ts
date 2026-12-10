@@ -25,7 +25,7 @@
    (POST /admin/alert-test). The callers are the cron chains (ops.ts), the
    usage monitor (usage.ts) and that test door. */
 import * as OpsK from '../../purescript/output/Domain.Ops/index.js';
-import { adminRoster, getAppSettings, isDiscordWebhook, sendDiscord, sendSystemDm, MERECAT_BOT } from './lib.ts';
+import { adminRoster, ensureOpsBotProfile, getAppSettings, isDiscordWebhook, sendDiscord, sendSystemDm, OPS_BOT } from './lib.ts';
 import type { Env } from './env.ts';
 
 export type Alert = { kind: string; subject: string; text: string; embed?: Record<string, unknown> };
@@ -112,8 +112,9 @@ export async function sendAlert(env: Env, alert: Alert): Promise<AlertResult> {
        send stands alone; `dm` counts the ones that landed. */
     fanningOut = true;
     try {
+      try { await ensureOpsBotProfile(env); } catch { /* best-effort */ }
       for (const hash of roster) {
-        try { if (await sendSystemDm(env, MERECAT_BOT.hash, hash, dmBody(alert))) out.dm++; }
+        try { if (await sendSystemDm(env, OPS_BOT.hash, hash, dmBody(alert))) out.dm++; }
         catch (e) { out.errors.push('dm ' + hash.slice(0, 8) + ': ' + String(e).slice(0, 160)); }
       }
     } finally { fanningOut = false; }

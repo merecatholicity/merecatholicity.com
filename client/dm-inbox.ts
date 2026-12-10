@@ -191,6 +191,8 @@ export function installDmInbox(B: Boot) {
   /* ---- Direct messages ---- */
 
   function dmLabel(hash: any, nick: any) {
+    var botNick = (window.mcCore && window.mcCore.opsBotNick) || 'System notices';
+    if (nick === botNick) return String(nick);
     var assigned = displayName(hash);
     return nick ? nick + ' (' + assigned + ')' : assigned;
   }

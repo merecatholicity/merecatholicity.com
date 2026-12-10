@@ -428,9 +428,10 @@ export function installProfile(B: Boot) {
     /* A faith declaration is required to join.
        It is kept in the browser and shown on your posts and profile. */
     var PLIM = profileLimits();
-    box.appendChild(el('label', 'profile-label', 'Nickname (optional — shown first; your assigned hash name stays secondary)'));
+    box.appendChild(el('label', 'profile-label', 'Nickname'));
     var nickIn = el('input', 'key-input');
     nickIn.type = 'text';
+    nickIn.required = true;
     nickIn.maxLength = PLIM.nick;
     nickIn.placeholder = 'Choose a nickname';
     try { nickIn.value = sessionStorage.getItem('mc-onboard-nick') || ''; } catch (e) {}
@@ -465,16 +466,25 @@ export function installProfile(B: Boot) {
     var create = el('button', 'btn btn-send key-copy', 'Create');
     create.type = 'button';
     create.disabled = true;
+    function checkAgreeNick() {
+      var err = window.mcCore ? window.mcCore.reservedNickError(nickIn.value) : (/merecat/i.test(nickIn.value.replace(/\s+/g, '')) ? 'That name belongs to the librarian. Pick another.' : '');
+      nickNote.textContent = err;
+      return err;
+    }
     function refresh() {
-      var badNick = /merecat/i.test(nickIn.value.replace(/\s+/g, ''));
-      nickNote.textContent = badNick ? 'That name belongs to the librarian.' : '';
-      create.disabled = !(check.checked && ageCheck.checked && chosenFaith && !badNick);
+      var nickErr = checkAgreeNick();
+      create.disabled = !(check.checked && ageCheck.checked && chosenFaith && !!nickIn.value.trim() && !nickErr);
     }
     nickIn.addEventListener('input', refresh);
     check.addEventListener('change', refresh);
     ageCheck.addEventListener('change', refresh);
     create.addEventListener('click', function () {
-      if (!check.checked || !ageCheck.checked || !chosenFaith || /merecat/i.test(nickIn.value.replace(/\s+/g, ''))) return;
+      var nickErr = checkAgreeNick();
+      if (!check.checked || !ageCheck.checked || !chosenFaith || !nickIn.value.trim() || nickErr) {
+        refresh();
+        if (!nickIn.value.trim() || nickErr) nickIn.focus();
+        return;
+      }
       try { sessionStorage.removeItem('mc-onboard-nick'); } catch (e) {}
       mintIdentity(chosenFaith, chosenDetail, nickIn.value).then(function (res) {
         renderIdentity();
@@ -879,6 +889,14 @@ export function installProfile(B: Boot) {
     nickIn.placeholder = p.assigned;
     nickIn.value = p.nick || '';
     card.appendChild(nickIn);
+    var nickHint = el('p', 'form-status');
+    card.appendChild(nickHint);
+    function checkEditNick() {
+      var err = window.mcCore ? window.mcCore.reservedNickError(nickIn.value) : '';
+      nickHint.textContent = err;
+      return err;
+    }
+    nickIn.addEventListener('input', checkEditNick);
     card.appendChild(el('label', 'profile-label', 'Bio (up to ' + PLIM.bio + ' characters)'));
     var bioIn = el('textarea', 'comment-text');
     bioIn.maxLength = PLIM.bio;
@@ -1088,6 +1106,8 @@ export function installProfile(B: Boot) {
     card.appendChild(note);
     card.appendChild(identityAction('Cancel', function () { if (done) done(p); }));
     save.addEventListener('click', function () {
+      var nickErr = checkEditNick();
+      if (nickErr) { note.textContent = nickErr; nickIn.focus(); return; }
       save.disabled = true;
       note.textContent = 'Verifying...';
       getToken().then(function (token) {

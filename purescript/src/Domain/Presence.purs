@@ -17,9 +17,7 @@ modes = [ "auto", "off" ]
 -- | string "off" is appear-offline; everything else (including "" / unknown) is
 -- | the default "auto".
 normalizeMode :: String -> String
-normalizeMode m
-  | m == "off" = "off"
-  | otherwise = "auto"
+normalizeMode m = if m == "off" then "off" else "auto"
 
 -- | The visibility rule the DO applies: a member shows as online iff they hold a
 -- | live socket AND their mode is not "off". Appear-offline wins even with an

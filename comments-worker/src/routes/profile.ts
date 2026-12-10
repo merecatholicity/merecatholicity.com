@@ -2,6 +2,7 @@
    Every handler here moved verbatim from index.ts (2026-09-16, the route split);
    index.ts keeps the ROUTES table and imports what it mounts. */
 import * as Handle from '../../../purescript/output/Domain.Handle/index.js';
+import * as Profile from '../../../purescript/output/Domain.Profile/index.js';
 import { rankFor, postCountsFor } from '../db.ts';
 import {
   AVATAR_MAX,
@@ -11,6 +12,7 @@ import {
   MAX_NICK,
   MAX_SIG,
   MERECAT_BOT,
+  OPS_BOT,
   MetaAttr,
   TitleText,
   blockedJson,
@@ -147,9 +149,10 @@ async function handleProfileSave(request: Request, env: Env) {
   if (nick.error || bio.error || signature.error) {
     return json({ ok: false, error: 'That profile is too long or has stray characters.' }, 400);
   }
-  /* The librarian's name is reserved, so the @-mention can never be confused. */
-  if (/merecat/i.test(String(nick.value || '').replace(/\s+/g, ''))) {
-    return json({ ok: false, error: 'That name belongs to the librarian. Pick another.' }, 400);
+  /* Reserved bot names cannot be claimed by members. */
+  const nickErr = Profile.reservedNickError(String(nick.value || ''));
+  if (nickErr) {
+    return json({ ok: false, error: nickErr }, 400);
   }
   const authorHash = await sha256hex(key);
   const gate = await blockedReason(env, authorHash, ip);
@@ -311,8 +314,9 @@ async function handlePrefs(request: Request, env: Env) {
       { const floor = await keyFloor(env, 'POST_LIMIT', key); if (floor) return floor; }
       const nick = cleanField(set.nick, MAX_NICK);
       if (nick.error) return json({ ok: false, error: 'That profile is too long or has stray characters.' }, 400);
-      if (/merecat/i.test(String(nick.value || '').replace(/\s+/g, ''))) {
-        return json({ ok: false, error: 'That name belongs to the librarian. Pick another.' }, 400);
+      const nickErr = Profile.reservedNickError(String(nick.value || ''));
+      if (nickErr) {
+        return json({ ok: false, error: nickErr }, 400);
       }
       if (nick.value) {
         const cur = await env.DB.prepare('SELECT nick FROM profiles WHERE hash = ?1').bind(me).first<{ nick: string | null }>();
@@ -366,14 +370,16 @@ async function handleProfileAdminEdit(request: Request, env: Env) {
   if (!key || !/^[0-9a-f]{64}$/.test(target)) return json({ ok: false, error: 'Bad request.' }, 400);
   if (!(await isAdminHash(env, await sha256hex(key)))) return json({ ok: false, error: 'No.' }, 403);
   if (target === MERECAT_BOT.hash) return json({ ok: false, error: 'The librarian keeps its own desk.' }, 400);
+  if (target === OPS_BOT.hash) return json({ ok: false, error: 'System notices keeps its own desk.' }, 400);
   const nick = cleanField(data.nick, MAX_NICK);
   const bio = cleanField(data.bio, MAX_BIO);
   const signature = cleanField(data.signature, MAX_SIG);
   if (nick.error || bio.error || signature.error) {
     return json({ ok: false, error: 'That profile is too long or has stray characters.' }, 400);
   }
-  if (/merecat/i.test(String(nick.value || '').replace(/\s+/g, ''))) {
-    return json({ ok: false, error: 'That name belongs to the librarian. Pick another.' }, 400);
+  const nickErr = Profile.reservedNickError(String(nick.value || ''));
+  if (nickErr) {
+    return json({ ok: false, error: nickErr }, 400);
   }
   const handleProvided = Object.prototype.hasOwnProperty.call(data, 'handle');
   let handleVal: string | null = null;

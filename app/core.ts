@@ -77,6 +77,8 @@ export const verseParts = (bookKey: string, ch: number | string, v1: number | st
    worker's MAX_* read the same source in Phase 6. Retires the drift where the
    admin editor capped bio at 1000 while the worker rejects over 500. */
 export const profileLimits: { nick: number; bio: number; sig: number } = Profile.limits;
+export const reservedNickError = (raw: string): string => Profile.reservedNickError(String(raw == null ? '' : raw));
+export const opsBotNick: string = Ops.botNick;
 
 /* handleValidate(raw) -> { ok, handle, error }: the custom @handle format rules
    (Domain.Handle), single-sourced with the worker. `ok` true carries the

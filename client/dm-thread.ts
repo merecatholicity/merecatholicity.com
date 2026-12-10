@@ -2,6 +2,8 @@
    Split out of client/dm.ts on 2026-09-16 (the six DM factories); every declaration
    moved verbatim. Names from the boot and the other modules are bound in bind(). */
 import type { Boot } from './boot';
+type OgKit = typeof import('../app/og_kit.ts');
+type DmOgEnvelope = import('../app/og_kit.ts').DmOgEnvelope;
 
 export function installDmThread(B: Boot) {
   /* Names this module takes from the boot — the root's helpers and the other
@@ -75,6 +77,9 @@ export function installDmThread(B: Boot) {
   let fmtBytes: (n: unknown) => any;
   let fmtTimeCompact: (epoch: unknown) => string;
   let liveDmBadge: () => any;
+  let loadOgKit: () => Promise<OgKit>;
+  let dmAttachOgPlain: (plain: string, og: unknown) => string;
+  let dmPaintOg: (m: { og?: unknown; _env?: { og?: unknown } | null }, node: HTMLElement) => void;
   let myDmKeypair: () => any;
   let swipeDismissesKeyboard: (ta: unknown, composer: unknown) => any;
 
@@ -210,6 +215,7 @@ export function installDmThread(B: Boot) {
         members.forEach(function (mm: any) { if (mm && mm.hash) byHash[mm.hash] = mm; });
         if (kind === 0 && !other) members.forEach(function (mm: any) { if (!isMe(mm) && !mm.left_at) other = mm.hash; });
         var otherRow = other ? (byHash[other] || d.other || null) : null;
+        var isOpsNotice = kind === 0 && !!(otherRow && otherRow.nick === (window.mcCore ? window.mcCore.opsBotNick : 'System notices'));
         /* The correspondent's public key drives both decrypt and encrypt of a
            pair's E1 words (the shared secret is the same in both directions). */
         var otherPub = (otherRow && otherRow.pubkey) || null;
@@ -276,6 +282,7 @@ export function installDmThread(B: Boot) {
           sub.textContent = '';
           if (typingOn) { sub.appendChild(el('span', 'dm-sub-typing', typistLine())); return; }
           if (kind === 1) { sub.appendChild(document.createTextNode(members.filter(function (mm: any) { return !mm.left_at; }).length + ' members · 🔒')); return; }
+          if (isOpsNotice) { sub.appendChild(document.createTextNode('Automated system notices')); return; }
           if (presOn === true) { sub.appendChild(el('span', 'dm-dot dm-dot-on')); sub.appendChild(document.createTextNode('Online')); return; }
           if (presOn === false) {
             sub.appendChild(el('span', 'dm-dot dm-dot-off'));
@@ -677,6 +684,7 @@ export function installDmThread(B: Boot) {
           if (!(window.mcLive && window.mcLive.board)) return;
           var subs: string[] = threadId ? ['dmview:t' + threadId] : [];
           if (kind === 0 && other) { subs.push('presence:' + other); if (!threadId) subs.push('dmview:' + other); }
+          if (isOpsNotice) subs = subs.filter(function (s: string) { return s.indexOf('presence:') !== 0; });
           window.mcLive.board.sub(subs);
         }
         function setTypist(h: any, on: boolean) {
@@ -789,7 +797,8 @@ export function installDmThread(B: Boot) {
             var text = Number(msg.enc || 0) ? (dmPlain(msg, ctx) || '⚠️ could not decrypt') : (msg.body || '');
             var pt = dmParseText(text);
             if (body) { body.textContent = ''; fillBody(body, pt.text); }
-            if (mm) { mm.body = pt.text; mm.edited_at = msg.edited_at || Math.floor(Date.now() / 1000); }
+            if (mm) { mm.body = pt.text; mm.og = pt.og || null; mm.edited_at = msg.edited_at || Math.floor(Date.now() / 1000); }
+            dmPaintOg(mm || { og: pt.og || null }, bubble);
             dmMarkEdited(bubble);
           },
           /* The other party deleted a message they sent me: show "<redacted>". */
@@ -844,6 +853,21 @@ export function installDmThread(B: Boot) {
         editX.type = 'button'; editX.title = 'Cancel edit'; editX.setAttribute('aria-label', 'Cancel edit');
         editBar.appendChild(editBody); editBar.appendChild(editX);
         form.appendChild(editBar);
+        var currentOg: DmOgEnvelope | null = null;
+        var currentOgUrl = '';
+        var dismissedOgUrl = '';
+        var ogDebounceT: ReturnType<typeof setTimeout> | null = null;
+        var ogLookupSeq = 0;
+        var ogInflightUrl = '';
+        var ogInflightP: Promise<DmOgEnvelope | null> | null = null;
+        var ogBar = el('div', 'dm-reply-bar dm-og-bar');
+        ogBar.hidden = true;
+        var ogBody = el('div', 'dm-reply-body');
+        var ogX = el('button', 'dm-reply-x', '✕');
+        ogX.type = 'button'; ogX.title = 'Remove link preview'; ogX.setAttribute('aria-label', 'Remove link preview');
+        ogBar.appendChild(ogBody); ogBar.appendChild(ogX);
+        form.appendChild(ogBar);
+        bootSig.addEventListener('abort', function () { if (ogDebounceT) { clearTimeout(ogDebounceT); ogDebounceT = null; } }, { once: true });
         var mediaChip = el('span', 'dm-attach-chip');
         mediaChip.hidden = true;
         form.appendChild(mediaChip);
@@ -965,6 +989,85 @@ export function installDmThread(B: Boot) {
           send.appendChild(mcIcon(editing ? 'check' : 'send'));
           send.title = editing ? 'Save' : 'Send'; send.setAttribute('aria-label', send.title);
         }
+        function paintOgBar(env: DmOgEnvelope | null, url: string) {
+          currentOg = env;
+          currentOgUrl = env ? url : '';
+          ogBody.textContent = '';
+          if (!env) { ogBar.hidden = true; return; }
+          ogBody.appendChild(el('span', 'dm-quote-who', env.domain || 'Link preview'));
+          ogBody.appendChild(el('span', 'dm-quote-text', env.title || env.url));
+          ogBar.hidden = false;
+        }
+        function runOgLookup(rawVal: string): Promise<DmOgEnvelope | null> {
+          if (editing || !otherPub || isOpsNotice) return Promise.resolve(null);
+          if (!/https?:\/\//i.test(rawVal)) {
+            paintOgBar(null, '');
+            return Promise.resolve(null);
+          }
+          var seq = ++ogLookupSeq;
+          return loadOgKit().then(function (k) {
+            if (seq !== ogLookupSeq) return null;
+            var u = k.ogExtractFirstUrl(rawVal);
+            if (!u || u === dismissedOgUrl) {
+              paintOgBar(null, '');
+              return null;
+            }
+            if (currentOg && currentOgUrl === u) return currentOg;
+            ogInflightUrl = u;
+            var p = k.ogFetchDmPreview(API, state.key, u).then(function (env) {
+              if (ogInflightUrl === u) { ogInflightUrl = ''; ogInflightP = null; }
+              if (seq !== ogLookupSeq || dismissedOgUrl === u) return null;
+              if (k.ogExtractFirstUrl(ta.value) !== u) return null;
+              paintOgBar(env, u);
+              return env;
+            }).catch(function () {
+              if (ogInflightUrl === u) { ogInflightUrl = ''; ogInflightP = null; }
+              return null;
+            });
+            ogInflightP = p;
+            return p;
+          }).catch(function () { return null; });
+        }
+        function scheduleOgLookup() {
+          if (ogDebounceT) { clearTimeout(ogDebounceT); ogDebounceT = null; }
+          if (editing || !otherPub || isOpsNotice) {
+            ogLookupSeq += 1;
+            paintOgBar(null, '');
+            return;
+          }
+          if (!ta.value.trim()) {
+            dismissedOgUrl = '';
+            ogLookupSeq += 1;
+            paintOgBar(null, '');
+            return;
+          }
+          if (!/https?:\/\//i.test(ta.value)) {
+            ogLookupSeq += 1;
+            paintOgBar(null, '');
+            return;
+          }
+          ogDebounceT = setTimeout(function () {
+            ogDebounceT = null;
+            void runOgLookup(ta.value);
+          }, 320);
+        }
+        function resolveOgForSend(bodyText: string): Promise<DmOgEnvelope | null> {
+          if (!/https?:\/\//i.test(bodyText) || !otherPub || isOpsNotice) return Promise.resolve(null);
+          return loadOgKit().then(function (k) {
+            var u = k.ogExtractFirstUrl(bodyText);
+            if (!u || u === dismissedOgUrl) return null;
+            if (currentOg && currentOgUrl === u) return currentOg;
+            var fetchP = (ogInflightP && ogInflightUrl === u) ? ogInflightP : k.ogFetchDmPreview(API, state.key, u);
+            var timeoutP = new Promise<DmOgEnvelope | null>(function (resolve) { setTimeout(function () { resolve(null); }, 900); });
+            return Promise.race([fetchP, timeoutP]);
+          }).catch(function () { return null; });
+        }
+        ogX.addEventListener('click', function () {
+          dismissedOgUrl = currentOgUrl || dismissedOgUrl;
+          ogLookupSeq += 1;
+          paintOgBar(null, '');
+          ta.focus();
+        });
         function setEdit(m: any, node: any) {
           if (editing && editing.node === node) { ta.focus(); return; }
           if (!editing) editing = { m: m, node: node, prev: ta.value };
@@ -974,6 +1077,7 @@ export function installDmThread(B: Boot) {
           editBody.appendChild(el('span', 'dm-quote-who', '✎ Editing message'));
           editBody.appendChild(el('span', 'dm-quote-text', dmQuoteText({ kind: 'text', text: String(m.body || '') })));
           editBar.hidden = false;
+          paintOgBar(null, '');
           ta.value = String(m.body || '');
           try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) { /* fine */ }
           grow(); refresh(); paintSend();
@@ -986,6 +1090,7 @@ export function installDmThread(B: Boot) {
           editBar.hidden = true;
           ta.value = restore ? prev : '';
           grow(); refresh(); paintSend();
+          if (restore) scheduleOgLookup();
         }
         editX.addEventListener('click', function () { clearEdit(true); ta.focus(); });
         ta.addEventListener('keydown', function (e: any) { if (e.key === 'Escape' && editing) { e.preventDefault(); clearEdit(true); } });
@@ -1017,7 +1122,7 @@ export function installDmThread(B: Boot) {
            a "stop" 4s after the last keystroke. WebSocket only — no HTTP. */
         var typingLastSent = 0, typingStopT = 0;
         ta.addEventListener('input', function () {
-          grow(); refresh();
+          grow(); refresh(); scheduleOgLookup();
           if (!(window.mcLive && window.mcLive.member)) return;
           var now = Date.now();
           if (now - typingLastSent > 3000) { window.mcLive!.member.typing!(recipients(), 'start', threadId); typingLastSent = now; }
@@ -1074,7 +1179,7 @@ export function installDmThread(B: Boot) {
            the DM section's own kinds, the mic behind its voice flag. */
         mediaCfg().then(function (cfg: any) {
           var sec = cfg.sections.dm;
-          if (cfg.enabled && sec.kinds.length) {
+          if (cfg.enabled && sec.kinds.length && !isOpsNotice) {
             fileInput.accept = window.mcCore ? (window.mcCore as any).mediaAcceptFor(sec.kinds) : 'image/*,video/*,audio/*';
             if (sec.voice && sec.kinds.indexOf('audio') !== -1) {
               mic = voiceControl(form, cfg, sec, status, takeDmFile);
@@ -1090,6 +1195,7 @@ export function installDmThread(B: Boot) {
              the platform switch + WebRTC support; the bot has no ears. */
           if (kind === 0 && other && other !== MERECAT_BOT_HASH && (window as any).RTCPeerConnection
             && (navigator as any).mediaDevices && (navigator as any).mediaDevices.getUserMedia) {
+            if (isOpsNotice) return;
             callsCfg().then(function (cc: any) {
               if (!cc.enabled) return;
               var cb = iconBtn('phone', 'Voice call (end-to-end encrypted)', 'dm-head-btn dm-head-call');
@@ -1107,8 +1213,14 @@ export function installDmThread(B: Boot) {
           send.disabled = true;
           ta.disabled = true;
           plus.disabled = true;
-          ta.placeholder = 'Waiting for this member to sign in once to set up encryption.';
-          status.textContent = 'You can message them privately once they have signed in to set up their encryption key.';
+          if (isOpsNotice) {
+            plus.hidden = true;
+            ta.placeholder = 'Automated system notices (read-only)';
+            status.textContent = '';
+          } else {
+            ta.placeholder = 'Waiting for this member to sign in once to set up encryption.';
+            status.textContent = 'You can message them privately once they have signed in to set up their encryption key.';
+          }
         }
         /* Seal a word for the members as they are now and post it; a stale
            roster (someone came or went as this was sealed) is answered by the
@@ -1156,7 +1268,11 @@ export function installDmThread(B: Boot) {
           status.textContent = 'Verifying...';
           var sending = pendingFile;   // captured: the echo path needs the local file
           var replyAt = replyTo;       // captured: the quote this send answers
-          getToken().then(function (token) {
+          if (ogDebounceT) { clearTimeout(ogDebounceT); ogDebounceT = null; }
+          var ogSent: DmOgEnvelope | null = null;
+          Promise.all([getToken(), resolveOgForSend(body)]).then(function (res) {
+            var token = res[0];
+            var ogAt = res[1];
             if (sending) {
               /* Media: encrypt the file in the browser, upload only ciphertext,
                  then send a normal E2E message whose body carries the AES key. */
@@ -1171,12 +1287,27 @@ export function installDmThread(B: Boot) {
                   status.textContent = 'Sending...';
                   if (body.trim()) mm.env.caption = body;
                   if (replyAt) mm.env.reply = replyAt;
+                  if (ogAt) {
+                    var ogMed = Object.assign({}, ogAt);
+                    delete ogMed.thumb;
+                    mm.env.og = ogMed;
+                  }
                   return post(JSON.stringify(mm.env), u.media_key, token).then(function (d2) { d2._env = mm.env; d2._media_key = u.media_key; return d2; });
                 });
               });
             }
             status.textContent = 'Sending...';
-            return post(dmWrapText(body, replyAt), null, token);
+            ogSent = ogAt ? Object.assign({}, ogAt) : null;
+            var plain = dmAttachOgPlain(dmWrapText(body, replyAt), ogSent);
+            if (plain.length > 16500 && ogSent && ogSent.thumb) {
+              delete ogSent.thumb;
+              plain = dmAttachOgPlain(dmWrapText(body, replyAt), ogSent);
+            }
+            if (plain.length > 16500) {
+              ogSent = null;
+              plain = dmWrapText(body, replyAt);
+            }
+            return post(plain, null, token);
           }).then(function (d2) {
             if (blockedOut(d2)) return;
             if (!d2.ok) throw new Error(d2.error || 'The message could not be sent.');
@@ -1189,6 +1320,9 @@ export function installDmThread(B: Boot) {
             if (sending && d2._media_key) { try { mcDmBlobPut(d2._media_key, URL.createObjectURL(sending), sending.size || 0); } catch (e) {} }
             clearAttach();
             setReply(null);
+            dismissedOgUrl = '';
+            ogLookupSeq += 1;
+            paintOgBar(null, '');
             grow(); refresh();
             /* Newest message lands at the bottom of the last page. Show it
                inline when that page is on screen; else jump to it. */
@@ -1198,12 +1332,12 @@ export function installDmThread(B: Boot) {
               if (sending && d2._media_key) {
                 /* The media echo arrives with its envelope in hand (no decrypt). */
                 var mecho = { id: d2.id, sender_hash: state.myHash, media_key: d2._media_key, created_at: d2.created_at, saved: 0, enc: 1,
-                  _env: d2._env, _k: d2._k, reply: dmReplyClean(replyAt), reactions: [] };
+                  _env: d2._env, _k: d2._k, og: d2._env && d2._env.og ? d2._env.og : null, reply: dmReplyClean(replyAt), reactions: [] };
                 placeMsg(mecho);
               } else {
                 /* The text echo is already plaintext (enc 0) and carries its quote — and its K, so an edit re-seals under it. */
                 var echo = { id: d2.id, sender_hash: state.myHash, body: body, created_at: d2.created_at, saved: 0, enc: 0,
-                  _k: d2._k, reply: dmReplyClean(replyAt), reactions: [] };
+                  _k: d2._k, og: ogSent, reply: dmReplyClean(replyAt), reactions: [] };
                 placeMsg(echo);
               }
               status.textContent = '';
@@ -1340,6 +1474,9 @@ export function installDmThread(B: Boot) {
     fmtBytes = B.fmtBytes;
     fmtTimeCompact = B.fmtTimeCompact;
     liveDmBadge = B.liveDmBadge;
+    loadOgKit = B.loadOgKit;
+    dmAttachOgPlain = B.dmAttachOgPlain;
+    dmPaintOg = B.dmPaintOg;
     myDmKeypair = B.myDmKeypair;
     swipeDismissesKeyboard = B.swipeDismissesKeyboard;
   }

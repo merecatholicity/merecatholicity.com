@@ -61,9 +61,9 @@ maxTravel = 120.0
 -- | half the screen before the gesture arms; correct-looking arithmetic, wrong
 -- | in the hand.
 travel :: Number -> Number
-travel dy
-  | dy <= 0.0 = 0.0
-  | otherwise = maxTravel * (1.0 - (1.0 / (1.0 + dy / (maxTravel * 0.75))))
+travel dy =
+  if dy <= 0.0 then 0.0
+  else maxTravel * (1.0 - (1.0 / (1.0 + dy / (maxTravel * 0.75))))
 
 -- | The dead zone before the gesture engages at all. This is not cosmetic: the
 -- | handler calls preventDefault once it engages, and preventDefault during
@@ -75,10 +75,10 @@ deadZone :: Number
 deadZone = 26.0
 
 stage :: Number -> Stage
-stage t
-  | t < deadZone = Idle
-  | t < threshold = Pulling
-  | otherwise = Ready
+stage t =
+  if t < deadZone then Idle
+  else if t < threshold then Pulling
+  else Ready
 
 stageTag :: Stage -> String
 stageTag Idle = "idle"

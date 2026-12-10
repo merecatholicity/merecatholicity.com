@@ -328,6 +328,13 @@
   "lists": [],
   "text": []
  },
+ "GET /api/comments/og/image": {
+  "json": [],
+  "lists": [],
+  "text": [
+   "image/png"
+  ]
+ },
  "GET /api/comments/profile": {
   "json": [
    "ok:boolean",
@@ -1395,6 +1402,23 @@
    "unread:number"
   ],
   "lists": [],
+  "text": []
+ },
+ "POST /api/comments/og": {
+  "json": [
+   "cards:array",
+   "cards[].description:string",
+   "cards[].domain:string",
+   "cards[].image:string",
+   "cards[].site_name:string",
+   "cards[].title:string",
+   "cards[].url:string",
+   "cards[]:object",
+   "ok:boolean"
+  ],
+  "lists": [
+   "cards"
+  ],
   "text": []
  },
  "POST /api/comments/ops/report": {

@@ -1443,11 +1443,12 @@ function mcOnboard(onDone?: any, opts?: any) {
 
   wrap.appendChild(mk('p', 'mc-onboard-intro', 'Join with no email or password — pick where you stand:'));
 
-  const nickLab = mk('label', 'profile-label', 'Nickname (optional)');
+  const nickLab = mk('label', 'profile-label', 'Nickname');
   const nickIn = mk('input', 'key-input');
   nickIn.type = 'text';
+  nickIn.required = true;
   nickIn.maxLength = window.mcCore ? window.mcCore.profileLimits.nick : 40;
-  nickIn.placeholder = 'Shown first; assigned hash name stays secondary';
+  nickIn.placeholder = 'Choose a nickname';
   try { nickIn.value = sessionStorage.getItem('mc-onboard-nick') || ''; } catch (e) {}
   wrap.appendChild(nickLab);
   wrap.appendChild(nickIn);
@@ -1511,12 +1512,10 @@ function mcOnboard(onDone?: any, opts?: any) {
   pasteWrap.appendChild(pasteIn); pasteWrap.appendChild(pasteBtn);
   wrap.appendChild(pasteWrap);
 
-  const librarianErr = 'That name belongs to the librarian — pick another.';
   function refresh() {
-    const badNick = /merecat/i.test(nickIn.value.replace(/\s+/g, ''));
-    if (badNick) note.textContent = librarianErr;
-    else if (note.textContent === librarianErr) note.textContent = '';
-    createBtn.disabled = !(chosenFaith && agree.checked && age.checked && !badNick);
+    const nickErr = window.mcCore ? window.mcCore.reservedNickError(nickIn.value) : '';
+    note.textContent = nickErr;
+    createBtn.disabled = !(nickIn.value.trim() && chosenFaith && agree.checked && age.checked && !nickErr);
   }
   nickIn.addEventListener('input', refresh);
   haveKey.addEventListener('click', function () { pasteWrap.hidden = !pasteWrap.hidden; if (!pasteWrap.hidden) pasteIn.focus(); });
@@ -1557,6 +1556,7 @@ function mcOnboard(onDone?: any, opts?: any) {
   }
 
   createBtn.addEventListener('click', function () {
+    if (createBtn.disabled) return;
     const kit = window.mcKit;
     if (!kit || !kit.mintIdentity) {
       try {

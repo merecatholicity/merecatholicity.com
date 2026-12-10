@@ -120,6 +120,8 @@ export const PRIVATE: Record<string, PrivateValue> = {
 };
 /* the public wall attachment, and the one hung on a back-room post */
 export const WALL_MEDIA: { open: string; back: string } = { open: 'wall/i/' + 'a1'.repeat(32), back: 'wall/i/' + 'b2'.repeat(32) };
+const OG_SWEEP_URL = 'https://example.org/sweep-article';
+const OG_SWEEP_HASH = createHash('sha256').update(OG_SWEEP_URL).digest('hex');
 const discordHook = (tag: string): string => 'https://discord.com/api/webhooks/1234567890/' + tag;
 
 /* ---- the ledger ----------------------------------------------------------- */
@@ -197,6 +199,10 @@ export function seed(who: Who): { db: DatabaseSync; lib: DatabaseSync; ids: Ids 
     .run(WALL_MEDIA.open, now - 8, wallPost, WALL_MEDIA.back, now - 8, back);
   db.prepare("INSERT INTO notifications (recipient_hash, kind, topic_id, comment_id, actor_hash, created_at) VALUES (?, 'reply', ?, ?, ?, ?)")
     .run(who.member.hash, topic, reply, who.outsider.hash, now - 7);
+  db.prepare(
+    "INSERT INTO og_cache (url_hash, url, ok, title, description, site_name, domain, image_url, image_ok, fetched_at) " +
+    "VALUES (?, ?, 1, 'Sweep Article', 'A cached article summary.', 'Example', 'example.org', 'https://example.org/sweep-card.png', 1, ?)"
+  ).run(OG_SWEEP_HASH, OG_SWEEP_URL, now);
 
   /* a conversation between the admin and the member, one message with an attachment */
   const call_ = 'c0ffee00c0ffee00c0ffee00c0ffee00';
@@ -241,6 +247,8 @@ export async function stock(env: TestEnv, who: Who): Promise<void> {
 
 /* a 1x1 PNG, for the four upload roads (multipart: the key and the file) */
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
+/* a minimal 32x32 PNG, for the OG image proxy sweep (>= Domain.Og.minImgDim) */
+const OG_PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAAAAABWESUoAAAAEklEQVR4nGNgGAWjYBSMAuwAAAQgAAGGsz1EAAAAAElFTkSuQmCC', 'base64');
 /* the start of a 128x128 JPEG: enough for the avatar road's sniff (a square
    JPEG between its bounds); its image screen fails open without Workers AI */
 const JPEG = Buffer.from([0xFF, 0xD8, 0xFF, 0xC0, 0x00, 0x11, 0x08, 0x00, 0x80, 0x00, 0x80, 0x03,
@@ -297,6 +305,7 @@ export const ROUTE_HINTS: Record<string, Hint> = {
   'POST /api/comments/wall/post': () => ({ body: 'a sweep wall post' }),
   'POST /api/comments/wall/comment': (ids) => ({ post: ids.wallPost, body: 'a sweep wall comment' }),
   'POST /api/comments/wall/edit': (ids) => ({ id: ids.wallPost, comment: undefined, body: 'an edited wall post' }),
+  'POST /api/comments/og': () => ({ urls: [OG_SWEEP_URL] }),
   'POST /api/comments/react': (ids) => ({ target: 'wall', id: ids.wallPost, emoji: '❤️' }),
   'POST /api/comments/reacts': (ids) => ({ target: 'wall', ids: [ids.wallPost] }),
   'POST /api/comments/react/who': (ids) => ({ target: 'wall', id: ids.wallPost }),
@@ -327,7 +336,7 @@ function query(ids: Ids, who: Who): string {
   const q = new URLSearchParams({
     id: String(ids.topic), topic: String(ids.topic), page: '/credo.html', cat: 'pub', p: '1', q: 'body',
     hash: wire(who.member), author: wire(who.member), handle: ids.handle, u: wire(who.member), post: String(ids.wallPost),
-    key: WALL_MEDIA.open,
+    key: WALL_MEDIA.open, h: OG_SWEEP_HASH,
   });
   return '?' + q.toString();
 }
@@ -372,6 +381,7 @@ export function responder(url: string, init?: RequestInit): Response;
 export function responder(url: string): Response {
   if (/\/profile\.html$/.test(url)) return new Response(PROFILE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
   if (/\/community\.html$/.test(url)) return new Response(COMMUNITY_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+  if (url === 'https://example.org/sweep-card.png') return new Response(OG_PNG, { status: 200, headers: { 'Content-Type': 'image/png' } });
   if (url.startsWith('https://discord.com/api/webhooks/')) return new Response(null, { status: 204 });
   if (url.startsWith('https://challenges.cloudflare.com/')) return Response.json({ success: false, 'error-codes': ['invalid-input-response'] });
   throw new Error('the network was reached from the sweep: ' + url);

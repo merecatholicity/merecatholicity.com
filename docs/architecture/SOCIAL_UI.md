@@ -67,6 +67,7 @@ All social surfaces are composed from this closed `mc-*` set (with legacy hooks 
   - `section.comments.board a.body-link { text-decoration: underline; }`
   - Underline exists **only** on links in member-written rich text (`app/richtext.ts` marks every rendered link `a.body-link`). No `board-*`, `wall-*`, `comment-*`, `user-*`, or `identity-*` selector underlines on `:hover`.
 - **Two-line post head (`.wall-who`):** author name (600 ink) on line 1, muted `Admin` tag · faith · rank · time on line 2 (`· ` separators in CSS pseudo-content so `textContent` stays clean). Per-post signatures are hidden on posts (`.comment > .comment-sig { display: none; }`) and shown on the profile's About card.
+- **Link preview cards (`.mc-og-slot`, `a.mc-og`):** quiet `--cream-2` hairline card (`max-width: 32rem`, sans-serif, zero hover underline) showing at most one preview per item (first unquoted, non-Scripture HTTP/HTTPS link) on Feed posts/comments, Community topics/replies, enabled Page/Journal comments, and E2E DMs (sealed sender-side inside `E3.` with inline `data:` thumbnail and composer `✕` dismiss; zero recipient fetches). External cards route via `away.html?url=…` and public thumbnails ride same-origin `/api/comments/og/image?h=…`. Never rendered on profile bios/signatures, Merecat chat, Journal essays, or compact list rows.
 
 ---
 

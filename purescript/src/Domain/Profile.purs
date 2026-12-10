@@ -13,11 +13,15 @@ module Domain.Profile
   , Nick, Bio, Sig
   , ProfileError(..)
   , mkNick, mkBio, mkSig
+  , reservedNickError
   ) where
 
 import Prelude
 import Data.Either (Either(..))
 import Data.String (length)
+import Data.String.Regex (Regex, test)
+import Data.String.Regex.Flags (ignoreCase)
+import Data.String.Regex.Unsafe (unsafeRegex)
 
 -- | The ONE source of the caps. Matches the worker's MAX_NICK/BIO/SIG (index.js).
 limits :: { nick :: Int, bio :: Int, sig :: Int }
@@ -42,3 +46,17 @@ mkBio = mkBounded Bio limits.bio
 
 mkSig :: String -> Either ProfileError Sig
 mkSig = mkBounded Sig limits.sig
+
+merecatNickRe :: Regex
+merecatNickRe = unsafeRegex "m\\s*e\\s*r\\s*e\\s*c\\s*a\\s*t" ignoreCase
+
+sysNoticeNickRe :: Regex
+sysNoticeNickRe = unsafeRegex "^\\s*s\\s*y\\s*s\\s*t\\s*e\\s*m\\s*n\\s*o\\s*t\\s*i\\s*c\\s*e\\s*s?\\s*$" ignoreCase
+
+-- | Reserved display nicknames: the librarian (`merecat`) and the automated
+-- | admin alert sender (`System notices`). Empty string means allowed.
+reservedNickError :: String -> String
+reservedNickError raw =
+  if test merecatNickRe raw then "That name belongs to the librarian. Pick another."
+  else if test sysNoticeNickRe raw then "That name is reserved for system notices. Pick another."
+  else ""

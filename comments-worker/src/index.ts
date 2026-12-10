@@ -103,6 +103,7 @@ import {
 import { runChain, runSelfCheck, noteLeak } from './ops.ts';
 import { serve } from './serve.ts';
 import { sealEnv, takeTrips } from './egress.ts';
+import { handleOg, handleOgImage } from './routes/og.ts';
 import type { Step } from './ops.ts';
 import {
   handleApprove,
@@ -552,7 +553,9 @@ const ROUTES: Route[] = [
   { m: 'POST', p: '/api/comments/wall/post/get', fn: (request, env, ctx, url) => handleWallPostGet(request, env) },
   { m: 'POST', p: '/api/comments/wall/comment', fn: (request, env, ctx, url) => handleWallComment(request, env, ctx) },
   { m: 'POST', p: '/api/comments/wall/delete', fn: (request, env, ctx, url) => handleWallDelete(request, env) },
-  { m: 'POST', p: '/api/comments/wall/edit', fn: (request, env, ctx, url) => handleWallEdit(request, env) },
+  { m: 'POST', p: '/api/comments/wall/edit', fn: (request, env, ctx, url) => handleWallEdit(request, env, ctx) },
+  { m: 'POST', p: '/api/comments/og', fn: (request, env, ctx, url) => handleOg(request, env, ctx) },
+  { m: 'GET', p: '/api/comments/og/image', fn: (request, env, ctx, url) => handleOgImage(request, env, url, ctx) },
   { m: 'POST', p: '/api/comments/bookmark', fn: (request, env, ctx, url) => handleBookmark(request, env) },
   { m: 'POST', p: '/api/comments/bookmarks', fn: (request, env, ctx, url) => handleBookmarks(request, env) },
   { m: 'GET', p: '/api/comments/recent', fn: (request, env, ctx, url) => handleRecent(request, env, url) },

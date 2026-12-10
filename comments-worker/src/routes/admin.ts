@@ -16,7 +16,7 @@ import { inList } from '../db.ts';
 import {
   APP_SETTING_DEFAULTS,
   DM_TTLS,
-  MERECAT_BOT,
+  isSystemBotHash,
   appSettingsCache,
   displayName,
   ensureAdminsSeeded,
@@ -270,6 +270,7 @@ async function handleLock(request: Request, env: Env) {
   const hash = (await resolveId(env, String(data.hash || ''))) || '';  // a pubid on the wire (L3)
   if (!/^[0-9a-f]{64}$/.test(hash)) return json({ ok: false, error: 'Bad request.' }, 400);
   if (!(await requireAdmin(env, key))) return json({ ok: false, error: 'No.' }, 403);
+  if (isSystemBotHash(hash)) return json({ ok: false, error: 'That identity cannot be locked.' }, 400);
   if (data.locked) {
     await env.DB.prepare('INSERT OR IGNORE INTO locks (hash, created_at) VALUES (?1, ?2)')
       .bind(hash, Math.floor(Date.now() / 1000)).run();
@@ -295,9 +296,9 @@ async function handleShadowban(request: Request, env: Env) {
   const hash = (await resolveId(env, String(data.hash || ''))) || '';  // a pubid on the wire (L3)
   if (!/^[0-9a-f]{64}$/.test(hash)) return json({ ok: false, error: 'Bad request.' }, 400);
   if (!(await requireAdmin(env, key))) return json({ ok: false, error: 'No.' }, 403);
-  /* Never mute the librarian, and never mute an admin (a mute an admin can't
+  /* Never mute a system bot, and never mute an admin (a mute an admin can't
      see would be a foot-gun); the roster stays legible. */
-  if (hash === MERECAT_BOT.hash || (await isAdminHash(env, hash))) {
+  if (isSystemBotHash(hash) || (await isAdminHash(env, hash))) {
     return json({ ok: false, error: 'That identity cannot be shadow banned.' }, 400);
   }
   const on = !!(data.on === true || data.on === 1 || data.on === '1' || data.shadowbanned);
@@ -340,6 +341,7 @@ async function handleDeleteUser(request: Request, env: Env) {
   const hash = (await resolveId(env, String(data.hash || ''))) || '';  // a pubid on the wire (L3)
   if (!/^[0-9a-f]{64}$/.test(hash)) return json({ ok: false, error: 'Bad request.' }, 400);
   if (!(await requireAdmin(env, key))) return json({ ok: false, error: 'No.' }, 403);
+  if (isSystemBotHash(hash)) return json({ ok: false, error: 'That identity cannot be deleted.' }, 400);
   const affected = await env.DB.prepare(
     "SELECT DISTINCT COALESCE(parent_id, id) AS topic FROM comments " +
     "WHERE author_hash = ?1 AND page LIKE 'board:%' AND status != 'deleted'"

@@ -109,6 +109,14 @@ export function installAdmin(B: Boot) {
     }
     var PLIM = profileLimits();
     var nick = field('Nickname', prof.nick, PLIM.nick);
+    var nickNote = el('p', 'comments-status', '');
+    slot.appendChild(nickNote);
+    function checkAdminNick(): string {
+      var err = window.mcCore ? window.mcCore.reservedNickError(nick.value) : '';
+      nickNote.textContent = err;
+      return err;
+    }
+    nick.addEventListener('input', checkAdminNick);
     var bio = field('Bio', prof.bio, PLIM.bio, 'textarea');
     var sig = field('Signature', prof.signature, PLIM.sig, 'textarea');
     var chosenFaith = String(prof.faith || '');
@@ -177,6 +185,8 @@ export function installAdmin(B: Boot) {
         });
     }
     save.addEventListener('click', function () {
+      var nickErr = checkAdminNick();
+      if (nickErr) { note.textContent = nickErr; nick.focus(); return; }
       if (avChk.checked) {
         appConfirm(
           'Remove this member’s avatar and save profile changes? The avatar cannot be restored.',

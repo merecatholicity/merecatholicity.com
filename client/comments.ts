@@ -21,6 +21,7 @@ import { installDmInbox } from './dm-inbox';
 import { installDmStyles } from './dm-styles';
 import { installAdminCore } from './admin-core';
 import type { Boot } from './boot';
+type OgKit = typeof import('../app/og_kit.ts');
 
 (function () {
   'use strict';
@@ -88,6 +89,11 @@ import type { Boot } from './boot';
     'dm-thread': { load: function () { return import('./dm-thread'); }, install: function (ns, boot) { return (ns.installDmThread as (b: Boot) => Installed)(boot); } },
   };
   var lazyLoaded: Record<string, LazyNs> = {};
+  var _ogKitP: Promise<OgKit> | null = null;
+  function loadOgKit(): Promise<OgKit> {
+    if (!_ogKitP) _ogKitP = import('../app/og_kit.ts');
+    return _ogKitP;
+  }
   /* Decrypted DM attachments, as blob: URLs — PAGE-SCOPED, above mcBoot.
 
      A blob URL pins its bytes in memory until something revokes it, and
@@ -1706,8 +1712,23 @@ import type { Boot } from './boot';
       });
     });
   }
+  function attachOg(host: HTMLElement, text: unknown, before?: Node | null): void {
+    var h = host as HTMLElement & { __mcOgGen?: number };
+    var gen = (h.__mcOgGen || 0) + 1;
+    h.__mcOgGen = gen;
+    var s = String(text == null ? '' : text);
+    if (!/https?:\/\//i.test(s)) {
+      var old = host.querySelector(':scope > .mc-og-slot');
+      if (old) old.remove();
+      return;
+    }
+    void loadOgKit().then(function (k) {
+      if (h.__mcOgGen !== gen) return;
+      k.ogAttach(host, s, { api: API, key: state.key || '', before: before || null });
+    }).catch(function () {});
+  }
   /* ---- Wave F: the feature modules, installed per boot ---- */
-  Object.assign(B, { API, BOARD, MERECAT_API, MERECAT_BOT_HASH, NACL_SRC, appConfirm, asset, authorNode, badgeChanged, bootSig, browserTz, busy, cachedJson, clampBody, clearKey, collectAltIps, displayName, el, enableMemberLive, fetchRetry, fillBody, fmtDateTime, fmtSecs, fmtTimeCompact, freshOpts, freshParam, getToken, go, isSharedV4Client, load, loadingLine, loginToInteract, makeKey, markThreadRead, mcDmBlobGet, mcDmBlobPut, mcDmBlobs, mountComments, myPostCount, peekJson, resolveMyId, setMyId, pageBar, pageHref, pageKey, rankLine, readEase, readMark, readThrottled, route, section, setKey, sha256hex, skelInto, skeleton, stale, stampFresh, state, trace, warmToken });
+  Object.assign(B, { API, BOARD, MERECAT_API, MERECAT_BOT_HASH, NACL_SRC, appConfirm, asset, attachOg, authorNode, badgeChanged, bootSig, browserTz, busy, cachedJson, clampBody, clearKey, collectAltIps, displayName, el, enableMemberLive, fetchRetry, fillBody, fmtDateTime, fmtSecs, fmtTimeCompact, freshOpts, freshParam, getToken, go, isSharedV4Client, load, loadOgKit, loadingLine, loginToInteract, makeKey, markThreadRead, mcDmBlobGet, mcDmBlobPut, mcDmBlobs, mountComments, myPostCount, peekJson, resolveMyId, setMyId, pageBar, pageHref, pageKey, rankLine, readEase, readMark, readThrottled, route, section, setKey, sha256hex, skelInto, skeleton, stale, stampFresh, state, trace, warmToken });
   /* Fetch a lazy module's chunk (once per document), install it into THIS boot,
      bind and run it, and put its exports on B. A later boot installs it eagerly. */
   B.ensure = function (name: string): Promise<void> {
@@ -1871,6 +1892,7 @@ import type { Boot } from './boot';
     },
     /* topic + search views (Wave B4/B5) */
     commentNode: commentNode,
+    attachOg: attachOg,
     wallMediaNode: wallMediaNode,   // board attachments in the Lit post renderer
     watchToggle: watchToggle, annotateMeta: annotateMeta,
     searchSnippet: searchSnippet, attachAuthorPicker: attachAuthorPicker,
