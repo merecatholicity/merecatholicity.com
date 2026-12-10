@@ -569,6 +569,13 @@ trace('submit: board post');
        the entry's own page. */
     if (full) {
       fillBody(bodyEl, a.body);
+      /* the entry's page shows its attachment, as the topic does; the overview never */
+      if (a.media_key && wallMediaNode) {
+        var media = wallMediaNode(a.media_key, null);
+        if (media) art.appendChild(media);
+      } else if (a.media_expired) {
+        art.appendChild(el('p', 'comment-note wall-media-gone', 'The attachment expired.'));
+      }
       art.appendChild(journalShare(a.id));
       return art;
     }

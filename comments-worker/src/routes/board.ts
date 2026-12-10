@@ -538,8 +538,10 @@ async function handleJournal(request: Request, env: Env, url: URL) {
   const commentsOn = commentsJournalOn(s);
   const artId = Number(url.searchParams.get('id'));
   if (Number.isInteger(artId) && artId > 0) {
+    /* The article's own page carries its attachment, as the topic does
+       (owner, 2026-12-09); the index stays teasers, text alone. */
     const row = await env.DB.prepare(
-      "SELECT c.id, c.author_hash, pr.nick, c.body, c.created_at, c.edited_at FROM comments c " +
+      "SELECT c.id, c.author_hash, pr.nick, c.body, c.created_at, c.edited_at, c.media_key, c.media_expired FROM comments c " +
       "LEFT JOIN profiles pr ON pr.hash = c.author_hash " +
       "WHERE c.id = ?1 AND (c.id = ?2 OR c.parent_id = ?2) AND c.status = 'live' AND " + shadowExcl('c')
     ).bind(artId, topicId).first();
@@ -548,7 +550,8 @@ async function handleJournal(request: Request, env: Env, url: URL) {
     return json({
       ok: true, journal: topic.title, comments: commentsOn,
       article: { id: row.id, title: a.title, body: a.body, author: await publicName(env, String(row.author_hash || ''), row.nick as string | null),
-        created_at: row.created_at, edited_at: row.edited_at },
+        created_at: row.created_at, edited_at: row.edited_at,
+        media_key: (row.media_key as string | null) || null, media_expired: row.media_expired ? 1 : 0 },
     }, 200, cacheHeader(url));
   }
   const p = Math.min(1000, Math.max(1, Math.floor(Number(url.searchParams.get('p')) || 1)));
