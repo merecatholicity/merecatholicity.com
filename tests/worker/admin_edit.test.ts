@@ -27,7 +27,7 @@ test('the board edit: the row by id, the author or an admin, the same refusal fo
 
 test('the feed edit: the same door, for a post and a comment alike', () => {
   const h = body('handleWallEdit');
-  assert.ok(/'SELECT id, author_hash FROM ' \+ table \+ " WHERE id = \?1 AND status != 'deleted'"\s*\)\.bind\(id\)\.first\(\);/.test(h));
+  assert.ok(/'SELECT id, author_hash(?:, og_url)? FROM ' \+ table \+ " WHERE id = \?1 AND status != 'deleted'"\s*\)\.bind\(id\)\.first(?:<[^>]*>)?\(\);/.test(h));
   assert.ok(/const asAdmin = !!row && row\.author_hash !== me;/.test(h));
   assert.ok(/if \(!row \|\| \(asAdmin && !\(await isAdminHash\(env, me\)\)\)\) return json\(\{ ok: false, error: 'Not yours, or already gone\.' \}, 403\);/.test(h));
   assert.ok(/event: 'admin_post_edit'/.test(h));
