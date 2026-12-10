@@ -137,6 +137,15 @@ export const SCREENS: ReadonlyArray<AdminScreenSpec> = [
     href: 'admin.html?settings=calls',
     tag: 'mc-adm-calls',
   },
+  {
+    id: 'ads',
+    cat: 'Platform',
+    title: 'Ads',
+    purpose: 'Lérins Press book recommendations, placements, frequency, and schedule weighting',
+    kind: 'settings',
+    href: 'admin.html?settings=ads',
+    tag: 'mc-adm-ads',
+  },
   /* Operations */
   {
     id: 'health',

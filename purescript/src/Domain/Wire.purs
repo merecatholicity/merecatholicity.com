@@ -33,12 +33,14 @@ import Data.String as S
 table :: String
 table =
   """GET /api/comments comments
+GET /api/comments/ads items
 GET /api/comments/board/author items
 GET /api/comments/board/cat topics
 GET /api/comments/board/topic replies
 GET /api/comments/config bible,cats,faiths,pages,ranks
 GET /api/comments/recent items
 GET /api/comments/search items
+POST /api/comments/admin/ads/refresh items
 POST /api/comments/admin/alert-test channels,errors
 POST /api/comments/admin/discord/list hooks
 POST /api/comments/admin/settings ttls,wall_prune_options

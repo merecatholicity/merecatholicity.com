@@ -1,129 +1,101 @@
-"""The Library's doors to print (scripts/inject_support.py, content/affiliate.json): every
-Library work and every shelf overview resolves to a box or an edition card; every Amazon box
-is a marked, disclosed SiteStripe link with the press's tag; a box lands once, after the
-title block (or a content page's <h1>), and a second run changes nothing."""
+"""Tests for the retired static affiliate injector and site-wide affiliate removal."""
+import json
 import os
-import re
 import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'scripts'))
 import inject_support as m  # noqa: E402
 
-PANDOC = ('<body>\n<main class="prose corpus">\n<header id="title-block-header">\n'
-          '<h1 class="title">The Westminster Confession</h1>\n</header>\n<nav id="TOC"></nav>\n')
-CONTENT = '<body>\n<main class="prose">\n<h1 class="home-title">The Rosary</h1>\n<p>Text.</p>\n'
-LEDGER = m.load()
-SHELVES = m.library_shelves()
+SCAN_DIRS = ('content', 'app', 'client', 'scripts', 'partials')
+SCAN_FILES = (
+    os.path.join('docs', 'kjv.html'),
+    os.path.join('docs', 'douay-rheims.html'),
+)
+BANNED_MARKERS = (
+    'tag=lerinspress-20',
+    'rel="sponsored',
+    'As an Amazon Associate',
+)
 
 
-class Ledger(unittest.TestCase):
-    def test_every_name_the_ledger_uses_exists(self):
-        keys = set(LEDGER['books']) | set(LEDGER['doors'])
-        titles, _ = m.press_catalogue()
-        for shelf, key in LEDGER['shelves'].items():
-            self.assertIn(shelf, SHELVES, f'no Library shelf "{shelf}"')
-            if key.startswith('lerins:'):
-                self.assertIn(key[len('lerins:'):], titles, shelf)
-            else:
-                self.assertIn(key, keys, shelf)
-        for page, own in LEDGER['works'].items():
-            if isinstance(own, str):
-                self.assertIn(own, keys, page)
-            else:
-                self.assertTrue({'hand', 'lerins', 'miss'} & set(own), page)
-                if 'lerins' in own:
-                    self.assertIn(own['lerins'], titles, page)
+class StripDoors(unittest.TestCase):
+    def test_strips_fenced_block_cleanly_and_is_idempotent(self):
+        page = (
+            '<body>\n<main class="prose">\n<header id="title-block-header">\n'
+            '<h1>Title</h1>\n</header>\n'
+            '<!--mc-door-->\n<aside class="mc-edition">legacy</aside>\n<!--/mc-door-->\n'
+            '<nav id="TOC"></nav>\n</main>\n</body>'
+        )
+        expected = (
+            '<body>\n<main class="prose">\n<header id="title-block-header">\n'
+            '<h1>Title</h1>\n</header>\n'
+            '<nav id="TOC"></nav>\n</main>\n</body>'
+        )
+        once = m.strip_doors(page)
+        self.assertEqual(once, expected)
+        self.assertEqual(m.strip_doors(once), once)
 
-    def test_every_amazon_book_is_a_tagged_sitestripe_link(self):
-        for key, book in LEDGER['books'].items():
-            self.assertRegex(book['asin'], r'^[0-9A-Z]{10}$', key)
-            self.assertRegex(book['link_id'], r'^[0-9a-f]{20,}$', key)
-            box = m.affiliate(book)
-            self.assertIn(f'https://www.amazon.com/dp/{book["asin"]}?', box)
-            self.assertIn('tag=lerinspress-20', box)
-            self.assertIn('rel="sponsored noopener"', box)
-            self.assertIn('Affiliate link. As an Amazon Associate we earn from qualifying purchases.', box)
+    def test_strips_fences_at_edges_without_extra_newlines(self):
+        self.assertEqual(m.strip_doors('<!--mc-door-->box<!--/mc-door-->'), '')
+        self.assertEqual(m.strip_doors('a<!--mc-door-->box<!--/mc-door-->b'), 'ab')
+        self.assertEqual(m.strip_doors('a\n<!--mc-door-->\nbox\n<!--/mc-door-->'), 'a')
+        self.assertEqual(m.strip_doors('<!--mc-door-->\nbox\n<!--/mc-door-->\nb'), 'b')
 
-    def test_a_door_and_an_edition_card_are_never_amazon_links(self):
-        titles, _ = m.press_catalogue()
-        cards = [m.door(d) for d in LEDGER['doors'].values()]
-        cards += [m.edition(own['lerins']) for own in LEDGER['works'].values()
-                  if isinstance(own, dict) and 'lerins' in own]
-        for box in cards:
-            self.assertNotIn('amazon.com', box)
-            self.assertNotIn('tag=', box)
-        for box in cards[len(LEDGER['doors']):]:
-            self.assertNotIn('affiliate', box.lower())
-
-    def test_every_page_a_shelf_with_a_catch_all_lists_carries_a_box(self):
-        pages = m.resolve(LEDGER)
-        hand = {p for p, o in LEDGER['works'].items() if isinstance(o, dict) and 'hand' in o}
-        for shelf in LEDGER['shelves']:
-            for page in SHELVES[shelf]:
-                if page not in hand:
-                    self.assertTrue(page in pages, f'{page} on {shelf} carries no box')
-
-    def test_a_work_s_own_entry_beats_its_shelf(self):
-        pages = m.resolve(LEDGER)
-        self.assertIn('dp/163941035X?', pages['guettee.html'])
-        self.assertIn('titles/newman-idea/', pages['idea.html'])
-        self.assertIn('In print: <em>An Essay on the Development', pages['verses.html'])
-        self.assertIn('class="mc-edition"', pages['catena-john.html'])
-        self.assertIn('In print: <em>An Essay on the Development', pages['charting-communions.html'])
+    def test_leaves_unfenced_pages_byte_identical(self):
+        samples = (
+            '',
+            '<html>\r\n<body><p>Plain text</p></body>\r\n</html>',
+            '<main><h1>Confessions</h1>\n<p>Body</p></main>\n',
+        )
+        for sample in samples:
+            self.assertEqual(m.strip_doors(sample), sample)
 
 
-class Places(unittest.TestCase):
-    def test_the_community_front_carries_its_ledger_book_and_its_rooms_none(self):
+class NoAffiliateLeftovers(unittest.TestCase):
+    def test_zero_affiliate_markers_outside_press(self):
+        hits = []
+        targets = []
+        for d in SCAN_DIRS:
+            base = os.path.join(m.ROOT, d)
+            if not os.path.isdir(base):
+                continue
+            for dirpath, _, filenames in os.walk(base):
+                rel_dir = os.path.relpath(dirpath, m.ROOT)
+                if rel_dir == 'press' or rel_dir.startswith('press' + os.sep):
+                    continue
+                for name in sorted(filenames):
+                    targets.append(os.path.join(dirpath, name))
+        for rel in SCAN_FILES:
+            p = os.path.join(m.ROOT, rel)
+            if os.path.isfile(p):
+                targets.append(p)
+
+        for path in targets:
+            try:
+                with open(path, encoding='utf-8') as f:
+                    text = f.read()
+            except UnicodeDecodeError:
+                continue
+            rel = os.path.relpath(path, m.ROOT)
+            for marker in BANNED_MARKERS:
+                if marker in text:
+                    hits.append(f'{rel}: found {marker!r}')
+
+        self.assertEqual(hits, [], 'affiliate markers remain outside press/:\n  ' + '\n  '.join(hits))
+
+    def test_affiliate_json_is_retired_notice(self):
+        with open(os.path.join(m.ROOT, 'content', 'affiliate.json'), encoding='utf-8') as f:
+            data = json.load(f)
+        self.assertIn('retired', data)
+        self.assertNotIn('books', data)
+        self.assertNotIn('lerinspress-20', json.dumps(data))
+
+    def test_board_door_uses_versioned_support_css(self):
         with open(os.path.join(m.ROOT, 'app', 'views', 'board_door.ts'), encoding='utf-8') as f:
             src = f.read()
-        with open(os.path.join(m.ROOT, 'app', 'views', 'board.ts'), encoding='utf-8') as f:
-            board = f.read()
-        book = LEDGER['books'][LEDGER['places']['community']]
-        url = m.amazon_url(book['asin'], book['link_id']).replace('&amp;', '&')
-        self.assertEqual(src.count(url), 1, 'board_door.ts must carry the ledger\'s community book once')
-        self.assertIn("mcAsset('support.css')", src)
-        self.assertIn('rel="sponsored noopener"', src)
-        self.assertIn('As an Amazon Associate we earn from qualifying purchases.', src)
-        # only the index renders it: the category view and its threads stay clean
-        index, cat = board.split("customElements.define('mc-board-index'")
-        self.assertIn("import('./board_door.ts')", index)
-        self.assertIn('${this.door}', index)
-        self.assertNotIn('board_door', cat)
-
-
-class Placement(unittest.TestCase):
-    def test_one_box_after_the_title_block(self):
-        out = m.inject(PANDOC, m.door(LEDGER['doors']['press-catechisms']))
-        self.assertEqual(out.count('class="mc-support"'), 1)
-        self.assertLess(out.index('</header>'), out.index('mc-support'))
-        self.assertLess(out.index('mc-support'), out.index('<nav id="TOC">'))
-
-    def test_a_content_page_takes_it_after_its_h1(self):
-        out = m.inject(CONTENT, m.affiliate(LEDGER['books']['summa-dominican-5vol']))
-        self.assertLess(out.index('</h1>'), out.index('mc-support'))
-        self.assertLess(out.index('mc-support'), out.index('<p>Text.</p>'))
-
-    def test_a_second_run_changes_nothing_and_a_new_box_replaces_the_old(self):
-        a = m.affiliate(LEDGER['books']['summa-dominican-5vol'])
-        b = m.door(LEDGER['doors']['press-bibles'])
-        once = m.inject(PANDOC, a)
-        self.assertEqual(m.inject(once, a), once)
-        swapped = m.inject(once, b)
-        self.assertEqual(swapped.count(m.FENCE_OPEN), 1)
-        self.assertNotIn('0870610635', swapped)
-
-    def test_a_page_with_no_title_is_left_alone(self):
-        bare = '<body><p>No header here.</p></body>'
-        self.assertEqual(m.inject(bare, 'x'), bare)
-
-    def test_the_library_overviews_follow_their_shelves(self):
-        lib = ('<main><h2 id="fathers">F</h2><ul class="library"><li>a</li></ul>\n'
-               '<h2 id="classics">C</h2><ul class="library"><li>b</li></ul>\n</main>')
-        out = m.inject_library(lib, {'fathers': 'BOX-F'})
-        self.assertLess(out.index('</ul>'), out.index('BOX-F'))
-        self.assertLess(out.index('BOX-F'), out.index('<h2 id="classics">'))
-        self.assertEqual(m.inject_library(out, {'fathers': 'BOX-F'}), out)
+        self.assertIn("window.mcAsset('support.css')", src)
+        self.assertNotIn('support.css?v=', src)
 
 
 if __name__ == '__main__':

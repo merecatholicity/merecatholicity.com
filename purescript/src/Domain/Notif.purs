@@ -48,10 +48,10 @@ type Item =
 -- | The actor's name for the sentence: their nick when they have one, else
 -- | the pseudonym every hash carries, else (no actor at all) "Someone".
 who :: String -> String -> String
-who nick actor
-  | nick /= "" = nick
-  | actor /= "" = Pseudonym.displayName actor
-  | otherwise = "Someone"
+who nick actor =
+  if nick /= "" then nick
+  else if actor /= "" then Pseudonym.displayName actor
+  else "Someone"
 
 -- | The sentence the row reads. A reaction says "reacted", never the emoji or
 -- | "liked" — the owner's ruling (2026-09-12): with the whole picker open to

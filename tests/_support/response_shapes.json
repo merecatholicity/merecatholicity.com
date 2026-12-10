@@ -55,6 +55,52 @@
   ],
   "text": []
  },
+ "GET /api/comments/ads": {
+  "json": [
+   "fetchedAt:number",
+   "items:array",
+   "items[].author:string",
+   "items[].collection:string",
+   "items[].collectionName:string",
+   "items[].cover:string",
+   "items[].description:string",
+   "items[].hasCard:boolean",
+   "items[].released:string",
+   "items[].scheduleRank:number",
+   "items[].seriesNo:number",
+   "items[].slug:string",
+   "items[].title:string",
+   "items[].url:string",
+   "items[]:object",
+   "ok:boolean",
+   "revised:string",
+   "settings.articlesOn:boolean",
+   "settings.enabled:boolean",
+   "settings.feedEvery:number",
+   "settings.feedOn:boolean",
+   "settings.forumIndexOn:boolean",
+   "settings.libraryOn:boolean",
+   "settings.refreshMins:number",
+   "settings.searchOn:boolean",
+   "settings.topSchedulePct:number",
+   "settings.topWeightPct:number",
+   "settings.topicEvery:number",
+   "settings.topicOn:boolean",
+   "settings:object",
+   "totalScheduled:number"
+  ],
+  "lists": [
+   "items"
+  ],
+  "text": []
+ },
+ "GET /api/comments/ads/cover": {
+  "json": [],
+  "lists": [],
+  "text": [
+   "image/png"
+  ]
+ },
  "GET /api/comments/avatar": {
   "json": [],
   "lists": [],
@@ -447,6 +493,35 @@
    "ok:boolean"
   ],
   "lists": [],
+  "text": []
+ },
+ "POST /api/comments/admin/ads/refresh": {
+  "json": [
+   "count:number",
+   "error:string",
+   "fetchedAt:number",
+   "items:array",
+   "items[].author:string",
+   "items[].collection:string",
+   "items[].collectionName:string",
+   "items[].cover:string",
+   "items[].description:string",
+   "items[].hasCard:boolean",
+   "items[].released:string",
+   "items[].scheduleRank:number",
+   "items[].seriesNo:number",
+   "items[].slug:string",
+   "items[].title:string",
+   "items[].url:string",
+   "items[]:object",
+   "ok:boolean",
+   "revised:string",
+   "topTierCount:number",
+   "totalScheduled:number"
+  ],
+  "lists": [
+   "items"
+  ],
   "text": []
  },
  "POST /api/comments/admin/alert-test": {

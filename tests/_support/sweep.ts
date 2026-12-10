@@ -34,6 +34,7 @@ import type { Row, Worker, TestEnv, CallOpts, Answer } from './worker.ts';
 import type { DatabaseSync } from 'node:sqlite';
 import { PUBLIC_VARS } from '../../comments-worker/src/env.ts';
 import { clearIdCaches } from '../../comments-worker/src/lib.ts';
+import { resetAdsCache } from '../../comments-worker/src/routes/ads.ts';
 import { githubIssuer } from './github_oidc.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -336,7 +337,7 @@ function query(ids: Ids, who: Who): string {
   const q = new URLSearchParams({
     id: String(ids.topic), topic: String(ids.topic), page: '/credo.html', cat: 'pub', p: '1', q: 'body',
     hash: wire(who.member), author: wire(who.member), handle: ids.handle, u: wire(who.member), post: String(ids.wallPost),
-    key: WALL_MEDIA.open, h: OG_SWEEP_HASH,
+    key: WALL_MEDIA.open, h: OG_SWEEP_HASH, slug: 'newman-development',
   });
   return '?' + q.toString();
 }
@@ -377,10 +378,68 @@ const COMMUNITY_HTML = '<!doctype html><html><head><title>Community</title>' +
   '<meta property="og:url" content=""><meta property="og:type" content="">' +
   '</head><body><section class="comments board" data-board></section></body></html>';
 
+const PRESS_RSS = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Lérins Press</title>
+    <item>
+      <title>An Essay on the Development of Christian Doctrine</title>
+      <link>https://press.merecatholicity.com/titles/newman-development/</link>
+      <dc:creator>John Henry Newman</dc:creator>
+      <description>Newman's account of doctrinal continuity and development.</description>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <enclosure url="https://press.merecatholicity.com/covers/newman-development.jpg" type="image/jpeg" />
+    </item>
+  </channel>
+</rss>`;
+
+const PRESS_SCHEDULE = `<!doctype html><html><body>
+<p>Revised December 9, 2026</p>
+<article class="prose schedule" data-catalogue="/assets/catalogue-abc123.json">
+  <a href="/titles/newman-development/">Development</a>
+  <a href="/titles/coming-soon-book/">Coming Soon</a>
+</article>
+</body></html>`;
+
+const PRESS_CATALOGUE = JSON.stringify({
+  press: { collections: { 'lerins-newman': { name: 'Lérins Newman' } } },
+  titles: [
+    {
+      slug: 'newman-development',
+      title: 'An Essay on the Development of Christian Doctrine',
+      author: 'John Henry Newman',
+      collection: { slug: 'lerins-newman', no: 6 },
+      cover: 'newman-development',
+      released: '2026-12-02',
+      card: '/cards/newman-development-a1b2c3d4.jpg',
+    },
+    {
+      slug: 'coming-soon-book',
+      title: 'Coming Soon Unpublished Book',
+      author: 'Someone',
+      collection: { slug: 'lerins-classics', no: 1 },
+      cover: 'coming-soon-book',
+      released: '',
+    },
+  ],
+  schedule: {
+    revised: '2026-12-09',
+    weeks: [
+      { hardcover: 'newman-development', paper: 'coming-soon-book' },
+    ],
+  },
+});
+
 export function responder(url: string, init?: RequestInit): Response;
 export function responder(url: string): Response {
   if (/\/profile\.html$/.test(url)) return new Response(PROFILE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
   if (/\/community\.html$/.test(url)) return new Response(COMMUNITY_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+  if (url === 'https://press.merecatholicity.com/rss.xml') return new Response(PRESS_RSS, { status: 200, headers: { 'Content-Type': 'application/rss+xml; charset=utf-8' } });
+  if (url === 'https://press.merecatholicity.com/schedule/') return new Response(PRESS_SCHEDULE, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+  if (url.startsWith('https://press.merecatholicity.com/assets/catalogue-')) return new Response(PRESS_CATALOGUE, { status: 200, headers: { 'Content-Type': 'application/json' } });
+  if (url.startsWith('https://press.merecatholicity.com/covers/') || url.startsWith('https://press.merecatholicity.com/cards/')) {
+    return new Response(OG_PNG, { status: 200, headers: { 'Content-Type': 'image/png' } });
+  }
   if (url === 'https://example.org/sweep-card.png') return new Response(OG_PNG, { status: 200, headers: { 'Content-Type': 'image/png' } });
   if (url.startsWith('https://discord.com/api/webhooks/')) return new Response(null, { status: 204 });
   if (url.startsWith('https://challenges.cloudflare.com/')) return Response.json({ success: false, 'error-codes': ['invalid-input-response'] });
@@ -449,6 +508,7 @@ const egressRows = (db: DatabaseSync): any[] => {
 async function one(worker: Worker, who: Who, vars: Row, road: Road): Promise<SweepCall> {
   resetCaches();
   clearIdCaches();
+  resetAdsCache();
   const { db, lib, ids } = seed(who);
   const hub = hubSpy();
   const env = makeEnv({ db, libdb: lib, hub, vars });
@@ -587,6 +647,7 @@ export async function runSweep({ only, wrap }: { only?: (route: Route) => boolea
       for (const cron of ['0 * * * *', '15 3 * * *', '30 23 * * *', '0 0 1 * *']) {
         resetCaches();
         clearIdCaches();
+        resetAdsCache();
         const { db, lib } = seed(who);
         const env = makeEnv({ db, libdb: lib, hub: hubSpy(), vars });
         await stock(env, who);

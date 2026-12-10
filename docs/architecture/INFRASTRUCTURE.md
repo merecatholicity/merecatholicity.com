@@ -187,6 +187,7 @@ on page one.)
 - **Legacy breadcrumbs and forum subordination are retired across Admin and Social UI (2026-12-08)** — `log/2026-12.md`
 - **Single-cloaked wall avatars, primary nickname hydration, inline faith notes, and signup nicknames (2026-12-09)** — `log/2026-12.md`
 - **Hardened OpenGraph link previews, `System notices` alert decoupling, and required signup nicknames (2026-12-10)** — `log/2026-12.md`
+- **Lérins Press native ads engine, release-schedule Pareto weighting, and affiliate ad retirement (2026-12-10)** — `log/2026-12.md`
 
 ### Testing policy
 

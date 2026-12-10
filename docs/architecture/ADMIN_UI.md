@@ -55,7 +55,7 @@ A screen is one of five **kinds** (used for card order, `data-adm-kind`, and tes
 
 | kind | card order | screens |
 |---|---|---|
-| `settings` | settings cards → optional actions card → danger zone LAST | Features, Comments sections, Media and storage, Messages and calls, Alerts, Discord, merecat settings |
+| `settings` | settings cards → optional actions card → danger zone LAST | Features, Comments sections, Media and storage, Messages and calls, Ads, Alerts, Discord, merecat settings |
 | `list` | one actions card: add form on top, items below | Admins, Shadow bans, IP bans |
 | `queue` | summary line → one actions card per group | Moderation queue |
 | `report` | verdict / fact / meter cards (`read`) → optional actions card | Health, Usage |
@@ -88,7 +88,7 @@ The hub (`admin.html`, bare) renders FROM it: five `<section class="adm-group">`
 |---|---|
 | Moderation | Moderation queue · `?audit=1` (live pill `"N held"`, from `/pending`) |
 | People | Admins · `?admins=1` — Shadow bans · `?shadowbans=1` — IP bans · `?ipbans=1` |
-| Platform | Features · `?settings=features` — Comments sections · `?settings=comments` — Media and storage · `?settings=media` — Messages and calls · `?settings=calls` |
+| Platform | Features · `?settings=features` — Comments sections · `?settings=comments` — Media and storage · `?settings=media` — Messages and calls · `?settings=calls` — Ads · `?settings=ads` |
 | Operations | Health · `?settings=health` (live pill `"All well"` / `"Needs a look"`, from `/admin/health`) — Usage · `?usage=1` — Alerts · `?settings=alerts` — Discord · `?discord=1` |
 | merecat | merecat settings · `?merecatadmin=1` (the master switch lives here) — merecat questions · `?merecatthreads=1` (→ Conversation N · `?merecatthread=N`) |
 

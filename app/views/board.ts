@@ -36,12 +36,11 @@ class McBoardIndex extends LitElement {
   declare unreadTotal: number;
   declare byCat: any;
   declare adminOn: boolean;
-  declare door: unknown;
   declare _onLive?: (ev: Event) => void;
   declare _refetchT?: ReturnType<typeof setTimeout>;
   static properties = {
     stats: { attribute: false }, unreadTotal: { attribute: false },
-    byCat: { attribute: false }, adminOn: { attribute: false }, door: { attribute: false },
+    byCat: { attribute: false }, adminOn: { attribute: false },
   };
   constructor() {
     super();
@@ -50,13 +49,10 @@ class McBoardIndex extends LitElement {
     this.unreadTotal = 0;
     this.byCat = null;
     this.adminOn = false;
-    this.door = nothing;
   }
   createRenderRoot() { return this; }
   connectedCallback() {
     super.connectedCallback();
-    // the front page's affiliate box: its own small chunk, so app.js carries none of it (P2-5)
-    import('./board_door.ts').then((m) => { this.door = m.summaTpl; }, () => {});
     document.title = 'Community | Mere Catholicity';
     const kit = this.kit;
     this.adminOn = kit.isAdmin();
@@ -132,6 +128,7 @@ class McBoardIndex extends LitElement {
       new MutationObserver(() => { this.adminOn = kit.isAdmin(); this.requestUpdate(); })
         .observe(idBlock, { childList: true });
     }
+    window.mcAds?.syncAds();
   }
   updated() {
     /* the search pill's field is the kit's; Lit reserved its 40px at first paint */
@@ -193,7 +190,7 @@ class McBoardIndex extends LitElement {
       ${this._catGroup('Common rooms', kit.CATS.filter((c: any) => c[0] !== 'adminsonly' && TRADITION_CATS.indexOf(c[0]) < 0))}
       ${this._catGroup('In-house, by tradition', kit.CATS.filter((c: any) => TRADITION_CATS.indexOf(c[0]) >= 0))}
       ${this.adminOn ? this._catGroup('', kit.CATS.filter((c: any) => c[0] === 'adminsonly')) : nothing}
-      ${this.door}
+      <div data-ad-board-index></div>
     `;
   }
   /* P3-c: the 14-room wall is grouped so a newcomer gets a map — the general
@@ -346,6 +343,7 @@ class McBoardCat extends LitElement {
        can swap <main> away with a Lit update still queued, and a detached
        component has no parent to append to. */
     if (!this.isConnected || !this.parentElement) return;
+    window.mcAds?.syncAds();
     const kit = this.kit;
     const key = this.catKey;
     kit.buildBoardForm(true, 'Start a topic');
@@ -442,6 +440,7 @@ class McBoardCat extends LitElement {
           : repeat(this.payload.topics, (t: any) => t.id, (t: any) => this.topicRow(t))}
       </div>
       ${this.payload ? pagerTpl(this.payload.total, this.payload.per, this.payload.page, hrefFor) : nothing}
+      <div data-ad-board-cat></div>
     `;
   }
 }

@@ -75,6 +75,7 @@ export function installAdmin(B: Boot) {
     if (s === 'comments') return adminScreen('comments');
     if (s === 'media') return adminScreen('media');
     if (s === 'calls') return adminScreen('calls');
+    if (s === 'ads') return adminScreen('ads');
     if (s === 'health') return adminScreen('health');
     if (s === 'alerts') return adminScreen('alerts');
     return go('admin.html', true);
