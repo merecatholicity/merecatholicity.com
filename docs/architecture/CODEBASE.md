@@ -151,7 +151,8 @@ duplicated, and the shape they moved toward.
 | `app/views/admin_registry.ts` | 262 | Pure admin screen registry (`CATEGORIES`, `SCREENS`, `KINDS`, `hubGroupsFor`) — zero imports, Node-testable (`docs/architecture/ADMIN_UI.md`). |
 | `app/views/admin_kit.ts` | 1,566 | Closed 12-primitive `adm-*` kit, `SettingsCard` controller with `sessionStorage` drafts, `adminRead`/`adminWrite`, `ADMIN_CSS`, and `mountAdmin()` dispatcher (zero `any`). |
 | `app/views/admin.ts` | 585 | Lazy admin chunk entry (`window.mcViews.admin = mountAdmin`): Administration hub, Usage, merecat questions & Conversation N; statically imports the five screen modules below. |
-| `app/views/admin_{people,moderation,settings,ops,merecat}.ts` | 635–1,278 ea. | All 11 migrated `mc-adm-*` Lit screens (`people` 635 · `moderation` 865 · `settings` 1,278 · `ops` 935 · `merecat` 789) bundled in the lazy admin chunk. |
+| `app/views/admin_{people,moderation,settings,ops,merecat}.ts` | 635–1,775 ea. | All 12 migrated `mc-adm-*` Lit screens (`people` 635 · `moderation` 865 · `settings` 1,775 · `ops` 935 · `merecat` 789) bundled in the lazy admin chunk. |
+| `app/views/board_door.ts` | 803 | Lazy Lérins Press ads engine (`Domain.Ads` + `/api/comments/ads`): renders `.mc-edition` book cards and `.mc-og` feed social cards across Library, Bible pages, hosted articles, Community overviews, Forum threads, Feed/profile walls & comments, Search, and `.mc-sb-press` rail (excluding Inbox/DMs and Journal). |
 | `app/{store,ptr,api}.ts` | 218 / 194 / 101 | Request cache + persisted SWR / pull-to-refresh / typed API client. |
 | `app/wirecheck.ts` | 49 | The shell's `fetch` wrapper (2026-09-17): an `/api/` answer whose listed field (`Domain.Wire`) is neither a list nor null makes `json()` reject, so a view says "could not be loaded", never "nothing here". |
 | `app/transport.ts` | 118 | The read transport, out of the classic boot (P1, 2026-09-18): `fetchRetry` (the bounded network retry with its per-attempt timeout), the fresh-bypass pair `freshOpts`/`stampFresh`, `freshParam`, and the two store-backed reads `cachedJson`/`peekJson`. The Lit views and `app/api.ts` import it; the classic client reaches it at `window.mcTransport` — never by import, because `client/` is a separate esbuild graph and a value import would bundle a SECOND `app/store.ts` (`tests/js/transport.test.ts` sweeps for both that and a captured `fetch`). |
@@ -159,7 +160,7 @@ duplicated, and the shape they moved toward.
 | `comments-worker/src/db.ts` | 83 | The repository layer: typed row mappers, `inList`, the `Query` builder. |
 | `docs/{deeplink,sw,away,contact,flash,index}.js` | 8–161 ea. | Small served-raw scripts. |
 | `app/og_kit.ts` | 308 | Lazy OpenGraph link-preview membrane (`Domain.Og`), microtask batcher, `.mc-og` card builder, and E2E DM sender `<canvas>` thumbnail downscaler (`import()`ed only when a post carries `http(s)://`). |
-| `purescript/src/Domain/*.purs` | 39 files | The kernel (see the map); plus the generated `Domain.Writings` (`scripts/writings.py`, git-ignored). |
+| `purescript/src/Domain/*.purs` | 40 files | The kernel (see the map); plus the generated `Domain.Writings` (`scripts/writings.py`, git-ignored). |
 
 Re-measured 2026-09-08 over 35 hand-written files, **29,968 lines**: the median is
 **286 lines**, and the distribution is still bimodal — a long tail of small,

@@ -1,14 +1,803 @@
-import { html } from 'lit';
+/* Lazy client Ads Engine (2026-12-10): advertises ONLY released books published
+   and sold by Lérins Press (via /api/comments/ads + Domain.Ads). Loaded dynamically
+   so app.js and style.css stay under their tight cold-load byte budgets. */
 
-/* The front page's one affiliate box, at its foot (owner, 2026-11-28): the Summa set the
-   Aquinas shelf carries, in the Library's affiliate style (styles/support.css). The rooms and
-   threads carry none. Its link is content/affiliate.json's "places".community book, which
-   tests/py/test_inject_support.py holds this template to. */
-export const summaTpl = html`<aside class="mc-support" aria-label="Help support the Mere Catholicity Project">
-<link rel="stylesheet" href=${window.mcAsset ? window.mcAsset('support.css') : 'support.css'}>
-<p class="mc-support-heart" aria-hidden="true">&hearts;</p>
-<p class="mc-support-head">With our thanks</p>
-<p>Would you like St. Thomas Aquinas&rsquo;s <em>Summa Theologica</em> in print? The English Dominican translation, the one our Library reads online, comes as a five-volume hardcover set. The link below is an Amazon affiliate link: when you buy through it, Amazon pays a small commission, <strong>at no extra cost to you, and it helps support the Mere Catholicity Project.</strong> We are grateful for every one.</p>
-<p class="mc-support-go"><a href="https://www.amazon.com/dp/0870610635?linkCode=ll2&tag=lerinspress-20&linkId=d6f69fb52e1f737aef389e1afe9b1cea&language=en_US&ref_=as_li_ss_tl" rel="sponsored noopener">Buy the Summa on Amazon (Hardcover, 5 volumes)</a></p>
-<p class="mc-support-note">Affiliate link. As an Amazon Associate we earn from qualifying purchases.</p>
-</aside>`;
+import {
+  clampFeedEvery,
+  clampTopicEvery,
+  hashSeed,
+  pickAd,
+  surfaceEnabled,
+} from '../../purescript/output/Domain.Ads/index.js';
+import { Just } from '../../purescript/output/Data.Maybe/index.js';
+import { cacheSchema } from '../core.ts';
+import { html as _litHtml } from 'lit';
+
+/* Keep shared PureScript Data.* + __export helpers inside the existing core/lit
+   chunks so lazy-loading board_door never splits extra bytes into chrome.js. */
+void cacheSchema;
+void _litHtml;
+
+declare global {
+  interface Window {
+    mcAsset?: (name: string) => string;
+  }
+}
+
+interface McWindowView {
+  mcTransport?: {
+    cachedJson: (url: string, init: RequestInit | undefined, ttl: number) => Promise<unknown>;
+    freshParam: (sep: string) => string;
+    freshOpts: () => RequestInit | undefined;
+  };
+  mcAds?: {
+    syncAds: () => Promise<void>;
+    syncLibrary: (host: Element, catId: string, filterQuery: string) => Promise<void>;
+    syncBoardSlot: (slot: Element | null, catKey: string) => Promise<void>;
+    syncTopic: (list: Element | null, catKey: string, topicTitle: string, pageNum: number) => Promise<void>;
+    syncSearch: (slot: Element | null, query: string, catKey: string) => Promise<void>;
+    interlaceFeed: (wrap: Element | null) => Promise<void>;
+    interlaceFeedComments: (list: Element | null, postBody?: string) => Promise<void>;
+  };
+}
+
+export interface AdItem {
+  slug: string;
+  title: string;
+  author: string;
+  collection: string;
+  collectionName: string;
+  seriesNo: number;
+  description: string;
+  url: string;
+  cover: string;
+  released: string;
+  scheduleRank: number;
+}
+
+export interface AdsSettings {
+  enabled: boolean;
+  feedOn: boolean;
+  forumIndexOn: boolean;
+  topicOn: boolean;
+  searchOn: boolean;
+  libraryOn: boolean;
+  articlesOn: boolean;
+  feedEvery: number;
+  topicEvery: number;
+  topSchedulePct: number;
+  topWeightPct: number;
+  refreshMins: number;
+}
+
+export interface AdsPayload {
+  ok: boolean;
+  settings: AdsSettings;
+  totalScheduled: number;
+  revised: string;
+  fetchedAt: number;
+  items: AdItem[];
+}
+
+export interface AdPick {
+  item: AdItem;
+  bucket: string;
+  ownWork: boolean;
+  topTier: boolean;
+  weight: number;
+}
+
+export interface AdContext {
+  surface: string;
+  page: string;
+  shelf: string;
+  cat: string;
+  text: string;
+}
+
+export type AdVariant = 'default' | 'inline' | 'feed';
+
+const SKIP_PAGES = new Set([
+  '',
+  'index.html',
+  'community.html',
+  'feed.html',
+  'journal.html',
+  'messages.html',
+  'profile.html',
+  'admin.html',
+  'merecat-ai.html',
+  'library.html',
+  'contact.html',
+  'away.html',
+  'about.html',
+  'privacy.html',
+  'terms.html',
+  'turnstile.html',
+  'flashcards.html',
+]);
+
+/* One salt per tab visit: different visits naturally sample the Pareto schedule
+   distribution, while re-renders inside the same tab stay deterministic. */
+const SESSION_SALT = Math.floor(Math.random() * 0x7fffffff).toString(36);
+
+let inflightAds: Promise<AdsPayload | null> | null = null;
+const slotSeq = new WeakMap<Element, number>();
+const feedCounter = new WeakMap<Element, number>();
+
+function nextStamp(el: Element): number {
+  const n = (slotSeq.get(el) || 0) + 1;
+  slotSeq.set(el, n);
+  return n;
+}
+
+function unMaybe<T>(m: unknown): T | null {
+  return m instanceof Just ? (m as { value0: T }).value0 : null;
+}
+
+function pageFilename(): string {
+  if (typeof location === 'undefined') return '';
+  return (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+}
+
+function isBlockedAdUrl(): boolean {
+  const page = pageFilename();
+  if (page === 'messages.html' || page === 'journal.html') return true;
+  return typeof location !== 'undefined' && /[?&]dm=/.test(location.search || '');
+}
+
+export function loadAds(): Promise<AdsPayload | null> {
+  if (inflightAds) return inflightAds;
+  const t = typeof window !== 'undefined' ? (window as unknown as McWindowView).mcTransport : undefined;
+  const req: Promise<unknown> = t
+    ? t.cachedJson('/api/comments/ads' + t.freshParam('?'), t.freshOpts(), 300000)
+    : fetch('/api/comments/ads').then((r) => r.json());
+  inflightAds = req
+    .then((raw: unknown): AdsPayload | null => {
+      const d = raw as Partial<AdsPayload> | null;
+      if (!d || !d.ok || !d.settings || !Array.isArray(d.items)) return null;
+      return d as AdsPayload;
+    })
+    .catch(() => null)
+    .finally(() => { inflightAds = null; });
+  return inflightAds;
+}
+
+function ensureSupportCss(): void {
+  if (typeof document === 'undefined' || document.getElementById('mc-support-css')) return;
+  const link = document.createElement('link');
+  link.id = 'mc-support-css';
+  link.rel = 'stylesheet';
+  link.href = (typeof window !== 'undefined' && window.mcAsset) ? window.mcAsset('support.css') : 'support.css';
+  document.head.appendChild(link);
+}
+
+function safeBookUrl(url: string, slug: string): string {
+  const raw = (url || '').trim();
+  if (/^https:\/\//i.test(raw)) return raw;
+  return 'https://press.merecatholicity.com/titles/' + encodeURIComponent(slug || '') + '/';
+}
+
+function insertAfter(ref: Element, node: Node): void {
+  if (ref.parentNode) ref.parentNode.insertBefore(node, ref.nextSibling);
+}
+
+function insertBefore(ref: Element, node: Node): void {
+  if (ref.parentNode) ref.parentNode.insertBefore(node, ref);
+}
+
+function editionBadgeText(pick: AdPick): string {
+  const item = pick.item;
+  if (pick.ownWork) return 'This work in print';
+  if (item.collectionName) {
+    return item.seriesNo > 0 ? item.collectionName + ', No. ' + item.seriesNo : item.collectionName;
+  }
+  return 'In print';
+}
+
+function buildKicker(pick: AdPick): HTMLElement {
+  const kicker = document.createElement('div');
+  kicker.className = 'mc-edition-kicker';
+
+  const press = document.createElement('span');
+  press.className = 'mc-edition-press';
+  press.textContent = 'Lérins Press';
+  kicker.appendChild(press);
+
+  const badge = document.createElement('span');
+  badge.className = 'mc-edition-badge';
+  badge.textContent = editionBadgeText(pick);
+  kicker.appendChild(badge);
+  return kicker;
+}
+
+function extractPostText(post: Element, bodySelector: string): string {
+  const parts: string[] = [];
+  const body = post.querySelector(bodySelector);
+  if (body?.textContent) parts.push(body.textContent.trim());
+  const ogTitle = post.querySelector('.mc-og-title')?.textContent?.trim();
+  if (ogTitle) parts.push(ogTitle);
+  const ogDesc = post.querySelector('.mc-og-desc')?.textContent?.trim();
+  if (ogDesc) parts.push(ogDesc);
+  if (!parts.length && post.textContent) parts.push(post.textContent.trim());
+  return parts.join(' ').trim();
+}
+
+export function pickForContext(
+  payload: AdsPayload | null,
+  excludeSlugs: string[],
+  seedKey: string,
+  ctx: AdContext,
+): AdPick | null {
+  if (!payload || !payload.ok || !payload.settings || !payload.items.length) return null;
+  const seed = hashSeed(seedKey + ':' + SESSION_SALT);
+  return unMaybe<AdPick>(
+    pickAd(payload.settings)(payload.totalScheduled)(payload.items)(excludeSlugs)(seed)(ctx),
+  );
+}
+
+function renderFeedCard(pick: AdPick, href: string): HTMLElement {
+  const item = pick.item;
+  const aside = document.createElement('aside');
+  aside.className = 'mc-edition mc-edition-feed';
+  aside.setAttribute('aria-label', 'Lérins Press edition');
+
+  aside.appendChild(buildKicker(pick));
+
+  const og = document.createElement('a');
+  og.className = 'mc-og mc-edition-og';
+  og.href = href;
+
+  const imgWrap = document.createElement('div');
+  imgWrap.className = 'mc-og-img mc-edition-og-img';
+  const img = document.createElement('img');
+  img.className = 'mc-og-pic mc-edition-og-pic';
+  img.src = '/api/comments/ads/cover?slug=' + encodeURIComponent(item.slug) + '&kind=card';
+  img.alt = '';
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  let swapped = false;
+  img.addEventListener('error', () => {
+    if (swapped) return;
+    swapped = true;
+    img.src = 'theme/lerins-shield.webp';
+    imgWrap.classList.add('mc-edition-og-shield');
+  });
+  imgWrap.appendChild(img);
+  og.appendChild(imgWrap);
+
+  const body = document.createElement('div');
+  body.className = 'mc-og-body';
+
+  const siteLine = document.createElement('div');
+  siteLine.className = 'mc-og-site';
+  const dom = document.createElement('span');
+  dom.className = 'mc-og-dom';
+  dom.textContent = 'press.merecatholicity.com';
+  siteLine.appendChild(dom);
+  if (item.author) {
+    const authorSpan = document.createElement('span');
+    authorSpan.className = 'mc-og-name';
+    authorSpan.textContent = item.author;
+    siteLine.appendChild(authorSpan);
+  }
+  body.appendChild(siteLine);
+
+  const titleEl = document.createElement('div');
+  titleEl.className = 'mc-og-title';
+  titleEl.textContent = item.title;
+  body.appendChild(titleEl);
+
+  if (item.description) {
+    const descEl = document.createElement('div');
+    descEl.className = 'mc-og-desc';
+    descEl.textContent = item.description;
+    body.appendChild(descEl);
+  }
+
+  og.appendChild(body);
+  aside.appendChild(og);
+
+  const goP = document.createElement('p');
+  goP.className = 'mc-edition-go';
+  const goA = document.createElement('a');
+  goA.href = href;
+  goA.textContent = 'View at Lérins Press';
+  goP.appendChild(goA);
+  aside.appendChild(goP);
+
+  return aside;
+}
+
+export function renderAdCard(pick: AdPick, variant: AdVariant = 'default'): HTMLElement {
+  ensureSupportCss();
+  const item = pick.item;
+  const href = safeBookUrl(item.url, item.slug);
+  if (variant === 'feed') return renderFeedCard(pick, href);
+
+  const aside = document.createElement('aside');
+  aside.className = 'mc-edition' + (variant === 'inline' ? ' mc-edition-inline' : '');
+  aside.setAttribute('aria-label', 'Lérins Press edition');
+
+  const coverLink = document.createElement('a');
+  coverLink.className = 'mc-edition-cover';
+  coverLink.href = href;
+  coverLink.tabIndex = -1;
+  coverLink.setAttribute('aria-hidden', 'true');
+
+  const img = document.createElement('img');
+  img.src = '/api/comments/ads/cover?slug=' + encodeURIComponent(item.slug);
+  img.alt = '';
+  img.width = 68;
+  img.height = 102;
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  let swapped = false;
+  img.addEventListener('error', () => {
+    if (swapped) return;
+    swapped = true;
+    img.src = 'theme/lerins-shield.webp';
+  });
+  coverLink.appendChild(img);
+  aside.appendChild(coverLink);
+
+  const txt = document.createElement('div');
+  txt.className = 'mc-edition-txt';
+  txt.appendChild(buildKicker(pick));
+
+  const titleP = document.createElement('p');
+  titleP.className = 'mc-edition-title';
+  const titleA = document.createElement('a');
+  titleA.href = href;
+  titleA.textContent = item.title;
+  titleP.appendChild(titleA);
+  txt.appendChild(titleP);
+
+  if (item.author) {
+    const authorP = document.createElement('p');
+    authorP.className = 'mc-edition-author';
+    authorP.textContent = item.author;
+    txt.appendChild(authorP);
+  }
+
+  if (item.description) {
+    const descP = document.createElement('p');
+    descP.className = 'mc-edition-desc';
+    descP.textContent = item.description;
+    txt.appendChild(descP);
+  }
+
+  const goP = document.createElement('p');
+  goP.className = 'mc-edition-go';
+  const goA = document.createElement('a');
+  goA.href = href;
+  goA.textContent = 'See this edition';
+  goP.appendChild(goA);
+  txt.appendChild(goP);
+
+  aside.appendChild(txt);
+  return aside;
+}
+
+function findPageAnchor(main: Element): { kind: 'after' | 'before'; node: Element } | null {
+  const titleHeader = main.querySelector('header#title-block-header');
+  if (titleHeader) return { kind: 'after', node: titleHeader };
+
+  const bibleReader = main.querySelector('#bible-reader');
+  if (bibleReader) return { kind: 'before', node: bibleReader };
+
+  const h1 = main.querySelector('h1');
+  if (!h1) return null;
+  let ref: Element = h1;
+  while (ref.nextElementSibling && ref.nextElementSibling.tagName === 'P' && ref.nextElementSibling.classList.contains('canon')) {
+    ref = ref.nextElementSibling;
+  }
+  return { kind: 'after', node: ref };
+}
+
+function syncSidebarRail(payload: AdsPayload | null, page: string, contextText: string): void {
+  const rail = document.querySelector<HTMLAnchorElement>('a.mc-sb-press');
+  if (!rail) return;
+  if (isBlockedAdUrl() || (payload && !payload.settings.enabled)) {
+    rail.hidden = true;
+    return;
+  }
+  if (!payload || !payload.ok || !payload.items.length) {
+    rail.hidden = false;
+    return;
+  }
+
+  const pick = pickForContext(payload, [], 'rail:' + page, {
+    surface: 'rail',
+    page,
+    shelf: '',
+    cat: '',
+    text: contextText,
+  });
+  if (!pick) {
+    rail.hidden = true;
+    return;
+  }
+
+  rail.hidden = false;
+  const item = pick.item;
+  rail.href = safeBookUrl(item.url, item.slug);
+  rail.title = item.title;
+  rail.setAttribute('aria-label', 'Lérins Press. ' + item.title);
+
+  const img = rail.querySelector('img');
+  if (img) {
+    const coverSrc = '/api/comments/ads/cover?slug=' + encodeURIComponent(item.slug);
+    if (img.getAttribute('src') !== coverSrc) {
+      img.src = coverSrc;
+    }
+    if (!img.dataset.mcRailFallback) {
+      img.dataset.mcRailFallback = '1';
+      img.addEventListener('error', () => {
+        if (img.getAttribute('src') !== 'theme/lerins-shield.webp') {
+          img.src = 'theme/lerins-shield.webp';
+        }
+      });
+    }
+  }
+  const more = rail.querySelector('.mc-sb-press-more');
+  if (more) more.textContent = item.title;
+  const go = rail.querySelector('.mc-sb-press-go');
+  if (go) go.textContent = 'View edition ›';
+}
+
+export async function syncAds(): Promise<void> {
+  if (typeof document === 'undefined') return;
+  if (isBlockedAdUrl()) {
+    const rail = document.querySelector<HTMLAnchorElement>('a.mc-sb-press');
+    if (rail) rail.hidden = true;
+    return;
+  }
+
+  const boardIdxSlot = document.querySelector('[data-ad-board-index]');
+  if (boardIdxSlot && !boardIdxSlot.hasChildNodes()) {
+    void syncBoardSlot(boardIdxSlot, '');
+  }
+  const boardCatSlot = document.querySelector('[data-ad-board-cat]');
+  if (boardCatSlot && !boardCatSlot.hasChildNodes()) {
+    const catHost = boardCatSlot.closest('mc-board-cat') as (Element & { catKey?: string }) | null;
+    if (catHost?.catKey) void syncBoardSlot(boardCatSlot, catHost.catKey);
+  }
+  const libSlot = document.querySelector('[data-ad-library]');
+  if (libSlot) {
+    const libHost = libSlot.closest('mc-library') as (Element & { cat?: string; filter?: string }) | null;
+    if (libHost) void syncLibrary(libHost, libHost.cat || '', libHost.filter || '');
+  }
+
+  const page = pageFilename();
+  const main = document.querySelector('main');
+  const needsPageAd = !!main
+    && !main.classList.contains('mc-app-home')
+    && !SKIP_PAGES.has(page)
+    && !/-p\d+\.html$/.test(page)
+    && !document.querySelector('script[src*="flash.js"]');
+  const rail = document.querySelector('a.mc-sb-press');
+  if (!needsPageAd && !rail) return;
+
+  const stamp = main ? nextStamp(main) : 0;
+  const isArticle = document.querySelector('section[data-comments]') !== null
+    || page === 'where-to-begin.html'
+    || page === 'resources.html';
+  const surface = isArticle ? 'articles' : 'library';
+  const contextText = ((document.title || '') + ' ' + (main?.querySelector('h1')?.textContent || '')).trim();
+
+  const payload = await loadAds();
+  if (pageFilename() !== page || isBlockedAdUrl()) return;
+
+  syncSidebarRail(payload, page, contextText);
+
+  if (!needsPageAd || !main || !main.isConnected || slotSeq.get(main) !== stamp) return;
+
+  main.querySelectorAll('[data-mc-page-ad]').forEach((el) => el.remove());
+  const pick = pickForContext(payload, [], 'page:' + page, {
+    surface,
+    page,
+    shelf: '',
+    cat: '',
+    text: contextText,
+  });
+  if (!pick) return;
+
+  const anchor = findPageAnchor(main);
+  if (!anchor) return;
+  const card = renderAdCard(pick, 'default');
+  card.setAttribute('data-mc-page-ad', pick.item.slug);
+  if (anchor.kind === 'before') insertBefore(anchor.node, card);
+  else insertAfter(anchor.node, card);
+}
+
+export async function syncLibrary(host: Element, catId: string, filterQuery: string): Promise<void> {
+  if (isBlockedAdUrl()) return;
+  const slot = host.querySelector('[data-ad-library]');
+  if (!slot) return;
+
+  const stamp = nextStamp(slot);
+  const q = (filterQuery || '').trim();
+  const surface = q ? 'search' : 'library';
+  const shelf = q ? '' : catId;
+  const variant: AdVariant = q ? 'inline' : 'default';
+  const text = q || ((host.querySelector('.mc-lib-title')?.textContent || '')
+    + ' ' + (host.querySelector('.mc-lib-intro')?.textContent || '')).trim();
+
+  const payload = await loadAds();
+  if (!slot.isConnected || slotSeq.get(slot) !== stamp) return;
+
+  slot.textContent = '';
+  const pick = pickForContext(payload, [], 'lib:' + surface + ':' + shelf + ':' + q, {
+    surface,
+    page: 'library.html',
+    shelf,
+    cat: '',
+    text,
+  });
+  if (pick) slot.appendChild(renderAdCard(pick, variant));
+}
+
+export async function syncBoardSlot(slot: Element | null, catKey: string): Promise<void> {
+  if (!slot || isBlockedAdUrl()) return;
+  if (catKey === 'adminsonly') {
+    slot.textContent = '';
+    return;
+  }
+
+  const stamp = nextStamp(slot);
+  const catHost = slot.closest('mc-board-cat');
+  const text = catKey
+    ? ((catHost?.querySelector('.mc-screen-title')?.textContent || '')
+      + ' ' + (catHost?.querySelector('.board-cat-desc')?.textContent || '')).trim()
+    : 'Christian theology church history classics';
+
+  const payload = await loadAds();
+  if (!slot.isConnected || slotSeq.get(slot) !== stamp) return;
+
+  slot.textContent = '';
+  const pick = pickForContext(payload, [], 'board:' + catKey, {
+    surface: 'forum_index',
+    page: 'community.html',
+    shelf: '',
+    cat: catKey,
+    text,
+  });
+  if (pick) slot.appendChild(renderAdCard(pick, catKey ? 'inline' : 'default'));
+}
+
+export function syncTopicWith(
+  list: Element | null,
+  payload: AdsPayload | null,
+  catKey: string,
+  topicTitle: string,
+  pageNum: number,
+): void {
+  if (!list) return;
+  list.querySelectorAll('[data-mc-topic-ad]').forEach((el) => el.remove());
+
+  if (isBlockedAdUrl() || catKey === 'adminsonly' || !payload || !payload.ok || !payload.settings || !payload.items.length) return;
+  if (!surfaceEnabled(payload.settings)('topic')) return;
+
+  const every = clampTopicEvery(payload.settings.topicEvery);
+  const posts = Array.from(list.children).filter((el) => el.classList.contains('comment'));
+  const usedOnPage: string[] = [];
+
+  for (let i = 0; i < posts.length; i += 1) {
+    if ((i + 1) % every !== 0) continue;
+    const post = posts[i];
+    const prevPost = i > 0 ? posts[i - 1] : null;
+    const text = [
+      topicTitle,
+      prevPost ? extractPostText(prevPost, '.comment-body') : '',
+      extractPostText(post, '.comment-body'),
+    ].join(' ').trim();
+
+    const pick = pickForContext(
+      payload,
+      usedOnPage,
+      'topic:' + catKey + ':' + topicTitle + ':' + pageNum + ':' + i,
+      {
+        surface: 'topic',
+        page: 'community.html',
+        shelf: '',
+        cat: catKey,
+        text,
+      },
+    );
+    if (!pick) continue;
+
+    usedOnPage.push(pick.item.slug);
+    const card = renderAdCard(pick, 'inline');
+    card.setAttribute('data-mc-topic-ad', pick.item.slug);
+    insertAfter(post, card);
+  }
+}
+
+export async function syncTopic(
+  list: Element | null,
+  catKey: string,
+  topicTitle: string,
+  pageNum: number,
+): Promise<void> {
+  if (!list) return;
+  if (isBlockedAdUrl() || catKey === 'adminsonly') {
+    list.querySelectorAll('[data-mc-topic-ad]').forEach((el) => el.remove());
+    return;
+  }
+
+  const stamp = nextStamp(list);
+  const payload = await loadAds();
+  if (!list.isConnected || slotSeq.get(list) !== stamp) return;
+  syncTopicWith(list, payload, catKey, topicTitle, pageNum);
+}
+
+export async function syncSearch(slot: Element | null, query: string, catKey: string): Promise<void> {
+  if (!slot || isBlockedAdUrl()) return;
+  const q = (query || '').trim();
+  if (!q) {
+    slot.textContent = '';
+    return;
+  }
+
+  const stamp = nextStamp(slot);
+  const payload = await loadAds();
+  if (!slot.isConnected || slotSeq.get(slot) !== stamp) return;
+
+  slot.textContent = '';
+  const pick = pickForContext(payload, [], 'search:' + catKey + ':' + q, {
+    surface: 'search',
+    page: 'community.html',
+    shelf: '',
+    cat: catKey,
+    text: q,
+  });
+  if (pick) slot.appendChild(renderAdCard(pick, 'inline'));
+}
+
+export function interlaceFeedWith(wrap: Element | null, payload: AdsPayload | null): void {
+  if (!wrap) return;
+  if (isBlockedAdUrl() || !payload || !payload.ok || !payload.settings || !payload.items.length || !surfaceEnabled(payload.settings)('feed')) {
+    wrap.querySelectorAll('[data-mc-feed-ad]').forEach((el) => el.remove());
+    return;
+  }
+
+  /* Drop any ad whose preceding post was removed by MAX_NODES pruning. */
+  for (const ad of Array.from(wrap.querySelectorAll('[data-mc-feed-ad]'))) {
+    const prev = ad.previousElementSibling;
+    const adFor = ad.getAttribute('data-mc-feed-ad-for');
+    if (!prev || !prev.classList.contains('wall-post') || prev.getAttribute('data-feed-seq') !== adFor) {
+      ad.remove();
+    }
+  }
+
+  const posts = Array.from(wrap.children).filter((el) => el.classList.contains('wall-post'));
+  let lastSeqIdx = -1;
+  for (let i = posts.length - 1; i >= 0; i -= 1) {
+    if (posts[i].hasAttribute('data-feed-seq')) {
+      lastSeqIdx = i;
+      break;
+    }
+  }
+
+  let seq = feedCounter.get(wrap) || 0;
+  for (let i = 0; i < posts.length; i += 1) {
+    const post = posts[i];
+    if (post.hasAttribute('data-feed-seq')) continue;
+    /* Live-prepended posts sit before already-numbered posts; skip numbering
+       them so existing scroll intervals never shift. */
+    if (lastSeqIdx !== -1 && i < lastSeqIdx) {
+      post.setAttribute('data-feed-seq', '0');
+      continue;
+    }
+    seq += 1;
+    post.setAttribute('data-feed-seq', String(seq));
+  }
+  feedCounter.set(wrap, seq);
+
+  const every = clampFeedEvery(payload.settings.feedEvery);
+  const usedSlugs = Array.from(wrap.querySelectorAll('[data-mc-feed-ad]'))
+    .map((el) => el.getAttribute('data-mc-feed-ad') || '')
+    .filter(Boolean);
+
+  for (let i = 0; i < posts.length; i += 1) {
+    const post = posts[i];
+    const n = Number(post.getAttribute('data-feed-seq') || 0);
+    if (!n || n % every !== 0) continue;
+    const next = post.nextElementSibling;
+    if (next && next.getAttribute('data-mc-feed-ad-for') === String(n)) continue;
+
+    const textParts: string[] = [];
+    for (let k = Math.max(0, i - 2); k <= i; k += 1) {
+      const pText = extractPostText(posts[k], '.wall-body, .comment-body');
+      if (pText) textParts.push(pText);
+    }
+
+    const pick = pickForContext(payload, usedSlugs, 'feed:' + n, {
+      surface: 'feed',
+      page: pageFilename() || 'feed.html',
+      shelf: '',
+      cat: '',
+      text: textParts.join(' '),
+    });
+    if (!pick) continue;
+
+    usedSlugs.push(pick.item.slug);
+    const card = renderAdCard(pick, 'feed');
+    card.setAttribute('data-mc-feed-ad', pick.item.slug);
+    card.setAttribute('data-mc-feed-ad-for', String(n));
+    insertAfter(post, card);
+  }
+}
+
+export async function interlaceFeed(wrap: Element | null): Promise<void> {
+  if (!wrap || isBlockedAdUrl()) return;
+  const stamp = nextStamp(wrap);
+  const payload = await loadAds();
+  if (!wrap.isConnected || slotSeq.get(wrap) !== stamp) return;
+  interlaceFeedWith(wrap, payload);
+}
+
+export function interlaceFeedCommentsWith(
+  list: Element | null,
+  payload: AdsPayload | null,
+  postBody = '',
+): void {
+  if (!list) return;
+  list.querySelectorAll('[data-mc-feed-comment-ad]').forEach((el) => el.remove());
+
+  if (isBlockedAdUrl() || !payload || !payload.ok || !payload.settings || !payload.items.length) return;
+  if (!surfaceEnabled(payload.settings)('feed')) return;
+
+  const every = clampFeedEvery(payload.settings.feedEvery);
+  const comments = Array.from(list.children).filter((el) => el.classList.contains('wall-comment'));
+  const usedSlugs: string[] = [];
+
+  for (let i = 0; i < comments.length; i += 1) {
+    if ((i + 1) % every !== 0) continue;
+    const comment = comments[i];
+    const prevComment = i > 0 ? comments[i - 1] : null;
+    const text = [
+      postBody,
+      prevComment ? extractPostText(prevComment, '.comment-body') : '',
+      extractPostText(comment, '.comment-body'),
+    ].join(' ').trim();
+
+    const pick = pickForContext(payload, usedSlugs, 'feedc:' + i + ':' + postBody.slice(0, 48), {
+      surface: 'feed',
+      page: pageFilename() || 'feed.html',
+      shelf: '',
+      cat: '',
+      text,
+    });
+    if (!pick) continue;
+
+    usedSlugs.push(pick.item.slug);
+    const card = renderAdCard(pick, 'inline');
+    card.setAttribute('data-mc-feed-comment-ad', pick.item.slug);
+    insertAfter(comment, card);
+  }
+}
+
+export async function interlaceFeedComments(list: Element | null, postBody = ''): Promise<void> {
+  if (!list || isBlockedAdUrl()) return;
+  const stamp = nextStamp(list);
+  const payload = await loadAds();
+  if (!list.isConnected || slotSeq.get(list) !== stamp) return;
+  interlaceFeedCommentsWith(list, payload, postBody);
+}
+
+const mcAds = {
+  syncAds,
+  syncLibrary,
+  syncBoardSlot,
+  syncTopic,
+  syncSearch,
+  interlaceFeed,
+  interlaceFeedComments,
+};
+
+if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+  (window as unknown as McWindowView).mcAds = mcAds;
+  document.dispatchEvent(new CustomEvent('mc-ads-ready'));
+}

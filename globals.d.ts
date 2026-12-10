@@ -31,8 +31,19 @@ interface McStore {
 
 interface McInstall { evt: any; available?: () => boolean; prompt: () => void; }
 
+interface McAds {
+  syncAds: () => Promise<void>;
+  syncLibrary: (host: Element, catId: string, filterQuery: string) => Promise<void>;
+  syncBoardSlot: (slot: Element | null, catKey: string) => Promise<void>;
+  syncTopic: (list: Element | null, catKey: string, topicTitle: string, pageNum: number) => Promise<void>;
+  syncSearch: (slot: Element | null, query: string, catKey: string) => Promise<void>;
+  interlaceFeed: (wrap: Element | null) => Promise<void>;
+  interlaceFeedComments: (list: Element | null, postBody?: string) => Promise<void>;
+}
+
 declare global {
   interface Window {
+    mcAds?: McAds;
     mcCore?: McCore;
     mcStore?: McStore;
     mcApi?: Record<string, (...args: any[]) => any>;

@@ -122,6 +122,7 @@ class McTopic extends LitElement {
           list.appendChild(node);
           node.classList.add('mc-live-new');
           setTimeout(() => { node.classList.remove('mc-live-new'); }, 2200);
+          import('./board_door.ts').then((m) => m.syncTopic(list, d.cat, d.topic?.title || '', d.page || 1), () => {});
         }
       } else if (replyPage > d.page) {
         /* it opened (or filled) a later page — nudge with a pill to jump there */
@@ -171,14 +172,17 @@ class McTopic extends LitElement {
       if (!fresh || !fresh.ok || fresh.page !== d.page) return;
       const list = this.querySelector('.comments-list');
       if (!list) return;
+      let added = false;
       (fresh.replies || []).forEach((c: any) => {
         if (!this.querySelector('#comment-' + c.id)) {
           list.appendChild(kit.commentNode(c, false, { topicId: this.topicId }));
+          added = true;
         }
       });
       d.total = fresh.total;
       d.replies = fresh.replies;
       this._painted = JSON.stringify([d.page, d.topic, d.replies]);
+      if (added) import('./board_door.ts').then((m) => m.syncTopic(list, d.cat, d.topic?.title || '', d.page || 1), () => {});
       this.requestUpdate();   // pages may have grown while we were away
     }).catch(() => {});
   }
@@ -211,6 +215,7 @@ class McTopic extends LitElement {
         if (kit.reactLoadMine) kit.reactLoadMine('post', (d.page === 1 ? [d.topic.id] : []).concat((d.replies || []).map((c: any) => c.id)));
         if (!document.activeElement || document.activeElement === document.body) this.scrollToHash();
         kit.annotateMeta('board:' + d.cat);
+        import('./board_door.ts').then((m) => m.syncTopic(list, d.cat, d.topic?.title || '', d.page || 1), () => {});
       }
     }
     /* the watch toggle (kit machinery) + the save-for-later toggle */
@@ -366,7 +371,13 @@ class McSearch extends LitElement {
       .catch(() => { this.count = ''; this.d = { error: true }; });
   }
   firstUpdated() { this.mountForm(); this.mountSelects(); }
-  updated() { this.mountSnippets(); this.mountSelects(); }
+  updated() {
+    this.mountSnippets();
+    this.mountSelects();
+    if (this.q && this.q.trim()) {
+      import('./board_door.ts').then((m) => m.syncSearch(this.querySelector('[data-ad-search]'), this.q, this.cat0), () => {});
+    }
+  }
   /* App bottom-sheet pickers over the category + sort selects on phones (desktop
      keeps the native selects). Re-applied each render; mcSelectSheet is
      re-entrant, so a Lit reconcile that drops the button rebuilds it. */
@@ -465,6 +476,7 @@ class McSearch extends LitElement {
         ${this.d && this.d.error ? html`<p class="comments-status">Search could not be run.${retryTpl(this, { kit: this.kit })}</p>` : nothing}
       </div>
       ${d && d.items && d.items.length ? pagerTpl(d.total, d.per, d.page, href) : nothing}
+      ${this.q && this.q.trim() ? html`<div data-ad-search></div>` : nothing}
     `;
   }
 }

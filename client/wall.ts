@@ -337,6 +337,10 @@ export function installWall(B: Boot) {
           list.textContent = '';
           if (!d || !d.ok) { list.appendChild(el('p', 'comments-status', 'Could not load comments.')); return; }
           (d.comments || []).forEach(function (c: any) { list.appendChild(wallCommentNode(c, post)); });
+          if (window.mcAds) window.mcAds.interlaceFeedComments(list, post.body || '');
+          document.addEventListener('mc-ads-ready', function () {
+            if (list.isConnected && window.mcAds) window.mcAds.interlaceFeedComments(list, post.body || '');
+          }, { signal: bootSig });
           /* a reaction's bell lands on the comment (#wc-<id>), lit for a moment */
           var want = /^#wc-\d+$/.test(location.hash) ? list.querySelector(location.hash) : null;
           if (want) {
@@ -795,6 +799,7 @@ trace('submit: feed post');
           } else { done = true; }
         }
         prune();
+        if (window.mcAds) window.mcAds.interlaceFeed(wrap);
       }).catch(function () { loading = false; status.textContent = 'Could not load. Reload the page.'; });
     }
     if ('IntersectionObserver' in window) {
@@ -805,6 +810,9 @@ trace('submit: feed post');
       more.addEventListener('click', load); wrap.appendChild(more);
     }
     load();
+    document.addEventListener('mc-ads-ready', function () {
+      if (window.mcAds) window.mcAds.interlaceFeed(wrap);
+    }, { signal: bootSig });
     return {
       wrap: wrap,
       prepend: function (row: any, live?: boolean) {

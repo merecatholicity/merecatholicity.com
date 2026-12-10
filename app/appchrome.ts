@@ -1880,7 +1880,7 @@ export function installChrome() {
     if (main) mountLibrary(main);
   }
 
-  function sync() { syncThemeArt(); tabbar.sync(); appbar.sync(); deskbar.sync(); sidebar.sync(); mountHome(); mountLibraryHook(); }
+  function sync() { syncThemeArt(); tabbar.sync(); appbar.sync(); deskbar.sync(); sidebar.sync(); mountHome(); mountLibraryHook(); import('./views/board_door.ts').then((m) => m.syncAds(), () => {}); }
 
   /* Instant navigation feedback: the shell calls this INSIDE the click event,
      before a single byte has been asked for, so the chrome is already at the

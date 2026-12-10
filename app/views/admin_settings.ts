@@ -1,25 +1,47 @@
 /* Platform settings screens (Admin UI Slice S-B, 2026-12-08, docs/architecture/ADMIN_UI.md).
-   Defines the four Platform screens on the closed adm-* primitive set:
+   Defines the five Platform screens on the closed adm-* primitive set:
      - <mc-adm-features>  Features (?settings=features)
      - <mc-adm-comments>  Comments sections (?settings=comments)
      - <mc-adm-media>     Media and storage (?settings=media)
-     - <mc-adm-calls>     Messages and calls (?settings=calls) */
+     - <mc-adm-calls>     Messages and calls (?settings=calls)
+     - <mc-adm-ads>       Ads (?settings=ads) */
 
 import { LitElement, html, nothing } from 'lit';
 import type { TemplateResult } from 'lit';
 import { clampDmRetentionDays, clampRetentionDays } from '../../purescript/output/Domain.Media/index.js';
+import {
+  bucketForCollection,
+  clampFeedEvery,
+  clampRefreshMins,
+  clampTopSchedulePct,
+  clampTopWeightPct,
+  clampTopicEvery,
+  defaults as adsDefaults,
+  feedEveryRange,
+  isTopTierRank,
+  refreshMinsRange,
+  switchFrom as adsSwitchFrom,
+  topSchedulePctRange,
+  topWeightPctRange,
+  topicEveryRange,
+} from '../../purescript/output/Domain.Ads/index.js';
+import { fetchRetry } from '../transport.ts';
 import { findScreen } from './admin_registry.ts';
 import type { AdminScreenSpec } from './admin_registry.ts';
 import {
   SettingsCard,
+  act,
   adminPage,
   adminRead,
   adminWrite,
+  button,
   card,
   dangerZone,
+  empty,
   factRow,
   failed,
   fmtQty,
+  item,
   loading,
   numberRow,
   pill,
@@ -38,6 +60,7 @@ const FEATURES_SCREEN = findScreen('features') as AdminScreenSpec;
 const COMMENTS_SCREEN = findScreen('comments') as AdminScreenSpec;
 const MEDIA_SCREEN = findScreen('media') as AdminScreenSpec;
 const CALLS_SCREEN = findScreen('calls') as AdminScreenSpec;
+const ADS_SCREEN = findScreen('ads') as AdminScreenSpec;
 
 const MB = 1048576;
 const GB = 1073741824;
@@ -1276,3 +1299,477 @@ class McAdmCalls extends AdminSettingsBase {
   }
 }
 customElements.define(CALLS_SCREEN.tag, McAdmCalls);
+
+/* ---- 5. Ads (<mc-adm-ads>, ?settings=ads) ---- */
+
+interface AdCatalogItem {
+  slug: string;
+  title: string;
+  author: string;
+  url: string;
+  collection: string;
+  collectionName: string;
+  description: string;
+  scheduleRank: number;
+}
+
+interface AdsCatalogData {
+  items: AdCatalogItem[];
+  totalScheduled: number;
+  fetchedAt: number;
+  revised: string;
+}
+
+const ADS_PAGE_SIZE = 20;
+
+function readAdsSwitch(raw: unknown): boolean {
+  return raw == null ? true : Boolean(adsSwitchFrom(String(raw)));
+}
+
+function readAdsInt(raw: unknown, def: number, clamp: (n: number) => number): string {
+  const s = raw == null ? '' : String(raw).trim();
+  if (!s) return String(def);
+  const n = Number(s);
+  return Number.isFinite(n) ? String(clamp(Math.round(n))) : String(def);
+}
+
+function writeAdsInt(shown: unknown, def: number, clamp: (n: number) => number): string {
+  const s = String(shown == null ? '' : shown).trim();
+  const n = s === '' ? def : Number(s);
+  return String(clamp(Number.isFinite(n) ? Math.round(n) : def));
+}
+
+function adsBucketLabel(col: string): string {
+  const b = String(bucketForCollection(col || ''));
+  if (b === 'politics') return 'Politics';
+  if (b === 'classics') return 'Classics';
+  return 'Religious';
+}
+
+function parseAdsCatalog(raw: unknown): AdsCatalogData | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const obj = raw as Record<string, unknown>;
+  const src =
+    obj.catalog && typeof obj.catalog === 'object'
+      ? (obj.catalog as Record<string, unknown>)
+      : obj.catalogue && typeof obj.catalogue === 'object'
+        ? (obj.catalogue as Record<string, unknown>)
+        : obj;
+  const rawItems = Array.isArray(src.items) ? src.items : Array.isArray(obj.items) ? obj.items : null;
+  if (!rawItems) return null;
+  const items: AdCatalogItem[] = [];
+  for (const entry of rawItems) {
+    if (!entry || typeof entry !== 'object') continue;
+    const e = entry as Record<string, unknown>;
+    const title = String(e.title ?? '').trim();
+    if (!title) continue;
+    const rawRank = Number(e.scheduleRank ?? e.schedule_rank);
+    items.push({
+      slug: String(e.slug ?? ''),
+      title,
+      author: String(e.author ?? ''),
+      url: String(e.url ?? ''),
+      collection: String(e.collection ?? ''),
+      collectionName: String(e.collectionName ?? e.collection_name ?? ''),
+      description: String(e.description ?? ''),
+      scheduleRank: Number.isFinite(rawRank) ? rawRank : -1,
+    });
+  }
+  const rawFetched = Number(src.fetchedAt ?? src.fetched_at ?? obj.fetchedAt ?? obj.fetched_at ?? 0);
+  const fetchedAt = Number.isFinite(rawFetched) && rawFetched > 0
+    ? (rawFetched > 1e12 ? Math.floor(rawFetched / 1000) : Math.floor(rawFetched))
+    : 0;
+  const rawTotal = Number(src.totalScheduled ?? src.total_scheduled ?? obj.totalScheduled ?? obj.total_scheduled ?? 0);
+  const totalScheduled = Number.isFinite(rawTotal) && rawTotal >= 0 ? Math.floor(rawTotal) : 0;
+  const revised = String(src.revised ?? obj.revised ?? '').trim();
+  return { items, totalScheduled, fetchedAt, revised };
+}
+
+class McAdmAds extends AdminSettingsBase {
+  protected readonly screen = ADS_SCREEN;
+  protected readonly loadCardTitle = 'Ads';
+
+  static properties = {
+    ...AdminSettingsBase.properties,
+    catalog: { state: true },
+    catLoading: { state: true },
+    catErr: { state: true },
+    syncing: { state: true },
+    syncStatus: { state: true },
+    catLimit: { state: true },
+  };
+  declare catalog: AdsCatalogData | null;
+  declare catLoading: boolean;
+  declare catErr: string;
+  declare syncing: boolean;
+  declare syncStatus: string;
+  declare catLimit: number;
+
+  private readonly _placementsCard: SettingsCard;
+  private readonly _frequencyCard: SettingsCard;
+
+  constructor() {
+    super();
+    this.catalog = null;
+    this.catLoading = false;
+    this.catErr = '';
+    this.syncing = false;
+    this.syncStatus = '';
+    this.catLimit = ADS_PAGE_SIZE;
+
+    this._placementsCard = new SettingsCard(this, {
+      screen: 'ads',
+      card: 'placements',
+      getHash: () => this.getHash(),
+      fields: [
+        {
+          key: 'ads_enabled',
+          read: (s) => readAdsSwitch(s.ads_enabled),
+          write: (v) => (v ? '1' : '0'),
+          confirmOff: 'Turn off Lérins Press book recommendations across the entire site?',
+        },
+        {
+          key: 'ads_library_on',
+          read: (s) => readAdsSwitch(s.ads_library_on),
+          write: (v) => (v ? '1' : '0'),
+        },
+        {
+          key: 'ads_articles_on',
+          read: (s) => readAdsSwitch(s.ads_articles_on),
+          write: (v) => (v ? '1' : '0'),
+        },
+        {
+          key: 'ads_forum_index_on',
+          read: (s) => readAdsSwitch(s.ads_forum_index_on),
+          write: (v) => (v ? '1' : '0'),
+        },
+        {
+          key: 'ads_topic_on',
+          read: (s) => readAdsSwitch(s.ads_topic_on),
+          write: (v) => (v ? '1' : '0'),
+        },
+        {
+          key: 'ads_feed_on',
+          read: (s) => readAdsSwitch(s.ads_feed_on),
+          write: (v) => (v ? '1' : '0'),
+        },
+        {
+          key: 'ads_search_on',
+          read: (s) => readAdsSwitch(s.ads_search_on),
+          write: (v) => (v ? '1' : '0'),
+        },
+      ],
+      save: (dirty) => this.saveSettings(dirty),
+    });
+
+    this._frequencyCard = new SettingsCard(this, {
+      screen: 'ads',
+      card: 'frequency',
+      getHash: () => this.getHash(),
+      fields: [
+        {
+          key: 'ads_feed_every',
+          read: (s) => readAdsInt(s.ads_feed_every, adsDefaults.feedEvery, clampFeedEvery),
+          write: (v) => writeAdsInt(v, adsDefaults.feedEvery, clampFeedEvery),
+        },
+        {
+          key: 'ads_topic_every',
+          read: (s) => readAdsInt(s.ads_topic_every, adsDefaults.topicEvery, clampTopicEvery),
+          write: (v) => writeAdsInt(v, adsDefaults.topicEvery, clampTopicEvery),
+        },
+        {
+          key: 'ads_top_schedule_pct',
+          read: (s) => readAdsInt(s.ads_top_schedule_pct, adsDefaults.topSchedulePct, clampTopSchedulePct),
+          write: (v) => writeAdsInt(v, adsDefaults.topSchedulePct, clampTopSchedulePct),
+        },
+        {
+          key: 'ads_top_weight_pct',
+          read: (s) => readAdsInt(s.ads_top_weight_pct, adsDefaults.topWeightPct, clampTopWeightPct),
+          write: (v) => writeAdsInt(v, adsDefaults.topWeightPct, clampTopWeightPct),
+        },
+        {
+          key: 'ads_refresh_mins',
+          read: (s) => readAdsInt(s.ads_refresh_mins, adsDefaults.refreshMins, clampRefreshMins),
+          write: (v) => writeAdsInt(v, adsDefaults.refreshMins, clampRefreshMins),
+        },
+      ],
+      save: (dirty) => this.saveSettings(dirty),
+    });
+  }
+
+  protected override _load(): void {
+    super._load();
+    const kit = this.kit;
+    if (kit && kit.isAdmin() && !this.catalog && !this.catLoading) {
+      void this._loadCatalog();
+    }
+  }
+
+  protected hydrateCards(s: Record<string, string>): void {
+    this._placementsCard.hydrate(s);
+    this._frequencyCard.hydrate(s);
+  }
+
+  private async _loadCatalog(): Promise<void> {
+    const kit = this.kit;
+    if (!kit || this.catLoading) return;
+    this.catLoading = true;
+    this.catErr = '';
+    try {
+      const res = await fetchRetry(kit.API + '/ads?fresh=1', { cache: 'no-store' }, [1000, 3000]);
+      const data = (await res.json()) as Record<string, unknown>;
+      if (!res.ok || !data || data.ok === false) {
+        const msg = data && typeof data.error === 'string' ? data.error : 'Could not load catalogue';
+        this.catErr = msg;
+        return;
+      }
+      const cat = parseAdsCatalog(data);
+      if (!cat) {
+        this.catErr = 'Could not load catalogue';
+        return;
+      }
+      this.catalog = cat;
+    } catch (err) {
+      void err;
+      this.catErr = 'Check your connection and try again';
+    } finally {
+      this.catLoading = false;
+    }
+  }
+
+  private async _syncCatalog(): Promise<void> {
+    const kit = this.kit;
+    if (!kit || this.syncing) return;
+    this.syncStatus = 'Syncing…';
+    await act(kit, {
+      verb: 'Sync catalogue now',
+      run: () => adminWrite<Record<string, unknown>>(kit, '/admin/ads/refresh', { key: kit.state.key }),
+      onBusy: (b) => { this.syncing = b; },
+      onStatus: (msg) => {
+        this.syncStatus = msg.replace(/^Could not sync catalogue now/, 'Could not sync catalogue').replace(/\.+$/, '');
+      },
+      okMessage: (raw) => {
+        const cat = parseAdsCatalog(raw);
+        if (cat) {
+          this.catalog = cat;
+          this.catErr = '';
+          this.catLimit = ADS_PAGE_SIZE;
+          const n = cat.items.length;
+          return 'Synced ' + n + (n === 1 ? ' released book' : ' released books');
+        }
+        return 'Synced catalogue';
+      },
+    });
+  }
+
+  private _renderCatalogCard(kit: AdminKit, s: Record<string, string>): TemplateResult {
+    const syncBtn = html`<div class="adm-card-foot">${button({
+      verb: 'Sync catalogue now',
+      tone: 'primary',
+      busy: this.syncing,
+      onPress: () => { void this._syncCatalog(); },
+    })}</div>`;
+
+    if (this.catLoading && !this.catalog) {
+      return card({
+        kind: 'actions',
+        title: 'Catalogue sync',
+        help: 'Live released books from press.merecatholicity.com/rss.xml and /schedule/',
+        body: loading(),
+        status: this.syncStatus,
+      });
+    }
+
+    if (this.catErr && !this.catalog) {
+      return card({
+        kind: 'actions',
+        title: 'Catalogue sync',
+        help: 'Live released books from press.merecatholicity.com/rss.xml and /schedule/',
+        body: [
+          failed(this.catErr, () => { void this._loadCatalog(); }),
+          syncBtn,
+        ],
+        status: this.syncStatus,
+      });
+    }
+
+    const cat = this.catalog || { items: [], totalScheduled: 0, fetchedAt: 0, revised: '' };
+    const items = cat.items;
+    const totalScheduled = cat.totalScheduled;
+    const fetchedAt = cat.fetchedAt;
+    const revised = cat.revised;
+    const savedTopPct = clampTopSchedulePct(
+      Math.round(
+        Number(this._frequencyCard.base.ads_top_schedule_pct)
+          || Number(s.ads_top_schedule_pct)
+          || adsDefaults.topSchedulePct,
+      ),
+    );
+
+    let topCount = 0;
+    for (const it of items) {
+      if (isTopTierRank(it.scheduleRank)(totalScheduled)(savedTopPct)) {
+        topCount += 1;
+      }
+    }
+
+    const visible = items.slice(0, this.catLimit);
+    const hasMore = items.length > this.catLimit;
+
+    return card({
+      kind: 'actions',
+      title: 'Catalogue sync',
+      help: 'Live released books from press.merecatholicity.com/rss.xml and /schedule/',
+      body: [
+        factRow({
+          label: 'Released books on sale',
+          value: items.length === 1 ? '1 book' : items.length + ' books',
+        }),
+        factRow({
+          label: 'Priority tier releases',
+          value: topCount + ' of ' + items.length + ' in top ' + savedTopPct + '%',
+        }),
+        factRow({
+          label: 'Scheduled catalogue',
+          value: totalScheduled + (totalScheduled === 1 ? ' title' : ' titles') + (revised ? ' · revised ' + revised : ''),
+        }),
+        factRow({
+          label: 'Last synced',
+          value: fetchedAt > 0 ? (kit.fmtDateTime ? kit.fmtDateTime(fetchedAt) : String(fetchedAt)) : 'Not synced yet',
+        }),
+        syncBtn,
+        ...(items.length
+          ? visible.map((it) => {
+              const isTop = Boolean(isTopTierRank(it.scheduleRank)(totalScheduled)(savedTopPct));
+              const bucketLabel = adsBucketLabel(it.collection);
+              return item({
+                key: it.slug || it.url || it.title,
+                title: it.title,
+                href: it.url || undefined,
+                meta: (it.author ? it.author + ' · ' : '') + (it.collectionName || 'Lérins Press') + ' · ' + bucketLabel,
+                pill: isTop ? pill('ok', 'Priority tier') : pill('off', 'Standard tier'),
+              });
+            })
+          : [empty('No released books in the catalogue yet')]),
+        hasMore
+          ? html`<div class="adm-card-foot">${button({
+              verb: 'Show 20 more',
+              tone: 'quiet',
+              onPress: () => { this.catLimit += ADS_PAGE_SIZE; },
+            })}</div>`
+          : nothing,
+      ],
+      status: this.syncStatus,
+    });
+  }
+
+  render() {
+    return this.renderShell((kit, s) => [
+      card({
+        kind: 'settings',
+        title: 'Placements',
+        help: 'Choose where released Lérins Press books appear on Mere Catholicity',
+        body: [
+          switchRow(this._placementsCard, {
+            key: 'ads_enabled',
+            label: 'Enable Lérins Press ads',
+            help: 'Show recommendations for released Lérins Press books site-wide',
+          }),
+          switchRow(this._placementsCard, {
+            key: 'ads_library_on',
+            label: 'Library shelves and books',
+            help: 'Show edition cards on Bible pages, Library shelves, and online books',
+          }),
+          switchRow(this._placementsCard, {
+            key: 'ads_articles_on',
+            label: 'Hosted articles',
+            help: 'Show relevant book cards on hosted Mere Catholicity articles',
+          }),
+          switchRow(this._placementsCard, {
+            key: 'ads_forum_index_on',
+            label: 'Community overviews',
+            help: 'Show a book recommendation at the foot of forum room lists',
+          }),
+          switchRow(this._placementsCard, {
+            key: 'ads_topic_on',
+            label: 'Forum discussions',
+            help: 'Interlace occasional book cards between replies in longer threads',
+          }),
+          switchRow(this._placementsCard, {
+            key: 'ads_feed_on',
+            label: 'Feed and profile walls',
+            help: 'Interlace book cards between posts and comments on feeds and walls',
+          }),
+          switchRow(this._placementsCard, {
+            key: 'ads_search_on',
+            label: 'Search results',
+            help: 'Match a book recommendation to Library and forum searches',
+          }),
+        ],
+        savebar: this._placementsCard.savebar(kit),
+      }),
+      card({
+        kind: 'settings',
+        title: 'Frequency and weighting',
+        help: 'Control interlacing cadence and release-schedule impression priority',
+        body: [
+          numberRow(this._frequencyCard, {
+            key: 'ads_feed_every',
+            label: 'Feed spacing',
+            help: 'Feed posts shown before each interlaced book card',
+            min: feedEveryRange.min,
+            max: feedEveryRange.max,
+            step: 1,
+            unit: 'posts',
+            clamp: clampFeedEvery,
+          }),
+          numberRow(this._frequencyCard, {
+            key: 'ads_topic_every',
+            label: 'Topic spacing',
+            help: 'Thread replies shown before each interlaced book card',
+            min: topicEveryRange.min,
+            max: topicEveryRange.max,
+            step: 1,
+            unit: 'replies',
+            clamp: clampTopicEvery,
+          }),
+          numberRow(this._frequencyCard, {
+            key: 'ads_top_schedule_pct',
+            label: 'Priority schedule window',
+            help: 'Opening share of the release schedule treated as priority titles',
+            more: 'Titles in this opening share of press.merecatholicity.com/schedule/ enter the priority tier.',
+            min: topSchedulePctRange.min,
+            max: topSchedulePctRange.max,
+            step: 1,
+            unit: '%',
+            clamp: clampTopSchedulePct,
+          }),
+          numberRow(this._frequencyCard, {
+            key: 'ads_top_weight_pct',
+            label: 'Priority impression share',
+            help: 'Impression share given to titles in the priority schedule window',
+            more: 'Default 30% window at 50% share weights early schedule releases to match half of projected sales.',
+            min: topWeightPctRange.min,
+            max: topWeightPctRange.max,
+            step: 1,
+            unit: '%',
+            clamp: clampTopWeightPct,
+          }),
+          numberRow(this._frequencyCard, {
+            key: 'ads_refresh_mins',
+            label: 'Auto-sync interval',
+            help: 'How often the worker refreshes the press feed and schedule',
+            min: refreshMinsRange.min,
+            max: refreshMinsRange.max,
+            step: 1,
+            unit: 'minutes',
+            clamp: clampRefreshMins,
+          }),
+        ],
+        savebar: this._frequencyCard.savebar(kit),
+      }),
+      this._renderCatalogCard(kit, s),
+    ]);
+  }
+}
+customElements.define(ADS_SCREEN.tag, McAdmAds);
