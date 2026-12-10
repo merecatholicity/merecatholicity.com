@@ -58,7 +58,7 @@ class VersionPin(unittest.TestCase):
 
     def test_header_names_tailwind_v4(self):
         # docs/style.css opens with:
-        #   /*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+        #   /*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
         css = read(BUILT)
         self.assertIn("tailwindcss v4", css,
                       "expected a Tailwind v4 build header; a major-version bump changed it")
@@ -67,7 +67,7 @@ class VersionPin(unittest.TestCase):
         # The exact version currently committed. If a deliberate upgrade lands,
         # this line is the one to update — which is the point: the bump is reviewed.
         css = read(BUILT)
-        self.assertIn("tailwindcss v4.3.3", css)
+        self.assertIn("tailwindcss v4.3.5", css)
 
 
 class SourceNoneRegressionGuard(unittest.TestCase):
