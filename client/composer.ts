@@ -26,6 +26,7 @@ export function installComposer(B: Boot) {
   let fmtTimeCompact: (epoch: unknown) => string;
   let freshParam: (sep: any) => any;
   let loadingLine: (text: string, cls?: string) => any;
+  let loadOgKit: () => Promise<typeof import('../app/og_kit.ts')>;
   let mcIcon: (name: any) => any;
   let mediaFilename: (mediaKey: any) => any;
   let showShareMenu: (anchor: any, shareUrl: any, mediaDl: any, saveRef?: any) => any;
@@ -35,6 +36,8 @@ export function installComposer(B: Boot) {
   let wallCommentsSection: (post: any, onCount: any) => any;
   let wallWho: (head: HTMLElement, hash: string, nick: string, faith: string, posts: number, date: HTMLElement, admin: unknown) => void;
   let warmToken: () => any;
+
+  type OgTa = HTMLTextAreaElement & { mcOgReset?: () => void };
 
   /* Custom emoji: image packs a member can drop into a post as :shortcode:. The
      body stores only the plain-text code; the renderer swaps a KNOWN code for a
@@ -956,6 +959,37 @@ export function installComposer(B: Boot) {
       lastSaved = null;
       clearTimeout(timer);
       draftClear(ctx);
+      var ogTa = ta as OgTa;
+      if (ogTa.mcOgReset) ogTa.mcOgReset();
+    };
+  }
+
+  function armComposerOg(textarea: HTMLTextAreaElement, host: HTMLElement, before?: Node | null) {
+    let armed = false;
+    let pendingHide: boolean | null = null;
+    let handle: { sync: () => void; reset: () => void; setHidden: (h: boolean) => void } | null = null;
+    function boot() {
+      if (armed) return;
+      if (!/https?:\/\//i.test(textarea.value)) return;
+      armed = true;
+      void loadOgKit().then(function (k) {
+        if (!host.isConnected) return;
+        handle = k.ogArmComposer(textarea, host, {
+          api: API,
+          getKey: function () { return String(state.key || ''); },
+          before: before || null,
+        });
+        if (pendingHide !== null) handle.setHidden(pendingHide);
+      }).catch(function () {});
+    }
+    textarea.addEventListener('paste', function () { setTimeout(boot, 20); });
+    textarea.addEventListener('input', boot);
+    setTimeout(boot, 0);
+    return {
+      setHidden: function (h: boolean) {
+        pendingHide = h;
+        if (handle) handle.setHidden(h);
+      },
     };
   }
 
@@ -984,6 +1018,7 @@ export function installComposer(B: Boot) {
     wrap.appendChild(textarea);
     wrap.appendChild(panel);
     wrap.appendChild(scripture);
+    var ogCtl = armComposerOg(textarea, wrap);
     /* A FOLDED editor (the feed's) starts with the strip hidden: its Aa (textarea.mcAa,
        placed by the caller in its action row) toggles md-open. Forum composers pass no
        fold and keep the quiet strip visible. */
@@ -1013,6 +1048,7 @@ export function installComposer(B: Boot) {
       set: function (on: any) {
         if (on === this.active) return;
         this.active = on;
+        ogCtl.setHidden(!!on);
         if (on) {
           panel.closePanel();
           scripture.closePanel();
@@ -1022,6 +1058,7 @@ export function installComposer(B: Boot) {
           var t = titleInput ? titleInput.value.replace(/\s+/g, ' ').trim() : '';
           if (t) pvBox.insertBefore(el('p', 'md-preview-title', t), pvBox.firstChild);
           wrap.appendChild(pvBox);
+          if (textarea.value.trim() && B.attachOg) B.attachOg(pvBox, textarea.value);
           wrap.classList.add('md-previewing');
         } else {
           if (pvBox) pvBox.remove();
@@ -1397,6 +1434,7 @@ export function installComposer(B: Boot) {
     fmtTimeCompact = B.fmtTimeCompact;
     freshParam = B.freshParam;
     loadingLine = B.loadingLine;
+    loadOgKit = B.loadOgKit;
     mcIcon = B.mcIcon;
     mediaFilename = B.mediaFilename;
     showShareMenu = B.showShareMenu;
@@ -1464,5 +1502,5 @@ export function installComposer(B: Boot) {
       }
     }, { capture: true, signal: bootSig });
   }
-  return { bind, run, exports: { afterEdit, attachBoardMedia, attachDraft, attachEmoji, attachMentions, buildEmojiPanel, collectMentions, CUSTOM_EMOJI, emojiImg, emojiToken, ensureEmojiStyles, ensureMentionDir, insertEmojiItem, mdEditor, mediaCfg, mediaDownloadLink, mediaGateFile, mediaStash, openImage, openMedia, previewButton, scriptureDecor, utilBtnLabel, voiceControl, warmOnFocus } };
+  return { bind, run, exports: { afterEdit, armComposerOg, attachBoardMedia, attachDraft, attachEmoji, attachMentions, buildEmojiPanel, collectMentions, CUSTOM_EMOJI, emojiImg, emojiToken, ensureEmojiStyles, ensureMentionDir, insertEmojiItem, mdEditor, mediaCfg, mediaDownloadLink, mediaGateFile, mediaStash, openImage, openMedia, previewButton, scriptureDecor, utilBtnLabel, voiceControl, warmOnFocus } };
 }

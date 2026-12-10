@@ -466,3 +466,68 @@ test('POST /api/comments/admin/settings clamps & persists all 12 ads_* keys and 
   assert.equal('ads_catalog_cache' in s, false, 'ads_catalog_cache must never appear in /admin/settings');
   db.close();
 });
+
+test('PRESS service binding handles /api/comments/ads and /api/comments/ads/cover (including 308 redirect) with zero global fetches', async () => {
+  const db = freshDb();
+  const env = makeEnv({ db });
+  const pressCalls: string[] = [];
+
+  const rss = buildRss([
+    {
+      slug: 'the-city-of-god',
+      title: 'The City of God',
+      author: 'St. Augustine',
+      desc: 'Two cities.',
+    },
+  ]);
+  const scheduleHtml = `<!doctype html><html><body>
+    <p>Revised December 10, 2026</p>
+    <article class="prose schedule">
+      <a href="/titles/the-city-of-god/">The City of God</a>
+    </article>
+  </body></html>`;
+
+  net = netSpy(() => {
+    throw new Error('global fetch must not be called when env.PRESS is bound');
+  });
+
+  env.PRESS = {
+    fetch: async (input: RequestInfo | URL) => {
+      const reqUrl = typeof input === 'string' ? input : (input instanceof URL ? input.href : input.url);
+      pressCalls.push(reqUrl);
+      if (reqUrl === 'https://press.merecatholicity.com/rss.xml') {
+        return new Response(rss, { status: 200, headers: { 'Content-Type': 'application/rss+xml' } });
+      }
+      if (reqUrl === 'https://press.merecatholicity.com/schedule/') {
+        return new Response(null, { status: 308, headers: { Location: '/schedule/index.html' } });
+      }
+      if (reqUrl === 'https://press.merecatholicity.com/schedule/index.html') {
+        return new Response(scheduleHtml, { status: 200, headers: { 'Content-Type': 'text/html' } });
+      }
+      if (reqUrl === 'https://press.merecatholicity.com/covers/the-city-of-god-360.webp') {
+        return new Response(null, { status: 308, headers: { Location: 'https://press.merecatholicity.com/covers/the-city-of-god.jpg' } });
+      }
+      if (reqUrl === 'https://press.merecatholicity.com/covers/the-city-of-god.jpg') {
+        return new Response(JPEG, { status: 200, headers: { 'Content-Type': 'image/jpeg' } });
+      }
+      return new Response('not found', { status: 404 });
+    },
+  };
+
+  const adsRes = await call(worker, env, 'GET', '/api/comments/ads');
+  assert.equal(adsRes.status, 200, adsRes.text);
+  assert.equal(adsRes.json.items.length, 1);
+  assert.equal(adsRes.json.items[0].slug, 'the-city-of-god');
+  assert.equal(net.calls.length, 0, 'zero global fetch calls for /api/comments/ads');
+  assert.ok(pressCalls.includes('https://press.merecatholicity.com/rss.xml'));
+  assert.ok(pressCalls.includes('https://press.merecatholicity.com/schedule/'));
+  assert.ok(pressCalls.includes('https://press.merecatholicity.com/schedule/index.html'));
+
+  const coverRes = await call(worker, env, 'GET', '/api/comments/ads/cover?slug=the-city-of-god');
+  assert.equal(coverRes.status, 200);
+  assert.equal(coverRes.res.headers.get('Content-Type'), 'image/jpeg');
+  assert.equal(net.calls.length, 0, 'zero global fetch calls for /api/comments/ads/cover');
+  assert.ok(pressCalls.includes('https://press.merecatholicity.com/covers/the-city-of-god-360.webp'));
+  assert.ok(pressCalls.includes('https://press.merecatholicity.com/covers/the-city-of-god.jpg'));
+  db.close();
+});

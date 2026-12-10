@@ -9,6 +9,8 @@ import { inList } from '../db.ts';
 import {
   blockedReason,
   getAppSettings,
+  isAdminHash,
+  isTrusted,
   json,
   keyFloor,
   mediaScanEnabled,
@@ -113,6 +115,7 @@ function concatChunks(chunks: readonly Uint8Array[], total: number): Uint8Array 
    redirect hop through Domain.Og.validateFetchUrl, caps redirects and bytes,
    and cancels HTML streams as soon as </head> is seen. */
 async function fetchSafeBytes(
+  env: Env,
   startUrl: string,
   maxBytes: number,
   accept: string,
@@ -125,7 +128,7 @@ async function fetchSafeBytes(
   for (let hop = 0; hop <= Og.maxRedirects; hop++) {
     let res: Response;
     try {
-      res = await fetch(curUrl, {
+      const init: RequestInit = {
         method: 'GET',
         redirect: 'manual',
         signal: AbortSignal.timeout(4000),
@@ -133,7 +136,11 @@ async function fetchSafeBytes(
           Accept: accept,
           'User-Agent': OG_UA,
         },
-      });
+      };
+      const isPress = Boolean(env.PRESS) && new URL(curUrl).hostname.toLowerCase() === 'press.merecatholicity.com';
+      res = isPress && env.PRESS
+        ? await env.PRESS.fetch(new Request(curUrl, init))
+        : await fetch(curUrl, init);
     } catch {
       return { ok: false };
     }
@@ -368,6 +375,7 @@ async function warmOgUrl(
   now: number,
   origin?: string,
   ctx?: ExecutionContext,
+  bypassAi = false,
 ): Promise<OgCacheRow> {
   const row: OgCacheRow = {
     url_hash: urlHash,
@@ -382,12 +390,12 @@ async function warmOgUrl(
     fetched_at: now,
   };
 
-  const htmlRes = await fetchSafeBytes(canonicalUrl, Og.maxHtmlBytes, 'text/html,application/xhtml+xml', true);
+  const htmlRes = await fetchSafeBytes(env, canonicalUrl, Og.maxHtmlBytes, 'text/html,application/xhtml+xml', true);
   if (htmlRes.ok && isHtmlContentType(htmlRes.contentType)) {
     const parsed = parseOgHtml(htmlRes.bytes, htmlRes.finalUrl, canonicalUrl);
     if (parsed.clean.ok) {
-      const screenText = parsed.clean.title + (parsed.clean.description ? '\n' + parsed.clean.description : '');
-      const { status, verdict } = await screen(env, screenText, false);
+      const screenText = [parsed.clean.title, parsed.clean.description, parsed.clean.siteName].filter(Boolean).join('\n');
+      const { status, verdict } = await screen(env, screenText, bypassAi);
       if (status === 'live' || verdict === 'ai-error') {
         row.ok = 1;
         row.title = parsed.clean.title;
@@ -397,12 +405,12 @@ async function warmOgUrl(
 
         if (parsed.imageUrl) {
           row.image_url = parsed.imageUrl;
-          const imgRes = await fetchSafeBytes(parsed.imageUrl, Og.maxImgBytes, 'image/*', false);
+          const imgRes = await fetchSafeBytes(env, parsed.imageUrl, Og.maxImgBytes, 'image/*', false);
           if (imgRes.ok) {
             const img = sniffOgImage(imgRes.bytes);
             if (img) {
               const settings = await getAppSettings(env);
-              const scanImg = mediaScanEnabled(settings, 'wall') || mediaScanEnabled(settings, 'board');
+              const scanImg = !bypassAi && (mediaScanEnabled(settings, 'wall') || mediaScanEnabled(settings, 'board'));
               const safeImg = !scanImg || (await screenImage(env, imgRes.bytes));
               if (safeImg) {
                 row.image_ok = 1;
@@ -442,22 +450,27 @@ export async function warmOgForBody(
   body: string,
   origin?: string,
   ctx?: ExecutionContext,
+  authorTrusted = false,
 ): Promise<void> {
   try {
     const rawUrl = Og.extractFirstUrl(String(body || ''));
     if (!rawUrl) return;
     const v = Og.validateFetchUrl(rawUrl);
     if (!v.ok) return;
+    const bypassAi = v.ownHost || authorTrusted;
     const urlHash = await sha256hex(v.url);
     const now = Math.floor(Date.now() / 1000);
     const existing = await env.DB.prepare(
       'SELECT ok, fetched_at FROM og_cache WHERE url_hash = ?1',
     ).bind(urlHash).first<{ ok: number; fetched_at: number }>();
     if (existing) {
-      const ttl = existing.ok ? Og.cacheTtlSecs : Og.negTtlSecs;
-      if (now - existing.fetched_at < ttl) return;
+      if (existing.ok) {
+        if (now - existing.fetched_at < Og.cacheTtlSecs) return;
+      } else {
+        if (!bypassAi && now - existing.fetched_at < Og.negTtlSecs) return;
+      }
     }
-    await warmOgUrl(env, v.url, urlHash, now, origin, ctx);
+    await warmOgUrl(env, v.url, urlHash, now, origin, ctx, bypassAi);
   } catch { /* background warm never fails a post */ }
 }
 
@@ -486,6 +499,7 @@ export async function handleOg(request: Request, env: Env, ctx?: ExecutionContex
   const me = rawKey ? await sha256hex(rawKey) : '';
   const hasProfile = !!me && !!(await env.DB.prepare('SELECT 1 AS v FROM profiles WHERE hash = ?1').bind(me).first<{ v: number }>());
   const isAllowedMember = hasProfile && !(await blockedReason(env, me, ip));
+  const requesterTrusted = isAllowedMember && ((await isTrusted(env, me)) || (await isAdminHash(env, me)));
 
   if (!Array.isArray(data.urls)) {
     return json({ ok: false, error: 'Bad request.' }, 400);
@@ -516,7 +530,7 @@ export async function handleOg(request: Request, env: Env, ctx?: ExecutionContex
     if (postFloor) return postFloor;
     if (!validUrls.length) return json({ ok: true, cards: [] }, 200);
     const target = validUrls[0];
-    const htmlRes = await fetchSafeBytes(target.url, Og.maxHtmlBytes, 'text/html,application/xhtml+xml', true);
+    const htmlRes = await fetchSafeBytes(env, target.url, Og.maxHtmlBytes, 'text/html,application/xhtml+xml', true);
     if (!htmlRes.ok || !isHtmlContentType(htmlRes.contentType)) {
       return json({ ok: true, cards: [] }, 200);
     }
@@ -527,7 +541,7 @@ export async function handleOg(request: Request, env: Env, ctx?: ExecutionContex
 
     let proxyPath: string | null = null;
     if (parsed.imageUrl) {
-      const imgRes = await fetchSafeBytes(parsed.imageUrl, Og.maxImgBytes, 'image/*', false);
+      const imgRes = await fetchSafeBytes(env, parsed.imageUrl, Og.maxImgBytes, 'image/*', false);
       if (imgRes.ok) {
         const img = sniffOgImage(imgRes.bytes);
         if (img) {
@@ -572,7 +586,8 @@ export async function handleOg(request: Request, env: Env, ctx?: ExecutionContex
     const item = validUrls[i];
     const h = hashes[i];
     let row = byHash.get(h);
-    const fresh = !!row && (now - row.fetched_at < (row.ok ? Og.cacheTtlSecs : Og.negTtlSecs));
+    const bypassAi = item.ownHost || requesterTrusted;
+    const fresh = !!row && (row.ok ? (now - row.fetched_at < Og.cacheTtlSecs) : (!bypassAi && now - row.fetched_at < Og.negTtlSecs));
     if (!fresh && coldCount < Og.maxColdPerCall && (isAllowedMember || item.ownHost)) {
       if (!item.ownHost && !coldThrottled) {
         coldThrottled = true;
@@ -580,7 +595,7 @@ export async function handleOg(request: Request, env: Env, ctx?: ExecutionContex
         if (!(await throttle(env, 'POST_LIMIT', ip, { key: rawKey }))) break;
       }
       coldCount++;
-      row = await warmOgUrl(env, item.url, h, now, reqOrigin, ctx);
+      row = await warmOgUrl(env, item.url, h, now, reqOrigin, ctx, bypassAi);
     }
     if (row && row.ok === 1) {
       cards.push(rowToCard(row));
@@ -617,13 +632,10 @@ export async function handleOgImage(
       'SELECT image_url FROM og_cache WHERE url_hash = ?1 AND ok = 1 AND image_ok = 1',
     ).bind(h).first<{ image_url: string | null }>();
     if (!row || !row.image_url) return notFound();
-    const imgRes = await fetchSafeBytes(row.image_url, Og.maxImgBytes, 'image/*', false);
+    const imgRes = await fetchSafeBytes(env, row.image_url, Og.maxImgBytes, 'image/*', false);
     if (!imgRes.ok) return notFound();
     const img = sniffOgImage(imgRes.bytes);
     if (!img) return notFound();
-    const settings = await getAppSettings(env);
-    const scanImg = mediaScanEnabled(settings, 'wall') || mediaScanEnabled(settings, 'board');
-    if (scanImg && !(await screenImage(env, imgRes.bytes))) return notFound();
     const resp = ogImageResponse(imgRes.bytes, img.mime, 'public, max-age=86400');
     await warmEdgeCache(request.url, resp, ctx);
     return resp;
@@ -644,7 +656,7 @@ export async function handleOgImage(
     if (!timingSafeEqualHex(sig.toLowerCase(), expected)) {
       return new Response('forbidden', { status: 403 });
     }
-    const imgRes = await fetchSafeBytes(v.url, Og.maxImgBytes, 'image/*', false);
+    const imgRes = await fetchSafeBytes(env, v.url, Og.maxImgBytes, 'image/*', false);
     if (!imgRes.ok) return new Response('not found', { status: 404 });
     const img = sniffOgImage(imgRes.bytes);
     if (!img) return new Response('not found', { status: 404 });

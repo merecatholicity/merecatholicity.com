@@ -74,14 +74,18 @@ export function ogRenderCard(card: {
   domain: string;
   image?: string | null;
   thumb?: string | null;
-}): HTMLAnchorElement {
+}, opts?: { inComposer?: boolean }): HTMLAnchorElement {
   const a = document.createElement('a');
   a.className = 'mc-og';
   if (Links.isOwnHost(card.url)) {
     a.href = card.url;
+    if (opts && opts.inComposer) a.rel = 'noopener';
   } else {
     a.href = 'away.html?url=' + encodeURIComponent(card.url);
     a.rel = 'nofollow ugc noopener';
+  }
+  if (opts && opts.inComposer) {
+    a.target = '_blank';
   }
 
   const imgSrc = safeCardImageSrc(card);
@@ -187,7 +191,7 @@ function flushBatch(): void {
         }
         for (const item of slice) {
           const found = byUrl.get(item.url) || null;
-          pubCache.set(item.url, found);
+          if (found || key || Links.isOwnHost(item.url)) pubCache.set(item.url, found);
           inflight.delete(item.url);
           item.resolve(found);
         }
@@ -256,6 +260,161 @@ export function ogAttach(host: HTMLElement, body: unknown, opts: { api: string; 
     slot.textContent = '';
     slot.appendChild(ogRenderCard(card));
   });
+}
+
+export interface OgComposerHandle {
+  sync: () => void;
+  reset: () => void;
+  setHidden: (hidden: boolean) => void;
+}
+
+export function ogClearPublicCache(): void {
+  pubCache.clear();
+  inflight.clear();
+}
+
+export function ogArmComposer(
+  textarea: HTMLTextAreaElement,
+  host: HTMLElement,
+  opts: { api: string; getKey: () => string; before?: Node | null },
+): OgComposerHandle {
+  let activeUrl = '';
+  let renderedUrl = '';
+  let dismissedUrl = '';
+  let hidden = false;
+  let seq = 0;
+  let timer: ReturnType<typeof setTimeout> | null = null;
+
+  function removeSlot(): void {
+    const slot = host.querySelector(':scope > .mc-og-slot');
+    if (slot) slot.remove();
+    renderedUrl = '';
+  }
+
+  function paintCard(url: string, card: OgCard): void {
+    const slot = ensureSlot(host, opts.before);
+    slot.style.position = 'relative';
+    slot.hidden = hidden;
+    slot.textContent = '';
+    slot.appendChild(ogRenderCard(card, { inComposer: true }));
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mc-og-dismiss';
+    btn.setAttribute('aria-label', 'Hide link preview');
+    btn.title = 'Hide link preview';
+    btn.textContent = '×';
+    Object.assign(btn.style, {
+      position: 'absolute',
+      top: '6px',
+      right: '6px',
+      width: '24px',
+      height: '24px',
+      borderRadius: '999px',
+      border: '1px solid var(--rule, rgba(128,128,128,.35))',
+      background: 'var(--bg, rgba(20,18,16,.84))',
+      color: 'var(--fg, inherit)',
+      cursor: 'pointer',
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      fontSize: '15px',
+      lineHeight: '1',
+      padding: '0',
+      zIndex: '2',
+    });
+    btn.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      dismissedUrl = url;
+      activeUrl = '';
+      removeSlot();
+      textarea.focus();
+    });
+    slot.appendChild(btn);
+    renderedUrl = url;
+  }
+
+  function sync(): void {
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
+    const url = ogExtractFirstUrl(textarea.value);
+    if (!url) {
+      seq++;
+      activeUrl = '';
+      dismissedUrl = '';
+      removeSlot();
+      return;
+    }
+    if (url === dismissedUrl) {
+      seq++;
+      activeUrl = '';
+      removeSlot();
+      return;
+    }
+    if (url === renderedUrl && host.querySelector(':scope > .mc-og-slot')) {
+      activeUrl = url;
+      return;
+    }
+    if (url === activeUrl) return;
+    activeUrl = url;
+    const mySeq = ++seq;
+    if (pubCache.has(url)) {
+      const cached = pubCache.get(url) || null;
+      if (!cached) {
+        activeUrl = '';
+        removeSlot();
+      } else {
+        paintCard(url, cached);
+      }
+      return;
+    }
+    void requestPublicOg(opts.api, opts.getKey(), url).then((card) => {
+      if (mySeq !== seq || !host.isConnected) return;
+      if (!card) {
+        activeUrl = '';
+        removeSlot();
+        return;
+      }
+      paintCard(url, card);
+    });
+  }
+
+  function schedule(delayMs: number): void {
+    if (!/https?:\/\//i.test(textarea.value)) {
+      sync();
+      return;
+    }
+    const url = ogExtractFirstUrl(textarea.value);
+    if (url && url === renderedUrl && host.querySelector(':scope > .mc-og-slot')) return;
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(sync, delayMs);
+  }
+
+  textarea.addEventListener('paste', () => { schedule(30); });
+  textarea.addEventListener('input', () => { schedule(260); });
+
+  function reset(): void {
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
+    seq++;
+    activeUrl = '';
+    dismissedUrl = '';
+    removeSlot();
+  }
+
+  function setHidden(h: boolean): void {
+    hidden = h;
+    const slot = host.querySelector(':scope > .mc-og-slot') as HTMLElement | null;
+    if (slot) slot.hidden = h;
+  }
+
+  (textarea as HTMLTextAreaElement & { mcOgReset?: () => void }).mcOgReset = reset;
+  if (/https?:\/\//i.test(textarea.value)) sync();
+  return { sync, reset, setHidden };
 }
 
 /* ---- Sender-side E2E DM unfurl (ephemeral, never written to D1; downscales

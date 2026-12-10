@@ -28,6 +28,9 @@ export interface Env {
   /* Lérins Press's mailing list, the contact worker's (contact-worker/src/list.ts): bound here
      only so the daily backup dumps it. Nothing in this worker reads it otherwise. */
   PRESSLIST?: D1Database;
+  /* Lérins Press static-assets worker (press/wrangler.jsonc): reached directly via service
+     binding because same-zone fetch() to press.merecatholicity.com hits its 100:: route record. */
+  PRESS?: Fetcher;
   /* Vectorize and Workers AI (merecat) */
   MERECAT_INDEX: VectorizeIndex;
   AI: Ai;

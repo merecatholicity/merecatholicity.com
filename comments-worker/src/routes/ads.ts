@@ -424,20 +424,44 @@ function parseSnapshotJson(raw: string): AdsCatalogSnapshot | null {
   }
 }
 
-async function fetchPressText(path: string, accept: string): Promise<string> {
-  const res = await fetch(`${PRESS_ORIGIN}${path}`, {
-    method: 'GET',
-    signal: AbortSignal.timeout(8000),
-    headers: { Accept: accept, 'User-Agent': PRESS_UA },
-  });
+async function pressFetch(env: Env, path: string, accept: string, timeoutMs: number): Promise<Response> {
+  let curUrl = `${PRESS_ORIGIN}${path}`;
+  for (let hop = 0; hop <= 2; hop++) {
+    const init: RequestInit = {
+      method: 'GET',
+      redirect: 'manual',
+      signal: AbortSignal.timeout(timeoutMs),
+      headers: { Accept: accept, 'User-Agent': PRESS_UA },
+    };
+    const res = env.PRESS
+      ? await env.PRESS.fetch(new Request(curUrl, init))
+      : await fetch(curUrl, init);
+    if (res.status === 301 || res.status === 302 || res.status === 303 || res.status === 307 || res.status === 308) {
+      if (hop >= 2) return res;
+      const loc = res.headers.get('location');
+      if (!loc) return res;
+      let nextUrl: URL;
+      try { nextUrl = new URL(loc, curUrl); } catch { return res; }
+      if (nextUrl.origin !== PRESS_ORIGIN) return res;
+      try { await res.body?.cancel(); } catch { /* ignore */ }
+      curUrl = nextUrl.href;
+      continue;
+    }
+    return res;
+  }
+  throw new Error(`Too many redirects for ${path}`);
+}
+
+async function fetchPressText(env: Env, path: string, accept: string): Promise<string> {
+  const res = await pressFetch(env, path, accept, 8000);
   if (!res.ok) throw new Error(`Upstream ${path} returned ${res.status}`);
   return await res.text();
 }
 
 async function runPressSync(env: Env): Promise<AdsCatalogSnapshot> {
   const [rssXml, scheduleHtml] = await Promise.all([
-    fetchPressText('/rss.xml', 'application/rss+xml, application/xml, text/xml'),
-    fetchPressText('/schedule/', 'text/html, application/xhtml+xml'),
+    fetchPressText(env, '/rss.xml', 'application/rss+xml, application/xml, text/xml'),
+    fetchPressText(env, '/schedule/', 'text/html, application/xhtml+xml'),
   ]);
 
   const rssItems = parseRssItems(rssXml);
@@ -446,7 +470,7 @@ async function runPressSync(env: Env): Promise<AdsCatalogSnapshot> {
   let cat: CatEnrichment | null = null;
   if (sched.cataloguePath) {
     try {
-      const catText = await fetchPressText(sched.cataloguePath, 'application/json');
+      const catText = await fetchPressText(env, sched.cataloguePath, 'application/json');
       cat = parseCatalogueJson(JSON.parse(catText) as unknown);
     } catch {
       cat = null;
@@ -544,13 +568,9 @@ async function readCachedSnapshot(env: Env): Promise<AdsCatalogSnapshot | null> 
   return null;
 }
 
-async function fetchCoverImage(path: string): Promise<{ bytes: Uint8Array; mime: string } | null> {
+async function fetchCoverImage(env: Env, path: string): Promise<{ bytes: Uint8Array; mime: string } | null> {
   try {
-    const res = await fetch(`${PRESS_ORIGIN}${path}`, {
-      method: 'GET',
-      signal: AbortSignal.timeout(5000),
-      headers: { Accept: 'image/webp,image/jpeg,image/png,*/*', 'User-Agent': PRESS_UA },
-    });
+    const res = await pressFetch(env, path, 'image/webp,image/jpeg,image/png,*/*', 5000);
     if (!res.ok) return null;
     const clRaw = res.headers.get('content-length');
     if (clRaw !== null) {
@@ -651,13 +671,13 @@ export async function handleAdsCover(
   const kind = (url.searchParams.get('kind') || '').trim().toLowerCase();
   let img: { bytes: Uint8Array; mime: string } | null = null;
   if (kind === 'card' && item.card && CARD_RE.test(item.card)) {
-    img = await fetchCoverImage(item.card);
+    img = await fetchCoverImage(env, item.card);
   }
   if (!img) {
-    img = await fetchCoverImage(`/covers/${item.cover}-360.webp`);
+    img = await fetchCoverImage(env, `/covers/${item.cover}-360.webp`);
   }
   if (!img) {
-    img = await fetchCoverImage(`/covers/${item.cover}.jpg`);
+    img = await fetchCoverImage(env, `/covers/${item.cover}.jpg`);
   }
   if (!img) {
     return new Response('Not found.', { status: 404 });

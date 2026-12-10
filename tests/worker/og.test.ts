@@ -406,3 +406,167 @@ test('background warmOgForBody warms public board/wall posts and skips board:adm
   assert.equal(row && row.title, 'Public Link');
   db.close();
 });
+
+test('trusted members, admins, and own-host URLs bypass AI text/image screening (except hold-all)', async () => {
+  const db = seededDb();
+  const adm = await identity('og-bypass-admin');
+  const trustedMember = await identity('og-bypass-trusted');
+  establish(db, adm.hash);
+  establish(db, trustedMember.hash);
+  db.prepare('INSERT INTO trusted (hash, created_at) VALUES (?, 1)').run(trustedMember.hash);
+  db.prepare("UPDATE app_settings SET v = '1' WHERE k = 'media_scan_wall'").run();
+
+  const flaggedPage = 'https://example.org/flagged-article';
+  const flaggedImg = 'https://example.org/flagged-img.jpg';
+  const flaggedSitePage = 'https://example.org/flagged-sitename';
+  const adminPage = 'https://example.org/admin-article';
+  const adminImg = 'https://example.org/admin-img.jpg';
+  const ownPage = 'https://press.merecatholicity.com/titles/the-city-of-god/';
+  const ownImg = 'https://press.merecatholicity.com/cards/the-city-of-god.jpg';
+  const holdAllPage = 'https://example.org/hold-all-article';
+
+  handler = (url) => {
+    if (url === flaggedPage) {
+      return new Response(
+        '<head><meta property="og:title" content="Flagged Title"><meta property="og:image" content="' + flaggedImg + '"></head>',
+        { status: 200, headers: { 'Content-Type': 'text/html' } },
+      );
+    }
+    if (url === flaggedImg || url === adminImg || url === ownImg) {
+      return new Response(JPEG_64, { status: 200, headers: { 'Content-Type': 'image/jpeg' } });
+    }
+    if (url === flaggedSitePage) {
+      return new Response(
+        '<head><meta property="og:title" content="Benign Title"><meta property="og:site_name" content="Unsafe Site"></head>',
+        { status: 200, headers: { 'Content-Type': 'text/html' } },
+      );
+    }
+    if (url === adminPage) {
+      return new Response(
+        '<head><meta property="og:title" content="Flagged Title"><meta property="og:image" content="' + adminImg + '"></head>',
+        { status: 200, headers: { 'Content-Type': 'text/html' } },
+      );
+    }
+    if (url === ownPage) {
+      return new Response(
+        '<head><meta property="og:title" content="The City of God"><meta property="og:site_name" content="Lérins Press"><meta property="og:image" content="' + ownImg + '"></head>',
+        { status: 200, headers: { 'Content-Type': 'text/html' } },
+      );
+    }
+    if (url === holdAllPage) {
+      return new Response(
+        '<head><meta property="og:title" content="Trusted Hold All"></head>',
+        { status: 200, headers: { 'Content-Type': 'text/html' } },
+      );
+    }
+    return new Response('nope', { status: 404 });
+  };
+
+  let aiTextCalls = 0;
+  let aiImgCalls = 0;
+  const env = makeEnv({ db, vars: { MODERATION_MODE: 'ai', ADMIN_HASHES: adm.hash } });
+  env.AI = {
+    run: async (_model: string, input: { messages?: Array<{ content?: string }>; image?: unknown }) => {
+      if (input && input.messages) {
+        aiTextCalls++;
+        const content = String(input.messages[0]?.content || '');
+        if (/Flagged|Unsafe Site/.test(content)) return { response: 'unsafe\nS1' };
+        return { response: 'safe' };
+      }
+      aiImgCalls++;
+      return { description: 'unsafe' };
+    },
+  };
+
+  /* 1. Untrusted member is blocked on flagged text & flagged site_name */
+  let r = await call(worker, env, 'POST', '/api/comments/og', { key: alice.key, urls: [flaggedPage, flaggedSitePage] });
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.json.cards, [], 'untrusted caller gets no cards for flagged title or flagged site_name');
+  const negRow = db.prepare('SELECT ok FROM og_cache WHERE url_hash = ?').get(sha256(flaggedPage)) as { ok: number } | undefined;
+  assert.equal(negRow && negRow.ok, 0, 'negative row cached from untrusted fetch');
+  assert.equal(aiTextCalls, 2);
+  assert.equal(aiImgCalls, 0);
+
+  /* 2. Trusted member bypasses screen & screenImage, overriding earlier ok = 0 row */
+  r = await call(worker, env, 'POST', '/api/comments/og', { key: trustedMember.key, urls: [flaggedPage] });
+  assert.equal(r.status, 200);
+  assert.equal(r.json.cards.length, 1);
+  assert.equal(r.json.cards[0].title, 'Flagged Title');
+  assert.equal(r.json.cards[0].image, '/api/comments/og/image?h=' + sha256(flaggedPage));
+  assert.equal(aiTextCalls, 2, 'trusted member does not invoke AI text screen');
+  assert.equal(aiImgCalls, 0, 'trusted member does not invoke AI image screen');
+
+  /* Cached image serves 200 OK even with media_scan_wall = 1 and AI returning unsafe */
+  const imgResp = await call(worker, env, 'GET', r.json.cards[0].image);
+  assert.equal(imgResp.status, 200);
+  assert.equal(imgResp.res.headers.get('Content-Type'), 'image/jpeg');
+  assert.equal(aiImgCalls, 0, '/og/image does not re-run screenImage on cached row');
+
+  /* 3. Admin bypasses screen & screenImage */
+  r = await call(worker, env, 'POST', '/api/comments/og', { key: adm.key, urls: [adminPage] });
+  assert.equal(r.status, 200);
+  assert.equal(r.json.cards.length, 1);
+  assert.equal(r.json.cards[0].image, '/api/comments/og/image?h=' + sha256(adminPage));
+  assert.equal(aiTextCalls, 2);
+  assert.equal(aiImgCalls, 0);
+
+  /* 4. Own-host URL bypasses screen & screenImage even for anonymous callers */
+  r = await call(worker, env, 'POST', '/api/comments/og', { urls: [ownPage] });
+  assert.equal(r.status, 200);
+  assert.equal(r.json.cards.length, 1);
+  assert.equal(r.json.cards[0].title, 'The City of God');
+  assert.equal(r.json.cards[0].image, '/api/comments/og/image?h=' + sha256(ownPage));
+  assert.equal(aiTextCalls, 2);
+  assert.equal(aiImgCalls, 0);
+
+  /* 5. MODERATION_MODE: 'hold-all' still holds trusted users */
+  const envHold = makeEnv({ db, vars: { MODERATION_MODE: 'hold-all', ADMIN_HASHES: adm.hash } });
+  r = await call(worker, envHold, 'POST', '/api/comments/og', { key: trustedMember.key, urls: [holdAllPage] });
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.json.cards, [], 'hold-all still holds trusted callers');
+  db.close();
+});
+
+test('PRESS service binding handles press.merecatholicity.com HTML and images with zero outbound net fetches', async () => {
+  const db = seededDb();
+  const ownPage = 'https://press.merecatholicity.com/titles/the-city-of-god/';
+  const ownImg = 'https://press.merecatholicity.com/cards/the-city-of-god.jpg';
+  const pressCalls: string[] = [];
+
+  const env = makeEnv({ db });
+  env.PRESS = {
+    fetch: async (input: RequestInfo | URL) => {
+      const reqUrl = typeof input === 'string' ? input : (input instanceof URL ? input.href : input.url);
+      pressCalls.push(reqUrl);
+      if (reqUrl === ownPage) {
+        return new Response(
+          '<!doctype html><html><head>' +
+          '<meta property="og:title" content="The City of God">' +
+          '<meta property="og:site_name" content="Lérins Press">' +
+          '<meta property="og:image" content="' + ownImg + '">' +
+          '</head><body></body></html>',
+          { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } },
+        );
+      }
+      if (reqUrl === ownImg) {
+        return new Response(JPEG_64, { status: 200, headers: { 'Content-Type': 'image/jpeg' } });
+      }
+      return new Response('not found', { status: 404 });
+    },
+  };
+
+  const r = await call(worker, env, 'POST', '/api/comments/og', { urls: [ownPage] });
+  assert.equal(r.status, 200, r.text);
+  assert.equal(r.json.cards.length, 1);
+  assert.equal(r.json.cards[0].title, 'The City of God');
+  assert.equal(r.json.cards[0].image, '/api/comments/og/image?h=' + sha256(ownPage));
+  assert.deepEqual(pressCalls, [ownPage, ownImg], 'HTML and image fetched via env.PRESS');
+  assert.equal(net.calls.length, 0, 'zero outbound global fetch calls when env.PRESS handles press.merecatholicity.com');
+
+  const imgResp = await call(worker, env, 'GET', r.json.cards[0].image);
+  assert.equal(imgResp.status, 200);
+  assert.equal(imgResp.res.headers.get('Content-Type'), 'image/jpeg');
+  assert.deepEqual(pressCalls, [ownPage, ownImg, ownImg], '/og/image also uses env.PRESS');
+  assert.equal(net.calls.length, 0, 'still zero outbound global fetch calls');
+  db.close();
+});

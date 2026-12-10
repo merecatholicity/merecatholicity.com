@@ -131,6 +131,11 @@
   // ALERT_FROM (default alerts@merecatholicity.com). Same binding shape as the
   // contact worker; sending to a verified destination is free on every plan.
   "send_email": [{ "name": "EMAIL" }],
+  // Lérins Press (press/wrangler.jsonc): press.merecatholicity.com sits on a zone route over a
+  // 100:: discard AAAA record on this same zone, so a raw fetch() from this worker bypasses the
+  // zone route and hits 100::. The service binding reaches lerins-press's static-assets router
+  // directly in-process for /ads sync + covers and /og previews of press titles.
+  "services": [{ "binding": "PRESS", "service": "lerins-press" }],
   // Four of the five crons the free account allows (src/ops.ts runs each as a
   // chain: every step in its own try/catch, a heartbeat, alerts). Monthly: the
   // housekeeping + avatar mirror. Hourly: sweep expired DMs + their media.
