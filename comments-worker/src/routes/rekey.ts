@@ -109,10 +109,12 @@ export async function handleRekey(request: Request, env: Env): Promise<Response>
   const missing = need.filter((mid: number) => typeof resealed[String(mid)] !== 'string' || !resealed[String(mid)]);
   if (missing.length) return json({ ok: false, error: 'reseal-incomplete', need: need.length, missing: missing.length }, 409);
 
-  /* a pair thread's pair_key is min(a,b)|max(a,b); the member's move re-sorts it */
+  /* a pair thread's pair_key is min(a,b)|max(a,b); the member's move re-sorts it.
+     substr(), never LIKE: Cloudflare D1 caps LIKE patterns at 50 bytes, and a
+     64-hex hash + '|' is 65 bytes (2026-12-10). */
   const pairs = await env.DB.prepare(
-    "SELECT id, pair_key FROM dm_threads WHERE pair_key LIKE ?1 OR pair_key LIKE ?2"
-  ).bind(hOld + '|%', '%|' + hOld).all<{ id: number; pair_key: string }>();
+    'SELECT id, pair_key FROM dm_threads WHERE substr(pair_key, 1, 65) = ?1 OR substr(pair_key, -65) = ?2'
+  ).bind(hOld + '|', '|' + hOld).all<{ id: number; pair_key: string }>();
 
   await registerMember(env, hOld);   // ensure the profiles row exists to move
   const avObj = env.AVATARS ? await env.AVATARS.get('avatars/' + hOld) : null;
