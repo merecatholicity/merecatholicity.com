@@ -53,9 +53,10 @@ async function handleCallOffer(request: Request, env: Env, ctx: ExecutionContext
   if (prefRow && prefRow.calls_ok === 0) return json({ ok: true }, 200);
   /* The offer, kept for the ring: a callee whose app is closed is rung by a
      push and fetches it from here (/call/pending) when the app opens. */
-  await env.DB.prepare(
-    'INSERT OR REPLACE INTO calls_pending (call, from_hash, to_hash, sdp, created_at) VALUES (?1, ?2, ?3, ?4, ?5)'
+  const ins = await env.DB.prepare(
+    'INSERT INTO calls_pending (call, from_hash, to_hash, sdp, created_at) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(call) DO NOTHING'
   ).bind(call, me, to, sdp, Math.floor(Date.now() / 1000)).run();
+  if (!ins.meta || !ins.meta.changes) return json({ ok: false, error: 'Call already exists.' }, 409);
   await publishUser(env, [{ v: 1, t: 'call-offer', scopes: ['user:' + to], from: me, call, sdp }]);
   if (ctx) ctx.waitUntil(ringCall(env, to, me, call));
   return json({ ok: true }, 200);
@@ -125,6 +126,10 @@ async function handleCallAnswer(request: Request, env: Env, ctx: ExecutionContex
   const sdp = String(data.sdp || '');
   if (!/^[0-9a-f]{64}$/.test(to) || !/^[0-9a-f]{16,64}$/.test(call)) return json({ ok: false, error: 'Bad request.' }, 400);
   if (!sdp || sdp.length > 32768 || sdp.slice(0, 2) !== 'v=') return json({ ok: false, error: 'Bad request.' }, 400);
+  const active = await env.DB.prepare(
+    'SELECT 1 AS ok FROM calls_pending WHERE call = ?1 AND from_hash = ?2 AND to_hash = ?3 AND missed_at IS NULL AND ended_at IS NULL'
+  ).bind(call, to, me).first<{ ok: number }>();
+  if (!active) return json({ ok: true }, 200);
   /* `late`: the callee answered from the stored offer (the push woke them):
      the caller re-sends every ICE candidate it gathered, which went out to no
      socket the first time. */
@@ -145,7 +150,7 @@ async function handleCallAnswer(request: Request, env: Env, ctx: ExecutionContex
    absence or failure degrades to the free STUN-only list — calls still mostly
    connect, and the degradation IS the no-billing-exposure kill switch. */
 async function handleCallTurn(request: Request, env: Env) {
-  const pre = await keyedGated(request, env, 'READ_LIMIT');
+  const pre = await keyedGated(request, env, 'POST_LIMIT');
   if (pre instanceof Response) return pre;
   const settings = await getAppSettings(env);
   if (settings.calls_enabled !== '1') return json({ ok: false, error: 'Calls are turned off.' }, 403);
@@ -164,7 +169,7 @@ async function handleCallTurn(request: Request, env: Env) {
     const r = await fetch('https://rtc.live.cloudflare.com/v1/turn/keys/' + env.TURN_KEY_ID + '/credentials/generate-ice-servers', {
       method: 'POST',
       headers: { 'Authorization': 'Bearer ' + env.TURN_KEY_SECRET, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ttl: 7200 }),
+      body: JSON.stringify({ ttl: 900 }),
       signal: ctl.signal,
     });
     if (!r.ok) return fallback();

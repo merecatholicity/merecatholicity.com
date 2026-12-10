@@ -15,7 +15,7 @@ export function installDmCrypto(B: Boot) {
 
   var _naclP: any = null;
   var _pqc: DmPqc | null = null;
-  var _pqByPub: Record<string, string> = {};
+  var _pqById: Record<string, string> = {};
 
   function ensureNacl(cb?: () => void): Promise<any> {
     var ready = (window.nacl && _pqc)
@@ -135,11 +135,11 @@ export function installDmCrypto(B: Boot) {
   function dmNewPqPubkey(newKey: string): string { return _pqc ? _pqc.pqPubkeyOf(newKey, nacl) : ''; }
   function dmMyPqPubkey(): string { return _pqc && state.key ? _pqc.pqPubkeyOf(state.key, nacl) : ''; }
   function dmPublishAndMigrate(api: string, forKey: string): Promise<boolean> {
-    if (!_pqc) return Promise.resolve(false);
+    if (!_pqc || !forKey || state.key !== forKey) return Promise.resolve(false);
     return _pqc.publishAndMigrate({
       api: api,
       forKey: forKey,
-      pubkey: dmB64uEnc(myDmKeypair().publicKey),
+      pubkey: dmB64uEnc(dmKeypairOf(forKey).publicKey),
       getActiveKey: function () { return String(state.key || ''); },
       openLegacyKey: function (s: string, sp: string | null) { return dmOpenKey(s, sp); },
       nacl: nacl,
@@ -152,6 +152,17 @@ export function installDmCrypto(B: Boot) {
   function dmRekeyReseal(sealedB64: string, senderPubB64: string | null, newKey: string) {
     var K = dmOpenKey(sealedB64, senderPubB64);
     return _pqc && K && K.length === 32 ? _pqc.sealSelfKey(K, newKey, nacl) : null;
+  }
+  function dmRunRekey(
+    api: string,
+    oldKey: string,
+    newKey: string,
+    fetchRetry: (url: string, opts: RequestInit | undefined, delays: number[]) => Promise<Response>,
+  ): Promise<{ ok: true; hash: string } | { ok: false; msg: string }> {
+    if (!_pqc) return Promise.resolve({ ok: false, msg: 'Could not load encryption — try again.' });
+    let newPub: string;
+    try { newPub = dmNewPubkey(newKey); } catch { return Promise.resolve({ ok: false, msg: 'Could not prepare the new key.' }); }
+    return _pqc.runRekey({ api, oldKey, newKey, newPub, nacl, resealOne: dmRekeyReseal, fetchRetry });
   }
 
   function dmSealBody(plaintext: any, K: any) {
@@ -198,6 +209,7 @@ export function installDmCrypto(B: Boot) {
     if (typeof m.body !== 'string' || m.body.slice(0, 3) !== want) return null;
     if (!m._k) {
       var sealed = m.sealed || (m.keys && m.keys[state.myHash]) || null;
+      if (want === 'E4.' && (typeof sealed !== 'string' || (sealed.slice(0, 3) !== 'P4.' && sealed.slice(0, 3) !== 'S3.'))) return null;
       m._k = dmOpenKey(sealed, ctx.pubOf ? ctx.pubOf(m.sender_hash) : null);
     }
     return dmOpenBody(m.body, m._k);
@@ -224,14 +236,16 @@ export function installDmCrypto(B: Boot) {
     return null;
   }
 
-  function dmSafetyNumber(otherPubB64: any) {
+  function dmSafetyNumber(other: unknown, otherPubB64: any) {
     return _pqc && state.key
-      ? _pqc.hybridSafetyNumber(dmB64uEnc(myDmKeypair().publicKey), String(otherPubB64 || ''), String(state.key), _pqByPub[String(otherPubB64 || '')] || null, nacl)
+      ? _pqc.hybridSafetyNumber(dmB64uEnc(myDmKeypair().publicKey), String(otherPubB64 || ''), String(state.key), _pqById[String(other || '')] || null, nacl)
       : '';
   }
 
-  function dmNotePqPub(pubB64: string | null | undefined, pqPubB64: string | null | undefined): void {
-    if (pubB64 && pqPubB64) _pqByPub[pubB64] = pqPubB64;
+  function dmNotePqPub(id: string | null | undefined, pqPubB64: string | null | undefined): void {
+    if (!id) return;
+    if (pqPubB64) _pqById[id] = pqPubB64;
+    else delete _pqById[id];
   }
 
   /* Which correspondents this browser has marked "safety number verified". */
@@ -239,11 +253,25 @@ export function installDmCrypto(B: Boot) {
 
   function dmVerifiedSet() { try { var a = JSON.parse(localStorage.getItem(DM_VERIFIED) as string); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
 
-  function dmVerified(other: any) { return dmVerifiedSet().indexOf(other) !== -1; }
+  function dmVerified(other: any, otherPubB64?: unknown) {
+    var id = String(other || ''), pub = String(otherPubB64 || ''), pq = _pqById[id] || '', ok = false, a = dmVerifiedSet();
+    if (!id) return false;
+    for (var i = 0; i < a.length; i++) {
+      var p = String(a[i] || '').split(':');
+      if (p[0] !== id) continue;
+      if (p.length === 1) ok = true;
+      else if (!pub || p[1] !== pub || (p[2] && p[2] !== pq)) return false;
+      else ok = true;
+    }
+    return ok;
+  }
 
-  function dmMarkVerified(other: any) {
-    var a = dmVerifiedSet();
-    if (a.indexOf(other) === -1) { a.push(other); try { localStorage.setItem(DM_VERIFIED, JSON.stringify(a)); } catch (e) {} }
+  function dmMarkVerified(other: any, otherPubB64?: unknown) {
+    var id = String(other || ''), pub = String(otherPubB64 || ''), pq = _pqById[id] || '';
+    if (!id) return;
+    var a = dmVerifiedSet().filter(function (x: unknown) { return String(x || '').split(':')[0] !== id; });
+    a.push(pub ? id + ':' + pub + (pq ? ':' + pq : '') : id);
+    try { localStorage.setItem(DM_VERIFIED, JSON.stringify(a)); } catch (e) {}
   }
 
   function dmE2eExplainer() {
@@ -254,8 +282,8 @@ export function installDmCrypto(B: Boot) {
   function dmVerifyPanel(other: any, otherPubB64: any, link: any) {
     var show = function () {
       if (!_pqc) return;
-      appConfirm(_pqc.verifyText(dmSafetyNumber(otherPubB64)), { okLabel: 'Mark verified', cancelLabel: 'Close' }, function (ok: any) {
-        if (ok) { dmMarkVerified(other); if (link) link.textContent = '✓ verified'; }
+      appConfirm(_pqc.verifyText(dmSafetyNumber(other, otherPubB64)), { okLabel: 'Mark verified', cancelLabel: 'Close' }, function (ok: any) {
+        if (ok) { dmMarkVerified(other, otherPubB64); if (link) link.textContent = '✓ verified'; }
       });
     };
     if (_pqc && window.nacl) show(); else ensureNacl(show);
@@ -273,7 +301,7 @@ export function installDmCrypto(B: Boot) {
     e2e.appendChild(how);
     if (other && otherPubB64) {
       e2e.appendChild(document.createTextNode(' · '));
-      var v = el('a', null, dmVerified(other) ? '✓ verified' : 'verify');
+      var v = el('a', null, dmVerified(other, otherPubB64) ? '✓ verified' : 'verify');
       v.href = '#';
       v.addEventListener('click', function (ev: any) { ev.preventDefault(); dmVerifyPanel(other, otherPubB64, v); });
       e2e.appendChild(v);
@@ -288,5 +316,5 @@ export function installDmCrypto(B: Boot) {
     state = B.state;
   }
   function run() { /* nothing of this module ran at the boot's top level */ }
-  return { bind, run, exports: { dmB64uDec, dmB64uEnc, dmE2eBadge, dmE2eExplainer, dmMyPqPubkey, dmNewPqPubkey, dmNewPubkey, dmNotePqPub, dmPlain, dmPublishAndMigrate, dmReseal, dmRekeyReseal, dmSealFor, dmVerified, dmVerifyPanel, ensureNacl, myDmKeypair } };
+  return { bind, run, exports: { dmB64uDec, dmB64uEnc, dmE2eBadge, dmE2eExplainer, dmMyPqPubkey, dmNewPqPubkey, dmNewPubkey, dmNotePqPub, dmPlain, dmPublishAndMigrate, dmReseal, dmRekeyReseal, dmRunRekey, dmSealFor, dmVerified, dmVerifyPanel, ensureNacl, myDmKeypair } };
 }

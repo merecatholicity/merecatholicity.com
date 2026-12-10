@@ -45,7 +45,8 @@ function seedAnn(db: DatabaseSync) {
   return pair;
 }
 
-const rekeyBody = (extra?: Row) => ({ key: ann.key, newkey: STRONG, pubkey: 'A'.repeat(43), resealed: { 9: 'S3.newsealed' }, ...extra });
+const VALID_S3 = 'S3.' + 'A'.repeat(32) + '.' + 'B'.repeat(64);
+const rekeyBody = (extra?: Row) => ({ key: ann.key, newkey: STRONG, pubkey: 'A'.repeat(43), resealed: { 9: VALID_S3 }, ...extra });
 
 test('a rotation moves EVERY identity column from the old hash to the new — nothing is left behind', async () => {
   const db = freshDb();
@@ -77,7 +78,7 @@ test('the DM key material is re-sealed: the moved dm_keys row carries the new se
   const r = await call(worker, env, 'POST', '/api/comments/profile/rekey', rekeyBody());
   assert.equal(r.status, 200);
   const row = db.prepare('SELECT sealed FROM dm_keys WHERE msg_id = 9 AND hash = ?').get(hNew) as Row;
-  assert.equal(row.sealed, 'S3.newsealed', 'ann\'s sealed key was replaced with her re-seal under the new key');
+  assert.equal(row.sealed, VALID_S3, 'ann\'s sealed key was replaced with her re-seal under the new key');
   assert.equal((db.prepare("SELECT COUNT(*) AS n FROM dm_keys WHERE hash = ?").get(ann.hash) as Row).n, 0, 'none left under the old hash');
   /* bob\'s key is untouched — only the rotating member\'s is re-sealed */
   assert.equal((db.prepare('SELECT sealed FROM dm_keys WHERE msg_id = 9 AND hash = ?').get(bob.hash) as Row).sealed, 'oldsealedforbob');

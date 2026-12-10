@@ -815,3 +815,73 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
   (window as unknown as McWindowView).mcAds = mcAds;
   document.dispatchEvent(new CustomEvent('mc-ads-ready'));
 }
+
+export interface LibWorkLink { label: string; href: string | null; }
+export interface LibWork { title: string; links: LibWorkLink[]; note: string; id: string; }
+export interface LibGroup { name: string; id: string; works: LibWork[]; }
+export interface LibCat { id: string; name: string; desc: string; groups: LibGroup[]; _seenUl?: boolean; }
+export interface LibModel { intro: string; cats: LibCat[]; }
+
+function libSlug(s: unknown): string {
+  return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+export function parseLibraryDom(main: Element): LibModel {
+  const cats: LibCat[] = [];
+  let intro = '';
+  let cat: LibCat | null = null, group: LibGroup | null = null;
+  Array.prototype.forEach.call(main.children, function (el: Element) {
+    const tag = el.tagName;
+    if (tag === 'H1') return;
+    if (tag === 'P') {
+      if (!cat) { if (!intro) intro = el.textContent!.trim(); return; }
+      if (!cat._seenUl && !cat.desc) cat.desc = el.textContent!.trim();
+      return;
+    }
+    if (tag === 'H2') {
+      cat = { id: el.id || libSlug(el.textContent), name: el.textContent!.trim(), desc: '', groups: [], _seenUl: false };
+      group = { name: '', id: '', works: [] };
+      cat.groups.push(group);
+      cats.push(cat);
+      return;
+    }
+    if (tag === 'H3' && cat) {
+      if (group && !group.works.length && !group.name) { group.name = el.textContent!.trim(); group.id = el.id || libSlug(el.textContent); }
+      else { group = { name: el.textContent!.trim(), id: el.id || libSlug(el.textContent), works: [] }; cat.groups.push(group); }
+      return;
+    }
+    if (tag === 'UL' && el.classList.contains('library') && cat) {
+      cat._seenUl = true;
+      if (!group) { group = { name: '', id: '', works: [] }; cat.groups.push(group); }
+      const g = group;
+      Array.prototype.forEach.call(el.children, function (li: Element) {
+        if (li.tagName !== 'LI') return;
+        const strong = li.querySelector('strong');
+        const links = Array.prototype.map.call(li.querySelectorAll('a'), function (a: Element): LibWorkLink {
+          return { label: a.textContent!.trim(), href: a.getAttribute('href') };
+        }) as LibWorkLink[];
+        let note = '';
+        const last = li.querySelector('a:last-of-type');
+        if (last) { let n = last.nextSibling; while (n) { note += n.textContent as string; n = n.nextSibling; } }
+        note = note.replace(/^[\s··]+/, '').trim();
+        g.works.push({ title: strong ? strong.textContent!.trim() : li.textContent!.trim(), links: links, note: note, id: li.id || '' });
+      });
+      return;
+    }
+  });
+  cats.forEach(function (c: LibCat) { c.groups = c.groups.filter(function (g: LibGroup) { return g.works.length > 0; }); delete c._seenUl; });
+  return { intro: intro, cats: cats };
+}
+
+export function mountParsedLibrary(main: Element | null): void {
+  if (!main || main.querySelector('mc-library')) return;
+  if (!main.querySelector('h2[id] + p, h2[id] + ul.library, ul.library')) return;
+  const model = parseLibraryDom(main);
+  if (!model.cats.length) return;
+  const node = document.createElement('mc-library') as HTMLElement & { model: LibModel };
+  node.model = model;
+  Array.prototype.slice.call(main.children).forEach(function (el: Element) {
+    if (/^(H1|H2|H3|P|UL)$/.test(el.tagName) || el.matches('aside.mc-support, aside.mc-edition')) main.removeChild(el);
+  });
+  main.insertBefore(node, main.firstChild);
+}

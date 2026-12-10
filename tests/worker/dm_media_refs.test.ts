@@ -62,7 +62,7 @@ test('the statements are the worker\'s own', () => {
   carries(libBody('releaseMediaRefs'), ["'DELETE FROM dm_media_refs WHERE msg_id IN ('", "AND NOT EXISTS (SELECT 1 FROM dm_media_refs r WHERE r.key = md.key)'", 'if (dead.length) await purgeMediaKeys(env, dead);']);
   carries(libBody('dmExpireObjects'), ['const ids = await dmRefMessageIds(env, keys);', 'await purgeMediaKeys(env, keys, stamp);', "'UPDATE dms SET media_key = NULL, media_size = NULL, media_expired = 1 WHERE id IN ('", "'DELETE FROM dm_media_refs WHERE key IN ('"]);
   carries(libBody('sweepExpiredDms'), ["'SELECT id, media_key FROM dms WHERE expires_at IS NOT NULL AND expires_at < ?1 AND COALESCE(saved, 0) = 0 ORDER BY expires_at LIMIT ?2'",
-    'if (media.length) await releaseMediaRefs(env, media);', "'SELECT key FROM dm_media md WHERE md.created_at < ?1 AND NOT EXISTS (SELECT 1 FROM dm_media_refs r WHERE r.key = md.key) ORDER BY md.created_at LIMIT ?2'",
+    'if (media.length) await releaseMediaRefs(env, media, { expiredBefore: now });', "'SELECT key FROM dm_media md WHERE md.created_at < ?1 AND NOT EXISTS (SELECT 1 FROM dm_media_refs r WHERE r.key = md.key) ORDER BY md.created_at LIMIT ?2'",
     "'SELECT md.key AS key FROM dm_media md WHERE md.created_at < ?1 AND EXISTS (SELECT 1 FROM dm_media_refs r WHERE r.key = md.key) ORDER BY md.created_at LIMIT ?2'", 'await dmExpireObjects(env, keys);']);
   carries(libBody('enforceMediaCap'), ["'SELECT md.key, md.size FROM dm_media md WHERE EXISTS (SELECT 1 FROM dm_media_refs r WHERE r.key = md.key) ORDER BY md.created_at ASC LIMIT 1000'", 'if (kill.length) await dmExpireObjects(env, kill.map((r) => String(r.key)));']);
 });

@@ -634,3 +634,25 @@ export function ogFetchDmBestPreview(
     })
     .catch(() => null);
 }
+
+export function ogPaintDm(
+  node: HTMLElement & { __mcDmOgSeq?: number; mcDead?: boolean },
+  rawOg: unknown,
+  seq: number,
+): void {
+  if (node.__mcDmOgSeq !== seq || node.mcDead) return;
+  const clean = ogCleanDmEnvelope(rawOg);
+  const old = node.querySelector(':scope > .mc-og-slot');
+  if (!clean) {
+    if (old) old.remove();
+    return;
+  }
+  const slot: Element = old || Object.assign(document.createElement('div'), { className: 'mc-og-slot' });
+  if (!old) {
+    const meta = node.querySelector(':scope > .dm-meta');
+    if (meta) node.insertBefore(slot, meta);
+    else node.appendChild(slot);
+  }
+  slot.textContent = '';
+  slot.appendChild(ogRenderCard(clean));
+}

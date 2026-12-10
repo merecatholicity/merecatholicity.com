@@ -15,14 +15,12 @@ export function installProfile(B: Boot) {
   let SOCIAL_ORDER: any;
   let appConfirm: (msg: any, opts: any, cb: any) => any;
   let ensureNacl: (cb?: () => void) => Promise<unknown>;
-  let dmRekeyReseal: (sealed: string, senderPub: string | null, newKey: string) => string | null;
+  let dmRunRekey: (api: string, oldKey: string, newKey: string, fetchRetry: (url: string, opts: RequestInit | undefined, delays: number[]) => Promise<Response>) => Promise<{ ok: true; hash: string } | { ok: false; msg: string }>;
   /* The identity's PUBLIC id comes from the server and is cached beside the
      key (client/comments.ts). Never sha256hex(key) here: that is the account
      hash, which since the L3 flip matches no served row. */
   let resolveMyId: () => Promise<string>;
   let setMyId: (id: string) => void;
-  let dmNewPubkey: (newKey: string) => string;
-  let dmNewPqPubkey: (newKey: string) => string;
   let asset: any;
   let badgeChanged: () => any;
   let bootSig: any;
@@ -657,48 +655,22 @@ export function installProfile(B: Boot) {
     if (!oldKey) { cb(false, 'You are not signed in.'); return; }
     ensureNacl().then(function () {
       var newKey = makeKey();               // 43-char generated: always clears the floor
-      let newPub: string;
-      let newPq: string;
-      try {
-        newPub = dmNewPubkey(newKey);
-        newPq = dmNewPqPubkey(newKey);
-      } catch (e) { cb(false, 'Could not prepare the new key.'); return; }
-      /* fetch every sealed DM key and re-seal it to the new key first */
-      fetchRetry(API + '/dm/mykeys', jsonPost({ key: oldKey }), [1000, 3000])
-        .then(function (r) { return r.json(); })
-        .then(function (d: { ok?: boolean; keys?: Array<{ msg_id: number; sealed: string; sender_pubkey: string | null }> }) {
-          if (!d || !d.ok) { cb(false, 'Could not read your message keys — try again.'); return; }
-          const resealed: Record<string, string> = {};
-          let failed = 0;
-          (d.keys || []).forEach(function (k) {
-            const s = dmRekeyReseal(k.sealed, k.sender_pubkey, newKey);
-            if (s) resealed[k.msg_id] = s; else failed++;
-          });
-          /* a key we cannot re-open must not be dropped: abort rather than lose it */
-          if (failed) { cb(false, 'Some messages could not be re-sealed, so your key was NOT changed. Nothing was lost — try again in a moment.'); return; }
-          fetchRetry(API + '/profile/rekey', jsonPost({ key: oldKey, newkey: newKey, pubkey: newPub, pq_pubkey: newPq, resealed: resealed }), [1000, 3000])
-            .then(function (r) { return r.json(); })
-            .then(function (rr: { ok?: boolean; hash?: string; error?: string }) {
-              if (rr && rr.ok) {
-                /* adopt the new key: it is the account now, and rr.hash is the
-                   new public id every served row will match against */
-                setKey(newKey);          // clears the cached public id of the OLD key
-                state.key = newKey;
-                setMyId(rr.hash || '');  // the server's word on the NEW one
-                try {
-                  ['mc-push-owner', 'mc-push-resub'].forEach(function (k) {
-                    if (localStorage.getItem(k) === oldKey) localStorage.setItem(k, newKey);
-                  });
-                } catch (e) {}
-                stampFresh();
-                enableMemberLive();
-                loadMyProfile();
-                cb(true);
-              } else { cb(false, (rr && rr.error) || 'The rotation was refused.'); }
-            })
-            .catch(function () { cb(false, 'The rotation could not be completed — your key is unchanged.'); });
-        })
-        .catch(function () { cb(false, 'Could not read your message keys — try again.'); });
+      return dmRunRekey(API, oldKey, newKey, fetchRetry).then(function (rr) {
+        if (rr.ok) {
+          setKey(newKey);          // clears the cached public id of the OLD key
+          state.key = newKey;
+          setMyId(rr.hash);        // the server's word on the NEW one
+          try {
+            ['mc-push-owner', 'mc-push-resub'].forEach(function (k) {
+              if (localStorage.getItem(k) === oldKey) localStorage.setItem(k, newKey);
+            });
+          } catch (e) {}
+          stampFresh();
+          enableMemberLive();
+          loadMyProfile();
+          cb(true);
+        } else cb(false, rr.msg);
+      });
     }).catch(function () { cb(false, 'Could not load encryption — try again.'); });
   }
 
@@ -1217,11 +1189,9 @@ export function installProfile(B: Boot) {
     SOCIAL_ORDER = B.SOCIAL_ORDER;
     appConfirm = B.appConfirm;
     ensureNacl = B.ensureNacl;
-    dmRekeyReseal = B.dmRekeyReseal;
+    dmRunRekey = B.dmRunRekey;
     resolveMyId = B.resolveMyId;
     setMyId = B.setMyId;
-    dmNewPubkey = B.dmNewPubkey;
-    dmNewPqPubkey = B.dmNewPqPubkey;
     asset = B.asset;
     badgeChanged = B.badgeChanged;
     bootSig = B.bootSig;

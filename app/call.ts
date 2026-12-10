@@ -112,7 +112,7 @@ function stopSound(name: string) {
    can assert it; ONE per page lifetime (the shell never reboots). */
 function freshCall() {
   return { state: 'Idle', reason: '', id: '', peer: '', peerLabel: '', dir: '',
-    pc: null as any, stream: null as any, pendingSdp: '', iceIn: [] as any[], iceOut: [] as any[], iceAll: [] as any[], late: false,
+    pc: null as any, stream: null as any, pendingSdp: '', iceIn: [] as any[], iceOut: [] as any[], iceAll: [] as any[], late: false, iceArmed: false,
     iceT: 0 as any, ringT: 0 as any, setupT: 0 as any, tickT: 0 as any, graceT: 0 as any,
     idleT: 0 as any, lastVoice: 0, startedAt: 0, muted: false };
 }
@@ -140,7 +140,8 @@ export function installCall() {
      pageshow/focus so a login in another tab starts ringing here too. */
   function ensureMember() {
     const k = readKey();
-    if (!k || (k === myKey && myRoute && myId)) return;
+    if (!k) { myKey = ''; myRoute = ''; myId = ''; return; }
+    if (k === myKey && myRoute && myId) return;
     myKey = k;
     myId = readMyId();
     sha256hex(k).then((h) => {
@@ -215,7 +216,7 @@ export function installCall() {
     catch (e) { return false; }
   }
   function flushIce() {
-    if (!CALL.iceOut.length || !CALL.peer || !CALL.id) return;
+    if (!CALL.iceArmed || !CALL.iceOut.length || !CALL.peer || !CALL.id) return;
     const batch = CALL.iceOut.splice(0, 12);
     if (!sig(CALL.peer, { call: CALL.id, kind: 'ice', payload: { cand: batch } })) {
       CALL.iceOut = batch.concat(CALL.iceOut);   // socket down: buffer; resync re-flushes
@@ -243,7 +244,7 @@ export function installCall() {
     CALL.stream = null; CALL.muted = false;
     const au: any = document.getElementById('mc-call-audio');
     if (au) { try { au.srcObject = null; } catch (e) { /* fine */ } }
-    CALL.iceIn = []; CALL.iceOut = []; CALL.iceAll = []; CALL.pendingSdp = ''; CALL.late = false;
+    CALL.iceIn = []; CALL.iceOut = []; CALL.iceAll = []; CALL.pendingSdp = ''; CALL.late = false; CALL.iceArmed = false;
   }
   /* The outcome, told to the server (2026-09-12; the call log 2026-09-13):
      the caller's no-answer, cancel or busy records the MISS (the thread's
@@ -359,7 +360,7 @@ export function installCall() {
     if (!/^[0-9a-f]{64}$/.test(String(other || ''))) return;
     ensureStyles(); ensureUi();
     CALL.dir = 'out'; CALL.peer = other; CALL.peerLabel = prettyLabel || label(other);
-    CALL.reason = ''; CALL.id = randId(); CALL.iceIn = []; CALL.iceOut = [];
+    CALL.reason = ''; CALL.id = randId(); CALL.iceIn = []; CALL.iceOut = []; CALL.iceArmed = false;
     const id = CALL.id;
     step('Place');
     if (!prettyLabel) fetchNick(other, id);
@@ -379,6 +380,7 @@ export function installCall() {
                from the moment the offer is delivered — stopped on answer
                (onAnswer) and by every teardown path (cleanup). */
             playSound('ring', true);
+            CALL.iceArmed = true; flushIce();
             CALL.iceT = setInterval(flushIce, 250);
             CALL.ringT = setTimeout(() => {
               if (CALL.state === 'Outgoing' && CALL.id === id) end('Timeout', true);
@@ -416,6 +418,7 @@ export function installCall() {
             if (CALL.state !== 'Connecting' || CALL.id !== id) return;
             if (!d || !d.ok) { end('Failure', true); return; }
             sig(myId, { call: id, kind: 'taken' });     // hush my other tabs (a wire id, like every `from`)
+            CALL.iceArmed = true; flushIce();
             CALL.iceT = setInterval(flushIce, 250);
             CALL.setupT = setTimeout(() => {
               if (CALL.state === 'Connecting' && CALL.id === id) end('Timeout', true);

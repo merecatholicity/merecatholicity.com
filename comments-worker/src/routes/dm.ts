@@ -78,7 +78,7 @@ import type { Body, HubEvent } from '../lib.ts';
 const PQ_PUBKEY_RE = /^[A-Za-z0-9_-]{1622}$/;
 const S3_SEAL_RE = /^S3\.[A-Za-z0-9_-]{32}\.[A-Za-z0-9_-]{64}$/;
 const P4_SEAL_RE = /^P4\.[A-Za-z0-9_-]{1494}\.[A-Za-z0-9_-]{32}\.[A-Za-z0-9_-]{64}$/;
-const SEALED_KEY_RE = /^(?:P4\.[A-Za-z0-9_-]{1494}\.[A-Za-z0-9_-]{32}\.[A-Za-z0-9_-]{64}|S3\.[A-Za-z0-9_-]{32}\.[A-Za-z0-9_-]{64}|[A-Za-z0-9_-]{1,160})$/;
+const SEALED_KEY_RE = /^(?:P4\.[A-Za-z0-9_-]{1494}\.[A-Za-z0-9_-]{32}\.[A-Za-z0-9_-]{64}|S3\.[A-Za-z0-9_-]{32}\.[A-Za-z0-9_-]{64}|[A-Za-z0-9_-]{8,160})$/;
 
 /* The envelope a client names on the wire (/dm/send, /dm/edit): the PQC hybrid
    sealed envelope (Domain.Dm.encPqSealed = 4), the classical sealed envelope
@@ -172,6 +172,7 @@ async function deliverDmWord(env: Env, ctx: ExecutionContext | undefined, me: st
   let keys: Record<string, string> | null = null;
   if (enc === 3 || enc === 4) {
     if (enc === 4 && !body.startsWith(Dm.envPqSealedTag)) return json({ ok: false, error: 'Bad request.' }, 400);
+    if (enc === 3 && !body.startsWith(Dm.envSealedTag)) return json({ ok: false, error: 'Bad request.' }, 400);
     const raw = data.keys && typeof data.keys === 'object' && !Array.isArray(data.keys) ? bodyOf(data.keys) : null;
     if (!raw) return json({ ok: false, error: 'Bad request.' }, 400);
     keys = {};
@@ -190,13 +191,18 @@ async function deliverDmWord(env: Env, ctx: ExecutionContext | undefined, me: st
     }
     /* Refuse PQC downgrade: any peer with a published pq_pubkey must receive a
        P4. capsule (409 'roster' lets a stale tab refresh pq_pubkey and retry
-       once, while blocking classical X25519 downgrades). When every member on
-       the roster has pq_pubkey published, require enc = 4 and a
-       quantum-resistant self-capsule (S3. or P4.) too. */
+       once, while blocking classical X25519 downgrades). When the sender has
+       pq_pubkey published, require a quantum-resistant self-capsule (S3. or P4.)
+       even in mixed active+dormant rooms; when every member has pq_pubkey,
+       require enc = 4 too. */
     for (const m of roster) {
       if (m.hash !== me && m.pq_pubkey && !P4_SEAL_RE.test(keys[m.hash])) {
         return json(await cloakIds(env, { ok: false, error: 'roster', members: roster }), 409);
       }
+    }
+    const myRow = roster.find((m) => m.hash === me);
+    if (myRow && myRow.pq_pubkey && !(S3_SEAL_RE.test(keys[me]) || P4_SEAL_RE.test(keys[me]))) {
+      return json({ ok: false, error: 'Bad request.' }, 400);
     }
     if (roster.length > 0 && roster.every((m) => !!m.pq_pubkey)) {
       if (enc !== 4 || !(S3_SEAL_RE.test(keys[me]) || P4_SEAL_RE.test(keys[me]))) {
@@ -241,7 +247,13 @@ async function deliverDmWord(env: Env, ctx: ExecutionContext | undefined, me: st
      you. msgs is recomputed, never incremented, over the visible words alone. */
   const stmts: D1PreparedStatement[] = [];
   if (keys) for (const h of Object.keys(keys)) stmts.push(env.DB.prepare('INSERT OR REPLACE INTO dm_keys (msg_id, hash, sealed) VALUES (?1, ?2, ?3)').bind(msg.id, h, keys[h]));
-  if (mediaKey) stmts.push(env.DB.prepare('INSERT OR IGNORE INTO dm_media_refs (key, msg_id) VALUES (?1, ?2)').bind(mediaKey, msg.id));
+  if (mediaKey) {
+    stmts.push(
+      env.DB.prepare(
+        'INSERT OR IGNORE INTO dm_media_refs (key, msg_id) SELECT ?1, ?2 WHERE EXISTS (SELECT 1 FROM dm_media WHERE key = ?1)'
+      ).bind(mediaKey, msg.id)
+    );
+  }
   if (!held) {
     stmts.push(env.DB.prepare(
       'UPDATE dm_threads SET msgs = (SELECT COUNT(*) FROM dms WHERE thread_id = ?1 AND COALESCE(held, 0) = 0), last_at = ?2, last_sender = ?3 WHERE id = ?1'
@@ -249,6 +261,13 @@ async function deliverDmWord(env: Env, ctx: ExecutionContext | undefined, me: st
   }
   stmts.push(env.DB.prepare('UPDATE dm_members SET read_at = ?2 WHERE thread_id = ?1 AND hash = ?3').bind(thread.id, now, me));
   await env.DB.batch(stmts);
+  if (mediaKey) {
+    const kept = await env.DB.prepare('SELECT 1 AS ok FROM dm_media_refs WHERE key = ?1 AND msg_id = ?2').bind(mediaKey, msg.id).first();
+    if (!kept) {
+      await env.DB.prepare('UPDATE dms SET media_key = NULL, media_size = NULL, media_expired = 1 WHERE id = ?1').bind(msg.id).run();
+      mediaKey = null;
+    }
+  }
   if (!held) {
     /* Instant delivery to every other member's own connections over their
        private user:<hash> scopes — an open thread drops it in, a badge rings
@@ -427,6 +446,16 @@ async function handleDmMembers(request: Request, env: Env, ctx: ExecutionContext
   }
   const now = Math.floor(Date.now() / 1000);
   if (kind === 0) {
+    if (!found.other || isSystemBotHash(found.other)) {
+      return json(await cloakIds(env, { ok: false, error: 'Some members cannot be added yet.', missing: found.other ? [found.other] : [] }), 400);
+    }
+    const elig = await env.DB.prepare(
+      'SELECT 1 AS ok FROM dm_pubkeys pk WHERE pk.hash = ?1 ' +
+      'AND NOT EXISTS (SELECT 1 FROM dm_blocks b WHERE b.owner_hash = pk.hash AND b.blocked_hash = ?2)'
+    ).bind(found.other, me).first<{ ok: number }>();
+    if (!elig) {
+      return json(await cloakIds(env, { ok: false, error: 'Some members cannot be added yet.', missing: [found.other] }), 400);
+    }
     /* A pair forks: the other and the newcomers, in a group of their own. */
     const id = await createDmGroup(env, ctx, me, [found.other].concat(wanted), null, now);
     return json(await cloakIds(env, { ok: true, thread_id: id, forked: 1, added: wanted }), 200);
@@ -655,12 +684,14 @@ async function handleDmThread(request: Request, env: Env, ctx: ExecutionContext)
     'AND m.created_at > ?3 AND m.created_at > ?4 AND (?5 = 0 OR NOT EXISTS (SELECT 1 FROM dm_blocks bk WHERE bk.owner_hash = ?1 AND bk.blocked_hash = m.sender_hash)) AND ' + dmLive(now)
   ).bind(me, thread.id, myReadAt, floor, kind).first<{ n: number; first_id: number | null }>();
   /* One conditional write: only when a visible word from someone else is
-     newer than my stamp. Held, cleared and pre-joining words never trigger it. */
+     newer than my stamp. Held, cleared, pre-joining and (in a group) blocked
+     senders' words never trigger it. */
   await env.DB.prepare(
     'UPDATE dm_members SET read_at = ?2 WHERE thread_id = ?3 AND hash = ?1 AND EXISTS(' +
     'SELECT 1 FROM dms m WHERE m.thread_id = ?3 AND COALESCE(m.held, 0) = 0 AND m.sender_hash != ?1 ' +
-    'AND m.created_at > COALESCE(dm_members.read_at, 0) AND m.created_at > ?4)'
-  ).bind(me, now, thread.id, floor).run();
+    'AND m.created_at > COALESCE(dm_members.read_at, 0) AND m.created_at > ?4 ' +
+    'AND (?5 = 0 OR NOT EXISTS (SELECT 1 FROM dm_blocks bk WHERE bk.owner_hash = ?1 AND bk.blocked_hash = m.sender_hash)))'
+  ).bind(me, now, thread.id, floor, kind).run();
   /* Opening the conversation READS its bells (2026-09-12): every unread
      notification this conversation rang me — a message, a reaction to my
      word, a missed call — however I got here, from the bell or on my own.
@@ -677,8 +708,9 @@ async function handleDmThread(request: Request, env: Env, ctx: ExecutionContext)
      survives an open. This is why a message "expires N days after opening". */
   const openRes = await env.DB.prepare(
     'UPDATE dms SET opened_at = ?2, expires_at = ?2 + ?5 WHERE thread_id = ?3 AND sender_hash != ?1 ' +
-    'AND COALESCE(held, 0) = 0 AND opened_at IS NULL AND COALESCE(saved, 0) = 0 AND created_at > ?4'
-  ).bind(me, now, thread.id, floor, ttl).run();
+    'AND COALESCE(held, 0) = 0 AND opened_at IS NULL AND COALESCE(saved, 0) = 0 AND created_at > ?4 ' +
+    'AND (?6 = 0 OR NOT EXISTS (SELECT 1 FROM dm_blocks bk WHERE bk.owner_hash = ?1 AND bk.blocked_hash = dms.sender_hash))'
+  ).bind(me, now, thread.id, floor, ttl, kind).run();
   /* Read receipt: if I just opened words others sent, tell every other member
      (their user:<hash> sockets) that everything up to `now` has been seen, so
      the senders' open threads flip those bubbles — ✓✓ once every other member
@@ -688,7 +720,12 @@ async function handleDmThread(request: Request, env: Env, ctx: ExecutionContext)
        (and, client-side, sees none), so we only emit when their mode allows it. */
     const myPref = await env.DB.prepare('SELECT receipts_mode FROM profiles WHERE hash = ?1').bind(me).first<{ receipts_mode: string | null }>();
     if (Prefs.receiptsOn((myPref && myPref.receipts_mode) || 'auto')) {
-      const to = await dmRecipients(env, thread.id, me);
+      let to = await dmRecipients(env, thread.id, me);
+      if (kind === 1 && to.length) {
+        const blkRows = await env.DB.prepare('SELECT blocked_hash FROM dm_blocks WHERE owner_hash = ?1').bind(me).all<{ blocked_hash: string }>();
+        const blocked = new Set((blkRows.results || []).map((r) => String(r.blocked_hash)));
+        if (blocked.size) to = to.filter((h) => !blocked.has(h));
+      }
       if (to.length) {
         const ev: HubEvent = { v: 1, t: 'dm-read', scopes: to.map((h) => 'user:' + h), thread_id: thread.id, reader: me, at: now };
         if (ctx) publishLive(env, ctx, ev); else await publishUser(env, [ev]);
@@ -807,12 +844,16 @@ async function handleDmSave(request: Request, env: Env, ctx: ExecutionContext) {
   if (id < 1) return json({ ok: false, error: 'Bad request.' }, 400);
   const gate = await blockedReason(env, me, ip);
   if (gate) return blockedJson(gate);
-  /* The message must stand in a thread I am a current member of; then any member may act. */
+  /* The message must stand in a thread I am a current member of, visible to me, live, and not redacted. */
+  const now = Math.floor(Date.now() / 1000);
   const row = await env.DB.prepare(
-    'SELECT m.id, m.thread_id, m.created_at, m.opened_at, t.ttl FROM dms m JOIN dm_threads t ON t.id = m.thread_id ' +
-    'JOIN dm_members mb ON mb.thread_id = t.id AND mb.hash = ?2 AND mb.left_at IS NULL WHERE m.id = ?1'
-  ).bind(id, me).first<{ id: number; thread_id: number; created_at: number; opened_at: number | null; ttl: number | null }>();
+    'SELECT m.id, m.thread_id, m.created_at, m.opened_at, COALESCE(m.redacted, 0) AS redacted, t.ttl ' +
+    'FROM dms m JOIN dm_threads t ON t.id = m.thread_id ' +
+    'JOIN dm_members mb ON mb.thread_id = t.id AND mb.hash = ?1 AND mb.left_at IS NULL ' +
+    'WHERE m.id = ?2 AND ' + DM_VIS + ' AND ' + DM_CLEARED + ' AND ' + dmLive(now)
+  ).bind(me, id).first<{ id: number; thread_id: number; created_at: number; opened_at: number | null; redacted: number; ttl: number | null }>();
   if (!row) return json({ ok: false, error: 'No such message.' }, 404);
+  if (row.redacted) return json({ ok: false, error: 'That message was deleted.' }, 409);
   const settings = await getAppSettings(env);
   const ttl = Number(row.ttl) || dmDefaultTtl(settings);
   const expires = saved ? null : (row.opened_at ? (Number(row.opened_at) + ttl) : (Number(row.created_at) + dmBackstopSeconds(settings)));
@@ -897,6 +938,7 @@ async function handleDmSeen(request: Request, env: Env, ctx: ExecutionContext) {
   const found = await dmThreadFor(env, me, data);
   if (!found || !found.thread) return json({ ok: true }, 200);
   const thread = found.thread;
+  const kind = Number(thread.kind) || 0;
   const now = Math.floor(Date.now() / 1000);
   const settings = await getAppSettings(env);
   const ttl = thread.ttl || dmDefaultTtl(settings);
@@ -904,16 +946,23 @@ async function handleDmSeen(request: Request, env: Env, ctx: ExecutionContext) {
   await env.DB.prepare(
     'UPDATE dm_members SET read_at = ?2 WHERE thread_id = ?3 AND hash = ?1 AND EXISTS(' +
     'SELECT 1 FROM dms m WHERE m.thread_id = ?3 AND COALESCE(m.held, 0) = 0 AND m.sender_hash != ?1 ' +
-    'AND m.created_at > COALESCE(dm_members.read_at, 0) AND m.created_at > ?4)'
-  ).bind(me, now, thread.id, floor).run();
+    'AND m.created_at > COALESCE(dm_members.read_at, 0) AND m.created_at > ?4 ' +
+    'AND (?5 = 0 OR NOT EXISTS (SELECT 1 FROM dm_blocks bk WHERE bk.owner_hash = ?1 AND bk.blocked_hash = m.sender_hash)))'
+  ).bind(me, now, thread.id, floor, kind).run();
   const openRes = await env.DB.prepare(
     'UPDATE dms SET opened_at = ?2, expires_at = ?2 + ?5 WHERE thread_id = ?3 AND sender_hash != ?1 ' +
-    'AND COALESCE(held, 0) = 0 AND opened_at IS NULL AND COALESCE(saved, 0) = 0 AND created_at > ?4'
-  ).bind(me, now, thread.id, floor, ttl).run();
+    'AND COALESCE(held, 0) = 0 AND opened_at IS NULL AND COALESCE(saved, 0) = 0 AND created_at > ?4 ' +
+    'AND (?6 = 0 OR NOT EXISTS (SELECT 1 FROM dm_blocks bk WHERE bk.owner_hash = ?1 AND bk.blocked_hash = dms.sender_hash))'
+  ).bind(me, now, thread.id, floor, ttl, kind).run();
   if (openRes && openRes.meta && openRes.meta.changes > 0) {
     const myPref = await env.DB.prepare('SELECT receipts_mode FROM profiles WHERE hash = ?1').bind(me).first<{ receipts_mode: string | null }>();
     if (Prefs.receiptsOn((myPref && myPref.receipts_mode) || 'auto')) {
-      const to = await dmRecipients(env, thread.id, me);
+      let to = await dmRecipients(env, thread.id, me);
+      if (kind === 1 && to.length) {
+        const blkRows = await env.DB.prepare('SELECT blocked_hash FROM dm_blocks WHERE owner_hash = ?1').bind(me).all<{ blocked_hash: string }>();
+        const blocked = new Set((blkRows.results || []).map((r) => String(r.blocked_hash)));
+        if (blocked.size) to = to.filter((h) => !blocked.has(h));
+      }
       if (to.length) {
         const ev: HubEvent = { v: 1, t: 'dm-read', scopes: to.map((h) => 'user:' + h), thread_id: thread.id, reader: me, at: now };
         if (ctx) publishLive(env, ctx, ev); else await publishUser(env, [ev]);
@@ -955,6 +1004,7 @@ async function handleDmEdit(request: Request, env: Env, ctx: ExecutionContext) {
   if (body.length > (enc ? DM_ENC_MAX : MAX_BODY)) return json({ ok: false, error: 'The message is too long.' }, 400);
   if (CONTROL_RE.test(body)) return json({ ok: false, error: 'Bad request.' }, 400);
   if (enc === 4 && !body.startsWith(Dm.envPqSealedTag)) return json({ ok: false, error: 'Bad request.' }, 400);
+  if (enc === 3 && !body.startsWith(Dm.envSealedTag)) return json({ ok: false, error: 'Bad request.' }, 400);
   const me = await sha256hex(key);
   const gate = await blockedReason(env, me, ip);
   if (gate) return blockedJson(gate);
@@ -1025,7 +1075,6 @@ async function handleDmRedact(request: Request, env: Env, ctx: ExecutionContext)
 async function handleDmMediaUpload(request: Request, env: Env) {
   if (!env.MEDIA) return json({ ok: false, error: 'Media storage is not available.' }, 503);
   const ip = request.headers.get('CF-Connecting-IP') || '';
-  if (!(await throttle(env, 'POST_LIMIT', ip))) return json({ ok: false, error: 'Too many uploads at once. Wait a minute.' }, 429);
   const settings = await getAppSettings(env);
   if (settings.media_enabled !== '1') return json({ ok: false, error: 'Media sharing is turned off.' }, 403);
   /* The bytes are E2E ciphertext, so the server can never know the KIND — the
@@ -1038,8 +1087,14 @@ async function handleDmMediaUpload(request: Request, env: Env) {
   const declared = Number(request.headers.get('Content-Length') || 0);
   if (declared && declared > maxBytes + 8192) return json({ ok: false, error: 'That file is too large.' }, 413);
   let form;
-  try { form = await request.formData(); } catch { return json({ ok: false, error: 'Bad request.' }, 400); }
+  try {
+    form = await request.formData();
+  } catch {
+    if (!(await throttle(env, 'POST_LIMIT', ip))) return json({ ok: false, error: 'Too many uploads at once. Wait a minute.' }, 429);
+    return json({ ok: false, error: 'Bad request.' }, 400);
+  }
   const key = String(form.get('key') || '');
+  if (!(await throttle(env, 'POST_LIMIT', ip, { key }))) return json({ ok: false, error: 'Too many uploads at once. Wait a minute.' }, 429);
   if (!key) return json({ ok: false, error: 'Bad request.' }, 400);
   { const floor = await keyFloor(env, 'POST_LIMIT', key); if (floor) return floor; }
   const me = await sha256hex(key);
@@ -1063,8 +1118,13 @@ async function handleDmMediaUpload(request: Request, env: Env) {
   if (bytes.length > maxBytes) return json({ ok: false, error: 'That file is too large.' }, 413);
   const mediaKey = 'dm/' + randomHex(32);
   await env.MEDIA.put(mediaKey, bytes, { httpMetadata: { contentType: 'application/octet-stream' } });
-  await env.DB.prepare('INSERT INTO dm_media (key, size, created_at) VALUES (?1, ?2, ?3)')
-    .bind(mediaKey, bytes.length, Math.floor(Date.now() / 1000)).run();
+  try {
+    await env.DB.prepare('INSERT INTO dm_media (key, size, created_at) VALUES (?1, ?2, ?3)')
+      .bind(mediaKey, bytes.length, Math.floor(Date.now() / 1000)).run();
+  } catch (err) {
+    try { await env.MEDIA.delete(mediaKey); } catch { /* best-effort rollback */ }
+    throw err;
+  }
   return json({ ok: true, media_key: mediaKey, size: bytes.length }, 200);
 }
 
@@ -1101,7 +1161,7 @@ async function handleDmMediaGet(request: Request, env: Env) {
 
 /* Block and unblock, owner-side only. */
 async function handleDmBlock(request: Request, env: Env) {
-  const pre = await gated(request, env, { bucket: 'POST_LIMIT' });
+  const pre = await gated(request, env, { bucket: 'POST_LIMIT', block: true });
   if (pre instanceof Response) return pre;
   const { data, me } = pre;
   const hash = (await resolveId(env, String(data.hash || ''))) || '';
@@ -1286,6 +1346,8 @@ async function handleDmPubkey(request: Request, env: Env) {
     }
   }
   const me = await sha256hex(key);
+  const gate = await blockedReason(env, me, ip);
+  if (gate) return blockedJson(gate);
   const now = Math.floor(Date.now() / 1000);
   await env.DB.prepare(
     'INSERT INTO dm_pubkeys (hash, pubkey, pq_pubkey, created_at, updated_at) VALUES (?1, ?2, ?3, ?4, ?4) ' +

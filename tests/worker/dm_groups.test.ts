@@ -211,7 +211,7 @@ test('the name is any member\'s, the roster is read without a mark, and the forw
   assert.equal(r.status, 400, 'nothing to forward');
   r = await api.post('/api/comments/dm/forward', { key: A.key, items: Array.from({ length: 11 }, () => ({ thread_id: id, body: 'E3.x', enc: 3, keys: {} })) });
   assert.equal(r.status, 400, 'at most ten');
-  const sealed = (to: string[]) => Object.fromEntries(to.map((h) => [h, 'k_' + who[h]]));
+  const sealed = (to: string[]) => Object.fromEntries(to.map((h) => [h, 'key_for_' + who[h]]));
   r = await api.post('/api/comments/dm/forward', { key: A.key, items: [
     { thread_id: id, body: 'E3.n.one', enc: 3, keys: sealed([A.hash, B.hash]) },
     { thread_id: id, body: 'E3.n.stale', enc: 3, keys: sealed([A.hash]) },
@@ -221,6 +221,6 @@ test('the name is any member\'s, the roster is read without a mark, and the forw
   assert.deepEqual(r.json.results.map((x: Row) => [x.status, x.error || null]), [[200, null], [409, 'roster'], [200, null]], 'each word answered on its own; a stale roster is answered with the fresh one');
   assert.deepEqual(names(r.json.results[1].members.map((m: Row) => m.hash)), ['A', 'B'], 'the fresh roster rides the 409');
   assert.deepEqual(db.prepare('SELECT thread_id, body, enc FROM dms WHERE enc = 3 ORDER BY id').all().map((m) => ({ ...m })), [{ thread_id: id, body: 'E3.n.one', enc: 3 }, { thread_id: pair, body: 'E3.n.two', enc: 3 }], 'two words landed, in two conversations');
-  assert.deepEqual(db.prepare('SELECT hash, sealed FROM dm_keys WHERE msg_id = (SELECT id FROM dms WHERE body = ?) ORDER BY hash').all('E3.n.one').map((k: Row) => [who[k.hash], k.sealed]).sort(), [['A', 'k_A'], ['B', 'k_B']], 'each member\'s sealed key beside the word');
+  assert.deepEqual(db.prepare('SELECT hash, sealed FROM dm_keys WHERE msg_id = (SELECT id FROM dms WHERE body = ?) ORDER BY hash').all('E3.n.one').map((k: Row) => [who[k.hash], k.sealed]).sort(), [['A', 'key_for_A'], ['B', 'key_for_B']], 'each member\'s sealed key beside the word');
   db.close();
 });

@@ -457,21 +457,7 @@ export function installDmMessage(B: Boot) {
     var seq = (node.__mcDmOgSeq || 0) + 1;
     node.__mcDmOgSeq = seq;
     void loadOgKit().then(function (k) {
-      if (node.__mcDmOgSeq !== seq || node.mcDead) return;
-      var clean = k.ogCleanDmEnvelope(rawOg);
-      var old = node.querySelector(':scope > .mc-og-slot');
-      if (!clean) {
-        if (old) old.remove();
-        return;
-      }
-      var slot: Element = old || el('div', 'mc-og-slot');
-      if (!old) {
-        var meta = node.querySelector(':scope > .dm-meta');
-        if (meta) node.insertBefore(slot, meta);
-        else node.appendChild(slot);
-      }
-      slot.textContent = '';
-      slot.appendChild(k.ogRenderCard(clean));
+      k.ogPaintDm(node, k.ogCleanDmEnvelope(rawOg), seq);
     }).catch(function () {});
   }
 
