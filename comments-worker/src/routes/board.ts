@@ -77,6 +77,7 @@ import {
 import type { HubEvent, Settings, TopicRow } from '../lib.ts';
 import type { AuthoredRow } from '../db.ts';
 import { merecatMentionKick } from './merecat.ts';
+import { warmOgForBody } from './og.ts';
 import type { Env } from '../env.ts';
 import type { Body } from '../lib.ts';
 
@@ -306,6 +307,9 @@ async function handlePost(request: Request, env: Env, ctx: ExecutionContext) {
   if (status === 'live' && !muted && authorHash && authorHash !== MERECAT_BOT.hash &&
       merecatMentioned(body) && !(await merecatOff(env))) {   // the master switch: no summons at all
     ctx.waitUntil(merecatMentionKick(env, inserted.id));
+  }
+  if (status === 'live' && !muted && page !== ADMIN_CAT) {
+    ctx.waitUntil(warmOgForBody(env, body, undefined, ctx));
   }
 
   /* Log the IPs behind this identity for the fingerprint drawer and paired
@@ -655,6 +659,9 @@ async function handleEdit(request: Request, env: Env, ctx: ExecutionContext) {
     const topicId = row.parent_id || id;
     publishLive(env, ctx, { v: 1, t: 'edited', topic_id: topicId, id, body, edited_at: editedAt,
       scopes: ['topic:' + topicId] });
+  }
+  if (status === 'live' && row.page !== ADMIN_CAT && !(await isShadowBanned(env, authorHash))) {
+    ctx.waitUntil(warmOgForBody(env, body, undefined, ctx));
   }
   return json({ ok: true, status, edited_at: editedAt }, 200);
 }

@@ -29,6 +29,8 @@ import {
   sendSystemDmLine,
   MAX_BODY,
   MERECAT_BOT,
+  OPS_BOT,
+  isSystemBotHash,
   blockedJson,
   blockedReason,
   deliverPush,
@@ -131,6 +133,9 @@ async function deliverDmWord(env: Env, ctx: ExecutionContext | undefined, me: st
   if (!threadId && me === to) return json({ ok: false, error: 'That would be a soliloquy.' }, 400);
   if (!threadId && to === MERECAT_BOT.hash) {
     return json({ ok: false, error: 'merecat is a librarian, not a correspondent. Mention @merecat in a post or comment, or visit the merecat page.' }, 400);
+  }
+  if (!threadId && to === OPS_BOT.hash) {
+    return json({ ok: false, error: 'System notices is an automated alert channel and takes no replies.' }, 400);
   }
   /* The conversation: an existing one by id (mine, current — a stranger's id
      is "no such conversation"), or a pair's room by its other, made on this
@@ -1073,6 +1078,7 @@ async function handleDmBlock(request: Request, env: Env) {
   const { data, me } = pre;
   const hash = (await resolveId(env, String(data.hash || ''))) || '';
   if (!/^[0-9a-f]{64}$/.test(hash)) return json({ ok: false, error: 'Bad request.' }, 400);
+  if (isSystemBotHash(hash)) return json({ ok: false, error: 'That identity cannot be blocked.' }, 400);
   if (data.blocked) {
     await env.DB.prepare('INSERT OR IGNORE INTO dm_blocks (owner_hash, blocked_hash, created_at) VALUES (?1, ?2, ?3)')
       .bind(me, hash, Math.floor(Date.now() / 1000)).run();
@@ -1184,10 +1190,10 @@ async function handleDmDirectory(request: Request, env: Env) {
     '  ) GROUP BY hash' +
     ') u LEFT JOIN profiles pr ON pr.hash = u.hash ' +
     /* The librarian and its machinery identities (merecat-named, which the
-       nick guard denies to members) belong in no roster or picker — nor do the
-       test and probe identities (hiddenHashes: the HIDDEN_HASHES var). */
-    "WHERE u.hash != ?1 AND (pr.nick IS NULL OR pr.nick NOT LIKE 'merecat%') " +
-    (hidden.length ? 'AND u.hash NOT IN (' + hidden.map((_h: string, i: number) => '?' + (i + 2)).join(', ') + ') ' : '') +
+       nick guard denies to members), System notices, and the test and probe
+       identities (hiddenHashes: the HIDDEN_HASHES var) belong in no roster or picker. */
+    "WHERE u.hash != ?1 AND u.hash != ?2 AND (pr.nick IS NULL OR (pr.nick NOT LIKE 'merecat%' AND pr.nick != 'System notices')) " +
+    (hidden.length ? 'AND u.hash NOT IN (' + hidden.map((_h: string, i: number) => '?' + (i + 3)).join(', ') + ') ' : '') +
     /* A member is someone who has said or shown something: a nick, a live post
        (forum or feed), or a published DM key. A profiles row alone — what any
        keyed read leaves behind (registerMember) — is an identity that has
@@ -1198,7 +1204,7 @@ async function handleDmDirectory(request: Request, env: Env) {
     "  OR EXISTS (SELECT 1 FROM wall_posts w WHERE w.author_hash = u.hash AND w.status = 'live') " +
     '  OR EXISTS (SELECT 1 FROM dm_pubkeys k WHERE k.hash = u.hash)) ' +
     'ORDER BY u.joined DESC LIMIT 2000'
-  ).bind(MERECAT_BOT.hash, ...hidden).all<{ hash: string; joined: number; nick: string | null }>();
+  ).bind(MERECAT_BOT.hash, OPS_BOT.hash, ...hidden).all<{ hash: string; joined: number; nick: string | null }>();
   const users = (rows.results || []).map((r) => Object.assign({}, r,
     { assigned: r.hash ? displayName(r.hash) : null }));
   return json(await cloakIds(env, { ok: true, users }), 200);

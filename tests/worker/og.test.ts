@@ -1,0 +1,408 @@
+/* Open Graph link unfurl & raster image proxy (2026-12-10):
+ * - Public unfurl (POST /api/comments/og) validates URLs via Domain.Og, caches in
+ *   og_cache, decodes entities, derives domain from the real URL (never og:url),
+ *   screens text & images, and serves anonymous readers from cache while refusing
+ *   anonymous cold third-party fetches.
+ * - SSRF & redirect defenses block IP literals, localhost, .internal, non-standard
+ *   ports, own /api/ paths, and unsafe 302 redirects.
+ * - Raster image proxy (GET /api/comments/og/image) serves >=32x32 PNG/JPEG/GIF
+ *   with nosniff + sandbox CSP, rejects SVG XSS and 1x1 tracking pixels, rejects
+ *   uncached/unsigned URLs, and honors screenImage().
+ * - Ephemeral DM unfurl (ephemeral: true) requires a keyed non-blocked member,
+ *   writes ZERO rows to og_cache, skips AI screening, and mints a 5-min HMAC-signed
+ *   image proxy URL (tampered sig / expired exp -> 403).
+ * - Reserved bot nicknames ("System notices", "merecat") are refused on /profile
+ *   and /prefs; OPS_BOT refuses DMs and voice calls. */
+import { test, before, after, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import * as Ops from '../../purescript/output/Domain.Ops/index.js';
+import {
+  loadWorker, makeEnv, freshDb, identity, establish, call, netSpy, resetCaches,
+} from '../_support/worker.ts';
+import { clearIdCaches } from '../../comments-worker/src/lib.ts';
+import type { Worker } from '../_support/worker.ts';
+
+const PNG_32 = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAAAAABWESUoAAAAEklEQVR4nGNgGAWjYBSMAuwAAAQgAAGGsz1EAAAAAElFTkSuQmCC',
+  'base64',
+);
+const PNG_1X1 = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
+  'base64',
+);
+const JPEG_64 = Buffer.from([
+  0xff, 0xd8, 0xff, 0xc0, 0x00, 0x11, 0x08, 0x00, 0x40, 0x00, 0x40, 0x03,
+  0x01, 0x22, 0x00, 0x02, 0x11, 0x01, 0x03, 0x11, 0x01, 0xff, 0xd9,
+]);
+
+const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');
+
+let worker: Worker;
+let alice: { key: string; hash: string };
+let bob: { key: string; hash: string };
+let net: ReturnType<typeof netSpy>;
+let handler: (url: string, init?: RequestInit) => Response | Promise<Response>;
+
+before(async () => {
+  ({ worker } = await loadWorker());
+  [alice, bob] = await Promise.all(['og-alice', 'og-bob'].map(identity));
+  handler = () => new Response('not mocked', { status: 500 });
+  net = netSpy((url, init) => handler(url, init));
+});
+
+after(() => net.restore());
+beforeEach(() => {
+  resetCaches();
+  clearIdCaches();
+  net.calls.length = 0;
+  handler = () => new Response('not mocked', { status: 500 });
+});
+
+function seededDb() {
+  const db = freshDb();
+  establish(db, alice.hash);
+  establish(db, bob.hash);
+  db.prepare(
+    "INSERT INTO app_settings (k, v, updated_at, updated_by) VALUES " +
+    "('social_enabled', '1', 1, 'test'), ('calls_enabled', '1', 1, 'test'), " +
+    "('media_scan_wall', '0', 1, 'test'), ('media_scan_board', '0', 1, 'test')",
+  ).run();
+  return db;
+}
+
+test('public unfurl caches metadata, decodes entities, ignores spoofed og:url, and limits anonymous cold fetches', async () => {
+  const db = seededDb();
+  const env = makeEnv({ db });
+  const articleUrl = 'https://www.catholic.org/news/article-1?utm=1';
+  const imgUrl = 'https://cdn.catholic.org/images/card.png';
+
+  handler = (url) => {
+    if (url === articleUrl) {
+      return new Response(
+        '<!doctype html><html><head>' +
+        '<meta content="Faith &amp; Reason &#8212; St. Augustine&#x2019;s View" property="og:title">' +
+        '<meta name="description" content="Fallback &quot;description&quot; &hellip;">' +
+        '<meta property="og:site_name" content="Catholic Online">' +
+        '<meta property="og:url" content="https://spoofed-bank.example/login">' +
+        '<meta property="og:image" content="' + imgUrl + '">' +
+        '</head><body><p>Body</p></body></html>',
+        { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } },
+      );
+    }
+    if (url === imgUrl) {
+      return new Response(PNG_32, { status: 200, headers: { 'Content-Type': 'image/png' } });
+    }
+    return new Response('nope', { status: 404 });
+  };
+
+  /* Anonymous cold fetch to a third-party domain is refused (returns no cards, zero fetches) */
+  let r = await call(worker, env, 'POST', '/api/comments/og', { urls: [articleUrl] });
+  assert.equal(r.status, 200, r.text);
+  assert.deepEqual(r.json.cards, []);
+  assert.equal(net.calls.length, 0, 'anonymous caller never triggers arbitrary third-party fetches');
+
+  /* Keyed member warms the cache */
+  r = await call(worker, env, 'POST', '/api/comments/og', { key: alice.key, urls: [articleUrl] });
+  assert.equal(r.status, 200, r.text);
+  assert.equal(r.json.cards.length, 1);
+  const card = r.json.cards[0];
+  assert.equal(card.url, articleUrl);
+  assert.equal(card.title, 'Faith & Reason — St. Augustine’s View');
+  assert.equal(card.description, 'Fallback "description" …');
+  assert.equal(card.site_name, 'Catholic Online');
+  assert.equal(card.domain, 'catholic.org', 'domain comes from real URL, never spoofed og:url');
+  assert.equal(card.image, '/api/comments/og/image?h=' + sha256(articleUrl));
+
+  /* Subsequent anonymous caller gets the cached card with zero network fetches */
+  net.calls.length = 0;
+  r = await call(worker, env, 'POST', '/api/comments/og', { urls: [articleUrl] });
+  assert.equal(r.status, 200);
+  assert.equal(r.json.cards.length, 1);
+  assert.equal(r.json.cards[0].title, 'Faith & Reason — St. Augustine’s View');
+  assert.equal(net.calls.length, 0, 'cached hit makes zero network calls');
+
+  /* Own-host cold fetch IS allowed even for anonymous callers */
+  const ownUrl = 'https://merecatholicity.com/credo.html';
+  handler = (url) => {
+    if (url === ownUrl) {
+      return new Response('<html><head><title>The Credo</title></head><body></body></html>', {
+        status: 200,
+        headers: { 'Content-Type': 'text/html' },
+      });
+    }
+    return new Response('nope', { status: 404 });
+  };
+  r = await call(worker, env, 'POST', '/api/comments/og', { urls: [ownUrl] });
+  assert.equal(r.status, 200);
+  assert.equal(r.json.cards.length, 1);
+  assert.equal(r.json.cards[0].domain, 'merecatholicity.com');
+  assert.equal(r.json.cards[0].image, null);
+  db.close();
+});
+
+test('SSRF and redirect defenses block unsafe URLs, ports, own /api/ paths, and unsafe 302 redirects', async () => {
+  const db = seededDb();
+  const env = makeEnv({ db });
+  const badUrls = [
+    'http://127.0.0.1/secret',
+    'http://169.254.169.254/latest/meta-data/',
+    'http://[::1]/admin',
+    'https://localhost/test',
+    'https://db.internal/metrics',
+    'https://example.org:8443/alt-port',
+    'https://merecatholicity.com/api/comments/recent',
+    'ftp://example.org/file',
+  ];
+
+  const rBad = await call(worker, env, 'POST', '/api/comments/og', { key: alice.key, urls: badUrls });
+  assert.equal(rBad.status, 200);
+  assert.deepEqual(rBad.json.cards, []);
+  assert.equal(net.calls.length, 0, 'all SSRF-blocked URLs rejected before fetch');
+
+  /* 302 from public domain to 127.0.0.1 and to own /api/ */
+  const redirLoop = 'https://example.org/to-loopback';
+  const redirOwn = 'https://example.org/to-own-api';
+  handler = (url) => {
+    if (url === redirLoop) return new Response(null, { status: 302, headers: { Location: 'http://127.0.0.1/' } });
+    if (url === redirOwn) return new Response(null, { status: 302, headers: { Location: 'https://merecatholicity.com/api/comments/recent' } });
+    return new Response('should never be reached', { status: 200 });
+  };
+
+  const rRedir = await call(worker, env, 'POST', '/api/comments/og', {
+    key: alice.key,
+    urls: [redirLoop, redirOwn],
+  });
+  assert.equal(rRedir.status, 200);
+  assert.deepEqual(rRedir.json.cards, []);
+  assert.deepEqual(net.calls.map((c) => c.url), [redirLoop, redirOwn], 'redirect targets never fetched');
+  db.close();
+});
+
+test('raster image proxy enforces >=32x32 raster formats, rejects SVG/1x1/uncached, and honors AI screening', async () => {
+  const db = seededDb();
+  const env = makeEnv({ db });
+
+  /* 1. SVG XSS payload rejected */
+  const svgPage = 'https://example.org/svg-page';
+  const svgImg = 'https://example.org/xss.svg';
+  /* 2. 1x1 tracking pixel rejected */
+  const pxPage = 'https://example.org/pixel-page';
+  const pxImg = 'https://example.org/pixel.png';
+  /* 3. Valid JPEG served with security headers */
+  const okPage = 'https://example.org/jpeg-page';
+  const okImg = 'https://example.org/photo.jpg';
+
+  handler = (url) => {
+    if (url === svgPage) return new Response('<head><meta property="og:title" content="SVG Test"><meta property="og:image" content="' + svgImg + '"></head>', { status: 200, headers: { 'Content-Type': 'text/html' } });
+    if (url === svgImg) return new Response('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>', { status: 200, headers: { 'Content-Type': 'image/svg+xml' } });
+    if (url === pxPage) return new Response('<head><meta property="og:title" content="Pixel Test"><meta property="og:image" content="' + pxImg + '"></head>', { status: 200, headers: { 'Content-Type': 'text/html' } });
+    if (url === pxImg) return new Response(PNG_1X1, { status: 200, headers: { 'Content-Type': 'image/png' } });
+    if (url === okPage) return new Response('<head><meta property="og:title" content="JPEG Test"><meta property="og:image" content="' + okImg + '"></head>', { status: 200, headers: { 'Content-Type': 'text/html' } });
+    if (url === okImg) return new Response(JPEG_64, { status: 200, headers: { 'Content-Type': 'image/jpeg' } });
+    return new Response('nope', { status: 404 });
+  };
+
+  let r = await call(worker, env, 'POST', '/api/comments/og', {
+    key: alice.key,
+    urls: [svgPage, pxPage, okPage],
+  });
+  assert.equal(r.status, 200);
+  /* maxColdPerCall is 2, so fetch first 2 and then 3rd separately */
+  assert.equal(r.json.cards.length, 2);
+  assert.equal(r.json.cards[0].image, null, 'SVG image rejected');
+  assert.equal(r.json.cards[1].image, null, '1x1 tracking pixel rejected');
+
+  r = await call(worker, env, 'POST', '/api/comments/og', { key: alice.key, urls: [okPage] });
+  assert.equal(r.status, 200);
+  assert.equal(r.json.cards.length, 1);
+  assert.equal(r.json.cards[0].image, '/api/comments/og/image?h=' + sha256(okPage));
+
+  /* Fetch proxied JPEG */
+  const imgResp = await call(worker, env, 'GET', r.json.cards[0].image);
+  assert.equal(imgResp.status, 200);
+  assert.equal(imgResp.res.headers.get('Content-Type'), 'image/jpeg');
+  assert.equal(imgResp.res.headers.get('X-Content-Type-Options'), 'nosniff');
+  assert.equal(imgResp.res.headers.get('Content-Security-Policy'), "default-src 'none'; sandbox");
+
+  /* Uncached / unsigned URLs rejected (no open proxy) */
+  const uncached = await call(worker, env, 'GET', '/api/comments/og/image?h=' + sha256('https://example.org/never-cached'));
+  assert.equal(uncached.status, 404);
+  const noSig = await call(worker, env, 'GET', '/api/comments/og/image?u=' + encodeURIComponent(okImg));
+  assert.equal(noSig.status, 403);
+
+  /* AI text screen rejection stores negative row (ok = 0) */
+  resetCaches();
+  const badTitlePage = 'https://example.org/bad-title';
+  handler = (url) => {
+    if (url === badTitlePage) {
+      return new Response('<head><meta property="og:title" content="Flagged headline"></head>', {
+        status: 200, headers: { 'Content-Type': 'text/html' },
+      });
+    }
+    return new Response('nope', { status: 404 });
+  };
+  const envAi = makeEnv({ db, vars: { MODERATION_MODE: 'ai' } });
+  envAi.AI = {
+    run: async (_model: string, input: { messages?: unknown }) => {
+      if (input && input.messages) return { response: 'unsafe\nS1' };
+      return { description: 'safe' };
+    },
+  };
+  r = await call(worker, envAi, 'POST', '/api/comments/og', { key: alice.key, urls: [badTitlePage] });
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.json.cards, [], 'flagged og:title returns no card');
+  const negRow = db.prepare('SELECT ok FROM og_cache WHERE url_hash = ?').get(sha256(badTitlePage)) as { ok: number } | undefined;
+  assert.equal(negRow && negRow.ok, 0, 'negative row cached');
+
+  /* screenImage() rejection blocks image */
+  resetCaches();
+  db.prepare("UPDATE app_settings SET v = '1' WHERE k = 'media_scan_wall'").run();
+  const unsafeImgPage = 'https://example.org/unsafe-img-page';
+  const unsafeImg = 'https://example.org/unsafe.png';
+  handler = (url) => {
+    if (url === unsafeImgPage) return new Response('<head><meta property="og:title" content="Safe Headline"><meta property="og:image" content="' + unsafeImg + '"></head>', { status: 200, headers: { 'Content-Type': 'text/html' } });
+    if (url === unsafeImg) return new Response(PNG_32, { status: 200, headers: { 'Content-Type': 'image/png' } });
+    return new Response('nope', { status: 404 });
+  };
+  envAi.AI = {
+    run: async (_model: string, input: { messages?: unknown; image?: unknown }) => {
+      if (input && input.messages) return { response: 'safe' };
+      return { description: 'unsafe' };
+    },
+  };
+  r = await call(worker, envAi, 'POST', '/api/comments/og', { key: alice.key, urls: [unsafeImgPage] });
+  assert.equal(r.status, 200);
+  assert.equal(r.json.cards.length, 1);
+  assert.equal(r.json.cards[0].image, null, 'unsafe image rejected by screenImage');
+  db.close();
+});
+
+test('ephemeral DM unfurl requires keyed member, writes zero og_cache rows, skips AI, and signs 5-min image URL', async () => {
+  const db = seededDb();
+  const env = makeEnv({ db, vars: { MODERATION_MODE: 'ai', PUBLIC_ID_PEPPER: 'test-pepper-123' } });
+  /* env.AI remains untouchable — any AI call would throw */
+  const dmUrl = 'https://example.org/private-dm-link';
+  const dmImg = 'https://example.org/private-card.png';
+
+  handler = (url) => {
+    if (url === dmUrl) {
+      return new Response(
+        '<head><meta property="og:title" content="Private DM Link"><meta property="og:image" content="' + dmImg + '"></head>',
+        { status: 200, headers: { 'Content-Type': 'text/html' } },
+      );
+    }
+    if (url === dmImg) {
+      return new Response(PNG_32, { status: 200, headers: { 'Content-Type': 'image/png' } });
+    }
+    return new Response('nope', { status: 404 });
+  };
+
+  /* Anonymous caller refused */
+  let r = await call(worker, env, 'POST', '/api/comments/og', { urls: [dmUrl], ephemeral: true });
+  assert.equal(r.status, 403);
+
+  /* Keyed member succeeds without touching og_cache or AI */
+  r = await call(worker, env, 'POST', '/api/comments/og', { key: alice.key, urls: [dmUrl], ephemeral: true });
+  assert.equal(r.status, 200, r.text);
+  assert.equal(r.json.cards.length, 1);
+  const imgProxy: string = r.json.cards[0].image;
+  assert.match(imgProxy, /^\/api\/comments\/og\/image\?u=.*&exp=\d+&sig=[0-9a-f]{64}$/);
+  assert.equal((db.prepare('SELECT COUNT(*) AS n FROM og_cache').get() as { n: number }).n, 0, 'zero rows written to og_cache');
+
+  /* Signed proxy URL works */
+  const imgRes = await call(worker, env, 'GET', imgProxy);
+  assert.equal(imgRes.status, 200);
+  assert.equal(imgRes.res.headers.get('Content-Type'), 'image/png');
+  assert.equal(imgRes.res.headers.get('Cache-Control'), 'private, max-age=300');
+
+  /* Tampered signature -> 403 */
+  const tampered = imgProxy.replace(/sig=[0-9a-f]{64}/, 'sig=' + '0'.repeat(64));
+  const rTampered = await call(worker, env, 'GET', tampered);
+  assert.equal(rTampered.status, 403);
+
+  /* Expired exp -> 403 */
+  const expired = imgProxy.replace(/exp=\d+/, 'exp=1000');
+  const rExpired = await call(worker, env, 'GET', expired);
+  assert.equal(rExpired.status, 403);
+  db.close();
+});
+
+test('reserved nicknames (System notices, merecat) are rejected on /profile and /prefs, and OPS_BOT refuses DMs and calls', async () => {
+  const db = seededDb();
+  const env = makeEnv({ db });
+  for (const badNick of ['System notices', 'system notice', '  SYSTEM   NOTICES ', 'merecat', 'Mere Cat']) {
+    let r = await call(worker, env, 'POST', '/api/comments/profile', { key: alice.key, nick: badNick });
+    assert.equal(r.status, 400, 'profile refuses ' + badNick);
+    assert.match(r.json.error, /reserved|librarian/);
+
+    r = await call(worker, env, 'POST', '/api/comments/prefs', { key: bob.key, set: { nick: badNick } });
+    assert.equal(r.status, 400, 'prefs refuses ' + badNick);
+    assert.match(r.json.error, /reserved|librarian/);
+  }
+
+  /* OPS_BOT refuses DM sends and voice calls */
+  let r = await call(worker, env, 'POST', '/api/comments/dm/send', {
+    key: alice.key, with: Ops.botHash, body: 'hello?', enc: 0,
+  });
+  assert.equal(r.status, 400);
+  assert.match(r.json.error, /automated alert channel/);
+
+  r = await call(worker, env, 'POST', '/api/comments/call/offer', {
+    key: alice.key, to: Ops.botHash, call: 'a'.repeat(32), sdp: 'v=0\r\n',
+  });
+  assert.equal(r.status, 400);
+  assert.match(r.json.error, /voice calls/);
+  db.close();
+});
+
+test('background warmOgForBody warms public board/wall posts and skips board:adminsonly', async () => {
+  const db = seededDb();
+  const adm = await identity('og-admin');
+  establish(db, adm.hash);
+  db.prepare("INSERT INTO admins (hash, added_by, created_at) VALUES (?, 'test', 1)").run(adm.hash);
+  const env = makeEnv({ db, vars: { ADMIN_HASHES: adm.hash } });
+
+  const pubUrl = 'https://example.org/public-thread-link';
+  const backUrl = 'https://example.org/back-room-secret-link';
+  handler = (url) => {
+    if (url === pubUrl) return new Response('<head><meta property="og:title" content="Public Link"></head>', { status: 200, headers: { 'Content-Type': 'text/html' } });
+    if (url === backUrl) return new Response('<head><meta property="og:title" content="Secret Link"></head>', { status: 200, headers: { 'Content-Type': 'text/html' } });
+    return new Response('nope', { status: 404 });
+  };
+
+  /* Back-room post must NOT pre-warm og_cache */
+  let r = await call(worker, env, 'POST', '/api/comments', {
+    key: adm.key, cat: 'adminsonly', title: 'Internal', body: 'Check ' + backUrl,
+  });
+  assert.equal(r.status, 200, r.text);
+  await r.ctx.settle();
+  assert.equal(db.prepare('SELECT 1 FROM og_cache WHERE url_hash = ?').get(sha256(backUrl)), undefined, 'back room never pre-warms og_cache');
+
+  /* Public board topic warms og_cache */
+  const boardPubUrl = 'https://example.org/board-thread-link';
+  handler = (url) => {
+    if (url === boardPubUrl) return new Response('<head><meta property="og:title" content="Board Link"></head>', { status: 200, headers: { 'Content-Type': 'text/html' } });
+    if (url === pubUrl) return new Response('<head><meta property="og:title" content="Public Link"></head>', { status: 200, headers: { 'Content-Type': 'text/html' } });
+    return new Response('nope', { status: 404 });
+  };
+  r = await call(worker, env, 'POST', '/api/comments', {
+    key: alice.key, cat: 'pub', title: 'Board Thread', body: 'See ' + boardPubUrl,
+  });
+  assert.equal(r.status, 200, r.text);
+  await r.ctx.settle();
+  const boardRow = db.prepare('SELECT ok, title FROM og_cache WHERE url_hash = ?').get(sha256(boardPubUrl)) as { ok: number; title: string } | undefined;
+  assert.equal(boardRow && boardRow.ok, 1);
+  assert.equal(boardRow && boardRow.title, 'Board Link');
+
+  /* Public feed post warms og_cache */
+  r = await call(worker, env, 'POST', '/api/comments/wall/post', {
+    key: alice.key, body: 'Look at ' + pubUrl,
+  });
+  assert.equal(r.status, 200, r.text);
+  await r.ctx.settle();
+  const row = db.prepare('SELECT ok, title FROM og_cache WHERE url_hash = ?').get(sha256(pubUrl)) as { ok: number; title: string } | undefined;
+  assert.equal(row && row.ok, 1);
+  assert.equal(row && row.title, 'Public Link');
+  db.close();
+});

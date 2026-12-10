@@ -26,6 +26,7 @@ import * as Merecat from '../../purescript/output/Domain.Merecat/index.js';
 import * as Auth from '../../purescript/output/Domain.Auth/index.js';
 import * as Comments from '../../purescript/output/Domain.Comments/index.js';
 import * as Ops from '../../purescript/output/Domain.Ops/index.js';
+import * as Og from '../../purescript/output/Domain.Og/index.js';
 import * as Hub from '../../purescript/output/Domain.Hub/index.js';
 import * as Throttle from '../../purescript/output/Domain.Throttle/index.js';
 import * as MaybeM from '../../purescript/output/Data.Maybe/index.js';
@@ -721,7 +722,7 @@ export async function adminRoster(env: Env): Promise<string[]> {
   } catch (e) { rows = []; }
   const hashes = rows.map((r) => String(r.hash || '')).filter((h) => /^[0-9a-f]{64}$/.test(h));
   const roster = hashes.length ? hashes : rootAdmins(env);
-  return roster.filter((h) => h !== MERECAT_BOT.hash);
+  return roster.filter((h) => !isSystemBotHash(h));
 }
 
 /* The roster as a set, for stamping the "(admin)" mark on the rows a page of
@@ -1005,7 +1006,7 @@ export async function deliverNotifications(env: Env, o: BoardNotice) {
   const pushReply = new Set<string>();
   const liveEvents: HubEvent[] = [];      // per-recipient live 'notification' events (WebSocket)
 
-  if (o.authorHash && o.authorHash !== MERECAT_BOT.hash) {
+  if (o.authorHash && !isSystemBotHash(o.authorHash)) {
     stmts.push(env.DB.prepare('INSERT OR IGNORE INTO watches (hash, topic_id, created_at) VALUES (?1, ?2, ?3)')
       .bind(o.authorHash, o.topicId, now));
   }
@@ -1017,8 +1018,8 @@ export async function deliverNotifications(env: Env, o: BoardNotice) {
         /* a mention arrives as a pubid (the P0 chain L3) — resolve it to the
            account hash the inbox is keyed by; an unknown id notifies nobody */
         const h = (await resolveId(env, String(m || '').toLowerCase())) || '';
-        // the librarian holds no inbox: its hash never receives a notification
-        if (/^[0-9a-f]{64}$/.test(h) && h !== o.authorHash && h !== MERECAT_BOT.hash &&
+        // system bots hold no inbox: their hashes never receive a notification
+        if (/^[0-9a-f]{64}$/.test(h) && h !== o.authorHash && !isSystemBotHash(h) &&
             mentions.indexOf(h) === -1) mentions.push(h);
         if (mentions.length >= 10) break;
       }
@@ -1043,6 +1044,7 @@ export async function deliverNotifications(env: Env, o: BoardNotice) {
       const skip = new Set(mentions);
       if (o.authorHash) skip.add(o.authorHash);
       skip.add(MERECAT_BOT.hash);
+      skip.add(OPS_BOT.hash);
       const recips = new Set<string>();
       if (o.topicAuthorHash) recips.add(o.topicAuthorHash);
       const rows = await env.DB.prepare('SELECT hash FROM watches WHERE topic_id = ?1').bind(o.topicId).all<{ hash: string }>();
@@ -1118,7 +1120,7 @@ export async function notifyDm(env: Env, toHash: string, fromHash: string, threa
    the notify_dm pref. A ring must never fail because its push did. */
 export async function ringCall(env: Env, toHash: string, fromHash: string, callId: string) {
   try {
-    if (!toHash || !fromHash || toHash === fromHash || fromHash === MERECAT_BOT.hash) return;
+    if (!toHash || !fromHash || toHash === fromHash || isSystemBotHash(fromHash)) return;
     const pref = (await notifyPrefsFor(env, [toHash]))[toHash];
     if (!notifyEnabled(pref, 'dm')) return;
     /* hubPresenceOf returns the ONLINE SUBSET; a hub it cannot reach answers
@@ -1141,7 +1143,7 @@ export async function ringCall(env: Env, toHash: string, fromHash: string, callI
    the callee has no live socket. Never throws out. */
 export async function notifyMissedCall(env: Env, toHash: string, fromHash: string, opts?: { late?: boolean }, threadId?: number) {
   try {
-    if (!toHash || !fromHash || toHash === fromHash || fromHash === MERECAT_BOT.hash) return;
+    if (!toHash || !fromHash || toHash === fromHash || isSystemBotHash(fromHash)) return;
     const pref = (await notifyPrefsFor(env, [toHash]))[toHash];
     if (!notifyEnabled(pref, 'dm')) return;
     const now = Math.floor(Date.now() / 1000);
@@ -1846,7 +1848,7 @@ export async function dmEligible(env: Env, me: string, hashes: unknown): Promise
      hash the roster and dm_pubkeys are keyed by; an unknown id is dropped */
   const wire = Array.from(new Set(listOf(hashes).map((h) => String(h || '')).filter((h) => /^[0-9a-f]{64}$/.test(h))));
   const resolved = await Promise.all(wire.map((h) => resolveId(env, h)));
-  const want = Array.from(new Set(resolved.filter((h): h is string => !!h && h !== me && h !== MERECAT_BOT.hash)));
+  const want = Array.from(new Set(resolved.filter((h): h is string => !!h && h !== me && !isSystemBotHash(h))));
   if (!want.length) return { ok: [], missing: [] };
   const r = await env.DB.prepare(
     'SELECT pk.hash FROM dm_pubkeys pk WHERE pk.hash IN (' + inList(want.length, 2) + ') ' +
@@ -1999,10 +2001,10 @@ export async function notifHideWallSql(env: Env, alias: string) {
    answered" and any post bell it is the actor of leave every count and the list,
    so the bell names no librarian. Pure SQL over the stored switch
    (Domain.Merecat.switchOnSql), so it costs no settings read and cannot drift
-   from the worker's own reading. The DM kinds are left alone: the alert DMs the
-   librarian signs are the owner's alarm channel. */
-export const notifHideMerecat = (alias: string) => " AND ((" + alias + "kind <> 'merecat' AND (" + alias + "actor_hash IS NOT '"
-  + MERECAT_BOT.hash + "' OR " + alias + "kind IN ('dm', 'dm-react', 'call'))) OR " + Merecat.switchOnSql + ") ";
+   from the worker's own reading. System alert DMs now come from OPS_BOT (System
+   notices), so nothing from MERECAT_BOT shows while merecat is switched off. */
+export const notifHideMerecat = (alias: string) => " AND ((" + alias + "kind <> 'merecat' AND " + alias + "actor_hash IS NOT '"
+  + MERECAT_BOT.hash + "') OR " + Merecat.switchOnSql + ") ";
 export async function notifUnreadCount(env: Env, me: string) {
   const row = await env.DB.prepare(
     'SELECT COUNT(*) AS n FROM notifications WHERE recipient_hash = ?1 AND read_at IS NULL'
@@ -2608,7 +2610,7 @@ export async function deliverWallNotifications(env: Env, o: { authorHash: string
   const live: HubEvent[] = [];
   const pushComment = new Set<string>();   // native-push recipients, split by copy (disjoint via `seen`)
   const pushMention = new Set<string>();
-  const seen = new Set<string>([o.authorHash, MERECAT_BOT.hash]);
+  const seen = new Set<string>([o.authorHash, MERECAT_BOT.hash, OPS_BOT.hash]);
   // topic_id encodes the wall sub-kind for the label: 1 = a comment on your post,
   // 0 = an @mention. comment_id is always the post id (jumps to ?post=<id>).
   const add = (h: string, commented: boolean) => {
@@ -2816,7 +2818,7 @@ export async function wallReader(request: Request, env: Env, data: Body | null):
 export type ReactBell = { to: string | null; from: string; kind: string; topicId: number; commentId: number; target?: string; targetId?: number };
 export async function notifyReact(env: Env, o: ReactBell) {
   try {
-    if (!o.to || !o.from || o.to === o.from || o.to === MERECAT_BOT.hash || o.from === MERECAT_BOT.hash) return;
+    if (!o.to || !o.from || o.to === o.from || isSystemBotHash(o.to) || isSystemBotHash(o.from)) return;
     if (!NOTIF_KINDS.includes(o.kind)) return;
     /* The board's bell prefs: a reaction on a board post rides notify_reply
        (the thread's own bell), a feed one the same, a DM one notify_dm. */
@@ -3125,6 +3127,13 @@ export async function pruneComments(env: Env) {
   } catch (e) {
     console.log(JSON.stringify({ event: 'orphan_prune_failed', error: String(e) }));
   }
+  try {
+    const ogCutoff = Math.floor(Date.now() / 1000) - (Og.pruneAgeSecs as number);
+    const r = await env.DB.prepare('DELETE FROM og_cache WHERE fetched_at < ?1').bind(ogCutoff).run();
+    console.log(JSON.stringify({ event: 'og_cache_prune', deleted: r.meta && r.meta.changes || 0 }));
+  } catch (e) {
+    console.log(JSON.stringify({ event: 'og_cache_prune_failed', error: String(e) }));
+  }
 }
 
 /* The comments under a journal article follow the article. When an article (a
@@ -3399,6 +3408,23 @@ export const MERECAT_BOT = {
   hash: Merecat.botHash as string,   // Domain.Merecat: the visibility fragment needs it too
   nick: 'merecat 🐈 AI BOT',
 };
+/* Dedicated identity for automated admin alerts (health, backup, usage).
+   Decoupled from MERECAT_BOT so notices still arrive when merecat is off. */
+export const OPS_BOT = {
+  hash: Ops.botHash as string,
+  nick: Ops.botNick as string,
+};
+export function isSystemBotHash(h: string | null | undefined): boolean {
+  return h === MERECAT_BOT.hash || h === OPS_BOT.hash;
+}
+export async function ensureOpsBotProfile(env: Env): Promise<void> {
+  const now = Math.floor(Date.now() / 1000);
+  await env.DB.prepare(
+    'INSERT INTO profiles (hash, nick, bio, signature, faith, created_at, updated_at) ' +
+    'VALUES (?1, ?2, ?3, NULL, NULL, ?4, ?4) ' +
+    'ON CONFLICT(hash) DO UPDATE SET nick = excluded.nick, bio = excluded.bio, updated_at = excluded.updated_at'
+  ).bind(OPS_BOT.hash, OPS_BOT.nick, 'Automated health, backup, and usage notices for site administrators.', now).run();
+}
 export const MERECAT_MENTION_RE = /@merecat\b/i;
 /* A mention inside a quoted line is someone else's words: quoting a summons
    must not resummon (nor charge the quoter a question). Only unquoted text

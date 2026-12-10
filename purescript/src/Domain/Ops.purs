@@ -57,6 +57,8 @@ module Domain.Ops
   , noteStanding
   , shapeRetellAfter
   , shapeDigest
+  , botHash
+  , botNick
   ) where
 
 import Prelude
@@ -370,3 +372,12 @@ shapeDigest r =
       <> show r.n <> " time" <> (if r.n == 1 then "" else "s") <> "; you hear of it at most once a day. "
       <> "Workers Logs: shape_broken."
   }
+
+-- | The dedicated sender identity for automated admin health/backup/usage DM
+-- | notices (decoupled from `Domain.Merecat.botHash` on 2026-12-10 so admin
+-- | inbox alerts keep working with zero Merecat AI branding when Merecat is off).
+botHash :: String
+botHash = "cf665e6aeeb0f3aa4bb9915aa8fc8e8f10a2686d5474135196adc9b9f9860d77"
+
+botNick :: String
+botNick = "System notices"

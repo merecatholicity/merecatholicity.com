@@ -63,10 +63,10 @@ excursion dx dy = max (abs dx) (abs dy)
 -- | long it stayed down. Travel is judged first: a finger that moved is a
 -- | drag however brief, and a hold that also moved is still a drag.
 verdict :: Number -> Number -> Verdict
-verdict far ms
-  | far > slop = Drag
-  | ms > holdMs = Hold
-  | otherwise = Tap
+verdict far ms =
+  if far > slop then Drag
+  else if ms > holdMs then Hold
+  else Tap
 
 verdictTag :: Verdict -> String
 verdictTag Tap = "tap"

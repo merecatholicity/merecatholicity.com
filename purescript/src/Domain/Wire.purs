@@ -61,6 +61,7 @@ POST /api/comments/ipban keys
 POST /api/comments/ipbans ips
 POST /api/comments/meta meta
 POST /api/comments/notifications items
+POST /api/comments/og cards
 POST /api/comments/pending pending,pending_wall
 POST /api/comments/react reacts
 POST /api/comments/react/who likers,who

@@ -5,6 +5,7 @@ import * as CallK from '../../../purescript/output/Domain.Call/index.js';
 import * as MaybeM from '../../../purescript/output/Data.Maybe/index.js';
 import {
   MERECAT_BOT,
+  OPS_BOT,
   getAppSettings,
   isEstablished,
   json,
@@ -39,6 +40,7 @@ async function handleCallOffer(request: Request, env: Env, ctx: ExecutionContext
   if (!/^[0-9a-f]{64}$/.test(to) || !/^[0-9a-f]{16,64}$/.test(call)) return json({ ok: false, error: 'Bad request.' }, 400);
   if (me === to) return json({ ok: false, error: 'That would be a soliloquy.' }, 400);
   if (to === MERECAT_BOT.hash) return json({ ok: false, error: 'merecat is a librarian — it has no ears. Mention @merecat in a post instead.' }, 400);
+  if (to === OPS_BOT.hash) return json({ ok: false, error: 'System notices cannot take voice calls.' }, 400);
   if (!sdp || sdp.length > 32768 || sdp.slice(0, 2) !== 'v=') return json({ ok: false, error: 'Bad request.' }, 400);
   /* The media-upload fence, same reason: a drive-by throwaway key must not be
      able to ring members (or, via /call/turn, mint relay credentials). */
