@@ -61,7 +61,18 @@ export const REKEY_COLS: ReadonlyArray<readonly [string, string]> = [
 export async function handleDmMyKeys(request: Request, env: Env): Promise<Response> {
   const pre = await keyedGated(request, env, 'READ_LIMIT');
   if (pre instanceof Response) return pre;
-  const { me } = pre;
+  const { me, data } = pre;
+  const legacyOnly = (data as Body).legacy_only === true;
+  if (legacyOnly) {
+    const afterId = Math.max(0, Math.floor(Number((data as Body).after_id) || 0));
+    const rows = await env.DB.prepare(
+      'SELECT k.msg_id AS msg_id, k.sealed AS sealed, pk.pubkey AS sender_pubkey '
+      + 'FROM dm_keys k JOIN dms m ON m.id = k.msg_id LEFT JOIN dm_pubkeys pk ON pk.hash = m.sender_hash '
+      + "WHERE k.hash = ?1 AND k.msg_id > ?2 AND substr(k.sealed, 1, 3) != 'S3.' "
+      + 'ORDER BY k.msg_id ASC LIMIT 100'
+    ).bind(me, afterId).all<{ msg_id: number; sealed: string; sender_pubkey: string | null }>();
+    return json({ ok: true, keys: rows.results || [] }, 200);
+  }
   const rows = await env.DB.prepare(
     'SELECT k.msg_id AS msg_id, k.sealed AS sealed, pk.pubkey AS sender_pubkey '
     + 'FROM dm_keys k JOIN dms m ON m.id = k.msg_id LEFT JOIN dm_pubkeys pk ON pk.hash = m.sender_hash '
@@ -89,6 +100,11 @@ export async function handleRekey(request: Request, env: Env): Promise<Response>
 
   const newPub = String((data as Body).pubkey || '');
   if (!/^[A-Za-z0-9_-]{43}$/.test(newPub)) return json({ ok: false, error: 'Bad request.' }, 400);
+  const rawPq = (data as Body).pq_pubkey;
+  const newPq = rawPq == null || rawPq === '' ? null : (typeof rawPq === 'string' ? rawPq : '');
+  if (rawPq != null && rawPq !== '' && (!newPq || !/^[A-Za-z0-9_-]{1622}$/.test(newPq))) {
+    return json({ ok: false, error: 'Bad request.' }, 400);
+  }
 
   /* the new hash must wear nothing yet — a rotation MUST NOT collide with, or
      silently merge into, another identity (astronomically unlikely for a fresh
@@ -139,7 +155,7 @@ export async function handleRekey(request: Request, env: Env): Promise<Response>
       stmts.push(env.DB.prepare('UPDATE ' + tbl + ' SET ' + col + ' = ?1 WHERE ' + col + ' = ?2').bind(hNew, hOld));
     }
   }
-  stmts.push(env.DB.prepare('UPDATE dm_pubkeys SET hash = ?1, pubkey = ?2, updated_at = ?3 WHERE hash = ?4').bind(hNew, newPub, now, hOld));
+  stmts.push(env.DB.prepare('UPDATE dm_pubkeys SET hash = ?1, pubkey = ?2, pq_pubkey = ?3, updated_at = ?4 WHERE hash = ?5').bind(hNew, newPub, newPq, now, hOld));
   for (const mid of need) {
     stmts.push(env.DB.prepare('UPDATE dm_keys SET hash = ?1, sealed = ?2 WHERE msg_id = ?3 AND hash = ?4').bind(hNew, String(resealed[String(mid)]), mid, hOld));
   }

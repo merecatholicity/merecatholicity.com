@@ -384,10 +384,10 @@ export function establish(db: DatabaseSync, hash: string, now = 1_700_000_000) {
 export function seen(db: DatabaseSync, hash: string, now = 1_700_000_000) {
   db.prepare('INSERT OR IGNORE INTO profiles (hash, created_at) VALUES (?, ?)').run(hash, now);
 }
-/* a published X25519 public key (43 base64url chars), so DM roads that need one open */
-export function publishKey(db: DatabaseSync, hash: string, now = 1_700_000_000) {
-  const pub = Buffer.from(hash.slice(0, 32)).toString('base64url').slice(0, 43);
-  db.prepare('INSERT OR REPLACE INTO dm_pubkeys (hash, pubkey, created_at) VALUES (?, ?, ?)').run(hash, pub, now);
+/* a published X25519 public key (43 base64url chars) and optional PQC key (1622 base64url chars), so DM roads that need one open */
+export function publishKey(db: DatabaseSync, hash: string, now = 1_700_000_000, pqPub: string | null = null, pub?: string) {
+  const pk = pub || Buffer.from(hash.slice(0, 32)).toString('base64url').slice(0, 43);
+  db.prepare('INSERT OR REPLACE INTO dm_pubkeys (hash, pubkey, pq_pubkey, created_at) VALUES (?, ?, ?, ?)').run(hash, pk, pqPub, now);
 }
 
 /* ---- requests ------------------------------------------------------------- */

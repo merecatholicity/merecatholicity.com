@@ -56,6 +56,8 @@ export function installDmThread(B: Boot) {
   let dmMarkEdited: (node: unknown) => any;
   let dmMediaEncryptFile: (file: unknown) => any;
   let dmMemberPicker: (opts: unknown) => any;
+  let dmMyPqPubkey: () => string;
+  let dmNotePqPub: (pub: string | null | undefined, pq: string | null | undefined) => void;
   let dmParseText: (plain: unknown) => any;
   let dmPlain: (m: unknown, ctx: unknown) => any;
   let dmQuoteText: (reply: unknown) => any;
@@ -194,7 +196,7 @@ export function installDmThread(B: Boot) {
         var kind = thr ? (Number(thr.kind) || 0) : 0;
         var members: any[] = (thr && Array.isArray(thr.members)) ? thr.members.slice() : [];
         if (!members.length && d.other) {
-          members = [{ hash: state.myHash, nick: null, avatar: null, assigned: displayName(state.myHash), pubkey: dmB64uEnc(myDmKeypair().publicKey) }, d.other];
+          members = [{ hash: state.myHash, nick: null, avatar: null, assigned: displayName(state.myHash), pubkey: dmB64uEnc(myDmKeypair().publicKey), pq_pubkey: dmMyPqPubkey() }, d.other];
         }
         /* WHO AM I, and WHICH WORDS ARE MINE — the server's word first (it
            resolved the key; it does not guess), the id comparison only as a
@@ -212,7 +214,7 @@ export function installDmThread(B: Boot) {
         function isMe(mm: Marked) { return !!mm.is_me; }
         function mineMsg(mo: Marked) { return !!mo.mine; }
         var byHash: Record<string, any> = {};
-        members.forEach(function (mm: any) { if (mm && mm.hash) byHash[mm.hash] = mm; });
+        members.forEach(function (mm: any) { if (mm && mm.hash) { byHash[mm.hash] = mm; dmNotePqPub(mm.pubkey, mm.pq_pubkey); } });
         if (kind === 0 && !other) members.forEach(function (mm: any) { if (!isMe(mm) && !mm.left_at) other = mm.hash; });
         var otherRow = other ? (byHash[other] || d.other || null) : null;
         var isOpsNotice = kind === 0 && !!(otherRow && otherRow.nick === (window.mcCore ? window.mcCore.opsBotNick : 'System notices'));
@@ -724,8 +726,8 @@ export function installDmThread(B: Boot) {
             (m.added || []).forEach(function (r: any) {
               if (!r || !r.hash) return;
               var cur = byHash[r.hash];
-              if (cur) { cur.left_at = null; cur.pubkey = r.pubkey || cur.pubkey; cur.joined_at = r.joined_at || cur.joined_at; cur.nick = r.nick || cur.nick; cur.avatar = r.avatar || cur.avatar; }
-              else { var row = { hash: r.hash, nick: r.nick || null, avatar: r.avatar || null, assigned: r.assigned || displayName(r.hash), pubkey: r.pubkey || null, joined_at: r.joined_at || null, left_at: null, read_at: null, receipts: r.receipts == null ? 1 : r.receipts }; members.push(row); byHash[r.hash] = row; }
+              if (cur) { cur.left_at = null; cur.pubkey = r.pubkey || cur.pubkey; cur.pq_pubkey = r.pq_pubkey || cur.pq_pubkey; cur.joined_at = r.joined_at || cur.joined_at; cur.nick = r.nick || cur.nick; cur.avatar = r.avatar || cur.avatar; dmNotePqPub(cur.pubkey, cur.pq_pubkey); }
+              else { var row = { hash: r.hash, nick: r.nick || null, avatar: r.avatar || null, assigned: r.assigned || displayName(r.hash), pubkey: r.pubkey || null, pq_pubkey: r.pq_pubkey || null, joined_at: r.joined_at || null, left_at: null, read_at: null, receipts: r.receipts == null ? 1 : r.receipts }; members.push(row); byHash[r.hash] = row; dmNotePqPub(row.pubkey, row.pq_pubkey); }
             });
             (m.left || []).forEach(function (h: any) { var cur = byHash[String(h)]; if (cur) cur.left_at = Math.floor(Date.now() / 1000); setTypist(h, false); });
             if (kind === 1 && !(thr && thr.name)) { label = othersNames().join(', ') || 'Group'; shortName = label; headText.querySelector('.dm-head-name').textContent = label; }
@@ -1271,7 +1273,7 @@ export function installDmThread(B: Boot) {
           var cur = ctx.current();
           if (cur.some(function (mm: any) { return !mm.pubkey; })) return Promise.reject(new Error('A member has not set up encryption yet.'));
           var sealed = dmSealFor(plain, cur);
-          var payload: any = Object.assign({ key: state.key, body: sealed.body, enc: 3, keys: sealed.keys, token: token }, ctx.target());
+          var payload: any = Object.assign({ key: state.key, body: sealed.body, enc: sealed.enc, keys: sealed.keys, token: token }, ctx.target());
           if (mediaKey) payload.media_key = mediaKey;
           return fetchRetry(API + '/dm/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) },
             [1500], function () { status.textContent = 'Network hiccup, retrying...'; })
@@ -1280,10 +1282,10 @@ export function installDmThread(B: Boot) {
               if (d2 && d2.error === 'roster' && Array.isArray(d2.members) && !retried) {
                 state.dmView.roster({ added: d2.members.filter(function (mm: any) { return !byHash[mm.hash] || byHash[mm.hash].left_at; }),
                   left: members.filter(function (mm: any) { return !mm.left_at && !d2.members.some(function (x: any) { return x.hash === mm.hash; }); }).map(function (mm: any) { return mm.hash; }) });
-                d2.members.forEach(function (mm: any) { if (byHash[mm.hash] && mm.pubkey) byHash[mm.hash].pubkey = mm.pubkey; });
+                d2.members.forEach(function (mm: any) { if (byHash[mm.hash]) { if (mm.pubkey) byHash[mm.hash].pubkey = mm.pubkey; if (mm.pq_pubkey) byHash[mm.hash].pq_pubkey = mm.pq_pubkey; dmNotePqPub(byHash[mm.hash].pubkey, byHash[mm.hash].pq_pubkey); } });
                 return post(plain, mediaKey, token, true);
               }
-              if (d2 && d2.ok) d2._k = sealed.K;
+              if (d2 && d2.ok) { d2._k = sealed.K; d2._enc = sealed.enc; }
               return d2;
             });
         }
@@ -1395,12 +1397,12 @@ export function installDmThread(B: Boot) {
               if (sending && d2._media_key) {
                 /* The media echo arrives with its envelope in hand (no decrypt). */
                 var mecho = { id: d2.id, sender_hash: state.myHash, media_key: d2._media_key, created_at: d2.created_at, saved: 0, enc: 1,
-                  _env: d2._env, _k: d2._k, og: d2._env && d2._env.og ? d2._env.og : null, reply: dmReplyClean(replyAt), reactions: [] };
+                  _env: d2._env, _k: d2._k, _enc: d2._enc, og: d2._env && d2._env.og ? d2._env.og : null, reply: dmReplyClean(replyAt), reactions: [] };
                 placeMsg(mecho);
               } else {
                 /* The text echo is already plaintext (enc 0) and carries its quote — and its K, so an edit re-seals under it. */
                 var echo = { id: d2.id, sender_hash: state.myHash, body: body, created_at: d2.created_at, saved: 0, enc: 0,
-                  _k: d2._k, og: ogSent, reply: dmReplyClean(replyAt), reactions: [] };
+                  _k: d2._k, _enc: d2._enc, og: ogSent, reply: dmReplyClean(replyAt), reactions: [] };
                 placeMsg(echo);
               }
               status.textContent = '';
@@ -1516,6 +1518,8 @@ export function installDmThread(B: Boot) {
     dmMarkEdited = B.dmMarkEdited;
     dmMediaEncryptFile = B.dmMediaEncryptFile;
     dmMemberPicker = B.dmMemberPicker;
+    dmMyPqPubkey = B.dmMyPqPubkey;
+    dmNotePqPub = B.dmNotePqPub;
     dmParseText = B.dmParseText;
     dmPlain = B.dmPlain;
     dmQuoteText = B.dmQuoteText;

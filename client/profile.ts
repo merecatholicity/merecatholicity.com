@@ -14,7 +14,7 @@ export function installProfile(B: Boot) {
   let SOCIAL_LABEL: any;
   let SOCIAL_ORDER: any;
   let appConfirm: (msg: any, opts: any, cb: any) => any;
-  let ensureNacl: (cb: () => void) => void;
+  let ensureNacl: (cb?: () => void) => Promise<unknown>;
   let dmRekeyReseal: (sealed: string, senderPub: string | null, newKey: string) => string | null;
   /* The identity's PUBLIC id comes from the server and is cached beside the
      key (client/comments.ts). Never sha256hex(key) here: that is the account
@@ -22,6 +22,7 @@ export function installProfile(B: Boot) {
   let resolveMyId: () => Promise<string>;
   let setMyId: (id: string) => void;
   let dmNewPubkey: (newKey: string) => string;
+  let dmNewPqPubkey: (newKey: string) => string;
   let asset: any;
   let badgeChanged: () => any;
   let bootSig: any;
@@ -654,10 +655,14 @@ export function installProfile(B: Boot) {
   function rotateKey(cb: (ok: boolean, msg?: string) => void) {
     var oldKey = state.key;
     if (!oldKey) { cb(false, 'You are not signed in.'); return; }
-    ensureNacl(function () {
+    ensureNacl().then(function () {
       var newKey = makeKey();               // 43-char generated: always clears the floor
       let newPub: string;
-      try { newPub = dmNewPubkey(newKey); } catch (e) { cb(false, 'Could not prepare the new key.'); return; }
+      let newPq: string;
+      try {
+        newPub = dmNewPubkey(newKey);
+        newPq = dmNewPqPubkey(newKey);
+      } catch (e) { cb(false, 'Could not prepare the new key.'); return; }
       /* fetch every sealed DM key and re-seal it to the new key first */
       fetchRetry(API + '/dm/mykeys', jsonPost({ key: oldKey }), [1000, 3000])
         .then(function (r) { return r.json(); })
@@ -671,7 +676,7 @@ export function installProfile(B: Boot) {
           });
           /* a key we cannot re-open must not be dropped: abort rather than lose it */
           if (failed) { cb(false, 'Some messages could not be re-sealed, so your key was NOT changed. Nothing was lost — try again in a moment.'); return; }
-          fetchRetry(API + '/profile/rekey', jsonPost({ key: oldKey, newkey: newKey, pubkey: newPub, resealed: resealed }), [1000, 3000])
+          fetchRetry(API + '/profile/rekey', jsonPost({ key: oldKey, newkey: newKey, pubkey: newPub, pq_pubkey: newPq, resealed: resealed }), [1000, 3000])
             .then(function (r) { return r.json(); })
             .then(function (rr: { ok?: boolean; hash?: string; error?: string }) {
               if (rr && rr.ok) {
@@ -694,7 +699,7 @@ export function installProfile(B: Boot) {
             .catch(function () { cb(false, 'The rotation could not be completed — your key is unchanged.'); });
         })
         .catch(function () { cb(false, 'Could not read your message keys — try again.'); });
-    });
+    }).catch(function () { cb(false, 'Could not load encryption — try again.'); });
   }
 
   function hideKeyBox() {
@@ -1216,6 +1221,7 @@ export function installProfile(B: Boot) {
     resolveMyId = B.resolveMyId;
     setMyId = B.setMyId;
     dmNewPubkey = B.dmNewPubkey;
+    dmNewPqPubkey = B.dmNewPqPubkey;
     asset = B.asset;
     badgeChanged = B.badgeChanged;
     bootSig = B.bootSig;

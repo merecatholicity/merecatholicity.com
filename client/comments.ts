@@ -175,6 +175,7 @@ type OgKit = typeof import('../app/og_kit.ts');
   let dmB64uEnc: (bytes: any) => any;
   let dmCacheSet: (n: any) => any;
   let dmLabel: (hash: any, nick: any) => any;
+  let dmPublishAndMigrate: (api: string, forKey: string) => Promise<boolean>;
   let dmScore: (q: any, name: any) => any;
   let dmSearchBox: () => any;
   let dmSeenLabel: (epoch: any) => any;
@@ -650,13 +651,9 @@ type OgKit = typeof import('../app/og_kit.ts');
     var forKey = state.key;
     mcPubkeyFor = forKey;
     ensureNacl().then(function () {
-      return fetch(API + '/dm/pubkey', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ key: forKey, pubkey: dmB64uEnc(myDmKeypair().publicKey) }),
-      });
-    }).then(function (r: any) { return r.json(); })
-      .then(function (d: any) { if (!d || !d.ok) { if (mcPubkeyFor === forKey) mcPubkeyFor = null; } })
-      .catch(function () { if (mcPubkeyFor === forKey) mcPubkeyFor = null; });
+      return dmPublishAndMigrate(API, forKey);
+    }).then(function (ok: any) { if (!ok) { if (mcPubkeyFor === forKey) mcPubkeyFor = null; } })
+      .catch(function (_err: any) { if (mcPubkeyFor === forKey) mcPubkeyFor = null; });
   }
   function fmtSecs(s: any) {
     s = Math.max(0, Math.floor(Number(s) || 0));
@@ -1785,6 +1782,7 @@ type OgKit = typeof import('../app/og_kit.ts');
   dmB64uEnc = B.dmB64uEnc;
   dmCacheSet = B.dmCacheSet;
   dmLabel = B.dmLabel;
+  dmPublishAndMigrate = B.dmPublishAndMigrate;
   dmScore = B.dmScore;
   dmSearchBox = B.dmSearchBox;
   dmSeenLabel = B.dmSeenLabel;

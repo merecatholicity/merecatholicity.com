@@ -208,7 +208,7 @@ test('the reply envelope: sentinel + JSON round-trips, and plain text is itself'
 test('a reply rides inside the ciphertext, and the media envelope carries its own', () => {
   const view = src.slice(src.indexOf('function viewDm('), src.indexOf('\n  function ', src.indexOf('function viewDm(') + 10));
   assert.ok(/dmAttachOgPlain\(dmWrapText\(body, replyAt\), ogSent\)/.test(view) && /return post\(plain, null, token\);/.test(view), 'the text send wraps the quote and optional OG preview INSIDE the E2E plaintext');
-  assert.ok(/var sealed = dmSealFor\(plain, cur\);/.test(view) && /body: sealed\.body, enc: 3, keys: sealed\.keys/.test(view), 'sealed for the members as they are now (envelope v2, 2026-09-13)');
+  assert.ok(/var sealed = dmSealFor\(plain, cur\);/.test(view) && /body: sealed\.body, enc: sealed\.enc, keys: sealed\.keys/.test(view), 'sealed for the members as they are now (envelope v2, 2026-09-13)');
   assert.ok(/if \(d2 && d2\.error === 'roster' && Array\.isArray\(d2\.members\) && !retried\)/.test(view), 'a stale roster is sealed once more');
   assert.ok(/if \(replyAt\) mm\.env\.reply = replyAt;/.test(view), 'a media reply rides in the (encrypted) media envelope');
   assert.ok(!/reply_to/.test(src), 'the server never learns what answers what');
