@@ -464,7 +464,16 @@ function collectionShelf(c: Collection, cat: Catalogue, placed: Placed[], named:
   </section>`;
 }
 
-/** The catalogue's filter: All, then each shelf. Links, so every view has its own address;
+/** The search's button (src/searchbox.ts opens the search at its press): a pill with its key on a
+ *  desktop, a round magnifier on a phone. Its home is the filter's bar, on every page that has one;
+ *  the last chip on a desktop, beside the menu on a phone. The masthead carries it on the pages
+ *  without (a book's, About), and hides it where the bar opens the page, so there are never two in sight. */
+const searchButton = (cls: string) => html`<button class=${cls} type="button" data-search aria-label="Search books"
+  aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+  stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><span
+  class="search-btn-text">Search</span><kbd aria-hidden="true">/</kbd></button>`;
+
+/** The catalogue's filter: All, then each shelf, and the search at its end. Links, so every view has its own address;
  *  chips where there is room, a menu on a phone, where a dozen chips would stack. */
 function filter(cat: Catalogue, current?: Collection | Recommendations): TemplateResult {
   const all = "/#books";
@@ -476,6 +485,7 @@ function filter(cat: Catalogue, current?: Collection | Recommendations): Templat
         aria-current=${c === current ? "page" : nothing}>${c.short}</a></li>`)}
       ${cat.press.recommended.map(r => html`<li><a href="/${r.slug}/"
         aria-current=${r === current ? "page" : nothing}>${r.short}</a></li>`)}
+      <li>${searchButton("search-btn search-btn-chip")}</li>
     </ul>
     <label class="filter-menu"><span>Show</span>
       <select @change=${go}>
@@ -485,6 +495,7 @@ function filter(cat: Catalogue, current?: Collection | Recommendations): Templat
         ${cat.press.recommended.map(r => html`<option value="/${r.slug}/" ?selected=${r === current}>${r.name}</option>`)}
       </select>
     </label>
+    ${searchButton("search-btn search-btn-bar")}
   </nav>`;
 }
 
@@ -948,11 +959,7 @@ export function page(route: Route, cat: Catalogue, shown = SHELF_BATCH): Templat
         </span>
       </a>
       <nav class="nav" aria-label="Site">${links()}
-        <button class="search-btn" type="button" data-search aria-label="Search books" aria-keyshortcuts="/ Control+K">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>
-          <span class="search-btn-text">Search</span><kbd aria-hidden="true">/</kbd>
-        </button>
+        ${searchButton("search-btn search-btn-top")}
       </nav>
     </header>
     <main id="main">${body}</main>
