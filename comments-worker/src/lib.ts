@@ -1128,8 +1128,9 @@ export async function ringCall(env: Env, toHash: string, fromHash: string, callI
        nobody, so the callee is treated as away and the push goes. */
     const online = (await hubPresenceOf(env, [toHash])).indexOf(toHash) !== -1;
     if (!online) {
+      const fromPub = (await serveId(env, fromHash)) || fromHash;
       await deliverPush(env, [toHash], { kind: 'call', title: 'Incoming call', body: 'Someone is calling you — tap to answer',
-        url: '/messages.html?dm=' + fromHash + '&call=' + String(callId || ''), tag: 'call:' + fromHash });
+        url: '/messages.html?dm=' + fromPub + '&call=' + String(callId || ''), tag: 'call:' + fromPub });
     }
   } catch (e) {
     console.log(JSON.stringify({ event: 'ring_call_failed', error: String(e) }));
@@ -1162,8 +1163,9 @@ export async function notifyMissedCall(env: Env, toHash: string, fromHash: strin
     if (opts && opts.late) return;   // the sweep's backstop: the record, never an hour-late buzz
     const online = (await hubPresenceOf(env, [toHash])).indexOf(toHash) !== -1;
     if (!online) {
+      const fromPub = (await serveId(env, fromHash)) || fromHash;
       await deliverPush(env, [toHash], { kind: 'call-missed', title: 'Missed call', body: 'You missed a call',
-        url: tid > 0 ? '/messages.html?t=' + tid : '/messages.html?dm=' + fromHash, tag: 'call:' + fromHash });
+        url: tid > 0 ? '/messages.html?t=' + tid : '/messages.html?dm=' + fromPub, tag: 'call:' + fromPub });
     }
   } catch (e) {
     console.log(JSON.stringify({ event: 'notify_missed_call_failed', error: String(e) }));

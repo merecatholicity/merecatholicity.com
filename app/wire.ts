@@ -94,7 +94,7 @@ export interface DmSendBody {
   with?: string;
   to?: string;
   body: string;
-  enc: 0 | 3 | 4;               // the pair's box (1) is refused on the wire since 2026-10-07; 3 = sealed, 4 = PQC hybrid sealed
+  enc: 3 | 4;                   // plaintext (0) and the pair's box (1) are refused on the wire; 3 = sealed, 4 = PQC hybrid sealed
   keys?: Record<string, string>; // enc 3/4: the content key sealed once per current member, the sender included
   media_key?: string;
 }

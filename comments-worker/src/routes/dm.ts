@@ -188,7 +188,22 @@ async function deliverDmWord(env: Env, ctx: ExecutionContext | undefined, me: st
     if (!Dm.membersEqual(Object.keys(keys))(roster.map((m) => m.hash))) {
       return json(await cloakIds(env, { ok: false, error: 'roster', members: roster }), 409);
     }
-  } else if (kind === 1) {
+    /* Refuse PQC downgrade: any peer with a published pq_pubkey must receive a
+       P4. capsule (409 'roster' lets a stale tab refresh pq_pubkey and retry
+       once, while blocking classical X25519 downgrades). When every member on
+       the roster has pq_pubkey published, require enc = 4 and a
+       quantum-resistant self-capsule (S3. or P4.) too. */
+    for (const m of roster) {
+      if (m.hash !== me && m.pq_pubkey && !P4_SEAL_RE.test(keys[m.hash])) {
+        return json(await cloakIds(env, { ok: false, error: 'roster', members: roster }), 409);
+      }
+    }
+    if (roster.length > 0 && roster.every((m) => !!m.pq_pubkey)) {
+      if (enc !== 4 || !(S3_SEAL_RE.test(keys[me]) || P4_SEAL_RE.test(keys[me]))) {
+        return json({ ok: false, error: 'Bad request.' }, 400);
+      }
+    }
+  } else {
     return json({ ok: false, error: 'This conversation needs the newer app. Reload and try again.' }, 400);
   }
   /* An optional media attachment: the client uploaded the ciphertext to R2
@@ -584,7 +599,7 @@ async function handleDmThread(request: Request, env: Env, ctx: ExecutionContext)
     const room: DmThreadPayload = { ok: true, thread_id: null, ttl, thread: threadOut, other: otherRow,
       messages: [], total: 0, page: 1, per: DM_PER_PAGE, blocked: iBlocked ? 1 : 0, unread: 0, unread_from: null,
       notif_unread: await notifUnreadCount(env, me) };
-    return json(room, 200);
+    return json(await cloakIds(env, room), 200);
   }
   /* The total and the pages are the viewer's own: held words count for their
      sender and for nobody else, a member sees only what arrived after their
@@ -745,7 +760,7 @@ async function handleDmBlocked(request: Request, env: Env) {
     'LEFT JOIN profiles pr ON pr.hash = b.blocked_hash WHERE b.owner_hash = ?1 ORDER BY b.created_at DESC LIMIT 200'
   ).bind(me).all<{ hash: string; nick: string | null; avatar: string | null }>();
   const blocked = (rows.results || []).map((r) => ({ hash: r.hash, nick: r.nick || null, avatar: r.avatar || null, assigned: displayName(r.hash) }));
-  return json({ ok: true, blocked }, 200);
+  return json(await cloakIds(env, { ok: true, blocked }), 200);
 }
 
 /* Set the per-conversation disappearing-message lifetime. Any member may
@@ -806,7 +821,7 @@ async function handleDmSave(request: Request, env: Env, ctx: ExecutionContext) {
      live (the Snapchat convention — a kept message looks kept to everyone). */
   const to = await dmRecipients(env, row.thread_id, me);
   if (ctx && to.length) publishLive(env, ctx, { v: 1, t: 'dm-save', scopes: to.map((h) => 'user:' + h), from: me, thread_id: row.thread_id, message: { id, saved, by: me } });
-  return json({ ok: true, saved, saved_by: saved ? me : null, expires_at: expires }, 200);
+  return json(await cloakIds(env, { ok: true, saved, saved_by: saved ? me : null, expires_at: expires }), 200);
 }
 
 /* React to ONE message with a single emoji — the press-and-hold picker's
@@ -934,7 +949,7 @@ async function handleDmEdit(request: Request, env: Env, ctx: ExecutionContext) {
   const id = Math.floor(Number(data.id) || 0);
   if (!key || id < 1) return json({ ok: false, error: 'Bad request.' }, 400);
   const enc = wireEnc(data.enc);
-  if (enc === null) return json({ ok: false, error: 'Bad request.' }, 400);
+  if (enc !== 3 && enc !== 4) return json({ ok: false, error: 'Bad request.' }, 400);
   const body = String(data.body || '').replace(/\r\n?/g, '\n').trim();
   if (!body) return json({ ok: false, error: 'The message is empty.' }, 400);
   if (body.length > (enc ? DM_ENC_MAX : MAX_BODY)) return json({ ok: false, error: 'The message is too long.' }, 400);
@@ -955,9 +970,6 @@ async function handleDmEdit(request: Request, env: Env, ctx: ExecutionContext) {
   if (Number(row.enc) === 2) return json({ ok: false, error: 'That message cannot be edited.' }, 403);
   if (Number(row.enc) === Dm.encPair) return json({ ok: false, error: 'That message cannot be edited.' }, 403);   // a pair's E1 word: no content key to re-seal under
   if (row.expires_at != null && Number(row.expires_at) <= now) return json({ ok: false, error: 'That message has expired.' }, 410);
-  if ((Number(row.enc) === Dm.encSealed || Number(row.enc) === Dm.encPqSealed) && enc === 0) {
-    return json({ ok: false, error: 'Bad request.' }, 400);
-  }
   if (Number(row.enc) === Dm.encPqSealed && enc !== Dm.encPqSealed) {
     return json({ ok: false, error: 'Bad request.' }, 400);
   }

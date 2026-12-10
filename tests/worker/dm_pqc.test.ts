@@ -287,14 +287,46 @@ test('/dm/send, /dm/forward, and /dm/edit enforce enc = 4 PQC invariants and ref
   const bobAfter = await api.post('/api/comments/dm/thread', { key: bob.key, thread_id: tid });
   assert.equal(openBody(Dm.envPqSealedTag, bobAfter.json.messages[0].body, bobOpenedKey), 'Edited quantum-safe greeting');
 
-  /* /dm/edit also refuses downgrading an enc = 3 message to enc = 0 */
+  /* /dm/edit also refuses downgrading an enc = 3 message (e.g. with a dormant peer) to enc = 0 */
+  const dan = await identity('pqc-dan-dormant');
+  const xDan = x25519Gen();
+  establish(db, dan.hash); publishKey(db, dan.hash, 1_700_000_000, null, xDan.b64);
+  const danCap = sealClassical(k, xAnn.secretKey, xDan.publicKey);
   const e3Res = await api.post('/api/comments/dm/send', {
-    key: ann.key, thread_id: tid, enc: 3, body: 'E3.classical',
-    keys: { [ann.hash]: s3Ann, [bob.hash]: classicCap },
+    key: ann.key, with: dan.hash, enc: 3, body: 'E3.classical',
+    keys: { [ann.hash]: s3Ann, [dan.hash]: danCap },
   });
   assert.equal(e3Res.status, 200);
   const e3Downgrade = await api.post('/api/comments/dm/edit', { key: ann.key, id: e3Res.json.id, enc: 0, body: 'plain' });
   assert.equal(e3Downgrade.status, 400);
+
+  /* refuses enc = 0 cleartext on a kind = 0 1:1 pair */
+  const plainPair = await api.post('/api/comments/dm/send', {
+    key: ann.key, with: dan.hash, enc: 0, body: 'cleartext pair message',
+  });
+  assert.equal(plainPair.status, 400, 'enc = 0 cleartext refused on kind = 0 pair');
+
+  /* refuses enc = 3 with classical capsule to a peer who HAS pq_pubkey -> 409 roster carrying pq_pubkey */
+  const downgradePeer = await api.post('/api/comments/dm/send', {
+    key: ann.key, with: bob.hash, enc: 3, body: 'E3.downgrade-peer',
+    keys: { [ann.hash]: s3Ann, [bob.hash]: classicCap },
+  });
+  assert.equal(downgradePeer.status, 409, 'classical capsule for PQC peer returns 409 roster');
+  assert.equal(downgradePeer.json.error, 'roster');
+  assert.equal(downgradePeer.json.members.find((m: Row) => m.hash === bob.hash).pq_pubkey, pqBob.b64);
+
+  /* refuses enc = 3 or classical self-capsule when ALL roster members have pq_pubkey */
+  const allPqcEnc3 = await api.post('/api/comments/dm/send', {
+    key: ann.key, with: bob.hash, enc: 3, body: 'E3.downgrade-enc',
+    keys: { [ann.hash]: s3Ann, [bob.hash]: p4Bob },
+  });
+  assert.equal(allPqcEnc3.status, 400, 'enc = 3 refused when all roster members have pq_pubkey');
+
+  const allPqcClassicSelf = await api.post('/api/comments/dm/send', {
+    key: ann.key, with: bob.hash, enc: 4, body: e4Body,
+    keys: { [ann.hash]: classicCap, [bob.hash]: p4Bob },
+  });
+  assert.equal(allPqcClassicSelf.status, 400, 'classical self-capsule refused when all roster members have pq_pubkey');
   db.close();
 });
 

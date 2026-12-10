@@ -666,9 +666,11 @@ the recipient; unblock releases them at their original timestamps. In a group
 a block is the blocker's alone: the blocked member's words are hidden from
 them and never fanned to them, and they cannot be added by that member.
 
-**The envelope (`enc`)**: `1` = the pair's static X25519 box (`E1.<nonce>.<ct>`,
-one ciphertext both sides open; readable for ever, refused on the wire since
-2026-10-07 — `/dm/send` and `/dm/edit` answer `400`); `2` = a system line in
+**The envelope (`enc`)**: `0` (cleartext) and `1` (the pair's static X25519 box,
+`E1.<nonce>.<ct>`) are refused on the wire across all conversations — both
+pairs and groups (`/dm/send` and `/dm/edit` answer `400`, while stored legacy
+`enc: 0` / `E1` words remain readable for ever; `1` retired 2026-10-07, `0`
+refused on the wire 2026-12-10); `2` = a system line in
 the clear (`call:missed`, `call:declined`,
 `call:answered:N`, `sys:add:<h>,<h>`, `sys:leave`, `sys:name:<name>` —
 `Domain.Dm.parseSysLine` / `Domain.Call.parseCallLine`); `3` = the sealed
@@ -685,9 +687,14 @@ peers who have published `pq_pubkey` (`1,622` base64url chars = `1,216` raw
 bytes). When a room still includes a dormant peer with `pq_pubkey: null`,
 upgraded seats still receive `S3.` / `P4.` capsules while the dormant peer
 receives a classical X25519 capsule under `enc: 3` (`E3.`), so mixed rooms work
-seamlessly without blocking; `enc: 4` refuses any classical X25519 capsule or
-downgrade edit. The key set must equal the current roster
-(`Domain.Dm.membersEqual`) or the send answers `409 {error:'roster',
+seamlessly without blocking. Any peer who has published `pq_pubkey` refuses a
+classical X25519 capsule downgrade with `409 {error:'roster',
+members:[{hash,pubkey,pq_pubkey}]}` (so a slightly stale tab updates its roster
+and retries with `P4.`, while a downgrade attempt is blocked); when every member
+on the roster has `pq_pubkey` published, `/dm/send` requires `enc: 4` and a
+quantum-resistant self-capsule (`S3.` or `P4.`, else `400`). `enc: 4` refuses any
+classical X25519 capsule or downgrade edit. The key set must equal the current
+roster (`Domain.Dm.membersEqual`) or the send answers `409 {error:'roster',
 members:[{hash,pubkey,pq_pubkey}]}` and the client seals once more. Media is AES-256-GCM
 per file, its key inside the envelope; an attachment is a `dm_media` object
 named by `dm_media_refs` rows — a forward names the same object again (never
@@ -700,7 +707,7 @@ is an empty one). `messages.html?t=<id>` opens a thread, `?dm=<hash>` a pair.
 
 | Route | Body | Returns | Gate |
 |---|---|---|---|
-| `POST /api/comments/dm/send` | `{key, token, thread_id? \| with?/to?:<64-hex>, body, enc:0\|3\|4, keys?:{hash: sealed}, media_key?}` | `{ok, id, thread_id, created_at}` — a pair's other is named by `with` (the target every other DM road takes) or by `to` (what `/dm/forward`'s items say); **since 2026-09-19 both**, and reading `to` alone had made the first word of a new conversation impossible. **Same shape even when shadow-held** (undetectable to the sender). `404` for a thread you are not in; `409 roster` for a stale key set; a `media_key` already named by a message is accepted only from a member who can read it (a forward). | `POST_LIMIT` · **Turnstile** · gated. Refuses self and the bots (`merecat`, `System notices`) on a pair. |
+| `POST /api/comments/dm/send` | `{key, token, thread_id? \| with?/to?:<64-hex>, body, enc:3\|4, keys?:{hash: sealed}, media_key?}` | `{ok, id, thread_id, created_at}` — a pair's other is named by `with` (the target every other DM road takes) or by `to` (what `/dm/forward`'s items say); **since 2026-09-19 both**, and reading `to` alone had made the first word of a new conversation impossible. `enc: 0` cleartext and `enc: 1` are refused (`400`); PQC recipients with `pq_pubkey` refuse classical X25519 downgrade with `409 roster`. **Same shape even when shadow-held** (undetectable to the sender). `404` for a thread you are not in; `409 roster` for a stale key set; a `media_key` already named by a message is accepted only from a member who can read it (a forward). | `POST_LIMIT` · **Turnstile** · gated. Refuses self and the bots (`merecat`, `System notices`) on a pair. |
 | `POST /api/comments/dm/forward` | `{key, token, items:[<a send body> …≤10]}` | `{ok, results:[{status, ok, id?, thread_id?, error?}]}` — one gate, then the send's delivery core per item. | `POST_LIMIT` · **Turnstile** · gated. |
 | `POST /api/comments/dm/threads` | `{key, p?}` | `{ok, threads:[{thread_id, id, kind, name, other_hash (a pair), nick, avatar, assigned, members:[{hash,nick,avatar,assigned,is_me} ≤4 of the others], member_count, msgs, last_at, unread}], total, unread_total, page, per:20}`. `unread` is the COUNT of the viewer's unread words in that thread, `unread_total` their sum across threads — the tab badge's number. Threads with 0 visible messages, and threads left, are absent. | `READ_LIMIT`, **not** gated. |
 | `POST /api/comments/dm/thread` | `{key, thread_id? \| with?, p?, find?}` | `{ok, thread:{id, kind, name, ttl, members:[{hash, nick, avatar, assigned, pubkey, pq_pubkey, joined_at, left_at, read_at, last_seen, is_me}]}, messages:[{id, sender_hash, body, enc, sealed, created_at, edited_at, opened_at, expires_at, saved, saved_by, redacted, media_key, media_size, media_expired, mine, reactions:[{hash,emoji}]}], total, page, per:20, blocked, unread, unread_from, notif_unread}` — plus, one deploy, the top-level `thread_id`, `ttl` and `other` (a pair message's `react_me`/`react_other`/`liked_*` were retired 2026-10-07: `reactions` is the one word). `members` lists the departed too (`left_at` set) so their words still open; `read_at` is withheld under that member's receipts "off"; `last_seen` is the hub's stamp as-is. **`is_me` (1 on the reader's own member row) and `mine` (1 on the reader's own messages) are the SERVER'S word on who is reading** (2026-09-19): the key was resolved to answer at all, so a client never infers it by comparing ids — the comparison is what broke when ids changed shape under it. Both are always present, 1 or 0, never absent. **`p` absent → the LAST page.** Opening marks the thread read, starts the disappearing clock (the FIRST open by any recipient starts everyone's), READS every bell the conversation rang you (`dm`, `dm-react`, `call`) and says what was unread BEFORE it did (`unread`, `unread_from`). `find:<message id>` places the answer on that message's page. `404 No such conversation.` for one you are not (or no longer) in. | `READ_LIMIT`, not gated. |
@@ -719,7 +726,7 @@ is an empty one). `messages.html?t=<id>` opens a thread, `?dm=<hash>` a pair.
 | `POST /api/comments/dm/presence` | `{key, hashes:[<64-hex>…≤50]}` | `{ok, online:[hash…], seen:{hash: epoch}}` — who is online now (a live socket under presence mode "auto"), and for those who are not, when they were last seen (2026-09-11): the hub's `profiles.last_seen_at`, stamped at a member's last disconnect under "auto" and CLEARED by an auth under "off" — its absence is the privacy rule; an online member has no entry either. A group's ⓘ sheet asks this once on open (a socket holds no presence subs for a group). | `READ_LIMIT`, gated. |
 | `POST /api/comments/dm/react` | `{key, id, emoji}` | `{ok, id, emoji}` — ONE reaction per MEMBER per message (`dm_reactions`): `emoji` is exactly one emoji (an RGI-shaped grapheme) or one of our custom-pack `:tokens:`, validated by `Domain.Reaction.normalizeReaction`; `''` withdraws. Only a message the caller can SEE → else `404`; a redacted one → `409`. Every other member's open thread hears `dm-react {message:{id, emoji, by}}`, and a reaction to ANOTHER's message rings their `dm-react` bell (coalesced, keyed on the thread, withdrawn with the reaction; quiet when the word is on their screen). | `POST_LIMIT`, gated. |
 | `POST /api/comments/dm/save` | `{key, id, saved:<bool>}` | `{ok, saved, saved_by, expires_at}` — a saved message is exempt from expiry for EVERYONE (`expires_at` null) and names its saver; unsaving restores the clock from `opened_at` + the thread ttl (or the unopened backstop). Every other member's open thread hears `dm-save {message:{id, saved, by}}`. | `POST_LIMIT`, gated. |
-| `POST /api/comments/dm/edit` | `{key, id, body, enc:3\|4}` | `{ok, id, edited_at}` — your own live, unredacted, non-system, sealed word, re-sealed under the SAME content key (every member's key stands; `enc:4` words cannot be downgraded); a pair's E1 word from before the envelope is read, never edited (`403`), and `enc:1` on the wire is `400` (2026-10-07). `dm-edit` to the others. | `POST_LIMIT`, gated. |
+| `POST /api/comments/dm/edit` | `{key, id, body, enc:3\|4}` | `{ok, id, edited_at}` — your own live, unredacted, non-system, sealed word, re-sealed under the SAME content key (every member's key stands; `enc:4` words cannot be downgraded); a pair's E1 word from before the envelope is read, never edited (`403`), and `enc:0` or `enc:1` on the wire is `400`. `dm-edit` to the others. | `POST_LIMIT`, gated. |
 | `POST /api/comments/dm/redact` | `{key, id}` | `{ok, id, redacted}` — your own word blanked in place (the row stands until it would have expired), its sealed keys dropped, its reference to the object let go (the object dies only if nothing else names it). `dm-redact` to the others. | `POST_LIMIT`, gated. |
 | `POST /api/comments/dm/media` | multipart `key`, `file` (ciphertext) | `{ok, media_key, size}` — an opaque `dm/<64-hex>` object, unclaimed until a send names it (15 minutes, else swept). Established identities only; the per-section cap and the store budget apply. Never screened: ciphertext. | `POST_LIMIT`, gated. |
 | `POST /api/comments/dm/media/get` | `{key, media_key}` | the ciphertext bytes (`application/octet-stream`, private cache) — for a member who can see a live, unredacted message naming it (a forward counts); otherwise an indistinguishable `404`. | `READ_LIMIT`. |
