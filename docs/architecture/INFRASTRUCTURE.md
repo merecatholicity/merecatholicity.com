@@ -191,6 +191,7 @@ on page one.)
 - **Lérins Press native ads engine, release-schedule Pareto weighting, and affiliate ad retirement (2026-12-10)** — `log/2026-12.md`
 - **Cloudflare D1's 50-byte `LIKE` ceiling (`SQLITE_MAX_LIKE_PATTERN_LENGTH`) enforced in `d1()` (2026-12-10)** — `log/2026-12.md`
 - **Live pre-submit composer OpenGraph previews, trusted/own-host AI screening bypass, and the `PRESS` service binding (2026-12-10)** — `log/2026-12.md`
+- **Transparent 80%-measure ad cards, persistent `×` link-preview suppression (`0025`), and multi-link richness ranking (2026-12-10)** — `log/2026-12.md`
 
 ### Testing policy
 

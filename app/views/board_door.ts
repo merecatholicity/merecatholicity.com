@@ -407,7 +407,21 @@ function syncSidebarRail(payload: AdsPayload | null, page: string, contextText: 
     return;
   }
 
-  const pick = pickForContext(payload, [], 'rail:' + page, {
+  const shownSlugs = Array.from(
+    document.querySelectorAll('[data-mc-topic-ad],[data-mc-feed-ad],[data-mc-board-ad],[data-mc-lib-ad],[data-mc-page-ad],[data-mc-search-ad]'),
+  )
+    .map((el) => (
+      el.getAttribute('data-mc-topic-ad')
+      || el.getAttribute('data-mc-feed-ad')
+      || el.getAttribute('data-mc-board-ad')
+      || el.getAttribute('data-mc-lib-ad')
+      || el.getAttribute('data-mc-page-ad')
+      || el.getAttribute('data-mc-search-ad')
+      || ''
+    ))
+    .filter(Boolean);
+
+  const pick = pickForContext(payload, shownSlugs, 'rail:' + page, {
     surface: 'rail',
     page,
     shelf: '',

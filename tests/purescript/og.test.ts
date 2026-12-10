@@ -102,3 +102,86 @@ test('Ops system notices identity and Profile reserved nicknames stay distinct f
   assert.notEqual(Profile.reservedNickError('merecat'), '');
   assert.equal(Profile.reservedNickError('Athanasius'), '');
 });
+
+test('extractUrls deduplicates valid unquoted non-Scripture URLs in order, skips fenced code, and caps at maxBatch', () => {
+  const body = [
+    '> https://quoted.example/skip',
+    '```',
+    'https://fenced.example/skip',
+    '```',
+    'First https://example.org/a, scripture https://merecatholicity.com/kjv.html#john-1-1,',
+    'dup https://example.org/a and second https://press.merecatholicity.com/titles/the-commonitory/',
+    'third https://vatican.va/1 fourth https://newadvent.org/2 fifth https://catholic.org/3 sixth https://extra.org/4',
+  ].join('\n');
+  assert.deepEqual(Og.extractUrls(body), [
+    'https://example.org/a',
+    'https://press.merecatholicity.com/titles/the-commonitory/',
+    'https://vatican.va/1',
+    'https://newadvent.org/2',
+    'https://catholic.org/3',
+  ]);
+});
+
+test('scoreCard and pickBestIndex rank richest metadata highest and break ties by post appearance order', () => {
+  const sparse = {
+    url: 'https://a.example/1',
+    title: 'a.example',
+    description: '',
+    siteName: '',
+    domain: 'a.example',
+    hasImage: false,
+  };
+  const medium = {
+    url: 'https://b.example/2',
+    title: 'Council of Chalcedon Overview',
+    description: 'A detailed historical summary of the Fourth Ecumenical Council in 451.',
+    siteName: 'Patristic Archive',
+    domain: 'b.example',
+    hasImage: false,
+  };
+  const rich = {
+    url: 'https://c.example/3',
+    title: 'The City of God',
+    description: 'Augustine on the two loves and the peace of the two cities across twenty-two books.',
+    siteName: 'Lérins Press',
+    domain: 'c.example',
+    hasImage: true,
+  };
+  const richTie = {
+    url: 'https://d.example/4',
+    title: 'The Confessions',
+    description: 'Augustine on the two loves and the peace of the two cities across thirteen books...',
+    siteName: 'Lérins Press',
+    domain: 'd.example',
+    hasImage: true,
+  };
+
+  assert.ok(Og.scoreCard(sparse) < Og.scoreCard(medium));
+  assert.ok(Og.scoreCard(medium) < Og.scoreCard(rich));
+  assert.equal(Og.pickBestIndex([]), -1);
+  assert.equal(Og.pickBestIndex([sparse, medium, rich]), 2, 'richest card wins even when placed third');
+  assert.equal(Og.pickBestIndex([medium, sparse]), 0, 'medium card beats sparse card');
+  assert.equal(Og.scoreCard(rich), Og.scoreCard(richTie));
+  assert.equal(Og.pickBestIndex([rich, richTie]), 0, 'exact ties resolve deterministically to earliest URL in post');
+});
+
+test('sanitizeOgChoice distinguishes auto (null), dismissed (""), and pinned body URLs while rejecting spoofed URLs', () => {
+  const body = 'Compare https://example.org/one and https://press.merecatholicity.com/titles/the-commonitory/ today.';
+  assert.deepEqual(
+    Og.sanitizeOgChoice({ body, hasChoice: false, choice: '' }),
+    { explicit: false, url: '' },
+  );
+  assert.deepEqual(
+    Og.sanitizeOgChoice({ body, hasChoice: true, choice: '' }),
+    { explicit: true, url: '' },
+  );
+  assert.deepEqual(
+    Og.sanitizeOgChoice({ body, hasChoice: true, choice: 'https://press.merecatholicity.com/titles/the-commonitory/' }),
+    { explicit: true, url: 'https://press.merecatholicity.com/titles/the-commonitory/' },
+  );
+  assert.deepEqual(
+    Og.sanitizeOgChoice({ body, hasChoice: true, choice: 'https://evil.example/not-in-body' }),
+    { explicit: false, url: '' },
+    'URL absent from body is never pinned',
+  );
+});

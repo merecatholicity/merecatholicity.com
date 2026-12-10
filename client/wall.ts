@@ -10,7 +10,7 @@ export function installWall(B: Boot) {
   let API: any;
   let MERECAT_BOT_HASH: any;
   let appConfirm: (msg: any, opts: any, cb: any) => any;
-  let armComposerOg: (textarea: HTMLTextAreaElement, host: HTMLElement, before?: Node | null) => { setHidden: (h: boolean) => void };
+  let armComposerOg: (textarea: HTMLTextAreaElement, host: HTMLElement, before?: Node | null, initialOg?: string | null) => { setHidden: (h: boolean) => void };
   let armHold: (node: any, open: (at: any) => void, opts?: any) => any;
   let attachDraft: (ta: any, ctx: string, titleInput?: any, overwrite?: boolean) => any;
   let attachMentions: (textarea: any) => any;
@@ -37,7 +37,7 @@ export function installWall(B: Boot) {
   let isBlocked: any;
   let isMember: () => any;
   let loginToInteract: (what: any) => any;
-  let mdEditor: (textarea: HTMLTextAreaElement, titleInput?: HTMLInputElement | null, opts?: { fold?: boolean }) => HTMLElement;
+  let mdEditor: (textarea: HTMLTextAreaElement, titleInput?: HTMLInputElement | null, opts?: { fold?: boolean; initialOg?: string | null }) => HTMLElement;
   let mediaCfg: () => Promise<any>;
   let mediaDownloadLink: (url: any, filename: any, label: any, cls: any) => any;
   let mediaGateFile: (f: any, cfg: any, sec: any, statusEl: any) => any;
@@ -75,6 +75,9 @@ export function installWall(B: Boot) {
      so a first-time visitor gets the default; the mirror is refreshed from
      /config on every page this client boots, and `mc-social-change` lets the
      chrome re-render without a reload. */
+  function jsonPost(b: unknown): RequestInit {
+    return { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) };
+  }
   function socialRead() {
     try { return localStorage.getItem('mc-social') !== '0'; } catch (e) { return true; }
   }
@@ -333,7 +336,7 @@ export function installWall(B: Boot) {
     function load() {
       if (loaded) return; loaded = true;
       list.appendChild(skeleton('short'));
-      fetch(API + '/wall/post/get', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: state.key || '', id: post.id }) })
+      fetch(API + '/wall/post/get', jsonPost({ key: state.key || '', id: post.id }))
         .then(function (r) { return r.json(); }).then(function (d) {
           list.textContent = '';
           if (!d || !d.ok) { list.appendChild(el('p', 'comments-status', 'Could not load comments.')); return; }
@@ -401,8 +404,7 @@ export function installWall(B: Boot) {
       e.preventDefault();
       appConfirm('Delete this ' + (kind === 'comment' ? 'comment' : 'post') + '? This cannot be undone.', { okLabel: 'Delete', danger: true }, function (ok: any) {
         if (!ok) return;
-        fetch(API + '/wall/delete', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ key: state.key, id: id, kind: kind }) })
+        fetch(API + '/wall/delete', jsonPost({ key: state.key, id: id, kind: kind }))
           .then(function (r) { return r.json(); })
           .then(function (d) { if (d && d.ok) { stampFresh(); if (node && node.parentNode) node.parentNode.removeChild(node); } })
           .catch(function () {});
@@ -429,7 +431,7 @@ export function installWall(B: Boot) {
       var status = el('p', 'form-status');
       row.appendChild(save); row.appendChild(cancel);
       box.appendChild(row); box.appendChild(status);
-      armComposerOg(ta, box, row);
+      armComposerOg(ta, box, row, typeof item.og_url === 'string' ? item.og_url : null);
       bodyEl.style.display = 'none';
       bodyEl.parentNode.insertBefore(box, bodyEl.nextSibling);
       function closeBox() { box.remove(); (bodyEl as any).style.display = ''; }
@@ -437,21 +439,21 @@ export function installWall(B: Boot) {
       save.addEventListener('click', function () {
         var body = ta.value.replace(/\s+$/, '');
         if (!body.trim()) { ta.focus(); return; }
+        var ogChoice = ta.mcOgChoice ? ta.mcOgChoice() : null;
         save.disabled = true; status.textContent = 'Saving…';
-        fetch(API + '/wall/edit', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ key: state.key, id: item.id, comment: kind === 'comment' ? 1 : 0, body: body }),
-        }).then(function (r) { return r.json(); }).then(function (d) {
+        fetch(API + '/wall/edit', jsonPost({ key: state.key, id: item.id, comment: kind === 'comment' ? 1 : 0, body: body, og_url: ogChoice }))
+          .then(function (r) { return r.json(); }).then(function (d) {
           save.disabled = false;
           if (blockedOut(d)) return;
           if (!d || !d.ok) { status.textContent = (d && d.error) || 'Could not save.'; return; }
           stampFresh();
           item.body = body;
+          item.og_url = d.og_url !== undefined ? d.og_url : ogChoice;
           bodyEl.textContent = '';
           fillBody(bodyEl, body);
           closeBox();
           if (item.author_hash !== MERECAT_BOT_HASH) {
-            attachOg(node, body, node.querySelector(':scope > .wall-actions, :scope > .wall-comment-actions'));
+            attachOg(node, item, node.querySelector(':scope > .wall-actions, :scope > .wall-comment-actions'));
           }
           if (d.status === 'pending') {
             node.appendChild(el('p', 'comments-status', 'Held for review. It will reappear once approved.'));
@@ -514,7 +516,7 @@ export function installWall(B: Boot) {
     var actRow = el('div', 'wall-comment-actions');
     actRow.appendChild(wallCommentLike(c));
     node.appendChild(actRow);
-    if (c.author_hash !== MERECAT_BOT_HASH) attachOg(node, c.body, actRow);
+    if (c.author_hash !== MERECAT_BOT_HASH) attachOg(node, c, actRow);
     return node;
   }
   function wallPostNode(p: any, expand?: boolean) {
@@ -568,7 +570,7 @@ export function installWall(B: Boot) {
 
     var acts = wallActions(p);
     node.appendChild(acts.el);
-    if (p.body && p.author_hash !== MERECAT_BOT_HASH) attachOg(node, p.body, acts.el);
+    if (p.body && p.author_hash !== MERECAT_BOT_HASH) attachOg(node, p, acts.el);
     var cs = wallCommentsSection(p, acts.bumpComment);
     cs.wrap.style.display = expand ? '' : 'none';
     node.appendChild(cs.wrap);
@@ -671,14 +673,16 @@ export function installWall(B: Boot) {
 trace('submit: feed post');
       send.disabled = true; status.textContent = 'Verifying…';
       var file = pendingFile;
+      var ogChoice = ta.mcOgChoice ? ta.mcOgChoice() : null;
       getToken().then(function (token) {
         function post(mediaKey: any) {
           status.textContent = 'Posting…';
           var payload: any = { key: state.key, body: body, token: token, mentions: collectMentions(body) };
           if (mediaKey) payload.media_key = mediaKey;
+          if (ogChoice !== null) payload.og_url = ogChoice;
           var url = API + '/wall/post';
           if (kind === 'comment') { payload.post = extra.post; url = API + '/wall/comment'; }
-          return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+          return fetch(url, jsonPost(payload))
             .then(function (r) { return r.json(); })
             .then(function (d) {
               send.disabled = false;
@@ -693,7 +697,7 @@ trace('submit: feed post');
               /* Build a local row to render immediately (author = me). */
               var row = { id: d.id, author_hash: state.myHash, nick: myNick(), avatar: myAvatar(), faith: getFaith(),
                 author_admin: !!isAdmin(),
-                body: body, created_at: Math.floor(Date.now() / 1000), media_key: mediaKey || null, comments: 0,
+                body: body, og_url: d.og_url !== undefined ? d.og_url : ogChoice, created_at: Math.floor(Date.now() / 1000), media_key: mediaKey || null, comments: 0,
                 likes: 0, liked: false, posts: myPostCount() };
               if (onDone) onDone(row);
             });
@@ -837,8 +841,7 @@ trace('submit: feed post');
     if (!isMember()) { viewJoin('see and post to the community feed'); return; }
     section.appendChild(wallComposer('post', {}, function (row) { if (row && list) list.prepend(row); }));
     var list = wallInfiniteList(function (cursor: any) {
-      return fetch(API + '/wall/feed', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ key: state.key, cursor: cursor }) }).then(function (r) { return r.json(); });
+      return fetch(API + '/wall/feed', jsonPost({ key: state.key, cursor: cursor })).then(function (r) { return r.json(); });
     }, { loop: true });
     section.appendChild(list.wrap);
     /* Live: a new post floats straight to the top over the WebSocket (we get only
@@ -850,8 +853,7 @@ trace('submit: feed post');
       if (!m || m.t !== 'wall-post' || !m.id || seenLive[m.id]) return;
       seenLive[m.id] = true;
       if (list.wrap.querySelector('#post-' + m.id)) return;
-      fetch(API + '/wall/post/get', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ key: state.key || '', id: m.id }) })
+      fetch(API + '/wall/post/get', jsonPost({ key: state.key || '', id: m.id }))
         .then(function (r) { return r.json(); })
         .then(function (d: any) { if (d && d.ok && d.post) list.prepend(d.post, true); })
         .catch(function () {});

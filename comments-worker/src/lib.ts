@@ -1392,7 +1392,7 @@ export type TopicRow = {
   id: number; page: string; title: string | null; author_hash: string;
   nick?: string | null; signature?: string | null; avatar?: string | null; faith?: string | null;
   body?: string | null; created_at: number; edited_at?: number | null;
-  locked?: number | null; sticky?: number | null;
+  locked?: number | null; sticky?: number | null; og_url?: string | null;
 } & Record<string, unknown>;
 export async function topicViewPayload(env: Env, topic: TopicRow, pRaw: unknown, findRaw: unknown) {
   const id = topic.id;
@@ -1407,7 +1407,7 @@ export async function topicViewPayload(env: Env, topic: TopicRow, pRaw: unknown,
     p = Math.floor(((pos && pos.n) || 0) / TOPICS_PER_PAGE) + 1;
   }
   const replies = await env.DB.prepare(
-    "SELECT c.id, c.author_hash, pr.nick, pr.signature, pr.avatar, pr.faith, c.body, c.created_at, c.edited_at, c.media_key, c.media_expired FROM comments c " +
+    "SELECT c.id, c.author_hash, pr.nick, pr.signature, pr.avatar, pr.faith, c.body, c.created_at, c.edited_at, c.media_key, c.media_expired, c.og_url FROM comments c " +
     "LEFT JOIN profiles pr ON pr.hash = c.author_hash " +
     "WHERE c.parent_id = ?1 AND c.status = 'live' AND " + shadowExcl('c') + " ORDER BY c.id LIMIT ?2 OFFSET ?3"
   ).bind(id, TOPICS_PER_PAGE, (p - 1) * TOPICS_PER_PAGE).all<AuthoredRow>();
@@ -1417,8 +1417,8 @@ export async function topicViewPayload(env: Env, topic: TopicRow, pRaw: unknown,
   /* The reactions' tallies ride the public payload (a reaction is public); the
      viewer's OWN ride the keyed /reacts read, since this payload is cached. */
   const admins = await adminSet(env);
-  const head = await withNames({ id: topic.id, title: topic.title, author_hash: topic.author_hash, nick: topic.nick, signature: topic.signature, avatar: topic.avatar, faith: cleanFaith(topic.faith), body: topic.body, created_at: topic.created_at, edited_at: topic.edited_at, locked: topic.locked ? 1 : 0, sticky: topic.sticky ? 1 : 0, readonly: topic.readonly ? 1 : 0, media_key: topic.media_key || null, media_expired: topic.media_expired || 0 }, counts[topic.author_hash] || 0, (h) => serveId(env, h), admins);
-  const posts = await Promise.all((replies.results || []).map((r) => withNames({ ...r, faith: cleanFaith(r.faith) }, counts[r.author_hash || ''] || 0, (h) => serveId(env, h), admins)));
+  const head = await withNames({ id: topic.id, title: topic.title, author_hash: topic.author_hash, nick: topic.nick, signature: topic.signature, avatar: topic.avatar, faith: cleanFaith(topic.faith), body: topic.body, created_at: topic.created_at, edited_at: topic.edited_at, locked: topic.locked ? 1 : 0, sticky: topic.sticky ? 1 : 0, readonly: topic.readonly ? 1 : 0, media_key: topic.media_key || null, media_expired: topic.media_expired || 0, og_url: topic.og_url ?? null }, counts[topic.author_hash] || 0, (h) => serveId(env, h), admins);
+  const posts = await Promise.all((replies.results || []).map((r) => withNames({ ...r, faith: cleanFaith(r.faith), og_url: (r as { og_url?: string | null }).og_url ?? null }, counts[r.author_hash || ''] || 0, (h) => serveId(env, h), admins)));
   await stampReactions(env, 'post', [head].concat(posts), null);
   return {
     ok: true,
@@ -2630,8 +2630,8 @@ export const WALL_MEDIA_RE = /^wall\/[iva]\/[0-9a-f]{64}$/;
 /* A post row is told from a comment row by `post_id`: a feed comment carries
    the post it hangs under, a feed post does not — the one shape difference
    stampReactions keys the target on. */
-export const WALL_POST_COLS = 'p.id, p.author_hash, pr.nick, pr.avatar, pr.faith, p.body, p.created_at, p.edited_at, p.media_key, p.media_size, p.media_expired, p.comments';
-export const WALL_COMMENT_COLS = 'c.id, c.post_id, c.author_hash, pr.nick, pr.avatar, pr.faith, c.body, c.created_at, c.media_key, c.media_size, c.media_expired';
+export const WALL_POST_COLS = 'p.id, p.author_hash, pr.nick, pr.avatar, pr.faith, p.body, p.created_at, p.edited_at, p.media_key, p.media_size, p.media_expired, p.comments, p.og_url';
+export const WALL_COMMENT_COLS = 'c.id, c.post_id, c.author_hash, pr.nick, pr.avatar, pr.faith, c.body, c.created_at, c.media_key, c.media_size, c.media_expired, c.og_url';
 
 /* Add the author display fields (assigned pseudonym + rank) the client renders,
    mirroring the forum's withNames — nick/avatar/faith are already joined in —

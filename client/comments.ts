@@ -1712,19 +1712,21 @@ type OgKit = typeof import('../app/og_kit.ts');
       });
     });
   }
-  function attachOg(host: HTMLElement, text: unknown, before?: Node | null): void {
+  function attachOg(host: HTMLElement, src: unknown, before?: Node | null): void {
     var h = host as HTMLElement & { __mcOgGen?: number };
     var gen = (h.__mcOgGen || 0) + 1;
     h.__mcOgGen = gen;
-    var s = String(text == null ? '' : text);
-    if (!/https?:\/\//i.test(s)) {
+    var rec = src && typeof src === 'object' ? (src as { body?: unknown; og_url?: unknown }) : null;
+    var ogUrl = rec && typeof rec.og_url === 'string' ? rec.og_url : null;
+    var s = String((rec ? rec.body : src) ?? '');
+    if (ogUrl === '' || !/https?:\/\//i.test(s)) {
       var old = host.querySelector(':scope > .mc-og-slot');
       if (old) old.remove();
       return;
     }
     void loadOgKit().then(function (k) {
       if (h.__mcOgGen !== gen) return;
-      k.ogAttach(host, s, { api: API, key: state.key || '', before: before || null });
+      k.ogAttach(host, s, { api: API, key: state.key || '', before: before || null, ogUrl: ogUrl });
     }).catch(function () {});
   }
   /* ---- Wave F: the feature modules, installed per boot ---- */

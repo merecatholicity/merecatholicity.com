@@ -37,7 +37,7 @@ export function installComposer(B: Boot) {
   let wallWho: (head: HTMLElement, hash: string, nick: string, faith: string, posts: number, date: HTMLElement, admin: unknown) => void;
   let warmToken: () => any;
 
-  type OgTa = HTMLTextAreaElement & { mcOgReset?: () => void };
+  type OgTa = HTMLTextAreaElement & { mcOgReset?: () => void; mcOgChoice?: () => string | null };
 
   /* Custom emoji: image packs a member can drop into a post as :shortcode:. The
      body stores only the plain-text code; the renderer swaps a KNOWN code for a
@@ -964,13 +964,15 @@ export function installComposer(B: Boot) {
     };
   }
 
-  function armComposerOg(textarea: HTMLTextAreaElement, host: HTMLElement, before?: Node | null) {
+  function armComposerOg(textarea: HTMLTextAreaElement, host: HTMLElement, before?: Node | null, initialOg?: string | null) {
     let armed = false;
     let pendingHide: boolean | null = null;
-    let handle: { sync: () => void; reset: () => void; setHidden: (h: boolean) => void } | null = null;
+    let handle: { sync: () => void; reset: () => void; setHidden: (h: boolean) => void; getChoice: () => string | null } | null = null;
+    const init = typeof initialOg === 'string' ? initialOg : null;
+    (textarea as OgTa).mcOgChoice = function () { return handle ? handle.getChoice() : init; };
     function boot() {
       if (armed) return;
-      if (!/https?:\/\//i.test(textarea.value)) return;
+      if (!/https?:\/\//i.test(textarea.value) && init !== '') return;
       armed = true;
       void loadOgKit().then(function (k) {
         if (!host.isConnected) return;
@@ -978,6 +980,7 @@ export function installComposer(B: Boot) {
           api: API,
           getKey: function () { return String(state.key || ''); },
           before: before || null,
+          initialOg: init,
         });
         if (pendingHide !== null) handle.setHidden(pendingHide);
       }).catch(function () {});
@@ -997,7 +1000,7 @@ export function installComposer(B: Boot) {
      returning the wrapper to mount where the textarea would have gone. The
      textarea itself is unchanged, so .comment-text lookups still resolve.
      A topic form passes its title input too, so the preview can wear it. */
-  function mdEditor(textarea: any, titleInput?: any, opts?: { fold?: boolean }) {
+  function mdEditor(textarea: any, titleInput?: any, opts?: { fold?: boolean; initialOg?: string | null }) {
     /* EVERY composer on the site is wrapped by this, so warming here reaches
        the forum, the feed, direct messages and the page-comment box alike —
        nothing to remember to add at each call site. */
@@ -1018,7 +1021,7 @@ export function installComposer(B: Boot) {
     wrap.appendChild(textarea);
     wrap.appendChild(panel);
     wrap.appendChild(scripture);
-    var ogCtl = armComposerOg(textarea, wrap);
+    var ogCtl = armComposerOg(textarea, wrap, null, opts && opts.initialOg !== undefined ? opts.initialOg : null);
     /* A FOLDED editor (the feed's) starts with the strip hidden: its Aa (textarea.mcAa,
        placed by the caller in its action row) toggles md-open. Forum composers pass no
        fold and keep the quiet strip visible. */
@@ -1058,7 +1061,10 @@ export function installComposer(B: Boot) {
           var t = titleInput ? titleInput.value.replace(/\s+/g, ' ').trim() : '';
           if (t) pvBox.insertBefore(el('p', 'md-preview-title', t), pvBox.firstChild);
           wrap.appendChild(pvBox);
-          if (textarea.value.trim() && B.attachOg) B.attachOg(pvBox, textarea.value);
+          if (textarea.value.trim() && B.attachOg) {
+            var ch = textarea.mcOgChoice ? textarea.mcOgChoice() : null;
+            B.attachOg(pvBox, ch !== null ? { body: textarea.value, og_url: ch } : textarea.value);
+          }
           wrap.classList.add('md-previewing');
         } else {
           if (pvBox) pvBox.remove();

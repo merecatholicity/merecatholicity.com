@@ -42,6 +42,7 @@
    "comments[].liked:number",
    "comments[].likes:number",
    "comments[].nick:string",
+   "comments[].og_url:null",
    "comments[].posts:number",
    "comments[].rank:string",
    "comments[].react_me:string",
@@ -196,6 +197,7 @@
    "replies[].media_expired:null",
    "replies[].media_key:null",
    "replies[].nick:null|string",
+   "replies[].og_url:null",
    "replies[].posts:number",
    "replies[].rank:string",
    "replies[].react_me:string",
@@ -217,6 +219,7 @@
    "topic.media_expired:number",
    "topic.media_key:null",
    "topic.nick:string",
+   "topic.og_url:null",
    "topic.posts:number",
    "topic.rank:string",
    "topic.react_me:string",
@@ -476,6 +479,7 @@
    "comment.id:number",
    "comment.media_key:null",
    "comment.nick:null|string",
+   "comment.og_url:null",
    "comment.signature:null",
    "comment.title:null",
    "comment:object",
@@ -791,6 +795,7 @@
    "topic.media_expired:number",
    "topic.media_key:null",
    "topic.nick:null",
+   "topic.og_url:null",
    "topic.posts:number",
    "topic.rank:string",
    "topic.react_me:string",
@@ -1343,6 +1348,7 @@
   "json": [
    "edited_at:number",
    "error:string",
+   "og_url:null",
    "ok:boolean",
    "status:string"
   ],
@@ -1760,6 +1766,7 @@
    "posts[].media_key:null",
    "posts[].media_size:null",
    "posts[].nick:string",
+   "posts[].og_url:null",
    "posts[].posts:number",
    "posts[].rank:string",
    "posts[].react_me:string",
@@ -1775,6 +1782,7 @@
   "json": [
    "error:string",
    "id:number",
+   "og_url:null",
    "ok:boolean",
    "status:string"
   ],
@@ -1793,6 +1801,7 @@
   "json": [
    "edited_at:number",
    "error:string",
+   "og_url:null",
    "ok:boolean",
    "status:string"
   ],
@@ -1822,6 +1831,7 @@
    "posts[].media_key:null",
    "posts[].media_size:null",
    "posts[].nick:string",
+   "posts[].og_url:null",
    "posts[].posts:number",
    "posts[].rank:string",
    "posts[].react_me:string",
@@ -1858,6 +1868,7 @@
   "json": [
    "error:string",
    "id:number",
+   "og_url:null",
    "ok:boolean",
    "status:string"
   ],
@@ -1881,6 +1892,7 @@
    "comments[].media_key:null",
    "comments[].media_size:null",
    "comments[].nick:null",
+   "comments[].og_url:null",
    "comments[].post_id:number",
    "comments[].posts:number",
    "comments[].rank:string",
@@ -1906,6 +1918,7 @@
    "post.media_key:null",
    "post.media_size:null",
    "post.nick:string",
+   "post.og_url:null",
    "post.posts:number",
    "post.rank:string",
    "post.react_me:string",
