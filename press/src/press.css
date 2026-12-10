@@ -806,8 +806,10 @@ main > .filter:first-child { margin-top: 18px; }
   text-transform: uppercase; color: var(--muted-c); }
 .sched-list { list-style: none; margin: 0; padding: 0; }
 .sched-list li { margin: 0 0 6px; color: var(--ink-soft); overflow-wrap: anywhere; }
-.sched-list a { color: var(--ink); text-decoration: none; }
-.sched-list a:hover { text-decoration: underline; }
+/* every title is a link to its listing, and looks it: a quiet underline at rest (owner, 2026-12-09) */
+.sched-list a { color: var(--ink); text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent); }
+.sched-list a:hover, .sched-list a:focus-visible { color: var(--accent-2); text-decoration-color: currentColor; }
 .sched-vol { color: var(--muted-c); }
 .sched-done { white-space: nowrap; color: var(--gold); font-size: .85rem; }
 .sched-none { margin: 0; color: var(--muted-c); font-size: .95rem; }
