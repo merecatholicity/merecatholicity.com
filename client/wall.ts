@@ -10,6 +10,7 @@ export function installWall(B: Boot) {
   let API: any;
   let MERECAT_BOT_HASH: any;
   let appConfirm: (msg: any, opts: any, cb: any) => any;
+  let armComposerOg: (textarea: HTMLTextAreaElement, host: HTMLElement, before?: Node | null) => { setHidden: (h: boolean) => void };
   let armHold: (node: any, open: (at: any) => void, opts?: any) => any;
   let attachDraft: (ta: any, ctx: string, titleInput?: any, overwrite?: boolean) => any;
   let attachMentions: (textarea: any) => any;
@@ -428,6 +429,7 @@ export function installWall(B: Boot) {
       var status = el('p', 'form-status');
       row.appendChild(save); row.appendChild(cancel);
       box.appendChild(row); box.appendChild(status);
+      armComposerOg(ta, box, row);
       bodyEl.style.display = 'none';
       bodyEl.parentNode.insertBefore(box, bodyEl.nextSibling);
       function closeBox() { box.remove(); (bodyEl as any).style.display = ''; }
@@ -859,6 +861,7 @@ trace('submit: feed post');
     API = B.API;
     MERECAT_BOT_HASH = B.MERECAT_BOT_HASH;
     appConfirm = B.appConfirm;
+    armComposerOg = B.armComposerOg;
     armHold = B.armHold;
     attachDraft = B.attachDraft;
     attachMentions = B.attachMentions;

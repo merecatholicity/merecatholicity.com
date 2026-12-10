@@ -97,6 +97,12 @@ test('4. OG preview surface boundary: approved surfaces wire previews; excluded 
   assert.match(wallComment, /\battachOg\(/);
   assert.match(wallPost, /\battachOg\(/);
   assert.match(wallEdit, /\battachOg\(/);
+  assert.match(wallEdit, /\barmComposerOg\(/);
+
+  const composer = read('client/composer.ts');
+  const mdEditorSrc = composer.slice(composer.indexOf('function mdEditor('), composer.indexOf('function previewButton('));
+  assert.match(mdEditorSrc, /\barmComposerOg\(/);
+  assert.match(mdEditorSrc, /\battachOg\(/);
 
   const postView = read('app/views/post.ts');
   const commentNode = postView.slice(postView.indexOf('function commentNode('), postView.indexOf('window.mcViews'));
@@ -118,8 +124,8 @@ test('4. OG preview surface boundary: approved surfaces wire previews; excluded 
   assert.match(dmThread, /ogFetchDmPreview/);
   assert.match(dmThread, /dm-og-bar/);
 
-  assert.doesNotMatch(read('app/views/profile.ts'), /\battachOg\b|\bogAttach\b/);
-  assert.doesNotMatch(read('client/merecat.ts'), /\battachOg\b|\bogAttach\b/);
+  assert.doesNotMatch(read('app/views/profile.ts'), /\battachOg\b|\bogAttach\b|\barmComposerOg\b|\bogArmComposer\b/);
+  assert.doesNotMatch(read('client/merecat.ts'), /\battachOg\b|\bogAttach\b|\barmComposerOg\b|\bogArmComposer\b/);
 });
 
 test('5. System notices DM UX: dmLabel omits assigned hash suffix and dm-thread keeps thread read-only without calls/presence', () => {
@@ -142,4 +148,322 @@ test('5. System notices DM UX: dmLabel omits assigned hash suffix and dm-thread 
   assert.match(thread, /if \(isOpsNotice\) subs = subs\.filter/);
   assert.match(thread, /if \(isOpsNotice\) return;/);
   assert.match(thread, /Automated system notices \(read-only\)/);
+});
+
+class FakeElement {
+  tagName: string;
+  className = '';
+  style: Record<string, string> = {};
+  hidden = false;
+  href = '';
+  rel = '';
+  target = '';
+  type = '';
+  title = '';
+  src = '';
+  alt = '';
+  loading = '';
+  decoding = '';
+  value = '';
+  focused = false;
+  parentNode: FakeElement | null = null;
+  children: FakeElement[] = [];
+  attrs: Record<string, string> = {};
+  listeners = new Map<string, Array<(ev: { preventDefault(): void; stopPropagation(): void }) => void>>();
+  private _connected = false;
+  private _text = '';
+
+  constructor(tag: string) {
+    this.tagName = tag.toUpperCase();
+  }
+
+  get isConnected(): boolean {
+    return this._connected || (this.parentNode ? this.parentNode.isConnected : false);
+  }
+
+  set isConnected(v: boolean) {
+    this._connected = v;
+  }
+
+  get textContent(): string {
+    return this._text;
+  }
+
+  set textContent(v: string) {
+    if (v === '') {
+      for (const c of this.children) c.parentNode = null;
+      this.children = [];
+    }
+    this._text = v;
+  }
+
+  setAttribute(k: string, v: string): void {
+    this.attrs[k] = v;
+  }
+
+  getAttribute(k: string): string | null {
+    return Object.prototype.hasOwnProperty.call(this.attrs, k) ? this.attrs[k] : null;
+  }
+
+  appendChild(child: FakeElement): FakeElement {
+    if (child.parentNode) child.remove();
+    child.parentNode = this;
+    this.children.push(child);
+    return child;
+  }
+
+  insertBefore(child: FakeElement, before: FakeElement | null): FakeElement {
+    if (child.parentNode) child.remove();
+    const idx = before ? this.children.indexOf(before) : -1;
+    child.parentNode = this;
+    if (idx >= 0) this.children.splice(idx, 0, child);
+    else this.children.push(child);
+    return child;
+  }
+
+  remove(): void {
+    if (!this.parentNode) return;
+    const idx = this.parentNode.children.indexOf(this);
+    if (idx >= 0) this.parentNode.children.splice(idx, 1);
+    this.parentNode = null;
+  }
+
+  focus(): void {
+    this.focused = true;
+  }
+
+  addEventListener(type: string, fn: (ev: { preventDefault(): void; stopPropagation(): void }) => void): void {
+    const list = this.listeners.get(type) || [];
+    list.push(fn);
+    this.listeners.set(type, list);
+  }
+
+  dispatchEvent(type: string): void {
+    const ev = { preventDefault() {}, stopPropagation() {} };
+    for (const fn of this.listeners.get(type) || []) fn(ev);
+  }
+
+  private matchesPart(part: string): boolean {
+    const m = part.match(/^([a-z0-9]+)?(?:\.([a-z0-9_-]+))?$/i);
+    if (!m) return false;
+    const [, tag, cls] = m;
+    if (tag && this.tagName !== tag.toUpperCase()) return false;
+    if (cls && !this.className.split(/\s+/).includes(cls)) return false;
+    return true;
+  }
+
+  querySelector(selector: string): FakeElement | null {
+    const s = selector.trim();
+    if (s.startsWith(':scope > ')) {
+      const rest = s.slice(':scope > '.length);
+      const parts = rest.split(/\s*>\s*/);
+      let cur: FakeElement[] = [this];
+      for (const p of parts) {
+        const next: FakeElement[] = [];
+        for (const el of cur) {
+          for (const c of el.children) {
+            if (c.matchesPart(p)) next.push(c);
+          }
+        }
+        cur = next;
+      }
+      return cur[0] || null;
+    }
+    const queue = [...this.children];
+    while (queue.length) {
+      const node = queue.shift()!;
+      if (node.matchesPart(s)) return node;
+      queue.push(...node.children);
+    }
+    return null;
+  }
+}
+
+function installFakeDom(): () => void {
+  const prevDoc = (globalThis as { document?: unknown }).document;
+  (globalThis as { document: unknown }).document = {
+    createElement(tag: string) {
+      return new FakeElement(tag);
+    },
+  };
+  return () => {
+    if (prevDoc === undefined) delete (globalThis as { document?: unknown }).document;
+    else (globalThis as { document: unknown }).document = prevDoc;
+  };
+}
+
+async function waitFor(pred: () => boolean, timeoutMs = 1500): Promise<void> {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    if (pred()) return;
+    await new Promise((r) => setTimeout(r, 15));
+  }
+  assert.fail(`Timed out after ${timeoutMs}ms waiting for condition`);
+}
+
+test('6. ogRenderCard enforces off-site away.html protection and direct own-host access', () => {
+  const restoreDom = installFakeDom();
+  try {
+    const pressUrl = 'https://press.merecatholicity.com/titles/the-city-of-god/';
+    const pressNormal = OgKit.ogRenderCard({
+      url: pressUrl,
+      title: 'The City of God',
+      description: 'Abridged edition',
+      site_name: 'Mere Catholicity Press',
+      domain: 'press.merecatholicity.com',
+      image: null,
+    });
+    assert.equal(pressNormal.href, pressUrl);
+    assert.equal(pressNormal.target, '');
+    assert.equal(pressNormal.rel, '');
+
+    const pressInComposer = OgKit.ogRenderCard({
+      url: pressUrl,
+      title: 'The City of God',
+      domain: 'press.merecatholicity.com',
+    }, { inComposer: true });
+    assert.equal(pressInComposer.href, pressUrl);
+    assert.equal(pressInComposer.target, '_blank');
+    assert.equal(pressInComposer.rel, 'noopener');
+
+    const apexInComposer = OgKit.ogRenderCard({
+      url: 'https://merecatholicity.com/credo.html',
+      title: 'Credo',
+      domain: 'merecatholicity.com',
+    }, { inComposer: true });
+    assert.equal(apexInComposer.href, 'https://merecatholicity.com/credo.html');
+    assert.equal(apexInComposer.target, '_blank');
+    assert.equal(apexInComposer.rel, 'noopener');
+
+    const offSiteUrl = 'https://example.org/article?x=1';
+    const expectedAway = 'away.html?url=' + encodeURIComponent(offSiteUrl);
+    const offNormal = OgKit.ogRenderCard({
+      url: offSiteUrl,
+      title: 'External Article',
+      domain: 'example.org',
+    });
+    assert.equal(offNormal.href, expectedAway);
+    assert.equal(offNormal.rel, 'nofollow ugc noopener');
+    assert.equal(offNormal.target, '');
+
+    const offInComposer = OgKit.ogRenderCard({
+      url: offSiteUrl,
+      title: 'External Article',
+      domain: 'example.org',
+    }, { inComposer: true });
+    assert.equal(offInComposer.href, expectedAway);
+    assert.equal(offInComposer.rel, 'nofollow ugc noopener');
+    assert.equal(offInComposer.target, '_blank');
+  } finally {
+    restoreDom();
+  }
+});
+
+test('7. ogArmComposer unfurls before submit, stays stable while typing prose, handles dismiss and reset', async () => {
+  const restoreDom = installFakeDom();
+  const prevFetch = globalThis.fetch;
+  OgKit.ogClearPublicCache();
+  const fetchCalls: Array<{ url: string; urls: string[] }> = [];
+
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const reqUrl = String(input);
+    const body = JSON.parse(String(init?.body || '{}')) as { urls?: string[] };
+    const urls = body.urls || [];
+    fetchCalls.push({ url: reqUrl, urls });
+    const cards = urls.map((u) => {
+      if (u === 'https://press.merecatholicity.com/titles/the-city-of-god/') {
+        return {
+          url: u,
+          title: 'The City of God',
+          description: 'St. Augustine abridged',
+          site_name: 'Mere Catholicity Press',
+          image: null,
+        };
+      }
+      if (u === 'https://example.org/other') {
+        return {
+          url: u,
+          title: 'Other Essay',
+          description: 'Off-site essay',
+          site_name: 'Example',
+          image: null,
+        };
+      }
+      return null;
+    }).filter(Boolean);
+    return new Response(JSON.stringify({ ok: true, cards }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }) as typeof fetch;
+
+  try {
+    const host = new FakeElement('div');
+    host.isConnected = true;
+    const ta = new FakeElement('textarea');
+    host.appendChild(ta);
+
+    const handle = OgKit.ogArmComposer(
+      ta as unknown as HTMLTextAreaElement,
+      host as unknown as HTMLElement,
+      { api: '/api/comments', getKey: () => 'test-key' },
+    );
+    assert.ok(handle);
+
+    const pressUrl = 'https://press.merecatholicity.com/titles/the-city-of-god/';
+    ta.value = `Decided to run city of God as abridged in Merton's recommended reading order with added commentary flare from Jerome Giibbon and Livy because its such a slog ${pressUrl} but such an important book`;
+    ta.dispatchEvent('paste');
+
+    await waitFor(() => host.querySelector(':scope > .mc-og-slot > a.mc-og') !== null);
+    assert.equal(fetchCalls.length, 1);
+    assert.equal(fetchCalls[0].url, '/api/comments/og');
+    assert.deepEqual(fetchCalls[0].urls, [pressUrl]);
+
+    const card = host.querySelector(':scope > .mc-og-slot > a.mc-og')!;
+    assert.equal(card.href, pressUrl);
+    assert.equal(card.target, '_blank');
+    assert.equal(card.rel, 'noopener');
+
+    // Typing additional surrounding prose keeps the existing card without refetching
+    ta.value += ' and worth reading slowly.';
+    ta.dispatchEvent('input');
+    await new Promise((r) => setTimeout(r, 320));
+    assert.equal(fetchCalls.length, 1);
+    assert.ok(host.querySelector(':scope > .mc-og-slot > a.mc-og'));
+
+    // Dismissing hides the preview and suppresses re-showing the same URL while editing
+    const dismissBtn = host.querySelector('.mc-og-dismiss')!;
+    dismissBtn.dispatchEvent('click');
+    assert.equal(host.querySelector(':scope > .mc-og-slot'), null);
+    assert.equal(ta.focused, true);
+
+    ta.value += ' More thoughts.';
+    ta.dispatchEvent('input');
+    await new Promise((r) => setTimeout(r, 320));
+    assert.equal(host.querySelector(':scope > .mc-og-slot'), null);
+    assert.equal(fetchCalls.length, 1);
+
+    // Replacing with a different off-site URL renders a new preview protected by away.html
+    const otherUrl = 'https://example.org/other';
+    ta.value = `Compare with ${otherUrl}`;
+    ta.dispatchEvent('input');
+    await waitFor(() => host.querySelector(':scope > .mc-og-slot > a.mc-og') !== null);
+    assert.equal(fetchCalls.length, 2);
+    assert.deepEqual(fetchCalls[1].urls, [otherUrl]);
+
+    const otherCard = host.querySelector(':scope > .mc-og-slot > a.mc-og')!;
+    assert.equal(otherCard.href, 'away.html?url=' + encodeURIComponent(otherUrl));
+    assert.equal(otherCard.rel, 'nofollow ugc noopener');
+    assert.equal(otherCard.target, '_blank');
+
+    // Submitting invokes mcOgReset attached to the textarea and clears the preview
+    const resetFn = (ta as unknown as { mcOgReset?: () => void }).mcOgReset;
+    assert.equal(typeof resetFn, 'function');
+    resetFn!();
+    assert.equal(host.querySelector(':scope > .mc-og-slot'), null);
+  } finally {
+    OgKit.ogClearPublicCache();
+    globalThis.fetch = prevFetch;
+    restoreDom();
+  }
 });

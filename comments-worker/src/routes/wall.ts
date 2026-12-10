@@ -301,7 +301,8 @@ async function handleWallPost(request: Request, env: Env, ctx: ExecutionContext)
   const me = await sha256hex(key);
   const gate = await blockedReason(env, me, ip);
   if (gate) return blockedJson(gate);
-  const { status } = await screen(env, body || '(media post)', await isTrusted(env, me));
+  const trusted = await isTrusted(env, me);
+  const { status } = await screen(env, body || '(media post)', trusted);
   const now = Math.floor(Date.now() / 1000);
   const ins = await env.DB.prepare(
     'INSERT INTO wall_posts (author_hash, body, created_at, status, media_key, media_size) VALUES (?1, ?2, ?3, ?4, ?5, ?6) RETURNING id'
@@ -326,7 +327,7 @@ async function handleWallPost(request: Request, env: Env, ctx: ExecutionContext)
     if (ctx) ctx.waitUntil(notifyDiscordFeed(env, {
       postId: ins.id, authorHash: me, body, hasMedia: !!media, createdAt: now,
     }).catch((e) => console.log(JSON.stringify({ event: 'discord_feed_failed', error: String(e) }))));
-    if (ctx) ctx.waitUntil(warmOgForBody(env, body, undefined, ctx));
+    if (ctx) ctx.waitUntil(warmOgForBody(env, body, undefined, ctx, trusted || (await isAdminHash(env, me))));
   }
   return json({ ok: true, id: ins.id, status }, 200);
 }
@@ -357,7 +358,8 @@ async function handleWallComment(request: Request, env: Env, ctx: ExecutionConte
   const me = await sha256hex(key);
   const gate = await blockedReason(env, me, ip);
   if (gate) return blockedJson(gate);
-  const { status } = await screen(env, body || '(media comment)', await isTrusted(env, me));
+  const trusted = await isTrusted(env, me);
+  const { status } = await screen(env, body || '(media comment)', trusted);
   const now = Math.floor(Date.now() / 1000);
   const ins = await env.DB.prepare(
     'INSERT INTO wall_comments (post_id, author_hash, body, created_at, status, media_key, media_size) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7) RETURNING id'
@@ -381,7 +383,7 @@ async function handleWallComment(request: Request, env: Env, ctx: ExecutionConte
     /* opt-in: mirror feed-post comments to the Discord feed webhook too */
     if (ctx) ctx.waitUntil(notifyDiscordFeedComment(env, { postId, authorHash: me, body, createdAt: now })
       .catch((e) => console.log(JSON.stringify({ event: 'discord_feed_comment_failed', error: String(e) }))));
-    if (ctx) ctx.waitUntil(warmOgForBody(env, body, undefined, ctx));
+    if (ctx) ctx.waitUntil(warmOgForBody(env, body, undefined, ctx, trusted || (await isAdminHash(env, me))));
   }
   return json({ ok: true, id: ins.id, status }, 200);
 }
@@ -409,13 +411,14 @@ async function handleWallEdit(request: Request, env: Env, ctx?: ExecutionContext
   const asAdmin = !!row && row.author_hash !== me;
   if (!row || (asAdmin && !(await isAdminHash(env, me)))) return json({ ok: false, error: 'Not yours, or already gone.' }, 403);
   if (asAdmin) console.log(JSON.stringify({ event: 'admin_post_edit', id, page: table, author: row.author_hash, by: me }));
-  const { status } = await screen(env, body, await isTrusted(env, me));
+  const trusted = await isTrusted(env, me);
+  const { status } = await screen(env, body, trusted);
   const editedAt = Math.floor(Date.now() / 1000);
   await env.DB.prepare(
     'UPDATE ' + table + ' SET body = ?1, status = ?2, edited_at = ?3 WHERE id = ?4'
   ).bind(body, status, editedAt, id).run();
   if (status === 'live' && !(await isShadowBanned(env, me))) {
-    if (ctx) ctx.waitUntil(warmOgForBody(env, body, undefined, ctx));
+    if (ctx) ctx.waitUntil(warmOgForBody(env, body, undefined, ctx, trusted || asAdmin || (await isAdminHash(env, me))));
   }
   return json({ ok: true, status, edited_at: editedAt }, 200);
 }

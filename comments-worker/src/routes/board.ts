@@ -242,8 +242,8 @@ async function handlePost(request: Request, env: Env, ctx: ExecutionContext) {
   /* A topic's title is screened with its body, one judgment for the pair. A
      media-only post screens the wall's '(media post)' placeholder. */
   const screenText = body || '(media post)';
-  const { status, verdict } = await screen(env, title ? title + '\n\n' + screenText : screenText,
-    await isTrusted(env, authorHash));
+  const authorTrusted = await isTrusted(env, authorHash);
+  const { status, verdict } = await screen(env, title ? title + '\n\n' + screenText : screenText, authorTrusted);
   const createdAt = Math.floor(Date.now() / 1000);
   const inserted = await env.DB.prepare(
     'INSERT INTO comments (page, parent_id, title, author_hash, body, status, created_at, ai_verdict, ip, ua, os, tz, lang, media_key, media_size) ' +
@@ -309,7 +309,7 @@ async function handlePost(request: Request, env: Env, ctx: ExecutionContext) {
     ctx.waitUntil(merecatMentionKick(env, inserted.id));
   }
   if (status === 'live' && !muted && page !== ADMIN_CAT) {
-    ctx.waitUntil(warmOgForBody(env, body, undefined, ctx));
+    ctx.waitUntil(warmOgForBody(env, body, undefined, ctx, authorTrusted || (await isAdminHash(env, authorHash))));
   }
 
   /* Log the IPs behind this identity for the fingerprint drawer and paired
@@ -644,7 +644,8 @@ async function handleEdit(request: Request, env: Env, ctx: ExecutionContext) {
   if (!boardKey(row.page) && !(await commentsPageKey(env, row.page))) {
     return json({ ok: false, error: 'Not yours, or already gone.' }, 403);
   }
-  const { status, verdict } = await screen(env, body, await isTrusted(env, authorHash));
+  const authorTrusted = await isTrusted(env, authorHash);
+  const { status, verdict } = await screen(env, body, authorTrusted);
   const editedAt = Math.floor(Date.now() / 1000);
   await env.DB.prepare(
     'UPDATE comments SET body = ?1, status = ?2, ai_verdict = ?3, edited_at = ?4 WHERE id = ?5'
@@ -661,7 +662,7 @@ async function handleEdit(request: Request, env: Env, ctx: ExecutionContext) {
       scopes: ['topic:' + topicId] });
   }
   if (status === 'live' && row.page !== ADMIN_CAT && !(await isShadowBanned(env, authorHash))) {
-    ctx.waitUntil(warmOgForBody(env, body, undefined, ctx));
+    ctx.waitUntil(warmOgForBody(env, body, undefined, ctx, authorTrusted || asAdmin || (await isAdminHash(env, authorHash))));
   }
   return json({ ok: true, status, edited_at: editedAt }, 200);
 }
