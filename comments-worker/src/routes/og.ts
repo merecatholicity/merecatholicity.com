@@ -512,6 +512,8 @@ export async function handleOg(request: Request, env: Env, ctx?: ExecutionContex
     if (!(await throttle(env, 'POST_LIMIT', ip, { key: rawKey }))) {
       return json({ ok: false, error: 'Too many requests. Slow down.' }, 429);
     }
+    const postFloor = await keyFloor(env, 'POST_LIMIT', rawKey);
+    if (postFloor) return postFloor;
     if (!validUrls.length) return json({ ok: true, cards: [] }, 200);
     const target = validUrls[0];
     const htmlRes = await fetchSafeBytes(target.url, Og.maxHtmlBytes, 'text/html,application/xhtml+xml', true);
@@ -574,6 +576,7 @@ export async function handleOg(request: Request, env: Env, ctx?: ExecutionContex
     if (!fresh && coldCount < Og.maxColdPerCall && (isAllowedMember || item.ownHost)) {
       if (!item.ownHost && !coldThrottled) {
         coldThrottled = true;
+        if (await keyFloor(env, 'POST_LIMIT', rawKey)) break;
         if (!(await throttle(env, 'POST_LIMIT', ip, { key: rawKey }))) break;
       }
       coldCount++;
