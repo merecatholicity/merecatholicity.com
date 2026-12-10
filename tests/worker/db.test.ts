@@ -5,7 +5,9 @@
  * code used. Also covers the Query builder's ?-renumbering and the mappers. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
 import { inList, Query, rankFor, withNames } from '../../comments-worker/src/db.ts';
+import { d1, freshDb } from '../_support/worker.ts';
 
 test('inList matches the hand-rolled placeholder loops exactly', () => {
   // the inline form was: chunk.map((_, j) => '?' + (j + 1)).join(',')
@@ -60,4 +62,20 @@ test('withNames attaches assigned pseudonym + rank only when posts known (async 
   // WITH a resolver, author_hash becomes the pubid and assigned is derived from it
   const cloaked = await withNames({ author_hash: hash }, null, async () => 'b'.repeat(64));
   assert.equal(cloaked.author_hash, 'b'.repeat(64), 'the wire carries the pubid, not the account hash');
+});
+
+test('D1 50-byte LIKE/GLOB ceiling holds across all migrations and rejects >50-byte patterns', () => {
+  freshDb(); // runs checkD1LikeCap over every comments-worker/migrations/*.sql file
+  const raw = new DatabaseSync(':memory:');
+  raw.exec('CREATE TABLE t (k TEXT)');
+  const db = d1(raw);
+  assert.throws(
+    () => db.prepare(`SELECT k FROM t WHERE k LIKE '${'a'.repeat(51)}%'`),
+    /LIKE or GLOB pattern too complex/,
+  );
+  assert.throws(
+    () => db.prepare('SELECT k FROM t WHERE k LIKE ?1').bind('a'.repeat(50) + '%'),
+    /LIKE or GLOB pattern too complex/,
+  );
+  assert.doesNotThrow(() => db.prepare('SELECT k FROM t WHERE substr(k, 1, 65) = ?1').bind('a'.repeat(64) + '|'));
 });

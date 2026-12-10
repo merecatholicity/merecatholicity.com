@@ -1348,8 +1348,8 @@ export async function boardCatPayload(env: Env, page: string, p: number, q: unkn
   let where = "c.page = ?1 AND c.parent_id IS NULL AND c.status = 'live' AND " + shadowExcl('c');
   const binds: string[] = [page];
   for (const t of toks) {
-    binds.push('%' + t.replace(/[\\%_]/g, '\\$&') + '%');
-    where += ' AND c.title LIKE ?' + binds.length + " ESCAPE '\\'";
+    binds.push(t);
+    where += ' AND instr(lower(c.title), lower(?' + binds.length + ')) > 0';
   }
   const total = await env.DB.prepare(
     'SELECT COUNT(*) AS n FROM comments c WHERE ' + where

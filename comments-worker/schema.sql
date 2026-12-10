@@ -1002,8 +1002,8 @@ SET pair_key = (
     AND m.hash != 'cf665e6aeeb0f3aa4bb9915aa8fc8e8f10a2686d5474135196adc9b9f9860d77'
   LIMIT 1
 )
-WHERE (pair_key LIKE 'efb94d8de69dc537e2bba1facbd9db3f849f3927593488d19c07629ce35f54cc|%'
-    OR pair_key LIKE '%|efb94d8de69dc537e2bba1facbd9db3f849f3927593488d19c07629ce35f54cc')
+WHERE (substr(pair_key, 1, 65) = 'efb94d8de69dc537e2bba1facbd9db3f849f3927593488d19c07629ce35f54cc|'
+    OR substr(pair_key, -65) = '|efb94d8de69dc537e2bba1facbd9db3f849f3927593488d19c07629ce35f54cc')
   AND EXISTS (
     SELECT 1 FROM dm_members m
     WHERE m.thread_id = dm_threads.id

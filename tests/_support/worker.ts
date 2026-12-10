@@ -74,11 +74,41 @@ export function loadWorker(): Promise<Loaded> {
 
 /* ---- the ledger ----------------------------------------------------------- */
 
+/* Cloudflare D1 compiles SQLite with SQLITE_MAX_LIKE_PATTERN_LENGTH = 50 bytes
+   (whereas node:sqlite defaults to 50,000), so a 65-byte hash pattern passes
+   every local test and fails `wrangler d1 migrations apply --remote` (2026-12-10).
+   Enforce the 50-byte ceiling on literal and bound LIKE/GLOB patterns here. */
+const D1_MAX_LIKE_BYTES = 50;
+export function checkD1LikeCap(sql: string, args: unknown[] = []): void {
+  const clean = sql.replace(/--[^\n]*/g, '');
+  for (const m of clean.matchAll(/\b(?:LIKE|GLOB)\s+'((?:''|[^'])*)'/gi)) {
+    const pat = m[1].replace(/''/g, "'");
+    if (Buffer.byteLength(pat, 'utf8') > D1_MAX_LIKE_BYTES) {
+      throw new Error(`LIKE or GLOB pattern too complex: ${Buffer.byteLength(pat, 'utf8')} B > D1 50 B cap`);
+    }
+  }
+  let bareIdx = 0;
+  for (const m of clean.matchAll(/\?(\d+)?|\b(LIKE|GLOB)\s+\?(\d+)?/gi)) {
+    if (m[2]) {
+      const idx = m[3] ? Number(m[3]) - 1 : bareIdx;
+      bareIdx += m[3] ? 0 : 1;
+      const val = args[idx];
+      if (val != null && Buffer.byteLength(String(val), 'utf8') > D1_MAX_LIKE_BYTES) {
+        throw new Error(`LIKE or GLOB pattern too complex: bound ?${idx + 1} is ${Buffer.byteLength(String(val), 'utf8')} B > D1 50 B cap`);
+      }
+    } else if (!m[1]) {
+      bareIdx += 1;
+    }
+  }
+}
+
 /* every migration, in filename order, on a fresh in-memory database */
 export function freshDb() {
   const db = new DatabaseSync(':memory:');
   for (const f of readdirSync(migrationsDir).filter((f) => f.endsWith('.sql')).sort()) {
-    db.exec(readFileSync(join(migrationsDir, f), 'utf8'));
+    const sql = readFileSync(join(migrationsDir, f), 'utf8');
+    checkD1LikeCap(sql);
+    db.exec(sql);
   }
   return db;
 }
@@ -108,6 +138,7 @@ export function d1(db: DatabaseSync) {
   const plain = (r: unknown): Row | null => (r === undefined ? null : { ...(r as Row) });
   const changes = () => Number(db.prepare('SELECT changes() AS c').get()!.c);
   const make = (sql: string, args: unknown[]): Stmt => {
+    checkD1LikeCap(sql, args);
     const s = db.prepare(sql);
     const a = args.map(fix);
     return {
@@ -133,7 +164,7 @@ export function d1(db: DatabaseSync) {
   const api = {
     prepare: (sql: string) => make(sql, []),
     batch,
-    exec: async (sql: string) => { db.exec(sql); return { count: 1, duration: 0 }; },
+    exec: async (sql: string) => { checkD1LikeCap(sql); db.exec(sql); return { count: 1, duration: 0 }; },
     withSession: (constraint: string) => {
       if (constraint === 'refuse-me') throw new Error('D1_ERROR: bad bookmark');
       sessions.push(constraint);
