@@ -15,12 +15,7 @@ export function installProfile(B: Boot) {
   let SOCIAL_ORDER: any;
   let appConfirm: (msg: any, opts: any, cb: any) => any;
   let ensureNacl: (cb?: () => void) => Promise<unknown>;
-  let dmRunRekey: (
-    api: string,
-    oldKey: string,
-    newKey: string,
-    fetchRetry: (url: string, opts: RequestInit | undefined, delays: number[]) => Promise<Response>,
-  ) => Promise<{ ok: true; hash: string } | { ok: false; msg: string }>;
+  let dmRunRekey: (api: string, oldKey: string, newKey: string, fetchRetry: (url: string, opts: RequestInit | undefined, delays: number[]) => Promise<Response>) => Promise<{ ok: true; hash: string } | { ok: false; msg: string }>;
   /* The identity's PUBLIC id comes from the server and is cached beside the
      key (client/comments.ts). Never sha256hex(key) here: that is the account
      hash, which since the L3 flip matches no served row. */

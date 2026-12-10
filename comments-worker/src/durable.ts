@@ -355,7 +355,8 @@ export class BoardHub extends DurableObject<Env> {
        appear-offline gets no stamp. */
     const rem = this.#byMe.get(me);
     const anyOff = rem ? Array.from(rem).some((otherWs) => !Presence.recordsLastSeen(this.#attOf(otherWs).presenceMode)) : false;
-    if (!anyOff && Presence.recordsLastSeen((a && a.presenceMode) || 'auto')) await this.#stampLastSeen(me);
+    if (anyOff) return;
+    if (Presence.recordsLastSeen((a && a.presenceMode) || 'auto')) await this.#stampLastSeen(me);
   }
 
   async #stampLastSeen(hash: string) {

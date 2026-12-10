@@ -457,7 +457,7 @@ export function installDmMessage(B: Boot) {
     var seq = (node.__mcDmOgSeq || 0) + 1;
     node.__mcDmOgSeq = seq;
     void loadOgKit().then(function (k) {
-      k.ogPaintDm(node, rawOg, seq);
+      k.ogPaintDm(node, k.ogCleanDmEnvelope(rawOg), seq);
     }).catch(function () {});
   }
 
