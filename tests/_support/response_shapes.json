@@ -306,6 +306,8 @@
    "article.created_at:number",
    "article.edited_at:null",
    "article.id:number",
+   "article.media_expired:number",
+   "article.media_key:null",
    "article.title:string",
    "article:object",
    "articles:array",
