@@ -104,6 +104,7 @@ import { runChain, runSelfCheck, noteLeak } from './ops.ts';
 import { serve } from './serve.ts';
 import { sealEnv, takeTrips } from './egress.ts';
 import { handleOg, handleOgImage } from './routes/og.ts';
+import { handleAdsGet, handleAdsCover, handleAdminAdsRefresh } from './routes/ads.ts';
 import type { Step } from './ops.ts';
 import {
   handleApprove,
@@ -535,6 +536,7 @@ const ROUTES: Route[] = [
   { m: 'POST', p: '/api/comments/admin/usage', fn: (request, env, ctx, url) => handleAdminUsage(request, env) },
   { m: 'POST', p: '/api/comments/admin/alert-test', fn: (request, env, ctx, url) => handleAlertTest(request, env) },
   { m: 'POST', p: '/api/comments/admin/health', fn: (request, env, ctx, url) => handleOpsHealth(request, env) },
+  { m: 'POST', p: '/api/comments/admin/ads/refresh', fn: (request, env, ctx, url) => handleAdminAdsRefresh(request, env) },
   { m: 'POST', p: '/api/comments/ops/report', fn: (request, env, ctx, url) => handleOpsReport(request, env) },
   { m: 'POST', p: '/api/comments/csp-report', fn: (request, env, ctx, url) => handleCspReport(request, env) },
   { m: 'POST', p: '/api/comments/notifications/unread', fn: (request, env, ctx, url) => handleNotifUnread(request, env) },
@@ -556,6 +558,8 @@ const ROUTES: Route[] = [
   { m: 'POST', p: '/api/comments/wall/edit', fn: (request, env, ctx, url) => handleWallEdit(request, env, ctx) },
   { m: 'POST', p: '/api/comments/og', fn: (request, env, ctx, url) => handleOg(request, env, ctx) },
   { m: 'GET', p: '/api/comments/og/image', fn: (request, env, ctx, url) => handleOgImage(request, env, url, ctx) },
+  { m: 'GET', p: '/api/comments/ads', fn: (request, env, ctx, url) => handleAdsGet(request, env, ctx) },
+  { m: 'GET', p: '/api/comments/ads/cover', fn: (request, env, ctx, url) => handleAdsCover(request, env, url, ctx) },
   { m: 'POST', p: '/api/comments/bookmark', fn: (request, env, ctx, url) => handleBookmark(request, env) },
   { m: 'POST', p: '/api/comments/bookmarks', fn: (request, env, ctx, url) => handleBookmarks(request, env) },
   { m: 'GET', p: '/api/comments/recent', fn: (request, env, ctx, url) => handleRecent(request, env, url) },

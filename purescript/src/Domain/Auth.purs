@@ -145,17 +145,17 @@ keyAcceptable k = keyStrength k /= Weak
 -- | never seen. Both answers say what to do, because a refusal a reader cannot
 -- | act on is just a wall.
 keyRefusal :: Boolean -> String -> String
-keyRefusal fresh k
-  | keyAcceptable k = ""
-  | fresh =
-      "That key is short enough to guess, and a guessed key is your account. Create an identity instead — the key it generates is the only shape this is safe under."
-  | otherwise =
-      "This key is short enough to guess, and posting under it is no longer allowed. Create a new identity and save the key it gives you."
+keyRefusal fresh k =
+  if keyAcceptable k then ""
+  else if fresh then
+    "That key is short enough to guess, and a guessed key is your account. Create an identity instead — the key it generates is the only shape this is safe under."
+  else
+    "This key is short enough to guess, and posting under it is no longer allowed. Create a new identity and save the key it gives you."
 
 -- | What a reader is TOLD when they sign in with this key, or "" when it stands.
 -- | A sentence, not a refusal — see the note above.
 keyWarning :: String -> String
-keyWarning k
-  | keyAcceptable k = ""
-  | otherwise =
-      "This key is short enough for someone to guess, and anyone who guesses it is you — they could read your messages and post as you. Sign in anyway?"
+keyWarning k =
+  if keyAcceptable k then ""
+  else
+    "This key is short enough for someone to guess, and anyone who guesses it is you — they could read your messages and post as you. Sign in anyway?"

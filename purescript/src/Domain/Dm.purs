@@ -91,10 +91,10 @@ mediaMaxSeconds = 2592000
 -- | The label for a lifetime in seconds: <= 24h → "24 hours", >= 30d → "30 days",
 -- | anything between → "7 days".
 ttlLabel :: Int -> String
-ttlLabel secs
-  | secs <= 86400 = "24 hours"
-  | secs >= 2592000 = "30 days"
-  | otherwise = "7 days"
+ttlLabel secs =
+  if secs <= 86400 then "24 hours"
+  else if secs >= 2592000 then "30 days"
+  else "7 days"
 
 -- | The character that opens a reply envelope inside the E2E plaintext:
 -- | U+0001, which no keyboard produces and the worker's CONTROL_RE refuses in
@@ -209,13 +209,13 @@ missedCallLine = Call.missedCallLine
 -- | Domain.Call.parseCallLine's, drawn by side (2026-09-14: this grammar once
 -- | read "call:missed" too and said "Missed voice call" to the caller).
 parseSysLine :: String -> Maybe SysLine
-parseSysLine s
-  | s == sysLeaveLine = Just SysLeave
-  | otherwise = case stripPrefix (Pattern "sys:add:") s of
-      Just rest -> Just (SysAdd (filter (_ /= "") (split (Pattern ",") rest)))
-      Nothing -> case stripPrefix (Pattern "sys:name:") s of
-        Just n -> Just (SysName n)
-        Nothing -> Nothing
+parseSysLine s =
+  if s == sysLeaveLine then Just SysLeave
+  else case stripPrefix (Pattern "sys:add:") s of
+    Just rest -> Just (SysAdd (filter (_ /= "") (split (Pattern ",") rest)))
+    Nothing -> case stripPrefix (Pattern "sys:name:") s of
+      Just n -> Just (SysName n)
+      Nothing -> Nothing
 
 -- | The ADT erased to a plain record the membrane hands the client (the
 -- | erasure done here, so it survives a constructor rename — `routeTag`'s way).

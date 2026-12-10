@@ -27,6 +27,7 @@ import * as Auth from '../../purescript/output/Domain.Auth/index.js';
 import * as Comments from '../../purescript/output/Domain.Comments/index.js';
 import * as Ops from '../../purescript/output/Domain.Ops/index.js';
 import * as Og from '../../purescript/output/Domain.Og/index.js';
+import * as Ads from '../../purescript/output/Domain.Ads/index.js';
 import * as Hub from '../../purescript/output/Domain.Hub/index.js';
 import * as Throttle from '../../purescript/output/Domain.Throttle/index.js';
 import * as MaybeM from '../../purescript/output/Data.Maybe/index.js';
@@ -1790,9 +1791,52 @@ export const APP_SETTING_DEFAULTS = {
   /* And the third channel (2026-09-19): the same alert as a merecat DM to
      every admin. No field of its own — the roster IS the field. */
   alert_dm_on: '1',
+  /* Lérins Press native book recommendation & ads engine (Domain.Ads). */
+  ads_enabled: Ads.defaults.enabled ? '1' : '0',
+  ads_feed_on: Ads.defaults.feedOn ? '1' : '0',
+  ads_forum_index_on: Ads.defaults.forumIndexOn ? '1' : '0',
+  ads_topic_on: Ads.defaults.topicOn ? '1' : '0',
+  ads_search_on: Ads.defaults.searchOn ? '1' : '0',
+  ads_library_on: Ads.defaults.libraryOn ? '1' : '0',
+  ads_articles_on: Ads.defaults.articlesOn ? '1' : '0',
+  ads_feed_every: String(Ads.defaults.feedEvery),
+  ads_topic_every: String(Ads.defaults.topicEvery),
+  ads_top_schedule_pct: String(Ads.defaults.topSchedulePct),
+  ads_top_weight_pct: String(Ads.defaults.topWeightPct),
+  ads_refresh_mins: String(Ads.defaults.refreshMins),
 };
 /* The settings as the table holds them: every value a string. */
 export type Settings = Record<string, string>;
+export type AdsSettings = {
+  enabled: boolean;
+  feedOn: boolean;
+  forumIndexOn: boolean;
+  topicOn: boolean;
+  searchOn: boolean;
+  libraryOn: boolean;
+  articlesOn: boolean;
+  feedEvery: number;
+  topicEvery: number;
+  topSchedulePct: number;
+  topWeightPct: number;
+  refreshMins: number;
+};
+export function adsSettingsFrom(s: Settings): AdsSettings {
+  return {
+    enabled: Ads.switchFrom(String(s.ads_enabled ?? '1')),
+    feedOn: Ads.switchFrom(String(s.ads_feed_on ?? '1')),
+    forumIndexOn: Ads.switchFrom(String(s.ads_forum_index_on ?? '1')),
+    topicOn: Ads.switchFrom(String(s.ads_topic_on ?? '1')),
+    searchOn: Ads.switchFrom(String(s.ads_search_on ?? '1')),
+    libraryOn: Ads.switchFrom(String(s.ads_library_on ?? '1')),
+    articlesOn: Ads.switchFrom(String(s.ads_articles_on ?? '1')),
+    feedEvery: Ads.clampFeedEvery(Math.floor(Number(s.ads_feed_every)) || Ads.defaults.feedEvery),
+    topicEvery: Ads.clampTopicEvery(Math.floor(Number(s.ads_topic_every)) || Ads.defaults.topicEvery),
+    topSchedulePct: Ads.clampTopSchedulePct(Math.floor(Number(s.ads_top_schedule_pct)) || Ads.defaults.topSchedulePct),
+    topWeightPct: Ads.clampTopWeightPct(Math.floor(Number(s.ads_top_weight_pct)) || Ads.defaults.topWeightPct),
+    refreshMins: Ads.clampRefreshMins(Math.floor(Number(s.ads_refresh_mins)) || Ads.defaults.refreshMins),
+  };
+}
 export const appSettingsCache: { at: number; s: Settings | null } = { at: 0, s: null };
 export async function getAppSettings(env: Env): Promise<Settings> {
   const now = Date.now();
@@ -1800,7 +1844,10 @@ export async function getAppSettings(env: Env): Promise<Settings> {
   const s: Settings = Object.assign({}, APP_SETTING_DEFAULTS);
   try {
     const rows = await env.DB.prepare('SELECT k, v FROM app_settings').all<{ k: string; v: string }>();
-    for (const r of (rows.results || [])) s[r.k] = r.v;
+    for (const r of (rows.results || [])) {
+      if (r.k === 'ads_catalog_cache') continue;
+      s[r.k] = r.v;
+    }
   } catch (e) { /* fresh DB: defaults stand */ }
   appSettingsCache.at = now; appSettingsCache.s = s;
   return s;

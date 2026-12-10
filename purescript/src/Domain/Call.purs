@@ -228,14 +228,14 @@ clampSecs n = max 0 (min 86400 n)
 
 -- | The grammar read back; anything else is not a call's line.
 parseCallLine :: String -> Maybe CallLine
-parseCallLine s
-  | s == missedCallLine = Just CallMissed
-  | s == declinedCallLine = Just CallDeclined
-  | otherwise = case stripPrefix (Pattern answeredPrefix) s of
-      Just rest -> case fromString rest of
-        Just n | n >= 0 -> Just (CallAnswered (clampSecs n))
-        _ -> Nothing
+parseCallLine s =
+  if s == missedCallLine then Just CallMissed
+  else if s == declinedCallLine then Just CallDeclined
+  else case stripPrefix (Pattern answeredPrefix) s of
+    Just rest -> case fromString rest of
+      Just n -> if n >= 0 then Just (CallAnswered (clampSecs n)) else Nothing
       Nothing -> Nothing
+    Nothing -> Nothing
 
 -- | The tag the membrane speaks: "missed" | "declined" | "answered".
 callLineTag :: CallLine -> String
@@ -273,13 +273,13 @@ callLineMissedFor mine l = case l of
 -- | A call's length as the apps say it: "45 sec" under a minute, "12 min"
 -- | under an hour, then "1 hr 5 min" ("2 hr" on the hour).
 durationLabel :: Int -> String
-durationLabel secs
-  | secs < 60 = show (max 0 secs) <> " sec"
-  | secs < 3600 = show (secs / 60) <> " min"
-  | otherwise =
-      let h = secs / 3600
-          m = (secs `mod` 3600) / 60
-      in show h <> " hr" <> (if m > 0 then " " <> show m <> " min" else "")
+durationLabel secs =
+  if secs < 60 then show (max 0 secs) <> " sec"
+  else if secs < 3600 then show (secs / 60) <> " min"
+  else
+    let h = secs / 3600
+        m = (secs `mod` 3600) / 60
+    in show h <> " hr" <> (if m > 0 then " " <> show m <> " min" else "")
 
 -- | What a client may report to /call/end. `noanswer` and `canceled` are the
 -- | caller's ring ending; `busy` the callee's auto-reply from another call;
@@ -297,12 +297,12 @@ endReasons = [ "noanswer", "canceled", "busy", "hangup", "declined", "failed" ]
 -- |   Nothing         — a word that records nothing (a callee cannot cancel)
 -- | Recording once is the ledger's lock, not this rule's business.
 callOutcome :: { caller :: Boolean, answered :: Boolean, reason :: String } -> Maybe String
-callOutcome r
-  | r.answered = if r.reason == "hangup" || r.reason == "failed" then Just "answered" else Nothing
-  | r.reason == "declined" = Just "declined"
-  | r.caller && (r.reason == "noanswer" || r.reason == "canceled" || r.reason == "busy") = Just "missed"
-  | r.reason == "hangup" || r.reason == "failed" = Just "failed"
-  | otherwise = Nothing
+callOutcome r =
+  if r.answered then (if r.reason == "hangup" || r.reason == "failed" then Just "answered" else Nothing)
+  else if r.reason == "declined" then Just "declined"
+  else if r.caller && (r.reason == "noanswer" || r.reason == "canceled" || r.reason == "busy") then Just "missed"
+  else if r.reason == "hangup" || r.reason == "failed" then Just "failed"
+  else Nothing
 
 -- | The TURN guard (2026-09-17). The relay is free for the month's first
 -- | 1,000 GB of relayed egress and then bills per GB with no cap, and the
@@ -342,9 +342,9 @@ turnGuardPctFrom v = case fromString (trim v) of
 turnGuardStep
   :: { on :: Boolean, pct :: Int, relayOn :: Boolean, tripped :: String, month :: String, used :: Number, limit :: Number }
   -> String
-turnGuardStep r
-  | not r.on = "stay"
-  | r.tripped /= "" && r.relayOn = "forget"
-  | r.tripped /= "" = if r.tripped /= r.month then "restore" else "stay"
-  | r.relayOn && r.limit > 0.0 && r.used * 100.0 >= r.limit * toNumber r.pct = "trip"
-  | otherwise = "stay"
+turnGuardStep r =
+  if not r.on then "stay"
+  else if r.tripped /= "" && r.relayOn then "forget"
+  else if r.tripped /= "" then (if r.tripped /= r.month then "restore" else "stay")
+  else if r.relayOn && r.limit > 0.0 && r.used * 100.0 >= r.limit * toNumber r.pct then "trip"
+  else "stay"

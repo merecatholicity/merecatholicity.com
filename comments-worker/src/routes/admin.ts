@@ -7,6 +7,7 @@ import * as Media from '../../../purescript/output/Domain.Media/index.js';
 import * as CallK from '../../../purescript/output/Domain.Call/index.js';
 import * as Comments from '../../../purescript/output/Domain.Comments/index.js';
 import * as OpsK from '../../../purescript/output/Domain.Ops/index.js';
+import * as Ads from '../../../purescript/output/Domain.Ads/index.js';
 import { toBanKey, looksLikeIp } from '../pure.ts';
 import { sendAlert } from '../alerts.ts';
 import { readOps } from '../ops.ts';
@@ -65,7 +66,10 @@ async function handleAdminSettings(request: Request, env: Env) {
       media_audio_max_seconds_dm: 1, media_audio_max_seconds_wall: 1, media_audio_max_seconds_board: 1,
       calls_enabled: 1, calls_turn: 1, calls_idle_hangup: 1, calls_idle_seconds: 1, turn_guard_on: 1, turn_guard_pct: 1,
       social_enabled: 1, merecat_enabled: 1, turnstile_skip_established: 1,
-      alert_email: 1, alert_email_on: 1, alert_discord_webhook: 1, alert_discord_on: 1, alert_dm_on: 1 };
+      alert_email: 1, alert_email_on: 1, alert_discord_webhook: 1, alert_discord_on: 1, alert_dm_on: 1,
+      ads_enabled: 1, ads_feed_on: 1, ads_forum_index_on: 1, ads_topic_on: 1,
+      ads_search_on: 1, ads_library_on: 1, ads_articles_on: 1,
+      ads_feed_every: 1, ads_topic_every: 1, ads_top_schedule_pct: 1, ads_top_weight_pct: 1, ads_refresh_mins: 1 };
     /* The 12 per-section OVERRIDE keys: an EMPTY value deletes the stored row —
        back to "inherit the legacy global" — because absence is what the
        fallback chain reads. Without this the chain would be one-way. */
@@ -135,6 +139,16 @@ async function handleAdminSettings(request: Request, env: Env) {
         v = v.trim();
         if (v && !OpsK.isEmailAddress(v)) return json({ ok: false, error: 'That is not a valid email address.' }, 400);
       }
+      else if (
+        k === 'ads_enabled' || k === 'ads_feed_on' || k === 'ads_forum_index_on'
+        || k === 'ads_topic_on' || k === 'ads_search_on' || k === 'ads_library_on'
+        || k === 'ads_articles_on'
+      ) v = Ads.switchFrom(v) ? '1' : '0';
+      else if (k === 'ads_feed_every') v = String(Ads.clampFeedEvery(Math.floor(Number(v)) || Ads.defaults.feedEvery));
+      else if (k === 'ads_topic_every') v = String(Ads.clampTopicEvery(Math.floor(Number(v)) || Ads.defaults.topicEvery));
+      else if (k === 'ads_top_schedule_pct') v = String(Ads.clampTopSchedulePct(Math.floor(Number(v)) || Ads.defaults.topSchedulePct));
+      else if (k === 'ads_top_weight_pct') v = String(Ads.clampTopWeightPct(Math.floor(Number(v)) || Ads.defaults.topWeightPct));
+      else if (k === 'ads_refresh_mins') v = String(Ads.clampRefreshMins(Math.floor(Number(v)) || Ads.defaults.refreshMins));
       stmts.push(env.DB.prepare(
         'INSERT INTO app_settings (k, v, updated_at, updated_by) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(k) DO UPDATE SET v = ?2, updated_at = ?3, updated_by = ?4'
       ).bind(k, v, now, me));

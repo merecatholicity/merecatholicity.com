@@ -316,6 +316,11 @@
  },
  {
   "m": "POST",
+  "p": "/api/comments/admin/ads/refresh",
+  "fn": "(request, env, ctx, url) => handleAdminAdsRefresh(request, env)"
+ },
+ {
+  "m": "POST",
   "p": "/api/comments/ops/report",
   "fn": "(request, env, ctx, url) => handleOpsReport(request, env)"
  },
@@ -418,6 +423,16 @@
   "m": "GET",
   "p": "/api/comments/og/image",
   "fn": "(request, env, ctx, url) => handleOgImage(request, env, url, ctx)"
+ },
+ {
+  "m": "GET",
+  "p": "/api/comments/ads",
+  "fn": "(request, env, ctx, url) => handleAdsGet(request, env, ctx)"
+ },
+ {
+  "m": "GET",
+  "p": "/api/comments/ads/cover",
+  "fn": "(request, env, ctx, url) => handleAdsCover(request, env, url, ctx)"
  },
  {
   "m": "POST",
