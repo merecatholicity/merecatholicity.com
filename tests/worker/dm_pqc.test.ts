@@ -486,16 +486,19 @@ test('/profile/rekey rotates pq_pubkey alongside pubkey and clears pq_pubkey whe
   db.prepare("INSERT INTO dms (id, thread_id, sender_hash, body, created_at, enc) VALUES (9, ?, ?, 'E4.x', 2, 4)").run(pairId, ann.hash);
   db.prepare("INSERT INTO dm_keys (msg_id, hash, sealed) VALUES (9, ?, 'old'), (9, ?, 'bob')").run(ann.hash, bob.hash);
 
+  const validS3_1 = 'S3.' + 'A'.repeat(32) + '.' + 'B'.repeat(64);
+  const validS3_2 = 'S3.' + 'C'.repeat(32) + '.' + 'D'.repeat(64);
+
   /* malformed pq_pubkey -> 400 */
   const bad = await api.post('/api/comments/profile/rekey', {
-    key: ann.key, newkey: STRONG, pubkey: newPub, pq_pubkey: 'bad', resealed: { 9: 'S3.newsealed' },
+    key: ann.key, newkey: STRONG, pubkey: newPub, pq_pubkey: 'bad', resealed: { 9: validS3_1 },
   });
   assert.equal(bad.status, 400);
 
   /* valid rotation with pq_pubkey */
   const hNew = await sha256hex(STRONG);
   const ok = await api.post('/api/comments/profile/rekey', {
-    key: ann.key, newkey: STRONG, pubkey: newPub, pq_pubkey: pqNew.b64, resealed: { 9: 'S3.newsealed' },
+    key: ann.key, newkey: STRONG, pubkey: newPub, pq_pubkey: pqNew.b64, resealed: { 9: validS3_1 },
   });
   assert.equal(ok.status, 200, JSON.stringify(ok.json));
   const row = db.prepare('SELECT pubkey, pq_pubkey FROM dm_pubkeys WHERE hash = ?').get(hNew) as Row;
@@ -507,7 +510,7 @@ test('/profile/rekey rotates pq_pubkey alongside pubkey and clears pq_pubkey whe
   const STRONG2 = 'a-second-strong-pqc-key-2026!';
   const hNew2 = await sha256hex(STRONG2);
   const clearRes = await api.post('/api/comments/profile/rekey', {
-    key: STRONG, newkey: STRONG2, pubkey: newPub, resealed: { 9: 'S3.newsealed2' },
+    key: STRONG, newkey: STRONG2, pubkey: newPub, resealed: { 9: validS3_2 },
   });
   assert.equal(clearRes.status, 200, JSON.stringify(clearRes.json));
   const row2 = db.prepare('SELECT pubkey, pq_pubkey FROM dm_pubkeys WHERE hash = ?').get(hNew2) as Row;

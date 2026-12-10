@@ -223,12 +223,60 @@ const _migratedKeys = new Set<string>();
 const _migratingKeys = new Set<string>();
 const _migrationPromises = new Map<string, Promise<void>>();
 
+export function verifiedToken(other: string, pubB64?: string | null, pqPubB64?: string | null): string {
+  if (!pubB64) return String(other || '');
+  return String(other || '') + ':' + pubB64 + (pqPubB64 ? ':' + pqPubB64 : '');
+}
+
+export function isPeerVerified(
+  entries: readonly unknown[],
+  other: string,
+  pubB64?: string | null,
+  pqPubB64?: string | null,
+): boolean {
+  const id = String(other || '');
+  if (!id) return false;
+  const pub = pubB64 ? String(pubB64) : '';
+  const pq = pqPubB64 ? String(pqPubB64) : '';
+  let matched = false;
+  for (const raw of entries) {
+    if (typeof raw !== 'string') continue;
+    const parts = raw.split(':');
+    if (parts[0] !== id) continue;
+    if (parts.length === 1) {
+      /* Legacy bare pubid entry from before key-bound verification */
+      matched = true;
+    } else if (parts.length === 2) {
+      /* Verified before peer had pq_pubkey: pubB64 must still match */
+      if (pub && parts[1] === pub) matched = true;
+      else if (pub && parts[1] !== pub) return false;
+    } else if (parts.length >= 3) {
+      /* Verified with both pubB64 and pqPubB64: BOTH must still match (no downgrade to null pq either!) */
+      if (pub && parts[1] === pub && pq && parts[2] === pq) matched = true;
+      else return false;
+    }
+  }
+  return matched;
+}
+
+export function upsertVerifiedEntry(
+  entries: readonly unknown[],
+  other: string,
+  pubB64?: string | null,
+  pqPubB64?: string | null,
+): string[] {
+  const id = String(other || '');
+  const kept = entries.filter((x): x is string => typeof x === 'string' && x.split(':')[0] !== id);
+  if (id) kept.push(verifiedToken(id, pubB64, pqPubB64));
+  return kept;
+}
+
 export async function runKeyMigrationBatch(
   opts: PublishMigrateOpts,
   pqPubkey?: string,
   afterId = 0,
-): Promise<{ count: number; resealed: number; lastId: number; done: boolean }> {
-  if (opts.getActiveKey() !== opts.forKey) return { count: 0, resealed: 0, lastId: afterId, done: true };
+): Promise<{ count: number; resealed: number; lastId: number; done: boolean; failed?: boolean }> {
+  if (opts.getActiveKey() !== opts.forKey) return { count: 0, resealed: 0, lastId: afterId, done: false, failed: true };
   const doFetch = opts.fetchFn || fetch;
   const pq_pubkey = pqPubkey || pqPubkeyOf(opts.forKey, opts.nacl);
 
@@ -239,7 +287,7 @@ export async function runKeyMigrationBatch(
   });
   const d1 = (await r1.json()) as { ok?: boolean; keys?: LegacyKeyRow[] } | null;
   if (!d1 || !d1.ok || !Array.isArray(d1.keys)) {
-    return { count: 0, resealed: 0, lastId: afterId, done: true };
+    return { count: 0, resealed: 0, lastId: afterId, done: false, failed: true };
   }
 
   const rows = d1.keys;
@@ -263,7 +311,7 @@ export async function runKeyMigrationBatch(
     }
   }
 
-  if (opts.getActiveKey() !== opts.forKey) return { count: rows.length, resealed: 0, lastId, done: true };
+  if (opts.getActiveKey() !== opts.forKey) return { count: rows.length, resealed: 0, lastId, done: false, failed: true };
 
   if (reseal.length > 0) {
     const r2 = await doFetch(opts.api + '/dm/pubkey', {
@@ -273,7 +321,7 @@ export async function runKeyMigrationBatch(
     });
     const d2 = (await r2.json()) as { ok?: boolean } | null;
     if (!d2 || !d2.ok) {
-      return { count: rows.length, resealed: 0, lastId, done: true };
+      return { count: rows.length, resealed: 0, lastId, done: false, failed: true };
     }
   }
 
@@ -290,6 +338,7 @@ async function migrateLegacyKeys(opts: PublishMigrateOpts, pq_pubkey: string): P
     for (let i = 0; i < MAX_MIGRATION_BATCHES; i++) {
       if (opts.getActiveKey() !== opts.forKey) return;
       const res = await runKeyMigrationBatch(opts, pq_pubkey, afterId);
+      if (res.failed) return;
       afterId = res.lastId;
       if (res.done) {
         _migratedKeys.add(opts.forKey);
@@ -299,7 +348,6 @@ async function migrateLegacyKeys(opts: PublishMigrateOpts, pq_pubkey: string): P
         await new Promise<void>((resolve) => setTimeout(resolve, delay));
       }
     }
-    _migratedKeys.add(opts.forKey);
   } catch {
     /* silent background migration: zero modals, zero toasts, zero console noise */
   } finally {
@@ -312,6 +360,7 @@ export function waitForMigration(forKey: string): Promise<void> {
 }
 
 export async function publishAndMigrate(opts: PublishMigrateOpts): Promise<boolean> {
+  if (!opts.forKey || opts.getActiveKey() !== opts.forKey) return false;
   const doFetch = opts.fetchFn || fetch;
   const pq_pubkey = pqPubkeyOf(opts.forKey, opts.nacl);
   const res = await doFetch(opts.api + '/dm/pubkey', {
@@ -321,9 +370,65 @@ export async function publishAndMigrate(opts: PublishMigrateOpts): Promise<boole
   });
   const d = (await res.json()) as { ok?: boolean } | null;
   if (!d || !d.ok) return false;
+  if (opts.getActiveKey() !== opts.forKey) return false;
   if (!_migratedKeys.has(opts.forKey) && !_migratingKeys.has(opts.forKey)) {
     const p = migrateLegacyKeys(opts, pq_pubkey);
     _migrationPromises.set(opts.forKey, p);
   }
   return true;
+}
+
+export interface RunRekeyOpts {
+  api: string;
+  oldKey: string;
+  newKey: string;
+  newPub: string;
+  nacl: NaclLike;
+  resealOne: (sealed: string, senderPub: string | null, newKey: string) => string | null;
+  fetchRetry: (url: string, opts: RequestInit | undefined, delays: number[]) => Promise<FetchJsonLike>;
+}
+
+export async function runRekey(opts: RunRekeyOpts): Promise<{ ok: true; hash: string } | { ok: false; msg: string }> {
+  let newPq: string;
+  try {
+    newPq = pqPubkeyOf(opts.newKey, opts.nacl);
+  } catch {
+    return { ok: false, msg: 'Could not prepare the new key.' };
+  }
+  const postJson = (b: unknown): RequestInit => ({
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(b),
+  });
+  let d: { ok?: boolean; keys?: LegacyKeyRow[] } | null = null;
+  try {
+    const r = await opts.fetchRetry(opts.api + '/dm/mykeys', postJson({ key: opts.oldKey }), [1000, 3000]);
+    d = (await r.json()) as { ok?: boolean; keys?: LegacyKeyRow[] } | null;
+  } catch {
+    return { ok: false, msg: 'Could not read your message keys — try again.' };
+  }
+  if (!d || !d.ok) return { ok: false, msg: 'Could not read your message keys — try again.' };
+  const resealed: Record<string, string> = {};
+  for (const k of d.keys || []) {
+    const s = opts.resealOne(k.sealed, k.sender_pubkey, opts.newKey);
+    if (!s) {
+      return {
+        ok: false,
+        msg: 'Some messages could not be re-sealed, so your key was NOT changed. Nothing was lost — try again in a moment.',
+      };
+    }
+    resealed[k.msg_id] = s;
+  }
+  try {
+    const r2 = await opts.fetchRetry(
+      opts.api + '/profile/rekey',
+      postJson({ key: opts.oldKey, newkey: opts.newKey, pubkey: opts.newPub, pq_pubkey: newPq, resealed }),
+      [1000, 3000],
+    );
+    const rr = (await r2.json()) as { ok?: boolean; hash?: string; error?: string } | null;
+    if (rr && rr.ok) return { ok: true, hash: rr.hash || '' };
+    return { ok: false, msg: (rr && rr.error) || 'The rotation was refused.' };
+  } catch {
+    return { ok: false, msg: 'The rotation could not be completed — your key is unchanged.' };
+  }
 }

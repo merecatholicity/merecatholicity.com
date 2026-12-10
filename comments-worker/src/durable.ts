@@ -45,7 +45,7 @@ import type { Env } from './env.ts';
 
 /* What one socket's attachment holds (it survives hibernation; the in-memory
    index below is rebuilt from it when the object wakes). */
-type Att = { subs: string[]; n: number; me: string; presenceMode: string };
+type Att = { subs: string[]; n: number; me: string; presenceMode: string; ip: string };
 type RelayItem = { scope: string; payload: string };
 
 const HEX64 = /^[0-9a-f]{64}$/;
@@ -58,6 +58,7 @@ function readAtt(ws: WebSocket): Att {
     n: (a && Number(a.n)) || 0,
     me: (a && a.me) ? String(a.me) : '',
     presenceMode: (a && a.presenceMode) ? String(a.presenceMode) : 'auto',
+    ip: (a && a.ip) ? String(a.ip) : '',
   };
 }
 function addTo(map: Map<string, Set<WebSocket>>, key: string, ws: WebSocket) {
@@ -89,6 +90,7 @@ export class BoardHub extends DurableObject<Env> {
   #bySub = new Map<string, Set<WebSocket>>();
   #byMe = new Map<string, Set<WebSocket>>();
   #misrouted = new WeakSet<WebSocket>();
+  #ctrlCount = new WeakMap<WebSocket, number>();
   /* the watch registry (2026-09-17): members homed on a sibling that this
      shard has registered a presence watch for, in this lifetime */
   #registered = new Set<string>();
@@ -161,6 +163,25 @@ export class BoardHub extends DurableObject<Env> {
   async #wireOut(hash: string): Promise<string> {
     return (await serveId(this.env, hash)) || hash;
   }
+  #bumpCtrl(ws: WebSocket): boolean {
+    const n = (this.#ctrlCount.get(ws) || 0) + 1;
+    this.#ctrlCount.set(ws, n);
+    if (n > 2000) {
+      try { ws.close(1008, 'too many'); } catch { /* gone */ }
+      this.#untrack(ws);
+      return false;
+    }
+    return true;
+  }
+  async #unblockedTargets(me: string, targets: string[]): Promise<string[]> {
+    if (!targets.length) return [];
+    const rows = await this.env.DB.prepare(
+      'SELECT owner_hash FROM dm_blocks WHERE blocked_hash = ?1 AND owner_hash IN (' +
+      targets.map((_, i) => '?' + (i + 2)).join(',') + ')'
+    ).bind(me, ...targets).all<{ owner_hash: string }>();
+    const blocked = new Set((rows.results || []).map((r) => String(r.owner_hash)));
+    return targets.filter((t) => !blocked.has(t));
+  }
 
   #send(ws: WebSocket, payload: string) {
     if (payload !== this.#clean) {
@@ -183,8 +204,9 @@ export class BoardHub extends DurableObject<Env> {
     const pair = new WebSocketPair();
     const client = pair[0];
     const server = pair[1];
+    const ip = request.headers.get('CF-Connecting-IP') || '';
     this.ctx.acceptWebSocket(server, ['v1']);   // hibernation-eligible; one static tag
-    this.#set(server, { subs: [], n: 0, me: '', presenceMode: 'auto' });
+    this.#set(server, { subs: [], n: 0, me: '', presenceMode: 'auto', ip });
     return new Response(null, { status: 101, webSocket: client });
   }
 
@@ -201,10 +223,20 @@ export class BoardHub extends DurableObject<Env> {
        DO can honour appear-offline without a DB read, and coming online (or
        going appear-offline) is broadcast to anyone watching this member. */
     if (m.t === 'auth') {
+      const n = a.n + 1;
+      if (n > 500) { try { ws.close(1008, 'too many'); } catch { /* gone */ } this.#untrack(ws); return; }
       const key = String(m.key || '');
-      const me = key ? await sha256hex(key) : '';
+      let me = key ? await sha256hex(key) : '';
+      if (me && (await blockedReason(this.env, me, a.ip))) me = '';
       const presenceMode = Presence.normalizeMode(String(m.presence || 'auto'));
-      this.#set(ws, { subs: a.subs, n: a.n, me, presenceMode });
+      const prevMe = a.me;
+      const nextSubs = me !== prevMe
+        ? sanitizeScopes(a.subs.filter((s) => !s.startsWith('dmview:')), me, BOARD_CATS)
+        : a.subs;
+      this.#set(ws, { subs: nextSubs, n, me, presenceMode, ip: a.ip });
+      if (prevMe && me !== prevMe && !this.#isOnline(prevMe)) {
+        await this.#broadcastPresence(prevMe, false);
+      }
       /* A socket whose member belongs on a sibling (a bundle from before the
          routing hint, or a hint that lies): accepted — the loss is theirs
          alone (their private frames go to their home shard) — and said once. */
@@ -228,6 +260,7 @@ export class BoardHub extends DurableObject<Env> {
        told of their own keystrokes. Each recipient is reached on their home
        shard (here, or a sibling by relay). */
     if (m.t === 'typing') {
+      if (!this.#bumpCtrl(ws)) return;
       const me = a.me;
       const asked = Array.isArray(m.to) ? m.to : [m.to];
       if (asked.length > Dm.typingFanCap) return;
@@ -236,9 +269,12 @@ export class BoardHub extends DurableObject<Env> {
       /* A member who chose to appear offline is not seen typing either: the
          kernel rule that hides their socket hides their keystrokes (2026-09-11). */
       if (!Presence.isVisible((a && a.presenceMode) || 'auto')(true)) return;
+      if (await blockedReason(this.env, me, a.ip)) return;
+      const allowed = await this.#unblockedTargets(me, Array.from(new Set(list)));
+      if (!allowed.length) return;
       const thread = Math.floor(Number(m.thread) || 0);
       const frame = JSON.stringify({ v: 1, t: 'typing', from: await this.#wireOut(me), thread, state: m.state === 'stop' ? 'stop' : 'start' });
-      await this.#toUsers(Array.from(new Set(list)).map((to) => ({ scope: 'user:' + to, payload: frame })));
+      await this.#toUsers(allowed.map((to) => ({ scope: 'user:' + to, payload: frame })));
       return;
     }
     /* Transient 1v1 call signaling (client → client, no storage): the ICE
@@ -250,6 +286,7 @@ export class BoardHub extends DurableObject<Env> {
        an ICE batch is a few hundred bytes — anything past 4 KB is not call
        signaling. */
     if (m.t === 'call-sig') {
+      if (!this.#bumpCtrl(ws)) return;
       const me = a.me;
       const to = await this.#wireIn(m.to);
       const call = String(m.call || '');
@@ -258,15 +295,26 @@ export class BoardHub extends DurableObject<Env> {
       if (!/^[0-9a-f]{16,64}$/.test(call)) return;
       if (['ice', 'end', 'decline', 'busy', 'taken'].indexOf(kind) === -1) return;
       if (typeof msg !== 'string' || msg.length > 4096) return;
-      await this.#toUsers([{ scope: 'user:' + to, payload: JSON.stringify({ v: 1, t: 'call-sig', from: await this.#wireOut(me), call, kind, payload: m.payload }) }]);
+      if (await blockedReason(this.env, me, a.ip)) return;
+      if (to !== me) {
+        const allowed = await this.#unblockedTargets(me, [to]);
+        if (!allowed.length) return;
+      }
+      const frame = {
+        v: 1, t: 'call-sig', from: await this.#wireOut(me), call, kind,
+        ...(kind === 'ice' ? { payload: m.payload } : {}),
+      };
+      await this.#toUsers([{ scope: 'user:' + to, payload: JSON.stringify(frame) }]);
       return;
     }
     if (m.t !== 'sub') return;
+    const n = a.n + 1;
+    if (n > 500) { try { ws.close(1008, 'too many'); } catch { /* gone */ } this.#untrack(ws); return; }
     const me = a.me;
     /* `presence:<id>` and `dmview:<id>` name ANOTHER member, so the client can
        only name them by their public id; `user:<id>` names the caller, who
        knows their own account hash and sends that (pure.ts admits no other). */
-    const asked = Array.isArray(m.scope) ? m.scope : [];
+    const asked = (Array.isArray(m.scope) ? m.scope : []).slice(0, 16);
     const wanted: string[] = [];
     for (const raw of asked) {
       const str = String(raw || '');
@@ -277,9 +325,7 @@ export class BoardHub extends DurableObject<Env> {
       if (home) wanted.push(pre + home);                               // an id naming nobody is simply not watched
     }
     const subs = sanitizeScopes(wanted, me, BOARD_CATS);
-    const n = a.n + 1;
-    if (n > 500) { try { ws.close(1008, 'too many'); } catch { /* gone */ } this.#untrack(ws); return; }
-    this.#set(ws, { subs, n, me, presenceMode: a.presenceMode });
+    this.#set(ws, { subs, n, me, presenceMode: a.presenceMode, ip: a.ip });
     /* Seed each newly-watched member's current presence to this socket — from
        their home shard, which alone holds their sockets. */
     const watched = subs.filter((s) => s.startsWith('presence:')).map((s) => s.slice(9));
@@ -303,10 +349,13 @@ export class BoardHub extends DurableObject<Env> {
     if (this.#isOnline(me, ws)) return;
     await this.#broadcastPresence(me, false);
     /* The member's last live socket closed: stamp the moment for the "Last
-       seen …" line — only under "auto". The hub is the ONE writer of this
-       column, being the one party that knows the mode (it rides the auth
-       frame, never a column); a member who chose appear-offline gets no stamp. */
-    if (Presence.recordsLastSeen((a && a.presenceMode) || 'auto')) await this.#stampLastSeen(me);
+       seen …" line — only under "auto" AND when no sibling "off" socket remains.
+       The hub is the ONE writer of this column, being the one party that knows
+       the mode (it rides the auth frame, never a column); a member who chose
+       appear-offline gets no stamp. */
+    const rem = this.#byMe.get(me);
+    const anyOff = rem ? Array.from(rem).some((otherWs) => !Presence.recordsLastSeen(this.#attOf(otherWs).presenceMode)) : false;
+    if (!anyOff && Presence.recordsLastSeen((a && a.presenceMode) || 'auto')) await this.#stampLastSeen(me);
   }
 
   async #stampLastSeen(hash: string) {

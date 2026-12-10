@@ -16,60 +16,6 @@ interface Group { name: string; id: string; works: Work[]; }
 interface Cat { id: string; name: string; desc: string; groups: Group[]; _seenUl?: boolean; }
 interface LibraryModel { intro: string; cats: Cat[]; }
 
-function slug(s: unknown): string {
-  return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-}
-
-/* Parse the static catalog under <main> into { intro, cats: [{ id, name, desc,
-   groups: [{ name, id, works: [{ title, links:[{label,href}] }] }] }] }. */
-export function parseLibrary(main: Element): LibraryModel {
-  const cats: Cat[] = [];
-  let intro = '';
-  let cat: Cat | null = null, group: Group | null = null;
-  Array.prototype.forEach.call(main.children, function (el: Element) {
-    const tag = el.tagName;
-    if (tag === 'H1') return;
-    if (tag === 'P') {
-      if (!cat) { if (!intro) intro = el.textContent!.trim(); return; }
-      if (!cat._seenUl && !cat.desc) cat.desc = el.textContent!.trim();
-      return;
-    }
-    if (tag === 'H2') {
-      cat = { id: el.id || slug(el.textContent), name: el.textContent!.trim(), desc: '', groups: [], _seenUl: false };
-      group = { name: '', id: '', works: [] };
-      cat.groups.push(group);
-      cats.push(cat);
-      return;
-    }
-    if (tag === 'H3' && cat) {
-      if (group && !group.works.length && !group.name) { group.name = el.textContent!.trim(); group.id = el.id || slug(el.textContent); }
-      else { group = { name: el.textContent!.trim(), id: el.id || slug(el.textContent), works: [] }; cat.groups.push(group); }
-      return;
-    }
-    if (tag === 'UL' && el.classList.contains('library') && cat) {
-      cat._seenUl = true;
-      if (!group) { group = { name: '', id: '', works: [] }; cat.groups.push(group); }
-      const g = group;
-      Array.prototype.forEach.call(el.children, function (li: Element) {
-        if (li.tagName !== 'LI') return;
-        const strong = li.querySelector('strong');
-        const links = Array.prototype.map.call(li.querySelectorAll('a'), function (a: Element): WorkLink {
-          return { label: a.textContent!.trim(), href: a.getAttribute('href') };
-        }) as WorkLink[];
-        /* any trailing prose after the last link (e.g. "with Scourby's audio") */
-        let note = '';
-        const last = li.querySelector('a:last-of-type');
-        if (last) { let n = last.nextSibling; while (n) { note += n.textContent as string; n = n.nextSibling; } }
-        note = note.replace(/^[\s··]+/, '').trim();
-        g.works.push({ title: strong ? strong.textContent!.trim() : li.textContent!.trim(), links: links, note: note, id: li.id || '' });
-      });
-      return;
-    }
-  });
-  cats.forEach(function (c: Cat) { c.groups = c.groups.filter(function (g: Group) { return g.works.length; }); delete c._seenUl; });
-  return { intro: intro, cats: cats };
-}
-
 interface FlatWork { w: Work; cat: Cat; group: Group; }
 
 class McLibrary extends LitElement {
@@ -222,14 +168,5 @@ customElements.define('mc-library', McLibrary);
    HTML), and drop the drill-down in its place. Idempotent per main render. */
 export function mountLibrary(main: Element | null) {
   if (!main || main.querySelector('mc-library')) return;
-  if (!main.querySelector('h2[id] + p, h2[id] + ul.library, ul.library')) return;
-  const model = parseLibrary(main);
-  if (!model.cats.length) return;
-  const node = document.createElement('mc-library') as McLibrary;
-  node.model = model;
-  /* strip the flat catalog (everything the parser consumed) and mount the app view */
-  Array.prototype.slice.call(main.children).forEach(function (el: Element) {
-    if (/^(H1|H2|H3|P|UL)$/.test(el.tagName) || el.matches('aside.mc-support, aside.mc-edition')) main.removeChild(el);
-  });
-  main.insertBefore(node, main.firstChild);
+  void import('./board_door.ts').then((m) => m.mountParsedLibrary(main), () => {});
 }

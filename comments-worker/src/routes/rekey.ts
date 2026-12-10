@@ -32,6 +32,8 @@ import {
 import type { Body } from '../lib.ts';
 import type { Env } from '../env.ts';
 
+const S3_SEAL_RE = /^S3\.[A-Za-z0-9_-]{32}\.[A-Za-z0-9_-]{64}$/;
+
 /* Every (table, column) that holds this member's ACCOUNT hash — moved from the
    old hash to the new. The specials (dm_pubkeys.pubkey, dm_keys.sealed,
    dm_threads.pair_key) are handled after this list, not in it. Kept in step with
@@ -124,6 +126,9 @@ export async function handleRekey(request: Request, env: Env): Promise<Response>
   const need = (keyRows.results || []).map((r: { msg_id: number }) => r.msg_id);
   const missing = need.filter((mid: number) => typeof resealed[String(mid)] !== 'string' || !resealed[String(mid)]);
   if (missing.length) return json({ ok: false, error: 'reseal-incomplete', need: need.length, missing: missing.length }, 409);
+  for (const mid of need) {
+    if (!S3_SEAL_RE.test(String(resealed[String(mid)]))) return json({ ok: false, error: 'Bad request.' }, 400);
+  }
 
   /* a pair thread's pair_key is min(a,b)|max(a,b); the member's move re-sorts it.
      substr(), never LIKE: Cloudflare D1 caps LIKE patterns at 50 bytes, and a
@@ -155,7 +160,8 @@ export async function handleRekey(request: Request, env: Env): Promise<Response>
       stmts.push(env.DB.prepare('UPDATE ' + tbl + ' SET ' + col + ' = ?1 WHERE ' + col + ' = ?2').bind(hNew, hOld));
     }
   }
-  stmts.push(env.DB.prepare('UPDATE dm_pubkeys SET hash = ?1, pubkey = ?2, pq_pubkey = ?3, updated_at = ?4 WHERE hash = ?5').bind(hNew, newPub, newPq, now, hOld));
+  stmts.push(env.DB.prepare('DELETE FROM dm_pubkeys WHERE hash = ?1').bind(hOld));
+  stmts.push(env.DB.prepare('INSERT INTO dm_pubkeys (hash, pubkey, pq_pubkey, created_at, updated_at) VALUES (?1, ?2, ?3, ?4, ?4)').bind(hNew, newPub, newPq, now));
   for (const mid of need) {
     stmts.push(env.DB.prepare('UPDATE dm_keys SET hash = ?1, sealed = ?2 WHERE msg_id = ?3 AND hash = ?4').bind(hNew, String(resealed[String(mid)]), mid, hOld));
   }
@@ -163,13 +169,27 @@ export async function handleRekey(request: Request, env: Env): Promise<Response>
     const other = dmPairOther(p.pair_key, hOld);
     if (other) stmts.push(env.DB.prepare('UPDATE dm_threads SET pair_key = ?1 WHERE id = ?2').bind(dmPairKey(hNew, other), p.id));
   }
+  const recheck = await env.DB.prepare('SELECT COUNT(*) AS n FROM dm_keys WHERE hash = ?1').bind(hOld).first<{ n: number }>();
+  if (((recheck && recheck.n) || 0) !== need.length) {
+    if (avObj && env.AVATARS) {
+      try { await env.AVATARS.delete('avatars/' + hNew); } catch { /* rollback best-effort */ }
+    }
+    return json({ ok: false, error: 'reseal-incomplete', need: (recheck && recheck.n) || 0, missing: Math.abs(((recheck && recheck.n) || 0) - need.length) || 1 }, 409);
+  }
+  let batchOut;
   try {
-    await env.DB.batch(stmts);
+    batchOut = await env.DB.batch(stmts);
   } catch (e) {
     if (avObj && env.AVATARS) {
       try { await env.AVATARS.delete('avatars/' + hNew); } catch { /* rollback best-effort */ }
     }
     throw e;
+  }
+  if (!(Number(batchOut[0]?.meta?.changes) > 0)) {
+    if (avObj && env.AVATARS) {
+      try { await env.AVATARS.delete('avatars/' + hNew); } catch { /* rollback best-effort */ }
+    }
+    return json({ ok: false, error: 'Key rotation already completed.' }, 409);
   }
   if (avObj && env.AVATARS) {
     try { await env.AVATARS.delete('avatars/' + hOld); } catch { /* best-effort */ }

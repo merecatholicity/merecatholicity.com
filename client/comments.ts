@@ -554,6 +554,10 @@ type OgKit = typeof import('../app/og_kit.ts');
       localStorage.removeItem('mc-admin');
       ['mc-dm-unread', 'mc-notif-unread', 'mc-muted', 'mc-dm-verified', 'mc-key-nudged', 'mc-key-boots', 'mc-my-prof']
         .forEach((k) => localStorage.removeItem(k));
+      for (var i = localStorage.length - 1; i >= 0; i--) {
+        var lk = localStorage.key(i);
+        if (lk && lk.slice(0, 9) === 'mc-draft:') localStorage.removeItem(lk);
+      }
     } catch {}
     mcPrefsFor = mcPubkeyFor = null;
     window.mcPrefs = undefined;

@@ -415,7 +415,7 @@ replacing the ring's by its tag when the callee is away; either side's
 The lines are quiet system DMs (`enc` 2) from the caller; the client draws
 them by side through `mcCore.callLineText`. The bell rings ONLY for a missed
 call — never at the offer.
-`POST /call/turn {key}` (READ_LIMIT + established) → `{ok, iceServers, relay}`
+`POST /call/turn {key}` (POST_LIMIT + established) → `{ok, iceServers, relay}`
 — short-TTL Cloudflare TURN credentials when the TURN key pair AND the
 `calls_turn` admin toggle stand, else the free STUN-only fallback
 (`relay:false`). Transient signaling (ICE batches + end/decline/busy/taken)
@@ -807,7 +807,7 @@ off, gets `{ok:true}` and rings out to silence.
 | `POST /api/comments/call/pending` | `{key, call}` | The stored offer for the callee the push woke: `{ok, pending:true, from, sdp, age}` while fresh (ring + 15 s), unanswered and not missed; `{ok, pending:false, answered}` otherwise. Only the callee may read it. `READ_LIMIT`. |
 | `POST /api/comments/call/answer` | `{key, to, call, sdp, late?}` | The SDP answer back to the caller; `late` makes the caller re-send its ICE. Stamps `answered_at`; reads THIS call's missed-call bell. `POST_LIMIT`. |
 | `POST /api/comments/call/end` | `{key, call, reason}` (`Domain.Call.endReasons`) | Record the outcome once (`recordCallEnd`'s stamp is the lock): the caller's noanswer/canceled/busy is the miss, either side's declined the decline, an end after the answer the answered line with its length. Idempotent. `POST_LIMIT`. |
-| `POST /api/comments/call/turn` | `{key}` | Short-lived ICE servers: TURN through Cloudflare when `calls_turn` is on and the key pair is set, else the free STUN-only list (`relay:false`). `READ_LIMIT`. |
+| `POST /api/comments/call/turn` | `{key}` | Short-lived ICE servers: TURN through Cloudflare when `calls_turn` is on and the key pair is set, else the free STUN-only list (`relay:false`). `POST_LIMIT`. |
 
 ## 5. merecat, the librarian (RAG chat, `/api/merecat/*`)
 

@@ -929,6 +929,10 @@ class McSettings extends LitElement {
         ['mc-comment-key', 'mc-dm-unread', 'mc-notif-unread', 'mc-admin', 'mc-muted', 'mc-my-id', 'mc-my-prof',
           'mc-dm-verified', 'mc-faith-v2', 'mc-faith-d2', 'mc-key-nudged', 'mc-key-boots']
           .forEach((k) => localStorage.removeItem(k));
+        for (let i = localStorage.length - 1; i >= 0; i--) {
+          const lk = localStorage.key(i);
+          if (lk && lk.startsWith('mc-draft:')) localStorage.removeItem(lk);
+        }
       } catch (e) { /* blocked */ }
       /* Deliberately a FULL load: the identity everything on this page was
          built around is gone, and only a fresh document is certain to leave

@@ -2399,11 +2399,17 @@ export async function purgeMediaKeys(env: Env, keys: readonly string[], also: D1
    the backstop). */
 /* a message row being removed: its id and the object it names */
 export type MediaRef = { id?: unknown; media_key?: unknown } | null;
-export async function releaseMediaRefs(env: Env, rows: readonly MediaRef[]) {
+export async function releaseMediaRefs(env: Env, rows: readonly MediaRef[], opts?: { expiredBefore?: number }) {
   const ids = rows.map((r) => Number(r && r.id) || 0).filter((n) => n > 0);
   const keys: string[] = Array.from(new Set(rows.map((r) => r && r.media_key).filter(Boolean).map(String)));
   if (!ids.length && !keys.length) return;
-  const drop = inChunks(ids).map((chunk) => env.DB.prepare('DELETE FROM dm_media_refs WHERE msg_id IN (' + inList(chunk.length) + ')').bind(...chunk));
+  const expBefore = opts && typeof opts.expiredBefore === 'number' ? opts.expiredBefore : null;
+  const drop = inChunks(ids).map((chunk) => expBefore !== null
+    ? env.DB.prepare(
+      'DELETE FROM dm_media_refs WHERE msg_id IN (' + inList(chunk.length, 2) + ') ' +
+      'AND EXISTS (SELECT 1 FROM dms d WHERE d.id = dm_media_refs.msg_id AND d.expires_at IS NOT NULL AND d.expires_at < ?1 AND COALESCE(d.saved, 0) = 0)'
+    ).bind(expBefore, ...chunk)
+    : env.DB.prepare('DELETE FROM dm_media_refs WHERE msg_id IN (' + inList(chunk.length) + ')').bind(...chunk));
   const ask = inChunks(keys).map((chunk) => env.DB.prepare(
     'SELECT md.key FROM dm_media md WHERE md.key IN (' + inList(chunk.length) + ') AND NOT EXISTS (SELECT 1 FROM dm_media_refs r WHERE r.key = md.key)'
   ).bind(...chunk));
@@ -2491,18 +2497,20 @@ export type DmSweepOpts = { batch?: number; maxExpired?: number; maxObjects?: nu
    goes with it in the same transaction (D1 has no cascade). Every statement is
    keyed by message id: the primary keys of dm_keys and dm_reactions lead with
    msg_id, dm_media_refs has its msg_id index. Returns how many words went. */
-async function dropExpiredDms(env: Env, ids: number[], now: number): Promise<number> {
+async function dropExpiredDms(env: Env, ids: number[], now: number): Promise<Set<number>> {
   const stmts: D1PreparedStatement[] = [];
   for (const chunk of inChunks(ids)) {
-    stmts.push(env.DB.prepare('DELETE FROM dms WHERE id IN (' + inList(chunk.length, 2) + ') AND expires_at IS NOT NULL AND expires_at < ?1 AND COALESCE(saved, 0) = 0').bind(now, ...chunk));
+    stmts.push(env.DB.prepare('DELETE FROM dms WHERE id IN (' + inList(chunk.length, 2) + ') AND expires_at IS NOT NULL AND expires_at < ?1 AND COALESCE(saved, 0) = 0 RETURNING id').bind(now, ...chunk));
     for (const tbl of ['dm_keys', 'dm_reactions', 'dm_media_refs']) {
       stmts.push(env.DB.prepare('DELETE FROM ' + tbl + ' WHERE msg_id IN (' + inList(chunk.length) + ') AND NOT EXISTS (SELECT 1 FROM dms d WHERE d.id = ' + tbl + '.msg_id)').bind(...chunk));
     }
   }
-  const out = await env.DB.batch(stmts);
-  let n = 0;
-  for (let i = 0; i < out.length; i += 4) n += Number(out[i].meta && out[i].meta.changes) || 0;
-  return n;
+  const out = await env.DB.batch<{ id: number }>(stmts);
+  const dropped = new Set<number>();
+  for (let i = 0; i < out.length; i += 4) {
+    for (const r of (out[i].results || [])) dropped.add(Number(r.id));
+  }
+  return dropped;
 }
 
 /* The hourly sweep: hard-delete expired, unsaved messages (and their R2 media),
@@ -2522,10 +2530,10 @@ export async function sweepExpiredDms(env: Env, opts: DmSweepOpts = {}) {
   const settings = await getAppSettings(env);
   const done = { expired: 0, capped: 0, orphans: 0, dangling: 0, threads: 0, more: false };
   try {
-    /* Oldest expiry first, a slice at a time (dms_expires_idx). The
-       references go first, then only the objects nothing names any more (a
-       forward elsewhere keeps its object): an object dies with its last
-       reference, never with its first message. */
+    /* Oldest expiry first, a slice at a time (dms_expires_idx). Delete the
+       unsaved expired dms rows FIRST (atomically sparing any row concurrently
+       saved), then release references only for rows that actually went so
+       concurrently saved messages keep both their dm_media_refs and R2 objects. */
     while (done.expired < maxExpired) {
       if (spent()) { done.more = true; break; }
       const gone = await env.DB.prepare(
@@ -2534,8 +2542,9 @@ export async function sweepExpiredDms(env: Env, opts: DmSweepOpts = {}) {
       const rows = gone.results || [];
       if (!rows.length) break;
       const media = rows.filter((r) => r.media_key);
-      if (media.length) await releaseMediaRefs(env, media);
-      const n = await dropExpiredDms(env, rows.map((r) => Number(r.id)), now);
+      if (media.length) await releaseMediaRefs(env, media, { expiredBefore: now });
+      const dropped = await dropExpiredDms(env, rows.map((r) => Number(r.id)), now);
+      const n = dropped.size;
       done.expired += n;
       if (!n || rows.length < batch) break;
     }

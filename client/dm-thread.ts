@@ -57,7 +57,7 @@ export function installDmThread(B: Boot) {
   let dmMediaEncryptFile: (file: unknown) => any;
   let dmMemberPicker: (opts: unknown) => any;
   let dmMyPqPubkey: () => string;
-  let dmNotePqPub: (pub: string | null | undefined, pq: string | null | undefined) => void;
+  let dmNotePqPub: (id: string | null | undefined, pq: string | null | undefined) => void;
   let dmParseText: (plain: unknown) => any;
   let dmPlain: (m: unknown, ctx: unknown) => any;
   let dmQuoteText: (reply: unknown) => any;
@@ -71,7 +71,7 @@ export function installDmThread(B: Boot) {
   let dmSeenPing: (target: unknown) => any;
   let dmTtlLabel: (ttl: unknown) => any;
   let dmUnreadCheck: (force?: boolean) => any;
-  let dmVerified: (other: unknown) => any;
+  let dmVerified: (other: unknown, otherPubB64?: unknown) => any;
   let dmVerifyPanel: (other: unknown, otherPubB64: unknown, link: unknown) => any;
   let dmWrapText: (text: unknown, reply: unknown, fwd?: unknown) => any;
   let ensureDmStyles: () => any;
@@ -214,7 +214,7 @@ export function installDmThread(B: Boot) {
         function isMe(mm: Marked) { return !!mm.is_me; }
         function mineMsg(mo: Marked) { return !!mo.mine; }
         var byHash: Record<string, any> = {};
-        members.forEach(function (mm: any) { if (mm && mm.hash) { byHash[mm.hash] = mm; dmNotePqPub(mm.pubkey, mm.pq_pubkey); } });
+        members.forEach(function (mm: any) { if (mm && mm.hash) { byHash[mm.hash] = mm; dmNotePqPub(mm.hash, mm.pq_pubkey); } });
         if (kind === 0 && !other) members.forEach(function (mm: any) { if (!isMe(mm) && !mm.left_at) other = mm.hash; });
         var otherRow = other ? (byHash[other] || d.other || null) : null;
         var isOpsNotice = kind === 0 && !!(otherRow && otherRow.nick === (window.mcCore ? window.mcCore.opsBotNick : 'System notices'));
@@ -321,7 +321,7 @@ export function installDmThread(B: Boot) {
           how.addEventListener('click', function (ev: any) { ev.preventDefault(); dmE2eExplainer(); });
           encActs.appendChild(how);
           if (kind === 0 && otherPub) {
-            var v = el('a', 'mc-btn mc-btn-g', dmVerified(other) ? '✓ verified' : 'Verify safety number');
+            var v = el('a', 'mc-btn mc-btn-g', dmVerified(other, otherPub) ? '✓ verified' : 'Verify safety number');
             v.href = '#';
             v.addEventListener('click', function (ev: any) { ev.preventDefault(); dmVerifyPanel(other, otherPub, v); });
             encActs.appendChild(v);
@@ -349,7 +349,7 @@ export function installDmThread(B: Boot) {
                 mrow.appendChild(dot);
                 var macts = el('span', 'dm-member-acts');
                 if (!isMe(mm) && mm.pubkey) {
-                  var v2 = el('a', null, dmVerified(mm.hash) ? '✓ verified' : 'verify');
+                  var v2 = el('a', null, dmVerified(mm.hash, mm.pubkey) ? '✓ verified' : 'verify');
                   v2.href = '#';
                   v2.addEventListener('click', function (ev: any) { ev.preventDefault(); dmVerifyPanel(mm.hash, mm.pubkey, v2); });
                   macts.appendChild(v2);
@@ -726,8 +726,8 @@ export function installDmThread(B: Boot) {
             (m.added || []).forEach(function (r: any) {
               if (!r || !r.hash) return;
               var cur = byHash[r.hash];
-              if (cur) { cur.left_at = null; cur.pubkey = r.pubkey || cur.pubkey; cur.pq_pubkey = r.pq_pubkey || cur.pq_pubkey; cur.joined_at = r.joined_at || cur.joined_at; cur.nick = r.nick || cur.nick; cur.avatar = r.avatar || cur.avatar; dmNotePqPub(cur.pubkey, cur.pq_pubkey); }
-              else { var row = { hash: r.hash, nick: r.nick || null, avatar: r.avatar || null, assigned: r.assigned || displayName(r.hash), pubkey: r.pubkey || null, pq_pubkey: r.pq_pubkey || null, joined_at: r.joined_at || null, left_at: null, read_at: null, receipts: r.receipts == null ? 1 : r.receipts }; members.push(row); byHash[r.hash] = row; dmNotePqPub(row.pubkey, row.pq_pubkey); }
+              if (cur) { cur.left_at = null; cur.pubkey = r.pubkey || cur.pubkey; cur.pq_pubkey = r.pq_pubkey || cur.pq_pubkey; cur.joined_at = r.joined_at || cur.joined_at; cur.nick = r.nick || cur.nick; cur.avatar = r.avatar || cur.avatar; dmNotePqPub(cur.hash, cur.pq_pubkey); }
+              else { var row = { hash: r.hash, nick: r.nick || null, avatar: r.avatar || null, assigned: r.assigned || displayName(r.hash), pubkey: r.pubkey || null, pq_pubkey: r.pq_pubkey || null, joined_at: r.joined_at || null, left_at: null, read_at: null, receipts: r.receipts == null ? 1 : r.receipts }; members.push(row); byHash[r.hash] = row; dmNotePqPub(row.hash, row.pq_pubkey); }
             });
             (m.left || []).forEach(function (h: any) { var cur = byHash[String(h)]; if (cur) cur.left_at = Math.floor(Date.now() / 1000); setTypist(h, false); });
             if (kind === 1 && !(thr && thr.name)) { label = othersNames().join(', ') || 'Group'; shortName = label; headText.querySelector('.dm-head-name').textContent = label; }
@@ -790,16 +790,19 @@ export function installDmThread(B: Boot) {
              Only its text changes; the object the menu reads follows. */
           editMsg: function (msg: any) {
             if (!msg || !msg.id) return;
+            var e = Number(msg.enc || 0);
+            if (e !== 3 && e !== 4) return;
             var bubble = list.querySelector('[data-dmid="' + String(msg.id).replace(/"/g, '') + '"]');
             if (!bubble || bubble.classList.contains('dm-redacted-msg') || bubble.querySelector('.dm-media')) return;
             var body = bubble.querySelector(':scope > .comment-body');
             var mm = ctx.byId[String(msg.id)];
+            if (mm && Number(mm.enc || 0) === 4 && e !== 4) return;
             if (mm && mm._k && !msg._k) msg._k = mm._k;   // the same K: the edit frame carries no keys
             if (mm && !msg.sender_hash) msg.sender_hash = mm.sender_hash;
-            var text = Number(msg.enc || 0) ? (dmPlain(msg, ctx) || '⚠️ could not decrypt') : (msg.body || '');
+            var text = dmPlain(msg, ctx) || '⚠️ could not decrypt';
             var pt = dmParseText(text);
             if (body) { body.textContent = ''; fillBody(body, pt.text); }
-            if (mm) { mm.body = pt.text; mm.og = pt.og || null; mm.edited_at = msg.edited_at || Math.floor(Date.now() / 1000); }
+            if (mm) { mm.enc = e; mm.body = pt.text; mm.og = pt.og || null; mm.edited_at = msg.edited_at || Math.floor(Date.now() / 1000); }
             dmPaintOg(mm || { og: pt.og || null }, bubble);
             dmMarkEdited(bubble);
           },
@@ -1282,8 +1285,8 @@ export function installDmThread(B: Boot) {
               if (d2 && d2.error === 'roster' && Array.isArray(d2.members) && !retried) {
                 state.dmView.roster({ added: d2.members.filter(function (mm: any) { return !byHash[mm.hash] || byHash[mm.hash].left_at; }),
                   left: members.filter(function (mm: any) { return !mm.left_at && !d2.members.some(function (x: any) { return x.hash === mm.hash; }); }).map(function (mm: any) { return mm.hash; }) });
-                d2.members.forEach(function (mm: any) { if (byHash[mm.hash]) { if (mm.pubkey) byHash[mm.hash].pubkey = mm.pubkey; if (mm.pq_pubkey) byHash[mm.hash].pq_pubkey = mm.pq_pubkey; dmNotePqPub(byHash[mm.hash].pubkey, byHash[mm.hash].pq_pubkey); } });
-                return post(plain, mediaKey, token, true);
+                d2.members.forEach(function (mm: any) { if (byHash[mm.hash]) { if (mm.pubkey) byHash[mm.hash].pubkey = mm.pubkey; if (mm.pq_pubkey) byHash[mm.hash].pq_pubkey = mm.pq_pubkey; dmNotePqPub(byHash[mm.hash].hash, byHash[mm.hash].pq_pubkey); } });
+                return (token ? getToken() : Promise.resolve('')).then(function (t2: unknown) { return post(plain, mediaKey, t2, true); });
               }
               if (d2 && d2.ok) { d2._k = sealed.K; d2._enc = sealed.enc; }
               return d2;

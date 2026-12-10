@@ -194,6 +194,7 @@ on page one.)
 - **Transparent 80%-measure ad cards, persistent `×` link-preview suppression (`0025`), and multi-link richness ranking (2026-12-10)** — `log/2026-12.md`
 - **Post-quantum hybrid E2E DMs (`MLKEM768-X25519` / IETF X-Wing, `E4.` / `P4.`) and silent zero-data-loss `dm_keys` migration (2026-12-10)** — `log/2026-12.md`
 - **E2E DM security audit loop hardenings: unmade-pair/`/dm/blocked`/`/dm/save`/push cloaking, passive-only `blob:` MIME sanitization, and PQC downgrade refusal (2026-12-10)** — `log/2026-12.md`
+- **E2E DM & voice-call defense-in-depth hardening pass: Medium & Low audit closures (2026-12-10)** — `log/2026-12.md`
 
 ### Testing policy
 

@@ -8,6 +8,7 @@
  *      silent background dm_keys migration (publishAndMigrate / waitForMigration).
  *   4. Hybrid safety numbers (both upgraded vs fallback matching classical). */
 
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire, stripTypeScriptTypes } from 'node:module';
@@ -26,7 +27,11 @@ import {
   openPqKey,
   hybridSafetyNumber,
   publishAndMigrate,
+  runKeyMigrationBatch,
   waitForMigration,
+  verifiedToken,
+  isPeerVerified,
+  upsertVerifiedEntry,
   type NaclLike,
   type FetchJsonLike,
 } from '../../app/dm_pqc.ts';
@@ -105,18 +110,27 @@ interface SeatCrypto {
   dmPlain: (m: Record<string, unknown>, ctx: Record<string, unknown>) => string | null;
   dmReseal: (pt: string, m: Record<string, unknown>) => { body: string; enc: number } | null;
   dmRekeyReseal: (sealed: string, senderPub: string | null, newKey: string) => string | null;
-  dmNotePqPub: (pub: string | null | undefined, pq: string | null | undefined) => void;
+  dmNotePqPub: (id: string | null | undefined, pq: string | null | undefined) => void;
+  dmVerified: (other: unknown, otherPubB64?: unknown) => boolean;
   dmVerifyPanel: (other: string, otherPub: string, link: unknown) => void;
   dmE2eBadge: (other?: string, otherPub?: string) => unknown;
+  dmPublishAndMigrate: (api: string, forKey: string) => Promise<boolean>;
   ensureNacl: (cb?: () => void) => Promise<unknown>;
 }
 
 async function makeSeat(key: string) {
   const state: Record<string, unknown> = { key, myHash: 'h_' + key };
   let lastConfirm = '';
+  let confirmNext = false;
   const B: Record<string, unknown> = {
     NACL_SRC: '',
-    appConfirm: (msg: string) => { lastConfirm = msg; },
+    appConfirm: (msg: string, _opts?: unknown, cb?: (ok: boolean) => void) => {
+      lastConfirm = msg;
+      if (confirmNext && cb) {
+        confirmNext = false;
+        cb(true);
+      }
+    },
     el: () => ({}),
     state,
   };
@@ -127,7 +141,16 @@ async function makeSeat(key: string) {
   await exp.ensureNacl();
   const pub = exp.dmB64uEnc(exp.myDmKeypair().publicKey);
   const pqPub = exp.dmMyPqPubkey();
-  return { key, hash: state.myHash as string, state, pub, pqPub, exp, getLastConfirm: () => lastConfirm };
+  return {
+    key,
+    hash: state.myHash as string,
+    state,
+    pub,
+    pqPub,
+    exp,
+    getLastConfirm: () => lastConfirm,
+    acceptNextConfirm: () => { confirmNext = true; },
+  };
 }
 
 function flipB64uByte(seg: string, index: number): string {
@@ -464,7 +487,372 @@ test('hybridSafetyNumber authenticates both X25519 + X-Wing when upgraded, and m
   /* dmNotePqPub + dmVerifyPanel on client/dm-crypto.ts agrees with both modes */
   Ann.exp.dmVerifyPanel(Bob.hash, Bob.pub, null);
   assert.ok(Ann.getLastConfirm().includes('Safety number: ' + annFallback + '.'), 'before noting pq_pubkey, matches classical');
-  Ann.exp.dmNotePqPub(Bob.pub, Bob.pqPub);
+  Ann.exp.dmNotePqPub(Bob.hash, Bob.pqPub);
   Ann.exp.dmVerifyPanel(Bob.hash, Bob.pub, null);
   assert.ok(Ann.getLastConfirm().includes('Safety number: ' + annHybrid + '.'), 'after noting pq_pubkey, upgrades to hybrid');
+});
+
+async function withLocalStorage<T>(fn: (store: Map<string, string>) => Promise<T> | T): Promise<T> {
+  const store = new Map<string, string>();
+  const prev = (globalThis as Record<string, unknown>).localStorage;
+  (globalThis as Record<string, unknown>).localStorage = {
+    get length() { return store.size; },
+    key(i: number) { return Array.from(store.keys())[i] ?? null; },
+    getItem(k: string) { return store.has(k) ? store.get(k)! : null; },
+    setItem(k: string, v: string) { store.set(String(k), String(v)); },
+    removeItem(k: string) { store.delete(String(k)); },
+    clear() { store.clear(); },
+  };
+  try {
+    return await fn(store);
+  } finally {
+    if (prev === undefined) delete (globalThis as Record<string, unknown>).localStorage;
+    else (globalThis as Record<string, unknown>).localStorage = prev;
+  }
+}
+
+test('M-7: verifiedToken/isPeerVerified/upsertVerifiedEntry and _pqById bind verification to pubid + keys without breaking pre-PQC upgrades', async () => {
+  assert.equal(verifiedToken('bob'), 'bob');
+  assert.equal(verifiedToken('bob', 'pubB'), 'bob:pubB');
+  assert.equal(verifiedToken('bob', 'pubB', 'pqB'), 'bob:pubB:pqB');
+
+  /* Legacy bare pubid entry stays valid */
+  assert.equal(isPeerVerified(['bob'], 'bob', 'pubB', 'pqB'), true);
+  /* Pre-PQC verified peer retains verified status when adding pq_pubkey with same pubkey */
+  assert.equal(isPeerVerified(['bob:pubB'], 'bob', 'pubB', 'pqB'), true);
+  /* Pre-PQC verified peer is invalidated immediately if classical pubkey changes */
+  assert.equal(isPeerVerified(['bob:pubB'], 'bob', 'pubEvil', 'pqB'), false);
+  /* PQC-verified peer requires BOTH pubkey and pq_pubkey to match (rejects substitution or null downgrade) */
+  assert.equal(isPeerVerified(['bob:pubB:pqB'], 'bob', 'pubB', 'pqB'), true);
+  assert.equal(isPeerVerified(['bob:pubB:pqB'], 'bob', 'pubEvil', 'pqB'), false);
+  assert.equal(isPeerVerified(['bob:pubB:pqB'], 'bob', 'pubB', 'pqEvil'), false);
+  assert.equal(isPeerVerified(['bob:pubB:pqB'], 'bob', 'pubB', null), false);
+
+  const up = upsertVerifiedEntry(['alice:pubA', 'bob:pubB'], 'bob', 'pubB', 'pqB');
+  assert.deepEqual(up, ['alice:pubA', 'bob:pubB:pqB']);
+
+  await withLocalStorage(async (store) => {
+    const Ann = await makeSeat('ann-m7-secret');
+    const Bob = await makeSeat('bob-m7-secret');
+    const Mallory = await makeSeat('mallory-m7-secret');
+
+    const classicalSn = hybridSafetyNumber(Ann.pub, Bob.pub, Ann.key, null, nacl);
+    const hybridSn = hybridSafetyNumber(Ann.pub, Bob.pub, Ann.key, Bob.pqPub, nacl);
+
+    /* Poisoning attempt: Mallory registers Bob's classical pubkey under Mallory's own pubid */
+    Ann.exp.dmNotePqPub(Mallory.hash, Mallory.pqPub);
+    Ann.exp.dmNotePqPub(Bob.pub, Mallory.pqPub); // even passing Bob.pub as id must not match Bob.hash
+    Ann.exp.dmVerifyPanel(Bob.hash, Bob.pub, null);
+    assert.ok(Ann.getLastConfirm().includes(classicalSn), 'Bob safety number is isolated by pubid, never poisoned by pubkey');
+
+    /* Verify Bob pre-PQC -> stored as bobHash:bobPub */
+    Ann.acceptNextConfirm();
+    Ann.exp.dmVerifyPanel(Bob.hash, Bob.pub, null);
+    assert.deepEqual(JSON.parse(store.get('mc-dm-verified')!), [`${Bob.hash}:${Bob.pub}`]);
+    assert.equal(Ann.exp.dmVerified(Bob.hash, Bob.pub), true);
+    assert.equal(Ann.exp.dmVerified(Bob.hash, Mallory.pub), false, 'pubkey swap clears verified');
+
+    /* Bob later publishes pq_pubkey with same X25519 pubkey -> stays verified */
+    Ann.exp.dmNotePqPub(Bob.hash, Bob.pqPub);
+    assert.equal(Ann.exp.dmVerified(Bob.hash, Bob.pub), true, 'pre-PQC verification survives peer PQC upgrade');
+
+    /* Verify Bob post-PQC -> stored as bobHash:bobPub:bobPqPub */
+    Ann.acceptNextConfirm();
+    Ann.exp.dmVerifyPanel(Bob.hash, Bob.pub, null);
+    assert.ok(Ann.getLastConfirm().includes(hybridSn));
+    assert.deepEqual(JSON.parse(store.get('mc-dm-verified')!), [`${Bob.hash}:${Bob.pub}:${Bob.pqPub}`]);
+    assert.equal(Ann.exp.dmVerified(Bob.hash, Bob.pub), true);
+
+    /* Changing or clearing Bob's pq_pubkey invalidates PQC-bound verification */
+    Ann.exp.dmNotePqPub(Bob.hash, Mallory.pqPub);
+    assert.equal(Ann.exp.dmVerified(Bob.hash, Bob.pub), false, 'pq_pubkey substitution invalidates verification');
+    Ann.exp.dmNotePqPub(Bob.hash, null);
+    assert.equal(Ann.exp.dmVerified(Bob.hash, Bob.pub), false, 'null pq_pubkey downgrade invalidates verification');
+    Ann.exp.dmVerifyPanel(Bob.hash, Bob.pub, null);
+    assert.ok(Ann.getLastConfirm().includes(classicalSn), 'dmNotePqPub(id, null) deletes cached pq_pubkey');
+  });
+});
+
+test('L-3: dmOpen rejects enc=4 paired with classical sealed key, and editMsg rejects unencrypted or downgraded edits', async () => {
+  const Ann = await makeSeat('ann-l3-secret');
+  const Bob = await makeSeat('bob-l3-secret');
+  const by: Record<string, string> = { [Ann.hash]: Ann.pub, [Bob.hash]: Bob.pub };
+  const ctx = { pubOf: (h: string) => by[h] || null, otherPub: null };
+
+  const pqcMsg = Ann.exp.dmSealFor('pqc message', [
+    { hash: Ann.hash, pubkey: Ann.pub, pq_pubkey: Ann.pqPub, is_me: 1 },
+    { hash: Bob.hash, pubkey: Bob.pub, pq_pubkey: Bob.pqPub },
+  ]);
+  const classicalMsg = Ann.exp.dmSealFor('classical message', [
+    { hash: Ann.hash, pubkey: Ann.pub, pq_pubkey: null, is_me: 1 },
+    { hash: Bob.hash, pubkey: Bob.pub, pq_pubkey: null },
+  ]);
+
+  /* Tampered row pairing enc=4 / E4. body with a classical X25519 sealed key */
+  assert.equal(
+    Bob.exp.dmPlain({ enc: 4, sender_hash: Ann.hash, body: pqcMsg.body, sealed: classicalMsg.keys[Bob.hash] }, ctx),
+    null,
+    'enc=4 rejects classical X25519 sealed key',
+  );
+
+  /* Extract editMsg from client/dm-thread.ts and exercise live downgrade rejection */
+  const threadSrc = stripTypeScriptTypes(clientModule('dm-thread'), { mode: 'strip' });
+  const editStart = threadSrc.indexOf('editMsg: function (');
+  const redactStart = threadSrc.indexOf('redactMsg: function (', editStart);
+  assert.ok(editStart > 0 && redactStart > editStart);
+  const editFnSrc = threadSrc.slice(editStart + 'editMsg: '.length, redactStart).replace(/,\s*(?:\/\*[\s\S]*?\*\/\s*)?$/, '');
+
+  const makeEditHarness = (initialEnc: number, initialText: string) => {
+    let paintedText = initialText;
+    let editedMarked = 0;
+    const bodyEl = { set textContent(v: string) { if (v === '') paintedText = ''; }, get textContent() { return paintedText; } };
+    const bubble = {
+      classList: { contains: () => false },
+      querySelector: (sel: string) => (sel === '.dm-media' ? null : bodyEl),
+    };
+    const mm: Record<string, unknown> = { id: '42', enc: initialEnc, body: initialText, _k: pqcMsg.K, sender_hash: Ann.hash };
+    const list = { querySelector: () => bubble };
+    const localCtx = { byId: { '42': mm }, pubOf: (h: string) => by[h] || null, otherPub: null };
+    const editMsg = new Function(
+      'list', 'ctx', 'dmPlain', 'dmParseText', 'fillBody', 'dmPaintOg', 'dmMarkEdited',
+      'return (' + editFnSrc + ');',
+    )(
+      list,
+      localCtx,
+      (m: Record<string, unknown>, c: Record<string, unknown>) => Bob.exp.dmPlain(m, c),
+      (t: string) => ({ text: t, og: null }),
+      (_el: unknown, t: string) => { paintedText = t; },
+      () => {},
+      () => { editedMarked++; },
+    ) as (msg: Record<string, unknown>) => void;
+    return { editMsg, mm, getPaintedText: () => paintedText, getEditedMarked: () => editedMarked };
+  };
+
+  const h = makeEditHarness(4, 'original');
+  h.editMsg({ id: '42', enc: 0, body: 'plaintext injection' });
+  assert.equal(h.getPaintedText(), 'original', 'enc=0 live edit rejected');
+  assert.equal(h.getEditedMarked(), 0);
+
+  const downgradedEdit = Ann.exp.dmSealFor('downgraded', [
+    { hash: Ann.hash, pubkey: Ann.pub, pq_pubkey: null, is_me: 1 },
+    { hash: Bob.hash, pubkey: Bob.pub, pq_pubkey: null },
+  ]);
+  h.editMsg({ id: '42', enc: 3, body: downgradedEdit.body });
+  assert.equal(h.getPaintedText(), 'original', 'enc=4 -> enc=3 downgrade edit rejected');
+  assert.equal(h.getEditedMarked(), 0);
+
+  const validEdit = Ann.exp.dmReseal('legit e4 edit', { enc: 4, _k: pqcMsg.K });
+  assert.ok(validEdit);
+  h.editMsg({ id: '42', enc: validEdit.enc, body: validEdit.body, edited_at: 12345 });
+  assert.equal(h.getPaintedText(), 'legit e4 edit');
+  assert.equal(h.mm.enc, 4);
+  assert.equal(h.getEditedMarked(), 1);
+});
+
+test('L-4 & L-5: publishAndMigrate guards against key-switch races and retries after transient errors', async () => {
+  const Ann = await makeSeat('ann-l45-secret');
+  const Bob = await makeSeat('bob-l45-peer');
+
+  /* L-4: active key mismatch aborts before calling /dm/pubkey */
+  let fetchCount = 0;
+  const aborted = await publishAndMigrate({
+    api: 'https://example.test/api/comments',
+    forKey: Ann.key,
+    pubkey: Ann.pub,
+    getActiveKey: () => 'different-active-key',
+    openLegacyKey: () => null,
+    nacl,
+    fetchFn: async () => {
+      fetchCount++;
+      return { json: async () => ({ ok: true }) };
+    },
+    batchDelayMs: 0,
+  });
+  assert.equal(aborted, false);
+  assert.equal(fetchCount, 0, 'does not POST /dm/pubkey when active key already switched');
+
+  /* L-4: client/dm-crypto.ts dmPublishAndMigrate also checks state.key === forKey */
+  Ann.state.key = 'other-key';
+  assert.equal(await Ann.exp.dmPublishAndMigrate('https://example.test/api/comments', Ann.key), false);
+  Ann.state.key = Ann.key;
+
+  /* L-4: key switch mid-flight during /dm/pubkey skips starting migrateLegacyKeys */
+  let active = Ann.key;
+  let mykeysCalled = 0;
+  const midSwitch = await publishAndMigrate({
+    api: 'https://example.test/api/comments',
+    forKey: Ann.key,
+    pubkey: Ann.pub,
+    getActiveKey: () => active,
+    openLegacyKey: () => null,
+    nacl,
+    fetchFn: async (url) => {
+      if (url.endsWith('/dm/pubkey')) {
+        active = 'switched-during-fetch';
+        return { json: async () => ({ ok: true }) };
+      }
+      mykeysCalled++;
+      return { json: async () => ({ ok: true, keys: [] }) };
+    },
+    batchDelayMs: 0,
+  });
+  assert.equal(midSwitch, false);
+  assert.equal(mykeysCalled, 0, 'does not start migration after mid-flight key switch');
+
+  /* L-5: transient /dm/mykeys failure and transient /dm/pubkey reseal failure do NOT mark _migratedKeys complete */
+  const retryKey = 'ann-l5-retry-secret';
+  const retrySeat = await makeSeat(retryKey);
+  const msg = Bob.exp.dmSealFor('needs reseal', [
+    { hash: Bob.hash, pubkey: Bob.pub, pq_pubkey: null },
+    { hash: retrySeat.hash, pubkey: retrySeat.pub, pq_pubkey: null },
+  ]);
+
+  let attempt = 0;
+  let resealPosted = false;
+  const openLegacy = (s: string, sp: string | null) => {
+    if (!sp) return null;
+    const raw = b64uDec(s);
+    const K = nacl.box.open(raw.subarray(24), raw.subarray(0, 24), b64uDec(sp), retrySeat.exp.myDmKeypair().secretKey);
+    return K && K.length === 32 ? K : null;
+  };
+  const transientFetch = async (url: string, init?: RequestInit): Promise<FetchJsonLike> => {
+    const body = JSON.parse(String(init?.body || '{}')) as Record<string, unknown>;
+    if (url.endsWith('/dm/pubkey')) {
+      if (Array.isArray(body.reseal)) {
+        if (attempt === 2) return { json: async () => ({ ok: false }) };
+        resealPosted = true;
+      }
+      return { json: async () => ({ ok: true }) };
+    }
+    if (url.endsWith('/dm/mykeys')) {
+      attempt++;
+      if (attempt === 1) return { json: async () => ({ ok: false }) };
+      return { json: async () => ({ ok: true, keys: [{ msg_id: 7, sealed: msg.keys[retrySeat.hash], sender_pubkey: Bob.pub }] }) };
+    }
+    throw new Error('unexpected url');
+  };
+
+  /* Attempt 1: /dm/mykeys fails -> must NOT mark migrated */
+  assert.equal(await publishAndMigrate({
+    api: 'https://example.test/api/comments',
+    forKey: retryKey,
+    pubkey: retrySeat.pub,
+    getActiveKey: () => retryKey,
+    openLegacyKey: openLegacy,
+    nacl,
+    fetchFn: transientFetch,
+    batchDelayMs: 0,
+  }), true);
+  await waitForMigration(retryKey);
+  assert.equal(attempt, 1);
+  assert.equal(resealPosted, false);
+
+  /* Attempt 2: /dm/pubkey reseal fails -> must NOT mark migrated */
+  assert.equal(await publishAndMigrate({
+    api: 'https://example.test/api/comments',
+    forKey: retryKey,
+    pubkey: retrySeat.pub,
+    getActiveKey: () => retryKey,
+    openLegacyKey: openLegacy,
+    nacl,
+    fetchFn: transientFetch,
+    batchDelayMs: 0,
+  }), true);
+  await waitForMigration(retryKey);
+  assert.equal(attempt, 2);
+  assert.equal(resealPosted, false);
+
+  /* Attempt 3: succeeds and reseals, then marks migrated */
+  assert.equal(await publishAndMigrate({
+    api: 'https://example.test/api/comments',
+    forKey: retryKey,
+    pubkey: retrySeat.pub,
+    getActiveKey: () => retryKey,
+    openLegacyKey: openLegacy,
+    nacl,
+    fetchFn: transientFetch,
+    batchDelayMs: 0,
+  }), true);
+  await waitForMigration(retryKey);
+  assert.equal(attempt, 3);
+  assert.equal(resealPosted, true);
+
+  /* Attempt 4: now truly complete, skips /dm/mykeys */
+  await publishAndMigrate({
+    api: 'https://example.test/api/comments',
+    forKey: retryKey,
+    pubkey: retrySeat.pub,
+    getActiveKey: () => retryKey,
+    openLegacyKey: openLegacy,
+    nacl,
+    fetchFn: transientFetch,
+    batchDelayMs: 0,
+  });
+  await waitForMigration(retryKey);
+  assert.equal(attempt, 3, 'completed migration does not re-run');
+
+  /* Direct runKeyMigrationBatch failure flag check */
+  const batchFail = await runKeyMigrationBatch({
+    api: 'https://example.test/api/comments',
+    forKey: retryKey,
+    pubkey: retrySeat.pub,
+    getActiveKey: () => 'other',
+    openLegacyKey: openLegacy,
+    nacl,
+    fetchFn: transientFetch,
+  });
+  assert.equal(batchFail.done, false);
+  assert.equal(batchFail.failed, true);
+});
+
+test('L-6, L-7, L-8: draft purge on key switch/logout, fresh Turnstile token on 409 roster retry, and gated ICE/identity reset in call.ts', async () => {
+  /* L-6: dropKeyCaches in client/comments.ts purges all mc-draft:* entries while preserving unrelated keys */
+  await withLocalStorage((store) => {
+    store.set('mc-draft:dm:123', 'secret unsent dm');
+    store.set('mc-draft:reply:1', 'unsent comment');
+    store.set('mc-theme', 'dark');
+
+    const commentsSrc = stripTypeScriptTypes(readFileSync(join(root, 'client', 'comments.ts'), 'utf8'), { mode: 'strip' });
+    const start = commentsSrc.indexOf('  function dropKeyCaches()');
+    const end = commentsSrc.indexOf('  function clearKey()', start);
+    assert.ok(start > 0 && end > start);
+    const fn = new Function(
+      'window', 'state', 'mcDmBlobs', 'mcPrefsFor', 'mcPubkeyFor',
+      commentsSrc.slice(start, end) + '\nreturn dropKeyCaches;',
+    )({}, {}, [], 'x', 'y') as () => void;
+    fn();
+
+    assert.equal(store.has('mc-draft:dm:123'), false);
+    assert.equal(store.has('mc-draft:reply:1'), false);
+    assert.equal(store.get('mc-theme'), 'dark');
+  });
+
+  const chromeSrc = readFileSync(join(root, 'app', 'appchrome.ts'), 'utf8');
+  const logoutBody = chromeSrc.slice(chromeSrc.indexOf('logout() {'), chromeSrc.indexOf('_switch(', chromeSrc.indexOf('logout() {')));
+  assert.ok(logoutBody.includes("startsWith('mc-draft:')"), 'appchrome logout() clears mc-draft:* entries');
+
+  /* L-7: 409 roster retry in client/dm-thread.ts fetches a fresh Turnstile token when token was non-empty */
+  const threadSrc = clientModule('dm-thread');
+  const postStart = threadSrc.indexOf('        function post(');
+  const postEnd = threadSrc.indexOf("        send.addEventListener('click'", postStart);
+  assert.ok(postStart > 0 && postEnd > postStart);
+  const postBlock = threadSrc.slice(postStart, postEnd);
+  assert.ok(
+    postBlock.includes("(token ? getToken() : Promise.resolve('')).then(function (t2: unknown) { return post(plain, mediaKey, t2, true); })"),
+    '409 roster retry must acquire a fresh Turnstile token when initial token was non-empty',
+  );
+
+  /* L-8: app/call.ts gates flushIce on CALL.iceArmed and clears myKey/myRoute/myId on !k */
+  const callSrc = readFileSync(join(root, 'app', 'call.ts'), 'utf8');
+  assert.ok(/iceArmed:\s*false/.test(callSrc), 'freshCall initializes iceArmed: false');
+  assert.ok(/if\s*\(\s*!CALL\.iceArmed\s*\|\|\s*!CALL\.iceOut\.length/.test(callSrc), 'flushIce checks CALL.iceArmed');
+  assert.ok(/if\s*\(\s*!k\s*\)\s*\{\s*myKey\s*=\s*'';\s*myRoute\s*=\s*'';\s*myId\s*=\s*'';\s*return;\s*\}/.test(callSrc), 'ensureMember resets stale identity vars when logged out');
+  const cleanupBody = callSrc.slice(callSrc.indexOf('function cleanup()'), callSrc.indexOf('function report('));
+  assert.ok(cleanupBody.includes('CALL.iceArmed = false'), 'cleanup disarms iceArmed');
+  const offerOkIdx = callSrc.indexOf("post('/call/offer'");
+  const offerEndIdx = callSrc.indexOf('function answer()', offerOkIdx);
+  assert.ok(callSrc.slice(offerOkIdx, offerEndIdx).includes('CALL.iceArmed = true; flushIce();'), 'place arms ICE only after /call/offer ok');
+  const answerOkIdx = callSrc.indexOf("post('/call/answer'");
+  const answerEndIdx = callSrc.indexOf('function onOffer(', answerOkIdx);
+  assert.ok(callSrc.slice(answerOkIdx, answerEndIdx).includes('CALL.iceArmed = true; flushIce();'), 'answer arms ICE only after /call/answer ok');
 });

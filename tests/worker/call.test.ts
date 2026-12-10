@@ -132,7 +132,7 @@ test('0015 builds: the pending-call store, one row per call, stamped answered or
 
 test('the offer is kept for the ring, and the bell moved from the offer to the miss', () => {
   const offer = bodyOf('handleCallOffer');
-  assert.ok(/INSERT OR REPLACE INTO calls_pending \(call, from_hash, to_hash, sdp, created_at\) VALUES \(\?1, \?2, \?3, \?4, \?5\)/.test(offer), 'stored before the fan-out');
+  assert.ok(/INSERT INTO calls_pending \(call, from_hash, to_hash, sdp, created_at\) VALUES \(\?1, \?2, \?3, \?4, \?5\) ON CONFLICT\(call\) DO NOTHING/.test(offer), 'stored once before the fan-out (refuses collision)');
   assert.ok(/ctx\.waitUntil\(ringCall\(env, to, me, call\)\)/.test(offer), 'the ring\'s push, not a bell');
   assert.ok(!/notifyCall\(|notifyMissedCall\(/.test(offer), 'no bell at the offer');
   const ring = libBodyOf('ringCall');
