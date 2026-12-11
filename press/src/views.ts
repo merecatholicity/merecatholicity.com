@@ -18,6 +18,15 @@ export function seriesLine(t: Title, cat: Catalogue): string | undefined {
   return c ? `${c.name} · No. ${t.collection!.no}` : undefined;
 }
 
+/** Every volume of the multi-volume set `t` belongs to, in volume order (empty for standalone books). */
+export function setOf(t: Title, cat: Catalogue): Title[] {
+  if (!t.set) return [];
+  const vols = cat.titles
+    .filter(x => x.set?.slug === t.set!.slug)
+    .sort((a, b) => a.set!.no - b.set!.no || (a.collection?.no ?? 0) - (b.collection?.no ?? 0));
+  return vols.length > 1 ? vols : [];
+}
+
 /** What a shelf is called wherever the site speaks of it: a collection is always "Lérins
  *  Newman Collection", never bare "Lérins Newman" (that is the series line printed on its
  *  books, "Lérins Newman · No. 31"). The books in no collection are Originals. */
@@ -327,6 +336,7 @@ export function jsonLd(route: Route, cat: Catalogue): object {
   };
   if (route.kind !== "title") return { "@context": "https://schema.org", ...org };
   const t = route.title;
+  const vols = setOf(t, cat);
   const edition = (bookFormat: string, url: string) =>
     ({ "@type": "Book", bookFormat: `https://schema.org/${bookFormat}`, url, publisher: { "@id": org["@id"] } });
   return {
@@ -337,6 +347,20 @@ export function jsonLd(route: Route, cat: Catalogue): object {
       ...(t.author ? { author: { "@type": "Person", name: t.author } } : {}), publisher: { "@id": org["@id"] },
       image: abs(`/covers/${t.cover}.jpg`), inLanguage: "en",
       ...(t.description.length ? { description: plainText(t.description.join(" ")) } : {}),
+      ...(vols.length > 1 ? {
+        position: t.set!.no,
+        isPartOf: {
+          "@type": "BookSeries",
+          name: t.set!.name,
+          numberOfItems: vols.length,
+          hasPart: vols.map(v => ({
+            "@type": "Book",
+            position: v.set!.no,
+            name: v.title,
+            url: abs(`/titles/${v.slug}/`),
+          })),
+        },
+      } : {}),
       ...(saleLink(t) ? {
         workExample: [...(t.amazon ? [edition("Paperback", t.amazon)] : []),
           ...(t.hardcover ? [edition("Hardcover", t.hardcover)] : []),
@@ -731,8 +755,45 @@ const backTo = (t: Title, shelf: Collection, cat: Catalogue) => {
   return p ? `${path}#${partId(shelf, p.slug)}` : path;
 };
 
+/** The complete-set picker shown on every volume of a multi-volume work, linking each sibling's
+ *  listing and cover. */
+function volumeSet(t: Title, vols: Title[]): TemplateResult | typeof nothing {
+  if (vols.length < 2) return nothing;
+  const many = vols.length > 4;
+  const outCount = vols.filter(v => !!saleLink(v)).length;
+  return html`<section class="book-set" aria-labelledby="complete-set">
+    <div class="book-set-head">
+      <h2 class="book-set-title" id="complete-set">Complete ${vols.length}-Volume Set · ${t.set!.name}</h2>
+      <p class="book-set-status">${outCount === vols.length
+        ? html`<span class="book-set-avail">All ${vols.length} volumes available</span>`
+        : outCount > 0 ? html`${t.set!.volume} of ${vols.length} · <span class="book-set-avail">${outCount} available now</span>`
+        : `${t.set!.volume} of ${vols.length}`}</p>
+    </div>
+    <ol class=${many ? "book-set-list book-set-many" : "book-set-list"}>
+      ${vols.map(v => {
+        const here = v.slug === t.slug;
+        const onSale = !!saleLink(v);
+        const volWord = many ? v.set!.volume.replace(/^Volume\s+/i, "Vol. ") : v.set!.volume;
+        const label = v.set!.note || v.subtitle || v.title;
+        return html`<li>
+          <a class="book-set-item" href="/titles/${v.slug}/" aria-current=${here ? "page" : nothing}>
+            ${cover(v, many ? "64px" : "56px", false, false)}
+            <span class="book-set-meta">
+              <span class="book-set-vol">${volWord}${here
+                ? html` <span class="book-set-tag">· This volume</span>`
+                : onSale ? html` <span class="book-set-live">· Available</span>` : nothing}</span>
+              <span class="book-set-name">${label}</span>
+            </span>
+          </a>
+        </li>`;
+      })}
+    </ol>
+  </section>`;
+}
+
 function titlePage(t: Title, cat: Catalogue): TemplateResult {
   const c = collectionOf(t, cat);
+  const vols = setOf(t, cat);
   // Two ways back, stacked: to the whole catalogue, and to the shelf this book stands on.
   const shelf = c ?? cat.press.originals;
   const ids = contentsIds(t);
@@ -748,7 +809,9 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
           t.coverCredit.licence}</a>, adapted.</p>` : nothing}${partWords(partOf(t, cat))}</div>
       <div class="book-text">
         ${c ? html`<p class="book-series"><a href=${pathOf({ kind: "collection", collection: c })}>${seriesLine(t, cat)}</a>${
-          partName(t, cat) ? html`<span> · ${partName(t, cat)}</span>` : nothing}</p>` : nothing}
+          partName(t, cat) ? html`<span> · ${partName(t, cat)}</span>` : nothing}${
+          vols.length > 1 ? html`<span> · <a class="book-series-set" href="#complete-set">${t.set!.volume} of ${vols.length}</a></span>` : nothing}</p>`
+          : vols.length > 1 ? html`<p class="book-series"><a class="book-series-set" href="#complete-set">${t.set!.name} · ${t.set!.volume} of ${vols.length}</a></p>` : nothing}
         <h1 tabindex="-1">${t.title}</h1>
         ${t.subtitle ? html`<p class="book-sub">${t.subtitle}</p>` : nothing}
         ${t.author ? html`<p class="book-by">${t.author}</p>` : nothing}
@@ -758,6 +821,7 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
           ${buy(t)}
         </p>
         ${share(t, cat)}
+        ${volumeSet(t, vols)}
         ${t.description.length ? html`<div class="book-desc">${t.points?.length ? html`<ul class="book-points">${
           t.points.map(p => html`<li>${prose(p)}</li>`)}</ul>` : nothing}${t.description.map(p => html`<p>${prose(p)}</p>`)}</div>`
           : c ? html`<div class="book-desc">

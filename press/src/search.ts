@@ -120,6 +120,7 @@ function index(cat: Catalogue, kit: Kit): Doc[] {
     if (t.author) fields.push(field("author", t.author));
     if (kicker) fields.push(field("series", `${kicker} ${c!.short}`));
     if (part) fields.push(field("part", part.name));
+    if (t.set) fields.push(field("series", `${t.set.name} ${t.set.volume} ${t.set.note ?? ""}`));
     for (const g of t.contents ?? []) {
       if (g.part) fields.push(field("contents", g.part));
       for (const it of g.items) fields.push(field("contents", it));
