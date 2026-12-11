@@ -1,5 +1,5 @@
 {
- "revised": "2026-12-09",
+ "revised": "2026-12-10",
  "weeks": [
   {
    "week": "2026-11-09",
@@ -101,12 +101,10 @@
    "week": "2026-12-14",
    "hardcover": [
     {
-     "slug": "newman-tracts-times",
-     "volume": "Volume 1"
+     "slug": "newman-tracts-times"
     },
     {
-     "slug": "newman-tracts-times",
-     "volume": "Volume 2"
+     "slug": "newman-tracts-times-2"
     }
    ],
    "paper": [
@@ -2000,12 +1998,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "newman-tracts-times",
-     "volume": "Volume 1"
+     "slug": "newman-tracts-times"
     },
     {
-     "slug": "newman-tracts-times",
-     "volume": "Volume 2"
+     "slug": "newman-tracts-times-2"
     }
    ]
   },
