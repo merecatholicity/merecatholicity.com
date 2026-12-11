@@ -112,9 +112,6 @@
   --faint: #a0a8b1;
   --soon: #c8685c;
   --soon-on: #26100d;
-  --stripe-1: #5d6d7e;
-  --stripe-2: #ddd3c1;
-  --stripe-3: #b65a4c;
   --dot: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
 }
 /* The classics theme: the colours of Francis Cugat's Celestial Eyes (1925), the painting on the
@@ -131,9 +128,6 @@
   --faint: #9eacbd;
   --soon: #d4604f;
   --soon-on: #2a0f0c;
-  --stripe-1: #2f5d8a;
-  --stripe-2: #e6dcc8;
-  --stripe-3: #d4604f;
   --dot: circle(50% at 50% 50%);
 }
 /* The sky behind the page: the painting's gold horizon low in the window and its teal high,
@@ -318,7 +312,9 @@ p { overflow-wrap: break-word; }
     left bottom / 100% 1px no-repeat;
   transition: background-size 1.8s ease;
 }
-:root[data-theme] .masthead { background-size: 100% 3px; }
+/* The three-colour stripe is Lérins America's alone (and the Schoolhouse's, which wears it):
+   every other theme keeps the plain rule (owner, 2026-12-10). */
+:root[data-theme="america"] .masthead { background-size: 100% 3px; }
 .brand { display: flex; align-items: center; gap: 14px; color: var(--ink); text-decoration: none; min-width: 0; }
 .brand:hover { color: var(--ink); }
 .mark { width: auto; height: 52px; flex: none; }
