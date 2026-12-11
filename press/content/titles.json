@@ -100,26 +100,53 @@
   },
   {
     "slug": "newman-tracts-times",
-    "title": "Tracts for the Times",
+    "title": "Tracts for the Times, Volume 1",
     "author": "John Henry Newman",
     "format": "Paperback",
     "listed": "2026-11-12",
     "cover": "newman-tracts-times",
     "collection": {
       "slug": "lerins-newman",
-      "no": 4,
+      "no": 4.1,
       "part": "anglican"
     },
     "lead": [
-      "The tracts Newman wrote for the series that gave the Tractarians their name, from his opening appeal to the clergy in 1833 to the later studies of the Breviary, the English divines and Purgatory."
+      "Newman's own Tracts for the Times from 1833 to 1836, from his first appeal to the clergy to the first Catena Patrum and the study of the Roman Breviary."
     ],
     "description": [
-      "The <i>Tracts for the Times</i> began in September 1833 with John Henry Newman's <i>Thoughts on the Ministerial Commission, Respectfully Addressed to the Clergy</i>, and ran until 1841. In them Newman argued that the English clergy held their commission from the apostles by succession through the bishops, not from the State or the people, and that the Church of England was a branch of the Catholic Church bound to primitive doctrine and practice. The two <i>Catena Patrum</i> gather testimony from the English divines of the seventeenth century to show that these views were no novelty.",
-      "This edition gathers Newman's own tracts, from short early papers such as <i>The Episcopal Church Apostolical</i> and <i>Primitive Episcopacy</i> to the longer study of the Roman Breviary, with its translated services, and <i>On Purgatory</i>, and closes with a course of daily prayers. It follows the tracts as J. G. F. and J. Rivington printed them in London, with their original advertisements. Tract 90 and the letters that followed it are in No. 18 of the collection.",
-      "This set of two volumes is No. 4 of Lérins Newman, in its part The Anglican years, 1826–1845."
+      "The <i>Tracts for the Times</i> began in September 1833 with John Henry Newman's <i>Thoughts on the Ministerial Commission, Respectfully Addressed to the Clergy</i>, and ran until 1841. In them Newman argued that the English clergy held their commission from the apostles by succession through the bishops, not from the State or the people, and that the Church of England was a branch of the Catholic Church bound to primitive doctrine and practice.",
+      "This volume gathers Newman's own tracts from 1833 to 1836, from short early papers such as <i>The Episcopal Church Apostolical</i> and <i>Primitive Episcopacy</i> to the first <i>Catena Patrum</i>, his testimony of the English divines on the apostolical succession, and the long study of the Roman Breviary, with its translated services. It follows the tracts as J. G. F. and J. Rivington printed them in London, with their original advertisements. The later tracts are in Volume 2, and Tract 90 and the letters that followed it are in No. 18 of the collection.",
+      "This book is Volume 1 of Tracts for the Times, No. 4.1 of Lérins Newman, in its part The Anglican years, 1826–1845."
     ],
     "points": [
-      "A new introduction on the Tracts for the Times and their series",
+      "A new introduction on the Tracts for the Times and their beginnings",
+      "Notes on the divines, Fathers, liturgies and disputes the tracts draw on",
+      "A glossary of names and terms",
+      "An index of the Scripture cited"
+    ]
+  },
+  {
+    "slug": "newman-tracts-times-2",
+    "title": "Tracts for the Times, Volume 2",
+    "author": "John Henry Newman",
+    "format": "Paperback",
+    "listed": "2026-12-10",
+    "cover": "newman-tracts-times-2",
+    "collection": {
+      "slug": "lerins-newman",
+      "no": 4.2,
+      "part": "anglican"
+    },
+    "lead": [
+      "Newman's later Tracts for the Times: the second Catena Patrum, On Purgatory, and a course of daily prayers in translation."
+    ],
+    "description": [
+      "John Henry Newman wrote for the <i>Tracts for the Times</i> from their first number in 1833 until the series closed in 1841. This second volume holds his later tracts, the learned ones. The second <i>Catena Patrum</i> gathers the testimony of the English divines of the seventeenth century to the doctrine of baptismal regeneration, to show that it was no novelty in the English Church. <i>On Purgatory</i> sets the teaching of the Fathers beside the Roman doctrine, the third of his tracts against Romanism.",
+      "The volume closes with a course of daily prayers in translation: prayers for morning and evening, a course for each day of the week, deprecations, forms of intercession and meditations. It follows the tracts as J. G. F. and J. Rivington printed them in London, with their original advertisements. The earlier tracts are in Volume 1, and Tract 90 and the letters that followed it are in No. 18 of the collection.",
+      "This book is Volume 2 of Tracts for the Times, No. 4.2 of Lérins Newman, in its part The Anglican years, 1826–1845."
+    ],
+    "points": [
+      "A new introduction on the later Tracts for the Times",
       "Notes on the divines, Fathers, liturgies and disputes the tracts draw on",
       "A glossary of names and terms",
       "An index of the Scripture cited"
