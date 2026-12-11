@@ -529,7 +529,7 @@ export function ogArmComposer(
 }
 
 /* ---- Sender-side E2E DM unfurl (ephemeral, never written to D1; downscales
-   same-origin proxied thumbnail onto a tiny inline JPEG data: URI so DM
+   same-origin proxied thumbnail onto a bounded inline WebP/JPEG data: URI so DM
    recipients never make a network request on message open). ---- */
 const dmPreviewCache = new Map<string, DmOgEnvelope | null>();
 const dmInflight = new Map<string, Promise<DmOgEnvelope | null>>();
@@ -545,20 +545,35 @@ function downscaleInlineThumb(srcUrl: string): Promise<string> {
         const nw = img.naturalWidth || 0;
         const nh = img.naturalHeight || 0;
         if (nw < Og.minImgDim || nh < Og.minImgDim) { resolve(''); return; }
-        const maxW = 240;
-        const maxH = 126;
-        const scale = Math.min(1, maxW / nw, maxH / nh);
-        const w = Math.max(1, Math.round(nw * scale));
-        const h = Math.max(1, Math.round(nh * scale));
-        const canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
-        const ctx2d = canvas.getContext('2d');
-        if (!ctx2d) { resolve(''); return; }
-        ctx2d.drawImage(img, 0, 0, w, h);
-        let dataUrl = canvas.toDataURL('image/jpeg', 0.55);
-        if (dataUrl.length > 8500) dataUrl = canvas.toDataURL('image/jpeg', 0.36);
-        resolve(dataUrl.length <= 8500 && Og.isSafeInlineThumb(dataUrl) ? dataUrl : '');
+        /* Sharp enough for the bubble's full width on a 2x phone (2026-12-11: the old
+           240x126 at JPEG 0.55 was stretched 2-6x and read as a blur). WebP where the
+           browser encodes it (Safari's canvas answers PNG, so JPEG there), stepping
+           quality, then size, down until it fits under Og.dmThumbMaxChars. */
+        const budget = Og.dmThumbMaxChars;
+        const encode = (canvas: HTMLCanvasElement, q: number): string => {
+          const webp = canvas.toDataURL('image/webp', q);
+          return webp.startsWith('data:image/webp') ? webp : canvas.toDataURL('image/jpeg', q);
+        };
+        let dataUrl = '';
+        for (const maxW of [800, 640, 480]) {
+          const scale = Math.min(1, maxW / nw, Math.round(maxW * 0.525) / nh);
+          const w = Math.max(1, Math.round(nw * scale));
+          const h = Math.max(1, Math.round(nh * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx2d = canvas.getContext('2d');
+          if (!ctx2d) { resolve(''); return; }
+          ctx2d.imageSmoothingEnabled = true;
+          ctx2d.imageSmoothingQuality = 'high';
+          ctx2d.drawImage(img, 0, 0, w, h);
+          for (const q of [0.8, 0.68, 0.55]) {
+            dataUrl = encode(canvas, q);
+            if (dataUrl.length <= budget) break;
+          }
+          if (dataUrl.length <= budget) break;
+        }
+        resolve(dataUrl.length <= budget && Og.isSafeInlineThumb(dataUrl) ? dataUrl : '');
       } catch {
         resolve('');
       }
