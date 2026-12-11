@@ -34,6 +34,7 @@ import {
   myReactionsFor,
   isReactTarget,
   publishLive,
+  sendToHub,
   purgeWallMedia,
   shadowExcl,
   isShadowBanned,
@@ -53,11 +54,34 @@ import {
   listOf,
 } from '../lib.ts';
 import type { Env } from '../env.ts';
-import type { Body } from '../lib.ts';
+import type { Body, HubEvent } from '../lib.ts';
 import type { AuthoredRow } from '../db.ts';
 
 /* A feed post or comment row as the wall reads select it (WALL_*_COLS). */
 type WallRow = AuthoredRow & { id: number };
+
+async function liveWallPostEvent(env: Env, id: number): Promise<HubEvent | null> {
+  if (await socialOff(env)) return null;
+  const row = await env.DB.prepare('SELECT ' + WALL_POST_COLS + " FROM wall_posts p LEFT JOIN profiles pr ON pr.hash = p.author_hash WHERE p.id = ?1 AND p.status = 'live' AND " + shadowExcl('p')).bind(id).first<WallRow>();
+  if (!row) return null;
+  const [post] = await wallEnrich(env, [row], null);
+  return { v: 1, t: 'wall-post', scopes: ['feed:global'], id, post };
+}
+
+async function liveWallCommentEvent(env: Env, id: number): Promise<HubEvent | null> {
+  if (await socialOff(env)) return null;
+  const row = await env.DB.prepare('SELECT ' + WALL_COMMENT_COLS + " FROM wall_comments c LEFT JOIN profiles pr ON pr.hash = c.author_hash WHERE c.id = ?1 AND c.status = 'live' AND " + shadowExcl('c')).bind(id).first<WallRow & { post_id: number }>();
+  if (!row) return null;
+  const [comment] = await wallEnrich(env, [row], null);
+  return { v: 1, t: 'wall-comment', scopes: ['feed:global'], post: row.post_id, id, comment };
+}
+
+function emitLiveWallDelete(env: Env, ctx: ExecutionContext | undefined, kind: 'post' | 'comment', id: number, postId: number): void {
+  if (!ctx || !env.HUB) return;
+  ctx.waitUntil(socialOff(env)
+    .then((off) => { if (!off) return sendToHub(env, { v: 1, t: 'wall-delete', scopes: ['feed:global'], kind, id, post: postId }); })
+    .catch((e: unknown) => console.log(JSON.stringify({ event: 'publish_failed', error: String(e) }))));
+}
 
 async function handleWallFeed(request: Request, env: Env) {
   let data: Body;
@@ -324,7 +348,11 @@ async function handleWallPost(request: Request, env: Env, ctx: ExecutionContext)
      broadcast, no @mention notifications, no Discord (the feed reads hide it). */
   if (status === 'live' && !(await isShadowBanned(env, me))) {
     if (ctx) ctx.waitUntil(deliverWallNotifications(env, { authorHash: me, postId: ins.id, mentions: data.mentions }));
-    publishLive(env, ctx, { v: 1, t: 'wall-post', scopes: ['feed:global'], id: ins.id });
+    if (ctx && env.HUB) {
+      ctx.waitUntil(liveWallPostEvent(env, ins.id)
+        .then((ev) => { if (ev) return sendToHub(env, ev); })
+        .catch((e: unknown) => console.log(JSON.stringify({ event: 'publish_failed', error: String(e) }))));
+    }
     if (ctx) ctx.waitUntil(notifyDiscordFeed(env, {
       postId: ins.id, authorHash: me, body, hasMedia: !!media, createdAt: now,
     }).catch((e) => console.log(JSON.stringify({ event: 'discord_feed_failed', error: String(e) }))));
@@ -381,7 +409,11 @@ async function handleWallComment(request: Request, env: Env, ctx: ExecutionConte
   if (status === 'live' && !(await isShadowBanned(env, me))) {
     await env.DB.prepare('UPDATE wall_posts SET comments = comments + 1 WHERE id = ?1').bind(postId).run();
     if (ctx) ctx.waitUntil(deliverWallNotifications(env, { authorHash: me, postId: postId, mentions: data.mentions, postAuthorHash: post.author_hash }));
-    publishLive(env, ctx, { v: 1, t: 'wall-comment', scopes: ['feed:global'], post: postId });
+    if (ctx && env.HUB) {
+      ctx.waitUntil(liveWallCommentEvent(env, ins.id)
+        .then((ev) => { if (ev) return sendToHub(env, ev); })
+        .catch((e: unknown) => console.log(JSON.stringify({ event: 'publish_failed', error: String(e) }))));
+    }
     /* opt-in: mirror feed-post comments to the Discord feed webhook too */
     if (ctx) ctx.waitUntil(notifyDiscordFeedComment(env, { postId, authorHash: me, body, createdAt: now })
       .catch((e) => console.log(JSON.stringify({ event: 'discord_feed_comment_failed', error: String(e) }))));
@@ -407,9 +439,7 @@ async function handleWallEdit(request: Request, env: Env, ctx?: ExecutionContext
   if (CONTROL_RE.test(body)) return json({ ok: false, error: 'Bad request.' }, 400);
   const table = isComment ? 'wall_comments' : 'wall_posts';
   /* Yours, or any when you are an admin (2026-09-12), as on the board. */
-  const row = await env.DB.prepare(
-    'SELECT id, author_hash, og_url FROM ' + table + " WHERE id = ?1 AND status != 'deleted'"
-  ).bind(id).first<{ id: number; author_hash: string | null; og_url: string | null }>();
+  const row = await env.DB.prepare('SELECT id, author_hash, og_url, status FROM ' + table + " WHERE id = ?1 AND status != 'deleted'").bind(id).first<{ id: number; author_hash: string | null; og_url: string | null; status: string }>();
   const asAdmin = !!row && row.author_hash !== me;
   if (!row || (asAdmin && !(await isAdminHash(env, me)))) return json({ ok: false, error: 'Not yours, or already gone.' }, 403);
   if (asAdmin) console.log(JSON.stringify({ event: 'admin_post_edit', id, page: table, author: row.author_hash, by: me }));
@@ -422,8 +452,21 @@ async function handleWallEdit(request: Request, env: Env, ctx?: ExecutionContext
   await env.DB.prepare(
     'UPDATE ' + table + ' SET body = ?1, status = ?2, edited_at = ?3, og_url = ?4 WHERE id = ?5'
   ).bind(body, status, editedAt, ogUrl, id).run();
-  if (status === 'live' && !(await isShadowBanned(env, me))) {
-    if (ctx) ctx.waitUntil(warmOgForBody(env, body, undefined, ctx, trusted || asAdmin || (await isAdminHash(env, me)), ogUrl));
+  const cRow = isComment ? await env.DB.prepare('SELECT post_id FROM wall_comments WHERE id = ?1').bind(id).first<{ post_id: number }>() : null;
+  const postId = isComment ? Number((cRow && cRow.post_id) || 0) : id;
+  const authorMuted = await isShadowBanned(env, row.author_hash);
+  if (isComment && row.status === 'live' && status !== 'live' && !authorMuted) {
+    await env.DB.prepare('UPDATE wall_posts SET comments = MAX(0, comments - 1) WHERE id = ?1').bind(postId).run();
+  }
+  if (!authorMuted) {
+    if (status === 'live') {
+      if (ctx) {
+        publishLive(env, ctx, { v: 1, t: 'wall-edit', scopes: ['feed:global'], kind: isComment ? 'comment' : 'post', id, post: postId, body, og_url: ogUrl, edited_at: editedAt });
+        ctx.waitUntil(warmOgForBody(env, body, undefined, ctx, trusted || asAdmin || (await isAdminHash(env, me)), ogUrl));
+      }
+    } else if (row.status === 'live' && ctx) {
+      publishLive(env, ctx, { v: 1, t: 'wall-delete', scopes: ['feed:global'], kind: isComment ? 'comment' : 'post', id, post: postId });
+    }
   }
   return json({ ok: true, status, edited_at: editedAt, og_url: ogUrl }, 200);
 }
@@ -510,7 +553,7 @@ async function handleRecent(request: Request, env: Env, url: URL) {
 /* Delete a post (and its comments + all their media) or a single comment. Author
    or admin only (Domain.Wall.canDelete). Hard delete — public content, no soft
    state to keep. */
-async function handleWallDelete(request: Request, env: Env) {
+async function handleWallDelete(request: Request, env: Env, ctx?: ExecutionContext) {
   let data: Body;
   try { data = await request.json<Body>(); } catch { return json({ ok: false, error: 'Bad request.' }, 400); }
   const key = String(data.key || '');
@@ -534,10 +577,11 @@ async function handleWallDelete(request: Request, env: Env) {
        not steal a live comment from the post's count. */
     if (row.status === 'live' && !(await isShadowBanned(env, row.author_hash))) {
       await env.DB.prepare('UPDATE wall_posts SET comments = MAX(0, comments - 1) WHERE id = ?1').bind(row.post_id).run();
+      emitLiveWallDelete(env, ctx, 'comment', id, row.post_id);
     }
     return json({ ok: true }, 200);
   }
-  const row = await env.DB.prepare('SELECT author_hash, media_key FROM wall_posts WHERE id = ?1').bind(id).first<{ author_hash: string | null; media_key: string | null }>();
+  const row = await env.DB.prepare('SELECT author_hash, media_key, status FROM wall_posts WHERE id = ?1').bind(id).first<{ author_hash: string | null; media_key: string | null; status: string }>();
   if (!row) return json({ ok: true }, 200);
   if (!Wall.canDelete(row.author_hash)(me)(admin)) return json({ ok: false, error: 'No.' }, 403);
   const keys: string[] = [];
@@ -549,6 +593,9 @@ async function handleWallDelete(request: Request, env: Env) {
   await env.DB.prepare('DELETE FROM wall_comments WHERE post_id = ?1').bind(id).run();
   await env.DB.prepare("DELETE FROM reactions WHERE target = 'wall' AND target_id = ?1").bind(id).run();
   await env.DB.prepare('DELETE FROM wall_posts WHERE id = ?1').bind(id).run();
+  if (row.status === 'live' && !(await isShadowBanned(env, row.author_hash))) {
+    emitLiveWallDelete(env, ctx, 'post', id, id);
+  }
   return json({ ok: true }, 200);
 }
 
@@ -566,5 +613,7 @@ export {
   handleWallFeed,
   handleWallPost,
   handleWallPostGet,
+  liveWallCommentEvent,
+  liveWallPostEvent,
   reactTarget,
 };

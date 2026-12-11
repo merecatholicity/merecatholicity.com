@@ -2456,6 +2456,7 @@ body[data-art]:not(.mc-no-art) main.prose:not(.mc-doc-skel):not(:has(section.boa
 .wall-live-new { animation: wallLiveIn 2s ease; }
 @keyframes wallLiveIn { 0% { background: color-mix(in srgb, var(--maroon) 14%, transparent); } 100% { background: transparent; } }
 .wall-loopmark { text-align: center; color: var(--faint); font-size: 0.82rem; letter-spacing: 0.03em; margin: 1.4rem 0; opacity: 0.7; }
+.wall-new-pill{position:fixed;top:calc(var(--mc-appbar-h,var(--mc-deskbar-h,3.25rem)) + .6rem);left:50%;transform:translateX(-50%);z-index:30;border-radius:999px;box-shadow:var(--shadow-2)}
 
 /* The media THEATER (lightbox). Desktop: media left, engagement rail right; mobile:
    media on top, rail below. Click the scrim / ✕ / Esc closes. */

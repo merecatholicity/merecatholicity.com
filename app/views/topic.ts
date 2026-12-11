@@ -100,16 +100,37 @@ class McTopic extends LitElement {
   }
   /* A pushed reply for this topic: append it if it belongs on the shown page and
      is not already here (dedups the poster's own optimistic append + multi-tab). */
-  _applyLive(m: any) {
+  _applyLive(m: {
+    t?: string;
+    topic_id?: number;
+    id?: number;
+    to?: string;
+    act?: string;
+    comment?: { id?: number; author_hash?: string };
+    body?: string;
+    og_url?: string | null;
+    edited_at?: number;
+    author_hash?: string;
+  }) {
     if (!m || !this.d) return;
     if (String(m.topic_id) !== String(this.topicId) &&
-        !(m.t === 'moderation' && String(m.id) === String(this.topicId))) return;
+        !((m.t === 'moderation' || m.t === 'moved') && String(m.id) === String(this.topicId))) return;
     const kit = this.kit;
     const d = this.d;
+    if (m.t === 'moved') {
+      const toCat = typeof m.to === 'string' ? m.to : '';
+      if (!toCat) {
+        if (!kit.isAdmin()) { this.err = 'No such topic.'; this.d = null; return; }
+        this.d = { ...d, cat: 'adminsonly' };
+        return;
+      }
+      this.d = { ...d, cat: toCat };
+      return;
+    }
     if (m.t === 'new-reply') {
       if (d.topic.locked) return;
       const c = m.comment;
-      if (!c || this.querySelector('#comment-' + c.id)) return;   // dedup own/multi-tab
+      if (!c || (c.author_hash && c.author_hash !== kit.state.myHash && kit.isMuted(c.author_hash)) || this.querySelector('#comment-' + c.id)) return;   // dedup own/multi-tab & skip muted
       d.total += 1;
       const replyPage = Core.replyPage(d.total, d.per);
       if (replyPage === d.page) {
@@ -124,6 +145,12 @@ class McTopic extends LitElement {
           setTimeout(() => { node.classList.remove('mc-live-new'); }, 2200);
           import('./board_door.ts').then((m) => m.syncTopic(list, d.cat, d.topic?.title || '', d.page || 1), () => {});
         }
+        if (kit.state.key) {
+          fetch(kit.API + '/board/read', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ key: kit.state.key, topic: d.topic.id }),
+          }).catch(() => {});
+        }
       } else if (replyPage > d.page) {
         /* it opened (or filled) a later page — nudge with a pill to jump there */
         this.newAway = (this.newAway || 0) + 1;
@@ -136,7 +163,14 @@ class McTopic extends LitElement {
     } else if (m.t === 'moderation') {
       if (m.act === 'delete') {
         if (String(m.id) === String(this.topicId)) { this.err = 'No such topic.'; this.d = null; }
-        else { const node = this.querySelector('#comment-' + m.id); if (node) node.remove(); }
+        else {
+          const node = this.querySelector('#comment-' + m.id);
+          if (node) node.remove();
+          d.replies = (d.replies || []).filter((r: { id?: number }) => String(r.id) !== String(m.id));
+          d.total = Math.max(0, (Number(d.total) || 1) - 1);
+          this._painted = JSON.stringify([d.page, d.topic, d.replies]);
+          this.requestUpdate();
+        }
       } else if (m.act === 'lock' || m.act === 'unlock') {
         this.d = { ...d, topic: { ...d.topic, locked: m.act === 'lock' ? 1 : 0 } };
       } else if (m.act === 'readonly' || m.act === 'unreadonly') {
@@ -147,15 +181,29 @@ class McTopic extends LitElement {
       /* an author edited a post: re-render its body in place if it is on the
          page in front of the reader (else the fresh text loads when they reach
          its page). window.mcRich is the one living body renderer. */
-      const bodyEl = this.querySelector('#comment-' + m.id + ' .comment-body');
-      if (bodyEl && window.mcRich) {
-        bodyEl.textContent = '';
-        window.mcRich.fillBody(bodyEl, m.body);
-        bodyEl.classList.add('mc-live-new');
-        setTimeout(() => { bodyEl.classList.remove('mc-live-new'); }, 2200);
-        const art = this.querySelector('#comment-' + m.id) as HTMLElement | null;
-        if (art && this.kit && this.kit.attachOg && m.author_hash !== this.kit.MERECAT_BOT_HASH) {
-          this.kit.attachOg(art, m, art.querySelector(':scope > .comment-sig, :scope > .wall-media, :scope > .wall-media-gone, :scope > .comment-note, :scope > .mc-acts'));
+      if (String(m.id) === String(d.topic.id)) {
+        d.topic = { ...d.topic, body: m.body, og_url: m.og_url, edited_at: m.edited_at };
+      } else {
+        d.replies = (d.replies || []).map((r: { id?: number }) => String(r.id) === String(m.id)
+          ? { ...r, body: m.body, og_url: m.og_url, edited_at: m.edited_at }
+          : r);
+      }
+      this._painted = JSON.stringify([d.page, d.topic, d.replies]);
+      const art = this.querySelector('#comment-' + m.id) as HTMLElement | null;
+      if (art && !art.querySelector('.comment-editor')) {
+        const bodyEl = art.querySelector('.comment-body');
+        if (bodyEl && window.mcRich) {
+          bodyEl.textContent = '';
+          window.mcRich.fillBody(bodyEl, m.body);
+          bodyEl.classList.add('mc-live-new');
+          setTimeout(() => { bodyEl.classList.remove('mc-live-new'); }, 2200);
+          if (this.kit && this.kit.attachOg && m.author_hash !== this.kit.MERECAT_BOT_HASH) {
+            this.kit.attachOg(art, m, art.querySelector(':scope > .comment-sig, :scope > .wall-media, :scope > .wall-media-gone, :scope > .comment-note, :scope > .mc-acts'));
+          }
+        }
+        const head = art.querySelector('.comment-head');
+        if (head && !head.querySelector('.comment-edited')) {
+          head.insertBefore(kit.el('span', 'comment-edited', 'edited'), head.querySelector('.comment-edit'));
         }
       }
     }
@@ -165,25 +213,73 @@ class McTopic extends LitElement {
   _catchUp() {
     const kit = this.kit;
     const d = this.d;
-    if (!kit || !d || d.topic.locked) return;
+    if (!kit || !d) return;
     if (window.mcStore) window.mcStore.invalidate(kit.API + '/board/topic?id=' + this.topicId);
+    type TopicPost = Record<string, unknown> & { id?: number; body?: unknown; author_hash?: string; edited_at?: unknown };
+    type TopicPayload = { ok?: boolean; error?: string; page?: number; total?: number; cat?: string; topic?: TopicPost; replies?: TopicPost[] };
     fetchRetry(kit.API + '/board/topic?id=' + this.topicId + '&p=' + d.page + freshParam('&'),
-      freshOpts(), [1000]).then((r: Response) => r.json()).then((fresh: any) => {
-      if (!fresh || !fresh.ok || fresh.page !== d.page) return;
+      freshOpts(), [1000]).then((r: Response) => r.json()).then((fresh: TopicPayload) => {
+      if (fresh && !fresh.ok && kit.state.key && kit.isAdmin()) {
+        return fetchRetry(kit.API + '/board/admin', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ key: kit.state.key, id: this.topicId, p: d.page }),
+        }, [1000]).then((r: Response) => r.json());
+      }
+      return fresh;
+    }).then((fresh: TopicPayload) => {
+      if (!fresh || !fresh.ok) {
+        if (fresh && fresh.error === 'No such topic.') { this.err = 'No such topic.'; this.d = null; }
+        return;
+      }
+      if (fresh.page !== d.page) return;
       const list = this.querySelector('.comments-list');
       if (!list) return;
+      const oldTopic: TopicPost | undefined = d.topic;
+      const oldReplies: TopicPost[] = d.replies || [];
+      const freshReplies: TopicPost[] = fresh.replies || [];
+      const freshIds = new Set(freshReplies.map((c) => String(c.id)));
+      list.querySelectorAll(':scope > [id^="comment-"]').forEach((node) => {
+        const cid = node.id.slice('comment-'.length);
+        if (d.page === 1 && cid === String(d.topic.id)) return;
+        if (!freshIds.has(cid)) node.remove();
+      });
+      const prevById: Record<string, TopicPost> = {};
+      if (oldTopic && oldTopic.id != null) prevById[String(oldTopic.id)] = oldTopic;
+      oldReplies.forEach((r) => { if (r && r.id != null) prevById[String(r.id)] = r; });
+      const syncPost = (post: TopicPost) => {
+        const pid = String(post.id);
+        const prev = prevById[pid];
+        const art = this.querySelector('#comment-' + pid) as HTMLElement | null;
+        if (!art || art.querySelector('.comment-editor')) return;
+        if (prev && post.edited_at !== prev.edited_at) {
+          const bodyEl = art.querySelector('.comment-body');
+          if (bodyEl && window.mcRich) {
+            bodyEl.textContent = '';
+            window.mcRich.fillBody(bodyEl, post.body);
+            if (kit.attachOg && post.author_hash !== kit.MERECAT_BOT_HASH) {
+              kit.attachOg(art, post, art.querySelector(':scope > .comment-sig, :scope > .wall-media, :scope > .wall-media-gone, :scope > .comment-note, :scope > .mc-acts'));
+            }
+          }
+          const head = art.querySelector('.comment-head');
+          if (head && post.edited_at && !head.querySelector('.comment-edited')) {
+            head.insertBefore(kit.el('span', 'comment-edited', 'edited'), head.querySelector('.comment-edit'));
+          }
+        }
+      };
+      if (d.page === 1 && fresh.topic) syncPost(fresh.topic);
       let added = false;
-      (fresh.replies || []).forEach((c: any) => {
+      freshReplies.forEach((c) => {
         if (!this.querySelector('#comment-' + c.id)) {
           list.appendChild(kit.commentNode(c, false, { topicId: this.topicId }));
           added = true;
+        } else {
+          syncPost(c);
         }
       });
-      d.total = fresh.total;
-      d.replies = fresh.replies;
-      this._painted = JSON.stringify([d.page, d.topic, d.replies]);
-      if (added) import('./board_door.ts').then((m) => m.syncTopic(list, d.cat, d.topic?.title || '', d.page || 1), () => {});
-      this.requestUpdate();   // pages may have grown while we were away
+      this.d = { ...d, topic: fresh.topic, cat: fresh.cat, total: fresh.total, replies: fresh.replies };
+      this._painted = JSON.stringify([d.page, fresh.topic, fresh.replies]);
+      if (added) import('./board_door.ts').then((m) => m.syncTopic(list, String(fresh.cat || d.cat), String((fresh.topic && fresh.topic.title) || ''), d.page || 1), () => {});
+      this.requestUpdate();   // pages/topic state may have changed while we were away
     }).catch(() => {});
   }
   updated() {

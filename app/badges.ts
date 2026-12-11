@@ -99,6 +99,8 @@ export function installBadges() {
       if (m.thread_id && openThreadId() === Number(m.thread_id)) return;   // the conversation on screen takes it
       if (m.from && openThreadWith() === m.from) return;   // a pair's room not yet made, by its other
       bell(); refresh('dm');
+    } else if (m.t === 'dm-sync' && (m.kind === 'read' || m.kind === 'clear')) {
+      refresh('dm');
     } else if (m.t === 'notification') {
       if (notifListOpen()) return;   // the list reloads itself and marks read
       bell(); refresh('notif');

@@ -192,7 +192,7 @@
  {
   "m": "POST",
   "p": "/api/comments/dm/delete",
-  "fn": "(request, env, ctx, url) => handleDmDelete(request, env)"
+  "fn": "(request, env, ctx, url) => handleDmDelete(request, env, ctx)"
  },
  {
   "m": "POST",
@@ -407,7 +407,7 @@
  {
   "m": "POST",
   "p": "/api/comments/wall/delete",
-  "fn": "(request, env, ctx, url) => handleWallDelete(request, env)"
+  "fn": "(request, env, ctx, url) => handleWallDelete(request, env, ctx)"
  },
  {
   "m": "POST",

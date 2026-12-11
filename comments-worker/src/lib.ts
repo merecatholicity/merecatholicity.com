@@ -2649,7 +2649,7 @@ export const WALL_MEDIA_RE = /^wall\/[iva]\/[0-9a-f]{64}$/;
    the post it hangs under, a feed post does not — the one shape difference
    stampReactions keys the target on. */
 export const WALL_POST_COLS = 'p.id, p.author_hash, pr.nick, pr.avatar, pr.faith, p.body, p.created_at, p.edited_at, p.media_key, p.media_size, p.media_expired, p.comments, p.og_url';
-export const WALL_COMMENT_COLS = 'c.id, c.post_id, c.author_hash, pr.nick, pr.avatar, pr.faith, c.body, c.created_at, c.media_key, c.media_size, c.media_expired, c.og_url';
+export const WALL_COMMENT_COLS = 'c.id, c.post_id, c.author_hash, pr.nick, pr.avatar, pr.faith, c.body, c.created_at, c.edited_at, c.media_key, c.media_size, c.media_expired, c.og_url';
 
 /* Add the author display fields (assigned pseudonym + rank) the client renders,
    mirroring the forum's withNames — nick/avatar/faith are already joined in —

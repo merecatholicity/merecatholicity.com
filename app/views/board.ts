@@ -37,7 +37,9 @@ class McBoardIndex extends LitElement {
   declare byCat: any;
   declare adminOn: boolean;
   declare _onLive?: (ev: Event) => void;
+  declare _onResync?: () => void;
   declare _refetchT?: ReturnType<typeof setTimeout>;
+  declare _unreadT?: ReturnType<typeof setTimeout>;
   static properties = {
     stats: { attribute: false }, unreadTotal: { attribute: false },
     byCat: { attribute: false }, adminOn: { attribute: false },
@@ -77,45 +79,23 @@ class McBoardIndex extends LitElement {
     }
     /* Live: the per-category latest-poster / counts update as posts happen. */
     if (window.mcLive) window.mcLive.board.sub(['board:index']);
-    this._onLive = (ev: Event) => this._applyLive((ev as CustomEvent).detail);
+    this._onLive = (ev: Event) => {
+      const m = (ev as CustomEvent).detail as Record<string, unknown> | null;
+      void import('./board_door.ts').then((k) => { if (this.isConnected) k.boardIndexLive(this, m, fetchRetry); });
+    };
+    this._onResync = () => {
+      void import('./board_door.ts').then((k) => { if (this.isConnected) k.boardIndexResync(this, fetchRetry); });
+    };
     document.addEventListener('mc-live', this._onLive);
+    document.addEventListener('mc-live-resync', this._onResync);
   }
   disconnectedCallback() {
     super.disconnectedCallback();
     if (this._onLive) document.removeEventListener('mc-live', this._onLive);
+    if (this._onResync) document.removeEventListener('mc-live-resync', this._onResync);
     if (this._refetchT) clearTimeout(this._refetchT);
+    if (this._unreadT) clearTimeout(this._unreadT);
     if (window.mcLive) window.mcLive.board.leave();
-  }
-  _applyLive(m: any) {
-    if (!m || !this.stats) return;   // loading: the initial fetch is already fresh
-    /* delete/move change counts and the latest-poster in ways not worth patching
-       by hand; they are rare (admin actions), so refetch the whole (tiny) index. */
-    if (m.t === 'moderation' || m.t === 'moved') { this._refetchStats(); return; }
-    if (!m.cat) return;
-    const s = this.stats;
-    if (m.t === 'new-topic') {
-      const cur = s[m.cat] || { topics: 0, posts: 0 };
-      this.stats = { ...s, [m.cat]: { ...cur, topics: (cur.topics || 0) + 1, posts: (cur.posts || 0) + 1,
-        last: m.topic.last,
-        latest: { topic_id: m.topic.id, id: m.topic.id, title: m.topic.title,
-          author_hash: m.topic.author_hash, nick: m.topic.nick, created_at: m.topic.created_at } } };
-    } else if (m.t === 'topic-stats') {
-      const cur = s[m.cat];
-      if (!cur) return;
-      this.stats = { ...s, [m.cat]: { ...cur, posts: (cur.posts || 0) + 1, last: m.last,
-        latest: { topic_id: m.topic_id, id: m.last_id,
-          title: m.title || (cur.latest && cur.latest.title) || 'a thread',
-          author_hash: m.author_hash, nick: m.nick, created_at: m.last } } };
-    }
-  }
-  _refetchStats() {
-    if (this._refetchT) clearTimeout(this._refetchT);
-    const kit = this.kit;
-    this._refetchT = setTimeout(() => {
-      if (window.mcStore) window.mcStore.invalidate(kit.API + '/board');
-      fetchRetry(kit.API + '/board?cb=' + Date.now(), {}, [1000])
-        .then((r: Response) => r.json()).then((d: any) => { if (d && d.ok) this.stats = d.cats; }).catch(() => {});
-    }, 1500);
   }
   firstUpdated() {
     const kit = this.kit;
@@ -137,12 +117,7 @@ class McBoardIndex extends LitElement {
   }
   markAllRead(e: Event) {
     e.preventDefault();
-    const kit = this.kit;
-    fetch(kit.API + '/board/read-all', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ key: kit.state.key }),
-    }).then(() => { kit.notifCacheSet(0); stampFresh(); location.reload(); })
-      .catch(() => {});
+    void import('./board_door.ts').then((k) => k.boardIndexMarkAllRead(this, stampFresh));
   }
   /* The whole category tile is a click target into the category — but a nested
      link (the latest-post link, a "see X" link in the description) still wins,
@@ -230,6 +205,7 @@ class McBoardCat extends LitElement {
   declare unread: any;
   declare err: string;
   declare _onLive?: (ev: Event) => void;
+  declare _onResync?: () => void;
   declare _refetchT?: ReturnType<typeof setTimeout>;
   static properties = {
     payload: { attribute: false }, unread: { attribute: false }, err: { attribute: false },
@@ -286,55 +262,24 @@ class McBoardCat extends LitElement {
     /* Live: new topics appear and rows re-sort as posts happen (page 1 only —
        new activity always lands on the first page). The back room isn't broadcast. */
     if (window.mcLive && this.catKey !== 'adminsonly') window.mcLive.board.sub(['cat:' + this.catKey]);
-    this._onLive = (ev: Event) => this._applyLive((ev as CustomEvent).detail);
+    this._onLive = (ev: Event) => {
+      const m = (ev as CustomEvent).detail as Record<string, unknown> | null;
+      void import('./board_door.ts').then((k) => { if (this.isConnected) k.boardCatLive(this, m, sortTopics, fetchRetry); });
+    };
+    this._onResync = () => {
+      if (this.catKey !== 'adminsonly') {
+        void import('./board_door.ts').then((k) => { if (this.isConnected) k.boardCatResync(this, fetchRetry); });
+      }
+    };
     document.addEventListener('mc-live', this._onLive);
+    document.addEventListener('mc-live-resync', this._onResync);
   }
   disconnectedCallback() {
     super.disconnectedCallback();
     if (this._onLive) document.removeEventListener('mc-live', this._onLive);
+    if (this._onResync) document.removeEventListener('mc-live-resync', this._onResync);
     if (this._refetchT) clearTimeout(this._refetchT);
     if (window.mcLive) window.mcLive.board.leave();
-  }
-  _refetchCat() {
-    if (this._refetchT) clearTimeout(this._refetchT);
-    const kit = this.kit;
-    this._refetchT = setTimeout(() => {
-      if (window.mcStore) window.mcStore.invalidate(kit.API + '/board/cat?cat=' + this.catKey);
-      fetchRetry(kit.API + '/board/cat?cat=' + this.catKey + '&p=1&cb=' + Date.now(), {}, [1000])
-        .then((r: Response) => r.json()).then((d: any) => { if (d && d.ok) this.payload = d; }).catch(() => {});
-    }, 1500);
-  }
-  _applyLive(m: any) {
-    if (!m || !this.payload) return;
-    if (m.cat !== this.catKey && m.from !== this.catKey) return;   // for-this-category only
-    const p = this.payload;
-    if (m.t === 'new-topic' && m.cat === this.catKey) {
-      if (this.pageNum !== 1) return;                       // new topics land on page 1
-      if (p.topics.some((t: any) => t.id === m.topic.id)) return;   // dedup (own post / multi-tab)
-      this.payload = { ...p, topics: sortTopics([m.topic, ...p.topics]), total: (p.total || 0) + 1 };
-    } else if (m.t === 'topic-stats' && m.cat === this.catKey) {
-      if (p.topics.some((t: any) => t.id === m.topic_id)) {
-        const topics = p.topics.map((x: any) => x.id === m.topic_id
-          ? { ...x, replies: m.replies, last: m.last, last_id: m.last_id, author_hash: m.author_hash, nick: m.nick }
-          : x);
-        this.payload = { ...p, topics: sortTopics(topics) };
-      } else if (this.pageNum === 1) {
-        /* a topic not on this page got a reply and should bump to the top of
-           page 1 — a stats event lacks its full row (author, created_at, flags),
-           so refetch page 1 lightly (debounced), exactly as the index does */
-        this._refetchCat();
-      }
-    } else if ((m.t === 'moderation' && m.act === 'delete') || m.t === 'moved') {
-      /* a whole topic removed from, or moved out of, this category */
-      if (!p.topics.some((t: any) => t.id === m.id)) return;
-      this.payload = { ...p, topics: p.topics.filter((t: any) => t.id !== m.id), total: Math.max(0, (p.total || 1) - 1) };
-    } else if (m.t === 'moderation' && (m.act === 'lock' || m.act === 'unlock' || m.act === 'sticky' || m.act === 'unsticky' || m.act === 'readonly' || m.act === 'unreadonly')) {
-      if (!p.topics.some((t: any) => t.id === m.topic_id)) return;
-      const topics = p.topics.map((t: any) => t.id === m.topic_id
-        ? { ...t, locked: m.locked != null ? m.locked : t.locked, sticky: m.sticky != null ? m.sticky : t.sticky, readonly: m.readonly != null ? m.readonly : t.readonly }
-        : t);
-      this.payload = { ...p, topics: sortTopics(topics) };
-    }
   }
   firstUpdated() {
     /* the composer below the listing is Wave C's machinery — mounted through

@@ -559,6 +559,7 @@ export function installDmThread(B: Boot) {
            the day changes, so each bubble's meta carries only the time. */
         var lastDay = '', lastSender = '';
         function placeMsg(m: any) {
+          if (m && m.id && list.querySelector('[data-dmid="' + String(m.id).replace(/"/g, '') + '"]')) return null;
           var empty = list.querySelector(':scope > .comments-status');
           if (empty) empty.remove();   // the first word retires "No messages yet"
           var day = new Date((Number(m.created_at) || 0) * 1000).toDateString();
@@ -697,6 +698,7 @@ export function installDmThread(B: Boot) {
           if (on) typists[k] = setTimeout(function () { delete typists[k]; state.dmView.setTyping(k, false); }, 6000);
           else delete typists[k];
         }
+        var sendingInFlight = 0;
         state.dmView = { other: other, threadId: threadId, kind: kind, adopt: adopt,
           setTtl: function (t: any) { curTtl = Number(t) || curTtl; isNew = false; paintNote(); if (infoExpiry && infoExpiry.mcSetTtl) infoExpiry.mcSetTtl(t); },
           setPresence: function (on: any) {
@@ -785,6 +787,28 @@ export function installDmThread(B: Boot) {
             } else {
               liveDmBadge();   // in the thread but paged back in history — still a bell
             }
+          },
+          appendSelf: function (msg: Record<string, unknown>) {
+            if (!msg || !msg.id) return;
+            var apply = function () {
+              var mid = String(msg.id);
+              if (!list.isConnected || ctx.byId[mid] || list.querySelector('[data-dmid="' + mid.replace(/"/g, '') + '"]')) return;
+              msg.mine = 1;
+              if (msg.keys && typeof msg.keys === 'object' && state.myHash) {
+                var keys = msg.keys as Record<string, string>;
+                if (keys[state.myHash]) msg.sealed = keys[state.myHash];
+              }
+              var pg = Math.max(1, Math.ceil((d.total + 1) / d.per));
+              d.total += 1;
+              if (d.page !== pg) return;
+              var near = nearEnd();
+              placeMsg(msg);
+              if (near) scrollToEnd();
+              paintSeen();
+              updateJump();
+            };
+            if (sendingInFlight > 0) setTimeout(apply, 180);
+            else apply();
           },
           /* The other party edited a message they sent me: re-render its body
              (decrypting, the reply envelope parsed away) and mark it edited.
@@ -1343,6 +1367,7 @@ export function installDmThread(B: Boot) {
           }
           if (!pendingFile && !body.trim()) { ta.focus(); return; }
           send.disabled = true;
+          sendingInFlight += 1;
           trace('submit: DM send');
           spinStatus(status, 'Verifying...');
           var sending = pendingFile;   // captured: the echo path needs the local file
@@ -1408,7 +1433,8 @@ export function installDmThread(B: Boot) {
                inline when that page is on screen; else jump to it. */
             var msgPage = Math.ceil((d.total + 1) / d.per);
             if (msgPage === d.page) {
-              d.total += 1;
+              var echoId = String(d2.id).replace(/"/g, '');
+              if (!list.querySelector('[data-dmid="' + echoId + '"]')) d.total += 1;
               if (sending && d2._media_key) {
                 /* The media echo arrives with its envelope in hand (no decrypt). */
                 var mecho = { id: d2.id, sender_hash: state.myHash, media_key: d2._media_key, created_at: d2.created_at, saved: 0, enc: 1,
@@ -1428,6 +1454,7 @@ export function installDmThread(B: Boot) {
           }).catch(function (err) {
             status.textContent = err.message || 'Network error. Try again in a moment.';
           }).finally(function () {
+            sendingInFlight = Math.max(0, sendingInFlight - 1);
             send.disabled = (kind === 0 && !otherPub);
             refresh();
           });
@@ -1473,6 +1500,108 @@ export function installDmThread(B: Boot) {
             }, { once: true, signal: bootSig });
           }
         }
+        document.addEventListener('mc-live-resync', function () {
+          if (!list.isConnected || !state.key) return;
+          resub();
+          fetch(API + '/dm/thread', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(Object.assign({ key: state.key, p: d.page }, ctx.target())),
+          })
+            .then(function (r) { return r.json(); })
+            .then(function (fresh: {
+              ok?: boolean;
+              thread_id?: number;
+              total?: number;
+              notif_unread?: number;
+              thread?: {
+                name?: string | null;
+                members?: Array<{
+                  hash: string;
+                  read_at?: number | null;
+                  left_at?: number | null;
+                  pubkey?: string | null;
+                  pq_pubkey?: string | null;
+                  nick?: string | null;
+                  avatar?: string | null;
+                  assigned?: string | null;
+                  receipts?: number | string;
+                }>;
+              };
+              messages?: Array<Record<string, unknown>>;
+            }) {
+              if (!list.isConnected || !fresh || !fresh.ok) return;
+              if (fresh.thread_id && !threadId) adopt(fresh.thread_id);
+              if (typeof fresh.total === 'number') d.total = fresh.total;
+              if (fresh.thread && Array.isArray(fresh.thread.members)) {
+                fresh.thread.members.forEach(function (fm) {
+                  if (!fm || !fm.hash) return;
+                  var cur = byHash[fm.hash];
+                  if (cur) {
+                    if (fm.read_at != null) cur.read_at = Math.max(Number(cur.read_at || 0), Number(fm.read_at) || 0);
+                    cur.left_at = fm.left_at ?? null;
+                    if (fm.pubkey) cur.pubkey = fm.pubkey;
+                    if (fm.pq_pubkey) cur.pq_pubkey = fm.pq_pubkey;
+                    if (fm.nick !== undefined) cur.nick = fm.nick;
+                    if (fm.avatar !== undefined) cur.avatar = fm.avatar;
+                    dmNotePqPub(cur.hash, cur.pq_pubkey);
+                  } else {
+                    var row = {
+                      hash: fm.hash, nick: fm.nick || null, avatar: fm.avatar || null,
+                      assigned: fm.assigned || displayName(fm.hash), pubkey: fm.pubkey || null,
+                      pq_pubkey: fm.pq_pubkey || null, left_at: fm.left_at ?? null,
+                      read_at: fm.read_at ?? null, receipts: fm.receipts == null ? 1 : fm.receipts,
+                    };
+                    members.push(row);
+                    byHash[fm.hash] = row;
+                    dmNotePqPub(row.hash, row.pq_pubkey);
+                  }
+                  if (fm.read_at) state.dmView.markRead(fm.hash, fm.read_at);
+                });
+                if (fresh.thread.name !== (thr && thr.name)) state.dmView.setName(fresh.thread.name);
+              }
+              (fresh.messages || []).forEach(function (fm) {
+                if (!fm || !fm.id) return;
+                var mid = String(fm.id);
+                var bubble = list.querySelector('[data-dmid="' + mid.replace(/"/g, '') + '"]') as (HTMLElement & { mcReactPaint?: (emoji: unknown, by: unknown) => void }) | null;
+                if (!ctx.byId[mid] && !bubble) {
+                  var wasNear = nearEnd();
+                  placeMsg(fm);
+                  if (wasNear) scrollToEnd();
+                } else {
+                  var prev = ctx.byId[mid];
+                  if (prev && fm.opened_at && !prev.opened_at) prev.opened_at = fm.opened_at;
+                  if (fm.redacted && prev && !prev.redacted) {
+                    state.dmView.redactMsg(fm.id);
+                    prev.redacted = 1;
+                  } else if (fm.edited_at && (!prev || fm.edited_at !== prev.edited_at)) {
+                    state.dmView.editMsg(fm);
+                  }
+                  if (prev && Number(fm.saved || 0) !== Number(prev.saved || 0)) {
+                    prev.saved = fm.saved;
+                    state.dmView.saveMsg({ id: fm.id, saved: fm.saved, by: fm.saved_by });
+                  }
+                  if (prev && JSON.stringify(fm.reactions || []) !== JSON.stringify(prev.reactions || [])) {
+                    prev.reactions = Array.isArray(fm.reactions) ? fm.reactions : [];
+                    if (bubble && bubble.mcReactPaint) bubble.mcReactPaint('', '__sync__');
+                  }
+                }
+              });
+              receipts.forEach(function (rc) {
+                if (seenByAll(rc.m)) {
+                  rc.span.textContent = '✓✓';
+                  rc.span.title = tickTitle(true);
+                  rc.span.setAttribute('aria-label', rc.span.title);
+                  rc.span.className = 'dm-receipt dm-receipt-seen' + (kind === 1 ? ' dm-receipt-tap' : '');
+                }
+              });
+              paintSub();
+              paintSeen();
+              updateJump();
+              if (typeof fresh.notif_unread === 'number') notifCacheSet(fresh.notif_unread);
+            })
+            .catch(function () {});
+        }, { signal: bootSig });
       })
       .catch(function (err: any) {
         section.textContent = '';        // drop the placeholder back link + skeleton
