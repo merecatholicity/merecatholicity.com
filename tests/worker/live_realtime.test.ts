@@ -544,3 +544,65 @@ test('group DM: 2nd reader dm-read receipts via /dm/seen and /dm/thread + dm-syn
 
   db.close();
 });
+
+test('DM thread cursor pagination: default returns latest 20, before= scrolls up read-only, after= catches up to live end', async () => {
+  const db = freshDb();
+  const hub = hubSpy();
+  const env = makeEnv({ db, hub, vars: { ADMIN_HASHES: 'none', PUBLIC_ID_PEPPER: PEPPER } });
+  resetCaches();
+  const api = client(worker, env);
+  const ann = await identity('dm-cursor-ann-11111111111111111111');
+  const bob = await identity('dm-cursor-bob-22222222222222222222');
+  const now = Math.floor(Date.now() / 1000);
+  const pairKey = [ann.hash, bob.hash].sort().join('|');
+
+  db.prepare('INSERT INTO profiles (hash, nick, created_at, verified_at) VALUES (?1, ?2, ?3, ?3)').run(ann.hash, 'Ann', now);
+  db.prepare('INSERT INTO profiles (hash, nick, created_at, verified_at) VALUES (?1, ?2, ?3, ?3)').run(bob.hash, 'Bob', now);
+  db.prepare('INSERT INTO dm_pubkeys (hash, pubkey, created_at, updated_at) VALUES (?1, ?2, ?3, ?3)').run(ann.hash, 'A'.repeat(43), now);
+  db.prepare('INSERT INTO dm_pubkeys (hash, pubkey, created_at, updated_at) VALUES (?1, ?2, ?3, ?3)').run(bob.hash, 'B'.repeat(43), now);
+  db.prepare('INSERT INTO dm_threads (id, kind, pair_key, ttl, created_at, last_at, last_sender) VALUES (10, 0, ?1, 2592000, ?2, ?3, ?4)').run(pairKey, now - 1000, now, ann.hash);
+  db.prepare('INSERT INTO dm_members (thread_id, hash, joined_at) VALUES (10, ?1, ?2)').run(ann.hash, now - 1000);
+  db.prepare('INSERT INTO dm_members (thread_id, hash, joined_at) VALUES (10, ?1, ?2)').run(bob.hash, now - 1000);
+
+  /* Seed 25 messages from Ann to Bob (DM_PER_PAGE = 20). */
+  for (let i = 1; i <= 25; i++) {
+    db.prepare(
+      'INSERT INTO dms (id, thread_id, sender_hash, body, enc, created_at, expires_at) VALUES (?1, 10, ?2, ?3, 3, ?4, ?5)'
+    ).run(i, ann.hash, 'E3.msg-' + i, now - 500 + i, now + 86400);
+  }
+
+  /* 1. Default open returns a FULL latest batch of 20 (IDs 6..25), not an orphan 5-msg page. */
+  const openRes = await api.post('/api/comments/dm/thread', { key: ann.key, thread_id: 10 });
+  assert.equal(openRes.status, 200);
+  assert.equal(openRes.json.total, 25);
+  assert.equal(openRes.json.messages.length, 20);
+  assert.equal(openRes.json.messages[0].id, 6);
+  assert.equal(openRes.json.messages[19].id, 25);
+  assert.ok(openRes.json.page > 1, 'default open signals older history exists via page > 1');
+
+  /* 2. Scrolling up with before=6 fetches IDs 1..5 in ASC order WITHOUT marking Bob read or emitting dm-read. */
+  hub.events.length = 0;
+  const olderRes = await api.post('/api/comments/dm/thread', { key: bob.key, thread_id: 10, before: 6 });
+  assert.equal(olderRes.status, 200);
+  assert.deepEqual(olderRes.json.messages.map((m: { id: number }) => m.id), [1, 2, 3, 4, 5]);
+  assert.equal(olderRes.json.page, 1, 'reached beginning of thread history');
+  assert.equal(hub.events.filter((e) => e.t === 'dm-read').length, 0, 'before= scroll-up never fires dm-read');
+  const bobMemberBefore = db.prepare('SELECT read_at FROM dm_members WHERE thread_id = 10 AND hash = ?1').get(bob.hash) as { read_at: number | null };
+  assert.equal(bobMemberBefore.read_at, null, 'before= scroll-up leaves read_at untouched');
+
+  /* 3. Deep-link find=2 returns page 1 (IDs 1..20), then after=20 fetches IDs 21..25 and marks Bob read. */
+  const findRes = await api.post('/api/comments/dm/thread', { key: ann.key, thread_id: 10, find: 2 });
+  assert.equal(findRes.status, 200);
+  assert.equal(findRes.json.page, 1);
+  assert.equal(findRes.json.messages[0].id, 1);
+  assert.equal(findRes.json.messages[19].id, 20);
+
+  hub.events.length = 0;
+  const afterRes = await api.post('/api/comments/dm/thread', { key: bob.key, thread_id: 10, after: 20 });
+  assert.equal(afterRes.status, 200);
+  assert.deepEqual(afterRes.json.messages.map((m: { id: number }) => m.id), [21, 22, 23, 24, 25]);
+  assert.equal(afterRes.json.page, 2, 'after= reaching live end returns lastPage');
+  assert.equal(hub.events.filter((e) => e.t === 'dm-read').length, 1, 'reaching live end emits dm-read');
+
+  db.close();
+});

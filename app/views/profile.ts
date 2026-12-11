@@ -9,7 +9,7 @@
 import { LitElement, html, nothing } from 'lit';
 import type { DmThreadsPayload, DmThreadsRow } from '../wire.ts';
 import type { FaithProfileView } from '../faith_kit.ts';
-import { pagerTpl, retryTpl, skelTpl, mountView } from './util.ts';
+import { retryTpl, skelTpl, mountView } from './util.ts';
 import { cachedJson, fetchRetry, freshOpts, freshParam, peekJson } from '../transport.ts';
 
 interface ProfileData {
@@ -579,12 +579,15 @@ customElements.define('mc-profile', McProfile);
 type DmRowEl = HTMLElement & { __mcThread?: DmThreadsRow };
 
 class McInbox extends LitElement {
-  static properties = { d: { attribute: false }, err: { attribute: false }, pres: { attribute: false }, typing: { attribute: false } };
+  static properties = { d: { attribute: false }, err: { attribute: false }, pres: { attribute: false }, typing: { attribute: false }, loadingMore: { attribute: false } };
   declare kit: NonNullable<Window['mcKit']>;
   declare d: DmThreadsPayload | null;
   declare err: string;
   declare pres: InboxPresState | null;
   declare typing: Record<string, string>;
+  declare loadingMore: boolean;
+  declare _page: number;
+  declare _io: IntersectionObserver | null;
   declare _typingT: Record<string, ReturnType<typeof setTimeout>>;
   declare _onLive: (ev: Event) => void;
   declare _onResync?: () => void;
@@ -596,6 +599,9 @@ class McInbox extends LitElement {
     this.err = '';
     this.pres = null;
     this.typing = {};
+    this.loadingMore = false;
+    this._page = 1;
+    this._io = null;
     this._typingT = {};
   }
 
@@ -649,6 +655,7 @@ class McInbox extends LitElement {
     super.disconnectedCallback();
     if (this._onLive) document.removeEventListener('mc-live', this._onLive);
     if (this._onResync) document.removeEventListener('mc-live-resync', this._onResync);
+    if (this._io) { this._io.disconnect(); this._io = null; }
     Object.keys(this._typingT).forEach((h) => clearTimeout(this._typingT[h]));
     if (window.mcLive && window.mcLive.board) window.mcLive.board.leave();
   }
@@ -707,16 +714,46 @@ class McInbox extends LitElement {
 
   load() {
     const kit = this.kit;
-    const pageNum = Math.max(1, Math.floor(Number(new URLSearchParams(location.search).get('p')) || 1));
     fetchRetry(kit.API + '/dm/threads', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ key: kit.state.key, p: pageNum }),
+      body: JSON.stringify({ key: kit.state.key, p: 1 }),
     }, [1000, 3000]).then((r: Response) => r.json()).then((d: DmThreadsPayload & { error?: string }) => {
       if (!d.ok) throw new Error(d.error || 'failed');
       kit.dmCacheSet(d.unread_total);
-      this.d = d;
-      this._presence(d.threads.map((t: DmThreadsRow) => t.other_hash).filter((h): h is string => !!h));
-    }).catch(() => { this.err = 'load'; });
+      if (this.d && this._page > 1 && this.d.threads.length > d.threads.length) {
+        const seen = new Set(d.threads.map((t) => this._rowKey(t)));
+        const tail = this.d.threads.filter((t) => !seen.has(this._rowKey(t)));
+        this.d = { ...d, threads: d.threads.concat(tail) };
+      } else {
+        this._page = 1;
+        this.d = d;
+      }
+      this._presence(this.d.threads.map((t: DmThreadsRow) => t.other_hash).filter((h): h is string => !!h));
+    }).catch(() => { if (!this.d) this.err = 'load'; });
+  }
+
+  loadMore() {
+    const kit = this.kit;
+    if (this.loadingMore || !this.d || this.d.threads.length >= this.d.total) return;
+    this.loadingMore = true;
+    const nextPage = this._page + 1;
+    fetchRetry(kit.API + '/dm/threads', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key: kit.state.key, p: nextPage }),
+    }, [1000, 2500]).then((r: Response) => r.json()).then((d: DmThreadsPayload & { error?: string }) => {
+      this.loadingMore = false;
+      if (!d || !d.ok || !this.d) return;
+      kit.dmCacheSet(d.unread_total);
+      const seen = new Set(this.d.threads.map((t) => this._rowKey(t)));
+      const extra = (d.threads || []).filter((t) => !seen.has(this._rowKey(t)));
+      this._page = nextPage;
+      const merged = this.d.threads.concat(extra);
+      this.d = { ...this.d, total: extra.length ? d.total : merged.length, unread_total: d.unread_total, threads: merged };
+      if (extra.length) {
+        const extraHashes = extra.map((t) => t.other_hash).filter((h): h is string => !!h);
+        if (extraHashes.length) this._presence(merged.map((t) => t.other_hash).filter((h): h is string => !!h));
+      }
+    }).catch(() => { this.loadingMore = false; });
   }
 
   _presence(hashes: string[]) {
@@ -777,6 +814,18 @@ class McInbox extends LitElement {
       if (btn) btn.classList.add('mc-btn', 'mc-btn-i');
       more.appendChild(menu);
     });
+    const sent = this.querySelector('.dm-inbox-more');
+    if (sent && this.d.threads.length < this.d.total && typeof IntersectionObserver === 'function') {
+      if (!this._io) {
+        this._io = new IntersectionObserver((entries) => {
+          if (entries.some((e) => e.isIntersecting)) this.loadMore();
+        }, { rootMargin: '240px 0px' });
+      }
+      this._io.disconnect();
+      this._io.observe(sent);
+    } else if (this._io) {
+      this._io.disconnect();
+    }
   }
 
   del(e: Event, t: DmThreadsRow, row: HTMLElement) {
@@ -827,10 +876,9 @@ class McInbox extends LitElement {
     if (this.err === 'load') return html`<div class="mc-dmsearch"></div><p class="comments-status mc-empty">The inbox could not be loaded${retryTpl(this, { kit: this.kit })}</p>`;
     if (!this.d) return html`<div class="mc-dmsearch"></div>${skelTpl()}`;
     const d = this.d;
-    const href = (i: number) => 'messages.html?p=' + i;
+    const hasMore = d.threads.length < d.total;
     return html`
       <div class="mc-dmsearch"></div>
-      ${d.threads.length ? pagerTpl(d.total, d.per, d.page, href) : nothing}
       ${!d.threads.length
         ? html`<div class="mc-empty"><p class="comments-status mc-row-t">No messages yet</p><p class="mc-row-s">Find a member above, or press Message on any post</p></div>`
         : html`<div class="mc-list">
@@ -847,7 +895,7 @@ class McInbox extends LitElement {
               <span class="dm-row-more"></span>
             </div>`)}
           </div>`}
-      ${d.threads.length ? pagerTpl(d.total, d.per, d.page, href) : nothing}`;
+      ${hasMore ? html`<div class="dm-inbox-more">${this.loadingMore ? html`<p class="mc-load-in"><span class="mc-spin" aria-hidden="true"></span><span>Loading more…</span></p>` : nothing}</div>` : nothing}`;
   }
 }
 customElements.define('mc-inbox', McInbox);

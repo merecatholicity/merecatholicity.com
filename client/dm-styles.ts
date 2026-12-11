@@ -213,6 +213,8 @@ export function installDmStyles(B: Boot) {
       '.wall-newpill{display:inline-block;margin:0.4em 0;padding:0.3em 0.85em;border-radius:14px;background:var(--maroon,#8b1a1a);color:#fff;font-size:0.85em;cursor:pointer;text-decoration:none}' +
       '.wall-composer{margin:0.6em 0 1.1em}.wall-del{color:var(--maroon,#8b1a1a);opacity:0.7}' +
       '.wall-sentinel{height:1px}' +
+      '.dm-hist-slot{min-height:1px;display:flex;justify-content:center;align-items:center;padding:4px 0}' +
+      '.dm-hist-slot[hidden]{display:none}' +
       '.dm-redacted{font-style:italic;opacity:0.6}' +
       '.dm-redacted-msg .comment-body{opacity:0.9}' +
       '.dm-edit-box textarea{width:100%;box-sizing:border-box}' +

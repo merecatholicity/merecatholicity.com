@@ -626,3 +626,21 @@ test('4. DMs support multi-device dm-sync, open-thread mc-live-resync, and in-pl
   assert.match(mcInbox, /det\.t === 'dm-name' \|\| \(det\.t === 'dm-sync' && kind === 'name'\)/, 'McInbox updates group names in place');
   assert.match(mcInbox, /det\.t === 'dm-sync' && kind === 'read'/, 'McInbox clears unread badge in place on multi-device read');
 });
+
+test('5. DM threads and Inbox use Messenger-style infinite scroll instead of page numbers', () => {
+  const dmThread = read('client/dm-thread.ts');
+  const profileView = read('app/views/profile.ts');
+  const mcInbox = profileView.slice(profileView.indexOf('class McInbox'), profileView.indexOf('customElements.define(\'mc-inbox\''));
+
+  assert.doesNotMatch(dmThread, /\bpageBar\b/, 'dm-thread retires forum-style pageBar');
+  assert.doesNotMatch(dmThread, /\bdmPageHref\b/, 'dm-thread never reloads to &p= pages');
+  assert.match(dmThread, /before:\s*oldestId/, 'dm-thread scrolls up with cursor before: oldestId');
+  assert.match(dmThread, /after:\s*newestId/, 'dm-thread catches up downward from deep links with after: newestId');
+  assert.match(dmThread, /anchor\.getBoundingClientRect\(\)\.top - anchorTop/, 'dm-thread anchors scroll position on prepend');
+  assert.match(dmThread, /histIo\.disconnect\(\)/, 'dm-thread disconnects IntersectionObserver on bootSig abort');
+
+  assert.doesNotMatch(mcInbox, /\bpagerTpl\b/, 'McInbox retires forum-style page numbers');
+  assert.match(mcInbox, /loadMore\(\)/, 'McInbox loads additional inbox conversations on scroll');
+  assert.match(mcInbox, /dm-inbox-more/, 'McInbox renders infinite-scroll sentinel');
+  assert.match(mcInbox, /this\._io\.disconnect\(\)/, 'McInbox cleans up IntersectionObserver in disconnectedCallback');
+});
