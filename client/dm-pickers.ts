@@ -39,12 +39,12 @@ export function installDmPickers(B: Boot) {
     }
     var rawOg = m && m.og ? m.og : null;
     var plain = dmAttachOgPlain(dmWrapText(String(m.body || ''), null, true), rawOg);
-    if (plain.length > 16500 && rawOg && rawOg.thumb) {
+    if (plain.length > ((window.mcCore && window.mcCore.dmPlainMaxChars) || 16500) && rawOg && rawOg.thumb) {
       var slim = Object.assign({}, rawOg);
       delete slim.thumb;
       plain = dmAttachOgPlain(dmWrapText(String(m.body || ''), null, true), slim);
     }
-    if (plain.length > 16500) plain = dmWrapText(String(m.body || ''), null, true);
+    if (plain.length > ((window.mcCore && window.mcCore.dmPlainMaxChars) || 16500)) plain = dmWrapText(String(m.body || ''), null, true);
     return { plain: plain, media_key: null };
   }
 

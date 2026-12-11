@@ -1507,11 +1507,11 @@ export function installDmThread(B: Boot) {
             spinStatus(status, 'Sending...');
             ogSent = ogAt ? Object.assign({}, ogAt) : null;
             var plain = dmAttachOgPlain(dmWrapText(body, replyAt), ogSent);
-            if (plain.length > 16500 && ogSent && ogSent.thumb) {
+            if (plain.length > ((window.mcCore && window.mcCore.dmPlainMaxChars) || 16500) && ogSent && ogSent.thumb) {
               delete ogSent.thumb;
               plain = dmAttachOgPlain(dmWrapText(body, replyAt), ogSent);
             }
-            if (plain.length > 16500) {
+            if (plain.length > ((window.mcCore && window.mcCore.dmPlainMaxChars) || 16500)) {
               ogSent = null;
               plain = dmWrapText(body, replyAt);
             }

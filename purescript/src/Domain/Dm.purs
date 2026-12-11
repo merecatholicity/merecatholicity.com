@@ -31,6 +31,7 @@ module Domain.Dm
   , typingFanCap
   , inboxAvatars
   , groupNameMax
+  , plainMaxChars
   , normalizeGroupName
   , encPlain
   , encPair
@@ -141,6 +142,14 @@ inboxAvatars = 4
 -- | The longest group name, in code points.
 groupNameMax :: Int
 groupNameMax = 60
+
+-- | The longest sealed DM plaintext (the JSON envelope: text, reply, link preview),
+-- | in UTF-16 units, past which the browser drops the preview's thumbnail and then
+-- | the preview. Sized under the worker's DM_ENC_MAX (96k of base64): 64k chars,
+-- | even with 4000 chars of three-byte text, seals to under ~90k (2026-12-11; 16.5k
+-- | before, under a 24k cap).
+plainMaxChars :: Int
+plainMaxChars = 64000
 
 ctlRe :: Regex
 ctlRe = unsafeRegex "[\\x00-\\x1f\\x7f]" global

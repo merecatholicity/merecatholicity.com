@@ -102,8 +102,9 @@ negTtlSecs = 3600
 pruneAgeSecs :: Int
 pruneAgeSecs = 604800
 
+-- | 48k chars: an 800px-wide WebP card at q0.8 is ~29k; JPEG fallback steps down to fit.
 dmThumbMaxChars :: Int
-dmThumbMaxChars = 12000
+dmThumbMaxChars = 48000
 
 type UrlCheck =
   { ok :: Boolean
