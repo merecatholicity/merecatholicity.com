@@ -191,8 +191,8 @@ html::before { opacity: calc(var(--cb) * var(--sky-op) * var(--kb, 1)); }
 :root[data-b="chesterton"]::before { background-image: url("/art/pt-chesterton-m.webp"); }
 :root[data-b="classics"]::before { background-image: url("/art/cl-eyes-m.webp"); }
 :root[data-b="classics"] { --kb: 0.8; }
-/* America's corner (Our Banner in the Sky) three fifths brighter than the others (owner, 2026-12-10). */
-:root[data-a="america"] { --ka: 1.6; }
+/* America's corner (Our Banner in the Sky) four fifths brighter than the others (owner, 2026-12-10). */
+:root[data-a="america"] { --ka: 1.8; }
 @media (min-width: 900px) {
   :root { --sky-op: 0.22; }
   html::before, html::after { background-size: auto min(86vh, 960px); background-size: auto min(86lvh, 960px); }
@@ -275,8 +275,8 @@ body::before, .art {
   transition: opacity var(--art-fade) ease-in-out;
 }
 :root { --art-op: 0.17; --art-fade: 3s; }
-/* America and the Schoolhouse paint their ring three fifths brighter (owner, 2026-12-10). */
-:root[data-theme="america"] { --art-op: 0.272; }
+/* America and the Schoolhouse paint their ring four fifths brighter (owner, 2026-12-10). */
+:root[data-theme="america"] { --art-op: 0.306; }
 /* The ring (src/art.ts): every fourteen seconds the next painting fades in on one of two
    layers over the other, each placed as the main site places it. Augustine, the first, is
    body::before's, and it fades out at the first turn. */
@@ -285,7 +285,7 @@ body::before, .art {
 body.art-turns::before { opacity: 0; }
 @media (min-width: 900px) {
   :root { --art-op: 0.18; }
-  :root[data-theme="america"] { --art-op: 0.288; }
+  :root[data-theme="america"] { --art-op: 0.324; }
   body::before, .art {
     background-image: url("/art/augustine-d.webp");
     background-position: right center;
