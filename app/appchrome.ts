@@ -101,6 +101,13 @@ function readKey() {
 function isAdmin() {
   try { return localStorage.getItem('mc-admin') === '1'; } catch (e) { return false; }
 }
+function spinInto(node: HTMLElement, text: string): void {
+  node.textContent = '';
+  const sp = document.createElement('span');
+  sp.className = 'mc-load-in';
+  sp.setAttribute('aria-hidden', 'true');
+  node.append(sp, text);
+}
 
 /* The standard VAPID applicationServerKey decoder: base64url string -> Uint8Array
    (pushManager.subscribe needs raw bytes, not the string). */
@@ -710,14 +717,21 @@ class McSettings extends LitElement {
      the server and the client strips it on arrival. */
   updated() {
     const box = this.querySelector('.mc-set-qrbox');
-    if (!box || box.firstChild) return;
+    if (!box || box.querySelector('svg')) return;
     const k = readKey();
     if (!k) return;
+    if (!window.qrcode && !box.querySelector('.mc-load-in')) {
+      const p = document.createElement('p');
+      p.setAttribute('role', 'status');
+      p.style.cssText = 'margin:0.2rem 0;font-size:0.85em;opacity:0.75';
+      spinInto(p, 'Loading QR code…');
+      box.appendChild(p);
+    }
     ensureQr().then(() => {
-      if (box.firstChild) return;
+      if (box.querySelector('svg')) return;
       const svg = qrSvg(location.origin + '/profile.html#key=' + encodeURIComponent(k));
-      if (svg) { svg.style.width = '100%'; svg.style.height = 'auto'; box.appendChild(svg); }
-    }).catch(() => { /* no QR: the copy and download paths still stand */ });
+      if (svg) { box.textContent = ''; svg.style.width = '100%'; svg.style.height = 'auto'; box.appendChild(svg); }
+    }).catch(() => { box.textContent = ''; /* no QR: the copy and download paths still stand */ });
   }
   _presence() { try { return localStorage.getItem('mc-presence') === 'off' ? 'off' : 'auto'; } catch (e) { return 'auto'; } }
   /* UI sounds (bell + call ring/hang-up, played by comments.js): a per-device
@@ -827,9 +841,13 @@ class McSettings extends LitElement {
     const paint = () => {
       const d: any = this.ver || {};
       const stale = !!(d.stale && d.stale.length);
-      state.textContent = d.unknown ? 'Version information is not available on this page.'
-        : d.checking ? 'Checking…'
+      state.textContent = '';
+      if (!d.unknown && d.checking) {
+        spinInto(state, 'Checking…');
+      } else {
+        state.textContent = d.unknown ? 'Version information is not available on this page.'
           : stale ? 'This device is running an older version of the app.' : 'This device is up to date.';
+      }
       state.classList.toggle('stale', stale);
       pre.textContent = d.unknown ? '' : this._aboutText();
       pre.hidden = !!d.unknown;
@@ -952,7 +970,7 @@ class McSettings extends LitElement {
         <span>${label}${count != null ? html`<small>${count === 0 ? 'None' : (count + (count === 1 ? ' member' : ' members'))}</small>` : ''}</span>
         <span class="mc-set-go">${open ? '▾' : '›'}</span></button>
       ${open ? html`<div class="mc-set-key" style="flex-direction:column;gap:0.35rem;align-items:stretch">
-        ${rows == null ? html`<p style="opacity:0.6;margin:0.2rem 0">Loading…</p>`
+        ${rows == null ? html`<p role="status" style="opacity:0.75;margin:0.2rem 0"><span class="mc-load-in" aria-hidden="true"></span>Loading…</p>`
         : (rows.length ? rows.map((r) => html`
           <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem">
             <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.name}</span>
@@ -1022,7 +1040,8 @@ class McSettings extends LitElement {
         installed app. Use <strong>Install the app</strong> above (in <strong>Safari</strong>) to add it to your
         home screen, then open merecatholicity from its icon and come back here to turn them on.</div>`;
     }
-    const note = this.pushBusy ? 'Working…'
+    const note = this.pushBusy
+      ? html`<span class="mc-load-in" aria-hidden="true"></span>Working…`
       : (this.pushMsg || (this.pushOn ? 'On — notified even with the site closed' : 'Off — get notified even with the site closed'));
     return this._switch('Push notifications', note, !!this.pushOn, () => this._togglePush());
   }
@@ -1144,7 +1163,7 @@ class McNotifs extends LitElement {
     const wrap = (inner: unknown) => html`<div class="mc-notifs"><h3 class="mc-set-sec">Notifications</h3>${inner}</div>`;
     if (this.state === 'gate') return wrap(html`<p class="mc-notifs-empty">Notifications need an identity — create one from the board.</p>`);
     if (this.state === 'err') return wrap(html`<p class="mc-notifs-empty">Could not load notifications. Check your connection.</p>`);
-    if (this.state === 'load') return wrap(html`<p class="mc-notifs-empty">Loading…</p>`);
+    if (this.state === 'load') return wrap(html`<p class="mc-notifs-empty" role="status"><span class="mc-load-in" aria-hidden="true"></span>Loading…</p>`);
     if (!this.items!.length) return wrap(html`<p class="mc-notifs-empty" data-ico="🔔">No notifications yet. Post in a thread to follow it; you will hear when someone replies or names you.</p>`);
     /* The sentence and the door are the kernel's (Domain.Notif). */
     return wrap(html`${this.items!.map((it: any) => {
@@ -1574,7 +1593,7 @@ function mcOnboard(onDone?: any, opts?: any) {
       return;
     }
     try { sessionStorage.removeItem('mc-onboard-nick'); } catch (e) {}
-    createBtn.disabled = true; note.textContent = 'Creating…';
+    createBtn.disabled = true; spinInto(note, 'Creating…');
     kit.mintIdentity(chosenFaith, chosenDetail, nickIn.value).then(function (res: { key?: string; nickError?: string } | null) {
       revealKey(res?.key || '', res?.nickError);
     }).catch(function () { note.textContent = 'Could not create. Try again.'; createBtn.disabled = false; });
@@ -1584,7 +1603,8 @@ function mcOnboard(onDone?: any, opts?: any) {
     const key = pasteIn.value.trim();
     if (!key) { pasteIn.focus(); return; }
     if (!kit || !kit.loginWithKey) { location.href = 'profile.html'; return; }
-    pasteBtn.disabled = true; note.textContent = 'Logging in…';
+    pasteBtn.disabled = true;
+    spinInto(note, 'Logging in…');
     kit.loginWithKey(key).then(function (ok: any) {
       /* The weak-key question is asked inside loginWithKey — the one road every
          pasted key takes — so there is nothing to say here but the outcome. A
@@ -1887,20 +1907,19 @@ export function installChrome() {
   function sync() { syncThemeArt(); tabbar.sync(); appbar.sync(); deskbar.sync(); sidebar.sync(); mountHome(); mountLibraryHook(); import('./views/board_door.ts').then((m) => m.syncAds(), () => {}); }
 
   /* Instant navigation feedback: the shell calls this INSIDE the click event,
-     before a single byte has been asked for, so the chrome is already at the
-     destination while the finger is still down. Everything here is derived from
-     the path alone — no network, no layout thrash beyond the two Lit updates.
-     `sync()` later confirms it (and clears `pending`) once the page truly stands,
-     so a failed or superseded navigation self-corrects rather than lying. */
+     before a single byte has been asked for, so the destination tab highlights
+     while the finger is still down. `data-mc-tab` and `data-art` wait for
+     `sync()` at the actual `<main>` swap so the outgoing page never reflows its
+     board measure or flashes `<mc-footer>` before leaving. */
   function pending(path: string) {
     try {
       const key = activeTab(path);
       tabbar.pending = key;
       sidebar.pending = key;
-      /* The background painting cross-fades to the destination's (CSS handles the
-         fade); an unknown path clears it rather than keeping the old page's art. */
-      syncThemeArt(path);
     } catch (e) { /* chrome is a courtesy — never let it break a navigation */ }
+  }
+  function swap(path: string) {
+    try { syncThemeArt(path); } catch (e) { /* chrome is a courtesy */ }
   }
   sync();
   /* boots()/chrome.sync() only fire on soft-nav; on a DIRECT initial load the
@@ -1915,5 +1934,5 @@ export function installChrome() {
       setTimeout(waitKit, 100);
     })();
   }
-  return { sync: sync, pending: pending };
+  return { sync: sync, pending: pending, swap: swap };
 }

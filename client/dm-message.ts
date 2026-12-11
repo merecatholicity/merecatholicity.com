@@ -28,6 +28,7 @@ export function installDmMessage(B: Boot) {
   let mediaDownloadLink: (url: any, filename: any, label: any, cls: any) => any;
   let openActs: (spec: any) => any;
   let reactionNode: (emoji: any) => any;
+  let spinStatus: Boot['spinStatus'];
   let state: Record<string, any>;
   let truncate: (s: any, n: any) => any;
   let DM_CACHE: string;
@@ -775,7 +776,7 @@ export function installDmMessage(B: Boot) {
       var nv = ta.value.replace(/\s+$/, '');
       if (!nv.trim()) { ta.focus(); return; }
       if (nv === (m.body || '')) { done(); return; }
-      save.disabled = true; st.textContent = 'Saving…';
+      save.disabled = true; spinStatus(st, 'Saving…');
       dmSaveEdit(m, node, ctx, nv).then(function (r) {
         if (r.ok) { done(); return; }
         st.textContent = r.error; save.disabled = false;
@@ -878,6 +879,7 @@ export function installDmMessage(B: Boot) {
     mediaDownloadLink = B.mediaDownloadLink;
     openActs = B.openActs;
     reactionNode = B.reactionNode;
+    spinStatus = B.spinStatus;
     state = B.state;
     truncate = B.truncate;
     DM_CACHE = B.DM_CACHE;

@@ -61,6 +61,7 @@ export function installBoard(B: Boot) {
   let setBlock: (hash: any, on: any, done?: any) => any;
   let skelInto: (node: any, kind?: string) => any;
   let skeleton: (kind?: string) => any;
+  let spinStatus: Boot['spinStatus'];
   let stampFresh: () => any;
   let state: any;
   let topicAdminCorner: (topic: any, curCat: any) => any;
@@ -215,8 +216,8 @@ export function installBoard(B: Boot) {
       }
       var ogChoice = ta.mcOgChoice ? ta.mcOgChoice() : null;
       save.disabled = true;
-      note.textContent = 'Saving...';
-      fetchRetry(API + '/edit', jsonPost({ id: c.id, key: state.key, body: newBody, og_url: ogChoice }), [1500], function () { note.textContent = 'Network hiccup, retrying...'; })
+      spinStatus(note, 'Saving...');
+      fetchRetry(API + '/edit', jsonPost({ id: c.id, key: state.key, body: newBody, og_url: ogChoice }), [1500], function () { spinStatus(note, 'Network hiccup, retrying...'); })
         .then(function (r) { return r.json(); })
         .then(function (d) {
           if (!d.ok) throw new Error(d.error || 'Could not save the edit.');
@@ -299,9 +300,9 @@ export function installBoard(B: Boot) {
     buttons.forEach(function (b: any) { b.disabled = true; });
     var ogChoice = textarea.mcOgChoice ? textarea.mcOgChoice() : null;
 trace('submit: page comment');
-    status.textContent = 'Verifying...';
+    spinStatus(status, 'Verifying...');
     getToken().then(function (token) {
-      status.textContent = 'Posting...';
+      spinStatus(status, 'Posting...');
       return fetchRetry(API, jsonPost({
           page: pageKey(),
           body: body,
@@ -313,7 +314,7 @@ trace('submit: page comment');
           faith: getFaith(),
           ipv4: state.altIps.ipv4 || '',
           ipv6: state.altIps.ipv6 || '',
-        }), [1500], function () { status.textContent = 'Network hiccup, retrying...'; })
+        }), [1500], function () { spinStatus(status, 'Network hiccup, retrying...'); })
         .then(function (r) { return r.json(); });
     }).then(function (d) {
       if (blockedOut(d)) return;
@@ -452,9 +453,9 @@ trace('submit: page comment');
     var buttons = section.querySelectorAll('.comment-buttons button');
     buttons.forEach(function (b: any) { b.disabled = true; });
 trace('submit: board post');
-    status.textContent = 'Verifying...';
+    spinStatus(status, 'Verifying...');
     getToken().then(function (token) {
-      status.textContent = 'Posting...';
+      spinStatus(status, 'Posting...');
       payload.token = token;
       payload.key = state.key || '';
       payload.website = (section.querySelector('.hp') as HTMLInputElement).value;
@@ -465,7 +466,7 @@ trace('submit: board post');
       payload.ipv6 = state.altIps.ipv6 || '';
       /* An uploaded-but-unposted board attachment rides this post. */
       if (state.boardMedia && state.boardMedia.key) payload.media_key = state.boardMedia.key;
-      return fetchRetry(API, jsonPost(payload), [1500], function () { status.textContent = 'Network hiccup, retrying...'; })
+      return fetchRetry(API, jsonPost(payload), [1500], function () { spinStatus(status, 'Network hiccup, retrying...'); })
         .then(function (r) { return r.json(); });
     }).then(function (d) {
       if (blockedOut(d)) return;
@@ -524,70 +525,8 @@ trace('submit: board post');
      so the topic is kept read-only to stop members posting into it. Bodies
      render through the one living markdown renderer (fillBody), so scripture
      autolinks and everything else behave exactly as on the board. */
-  function journalDateLine(a: any) {
-    var meta = el('div', 'journal-meta');
-    meta.appendChild(el('time', 'journal-date', fmtDateTime(a.created_at)));
-    if (a.author) meta.appendChild(el('span', 'journal-by', ' · ' + a.author));
-    if (a.edited_at && a.edited_at > a.created_at) meta.appendChild(el('span', 'journal-edited', ' · updated'));
-    return meta;
-  }
-  function journalShare(id: any) {
-    var wrap = el('div', 'journal-share');
-    var perma = el('a', 'journal-permalink', 'Permalink');
-    perma.href = 'journal.html?a=' + id;
-    wrap.appendChild(perma);
-    var copy = el('button', 'journal-copy', 'Copy link');
-    copy.type = 'button';
-    copy.addEventListener('click', function () {
-      var url = location.origin + '/journal.html?a=' + id;
-      var done = function () { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy link'; }, 1500); };
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done, function () {}); return; }
-      } catch (e) { /* fall through */ }
-      var ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch (e) { /* ignore */ }
-      document.body.removeChild(ta);
-    });
-    wrap.appendChild(copy);
-    return wrap;
-  }
-  /* About three or four lines of the journal's measure (Domain.Comments.journalTeaser). */
-  var JOURNAL_TEASER = 420;
-  function journalEntry(a: any, full: any, kit?: JournalKit | null) {
-    var art = el('article', full ? 'journal-entry journal-full' : 'journal-entry');
-    art.appendChild(journalDateLine(a));
-    var titleText = a.title || fmtDateTime(a.created_at);
-    var h = el(full ? 'h1' : 'h2', 'journal-entry-title');
-    if (full) { h.textContent = titleText; }
-    else { var link = el('a', null, titleText); link.href = 'journal.html?a=' + a.id; h.appendChild(link); }
-    art.appendChild(h);
-    var bodyEl = el('div', 'journal-body prose');
-    art.appendChild(bodyEl);
-    /* The overview is teasers, the entry's page the whole (the owner, 2026-11-11):
-       there a reader is offered the rest, and the permalink and Copy link stay on
-       the entry's own page. */
-    if (full) {
-      fillBody(bodyEl, a.body);
-      /* the entry's page shows its attachment, as the topic does; the overview never */
-      if (a.media_key && wallMediaNode) {
-        var media = wallMediaNode(a.media_key, null);
-        if (media) art.appendChild(media);
-      } else if (a.media_expired) {
-        art.appendChild(el('p', 'comment-note wall-media-gone', 'The attachment expired.'));
-      }
-      art.appendChild(journalShare(a.id));
-      return art;
-    }
-    var teaser = kit!.journalTeaser(JOURNAL_TEASER, a.body);
-    fillBody(bodyEl, teaser.text);
-    if (teaser.more) {
-      var more = el('div', 'journal-share');
-      var go = el('a', 'journal-permalink', 'Continue reading ›') as HTMLAnchorElement;
-      go.href = 'journal.html?a=' + a.id;
-      more.appendChild(go);
-      art.appendChild(more);
-    }
-    return art;
+  function journalEntry(a: any, full: any, kit: JournalKit) {
+    return kit.renderJournalEntry(a, !!full, { el, fmtDateTime, fillBody, wallMediaNode });
   }
   function viewJournal() {
     document.title = 'Journal | Mere Catholicity';
@@ -611,7 +550,7 @@ trace('submit: board post');
         head.appendChild(el('p', 'journal-tagline', 'Essays and notes from Mere Catholicity.'));
         wrap.appendChild(head);
         if (!d.articles || !d.articles.length) { wrap.appendChild(el('p', 'comments-status', 'No entries yet.')); return; }
-        d.articles.forEach(function (a: any) { wrap.appendChild(journalEntry(a, false, kit)); });
+        d.articles.forEach(function (a: any) { wrap.appendChild(journalEntry(a, false, kit!)); });
         var bar = pageBar(d.total, d.per, d.page, function (i: any) { return 'journal.html?p=' + i; });
         if (bar) wrap.appendChild(bar);
       })
@@ -623,16 +562,19 @@ trace('submit: board post');
     section.appendChild(wrap);
     wrap.appendChild(skeleton('short'));
     if (!Number.isInteger(id) || id < 1) { wrap.textContent = ''; wrap.appendChild(el('p', 'comments-status', 'That entry could not be found.')); return; }
-    fetchRetry(API + '/journal?id=' + id + freshParam('&'), freshOpts(), [1000, 3000])
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
+    Promise.all([
+      fetchRetry(API + '/journal?id=' + id + freshParam('&'), freshOpts(), [1000, 3000]).then(function (r) { return r.json(); }),
+      import('../app/journal_kit.ts'),
+    ])
+      .then(function (both) {
+        var d = both[0], kit = both[1];
         wrap.textContent = '';
         var back = el('a', 'journal-back', '← ' + ((d && d.journal) || 'The Journal'));
         back.href = 'journal.html';
         wrap.appendChild(back);
         if (!d.ok || !d.article) { wrap.appendChild(el('p', 'comments-status', (d && d.error) || 'That entry could not be found.')); return; }
         document.title = (d.article.title || 'Journal entry') + ' — ' + (d.journal || 'Journal');
-        wrap.appendChild(journalEntry(d.article, true));
+        wrap.appendChild(journalEntry(d.article, true, kit));
         /* The article's own comments section, when the admin has opened the
            journal's (the worker said so in this same read): keyed to the
            article, permalinked to it, mounted under it. The identity is already
@@ -825,6 +767,14 @@ trace('submit: board post');
       if (input.value !== chosenText) chosen = '';
       var q = input.value.trim().replace(/^@/, '').toLowerCase();
       if (q.length < 1) { current = []; sug.hidden = true; return; }
+      if (!B.mentionDir) {
+        sug.textContent = '';
+        var lr = el('div', 'dm-suggest-row');
+        lr.setAttribute('role', 'status');
+        spinStatus(lr, 'Loading members…');
+        sug.appendChild(lr);
+        sug.hidden = false;
+      }
       ensureMentionDir(function () {
         /* Unlike the mention and DM pickers, the author filter offers you
            yourself too — searching your own posts by author is useful. */
@@ -1024,7 +974,7 @@ trace('submit: board post');
         var un = el('button', 'mc-btn mc-btn-g', 'Remove');
         un.type = 'button';
         un.addEventListener('click', function () {
-          bookmarkToggle(it.kind, it.ref, false).then(function () { row.remove(); });
+          busy(un, bookmarkToggle(it.kind, it.ref, false)).then(function () { row.remove(); });
         });
         right.appendChild(un);
         row.appendChild(right);
@@ -1092,6 +1042,7 @@ trace('submit: board post');
     setBlock = B.setBlock;
     skelInto = B.skelInto;
     skeleton = B.skeleton;
+    spinStatus = B.spinStatus;
     stampFresh = B.stampFresh;
     state = B.state;
     topicAdminCorner = B.topicAdminCorner;

@@ -486,7 +486,7 @@ export function button(spec: ButtonSpec): TemplateResult {
     ?disabled=${!!(spec.disabled || spec.busy)}
     aria-busy=${spec.busy ? 'true' : nothing}
     @click=${spec.onPress || nothing}
-  >${spec.verb}</button>`;
+  >${spec.busy ? html`<span class="mc-load-in" aria-hidden="true"></span>` : nothing}${spec.verb}</button>`;
 }
 
 export interface ActSpec<T = unknown> {
@@ -578,7 +578,7 @@ export function card(spec: CardSpec): TemplateResult {
     ${showSavebar
       ? spec.savebar
       : spec.status
-        ? html`<footer class="adm-card-foot"><p class="adm-status" role="status" aria-live="polite">${spec.status}</p></footer>`
+        ? html`<footer class="adm-card-foot"><p class="adm-status" role="status" aria-live="polite">${spec.status.endsWith('…') ? html`<span class="mc-load-in" aria-hidden="true"></span>` : nothing}${spec.status}</p></footer>`
         : nothing}
   </section>`;
 }
@@ -890,7 +890,7 @@ export class SettingsCard implements ReactiveController {
       text = this.status || 'No unsaved changes';
     }
     return html`<footer class="adm-savebar" data-dirty=${dirty ? '1' : '0'}>
-      <p class="adm-status" role="status" aria-live="polite">${text}</p>
+      <p class="adm-status" role="status" aria-live="polite">${this.saving || this.status.endsWith('…') ? html`<span class="mc-load-in" aria-hidden="true"></span>` : nothing}${text}</p>
       <div class="adm-savebar-acts">
         ${dirty ? button({ verb: 'Discard', tone: 'quiet', disabled: this.saving, onPress: () => this.discard() }) : nothing}
         ${button({
@@ -1156,7 +1156,7 @@ export function factRow(spec: FactRowSpec): TemplateResult {
     </span>
     <div class="adm-row-ctl">
       ${spec.pill || nothing}
-      <output class="adm-fact">${spec.value}</output>
+      <output class="adm-fact">${spec.value === 'Loading' ? html`<span class="mc-load-in" aria-hidden="true"></span>Loading` : spec.value}</output>
     </div>
     ${spec.more ? html`<details class="adm-row-more"><summary>More</summary><p>${spec.more}</p></details>` : nothing}
   </div>`;

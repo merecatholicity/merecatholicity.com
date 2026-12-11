@@ -54,7 +54,9 @@ export function installWall(B: Boot) {
   let reactSend: (target: any, id: any, emoji: any) => any;
   let profileHref: (hash: any) => any;
   let section: any;
+  let skelInto: (node: HTMLElement, kind?: string) => void;
   let skeleton: (kind?: string) => any;
+  let spinStatus: Boot['spinStatus'];
   let stampFresh: () => void;
   let state: any;
   let trace: (why: string) => any;
@@ -248,6 +250,8 @@ export function installWall(B: Boot) {
       var svl = el('span', null, 'Save post'); sv.appendChild(svl);
       sv.addEventListener('click', function (e: any) {
         e.stopPropagation();
+        sv.disabled = true;
+        spinStatus(svl, 'Saving…');
         bookmarkToggle(saveRef.kind, saveRef.ref, true).then(function (d: any) {
           svl.textContent = d && d.ok ? 'Saved ✓' : 'Could not save';
           setTimeout(closePop, 900);
@@ -440,7 +444,7 @@ export function installWall(B: Boot) {
         var body = ta.value.replace(/\s+$/, '');
         if (!body.trim()) { ta.focus(); return; }
         var ogChoice = ta.mcOgChoice ? ta.mcOgChoice() : null;
-        save.disabled = true; status.textContent = 'Saving…';
+        save.disabled = true; spinStatus(status, 'Saving…');
         fetch(API + '/wall/edit', jsonPost({ key: state.key, id: item.id, comment: kind === 'comment' ? 1 : 0, body: body, og_url: ogChoice }))
           .then(function (r) { return r.json(); }).then(function (d) {
           save.disabled = false;
@@ -671,12 +675,12 @@ export function installWall(B: Boot) {
       var body = ta.value.replace(/\s+$/, '');
       if (!pendingFile && !body.trim()) { if (ta.mcPreview) ta.mcPreview.off(); ta.focus(); return; }
 trace('submit: feed post');
-      send.disabled = true; status.textContent = 'Verifying…';
+      send.disabled = true; spinStatus(status, 'Verifying…');
       var file = pendingFile;
       var ogChoice = ta.mcOgChoice ? ta.mcOgChoice() : null;
       getToken().then(function (token) {
         function post(mediaKey: any) {
-          status.textContent = 'Posting…';
+          spinStatus(status, 'Posting…');
           var payload: any = { key: state.key, body: body, token: token, mentions: collectMentions(body) };
           if (mediaKey) payload.media_key = mediaKey;
           if (ogChoice !== null) payload.og_url = ogChoice;
@@ -703,7 +707,7 @@ trace('submit: feed post');
             });
         }
         if (file) {
-          status.textContent = 'Uploading…';
+          spinStatus(status, 'Uploading…');
           var fd = new FormData(); fd.append('key', state.key); fd.append('file', file);
           return fetch(API + '/wall/media', { method: 'POST', body: fd })
             .then(function (r) { return r.json(); })
@@ -789,7 +793,7 @@ trace('submit: feed post');
     }
     function load() {
       if (loading || done) return;
-      loading = true; status.textContent = 'Loading…';
+      loading = true; if (!any) skelInto(status, 'short'); else spinStatus(status, 'Loading…');
       fetcher(next).then(function (d: any) {
         loading = false; status.textContent = '';
         if (blockedOut(d)) return;
@@ -907,7 +911,9 @@ trace('submit: feed post');
     reactSend = B.reactSend;
     profileHref = B.profileHref;
     section = B.section;
+    skelInto = B.skelInto;
     skeleton = B.skeleton;
+    spinStatus = B.spinStatus;
     stampFresh = B.stampFresh;
     state = B.state;
     trace = B.trace;

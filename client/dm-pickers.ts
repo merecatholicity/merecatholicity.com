@@ -17,6 +17,7 @@ export function installDmPickers(B: Boot) {
   let getToken: () => Promise<any>;
   let warmToken: () => void;
   let skelInto: (node: any, kind?: string) => any;
+  let spinStatus: Boot['spinStatus'];
   let state: Record<string, any>;
   let dmLabel: (hash: unknown, nick: unknown) => any;
   let dmMembersLabel: (t: unknown) => any;
@@ -42,7 +43,7 @@ export function installDmPickers(B: Boot) {
      without a mark) and post the batch. Resolves to how many were sent. */
   function dmForwardTo(m: any, targets: any[], status: any) {
     var src = dmForwardPlain(m);
-    status.textContent = 'Sealing…';
+    spinStatus(status, 'Sealing…');
     return getToken().then(function (token) {
       return Promise.all(targets.map(function (t: any) {
         return fetch(API + '/dm/roster', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ key: state.key }, t)) })
@@ -60,7 +61,7 @@ export function installDmPickers(B: Boot) {
       })).then(function (items) {
         var live = items.filter(Boolean);
         if (!live.length) throw new Error('Nobody to forward to — a member may not have set up encryption yet.');
-        status.textContent = 'Sending…';
+        spinStatus(status, 'Sending…');
         return fetch(API + '/dm/forward', { method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ key: state.key, token: token, items: live }) }).then(function (r) { return r.json(); });
       });
@@ -207,7 +208,8 @@ export function installDmPickers(B: Boot) {
           .forEach(function (x: any) { rowFor(x.u); });
       };
       if (dir) return run();
-      fetch(API + '/dm/directory', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: state.key }) }).then(function (r) { return r.json(); }).then(function (d) { if (d && d.ok) { dir = d.users || []; run(); } }).catch(function () { status.textContent = 'The member list could not be loaded.'; });
+      spinStatus(status, 'Loading members…');
+      fetch(API + '/dm/directory', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: state.key }) }).then(function (r) { return r.json(); }).then(function (d) { if (d && d.ok) { status.textContent = ''; dir = d.users || []; run(); } }).catch(function () { status.textContent = 'The member list could not be loaded.'; });
     }
     search.addEventListener('input', function () { clearTimeout(dirT); dirT = setTimeout(suggest, 200); });
     if (nameIn) box.appendChild(nameIn);
@@ -219,7 +221,7 @@ export function installDmPickers(B: Boot) {
     var close: any = null;
     okBtn.addEventListener('click', function () {
       if (okBtn.disabled) return;
-      okBtn.disabled = true; status.textContent = 'Working…';
+      okBtn.disabled = true; spinStatus(status, 'Working…');
       Promise.resolve(opts.onDone(Object.keys(chosen), nameIn ? nameIn.value.trim() : '')).then(function () {
         status.textContent = '';
         if (close) close();
@@ -268,6 +270,7 @@ export function installDmPickers(B: Boot) {
     getToken = B.getToken;
     warmToken = B.warmToken;
     skelInto = B.skelInto;
+    spinStatus = B.spinStatus;
     state = B.state;
     dmLabel = B.dmLabel;
     dmMembersLabel = B.dmMembersLabel;

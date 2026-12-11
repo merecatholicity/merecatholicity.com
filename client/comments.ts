@@ -1136,7 +1136,7 @@ type OgKit = typeof import('../app/og_kit.ts');
   function load() {
     var list = section.querySelector('.comments-list') as HTMLElement;
     fetchRetry(API + '?page=' + encodeURIComponent(pageKey()) + freshParam('&'), freshOpts(), [1000, 3000],
-      function () { setStatus('Network hiccup, retrying...'); })
+      function () { spinStatus(section.querySelector('.comments-status') as HTMLElement, 'Network hiccup, retrying...'); })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (!d.ok) throw new Error(d.error || 'failed');
@@ -1294,6 +1294,16 @@ type OgKit = typeof import('../app/og_kit.ts');
     p.appendChild(document.createTextNode(text));
     p.setAttribute('role', 'status');
     return p;
+  }
+
+  function spinStatus(node: HTMLElement | null, text: string): void {
+    if (!node) return;
+    node.textContent = '';
+    if (!text) return;
+    var s = el('span', 'mc-load-in');
+    s.setAttribute('aria-hidden', 'true');
+    node.appendChild(s);
+    node.appendChild(document.createTextNode(text));
   }
 
   /* An action that answers nothing while it is in flight reads as ignored, and
@@ -1484,7 +1494,7 @@ type OgKit = typeof import('../app/og_kit.ts');
          /config decides before anything renders (one cached GET).
          Logged-out merecat gets the SAME clean join prompt + registration modal as
          Profile/Inbox — not the old inline identity drawer embedded in the page. */
-      section.appendChild(skeleton('short'));
+      section.appendChild(skeleton());
       merecatCfg().then(function (on: boolean) {
         section.textContent = '';
         if (!on) return viewNoSuchPage();
@@ -1511,7 +1521,14 @@ type OgKit = typeof import('../app/og_kit.ts');
          one edge-cached GET, usually already in mcStore's per-URL cache. */
       var fpost = params.get('post');
       if (!socialRead()) return viewNoSuchPage();
-      section.appendChild(skeleton('short'));
+      var cachedCfg = peekJson(API + '/config') as { ok?: boolean; social?: { enabled?: boolean } } | null;
+      if (cachedCfg && cachedCfg.ok) {
+        if (cachedCfg.social && cachedCfg.social.enabled === false) return viewNoSuchPage();
+        if (fpost) return viewPost(Number(fpost));
+        if (!isMember()) return viewJoin('see and post to the community feed');
+        return viewFeed();
+      }
+      section.appendChild(skeleton());
       socialCfg().then(function (on: boolean) {
         section.textContent = '';
         if (!on) return viewNoSuchPage();
@@ -1649,7 +1666,7 @@ type OgKit = typeof import('../app/og_kit.ts');
     title.appendChild(rss);
     host.appendChild(title);
     host.appendChild(el('div', 'comments-list'));
-    host.appendChild(el('p', 'comments-status', 'Loading comments...'));
+    host.appendChild(loadingLine('Loading comments…', 'comments-status'));
 
     var form = el('div', 'comment-form');
     form.appendChild(el('div', 'comment-identity'));
@@ -1731,7 +1748,7 @@ type OgKit = typeof import('../app/og_kit.ts');
     }).catch(function () {});
   }
   /* ---- Wave F: the feature modules, installed per boot ---- */
-  Object.assign(B, { API, BOARD, MERECAT_API, MERECAT_BOT_HASH, NACL_SRC, appConfirm, asset, attachOg, authorNode, badgeChanged, bootSig, browserTz, busy, cachedJson, clampBody, clearKey, collectAltIps, displayName, el, enableMemberLive, fetchRetry, fillBody, fmtDateTime, fmtSecs, fmtTimeCompact, freshOpts, freshParam, getToken, go, isSharedV4Client, load, loadOgKit, loadingLine, loginToInteract, makeKey, markThreadRead, mcDmBlobGet, mcDmBlobPut, mcDmBlobs, mountComments, myPostCount, peekJson, resolveMyId, setMyId, pageBar, pageHref, pageKey, rankLine, readEase, readMark, readThrottled, route, section, setKey, sha256hex, skelInto, skeleton, stale, stampFresh, state, trace, warmToken });
+  Object.assign(B, { API, BOARD, MERECAT_API, MERECAT_BOT_HASH, NACL_SRC, appConfirm, asset, attachOg, authorNode, badgeChanged, bootSig, browserTz, busy, cachedJson, clampBody, clearKey, collectAltIps, displayName, el, enableMemberLive, fetchRetry, fillBody, fmtDateTime, fmtSecs, fmtTimeCompact, freshOpts, freshParam, getToken, go, isSharedV4Client, load, loadOgKit, loadingLine, loginToInteract, makeKey, markThreadRead, mcDmBlobGet, mcDmBlobPut, mcDmBlobs, mountComments, myPostCount, peekJson, resolveMyId, setMyId, pageBar, pageHref, pageKey, rankLine, readEase, readMark, readThrottled, route, section, setKey, sha256hex, skelInto, skeleton, spinStatus, stale, stampFresh, state, trace, warmToken });
   /* Fetch a lazy module's chunk (once per document), install it into THIS boot,
      bind and run it, and put its exports on B. A later boot installs it eagerly. */
   B.ensure = function (name: string): Promise<void> {

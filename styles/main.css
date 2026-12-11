@@ -903,7 +903,7 @@ section.comments.board { margin-top: 1rem; }
    paint, so the async fill grows into reserved space instead of moving visible
    content. Scoped to .board so short article comment threads (data-comments) are
    untouched. */
-section.comments.board { min-height: 100vh; }
+section.comments.board, main.mc-doc-skel { min-height: 100vh; }
 .board-intro { color: var(--muted-c); margin: 0.4em 0; }
 /* ONE list design on both breakpoints (mc-list / mc-row): a card of hairline-separated rows. */
 .board-cats, .board-topics, .mc-list { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg); overflow: hidden; margin: 0.8rem 0; padding: 0; }
@@ -1700,10 +1700,6 @@ body.mc-kb-open .mc-sheet {
   /* tap feedback on the tabs */
   .mc-tab:active .mc-tab-ico { transform: scale(0.88); }
 
-  /* a gentle fade-in of freshly soft-navigated content */
-  @keyframes mc-swapin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  main.mc-swapin { animation: mc-swapin 0.2s ease; }
-
   /* merecat messages pop in like a chat */
   @keyframes mc-bubblein { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
   .merecat-msg, .dm-msg { animation: mc-bubblein 0.22s ease; }
@@ -2332,7 +2328,7 @@ body[data-art="freechurches"]::before {
    app's Home/Library mounts are excluded the same way; an article page's own
    comment thread sits INSIDE main.prose, so one selector covers text and
    thread alike. mc-no-art pages are already solid --bg. */
-body[data-art]:not(.mc-no-art) main.prose:not(:has(section.board, mc-home, mc-library)) {
+body[data-art]:not(.mc-no-art) main.prose:not(.mc-doc-skel):not(:has(section.board, mc-home, mc-library)) {
   background: color-mix(in srgb, var(--bg) 94%, transparent);
   border: 1px solid var(--rule);
   border-radius: 10px;
@@ -2341,7 +2337,7 @@ body[data-art]:not(.mc-no-art) main.prose:not(:has(section.board, mc-home, mc-li
 @media (max-width: 600px) {
   /* the art is bottom-anchored on phones; the sheet goes edge-to-edge so it
      reads as the page, not a floating panel */
-  body[data-art]:not(.mc-no-art) main.prose:not(:has(section.board, mc-home, mc-library)) {
+  body[data-art]:not(.mc-no-art) main.prose:not(.mc-doc-skel):not(:has(section.board, mc-home, mc-library)) {
     border-radius: 0; border-left: 0; border-right: 0;
     /* By the body's OWN inline padding. This was a hard -1rem while the phone
        body pads 0.8rem, so every art-backed article stood 0.2rem proud of the
@@ -2554,60 +2550,30 @@ body[data-art]:not(.mc-no-art) main.prose:not(:has(section.board, mc-home, mc-li
    they were the wrong answer here: on a fast hop a grey block reads as content
    that failed to fill in, and the owner reported "not seeing loading spinners"
    on the very screens that had them. A spinner is unmistakably "working", which
-   is what a tap needs to answer with.
-
-   The fade-in is what keeps it honest and is doing real work: starting at
-   opacity 0 over 180ms means a load that finishes in 50ms never paints a
-   visible spinner (no flicker), while a genuine wait shows one clearly — and it
-   costs the content nothing, because nothing is delayed to achieve it. */
-.mc-load {
+   is what a tap needs to answer with — visible on frame 0 with no fade-in blind
+   window, so route and lazy-chunk transitions never reset to blank. */
+.mc-load,
+section.comments.board:empty {
   display: flex; align-items: center; justify-content: center;
   min-height: 8.5rem; margin: 0.6rem 0;
 }
-.mc-load::after {
+.mc-load::after,
+section.comments.board:empty::after {
   content: "";
   width: 26px; height: 26px;
   border: 3px solid color-mix(in srgb, var(--rule) 70%, transparent);
   border-top-color: var(--maroon);
   border-radius: 50%;
-  animation: mc-load-spin .7s linear infinite, mc-load-in .18s ease both;
+  animation: mc-load-spin .7s linear infinite;
 }
 @keyframes mc-load-spin { to { transform: rotate(360deg); } }
-@keyframes mc-load-in { from { opacity: 0; } to { opacity: 1; } }
 /* Reduced motion: the global guard flattens the sweep, so show a steady ring
    rather than an invisible one. */
 @media (prefers-reduced-motion: reduce) {
-  .mc-load::after { border-top-color: var(--maroon); opacity: 1; }
+  .mc-load::after, section.comments.board:empty::after, .mc-load-in {
+    border-top-color: var(--maroon); opacity: 1;
+  }
 }
-
-/* Cold start, and any other moment the board section stands empty. The served
-   platform documents ship `<section class="comments board" data-board></section>`
-   — genuinely empty — and it stays that way until app.js and the ~280 KB client
-   have both parsed and booted. On a slow phone that is the longest blank in the
-   app, and it is the FIRST thing a reader sees, so it is the one that matters
-   most.
-   :empty does the whole job with no JavaScript: it matches the served section,
-   and stops matching the instant the client renders anything into it, so the
-   placeholder clears itself. The 150ms delay is what keeps it honest — a
-   section that is empty only for a frame (route() clears before it redraws)
-   never flashes a placeholder nobody needed. */
-section.comments.board:empty {
-  display: block;
-  min-height: 14rem;
-  position: relative;
-}
-section.comments.board:empty::after {
-  content: "";
-  position: absolute;
-  top: 3.2rem; left: calc(50% - 13px);
-  width: 26px; height: 26px;
-  border: 3px solid color-mix(in srgb, var(--rule) 70%, transparent);
-  border-top-color: var(--maroon);
-  border-radius: 50%;
-  opacity: 0;
-  animation: mc-load-spin .7s linear infinite, mc-skel-in .25s ease .12s forwards;
-}
-@keyframes mc-skel-in { to { opacity: 1; } }
 
 /* Pull-to-refresh needs to own the vertical overscroll, or Chrome on Android
    fires its OWN pull-to-refresh at the same time and the reader gets two
@@ -2619,19 +2585,25 @@ html, body { overscroll-behavior-y: contain; }
 
 /* The inline variant: a small spinner that sits BESIDE words, for the waits
    where the words carry information a bare ring cannot ("Loading the King James
-   text…", "Loading <filename>…"). Same ring, sized to the line. */
+   text…", "Loading <filename>…"). Same ring, sized to the line, visible at once. */
 .mc-load-in {
   display: inline-block; vertical-align: -2px; margin-right: 0.5em;
   width: 0.9em; height: 0.9em;
   border: 2px solid color-mix(in srgb, var(--rule) 70%, transparent);
   border-top-color: var(--maroon);
   border-radius: 50%;
-  animation: mc-load-spin .7s linear infinite, mc-load-in-fade .18s ease both;
+  animation: mc-load-spin .7s linear infinite;
 }
-@keyframes mc-load-in-fade { from { opacity: 0; } to { opacity: 1; } }
 /* A smaller reserve of space for panels and popovers, where a full-page-height
    placeholder would push the panel around. */
 .mc-load-sm { min-height: 4.5rem; }
+.mc-og-loading {
+  display: flex; align-items: center;
+  padding: 0.5rem 0.75rem; margin-top: 0.45rem;
+  font-size: 0.84rem; color: var(--faint);
+  border: 1px solid var(--rule); border-radius: var(--radius);
+  background: var(--cream-2);
+}
 
 /* The "a new version is ready" notice (docs/nav.js). Deliberately plain and
    bottom-anchored: it is a courtesy, not an interruption, and it must never
