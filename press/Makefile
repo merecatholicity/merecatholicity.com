@@ -13,11 +13,13 @@
 #   make deploy   build, then deploy dist/ to press.merecatholicity.com. CI's road
 #                 (.github/workflows/press.yml): needs CLOUDFLARE_API_TOKEN.
 #   make dry-run  build, then check the deploy without credentials (what a pull request runs)
+#   make release ARGS="<slug> --hardcover <ASIN> [--date YYYY-MM-DD]"
+#                 mark a book on sale in titles.json, press.json and schedule.json
 #   make clean    remove dist/
 PORT ?= 8090
 export PORT
 
-.PHONY: run build check cover placeholders brand deploy dry-run clean
+.PHONY: run build check release cover placeholders brand deploy dry-run clean
 
 node_modules/.package-lock.json: package.json package-lock.json
 	npm ci --no-audit --no-fund
@@ -37,6 +39,10 @@ deploy: build
 
 dry-run: build
 	npx wrangler deploy --dry-run
+
+release: node_modules/.package-lock.json
+	@test -n "$(ARGS)" || { echo 'usage: make release ARGS="<slug> [--hardcover ASIN] [--paper ASIN] [--kindle ASIN] [--date YYYY-MM-DD]"'; exit 1; }
+	node scripts/release.ts $(ARGS)
 
 # The picture is never altered: only scaled and encoded. No crop, no retouch.
 cover:

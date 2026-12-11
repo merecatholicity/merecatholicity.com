@@ -49,14 +49,19 @@ idea holds the whole thing together and is the key to reading it:
 **`press/` (2026-11-11)** is Lérins Press, the publishing arm's catalogue at
 press.merecatholicity.com. It is a separate static site, kept apart from the app on purpose: its
 own npm project and lockfile, its own `tsconfig.json` (the root one never reads it), its own
-Makefile (`run`, `build`, `check`, `cover`, `placeholders`, `brand`, `deploy`, `dry-run`). `src/views.ts` is
+Makefile (`run`, `build`, `check`, `release`, `cover`, `placeholders`, `brand`, `deploy`, `dry-run`). `src/views.ts` is
 every page as lit-html templates. `scripts/build.ts` renders them to HTML with `@lit-labs/ssr`,
 one prerendered page per route, plus the sitemap, RSS (only the titles on sale, by `released`) and 404, and `scripts/cards.ts` paints each
 title's 1200x630 link-preview card (satori + resvg, fonts from npm, never the system's). `src/app.ts` hydrates that page in
 place and then navigates without reloads, `src/carousel.ts` drives Featured reads, `src/searchbox.ts` opens the search (the button in the Show bar, `/`, Ctrl+K) and `src/search.ts`, a lazy chunk of its own, searches the catalogue as the reader types, `src/art.ts` turns the painting behind every page, and
 `src/contact.ts` the Correspondence form (the contact worker's, Turnstile on intent). The catalogue
-is data: `content/titles.json` and `content/press.json` (the featured slugs and the shelves, each
-collection with Miscellaneous last), embedded in every page; `scripts/placeholders.ts` draws a
+is data: `content/titles.json`, `content/press.json` (the featured slugs and the shelves, each
+collection with Miscellaneous last), and `content/schedule.json`, embedded in every page; `Title.set`
+(`VolumeSetRef`) links multi-volume works across their `#complete-set` cover shelf and `BookSeries`
+JSON-LD; `src/validate.ts` (zero-DOM, enforced by both `scripts/build.ts` and `tests/js/press_listing.test.ts`
+in `make tests`) validates set integrity, unlinked volume guards, sale links, and schedule state; and
+`scripts/release.ts` (`make -C press release`) synchronizes releases across `titles.json`, `press.json`,
+and `schedule.json` in one step. `scripts/placeholders.ts` draws a
 collection's "cover coming soon" front; `scripts/subset-cinzel.sh` cuts the wordmark face to the
 names' characters (`content/fonts/`, committed; the build refuses a name the cut lacks). A
 collection's part may carry its own `tagline` (one italic line under its head on the shelf) and

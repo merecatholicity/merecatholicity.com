@@ -14,6 +14,7 @@ import { build, transformSync } from "esbuild";
 import { render } from "@lit-labs/ssr";
 import { collectResultSync } from "@lit-labs/ssr/lib/render-result.js";
 import { saleLink, type Catalogue, type Press, type Route, type Schedule, type Title } from "../src/types.ts";
+import { validateCatalogue } from "../src/validate.ts";
 import { cardMaker } from "./cards.ts";
 import { headTags, jsonLd, metaOf, page, pathOf, shelves, themeOf } from "../src/views.ts";
 
@@ -28,30 +29,10 @@ const titles = (JSON.parse(read("content/titles.json")) as Title[])
 const cat: Catalogue = { press, titles };
 
 // The release schedule (content/schedule.json, written by the press's planning): only weeks,
-// slugs, volume words and what is out. Each slug must be a title here, each week a Monday in
-// order, so a stale or mistyped schedule fails the build rather than drawing a blank line.
+// slugs, volume words and what is out.
 try { statSync(join(ROOT, "content/schedule.json")); cat.schedule = JSON.parse(read("content/schedule.json")) as Schedule; }
 catch (e) { if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e; }
-if (cat.schedule) {
-  const slugs = new Set(titles.map(t => t.slug));
-  const top = Object.keys(cat.schedule).filter(k => !["revised", "weeks", "fuzzyFrom"].includes(k));
-  if (top.length) throw new Error(`schedule: ${top.join(", ")}: only revised, weeks and fuzzyFrom are public`);
-  const fuzzy = cat.schedule.fuzzyFrom;
-  if (fuzzy !== undefined && !cat.schedule.weeks.some(w => w.week === fuzzy))
-    throw new Error(`schedule: fuzzyFrom ${fuzzy} is no week of the schedule`);
-  let prev = "";
-  for (const w of cat.schedule.weeks) {
-    const d = new Date(`${w.week}T00:00:00Z`);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(w.week) || d.getUTCDay() !== 1 || w.week <= prev)
-      throw new Error(`schedule: ${w.week} is not a Monday after ${prev || "the start"}`);
-    prev = w.week;
-    for (const it of [...w.hardcover, ...w.paper]) {
-      if (!slugs.has(it.slug)) throw new Error(`schedule: ${w.week} names ${it.slug}, which is no title`);
-      const extra = Object.keys(it).filter(k => !["slug", "volume", "out"].includes(k));
-      if (extra.length) throw new Error(`schedule: ${it.slug} carries ${extra.join(", ")}: only slug, volume and out are public`);
-    }
-  }
-}
+validateCatalogue(cat);
 
 /** A JPEG's width and height, from its first frame header (SOF0 to SOF15, less the markers
  *  that share the range: DHT, JPG and DAC). */
@@ -233,75 +214,24 @@ for (const route of routes) {
   if (twice.length) throw new Error(`${pathOf(route)}: the id "${twice[0]}" stands twice`);
 }
 
-// A part's own line is one line (its shelf head's) and its words a list of paragraphs (its
-// titles' pages, under the cover), where it has them (types.ts Part). A title's `alsoIn` names a
-// collection and a part of it that exist, and never the part it already stands in: a name that
-// missed would drop the book from that shelf in silence.
-for (const c of press.collections)
-  for (const p of c.parts) {
-    if (p.tagline !== undefined && (typeof p.tagline !== "string" || !p.tagline || p.tagline.includes("\n")))
-      throw new Error(`${c.slug}/${p.slug}: "tagline" is one line of words`);
-    if (p.about !== undefined && (!Array.isArray(p.about) || p.about.some(x => typeof x !== "string" || !x)))
-      throw new Error(`${c.slug}/${p.slug}: "about" is a list of paragraphs`);
-  }
-for (const t of titles)
-  for (const a of t.alsoIn ?? []) {
-    const c = press.collections.find(x => x.slug === a.collection);
-    if (!c) throw new Error(`${t.slug}: alsoIn names no collection "${a.collection}"`);
-    if (!c.parts.some(p => p.slug === a.part)) throw new Error(`${t.slug}: alsoIn names no part "${a.part}" of ${c.slug}`);
-    if (t.collection?.slug === a.collection && t.collection.part === a.part)
-      throw new Error(`${t.slug}: alsoIn names the part it already stands in`);
-  }
-
-// Multi-volume sets: each volume's `set` is valid, every set has 2+ volumes with consistent
-// names, consecutive 1..N numbers and distinct volume labels, and unlinked volume siblings fail.
-const sets = new Map<string, Title[]>();
+// Every volume in a multi-volume set must render #complete-set with links to all siblings.
+const setGroups = new Map<string, Title[]>();
 for (const t of titles) {
   if (!t.set) continue;
-  const s = t.set;
-  if (!/^[a-z0-9-]+$/.test(s.slug)) throw new Error(`${t.slug}: set.slug "${s.slug}" must be lowercase kebab-case`);
-  if (typeof s.name !== "string" || !s.name || s.name.includes("\n"))
-    throw new Error(`${t.slug}: set.name must be one line of words`);
-  if (typeof s.volume !== "string" || !s.volume || s.volume.includes("\n"))
-    throw new Error(`${t.slug}: set.volume must be one line of words`);
-  if (!Number.isInteger(s.no) || s.no < 1)
-    throw new Error(`${t.slug}: set.no must be a positive integer`);
-  if (s.note !== undefined && (typeof s.note !== "string" || !s.note.length || s.note.includes("\n")))
-    throw new Error(`${t.slug}: set.note must be one line of words`);
-  const list = sets.get(s.slug) ?? [];
+  const list = setGroups.get(t.set.slug) ?? [];
   list.push(t);
-  sets.set(s.slug, list);
+  setGroups.set(t.set.slug, list);
 }
-for (const [setSlug, vols] of sets) {
-  if (vols.length < 2) throw new Error(`set "${setSlug}": must contain at least 2 volumes`);
-  const name = vols[0].set!.name;
-  if (vols.some(v => v.set!.name !== name))
-    throw new Error(`set "${setSlug}": every volume must share the exact same set.name`);
-  const nos = vols.map(v => v.set!.no).sort((a, b) => a - b);
-  if (nos.some((n, i) => n !== i + 1))
-    throw new Error(`set "${setSlug}": set.no must be 1..${vols.length} without gaps or duplicates`);
-  if (new Set(vols.map(v => v.set!.volume)).size !== vols.length)
-    throw new Error(`set "${setSlug}": volume labels must be distinct`);
-}
-const unlinkedSets = new Map<string, Title[]>();
 for (const t of titles) {
-  if (t.set) continue;
-  const m = /^(.+),\s*Volume\s+(?:\d+|[IVXLCDM]+)$/i.exec(t.title);
-  const key = m ? m[1].trim().toLowerCase()
-    : t.subtitle?.startsWith("Volume") ? t.title.trim().toLowerCase() : undefined;
-  if (!key) continue;
-  const list = unlinkedSets.get(key) ?? [];
-  list.push(t);
-  unlinkedSets.set(key, list);
+  if (!t.set) continue;
+  const html = readFileSync(join(DIST, pathOf({ kind: "title", title: t }), "index.html"), "utf8");
+  if (!html.includes('id="complete-set"'))
+    throw new Error(`${t.slug}: rendered title page is missing id="complete-set"`);
+  for (const v of setGroups.get(t.set.slug)!) {
+    if (!html.includes(`href="/titles/${v.slug}/"`))
+      throw new Error(`${t.slug}: rendered #complete-set is missing link to sibling ${v.slug}`);
+  }
 }
-for (const group of unlinkedSets.values()) {
-  if (group.length >= 2)
-    throw new Error(`${group.map(x => x.slug).join(", ")}: multi-volume titles must declare "set" so listings link the whole set`);
-}
-
-// A title on sale has an Amazon link of some format and its release date, or neither.
-for (const t of titles)
-  if (!saleLink(t) !== !t.released) throw new Error(`${t.slug}: an Amazon link and "released" go together`);
 
 // The sitemap: every page, with the date it last changed (a title's page changes when it goes
 // on sale).

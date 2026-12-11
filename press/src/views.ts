@@ -943,7 +943,7 @@ function schedulePage(cat: Catalogue): TemplateResult {
     ${items.map(it => {
       const t = bySlug.get(it.slug)!;
       // a set's volumes go on sale one by one, so a volume is out only when the schedule says so
-      const out = it.out || (!it.volume && !!(fmt === "hardcover" ? t.hardcover : t.amazon));
+      const out = it.out || (!it.volume && !!(fmt === "hardcover" ? t.hardcover : (t.amazon || t.kindle)));
       return html`<li class=${out ? "sched-out" : nothing}><a href="/titles/${t.slug}/">${t.title}</a>${
         it.volume ? html`<span class="sched-vol">, ${it.volume}</span>` : nothing}${
         out ? html` <span class="sched-done">✓ Released</span>` : nothing}</li>`;
