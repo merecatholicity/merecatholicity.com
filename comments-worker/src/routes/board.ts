@@ -78,6 +78,7 @@ import type { HubEvent, Settings, TopicRow } from '../lib.ts';
 import type { AuthoredRow } from '../db.ts';
 import { merecatMentionKick } from './merecat.ts';
 import { parseOgChoiceInput, warmOgForBody } from './og.ts';
+import { liveWallCommentEvent, liveWallPostEvent } from './wall.ts';
 import type { Env } from '../env.ts';
 import type { Body } from '../lib.ts';
 
@@ -440,8 +441,28 @@ async function handleSelfDelete(request: Request, env: Env, ctx: ExecutionContex
       publishLive(env, ctx, { v: 1, t: 'moderation', act: 'delete', id, topic_id: id, cat: catKey,
         scopes: ['topic:' + id, 'cat:' + catKey, 'board:index'] });
     } else {
-      publishLive(env, ctx, { v: 1, t: 'moderation', act: 'delete', id, topic_id: row.parent_id, cat: catKey,
-        scopes: ['topic:' + row.parent_id] });
+      const topicId = row.parent_id;
+      publishLive(env, ctx, { v: 1, t: 'moderation', act: 'delete', id, topic_id: topicId, cat: catKey,
+        scopes: ['topic:' + topicId] });
+      broadcastBoard(env, ctx, row.page, async () => {
+        const t = await env.DB.prepare(
+          "SELECT c.id, c.title, c.replies, COALESCE(c.last_at, c.created_at) AS last FROM comments c WHERE c.id = ?1 AND c.status = 'live' AND " + shadowExcl('c')
+        ).bind(topicId).first<{ id: number; title: string | null; replies: number; last: number }>();
+        if (!t) return [];
+        const latest = await env.DB.prepare(
+          "SELECT c.id, c.author_hash, pr.nick, c.created_at FROM comments c LEFT JOIN profiles pr ON pr.hash = c.author_hash " +
+          "WHERE (c.id = ?1 OR c.parent_id = ?1) AND c.status = 'live' AND " + shadowExcl('c') + ' ORDER BY c.id DESC LIMIT 1'
+        ).bind(topicId).first<{ id: number; author_hash: string | null; nick: string | null; created_at: number }>();
+        return [{
+          v: 1, t: 'topic-stats', scopes: ['cat:' + catKey, 'board:index'], cat: catKey,
+          topic_id: topicId, title: t.title || null, replies: t.replies || 0,
+          last: (latest && latest.created_at) || t.last,
+          last_id: (latest && latest.id) || topicId,
+          author_hash: (latest && latest.author_hash) || null,
+          nick: (latest && latest.nick) || null,
+          retracted: 1,
+        }];
+      });
     }
   }
   return json({ ok: true }, 200);
@@ -660,12 +681,12 @@ async function handleEdit(request: Request, env: Env, ctx: ExecutionContext) {
      watching the thread at once. A re-screen that held the edit (pending) never
      broadcasts, and the back room never crosses the wire. */
   if (env.HUB && status === 'live' && boardKey(row.page) && row.page !== ADMIN_CAT &&
-      !(await isShadowBanned(env, authorHash))) {
+      !(await isShadowBanned(env, row.author_hash))) {
     const topicId = row.parent_id || id;
     publishLive(env, ctx, { v: 1, t: 'edited', topic_id: topicId, id, body, og_url: ogUrl, edited_at: editedAt,
       scopes: ['topic:' + topicId] });
   }
-  if (status === 'live' && row.page !== ADMIN_CAT && !(await isShadowBanned(env, authorHash))) {
+  if (status === 'live' && row.page !== ADMIN_CAT && !(await isShadowBanned(env, row.author_hash))) {
     ctx.waitUntil(warmOgForBody(env, body, undefined, ctx, authorTrusted || asAdmin || (await isAdminHash(env, authorHash)), ogUrl));
   }
   return json({ ok: true, status, edited_at: editedAt, og_url: ogUrl }, 200);
@@ -1040,7 +1061,7 @@ async function handleMove(request: Request, env: Env, ctx: ExecutionContext) {
      only the leaving to the public source; moving OUT emits only the arrival. */
   if (env.HUB && topic.page !== ADMIN_CAT) {
     const oldCat = topic.page.slice(6);
-    publishLive(env, ctx, { v: 1, t: 'moved', id, from: oldCat,
+    publishLive(env, ctx, { v: 1, t: 'moved', id, from: oldCat, to: newPage === ADMIN_CAT ? '' : newPage.slice(6),
       scopes: ['topic:' + id, 'cat:' + oldCat, 'board:index'] });
   }
   if (env.HUB && newPage !== ADMIN_CAT) {
@@ -1315,7 +1336,11 @@ async function handleApprove(request: Request, env: Env, ctx: ExecutionContext) 
       ).bind(id).first<{ id: number; post_id: number; author_hash: string | null }>();
       if (row && !(await isShadowBanned(env, row.author_hash))) {
         await env.DB.prepare('UPDATE wall_posts SET comments = comments + 1 WHERE id = ?1').bind(row.post_id).run();
-        publishLive(env, ctx, { v: 1, t: 'wall-comment', scopes: ['feed:global'], post: row.post_id });
+        if (ctx && env.HUB) {
+          ctx.waitUntil(liveWallCommentEvent(env, row.id)
+            .then((ev) => { if (ev) return sendToHub(env, ev); })
+            .catch((e: unknown) => console.log(JSON.stringify({ event: 'publish_failed', error: String(e) }))));
+        }
       }
       return json({ ok: true, approved: !!row }, 200);
     }
@@ -1323,7 +1348,11 @@ async function handleApprove(request: Request, env: Env, ctx: ExecutionContext) 
       "UPDATE wall_posts SET status = 'live' WHERE id = ?1 AND status = 'pending' RETURNING id, author_hash"
     ).bind(id).first<{ id: number; author_hash: string | null }>();
     if (row && !(await isShadowBanned(env, row.author_hash))) {
-      publishLive(env, ctx, { v: 1, t: 'wall-post', scopes: ['feed:global'], id });
+      if (ctx && env.HUB) {
+        ctx.waitUntil(liveWallPostEvent(env, id)
+          .then((ev) => { if (ev) return sendToHub(env, ev); })
+          .catch((e: unknown) => console.log(JSON.stringify({ event: 'publish_failed', error: String(e) }))));
+      }
     }
     return json({ ok: true, approved: !!row }, 200);
   }
@@ -1339,7 +1368,7 @@ async function handleApprove(request: Request, env: Env, ctx: ExecutionContext) 
     broadcastBoard(env, ctx, row.page, async () => {
       const c = await env.DB.prepare(
         'SELECT c.id, c.page, c.parent_id, c.title, c.author_hash, pr.nick, pr.signature, pr.avatar, pr.faith, ' +
-        'c.body, c.created_at, c.media_key FROM comments c LEFT JOIN profiles pr ON pr.hash = c.author_hash WHERE c.id = ?1'
+        'c.body, c.created_at, c.media_key, c.og_url FROM comments c LEFT JOIN profiles pr ON pr.hash = c.author_hash WHERE c.id = ?1'
       ).bind(id).first();
       if (!c) return [];
       /* A muted author's approved post enters the stream silently — the read
@@ -1354,12 +1383,13 @@ async function handleApprove(request: Request, env: Env, ctx: ExecutionContext) 
             created_at: c.created_at, locked: 0, sticky: 0, replies: (t && t.replies) || 0,
             last: (t && t.last) || c.created_at, last_id: c.id } }];
       }
+      const authorAdmin = c.author_hash ? ((await isAdminHash(env, String(c.author_hash))) ? 1 : 0) : 0;
       const t = await env.DB.prepare('SELECT replies, title, COALESCE(last_at, created_at) AS last FROM comments WHERE id = ?1').bind(topicId).first();
       return [
         { v: 1, t: 'new-reply', scopes: ['topic:' + topicId], topic_id: topicId,
-          comment: { id: c.id, author_hash: c.author_hash, nick: c.nick || null, signature: c.signature || null,
+          comment: { id: c.id, author_hash: c.author_hash, author_admin: authorAdmin, nick: c.nick || null, signature: c.signature || null,
             avatar: c.avatar || null, faith: cleanFaith(c.faith), body: c.body, created_at: c.created_at,
-            media_key: c.media_key || null } },
+            media_key: c.media_key || null, og_url: c.og_url || null } },
         { v: 1, t: 'topic-stats', scopes: ['cat:' + catKey, 'board:index'], cat: catKey,
           topic_id: topicId, title: (t && t.title) || null, replies: (t && t.replies) || 0,
           last: (t && t.last) || c.created_at, last_id: c.id, author_hash: c.author_hash, nick: c.nick || null },

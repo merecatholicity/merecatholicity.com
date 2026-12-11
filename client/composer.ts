@@ -1379,18 +1379,30 @@ export function installComposer(B: Boot) {
     inner.appendChild(stage);
     var rail = el('div', 'wall-lb-rail');
     if (post) {
+      ov.setAttribute('data-wall-post', String(post.id));
       var head = el('div', 'comment-head');
       wallAv(head, post.author_hash, post.avatar, post.nick);
       var ldate = el('a', 'comment-date', fmtTimeCompact(post.created_at));
       ldate.title = fmtDateTime(post.created_at);
       ldate.href = 'feed.html?post=' + post.id;
       wallWho(head, post.author_hash, post.nick, post.faith, post.posts, ldate, post.author_admin);
+      if (post.edited_at) {
+        var lwho = head.querySelector('.wall-who');
+        if (lwho) lwho.appendChild(el('span', 'comment-edited', ' · edited'));
+      }
       rail.appendChild(head);
       if (post.body) rail.appendChild(fillBody(el('div', 'comment-body'), post.body));
       var acts = wallActions(post);
       rail.appendChild(acts.el);
       var cs = wallCommentsSection(post, acts.bumpComment);
       rail.appendChild(cs.wrap); cs.load();
+      (ov as HTMLElement & { __mcWallPost?: Record<string, unknown> }).__mcWallPost = {
+        post: post,
+        expand: true,
+        acts: acts,
+        cs: cs,
+        close: function () { close(); },
+      };
       var focusComposer = function () { var ta = cs.wrap.querySelector('.comment-form .comment-text') as HTMLElement; if (ta) ta.focus(); };
       acts.cmtBtn.addEventListener('click', focusComposer);
       acts.cmtSum.addEventListener('click', focusComposer);

@@ -196,6 +196,7 @@ on page one.)
 - **E2E DM security audit loop hardenings: unmade-pair/`/dm/blocked`/`/dm/save`/push cloaking, passive-only `blob:` MIME sanitization, and PQC downgrade refusal (2026-12-10)** — `log/2026-12.md`
 - **E2E DM & voice-call defense-in-depth hardening pass: Medium & Low audit closures (2026-12-10)** — `log/2026-12.md`
 - **Immediate frame-0 spinners, instant `<mc-home>` tab swaps, and elimination of soft-nav double-flashes (2026-12-10)** — `log/2026-12.md`
+- **End-to-end real-time WebSocket updates across Feed, Community, and Direct Messages (2026-12-10)** — `log/2026-12.md`
 
 ### Testing policy
 

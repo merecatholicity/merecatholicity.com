@@ -456,7 +456,7 @@ public board reads it is always `''`; ask `/reacts`); `likes` (the total) and
 |---|---|---|---|
 | `POST /api/comments/wall/feed` | `{key, cursor?}` | `{ok, posts:[…], next, me}` — each post row includes `id, author_hash, author_admin, nick, assigned, avatar, faith, posts, rank, body, created_at, edited_at, media_key, media_size, media_expired, comments, og_url, reacts, react_me, likes, liked`. | `READ_LIMIT`, keyed. |
 | `POST /api/comments/wall` | `{key, hash, cursor?}` | `{ok, posts:[…], next, me, hash}` — one member's wall, same post row shape (`og_url` included). | `READ_LIMIT`, keyed. |
-| `POST /api/comments/wall/post/get` | `{id, key?}` | `{ok, post:{…}, comments:[…], me, notif_unread?}` — post and comment rows both include `og_url`. | `READ_LIMIT`, public (key optional). |
+| `POST /api/comments/wall/post/get` | `{id, key?}` | `{ok, post:{…}, comments:[…], me, notif_unread?}` — post and comment rows both include `edited_at` and `og_url`. | `READ_LIMIT`, public (key optional). |
 | `POST /api/comments/wall/post` | `{key, token, body?, media_key?, og_url?, mentions?}` | `{ok, id, status, og_url}` (`og_url`: `null` auto, `""` dismissed, or pinned URL in `body`). | `POST_LIMIT`, **Turnstile**, gated. |
 | `POST /api/comments/wall/comment` | `{key, token, post, body?, media_key?, og_url?, mentions?}` | `{ok, id, status, og_url}`. | `POST_LIMIT`, **Turnstile**, gated. |
 | `POST /api/comments/wall/edit` | `{key, id, comment?:bool, body, og_url?}` | `{ok, status, edited_at, og_url}` (omitting `og_url` keeps `""` dismissal or re-validates a pinned URL against `body`). | `POST_LIMIT`, gated, no Turnstile. |
@@ -739,7 +739,8 @@ Live frames on a member's `user:<hash>` scope, every one carrying `thread_id`
 and `from`: `dm` (`message` — with `keys` when sealed), `dm-edit`, `dm-redact`,
 `dm-react {message:{id, emoji, by}}`, `dm-save {message:{id, saved, by}}`,
 `dm-read {reader, at}`, `dm-ttl {ttl}`, `dm-members {by, added:[{hash, nick,
-avatar, assigned, pubkey, joined_at}], left:[hash]}`, `dm-name {name, by}`, and
+avatar, assigned, pubkey, pq_pubkey, joined_at, receipts}], left:[hash]}`, `dm-name {name, by}`,
+`dm-sync {kind:'send'|'edit'|'redact'|'react'|'save'|'ttl'|'read'|'name'|'members'|'clear', thread_id, ...}` (the actor's own multi-tab/multi-device self-sync frame on `user:<me>`), and
 `typing {from, thread, state}` (sent as `{t:'typing', thread, to:[hash…]|hash,
 state}`, at most 24 recipients). The quiet-bell claim is the sub
 `dmview:t<thread_id>` (`dmview:<hash>` one deploy longer).
@@ -848,8 +849,9 @@ only**. Origin-checked (absent Origin OK), `CONNECT_LIMIT`. Upgrade with
 `websocket` — send it lowercase).
 
 - **Subscribe** (client→server): `{"t":"sub","scope":[…]}` — the key is
-  **`scope`** (singular), an **array**, ≤4 entries, each `board:index` |
-  `cat:<key>` (not `adminsonly`) | `topic:<positive int>`. Each `sub`
+  **`scope`** (singular), an **array**, ≤5 entries, each `board:index` |
+  `cat:<key>` (not `adminsonly`) | `topic:<positive int>` | `feed:global` |
+  `presence:<64hex>` (plus `user:<me>` and `dmview:t<id>` on an authenticated socket). Each `sub`
   **replaces** the whole subscription set. No ack is sent. After a page fetch,
   subscribe **then refetch** to close the gap (there is no snapshot/replay).
 - **Keepalive:** send the literal 13-byte string `{"t":"ping"}`; the runtime
@@ -861,11 +863,16 @@ only**. Origin-checked (absent Origin OK), `CONNECT_LIMIT`. Upgrade with
 | `t` | Payload |
 |---|---|
 | `new-topic` | `{v:1,t,scopes,cat, topic:{id,title,author_hash,nick,created_at,locked,sticky,replies,last,last_id}}` |
-| `new-reply` | `{v:1,t,scopes:['topic:<id>'],topic_id, comment:{id,author_hash,nick,signature,avatar,faith,body,created_at,media_key,og_url}}` |
-| `topic-stats` | `{v:1,t,scopes,cat,topic_id,title,replies,last,last_id,author_hash,nick}` (always paired after `new-reply`) |
+| `new-reply` | `{v:1,t,scopes:['topic:<id>'],topic_id, comment:{id,author_hash,author_admin?,nick,signature,avatar,faith,body,created_at,media_key,og_url}}` |
+| `topic-stats` | `{v:1,t,scopes,cat,topic_id,title,replies,last,last_id,author_hash,nick[,retracted:1]}` (paired after `new-reply`, or with `retracted:1` when a live reply is deleted) |
 | `moderation` | `{v:1,t,act:'delete'|'lock'|'unlock'|'sticky'|'unsticky',id,topic_id,cat[,locked|sticky],scopes}` |
 | `edited` | `{v:1,t,topic_id,id,body,og_url,edited_at,scopes:['topic:<id>']}` |
-| `moved` | `{v:1,t,id,from,scopes}` (followed by a `new-topic` into the destination cat, for public destinations) |
+| `moved` | `{v:1,t,id,from,to,scopes}` (`to` is `""` when moved into the back room; followed by a `new-topic` into the destination cat, for public destinations) |
+| `react` | `{v:1,t,scopes,target:'post'|'wall'|'wallc',id,reacts:[{e,n}]}` (`topic:<id>` for board posts, `feed:global` for feed posts/comments) |
+| `wall-post` | `{v:1,t,scopes:['feed:global'],id,post:{…}}` (enriched public post row; omitted when `social_enabled` is off or author is shadowbanned) |
+| `wall-comment` | `{v:1,t,scopes:['feed:global'],post:<post_id>,id,comment:{…}}` (enriched public comment row) |
+| `wall-edit` | `{v:1,t,scopes:['feed:global'],kind:'post'|'comment',id,post:<post_id>,body,og_url,edited_at}` |
+| `wall-delete` | `{v:1,t,scopes:['feed:global'],kind:'post'|'comment',id,post:<post_id>}` (also emitted when a flagged edit drops a live row back to `pending`) |
 
 The keyed member socket (`/api/comments/live` upgraded with a key, scope
 `user:<hash>`) additionally carries the private DM frames, each with `from`

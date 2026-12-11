@@ -2,6 +2,7 @@
    verbatim): social config, the line icons, likes/likers, share, the wall
    post/comment renderers, the wall composer, the infinite list. */
 import type { Boot } from './boot';
+type LiveFeedKit = typeof import('../app/live_feed_kit.ts');
 
 export function installWall(B: Boot) {
   /* Names this module takes from the boot — the root's helpers and the other
@@ -63,6 +64,25 @@ export function installWall(B: Boot) {
   let utilBtnLabel: (btn: any, icon: string, word: string) => any;
   let viewJoin: (what: any) => any;
   let voiceControl: (form: any, cfg: any, sec: any, statusEl: any, takeFile: any) => any;
+
+  var _liveFeedKitP: Promise<LiveFeedKit> | null = null;
+  function loadLiveFeedKit(): Promise<LiveFeedKit> {
+    if (!_liveFeedKitP) _liveFeedKitP = import('../app/live_feed_kit.ts');
+    return _liveFeedKitP;
+  }
+  function liveFeedDeps() {
+    return {
+      api: String(API || ''),
+      key: function (): string { return String(state.key || ''); },
+      myHash: function (): string { return String(state.myHash || ''); },
+      merecatBotHash: String(MERECAT_BOT_HASH || ''),
+      isBlocked: function (h: string): boolean { return !!isBlocked(h); },
+      el: el as (tag: string, cls?: string | null, text?: string | number | null) => HTMLElement,
+      fillBody: fillBody as (node: HTMLElement, text: unknown, plain?: boolean) => unknown,
+      clampBody: clampBody as (bodyEl: HTMLElement, lines: number) => HTMLElement,
+      attachOg: attachOg,
+    };
+  }
   /* ================= The social layer's global switch =================
      app_settings `social_enabled`, served in /config. Off, the Feed and every
      member wall are inaccessible to everyone (admins included) and read as
@@ -104,36 +124,19 @@ export function installWall(B: Boot) {
       .catch(function () { return socialRead(); });
   }
 
-  /* Brand-logo SVG paths (24x24, currentColor). "website" is a link/chain glyph.
-     Static markup, built via createElementNS (no innerHTML). */
-  var SOCIAL_SVG: Record<string, string> = {
-    website: 'M3.9 12a4.1 4.1 0 014.1-4.1h3v1.9h-3a2.2 2.2 0 000 4.4h3v1.9h-3A4.1 4.1 0 013.9 12zm5.6 1h5v-2h-5v2zm3.5-5.1h3a4.1 4.1 0 010 8.2h-3v-1.9h3a2.2 2.2 0 000-4.4h-3v-1.9z',
-    x: 'M18.9 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.153h7.594l5.243 6.932zm-1.29 19.49h2.039L6.486 3.24H4.298z',
-    facebook: 'M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z',
-    instagram: 'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163C8.741 0 8.332.014 7.052.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z',
-    tiktok: 'M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z',
-  };
-  function ensureSocialStyles() {
-    if (document.getElementById('mc-social-css')) return;
-    var s = el('style'); s.id = 'mc-social-css';
-    s.textContent = '.profile-socials{display:flex;flex-wrap:wrap;gap:0.5rem;margin:0.5rem 0 0.3rem}'
-      + '.profile-social{display:inline-flex;align-items:center;justify-content:center;width:2.3rem;height:2.3rem;border-radius:50%;border:1px solid var(--rule);color:var(--maroon);text-decoration:none;transition:background .12s,border-color .12s}'
-      + '.profile-social:hover{background:var(--cream);border-color:var(--maroon)}'
-      + '.mc-social-svg{display:block}'
-      + '.profile-link-row{margin:0 0 0.55rem}'
-      + '.profile-link-plat{display:inline-flex;align-items:center;gap:0.35rem;font-size:0.85rem;color:var(--muted);margin:0 0 0.15rem}'
-      + '.profile-link-plat .mc-social-svg{width:1rem;height:1rem}';
-    document.head.appendChild(s);
-  }
-  function mcSocialIcon(name: any) {
-    ensureSocialStyles();
+  /* Brand-logo SVG paths live in lazy live_feed_kit.ts; built via createElementNS (no innerHTML). */
+  function mcSocialIcon(name: unknown) {
     var NS = 'http://www.w3.org/2000/svg';
     var svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('width', '22'); svg.setAttribute('height', '22');
     svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('class', 'mc-social-svg');
     var path = document.createElementNS(NS, 'path');
-    path.setAttribute('d', SOCIAL_SVG[name] || SOCIAL_SVG.website); path.setAttribute('fill', 'currentColor');
+    path.setAttribute('fill', 'currentColor');
     svg.appendChild(path);
+    void loadLiveFeedKit().then(function (k) {
+      k.ensureSocialStyles(el as (tag: string) => HTMLElement);
+      path.setAttribute('d', k.SOCIAL_SVG[String(name)] || k.SOCIAL_SVG.website);
+    });
     return svg;
   }
   var SOCIAL_ORDER = ['website', 'x', 'facebook', 'instagram', 'tiktok'];
@@ -327,7 +330,11 @@ export function installWall(B: Boot) {
     }, { skip: '', contextmenu: true });
     box.appendChild(summary); box.appendChild(btns);
     render();
-    return { el: box, likeBtn: likeBtn, cmtBtn: cmtBtn, shareBtn: shareBtn, cmtSum: cmtSum, bumpComment: function (d: any) { cn = Math.max(0, cn + d); render(); } };
+    return {
+      el: box, likeBtn: likeBtn, cmtBtn: cmtBtn, shareBtn: shareBtn, cmtSum: cmtSum,
+      bumpComment: function (d: any) { cn = Math.max(0, cn + d); render(); },
+      setComments: function (n: number) { cn = Math.max(0, Number(n) || 0); render(); },
+    };
   }
 
   /* The comment section for a post (list + composer), lazily loaded. Reused inline
@@ -337,11 +344,13 @@ export function installWall(B: Boot) {
     var list = el('div', 'wall-comment-list');
     wrap.appendChild(list);
     var loaded = false;
+    var loadingInit = false;
     function load() {
-      if (loaded) return; loaded = true;
+      if (loaded) return; loaded = true; loadingInit = true;
       list.appendChild(skeleton('short'));
       fetch(API + '/wall/post/get', jsonPost({ key: state.key || '', id: post.id }))
         .then(function (r) { return r.json(); }).then(function (d) {
+          loadingInit = false;
           list.textContent = '';
           if (!d || !d.ok) { list.appendChild(el('p', 'comments-status', 'Could not load comments.')); return; }
           (d.comments || []).forEach(function (c: any) { list.appendChild(wallCommentNode(c, post)); });
@@ -359,9 +368,16 @@ export function installWall(B: Boot) {
             if (added) { list.appendChild(wallCommentNode(added, post)); if (onCount) onCount(1); }
           }));
           else wrap.appendChild(loginToInteract('comment on this post'));
-        }).catch(function () { list.textContent = ''; list.appendChild(el('p', 'comments-status', 'Could not load comments.')); });
+        }).catch(function () { loadingInit = false; list.textContent = ''; list.appendChild(el('p', 'comments-status', 'Could not load comments.')); });
     }
-    return { wrap: wrap, load: load };
+    return {
+      wrap: wrap,
+      list: list,
+      postId: Number(post.id) || 0,
+      load: load,
+      isLoaded: function (): boolean { return loaded && !loadingInit; },
+      renderComment: function (c: Record<string, unknown>): HTMLElement { return wallCommentNode(c, post) as HTMLElement; },
+    };
   }
   /* One media element for a post/comment. Sizes are STANDARDISED: small media
      shows at natural size, large media caps (CSS max-height) so one giant image
@@ -410,7 +426,17 @@ export function installWall(B: Boot) {
         if (!ok) return;
         fetch(API + '/wall/delete', jsonPost({ key: state.key, id: id, kind: kind }))
           .then(function (r) { return r.json(); })
-          .then(function (d) { if (d && d.ok) { stampFresh(); if (node && node.parentNode) node.parentNode.removeChild(node); } })
+          .then(function (d) {
+            if (d && d.ok) {
+              stampFresh();
+              if (kind === 'comment' && node && node.parentNode && !node.getAttribute('data-wall-deleted')) {
+                node.setAttribute('data-wall-deleted', '1');
+                var postEl = node.closest ? (node.closest('[data-wall-post]') as (HTMLElement & { __mcWallPost?: { acts: { bumpComment: (delta: number) => void } } }) | null) : null;
+                if (postEl && postEl.__mcWallPost) postEl.__mcWallPost.acts.bumpComment(-1);
+              }
+              if (node && node.parentNode) node.parentNode.removeChild(node);
+            }
+          })
           .catch(function () {});
       });
     });
@@ -453,9 +479,21 @@ export function installWall(B: Boot) {
           stampFresh();
           item.body = body;
           item.og_url = d.og_url !== undefined ? d.og_url : ogChoice;
+          item.edited_at = d.edited_at || Math.floor(Date.now() / 1000);
           bodyEl.textContent = '';
+          bodyEl.classList.remove('wall-clamp');
           fillBody(bodyEl, body);
           closeBox();
+          var whoEl = node.querySelector(':scope > .comment-head .wall-who');
+          if (whoEl && !whoEl.querySelector('.comment-edited')) whoEl.appendChild(el('span', 'comment-edited', ' · edited'));
+          if (kind === 'post') {
+            node.querySelectorAll(':scope > .wall-seemore, :scope > .comment-more').forEach(function (b: Element) { b.remove(); });
+            var ctrl = (node as HTMLElement & { __mcWallPost?: { expand: boolean } }).__mcWallPost;
+            if (!ctrl || !ctrl.expand) {
+              var moreBtn = clampBody(bodyEl, item.media_key ? 3 : 9) as HTMLElement;
+              if (bodyEl.parentNode) bodyEl.parentNode.insertBefore(moreBtn, bodyEl.nextSibling);
+            }
+          }
           if (item.author_hash !== MERECAT_BOT_HASH) {
             attachOg(node, item, node.querySelector(':scope > .wall-actions, :scope > .wall-comment-actions'));
           }
@@ -509,6 +547,10 @@ export function installWall(B: Boot) {
     var cdate = el('a', 'comment-date', fmtTimeCompact(c.created_at));
     cdate.title = fmtDateTime(c.created_at);
     wallWho(head, c.author_hash, c.nick, c.faith, c.posts, cdate, c.author_admin);
+    if (c.edited_at) {
+      var cwho = head.querySelector('.wall-who');
+      if (cwho) cwho.appendChild(el('span', 'comment-edited', ' · edited'));
+    }
     var citems: any[] = [];
     if (canEditPost(c.author_hash)) citems.push(wallEditLink(c, 'comment', node));   // yours, or any as an admin
     if (wallCanDelete(c.author_hash)) citems.push(wallDeleteLink(c.id, 'comment', node));
@@ -521,6 +563,7 @@ export function installWall(B: Boot) {
     actRow.appendChild(wallCommentLike(c));
     node.appendChild(actRow);
     if (c.author_hash !== MERECAT_BOT_HASH) attachOg(node, c, actRow);
+    (node as HTMLElement & { __mcWallComment?: Record<string, unknown> }).__mcWallComment = c as Record<string, unknown>;
     return node;
   }
   function wallPostNode(p: any, expand?: boolean) {
@@ -554,6 +597,10 @@ export function installWall(B: Boot) {
     permalink.title = fmtDateTime(p.created_at);
     permalink.href = 'feed.html?post=' + p.id;
     wallWho(head, p.author_hash, p.nick, p.faith, p.posts, permalink, p.author_admin);
+    if (p.edited_at) {
+      var pwho = head.querySelector('.wall-who');
+      if (pwho) pwho.appendChild(el('span', 'comment-edited', ' · edited'));
+    }
     var pitems: any[] = [];
     if (p.author_hash && state.myHash && p.author_hash !== state.myHash && p.author_hash !== MERECAT_BOT_HASH) {
       var dm = el('a', 'comment-dm', 'Message'); dm.href = 'messages.html?dm=' + p.author_hash; pitems.push(dm);
@@ -588,6 +635,13 @@ export function installWall(B: Boot) {
         { kind: 'wall', ref: p.id });
     });
     if (expand) cs.load();
+    node.setAttribute('data-wall-post', String(p.id));
+    (node as HTMLElement & { __mcWallPost?: Record<string, unknown> }).__mcWallPost = {
+      post: p,
+      expand: !!expand,
+      acts: acts,
+      cs: cs,
+    };
     return node;
   }
 
@@ -769,7 +823,8 @@ trace('submit: feed post');
      profile wall passes no loop (it is finite and stops at the end). */
   function wallInfiniteList(fetcher: any, opts?: any) {
     opts = opts || {};
-    var wrap = el('div', 'wall-list');
+    var wrap = el('div', 'wall-list') as HTMLElement & { __mcWallList?: { prepend: (row: Record<string, unknown>, live?: boolean) => void; isFeed: boolean } };
+    if (opts.authorHash) wrap.setAttribute('data-wall-author', String(opts.authorHash));
     var status = el('p', 'comments-status');
     var sentinel = el('div', 'wall-sentinel');
     wrap.appendChild(sentinel); wrap.appendChild(status);
@@ -823,45 +878,50 @@ trace('submit: feed post');
     document.addEventListener('mc-ads-ready', function () {
       if (window.mcAds) window.mcAds.interlaceFeed(wrap);
     }, { signal: bootSig });
+    function prependFn(row: Record<string, unknown>, live?: boolean) {
+      if (!row || !row.id) return;
+      var ah = typeof row.author_hash === 'string' ? row.author_hash : '';
+      if (ah && ah !== state.myHash && isBlocked(ah)) return;
+      if (wrap.querySelector('#post-' + row.id)) return;   // already shown (dedup live vs optimistic)
+      if (status.textContent === 'No posts yet') status.textContent = '';
+      any = true;
+      var node = wallPostNode(row) as HTMLElement;
+      if (live) node.classList.add('wall-live-new');
+      var before = document.documentElement.scrollHeight;
+      wrap.insertBefore(node, wrap.firstChild);
+      /* keep the reader's place if they are scrolled down; if near the top the
+         new card simply appears (Facebook's "new post floats in"). */
+      if (live && window.scrollY > 240) {
+        window.scrollBy(0, document.documentElement.scrollHeight - before);
+        if (opts.loop) {
+          void loadLiveFeedKit().then(function (k) {
+            if (!bootSig.aborted) k.bumpFeedNewPill(section as HTMLElement, el as (tag: string, cls?: string | null, text?: string | number | null) => HTMLElement, bootSig);
+          });
+        }
+      }
+      if (live) setTimeout(function () { node.classList.remove('wall-live-new'); }, 2200);
+    }
+    wrap.__mcWallList = { prepend: prependFn, isFeed: !!opts.loop };
     return {
       wrap: wrap,
-      prepend: function (row: any, live?: boolean) {
-        any = true;
-        var node = wallPostNode(row);
-        if (wrap.querySelector('#post-' + row.id)) return;   // already shown (dedup live vs optimistic)
-        if (live) node.classList.add('wall-live-new');
-        var before = document.documentElement.scrollHeight;
-        wrap.insertBefore(node, wrap.firstChild);
-        /* keep the reader's place if they are scrolled down; if near the top the
-           new card simply appears (Facebook's "new post floats in"). */
-        if (live && window.scrollY > 240) window.scrollBy(0, document.documentElement.scrollHeight - before);
-        if (live) setTimeout(function () { node.classList.remove('wall-live-new'); }, 2200);
-      },
+      prepend: prependFn,
     };
   }
 
   function viewFeed() {
     document.title = 'Feed | Mere Catholicity';
     if (!isMember()) { viewJoin('see and post to the community feed'); return; }
-    section.appendChild(wallComposer('post', {}, function (row) { if (row && list) list.prepend(row); }));
+    section.appendChild(wallComposer('post', {}, function (row) { if (row && list) list.prepend(row as Record<string, unknown>); }));
     var list = wallInfiniteList(function (cursor: any) {
       return fetch(API + '/wall/feed', jsonPost({ key: state.key, cursor: cursor })).then(function (r) { return r.json(); });
     }, { loop: true });
+    list.wrap.setAttribute('data-wall-feed', '1');
     section.appendChild(list.wrap);
-    /* Live: a new post floats straight to the top over the WebSocket (we get only
-       the id on the wire, so fetch the row and prepend it, keeping the reader's
-       place if they are scrolled down). New COMMENTS just bump the count when
-       their post is on screen; otherwise they are ignored here. */
-    var seenLive: Record<string, boolean> = {};
-    state.onLiveWall = function (m: any) {
-      if (!m || m.t !== 'wall-post' || !m.id || seenLive[m.id]) return;
-      seenLive[m.id] = true;
-      if (list.wrap.querySelector('#post-' + m.id)) return;
-      fetch(API + '/wall/post/get', jsonPost({ key: state.key || '', id: m.id }))
-        .then(function (r) { return r.json(); })
-        .then(function (d: any) { if (d && d.ok && d.post) list.prepend(d.post, true); })
-        .catch(function () {});
-    };
+    if (window.mcLive) {
+      window.mcLive.board.sub(['feed:global']);
+      bootSig.addEventListener('abort', function () { if (window.mcLive) window.mcLive.board.leave(); }, { once: true });
+    }
+    void loadLiveFeedKit();
   }
   function bind() {
     API = B.API;
@@ -924,6 +984,21 @@ trace('submit: feed post');
   /* What ran at boot time in the old file, in the old order, after every
      module is bound: listeners, deferred initializers. */
   function run() {
+    document.addEventListener('mc-live', function (ev) {
+      var m = (ev as CustomEvent).detail as Record<string, unknown> | null;
+      if (!m) return;
+      var t = m.t;
+      if (t !== 'wall-post' && t !== 'wall-comment' && t !== 'wall-edit' && t !== 'wall-delete') return;
+      void loadLiveFeedKit().then(function (k) {
+        if (!bootSig.aborted) k.handleLiveWall(m as Record<string, unknown>, liveFeedDeps());
+      }).catch(function () {});
+    }, { signal: bootSig });
+    document.addEventListener('mc-live-resync', function () {
+      if (!document.querySelector('[data-wall-feed], [data-wall-single]')) return;
+      void loadLiveFeedKit().then(function (k) {
+        if (!bootSig.aborted) k.handleLiveWallResync(liveFeedDeps());
+      }).catch(function () {});
+    }, { signal: bootSig });
   }
   return { bind, run, exports: { SOCIAL_LABEL, SOCIAL_ORDER, closePop, mcIcon, mcSocialIcon, mediaFilename, showShareMenu, socialCfg, socialRead, viewFeed, wallActions, wallAv, wallAvatarInto, wallCommentsSection, wallComposer, wallInfiniteList, wallMediaNode, wallPostNode, wallWho } };
 }

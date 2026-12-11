@@ -268,6 +268,10 @@ async function deliverDmWord(env: Env, ctx: ExecutionContext | undefined, me: st
       mediaKey = null;
     }
   }
+  if (ctx) {
+    publishLive(env, ctx, { v: 1, t: 'dm-sync', kind: 'send', scopes: ['user:' + me], from: me, thread_id: thread.id,
+      message: { id: msg.id, sender_hash: me, body: body, created_at: now, enc: enc, media_key: mediaKey, keys: keys || undefined } });
+  }
   if (!held) {
     /* Instant delivery to every other member's own connections over their
        private user:<hash> scopes — an open thread drops it in, a badge rings
@@ -388,12 +392,16 @@ async function createDmGroup(env: Env, ctx: ExecutionContext | undefined, me: st
    the composer seals to them at once. */
 async function announceDmMembers(env: Env, ctx: ExecutionContext | undefined, threadId: number, by: string, added: string[], left: string[]) {
   const rows = added.length ? (await dmMembersPayload(env, threadId)).filter((r) => added.indexOf(r.hash) !== -1) : [];
+  const addedOut = rows.map((r) => ({ hash: r.hash, nick: r.nick || null, avatar: r.avatar || null, assigned: displayName(r.hash), pubkey: r.pubkey || null, pq_pubkey: r.pq_pubkey || null, joined_at: r.joined_at,
+    receipts: Prefs.receiptsOn(r.receipts_mode || 'auto') ? 1 : 0 }));
   const ev: HubEvent = { v: 1, t: 'dm-members', scopes: (await dmRecipients(env, threadId, by)).map((h) => 'user:' + h), from: by, thread_id: threadId, by,
-    added: rows.map((r) => ({ hash: r.hash, nick: r.nick || null, avatar: r.avatar || null, assigned: displayName(r.hash), pubkey: r.pubkey || null, pq_pubkey: r.pq_pubkey || null, joined_at: r.joined_at,
-      receipts: Prefs.receiptsOn(r.receipts_mode || 'auto') ? 1 : 0 })),
-    left };
-  if (!ev.scopes.length) return;
-  if (ctx) publishLive(env, ctx, ev); else await publishUser(env, [ev]);
+    added: addedOut, left };
+  if (ev.scopes.length) {
+    if (ctx) publishLive(env, ctx, ev); else await publishUser(env, [ev]);
+  }
+  const syncEv: HubEvent = { v: 1, t: 'dm-sync', kind: 'members', scopes: ['user:' + by], from: by, thread_id: threadId, by,
+    added: addedOut, left };
+  if (ctx) publishLive(env, ctx, syncEv); else await publishUser(env, [syncEv]);
 }
 
 /* Start a group: `members` the hashes to bring in, an optional name. */
@@ -522,6 +530,7 @@ async function handleDmName(request: Request, env: Env, ctx: ExecutionContext) {
   await sendSystemDmLine(env, thread.id, me, Dm.sysNameLine(name), { quiet: true });
   const to = await dmRecipients(env, thread.id, me);
   if (ctx && to.length) publishLive(env, ctx, { v: 1, t: 'dm-name', scopes: to.map((h) => 'user:' + h), from: me, thread_id: thread.id, name, by: me });
+  if (ctx) publishLive(env, ctx, { v: 1, t: 'dm-sync', kind: 'name', scopes: ['user:' + me], from: me, thread_id: thread.id, name, by: me });
   return json({ ok: true, thread_id: thread.id, name }, 200);
 }
 
@@ -686,7 +695,7 @@ async function handleDmThread(request: Request, env: Env, ctx: ExecutionContext)
   /* One conditional write: only when a visible word from someone else is
      newer than my stamp. Held, cleared, pre-joining and (in a group) blocked
      senders' words never trigger it. */
-  await env.DB.prepare(
+  const readRes = await env.DB.prepare(
     'UPDATE dm_members SET read_at = ?2 WHERE thread_id = ?3 AND hash = ?1 AND EXISTS(' +
     'SELECT 1 FROM dms m WHERE m.thread_id = ?3 AND COALESCE(m.held, 0) = 0 AND m.sender_hash != ?1 ' +
     'AND m.created_at > COALESCE(dm_members.read_at, 0) AND m.created_at > ?4 ' +
@@ -711,11 +720,18 @@ async function handleDmThread(request: Request, env: Env, ctx: ExecutionContext)
     'AND COALESCE(held, 0) = 0 AND opened_at IS NULL AND COALESCE(saved, 0) = 0 AND created_at > ?4 ' +
     'AND (?6 = 0 OR NOT EXISTS (SELECT 1 FROM dm_blocks bk WHERE bk.owner_hash = ?1 AND bk.blocked_hash = dms.sender_hash))'
   ).bind(me, now, thread.id, floor, ttl, kind).run();
-  /* Read receipt: if I just opened words others sent, tell every other member
-     (their user:<hash> sockets) that everything up to `now` has been seen, so
-     the senders' open threads flip those bubbles — ✓✓ once every other member
-     has — live. One event per open. */
-  if (openRes && openRes.meta && openRes.meta.changes > 0) {
+  /* Read receipt: if I just read or opened words others sent, tell every other
+     member (their user:<hash> sockets) that everything up to `now` has been
+     seen — in a group, opened_at is stamped only by the FIRST reader, so
+     gating on readRes as well ensures the 2nd..Nth readers' Seen receipts also
+     fire live. */
+  const didRead = !!(readRes && readRes.meta && readRes.meta.changes > 0);
+  const didOpen = !!(openRes && openRes.meta && openRes.meta.changes > 0);
+  if (didRead) {
+    const selfEv: HubEvent = { v: 1, t: 'dm-sync', kind: 'read', scopes: ['user:' + me], thread_id: thread.id, at: now };
+    if (ctx) publishLive(env, ctx, selfEv); else await publishUser(env, [selfEv]);
+  }
+  if (didRead || didOpen) {
     /* Reciprocal read receipts: a reader who set receipts to "off" sends none
        (and, client-side, sees none), so we only emit when their mode allows it. */
     const myPref = await env.DB.prepare('SELECT receipts_mode FROM profiles WHERE hash = ?1').bind(me).first<{ receipts_mode: string | null }>();
@@ -827,6 +843,7 @@ async function handleDmTtl(request: Request, env: Env, ctx: ExecutionContext) {
   ).bind(ttl, thread.id).run();
   const to = await dmRecipients(env, thread.id, me);
   if (ctx && to.length) publishLive(env, ctx, { v: 1, t: 'dm-ttl', scopes: to.map((h) => 'user:' + h), from: me, thread_id: thread.id, ttl });
+  if (ctx) publishLive(env, ctx, { v: 1, t: 'dm-sync', kind: 'ttl', scopes: ['user:' + me], from: me, thread_id: thread.id, ttl });
   return json({ ok: true, ttl }, 200);
 }
 
@@ -862,6 +879,7 @@ async function handleDmSave(request: Request, env: Env, ctx: ExecutionContext) {
      live (the Snapchat convention — a kept message looks kept to everyone). */
   const to = await dmRecipients(env, row.thread_id, me);
   if (ctx && to.length) publishLive(env, ctx, { v: 1, t: 'dm-save', scopes: to.map((h) => 'user:' + h), from: me, thread_id: row.thread_id, message: { id, saved, by: me } });
+  if (ctx) publishLive(env, ctx, { v: 1, t: 'dm-sync', kind: 'save', scopes: ['user:' + me], from: me, thread_id: row.thread_id, message: { id, saved, by: me } });
   return json(await cloakIds(env, { ok: true, saved, saved_by: saved ? me : null, expires_at: expires }), 200);
 }
 
@@ -906,6 +924,7 @@ async function handleDmReact(request: Request, env: Env, ctx: ExecutionContext) 
   }
   const to = await dmRecipients(env, row.thread_id, me);
   if (ctx && to.length) publishLive(env, ctx, { v: 1, t: 'dm-react', scopes: to.map((h) => 'user:' + h), from: me, thread_id: row.thread_id, message: { id, emoji, by: me } });
+  if (ctx) publishLive(env, ctx, { v: 1, t: 'dm-sync', kind: 'react', scopes: ['user:' + me], from: me, thread_id: row.thread_id, message: { id, emoji, by: me } });
   /* A reaction to ANOTHER's word rings their bell (2026-09-12): "X reacted to
      your message", landing on the message. Reacting to my own word rings
      nothing; a withdraw takes an unheard bell back. Coalesced like every bell
@@ -943,7 +962,7 @@ async function handleDmSeen(request: Request, env: Env, ctx: ExecutionContext) {
   const settings = await getAppSettings(env);
   const ttl = thread.ttl || dmDefaultTtl(settings);
   const floor = Math.max(Number(thread.cleared_at || 0), Number(thread.joined_at || 0) - 1);
-  await env.DB.prepare(
+  const readRes = await env.DB.prepare(
     'UPDATE dm_members SET read_at = ?2 WHERE thread_id = ?3 AND hash = ?1 AND EXISTS(' +
     'SELECT 1 FROM dms m WHERE m.thread_id = ?3 AND COALESCE(m.held, 0) = 0 AND m.sender_hash != ?1 ' +
     'AND m.created_at > COALESCE(dm_members.read_at, 0) AND m.created_at > ?4 ' +
@@ -954,7 +973,13 @@ async function handleDmSeen(request: Request, env: Env, ctx: ExecutionContext) {
     'AND COALESCE(held, 0) = 0 AND opened_at IS NULL AND COALESCE(saved, 0) = 0 AND created_at > ?4 ' +
     'AND (?6 = 0 OR NOT EXISTS (SELECT 1 FROM dm_blocks bk WHERE bk.owner_hash = ?1 AND bk.blocked_hash = dms.sender_hash))'
   ).bind(me, now, thread.id, floor, ttl, kind).run();
-  if (openRes && openRes.meta && openRes.meta.changes > 0) {
+  const didRead = !!(readRes && readRes.meta && readRes.meta.changes > 0);
+  const didOpen = !!(openRes && openRes.meta && openRes.meta.changes > 0);
+  if (didRead) {
+    const selfEv: HubEvent = { v: 1, t: 'dm-sync', kind: 'read', scopes: ['user:' + me], thread_id: thread.id, at: now };
+    if (ctx) publishLive(env, ctx, selfEv); else await publishUser(env, [selfEv]);
+  }
+  if (didRead || didOpen) {
     const myPref = await env.DB.prepare('SELECT receipts_mode FROM profiles WHERE hash = ?1').bind(me).first<{ receipts_mode: string | null }>();
     if (Prefs.receiptsOn((myPref && myPref.receipts_mode) || 'auto')) {
       let to = await dmRecipients(env, thread.id, me);
@@ -1029,6 +1054,8 @@ async function handleDmEdit(request: Request, env: Env, ctx: ExecutionContext) {
   const to = await dmRecipients(env, row.thread_id, me);
   if (ctx && to.length) publishLive(env, ctx, { v: 1, t: 'dm-edit', scopes: to.map((h) => 'user:' + h), from: me, thread_id: row.thread_id,
     message: { id, body, enc, edited_at: now } });
+  if (ctx) publishLive(env, ctx, { v: 1, t: 'dm-sync', kind: 'edit', scopes: ['user:' + me], from: me, thread_id: row.thread_id,
+    message: { id, body, enc, edited_at: now } });
   return json({ ok: true, id, edited_at: now }, 200);
 }
 
@@ -1064,6 +1091,8 @@ async function handleDmRedact(request: Request, env: Env, ctx: ExecutionContext)
   await env.DB.prepare('DELETE FROM dm_keys WHERE msg_id = ?1').bind(id).run();
   const to = await dmRecipients(env, row.thread_id, me);
   if (ctx && to.length) publishLive(env, ctx, { v: 1, t: 'dm-redact', scopes: to.map((h) => 'user:' + h), from: me, thread_id: row.thread_id,
+    message: { id } });
+  if (ctx) publishLive(env, ctx, { v: 1, t: 'dm-sync', kind: 'redact', scopes: ['user:' + me], from: me, thread_id: row.thread_id,
     message: { id } });
   return json({ ok: true, id, redacted: true }, 200);
 }
@@ -1208,7 +1237,7 @@ async function handleDmBlock(request: Request, env: Env) {
    clear, the thread and all its words — the keys, the reactions, the
    references — are purged so nothing persists. Keyed, not admin — you delete
    your own. */
-async function handleDmDelete(request: Request, env: Env) {
+async function handleDmDelete(request: Request, env: Env, ctx?: ExecutionContext) {
   const pre = await gated(request, env, { bucket: 'POST_LIMIT', block: true });
   if (pre instanceof Response) return pre;
   const { data, me } = pre;
@@ -1218,6 +1247,7 @@ async function handleDmDelete(request: Request, env: Env) {
   if (!thread) return json({ ok: true, purged: false }, 200);
   const now = Math.floor(Date.now() / 1000);
   await env.DB.prepare('UPDATE dm_members SET cleared_at = ?1 WHERE thread_id = ?2 AND hash = ?3').bind(now, thread.id, me).run();
+  if (ctx) publishLive(env, ctx, { v: 1, t: 'dm-sync', kind: 'clear', scopes: ['user:' + me], thread_id: thread.id });
   /* Purge when every current member has cleared (or none remains) and no
      word outlives the earliest clear, so nobody can still see anything. Held
      words count too, erring toward never destroying a word its sender might

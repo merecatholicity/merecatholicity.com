@@ -1892,6 +1892,7 @@
    "comments[].avatar:null",
    "comments[].body:string",
    "comments[].created_at:number",
+   "comments[].edited_at:null",
    "comments[].faith:null",
    "comments[].id:number",
    "comments[].liked:number",

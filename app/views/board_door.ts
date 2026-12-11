@@ -25,6 +25,8 @@ declare global {
 }
 
 interface McWindowView {
+  mcStore?: { invalidate: (prefix: string) => void };
+  mcBadges?: { refresh: (which: 'dm' | 'notif', wait?: number) => void; set: (which: 'dm' | 'notif', n: number) => void };
   mcTransport?: {
     cachedJson: (url: string, init: RequestInit | undefined, ttl: number) => Promise<unknown>;
     freshParam: (sep: string) => string;
@@ -884,4 +886,243 @@ export function mountParsedLibrary(main: Element | null): void {
     if (/^(H1|H2|H3|P|UL)$/.test(el.tagName) || el.matches('aside.mc-support, aside.mc-edition')) main.removeChild(el);
   });
   main.insertBefore(node, main.firstChild);
+}
+
+/* ---- Community Index & Category Live Updates (lazy off app/views/board.ts) ---- */
+
+export interface BoardKitLike {
+  API: string;
+  state: { key?: string; myHash?: string };
+  isMuted: (hash: string) => boolean;
+  blockedOut: (d: unknown) => boolean;
+  notifCacheSet: (n: number) => void;
+}
+
+export interface BoardIndexViewLike {
+  isConnected: boolean;
+  kit: BoardKitLike;
+  stats: Record<string, { topics?: number; posts?: number; last?: number; latest?: Record<string, unknown> }> | null;
+  unreadTotal: number;
+  byCat: Record<string, number> | null;
+  _refetchT?: ReturnType<typeof setTimeout>;
+  _unreadT?: ReturnType<typeof setTimeout>;
+}
+
+export interface BoardCatViewLike {
+  isConnected: boolean;
+  kit: BoardKitLike;
+  catKey: string;
+  pageNum: number;
+  payload: { topics: Array<Record<string, unknown>>; total?: number; per?: number; page?: number } | null;
+  unread: number[] | null;
+  _refetchT?: ReturnType<typeof setTimeout>;
+}
+
+type FetchRetryFn = (url: string, opts: RequestInit, backoff: number[]) => Promise<Response>;
+
+function boardJsonPost(b: unknown): RequestInit {
+  return { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) };
+}
+
+function boardWin(): McWindowView {
+  return typeof window !== 'undefined' ? (window as unknown as McWindowView) : {};
+}
+
+function refetchBoardUnread(view: BoardIndexViewLike): void {
+  const kit = view.kit;
+  if (!kit || !kit.state.key) return;
+  if (view._unreadT) clearTimeout(view._unreadT);
+  view._unreadT = setTimeout(() => {
+    if (!view.isConnected) return;
+    boardWin().mcStore?.invalidate(kit.API + '/board/unread');
+    fetch(kit.API + '/board/unread', boardJsonPost({ key: kit.state.key }))
+      .then((r) => r.json())
+      .then((d: { ok?: boolean; total?: number; byCat?: Record<string, number> }) => {
+        if (!view.isConnected || kit.blockedOut(d) || !d.ok) return;
+        view.unreadTotal = d.total || 0;
+        view.byCat = d.byCat || null;
+      })
+      .catch(() => {});
+  }, 600);
+}
+
+export function boardIndexResync(view: BoardIndexViewLike, fetchRetry: FetchRetryFn): void {
+  if (view._refetchT) clearTimeout(view._refetchT);
+  const kit = view.kit;
+  view._refetchT = setTimeout(() => {
+    if (!view.isConnected) return;
+    boardWin().mcStore?.invalidate(kit.API + '/board');
+    fetchRetry(kit.API + '/board?cb=' + Date.now(), {}, [1000])
+      .then((r) => r.json())
+      .then((d: { ok?: boolean; cats?: BoardIndexViewLike['stats'] }) => {
+        if (view.isConnected && d && d.ok && d.cats) view.stats = d.cats;
+      })
+      .catch(() => {});
+  }, 1500);
+  refetchBoardUnread(view);
+}
+
+export function boardIndexLive(
+  view: BoardIndexViewLike,
+  m: Record<string, unknown> | null | undefined,
+  fetchRetry: FetchRetryFn,
+): void {
+  if (!m || !view.stats) return;
+  if (m.t === 'moderation' || m.t === 'moved') {
+    boardIndexResync(view, fetchRetry);
+    return;
+  }
+  const cat = typeof m.cat === 'string' ? m.cat : '';
+  if (!cat) return;
+  const s = view.stats;
+  if (m.t === 'new-topic' && m.topic && typeof m.topic === 'object') {
+    const topic = m.topic as Record<string, unknown>;
+    const cur = s[cat] || { topics: 0, posts: 0 };
+    view.stats = {
+      ...s,
+      [cat]: {
+        ...cur,
+        topics: (cur.topics || 0) + 1,
+        posts: (cur.posts || 0) + 1,
+        last: Number(topic.last) || 0,
+        latest: {
+          topic_id: topic.id,
+          id: topic.id,
+          title: topic.title,
+          author_hash: topic.author_hash,
+          nick: topic.nick,
+          created_at: topic.created_at,
+        },
+      },
+    };
+    const ah = typeof topic.author_hash === 'string' ? topic.author_hash : '';
+    if (view.kit.state.key && ah !== view.kit.state.myHash && !(ah && view.kit.isMuted(ah))) {
+      view.unreadTotal = (view.unreadTotal || 0) + 1;
+      view.byCat = { ...(view.byCat || {}), [cat]: ((view.byCat && view.byCat[cat]) || 0) + 1 };
+    }
+  } else if (m.t === 'topic-stats') {
+    const cur = s[cat];
+    if (!cur) return;
+    const nextPosts = m.retracted ? Math.max(0, (cur.posts || 1) - 1) : (cur.posts || 0) + 1;
+    view.stats = {
+      ...s,
+      [cat]: {
+        ...cur,
+        posts: nextPosts,
+        last: Number(m.last) || 0,
+        latest: {
+          topic_id: m.topic_id,
+          id: m.last_id,
+          title: m.title || (cur.latest && cur.latest.title) || 'a thread',
+          author_hash: m.author_hash,
+          nick: m.nick,
+          created_at: m.last,
+        },
+      },
+    };
+    const ah = typeof m.author_hash === 'string' ? m.author_hash : '';
+    if (m.retracted || (view.kit.state.key && ah !== view.kit.state.myHash && !(ah && view.kit.isMuted(ah)))) {
+      refetchBoardUnread(view);
+    }
+  }
+}
+
+export function boardIndexMarkAllRead(view: BoardIndexViewLike, stampFresh: () => void): void {
+  const kit = view.kit;
+  fetch(kit.API + '/board/read-all', boardJsonPost({ key: kit.state.key }))
+    .then(() => {
+      view.unreadTotal = 0;
+      view.byCat = {};
+      boardWin().mcStore?.invalidate(kit.API + '/board/unread');
+      kit.notifCacheSet(0);
+      boardWin().mcBadges?.set('notif', 0);
+      stampFresh();
+    })
+    .catch(() => {});
+}
+
+export function boardCatResync(view: BoardCatViewLike, fetchRetry: FetchRetryFn): void {
+  if (view._refetchT) clearTimeout(view._refetchT);
+  const kit = view.kit;
+  view._refetchT = setTimeout(() => {
+    if (!view.isConnected) return;
+    boardWin().mcStore?.invalidate(kit.API + '/board/cat?cat=' + view.catKey);
+    fetchRetry(kit.API + '/board/cat?cat=' + view.catKey + '&p=' + view.pageNum + '&cb=' + Date.now(), {}, [1000])
+      .then((r) => r.json())
+      .then((d: { ok?: boolean } & BoardCatViewLike['payload']) => {
+        if (view.isConnected && d && d.ok) view.payload = d;
+      })
+      .catch(() => {});
+    if (kit.state.key) {
+      boardWin().mcStore?.invalidate(kit.API + '/board/reads');
+      fetch(kit.API + '/board/reads', boardJsonPost({ key: kit.state.key, cat: view.catKey }))
+        .then((r) => r.json())
+        .then((rd: { ok?: boolean; unread?: number[] }) => {
+          if (view.isConnected && !kit.blockedOut(rd) && rd && rd.ok) view.unread = rd.unread || [];
+        })
+        .catch(() => {});
+    }
+  }, 1500);
+}
+
+export function boardCatLive(
+  view: BoardCatViewLike,
+  m: Record<string, unknown> | null | undefined,
+  sortTopics: (arr: Array<Record<string, unknown>>) => Array<Record<string, unknown>>,
+  fetchRetry: FetchRetryFn,
+): void {
+  if (!m || !view.payload) return;
+  if (m.cat !== view.catKey && m.from !== view.catKey) return;
+  const p = view.payload;
+  if (m.t === 'new-topic' && m.cat === view.catKey && m.topic && typeof m.topic === 'object') {
+    const topic = m.topic as Record<string, unknown>;
+    const tid = Number(topic.id) || 0;
+    const ah = typeof topic.author_hash === 'string' ? topic.author_hash : '';
+    if (tid && view.kit.state.key && ah !== view.kit.state.myHash && !(ah && view.kit.isMuted(ah))) {
+      const u = Array.isArray(view.unread) ? view.unread : [];
+      if (u.indexOf(tid) === -1) view.unread = [...u, tid];
+    }
+    if (view.pageNum !== 1) return;
+    if (p.topics.some((t) => Number(t.id) === tid)) return;
+    view.payload = { ...p, topics: sortTopics([topic, ...p.topics]), total: (p.total || 0) + 1 };
+  } else if (m.t === 'topic-stats' && m.cat === view.catKey) {
+    const tid = Number(m.topic_id) || 0;
+    const ah = typeof m.author_hash === 'string' ? m.author_hash : '';
+    if (!m.retracted && tid && view.kit.state.key && ah !== view.kit.state.myHash && !(ah && view.kit.isMuted(ah))) {
+      const u = Array.isArray(view.unread) ? view.unread : [];
+      if (u.indexOf(tid) === -1) view.unread = [...u, tid];
+    }
+    if (p.topics.some((t) => Number(t.id) === tid)) {
+      const topics = p.topics.map((x) =>
+        Number(x.id) === tid
+          ? { ...x, replies: m.replies, last: m.last, last_id: m.last_id, author_hash: m.author_hash, nick: m.nick }
+          : x,
+      );
+      view.payload = { ...p, topics: sortTopics(topics) };
+    } else if (view.pageNum === 1) {
+      boardCatResync(view, fetchRetry);
+    }
+  } else if ((m.t === 'moderation' && m.act === 'delete') || m.t === 'moved') {
+    const tid = Number(m.id) || 0;
+    if (Array.isArray(view.unread) && tid) view.unread = view.unread.filter((id) => id !== tid);
+    if (!p.topics.some((t) => Number(t.id) === tid)) return;
+    view.payload = { ...p, topics: p.topics.filter((t) => Number(t.id) !== tid), total: Math.max(0, (p.total || 1) - 1) };
+  } else if (
+    m.t === 'moderation' &&
+    (m.act === 'lock' || m.act === 'unlock' || m.act === 'sticky' || m.act === 'unsticky' || m.act === 'readonly' || m.act === 'unreadonly')
+  ) {
+    const tid = Number(m.topic_id) || 0;
+    if (!p.topics.some((t) => Number(t.id) === tid)) return;
+    const topics = p.topics.map((t) =>
+      Number(t.id) === tid
+        ? {
+            ...t,
+            locked: m.locked != null ? m.locked : t.locked,
+            sticky: m.sticky != null ? m.sticky : t.sticky,
+            readonly: m.readonly != null ? m.readonly : t.readonly,
+          }
+        : t,
+    );
+    view.payload = { ...p, topics: sortTopics(topics) };
+  }
 }

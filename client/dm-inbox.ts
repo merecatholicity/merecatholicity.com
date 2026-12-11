@@ -112,6 +112,13 @@ export function installDmInbox(B: Boot) {
     var tid = Math.floor(Number(m.thread_id) || 0);
     if (v.threadId) return tid === v.threadId || (!tid && v.other && m.from === v.other) ? v : null;
     if (v.other && m.from === v.other) { if (tid && v.adopt) v.adopt(tid); return v; }
+    if (!v.threadId && v.other && m.t === 'dm-sync' && m.message && typeof (m.message as Record<string, unknown>).keys === 'object') {
+      var keys = (m.message as { keys?: Record<string, string> }).keys;
+      if (keys && v.other in keys && Object.keys(keys).length === 2) {
+        if (tid && v.adopt) v.adopt(tid);
+        return v;
+      }
+    }
     return null;
   }
 
@@ -187,6 +194,19 @@ export function installDmInbox(B: Boot) {
     if (state.dmView && state.dmView.other === m.hash && state.dmView.setPresence) state.dmView.setPresence(!!m.online);
     if (state.inboxPresence) state.inboxPresence(m.hash, !!m.online);
     if (state.profilePresence) state.profilePresence(m.hash, !!m.online);
+  }
+
+  function onLiveDmSync(m: Record<string, unknown>) {
+    var kind = m.kind;
+    if (kind === 'send') { var v = forOpen(m); if (v && v.appendSelf && m.message) v.appendSelf(m.message); }
+    else if (kind === 'edit') onLiveDmEdit(m);
+    else if (kind === 'redact') onLiveDmRedact(m);
+    else if (kind === 'react') onLiveDmReact(m);
+    else if (kind === 'save') onLiveDmSave(m);
+    else if (kind === 'ttl') onLiveDmTtl(m);
+    else if (kind === 'name') onLiveDmName(m);
+    else if (kind === 'members') onLiveDmMembers(m);
+    else if (kind === 'read' || kind === 'clear') { if (!window.mcBadges) dmUnreadCheck(true); }
   }
 
   /* ---- Direct messages ---- */
@@ -406,6 +426,7 @@ export function installDmInbox(B: Boot) {
       else if (m.t === 'dm-read') onLiveDmRead(m);
       else if (m.t === 'dm-members') onLiveDmMembers(m);
       else if (m.t === 'dm-name') onLiveDmName(m);
+      else if (m.t === 'dm-sync') onLiveDmSync(m);
       else if (m.t === 'typing') onLiveTyping(m);
       else if (m.t === 'presence') onLivePresence(m);
       else if (m.t === 'notification') onLiveNotif();

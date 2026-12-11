@@ -21,6 +21,7 @@ export function installBoard(B: Boot) {
   let attachOg: (host: HTMLElement, text: unknown, before?: Node | null) => void;
   let authorNode: (hash: any, nick: any, withSub: any, faith?: any, posts?: any) => any;
   let blockedOut: (d: any) => any;
+  let bootSig: AbortSignal;
   let browserTz: () => any;
   let busy: (el: any, p: Promise<any>) => any;
   let cachedJson: (url: any, init: any, ttl: any) => Promise<any>;
@@ -676,6 +677,11 @@ trace('submit: board post');
        Liking/commenting is gated inside wallPostNode (it opens onboarding). */
     document.title = 'Post | Mere Catholicity';
     var holder = el('div', 'wall-list'); section.appendChild(holder);
+    holder.setAttribute('data-wall-single', String(id));
+    if (window.mcLive) {
+      window.mcLive.board.sub(['feed:global']);
+      bootSig.addEventListener('abort', function () { if (window.mcLive) window.mcLive.board.leave(); }, { once: true });
+    }
     holder.appendChild(skeleton());
     fetch(API + '/wall/post/get', jsonPost({ key: state.key || '', id: id }))
       .then(function (r) { return r.json(); })
@@ -907,35 +913,44 @@ trace('submit: board post');
     section.appendChild(nav);
   }
 
-  function viewRecent(p: any) {
+  function viewRecent(p: unknown) {
     section.textContent = '';
     document.title = 'Recent activity | Community';
     segNav(1);
+    var page = Number(p) || 1;
     var box = el('div', 'mc-list');
     box.appendChild(skeleton('short'));
     section.appendChild(box);
-    cachedJson(API + '/recent?p=' + p + freshParam('&'), undefined, 45000).then(function (d: any) {
-      if (!d || !d.ok) throw new Error((d && d.error) || 'failed');
-      box.textContent = '';
-      if (!d.items.length) { box.appendChild(el('p', 'comments-status', 'Nothing here yet.')); return; }
-      d.items.forEach(function (it: any) {
-        var row = el('a', 'mc-row');
-        row.href = 'community.html?topic=' + it.topic_id + (it.parent_id ? '#comment-' + it.id : '');
-        var main = el('div', 'mc-row-main');
-        main.appendChild(el('div', 'mc-row-t', it.topic_title || 'A topic'));
-        var who = it.nick || (it.author_hash ? displayName(it.author_hash) : 'Anonymous');
-        main.appendChild(el('div', 'mc-row-s', who + (it.parent_id ? ' replied' : ' opened the topic')));
-        if (it.body) main.appendChild(el('div', 'mc-row-s', String(it.body).slice(0, 160)));
-        row.appendChild(main);
-        var svs = el('div', 'mc-row-end', fmtTimeCompact(it.created_at));
-        svs.title = fmtDateTime(it.created_at);
-        row.appendChild(svs);
-        box.appendChild(row);
+    var recentKitP = import('../app/live_feed_kit.ts');
+    var recentDeps = {
+      api: String(API || ''),
+      isMuted: function (h: string): boolean { return !!isMuted(h); },
+      displayName: function (h: string): string { return String(displayName(h) || ''); },
+      fmtTimeCompact: fmtTimeCompact as (epoch: unknown) => string,
+      fmtDateTime: fmtDateTime as (epoch: unknown) => string,
+      el: el as (tag: string, cls?: string | null, text?: string | number | null) => HTMLElement,
+    };
+    if (page === 1 && window.mcLive) {
+      window.mcLive.board.sub(['board:index']);
+      bootSig.addEventListener('abort', function () { if (window.mcLive) window.mcLive.board.leave(); }, { once: true });
+      document.addEventListener('mc-live', function (ev) {
+        const m = (ev as CustomEvent).detail as Record<string, unknown> | null;
+        if (!m || (m.t !== 'new-topic' && m.t !== 'topic-stats' && m.t !== 'moderation' && m.t !== 'moved')) return;
+        void recentKitP.then(function (k) {
+          if (!bootSig.aborted) k.handleLiveRecent(box, m, recentDeps, bootSig);
+        }).catch(function () {});
+      }, { signal: bootSig });
+      document.addEventListener('mc-live-resync', function () {
+        void recentKitP.then(function (k) {
+          if (!bootSig.aborted) k.refetchRecent(box, recentDeps, bootSig);
+        }).catch(function () {});
+      }, { signal: bootSig });
+    }
+    cachedJson(API + '/recent?p=' + p + freshParam('&'), undefined, 45000).then(function (d: Record<string, unknown> | null) {
+      if (!d || !d.ok) throw new Error((d && typeof d.error === 'string' && d.error) || 'failed');
+      return recentKitP.then(function (k) {
+        if (!bootSig.aborted) k.renderRecentItems(section as HTMLElement, box, page, d, recentDeps);
       });
-      var pager = el('p', 'board-pages');
-      if (p > 1) { var pv = el('a', null, 'Newer'); pv.href = 'community.html?recent=1&p=' + (p - 1); pager.appendChild(pv); pager.appendChild(document.createTextNode(' ')); }
-      if (d.more) { var nx = el('a', null, 'Older'); nx.href = 'community.html?recent=1&p=' + (p + 1); pager.appendChild(nx); }
-      if (pager.firstChild) section.appendChild(pager);
     }).catch(function () {
       box.textContent = '';
       box.appendChild(el('p', 'comments-status', 'Recent activity could not be loaded. Reload to retry.'));
@@ -1002,6 +1017,7 @@ trace('submit: board post');
     attachOg = B.attachOg;
     authorNode = B.authorNode;
     blockedOut = B.blockedOut;
+    bootSig = B.bootSig;
     browserTz = B.browserTz;
     busy = B.busy;
     cachedJson = B.cachedJson;

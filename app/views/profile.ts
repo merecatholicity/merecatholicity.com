@@ -154,6 +154,7 @@ class McProfile extends LitElement {
             this.tab = 'forum';
             this._ensureForum();
           }
+          this._syncLiveSub();
         }
       }).catch(() => {});
     }
@@ -173,6 +174,7 @@ class McProfile extends LitElement {
       })
       .catch(() => { if (!this.profile) this.err = 'load'; });
     this._startPresence(this.hash);
+    this._syncLiveSub();
   }
 
   disconnectedCallback() {
@@ -181,6 +183,22 @@ class McProfile extends LitElement {
       this.kit.state.profilePresence = null;
     }
     if (this._shareT) clearTimeout(this._shareT);
+    if (window.mcLive && window.mcLive.board) window.mcLive.board.leave();
+  }
+
+  _syncLiveSub() {
+    const kit = this.kit;
+    if (!kit || !(window.mcLive && window.mcLive.board)) return;
+    const hash = this.hash;
+    const hasPres = !!(kit.state.key && hash && hash !== kit.state.myHash && hash !== kit.MERECAT_BOT_HASH && /^[0-9a-f]{64}$/.test(hash));
+    if (hasPres) {
+      if (this.socialOn) window.mcLive.board.sub(['presence:' + hash, 'feed:global']);
+      else window.mcLive.board.sub(['presence:' + hash]);
+    } else if (this.socialOn) {
+      window.mcLive.board.sub(['feed:global']);
+    } else {
+      window.mcLive.board.leave();
+    }
   }
 
   /* Online or offline, under another member's name: one keyed read of
@@ -211,7 +229,6 @@ class McProfile extends LitElement {
         paint(d.online.indexOf(hash) !== -1);
       })
       .catch(() => { /* no line, no harm */ });
-    if (window.mcLive && window.mcLive.board) window.mcLive.board.sub(['presence:' + hash]);
   }
 
   editable() {
@@ -410,10 +427,14 @@ class McProfile extends LitElement {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ key: kit.state.key, hash: p.hash, cursor }),
       }).then((r) => r.json()),
-    );
+    ) as { wrap: HTMLElement; prepend?: (row: unknown, live?: boolean) => void };
+    wrap.wrap.setAttribute('data-wall-author', String(p.hash));
     if (editable) {
       host.appendChild(kit.wallComposer('post', {}, (row: unknown) => {
-        if (row) wrap.wrap.insertBefore(kit.wallPostNode(row), wrap.wrap.firstChild);
+        if (row) {
+          if (wrap.prepend) wrap.prepend(row);
+          else wrap.wrap.insertBefore(kit.wallPostNode(row), wrap.wrap.firstChild);
+        }
       }));
     }
     host.appendChild(wrap.wrap);
@@ -566,6 +587,7 @@ class McInbox extends LitElement {
   declare typing: Record<string, string>;
   declare _typingT: Record<string, ReturnType<typeof setTimeout>>;
   declare _onLive: (ev: Event) => void;
+  declare _onResync?: () => void;
 
   constructor() {
     super();
@@ -587,18 +609,48 @@ class McInbox extends LitElement {
     /* Live: a DM pushed over the private user scope bumps its thread to the top
        and rings the count, so the inbox stays current while it is open. */
     this._onLive = (ev: Event) => {
-      const det = (ev as CustomEvent).detail;
+      const det = (ev as CustomEvent).detail as Record<string, unknown> | null;
       if (!det) return;
-      if (det.t === 'dm') this.load();
-      else if (det.t === 'typing' && det.from) this._typing(String(det.from), det.state !== 'stop', Number(det.thread) || 0);
+      const kind = String(det.kind || '');
+      if (det.t === 'dm' || det.t === 'dm-members' || (det.t === 'dm-sync' && (kind === 'send' || kind === 'members' || kind === 'clear'))) {
+        this.load();
+      } else if (det.t === 'dm-name' || (det.t === 'dm-sync' && kind === 'name')) {
+        if (this.d && det.thread_id) {
+          const tid = Number(det.thread_id);
+          const nm = det.name ? String(det.name) : null;
+          this.d = {
+            ...this.d,
+            threads: this.d.threads.map((t) => Number(t.thread_id || t.id) === tid ? { ...t, name: nm } : t),
+          };
+        }
+      } else if (det.t === 'dm-sync' && kind === 'read') {
+        if (this.d && det.thread_id) {
+          const tid = Number(det.thread_id);
+          const hit = this.d.threads.find((t) => Number(t.thread_id || t.id) === tid);
+          if (hit) {
+            const cleared = Number(hit.unread) || 0;
+            const unread_total = Math.max(0, (Number(this.d.unread_total) || 0) - cleared);
+            this.d = {
+              ...this.d,
+              unread_total,
+              threads: this.d.threads.map((t) => Number(t.thread_id || t.id) === tid ? { ...t, unread: 0 } : t),
+            };
+            this.kit.dmCacheSet(unread_total);
+          }
+        }
+      } else if (det.t === 'typing' && det.from) this._typing(String(det.from), det.state !== 'stop', Number(det.thread) || 0);
     };
+    this._onResync = () => this.load();
     document.addEventListener('mc-live', this._onLive);
+    document.addEventListener('mc-live-resync', this._onResync);
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
     if (this._onLive) document.removeEventListener('mc-live', this._onLive);
+    if (this._onResync) document.removeEventListener('mc-live-resync', this._onResync);
     Object.keys(this._typingT).forEach((h) => clearTimeout(this._typingT[h]));
+    if (window.mcLive && window.mcLive.board) window.mcLive.board.leave();
   }
 
   _typing(h: string, on: boolean, thread?: number) {
@@ -737,7 +789,23 @@ class McInbox extends LitElement {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(Object.assign({ key: kit.state.key }, target)),
       }).then((r) => r.json()).then((d2: { ok?: boolean }) => {
-        if (d2.ok) { row.remove(); try { localStorage.removeItem('mc-dm-unread'); } catch {} kit.dmUnreadCheck(); }
+        if (d2.ok) {
+          if (this.d) {
+            const removedUnread = Number(t.unread) || 0;
+            const nextUnread = Math.max(0, (Number(this.d.unread_total) || 0) - removedUnread);
+            this.d = {
+              ...this.d,
+              total: Math.max(0, (Number(this.d.total) || 1) - 1),
+              unread_total: nextUnread,
+              threads: this.d.threads.filter((x) => x !== t),
+            };
+            kit.dmCacheSet(nextUnread);
+          } else {
+            row.remove();
+            try { localStorage.removeItem('mc-dm-unread'); } catch {}
+            kit.dmUnreadCheck();
+          }
+        }
       }).catch(() => {});
     };
     const msg = 'Delete this conversation? It is cleared from your inbox; the other members keep their copies until they delete it too.';
