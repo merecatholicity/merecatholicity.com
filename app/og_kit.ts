@@ -312,9 +312,15 @@ export interface OgComposerHandle {
   getChoice: () => string | null;
 }
 
+export function ogClearDmCache(): void {
+  dmPreviewCache.clear();
+  dmInflight.clear();
+}
+
 export function ogClearPublicCache(): void {
   pubCache.clear();
   inflight.clear();
+  ogClearDmCache();
 }
 
 export function ogArmComposer(
@@ -599,7 +605,8 @@ export function ogFetchDmPreview(api: string, key: string, url: string): Promise
     .then((r) => (r.ok ? r.json() : null))
     .then(async (d: unknown): Promise<DmOgEnvelope | null> => {
       const rec = d && typeof d === 'object' ? (d as { ok?: boolean; cards?: unknown[] }) : null;
-      if (!rec || !rec.ok || !Array.isArray(rec.cards) || !rec.cards.length) {
+      if (!rec || !rec.ok || !Array.isArray(rec.cards)) return null;
+      if (!rec.cards.length) {
         dmPreviewCache.set(cleanUrl, null);
         return null;
       }
@@ -635,18 +642,20 @@ export function ogFetchDmBestPreview(
     .then((r) => (r.ok ? r.json() : null))
     .then(async (d: unknown): Promise<DmOgEnvelope | null> => {
       const rec = d && typeof d === 'object' ? (d as { ok?: boolean; cards?: unknown[] }) : null;
+      if (!rec || !rec.ok || !Array.isArray(rec.cards)) {
+        const cached = urls.map((u) => dmPreviewCache.get(u) || null).filter((c): c is DmOgEnvelope => c !== null);
+        return ogPickBestCard(cached);
+      }
       const byUrl = new Map<string, DmOgEnvelope>();
-      if (rec && rec.ok && Array.isArray(rec.cards)) {
-        const built = await Promise.all(
-          rec.cards.map((rawItem) =>
-            rawItem && typeof rawItem === 'object'
-              ? buildDmEnvelope(rawItem as Record<string, unknown>)
-              : Promise.resolve(null),
-          ),
-        );
-        for (const env of built) {
-          if (env) byUrl.set(env.url, env);
-        }
+      const built = await Promise.all(
+        rec.cards.map((rawItem) =>
+          rawItem && typeof rawItem === 'object'
+            ? buildDmEnvelope(rawItem as Record<string, unknown>)
+            : Promise.resolve(null),
+        ),
+      );
+      for (const env of built) {
+        if (env) byUrl.set(env.url, env);
       }
       for (const u of uncached) {
         dmPreviewCache.set(u, byUrl.get(u) || null);

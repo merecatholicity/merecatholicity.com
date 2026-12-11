@@ -1127,8 +1127,9 @@ export function installDmThread(B: Boot) {
           ogBody.appendChild(el('span', 'dm-quote-text', env.title || env.url));
           ogBar.hidden = false;
         }
+        var canPreviewOg = !isOpsNotice && (kind !== 0 || !!otherPub);
         function runOgLookup(rawVal: string): Promise<DmOgEnvelope | null> {
-          if (!otherPub || isOpsNotice) return Promise.resolve(null);
+          if (!canPreviewOg) return Promise.resolve(null);
           if (!/https?:\/\//i.test(rawVal)) {
             dismissedOgSet.clear();
             ogDismissed = false;
@@ -1186,9 +1187,9 @@ export function installDmThread(B: Boot) {
             return p;
           }).catch(function () { return null; });
         }
-        function scheduleOgLookup() {
+        function scheduleOgLookup(delayMs?: number) {
           if (ogDebounceT) { clearTimeout(ogDebounceT); ogDebounceT = null; }
-          if (!otherPub || isOpsNotice) {
+          if (!canPreviewOg) {
             ogLookupSeq += 1;
             paintOgBar(null, '');
             return;
@@ -1200,13 +1201,14 @@ export function installDmThread(B: Boot) {
             paintOgBar(null, '');
             return;
           }
+          var wait = typeof delayMs === 'number' ? delayMs : 320;
           ogDebounceT = setTimeout(function () {
             ogDebounceT = null;
             void runOgLookup(ta.value);
-          }, 320);
+          }, wait);
         }
         function resolveOgForSend(bodyText: string): Promise<DmOgEnvelope | null> {
-          if (ogDismissed || !/https?:\/\//i.test(bodyText) || !otherPub || isOpsNotice) return Promise.resolve(null);
+          if (ogDismissed || !/https?:\/\//i.test(bodyText) || !canPreviewOg) return Promise.resolve(null);
           return loadOgKit().then(function (k) {
             var activeUrls = k.ogExtractUrls(bodyText).filter(function (u) { return !dismissedOgSet.has(u); });
             if (!activeUrls.length) return null;
@@ -1214,7 +1216,7 @@ export function installDmThread(B: Boot) {
             var key = activeUrls.join('\n');
             var excl = Array.from(dismissedOgSet);
             var fetchP = (ogInflightP && ogInflightKey === key) ? ogInflightP : k.ogFetchDmBestPreview(API, state.key, bodyText, excl);
-            var timeoutP = new Promise<DmOgEnvelope | null>(function (resolve) { setTimeout(function () { resolve(null); }, 900); });
+            var timeoutP = new Promise<DmOgEnvelope | null>(function (resolve) { setTimeout(function () { resolve(null); }, 2500); });
             return Promise.race([fetchP, timeoutP]);
           }).catch(function () { return null; });
         }
@@ -1299,11 +1301,16 @@ export function installDmThread(B: Boot) {
         attachMentions(ta);
         swipeDismissesKeyboard(ta, form);
         grow(); refresh();
+        if (/https?:\/\//i.test(ta.value)) scheduleOgLookup(40);
         /* Sparing typing signal: a "start" at most once per 3s while composing,
            a "stop" 4s after the last keystroke. WebSocket only — no HTTP. */
         var typingLastSent = 0, typingStopT = 0;
+        var ogPasted = false;
+        ta.addEventListener('paste', function () { ogPasted = true; });
         ta.addEventListener('input', function () {
-          grow(); refresh(); scheduleOgLookup();
+          var dMs = ogPasted ? 40 : 320;
+          ogPasted = false;
+          grow(); refresh(); scheduleOgLookup(dMs);
           if (!(window.mcLive && window.mcLive.member)) return;
           var now = Date.now();
           if (now - typingLastSent > 3000) { window.mcLive!.member.typing!(recipients(), 'start', threadId); typingLastSent = now; }
@@ -1435,7 +1442,6 @@ export function installDmThread(B: Boot) {
             if (ogDebounceT) { clearTimeout(ogDebounceT); ogDebounceT = null; }
             var editOgP: Promise<DmOgEnvelope | null>;
             if (ogDismissed || !/https?:\/\//i.test(body)) editOgP = Promise.resolve(null);
-            else if (currentOg && currentOgUrl && body.indexOf(currentOgUrl) !== -1) editOgP = Promise.resolve(currentOg);
             else editOgP = resolveOgForSend(body);
             send.disabled = true; spinStatus(status, 'Saving…');
             editOgP.then(function (nextOg) {

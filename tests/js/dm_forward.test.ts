@@ -11,6 +11,7 @@
  * send's sealing; the act offered on a system line or an expired attachment. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { stripTypeScriptTypes } from 'node:module';
 import { clientModule, clientAll, clientDm } from '../_support/client.ts';
 
 const src = clientDm();
@@ -21,8 +22,16 @@ const fn = (name: string, next?: string) => {
   return src.slice(i, j > i ? j : i + 8000);
 };
 /* The envelope functions and the forward's own, run out of the client. */
-const names = ['dmReplySentinel', 'dmWrapText', 'dmReplyClean', 'dmParseText', 'dmForwardPlain'];
-const body = names.map((n) => fn(n)).join('\n').replace(/\?: any\b/g, '').replace(/: any\b/g, '');
+const names = ['dmReplySentinel', 'dmWrapText', 'dmReplyClean', 'dmParseText', 'dmAttachOgPlain', 'dmForwardPlain'];
+const body = (() => {
+  const warn = process.emitWarning;
+  process.emitWarning = () => {};
+  try {
+    return stripTypeScriptTypes(names.map((n) => fn(n)).join('\n'), { mode: 'strip' });
+  } finally {
+    process.emitWarning = warn;
+  }
+})();
 const SENTINEL = String.fromCharCode(1);
 const env = new Function('window', body + '\nreturn { dmWrapText, dmParseText, dmForwardPlain };')({ mcCore: { dmReplySentinel: SENTINEL } });
 const from = 'b'.repeat(64);
@@ -41,6 +50,10 @@ test('the copy carries the words or the media envelope with the SAME object, nev
   const text = env.dmForwardPlain({ body: 'hello there', reply: { id: 9, from, kind: 'text', text: 'was' } });
   assert.equal(text.media_key, null);
   assert.deepEqual(env.dmParseText(text.plain), { text: 'hello there', reply: null, fwd: true }, 'the quote is dropped, the mark set');
+  const og = { url: 'https://example.org/p', title: 'Title', desc: 'Desc', site: 'Site', domain: 'example.org' };
+  const textOg = env.dmForwardPlain({ body: 'see https://example.org/p', reply: { id: 9, from, kind: 'text', text: 'was' }, og });
+  assert.equal(textOg.media_key, null);
+  assert.deepEqual(env.dmParseText(textOg.plain), { text: 'see https://example.org/p', reply: null, fwd: true, og }, 'the OG preview is preserved and the quote is dropped with the mark set');
   const media = env.dmForwardPlain({ media_key: 'dm/' + '1'.repeat(64), _env: { k: 'k', iv: 'iv', name: 'p.png', mime: 'image/png', size: 10, caption: 'look', reply: { id: 9, from, kind: 'text', text: 'was' } } });
   assert.equal(media.media_key, 'dm/' + '1'.repeat(64), 'the same object — nothing uploaded again');
   assert.deepEqual(JSON.parse(media.plain), { k: 'k', iv: 'iv', name: 'p.png', mime: 'image/png', size: 10, caption: 'look', fwd: 1 }, 'the file key, the caption, the mark; no quote');

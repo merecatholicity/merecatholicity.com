@@ -26,6 +26,7 @@ export function installDmPickers(B: Boot) {
   let dmScore: (q: unknown, name: unknown) => any;
   let dmSealFor: (plaintext: unknown, members: unknown) => any;
   let dmWrapText: (text: unknown, reply: unknown, fwd?: unknown) => any;
+  let dmAttachOgPlain: (plain: string, og: unknown) => string;
 
   /* What the copy carries: the words, or the media envelope with the same
      object; never the quote it answered; the mark. */
@@ -36,7 +37,15 @@ export function installDmPickers(B: Boot) {
       env.fwd = 1;
       return { plain: JSON.stringify(env), media_key: m.media_key };
     }
-    return { plain: dmWrapText(String(m.body || ''), null, true), media_key: null };
+    var rawOg = m && m.og ? m.og : null;
+    var plain = dmAttachOgPlain(dmWrapText(String(m.body || ''), null, true), rawOg);
+    if (plain.length > 16500 && rawOg && rawOg.thumb) {
+      var slim = Object.assign({}, rawOg);
+      delete slim.thumb;
+      plain = dmAttachOgPlain(dmWrapText(String(m.body || ''), null, true), slim);
+    }
+    if (plain.length > 16500) plain = dmWrapText(String(m.body || ''), null, true);
+    return { plain: plain, media_key: null };
   }
 
   /* Seal the copy for each target's current members (their roster read
@@ -279,6 +288,7 @@ export function installDmPickers(B: Boot) {
     dmScore = B.dmScore;
     dmSealFor = B.dmSealFor;
     dmWrapText = B.dmWrapText;
+    dmAttachOgPlain = B.dmAttachOgPlain;
   }
   function run() { /* nothing of this module ran at the boot's top level */ }
   return { bind, run, exports: { dmAvatarCell, dmCollageInto, dmForwardPicker, dmMemberPicker } };
