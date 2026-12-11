@@ -13,6 +13,7 @@ import {
   bumpFeedNewPill,
   handleLiveRecent,
   handleLiveWall,
+  mountFeedEnd,
   renderRecentItems,
   type LiveFeedDeps,
   type LiveRecentDeps,
@@ -643,4 +644,97 @@ test('5. DM threads and Inbox use Messenger-style infinite scroll instead of pag
   assert.match(mcInbox, /loadMore\(\)/, 'McInbox loads additional inbox conversations on scroll');
   assert.match(mcInbox, /dm-inbox-more/, 'McInbox renders infinite-scroll sentinel');
   assert.match(mcInbox, /this\._io\.disconnect\(\)/, 'McInbox cleans up IntersectionObserver in disconnectedCallback');
+});
+
+test('6. Feed stops cleanly at the end with a trampoline Back-to-top card and fresh-posts check (no circular loop)', async () => {
+  const wallSrc = read('client/wall.ts');
+  assert.doesNotMatch(wallSrc, /wall-loopmark/, 'Feed no longer renders circular loop marker');
+  assert.match(wallSrc, /mountFeedEnd\(/, 'Feed mounts the end-of-feed trampoline card');
+
+  const prevDoc = (globalThis as { document?: unknown }).document;
+  const prevWin = (globalThis as { window?: unknown }).window;
+  const prevFetch = globalThis.fetch;
+  const body = new MiniNode('body');
+  const section = new MiniNode('section');
+  const wrap = new MiniNode('div', 'wall-list');
+  const sentinel = new MiniNode('div', 'wall-sentinel');
+  const existing = new MiniNode('article', 'comment wall-post');
+  existing.id = 'post-10';
+  wrap.appendChild(existing);
+  wrap.appendChild(sentinel);
+  section.appendChild(wrap);
+  body.appendChild(section);
+
+  let scrolledTo = -1;
+  let toasted = '';
+  const prepended: Array<Record<string, unknown>> = [];
+  (wrap as unknown as { __mcWallList: unknown }).__mcWallList = {
+    isFeed: true,
+    prepend(row: Record<string, unknown>) {
+      prepended.push(row);
+      const n = new MiniNode('article', 'comment wall-post');
+      n.id = 'post-' + String(row.id);
+      wrap.insertBefore(n, wrap.firstChild);
+    },
+  };
+
+  (globalThis as { document: unknown }).document = {
+    body,
+    documentElement: { scrollHeight: 2000 },
+    querySelector: (s: string) => body.querySelector(s),
+    querySelectorAll: (s: string) => body.querySelectorAll(s),
+    createElement: (tag: string) => new MiniNode(tag),
+  };
+  (globalThis as { window: unknown }).window = {
+    scrollY: 1400,
+    innerHeight: 800,
+    matchMedia: () => ({ matches: true }),
+    scrollTo(_x: unknown, y?: unknown) {
+      scrolledTo = typeof _x === 'object' && _x ? Number((_x as { top?: number }).top || 0) : Number(y || 0);
+    },
+    addEventListener() {},
+    mcToast(msg: string) { toasted = msg; },
+  };
+  globalThis.fetch = (async () => ({
+    json: async () => ({ ok: true, posts: [{ id: 12, body: 'Fresh post' }, { id: 10, body: 'Already shown' }] }),
+  })) as unknown as typeof fetch;
+
+  try {
+    const ac = new AbortController();
+    const deps: LiveFeedDeps = {
+      api: '/api/comments',
+      key: () => 'test-key',
+      myHash: () => 'a'.repeat(64),
+      merecatBotHash: 'b'.repeat(64),
+      isBlocked: () => false,
+      el(tag, cls, text) {
+        const n = new MiniNode(tag, cls || '');
+        if (text != null) n.textContent = String(text);
+        return n as unknown as HTMLElement;
+      },
+      fillBody() {},
+      clampBody() { return new MiniNode('button') as unknown as HTMLElement; },
+      attachOg() {},
+    };
+    bumpFeedNewPill(section as unknown as HTMLElement, deps.el, ac.signal);
+    assert.ok(section.querySelector('.wall-new-pill'), 'new-posts pill present before trampoline launch');
+
+    const card = mountFeedEnd(section as unknown as HTMLElement, wrap as unknown as HTMLElement, sentinel as unknown as HTMLElement, deps, ac.signal);
+    assert.equal(mountFeedEnd(section as unknown as HTMLElement, wrap as unknown as HTMLElement, sentinel as unknown as HTMLElement, deps, ac.signal), card, 'mountFeedEnd is idempotent');
+    const btn = (card as unknown as MiniNode).querySelector('.wall-end-btn');
+    assert.ok(btn, 'end card renders Back to top button');
+    assert.equal(btn!.textContent, 'Back to top');
+
+    btn!.click();
+    await new Promise((r) => setTimeout(r, 20));
+    assert.equal(scrolledTo, 0, 'trampoline scrolls to top');
+    assert.equal(section.querySelector('.wall-new-pill'), null, 'trampoline clears floating new-posts pill');
+    assert.deepEqual(prepended.map((p) => p.id), [12], 'fresh check prepends only genuinely new posts');
+    assert.equal(toasted, '1 new post', 'toasts new posts count when fresh posts arrive');
+    ac.abort();
+  } finally {
+    globalThis.fetch = prevFetch;
+    (globalThis as { document: unknown }).document = prevDoc;
+    (globalThis as { window: unknown }).window = prevWin;
+  }
 });
