@@ -341,8 +341,23 @@ function el(tag: string, cls?: string | null, text?: string | null): HTMLElement
   }
 function initScriptureHover(signal: AbortSignal) {
   (function scriptureHover() {
+    if (signal && signal.aborted) return;
     try { if (!window.matchMedia || !window.matchMedia('(hover: hover)').matches) return; } catch (e) { return; }
     var tip: any = null, maps: Record<string, any> = {}, hideTimer: any = null, CAP = 30;
+    var activeLink: Element | null = null, showSeq = 0;
+    function hideNow() {
+      activeLink = null;
+      showSeq++;
+      if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+      if (tip) tip.hidden = true;
+    }
+    function teardown() {
+      hideNow();
+      if (tip) {
+        if (tip.parentNode) tip.parentNode.removeChild(tip);
+        tip = null;
+      }
+    }
     function bySlug(which: string, data: any, slug: string | null) {
       if (!maps[which] && data) {
         maps[which] = {};
@@ -379,8 +394,11 @@ function initScriptureHover(signal: AbortSignal) {
       tip.style.top = top + 'px';
     }
     function show(a: Element, ex: number, ey: number) {
+      activeLink = a;
+      var seq = ++showSeq;
       var dr = a.getAttribute('data-bible') === 'dr';
       (dr ? loadDr() : loadKjv()).then(function () {
+        if ((signal && signal.aborted) || seq !== showSeq || activeLink !== a || a.isConnected === false) return;
         var b = bySlug(dr ? 'dr' : 'kjv', dr ? drData : kjvData, a.getAttribute('data-slug')); if (!b) return;
         var c = +a.getAttribute('data-ch')!, ch = b.chapters[c - 1]; if (!ch) return;
         var v1 = +a.getAttribute('data-v1')!, v2 = +a.getAttribute('data-v2')!;
@@ -411,15 +429,35 @@ function initScriptureHover(signal: AbortSignal) {
     }
     document.addEventListener('mouseover', function (e: MouseEvent) {
       var a = e.target && (e.target as any).closest && (e.target as any).closest('a.scripture-link');
-      if (!a) return;
-      clearTimeout(hideTimer);
+      if (!a) {
+        if (activeLink && activeLink.isConnected === false) hideNow();
+        return;
+      }
+      if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
       show(a, e.clientX, e.clientY);
     }, { signal: signal });
     document.addEventListener('mouseout', function (e: MouseEvent) {
       var a = e.target && (e.target as any).closest && (e.target as any).closest('a.scripture-link');
       if (!a) return;
-      hideTimer = setTimeout(function () { if (tip) tip.hidden = true; }, 160);
+      var rel = e.relatedTarget as Node | null;
+      if (rel && a.contains && a.contains(rel)) return;
+      if (hideTimer) clearTimeout(hideTimer);
+      hideTimer = setTimeout(hideNow, 160);
     }, { signal: signal });
+    /* Clicking a verse link soft-navigates without firing mouseout on the
+       removed anchor, and aborting bootSig detaches the listeners while leaving
+       tip appended to document.body (following the reader across every view).
+       Dismiss immediately on press, click, soft navigation, scroll, blur, or
+       Escape, and remove the node from document.body when this boot tears down. */
+    document.addEventListener('pointerdown', hideNow, { capture: true, signal: signal });
+    document.addEventListener('click', hideNow, { capture: true, signal: signal });
+    document.addEventListener('mc-navigate', hideNow, { signal: signal });
+    document.addEventListener('keydown', function (e: KeyboardEvent) {
+      if (e.key === 'Escape') hideNow();
+    }, { signal: signal });
+    window.addEventListener('scroll', hideNow, { passive: true, signal: signal });
+    window.addEventListener('blur', hideNow, { signal: signal });
+    if (signal) signal.addEventListener('abort', teardown, { once: true });
   })();
 }
 
