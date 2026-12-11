@@ -6,9 +6,13 @@
  * paragraphs or not at all; the <i> tags leaking into the structured data a search engine reads. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync, statSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { nothing, type TemplateResult } from 'lit';
 import { page, plainText, prose, jsonLd, setOf } from '../../press/src/views.ts';
-import type { Catalogue, Title } from '../../press/src/types.ts';
+import { saleLink, type Catalogue, type Press, type Schedule, type Title } from '../../press/src/types.ts';
+import { applyRelease, normalizeAmazonUrl, validateCatalogue } from '../../press/src/validate.ts';
 
 const isTemplate = (v: unknown): v is TemplateResult => typeof v === 'object' && v !== null && 'strings' in v;
 const flat = (v: unknown): string => v === nothing || v == null || v === false ? ''
@@ -61,12 +65,12 @@ test('standalone titles omit the multi-volume picker and BookSeries schema', () 
 });
 
 test('multi-volume set links every volume above the description and emits BookSeries JSON-LD', () => {
-  const setRef = (no: number, volume: string, note?: string) => ({
+  const setRef = (no: number, volume: string, note = `Hook for ${volume}`) => ({
     slug: 'parochial-sermons',
     name: 'Parochial and Plain Sermons',
     no,
     volume,
-    ...(note ? { note } : {}),
+    note,
   });
   const v2: Title = {
     ...book,
@@ -171,6 +175,7 @@ test('5+ volume sets use the compact bookshelf grid and shorten Volume N to Vol.
       name: 'Collected Works',
       no: n,
       volume: n === 6 ? 'Book 1' : `Volume ${n}`,
+      note: `Volume ${n} hook`,
     },
   }));
   const bigCat = { ...cat, titles: vols } as unknown as Catalogue;
@@ -180,4 +185,291 @@ test('5+ volume sets use the compact bookshelf grid and shorten Volume N to Vol.
   assert.ok(h.includes('<span class="book-set-vol">Vol. 2</span>'));
   assert.ok(h.includes('<span class="book-set-vol">Book 1</span>'));
   assert.ok(!h.includes('>Volume 2<'));
+});
+
+test('live Press catalogue validates, has all 5 cover files, and renders #complete-set for all set titles', () => {
+  const root = join(dirname(fileURLToPath(import.meta.url)), '../../press');
+  const press = JSON.parse(readFileSync(join(root, 'content/press.json'), 'utf8')) as Press;
+  const titles = JSON.parse(readFileSync(join(root, 'content/titles.json'), 'utf8')) as Title[];
+  const schedule = JSON.parse(readFileSync(join(root, 'content/schedule.json'), 'utf8')) as Schedule;
+  const liveCat: Catalogue = { press, titles, schedule };
+
+  validateCatalogue(liveCat);
+
+  const setTitles = titles.filter(t => t.set);
+  assert.ok(setTitles.length >= 115, `expected at least 115 set titles, got ${setTitles.length}`);
+
+  const bySet = new Map<string, Title[]>();
+  for (const t of setTitles) {
+    for (const suffix of ['.webp', '-480.webp', '-360.webp', '-wash.webp', '.jpg']) {
+      statSync(join(root, 'content/covers', `${t.cover}${suffix}`));
+    }
+    const list = bySet.get(t.set!.slug) ?? [];
+    list.push(t);
+    bySet.set(t.set!.slug, list);
+  }
+  assert.ok(bySet.size >= 27, `expected at least 27 sets, got ${bySet.size}`);
+
+  for (const t of setTitles) {
+    const vols = bySet.get(t.set!.slug)!.slice().sort((a, b) => a.set!.no - b.set!.no);
+    const h = flat(page({ kind: 'title', title: t }, liveCat)).replace(/\s+/g, ' ');
+    assert.ok(h.includes('id="complete-set"'), `${t.slug}: missing id="complete-set"`);
+    for (const v of vols) {
+      assert.ok(h.includes(`href="/titles/${v.slug}/"`), `${t.slug}: missing link to ${v.slug}`);
+      assert.ok(h.includes(`/covers/${v.cover}-360.webp`), `${t.slug}: missing -360.webp for ${v.slug}`);
+    }
+    const liveSiblings = vols.filter(v => v.slug !== t.slug && !!saleLink(v)).length;
+    const availBadges = [...h.matchAll(/class="book-set-live">· Available</g)].length;
+    assert.equal(availBadges, liveSiblings, `${t.slug}: · Available badge count mismatch`);
+    const totalAvail = vols.filter(v => !!saleLink(v)).length;
+    if (totalAvail === vols.length) {
+      assert.ok(h.includes(`All ${vols.length} volumes available`), `${t.slug}: expected All ${vols.length} volumes available`);
+    } else if (totalAvail > 0) {
+      assert.ok(h.includes(`${totalAvail} available now`), `${t.slug}: expected ${totalAvail} available now`);
+    }
+  }
+});
+
+function makeValidCatalogue(): Catalogue {
+  const mkTitle = (slug: string, extra: Partial<Title> = {}): Title => ({
+    slug,
+    title: `Title ${slug}`,
+    author: 'Author',
+    format: 'Paperback',
+    listed: '2026-11-10',
+    cover: slug,
+    lead: ['Lead line.'],
+    description: ['Description paragraph.'],
+    collection: { slug: 'lerins-newman', no: 1, part: 'sermons' },
+    ...extra,
+  });
+  return {
+    press: {
+      name: 'Lérins Press',
+      tagline: 'Tagline',
+      url: 'https://example.org',
+      parent: { name: 'Parent', url: 'https://example.org' },
+      motto: { latin: 'L', english: 'E', source: 'S' },
+      about: ['About'],
+      privacy: ['Privacy'],
+      terms: ['Terms'],
+      social: [],
+      featured: ['v1'],
+      originals: { slug: 'miscellaneous', name: 'Originals', short: 'Originals', tagline: '', accent: '', about: [], parts: [] },
+      recommended: [],
+      affiliate: { tag: 'tag-20', thanks: [] },
+      collections: [{
+        slug: 'lerins-newman',
+        name: 'Lérins Newman',
+        short: 'Newman',
+        tagline: 'T',
+        accent: '#000',
+        about: ['A'],
+        parts: [{ slug: 'sermons', name: 'Sermons' }],
+      }],
+    },
+    titles: [
+      mkTitle('v1', {
+        title: 'Work, Volume I',
+        collection: { slug: 'lerins-newman', no: 1.1, part: 'sermons' },
+        set: { slug: 'work-set', name: 'The Work', no: 1, volume: 'Volume 1', note: 'First volume' },
+      }),
+      mkTitle('v2', {
+        title: 'Work, Volume II',
+        collection: { slug: 'lerins-newman', no: 1.2, part: 'sermons' },
+        set: { slug: 'work-set', name: 'The Work', no: 2, volume: 'Volume 2', note: 'Second volume' },
+      }),
+    ],
+    schedule: {
+      revised: '2026-12-01',
+      weeks: [{
+        week: '2026-12-07',
+        hardcover: [{ slug: 'v1' }],
+        paper: [{ slug: 'v2' }],
+      }],
+    },
+  };
+}
+
+test('validateCatalogue rejects unlinked multi-volume books, bad set metadata, and schedule drift', () => {
+  const valid = makeValidCatalogue();
+  validateCatalogue(valid);
+
+  // Fractional collection.no without set
+  {
+    const c = structuredClone(valid);
+    c.titles = [
+      { ...c.titles[0]!, slug: 'frac-solo', title: 'Single Work', collection: { slug: 'lerins-newman', no: 4.1, part: 'sermons' }, set: undefined },
+    ];
+    c.press.featured = [];
+    c.schedule = undefined;
+    assert.throws(() => validateCatalogue(c), /fractional collection number 4\.1 requires "set"/);
+  }
+
+  // Two titles sharing integer collection slot without matching set.slug
+  {
+    const c = structuredClone(valid);
+    c.titles[0]!.collection!.no = 4.1;
+    c.titles[1]!.collection!.no = 5;
+    c.titles.push(
+      { ...c.titles[0]!, slug: 'o1', title: 'Other, Volume I', collection: { slug: 'lerins-newman', no: 4.2, part: 'sermons' }, set: { slug: 'other-set', name: 'Other', no: 1, volume: 'Volume 1', note: 'Other 1' } },
+      { ...c.titles[0]!, slug: 'o2', title: 'Other, Volume II', collection: { slug: 'lerins-newman', no: 6, part: 'sermons' }, set: { slug: 'other-set', name: 'Other', no: 2, volume: 'Volume 2', note: 'Other 2' } },
+    );
+    assert.throws(() => validateCatalogue(c), /sharing collection slot lerins-newman#4 must declare the same "set"/);
+
+    const c2 = structuredClone(valid);
+    c2.titles = [
+      { ...c2.titles[0]!, slug: 'u1', title: 'First Book', collection: { slug: 'lerins-newman', no: 4, part: 'sermons' }, set: undefined },
+      { ...c2.titles[1]!, slug: 'u2', title: 'Second Book', collection: { slug: 'lerins-newman', no: 4, part: 'sermons' }, set: undefined },
+    ];
+    c2.press.featured = [];
+    c2.schedule = undefined;
+    assert.throws(() => validateCatalogue(c2), /sharing collection slot lerins-newman#4 must declare the same "set"/);
+  }
+
+  // Single ", Volume 1" title without set
+  {
+    const c = structuredClone(valid);
+    c.titles = [
+      { ...c.titles[0]!, slug: 'solo-vol', title: 'Great History, Volume 1', collection: { slug: 'lerins-newman', no: 5, part: 'sermons' }, set: undefined },
+    ];
+    c.press.featured = [];
+    c.schedule = undefined;
+    assert.throws(() => validateCatalogue(c), /solo-vol: volume marker in title .* requires "set"/);
+  }
+
+  // Prose "This book is Volume 1 of ..." without set
+  {
+    const c = structuredClone(valid);
+    c.titles = [
+      {
+        ...c.titles[0]!,
+        slug: 'prose-vol',
+        title: 'Early Letters',
+        collection: { slug: 'lerins-newman', no: 5, part: 'sermons' },
+        description: ['This book is Volume 1 of Letters.'],
+        set: undefined,
+      },
+    ];
+    c.press.featured = [];
+    c.schedule = undefined;
+    assert.throws(() => validateCatalogue(c), /prose-vol: volume marker in prose requires "set"/);
+  }
+
+  // Unlinked Book 1 / Book 2 siblings without set
+  {
+    const c = structuredClone(valid);
+    c.titles = [
+      { ...c.titles[0]!, slug: 'b1', title: 'Confessions, Book 1', collection: { slug: 'lerins-newman', no: 1, part: 'sermons' }, set: undefined },
+      { ...c.titles[1]!, slug: 'b2', title: 'Confessions, Book 2', collection: { slug: 'lerins-newman', no: 2, part: 'sermons' }, set: undefined },
+    ];
+    c.press.featured = [];
+    c.schedule = undefined;
+    assert.throws(() => validateCatalogue(c), /b1, b2: multi-volume titles must declare "set"/);
+  }
+
+  // Duplicate bare title without set
+  {
+    const c = structuredClone(valid);
+    c.titles = [
+      { ...c.titles[0]!, slug: 'd1', title: 'Same Title', subtitle: 'First Part', collection: { slug: 'lerins-newman', no: 1, part: 'sermons' }, set: undefined },
+      { ...c.titles[1]!, slug: 'd2', title: 'Same Title', subtitle: 'Second Part', collection: { slug: 'lerins-newman', no: 2, part: 'sermons' }, set: undefined },
+    ];
+    c.press.featured = [];
+    c.schedule = undefined;
+    assert.throws(() => validateCatalogue(c), /d1, d2: duplicate title "Same Title" without "set"/);
+  }
+
+  // Empty or duplicate set.note
+  {
+    const c = structuredClone(valid);
+    c.titles[0]!.set!.note = '   ';
+    assert.throws(() => validateCatalogue(c), /set\.note must be a non-empty single-line string/);
+
+    const c2 = structuredClone(valid);
+    c2.titles[1]!.set!.note = 'First volume';
+    assert.throws(() => validateCatalogue(c2), /set\.note must be distinct/);
+  }
+
+  // Non-contiguous set.no and mismatched set.name
+  {
+    const c = structuredClone(valid);
+    c.titles[1]!.set!.no = 3;
+    assert.throws(() => validateCatalogue(c), /set\.no must be 1\.\.2/);
+
+    const c2 = structuredClone(valid);
+    c2.titles[1]!.set!.name = 'Different Name';
+    assert.throws(() => validateCatalogue(c2), /share the exact same set\.name/);
+  }
+
+  // Non-increasing collection.no within a set
+  {
+    const c = structuredClone(valid);
+    c.titles[0]!.collection!.no = 2.2;
+    c.titles[1]!.collection!.no = 2.1;
+    assert.throws(() => validateCatalogue(c), /collection\.no must strictly increase/);
+  }
+
+  // Unsplit schedule placeholder marked out or with live link
+  {
+    const c = structuredClone(valid);
+    c.titles[0]!.hardcover = 'https://www.amazon.com/dp/B0HVGNHTXN';
+    c.titles[0]!.released = '2026-12-08';
+    c.schedule!.weeks[0]!.hardcover = [{ slug: 'v1', volume: 'Volume 1', out: true }];
+    assert.throws(() => validateCatalogue(c), /split multi-volume title into separate volume listings with "set"/);
+  }
+
+  // Schedule out: true without Amazon link in titles.json
+  {
+    const c = structuredClone(valid);
+    c.schedule!.weeks[0]!.hardcover = [{ slug: 'v1', out: true }];
+    assert.throws(() => validateCatalogue(c), /marked out without a hardcover Amazon link/);
+  }
+});
+
+test('normalizeAmazonUrl and applyRelease synchronize titles, featured, schedule, and set UI', () => {
+  assert.equal(normalizeAmazonUrl(' B0HVGNHTXN '), 'https://www.amazon.com/dp/B0HVGNHTXN');
+  assert.equal(normalizeAmazonUrl('https://www.amazon.com/dp/B0HVGNHTXN'), 'https://www.amazon.com/dp/B0HVGNHTXN');
+  assert.throws(() => normalizeAmazonUrl('not-an-asin'), /invalid Amazon ASIN/);
+  assert.throws(() => normalizeAmazonUrl('https://www.amazon.com/gp/product/B0HVGNHTXN'), /invalid Amazon ASIN/);
+
+  const c = makeValidCatalogue();
+  c.press.featured = ['v2', 'v1'];
+
+  // Release Volume 1 hardcover
+  applyRelease(c, { slug: 'v1', hardcover: 'B0HVGNHTX1', date: '2026-12-11' });
+  assert.equal(c.titles[0]!.hardcover, 'https://www.amazon.com/dp/B0HVGNHTX1');
+  assert.equal(c.titles[0]!.released, '2026-12-11');
+  assert.deepEqual(c.press.featured, ['v1', 'v2']);
+  assert.equal(c.schedule!.weeks[0]!.hardcover[0]!.out, true);
+  assert.equal(c.schedule!.revised, '2026-12-11');
+
+  // Schedule page marks Volume 1 Released
+  const schedHtml = flat(page({ kind: 'schedule' }, c)).replace(/\s+/g, ' ');
+  assert.match(schedHtml, /<li class="?sched-out"?><a href="\/titles\/v1\/">Work, Volume I<\/a> <span class="sched-done">✓ Released<\/span><\/li>/);
+
+  // Volume 2's showcase automatically shows 1 available now and · Available on Volume 1
+  const v2Html = flat(page({ kind: 'title', title: c.titles[1]! }, c)).replace(/\s+/g, ' ');
+  assert.ok(v2Html.includes('<span class="book-set-avail">1 available now</span>'));
+  assert.match(v2Html, /href="\/titles\/v1\/"[^>]*>.*?Volume 1 <span class="book-set-live">· Available<\/span>/);
+
+  // Adding a second format to v1 without --date preserves existing v1.released
+  applyRelease(c, { slug: 'v1', kindle: 'B0HVGNHTX2', feature: false });
+  assert.equal(c.titles[0]!.released, '2026-12-11');
+  assert.equal(c.titles[0]!.kindle, 'https://www.amazon.com/dp/B0HVGNHTX2');
+
+  // Release Volume 2 Kindle-only -> lights up paper lane on schedulePage and flips set to All 2 volumes available
+  applyRelease(c, { slug: 'v2', kindle: 'B0HVGNHTX3', date: '2026-12-12' });
+  assert.equal(c.schedule!.weeks[0]!.paper[0]!.out, true);
+  assert.equal(c.schedule!.revised, '2026-12-12');
+  const schedHtml2 = flat(page({ kind: 'schedule' }, c)).replace(/\s+/g, ' ');
+  assert.match(schedHtml2, /<li class="?sched-out"?><a href="\/titles\/v2\/">Work, Volume II<\/a> <span class="sched-done">✓ Released<\/span><\/li>/);
+  const v1Html2 = flat(page({ kind: 'title', title: c.titles[0]! }, c)).replace(/\s+/g, ' ');
+  assert.ok(v1Html2.includes('<span class="book-set-avail">All 2 volumes available</span>'));
+
+  // Releasing an unsplit schedule.json volume placeholder throws immediately
+  const unsplit = makeValidCatalogue();
+  unsplit.schedule!.weeks[0]!.hardcover = [{ slug: 'v1', volume: 'Volume 1' }];
+  assert.throws(() => applyRelease(unsplit, { slug: 'v1', hardcover: 'B0HVGNHTX9', date: '2026-12-12' }),
+    /split multi-volume title into separate volume listings with "set"/);
 });

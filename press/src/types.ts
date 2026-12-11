@@ -104,7 +104,7 @@ export interface VolumeSetRef {
   name: string;
   no: number;
   volume: string;
-  note?: string;
+  note: string;
 }
 
 export interface Title {
