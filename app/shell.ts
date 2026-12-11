@@ -849,7 +849,7 @@ customElements.define('mc-audio-dock', McAudioDock);
     var instant = false;
     var localHome = false;
     if (platformPage(url.pathname) && loadedScripts['comments.js']) {
-      if (typeof (window as any)[REG['comments.js'].boot] === 'function') {
+      if (typeof window.mcCommentsBoot === 'function') {
         teardownPage();
         instant = instantMain(url.pathname);
       }

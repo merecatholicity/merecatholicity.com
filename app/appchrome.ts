@@ -101,6 +101,13 @@ function readKey() {
 function isAdmin() {
   try { return localStorage.getItem('mc-admin') === '1'; } catch (e) { return false; }
 }
+function spinInto(node: HTMLElement, text: string): void {
+  node.textContent = '';
+  const sp = document.createElement('span');
+  sp.className = 'mc-load-in';
+  sp.setAttribute('aria-hidden', 'true');
+  node.append(sp, text);
+}
 
 /* The standard VAPID applicationServerKey decoder: base64url string -> Uint8Array
    (pushManager.subscribe needs raw bytes, not the string). */
@@ -716,13 +723,8 @@ class McSettings extends LitElement {
     if (!window.qrcode && !box.querySelector('.mc-load-in')) {
       const p = document.createElement('p');
       p.setAttribute('role', 'status');
-      p.style.margin = '0.2rem 0';
-      p.style.fontSize = '0.85em';
-      p.style.opacity = '0.75';
-      const sp = document.createElement('span');
-      sp.className = 'mc-load-in';
-      sp.setAttribute('aria-hidden', 'true');
-      p.append(sp, 'Loading QR code…');
+      p.style.cssText = 'margin:0.2rem 0;font-size:0.85em;opacity:0.75';
+      spinInto(p, 'Loading QR code…');
       box.appendChild(p);
     }
     ensureQr().then(() => {
@@ -841,10 +843,7 @@ class McSettings extends LitElement {
       const stale = !!(d.stale && d.stale.length);
       state.textContent = '';
       if (!d.unknown && d.checking) {
-        const sp = document.createElement('span');
-        sp.className = 'mc-load-in';
-        sp.setAttribute('aria-hidden', 'true');
-        state.append(sp, 'Checking…');
+        spinInto(state, 'Checking…');
       } else {
         state.textContent = d.unknown ? 'Version information is not available on this page.'
           : stale ? 'This device is running an older version of the app.' : 'This device is up to date.';
@@ -1594,14 +1593,7 @@ function mcOnboard(onDone?: any, opts?: any) {
       return;
     }
     try { sessionStorage.removeItem('mc-onboard-nick'); } catch (e) {}
-    const spinNote = (t: string): void => {
-      note.textContent = '';
-      const sp = document.createElement('span');
-      sp.className = 'mc-load-in';
-      sp.setAttribute('aria-hidden', 'true');
-      note.append(sp, t);
-    };
-    createBtn.disabled = true; spinNote('Creating…');
+    createBtn.disabled = true; spinInto(note, 'Creating…');
     kit.mintIdentity(chosenFaith, chosenDetail, nickIn.value).then(function (res: { key?: string; nickError?: string } | null) {
       revealKey(res?.key || '', res?.nickError);
     }).catch(function () { note.textContent = 'Could not create. Try again.'; createBtn.disabled = false; });
@@ -1612,11 +1604,7 @@ function mcOnboard(onDone?: any, opts?: any) {
     if (!key) { pasteIn.focus(); return; }
     if (!kit || !kit.loginWithKey) { location.href = 'profile.html'; return; }
     pasteBtn.disabled = true;
-    note.textContent = '';
-    const sp = document.createElement('span');
-    sp.className = 'mc-load-in';
-    sp.setAttribute('aria-hidden', 'true');
-    note.append(sp, 'Logging in…');
+    spinInto(note, 'Logging in…');
     kit.loginWithKey(key).then(function (ok: any) {
       /* The weak-key question is asked inside loginWithKey — the one road every
          pasted key takes — so there is nothing to say here but the outcome. A
