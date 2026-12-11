@@ -12,10 +12,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { createRequire, stripTypeScriptTypes } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import * as Core from '../../app/core.ts';
 import * as OgKit from '../../app/og_kit.ts';
+import * as dmPqc from '../../app/dm_pqc.ts';
+import { clientModule } from '../_support/client.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (rel: string) => readFileSync(join(root, rel), 'utf8');
@@ -150,11 +153,35 @@ test('5. System notices DM UX: dmLabel omits assigned hash suffix and dm-thread 
   assert.match(thread, /Automated system notices \(read-only\)/);
 });
 
+class FakeText {
+  nodeType = 3;
+  parentNode: FakeElement | null = null;
+  textContent: string;
+  constructor(text: string) {
+    this.textContent = text;
+  }
+  remove(): void {
+    if (!this.parentNode) return;
+    const idx = this.parentNode.children.indexOf(this as unknown as FakeElement);
+    if (idx >= 0) this.parentNode.children.splice(idx, 1);
+    this.parentNode = null;
+  }
+}
+
 class FakeElement {
   tagName: string;
   className = '';
   style: Record<string, string> = {};
   hidden = false;
+  disabled = false;
+  placeholder = '';
+  rows = 1;
+  maxLength = 0;
+  tabIndex = 0;
+  scrollHeight = 24;
+  offsetHeight = 24;
+  clientHeight = 24;
+  offsetWidth = 390;
   href = '';
   rel = '';
   target = '';
@@ -169,12 +196,38 @@ class FakeElement {
   parentNode: FakeElement | null = null;
   children: FakeElement[] = [];
   attrs: Record<string, string> = {};
-  listeners = new Map<string, Array<(ev: { preventDefault(): void; stopPropagation(): void }) => void>>();
+  listeners = new Map<string, Array<(ev: { key?: string; preventDefault(): void; stopPropagation(): void }) => void>>();
   private _connected = false;
   private _text = '';
 
   constructor(tag: string) {
     this.tagName = tag.toUpperCase();
+  }
+
+  get classList() {
+    const self = this;
+    const list = () => self.className.split(/\s+/).filter(Boolean);
+    return {
+      add(...names: string[]) {
+        const s = new Set(list());
+        for (const n of names) if (n) s.add(n);
+        self.className = Array.from(s).join(' ');
+      },
+      remove(...names: string[]) {
+        const drop = new Set(names);
+        self.className = list().filter((c) => !drop.has(c)).join(' ');
+      },
+      toggle(name: string, force?: boolean) {
+        const has = list().includes(name);
+        const on = force === undefined ? !has : Boolean(force);
+        if (on && !has) this.add(name);
+        else if (!on && has) this.remove(name);
+        return on;
+      },
+      contains(name: string) {
+        return list().includes(name);
+      },
+    };
   }
 
   get isConnected(): boolean {
@@ -185,15 +238,30 @@ class FakeElement {
     this._connected = v;
   }
 
+  get firstChild(): FakeElement | null {
+    return this.children[0] || null;
+  }
+
+  get nextSibling(): FakeElement | null {
+    if (!this.parentNode) return null;
+    const idx = this.parentNode.children.indexOf(this);
+    return idx >= 0 ? this.parentNode.children[idx + 1] || null : null;
+  }
+
+  get previousElementSibling(): FakeElement | null {
+    if (!this.parentNode) return null;
+    const idx = this.parentNode.children.indexOf(this);
+    return idx > 0 ? this.parentNode.children[idx - 1] || null : null;
+  }
+
   get textContent(): string {
-    return this._text;
+    if (!this.children.length) return this._text;
+    return this._text + this.children.map((c) => c.textContent).join('');
   }
 
   set textContent(v: string) {
-    if (v === '') {
-      for (const c of this.children) c.parentNode = null;
-      this.children = [];
-    }
+    for (const c of this.children) c.parentNode = null;
+    this.children = [];
     this._text = v;
   }
 
@@ -205,19 +273,19 @@ class FakeElement {
     return Object.prototype.hasOwnProperty.call(this.attrs, k) ? this.attrs[k] : null;
   }
 
-  appendChild(child: FakeElement): FakeElement {
+  appendChild(child: FakeElement | FakeText): FakeElement | FakeText {
     if (child.parentNode) child.remove();
     child.parentNode = this;
-    this.children.push(child);
+    this.children.push(child as FakeElement);
     return child;
   }
 
-  insertBefore(child: FakeElement, before: FakeElement | null): FakeElement {
+  insertBefore(child: FakeElement | FakeText, before: FakeElement | null): FakeElement | FakeText {
     if (child.parentNode) child.remove();
     const idx = before ? this.children.indexOf(before) : -1;
     child.parentNode = this;
-    if (idx >= 0) this.children.splice(idx, 0, child);
-    else this.children.push(child);
+    if (idx >= 0) this.children.splice(idx, 0, child as FakeElement);
+    else this.children.push(child as FakeElement);
     return child;
   }
 
@@ -232,59 +300,135 @@ class FakeElement {
     this.focused = true;
   }
 
-  addEventListener(type: string, fn: (ev: { preventDefault(): void; stopPropagation(): void }) => void): void {
+  blur(): void {
+    this.focused = false;
+  }
+
+  setSelectionRange(): void {}
+
+  scrollIntoView(): void {}
+
+  getBoundingClientRect() {
+    return { top: 0, left: 0, width: 390, height: 40, bottom: 40, right: 390 };
+  }
+
+  click(): void {
+    this.dispatchEvent('click');
+  }
+
+  addEventListener(type: string, fn: (ev: { key?: string; preventDefault(): void; stopPropagation(): void }) => void): void {
     const list = this.listeners.get(type) || [];
     list.push(fn);
     this.listeners.set(type, list);
   }
 
-  dispatchEvent(type: string): void {
-    const ev = { preventDefault() {}, stopPropagation() {} };
+  dispatchEvent(type: string, extra?: Record<string, unknown>): void {
+    const ev = Object.assign({ preventDefault() {}, stopPropagation() {} }, extra || {});
     for (const fn of this.listeners.get(type) || []) fn(ev);
   }
 
   private matchesPart(part: string): boolean {
-    const m = part.match(/^([a-z0-9]+)?(?:\.([a-z0-9_-]+))?$/i);
+    if ((this as unknown as { nodeType?: number }).nodeType === 3) return false;
+    let rest = part.trim();
+    const attrRe = /\[([a-z0-9_-]+)(?:="([^"]*)")?\]/gi;
+    let am: RegExpExecArray | null;
+    while ((am = attrRe.exec(rest)) !== null) {
+      const val = this.getAttribute(am[1]);
+      if (am[2] !== undefined ? val !== am[2] : val === null) return false;
+    }
+    rest = rest.replace(attrRe, '');
+    const m = rest.match(/^([a-z0-9]+)?((?:\.[a-z0-9_-]+)*)$/i);
     if (!m) return false;
-    const [, tag, cls] = m;
+    const [, tag, clsGroup] = m;
     if (tag && this.tagName !== tag.toUpperCase()) return false;
-    if (cls && !this.className.split(/\s+/).includes(cls)) return false;
+    if (clsGroup) {
+      const owned = this.className.split(/\s+/);
+      for (const cls of clsGroup.split('.').filter(Boolean)) {
+        if (!owned.includes(cls)) return false;
+      }
+    }
     return true;
   }
 
-  querySelector(selector: string): FakeElement | null {
-    const s = selector.trim();
-    if (s.startsWith(':scope > ')) {
-      const rest = s.slice(':scope > '.length);
-      const parts = rest.split(/\s*>\s*/);
-      let cur: FakeElement[] = [this];
-      for (const p of parts) {
+  private descendants(): FakeElement[] {
+    const out: FakeElement[] = [];
+    const queue: FakeElement[] = [...this.children];
+    while (queue.length) {
+      const node = queue.shift()!;
+      if (!(node instanceof FakeElement)) continue;
+      out.push(node);
+      queue.push(...node.children);
+    }
+    return out;
+  }
+
+  querySelectorAll(selector: string): FakeElement[] {
+    const tokens = selector.trim().replace(/\s*>\s*/g, ' > ').split(/\s+/).filter(Boolean);
+    if (!tokens.length) return [];
+    let cur: FakeElement[];
+    let i: number;
+    if (tokens[0] === ':scope') {
+      cur = [this];
+      i = 1;
+    } else {
+      cur = this.descendants().filter((el) => el.matchesPart(tokens[0]));
+      i = 1;
+    }
+    while (i < tokens.length) {
+      if (tokens[i] === '>') {
+        const part = tokens[i + 1];
+        if (!part) break;
         const next: FakeElement[] = [];
         for (const el of cur) {
           for (const c of el.children) {
-            if (c.matchesPart(p)) next.push(c);
+            if (c instanceof FakeElement && c.matchesPart(part) && !next.includes(c)) next.push(c);
           }
         }
         cur = next;
+        i += 2;
+      } else {
+        const part = tokens[i];
+        const next: FakeElement[] = [];
+        for (const el of cur) {
+          for (const d of el.descendants()) {
+            if (d.matchesPart(part) && !next.includes(d)) next.push(d);
+          }
+        }
+        cur = next;
+        i += 1;
       }
-      return cur[0] || null;
     }
-    const queue = [...this.children];
-    while (queue.length) {
-      const node = queue.shift()!;
-      if (node.matchesPart(s)) return node;
-      queue.push(...node.children);
-    }
-    return null;
+    return cur;
+  }
+
+  querySelector(selector: string): FakeElement | null {
+    return this.querySelectorAll(selector)[0] || null;
   }
 }
 
 function installFakeDom(): () => void {
   const prevDoc = (globalThis as { document?: unknown }).document;
+  const body = new FakeElement('body');
+  body.isConnected = true;
+  const documentElement = new FakeElement('html');
+  documentElement.isConnected = true;
+  documentElement.appendChild(body);
   (globalThis as { document: unknown }).document = {
+    body,
+    documentElement,
+    title: '',
+    readyState: 'complete',
+    activeElement: null,
     createElement(tag: string) {
       return new FakeElement(tag);
     },
+    createTextNode(text: string) {
+      return new FakeText(text);
+    },
+    createDocumentFragment() {
+      return new FakeElement('fragment');
+    },
+    addEventListener() {},
   };
   return () => {
     if (prevDoc === undefined) delete (globalThis as { document?: unknown }).document;
@@ -663,6 +807,476 @@ test('9. Persistent × dismissal on compose and edit suppresses preview while al
   } finally {
     OgKit.ogClearPublicCache();
     globalThis.fetch = prevFetch;
+    restoreDom();
+  }
+});
+
+test('10. Transient HTTP failures do not poison dmPreviewCache and immediate retry succeeds', async () => {
+  const prevFetch = globalThis.fetch;
+  OgKit.ogClearDmCache();
+  let calls = 0;
+  const targetUrl = 'https://retry.example.org/essay';
+
+  globalThis.fetch = (async () => {
+    calls += 1;
+    if (calls === 1) {
+      return new Response('service unavailable', { status: 503 });
+    }
+    return new Response(
+      JSON.stringify({
+        ok: true,
+        cards: [
+          {
+            url: targetUrl,
+            title: 'Retry Essay',
+            description: 'Recovered cleanly.',
+            site_name: 'Retry Site',
+            image: null,
+          },
+        ],
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } },
+    );
+  }) as typeof fetch;
+
+  try {
+    const first = await OgKit.ogFetchDmBestPreview('/api/comments', 'test-key', `See ${targetUrl}`);
+    assert.equal(first, null);
+    assert.equal(calls, 1);
+
+    const second = await OgKit.ogFetchDmBestPreview('/api/comments', 'test-key', `See ${targetUrl}`);
+    assert.equal(calls, 2);
+    assert.deepEqual(second, {
+      url: targetUrl,
+      title: 'Retry Essay',
+      desc: 'Recovered cleanly.',
+      site: 'Retry Site',
+      domain: 'retry.example.org',
+    });
+  } finally {
+    OgKit.ogClearDmCache();
+    globalThis.fetch = prevFetch;
+  }
+});
+
+test('11. viewDm executes OG preview unfurl, E4 send, peer decryption, and edit in a 3-person group DM while suppressing 0-key 1v1 and System notices', async () => {
+  const restoreDom = installFakeDom();
+  const prevFetch = globalThis.fetch;
+  const prevSelf = (globalThis as { self?: unknown }).self;
+  const prevWindow = (globalThis as { window?: unknown }).window;
+  const prevLocation = (globalThis as { location?: unknown }).location;
+  const prevHistory = (globalThis as { history?: unknown }).history;
+  const prevRaf = (globalThis as { requestAnimationFrame?: unknown }).requestAnimationFrame;
+  const prevStorage = (globalThis as { localStorage?: unknown }).localStorage;
+
+  if (typeof globalThis.self === 'undefined') {
+    (globalThis as { self?: unknown }).self = globalThis;
+  }
+
+  const nacl = createRequire(import.meta.url)(join(root, 'node_modules', 'tweetnacl', 'nacl.min.js')) as Record<string, unknown>;
+  const strip = (modName: string) => {
+    const warn = process.emitWarning;
+    process.emitWarning = () => {};
+    try {
+      return stripTypeScriptTypes(clientModule(modName), { mode: 'strip' });
+    } finally {
+      process.emitWarning = warn;
+    }
+  };
+
+  const dmCryptoJs = strip('dm-crypto')
+    .replace(/\bexport function installDmCrypto\b/, 'function installDmCrypto')
+    .replace("import('../app/dm_pqc.ts')", 'Promise.resolve(__dmPqc)');
+  const dmMessageJs = strip('dm-message')
+    .replace(/\bexport function installDmMessage\b/, 'function installDmMessage');
+  const dmThreadJs = strip('dm-thread')
+    .replace(/\bexport function installDmThread\b/, 'function installDmThread');
+
+  const fakeWin: Record<string, unknown> = {
+    mcCore: Core,
+    nacl,
+    innerWidth: 800,
+    scrollY: 0,
+    scrollBy() {},
+    addEventListener() {},
+    matchMedia: () => ({ matches: false }),
+    requestAnimationFrame: (fn: () => void) => setTimeout(fn, 0),
+  };
+  const storageMap = new Map<string, string>();
+  const fakeStorage = {
+    getItem: (k: string) => (storageMap.has(k) ? storageMap.get(k)! : null),
+    setItem: (k: string, v: string) => { storageMap.set(k, String(v)); },
+    removeItem: (k: string) => { storageMap.delete(k); },
+  };
+  (globalThis as { window: unknown }).window = fakeWin;
+  (globalThis as { location: unknown }).location = { search: '', hash: '', reload() {} };
+  (globalThis as { history: unknown }).history = { state: null, replaceState() {} };
+  (globalThis as { requestAnimationFrame: unknown }).requestAnimationFrame = fakeWin.requestAnimationFrame;
+  (globalThis as { localStorage: unknown }).localStorage = fakeStorage;
+
+  const installDmCrypto = (new Function('window', 'nacl', '__dmPqc', dmCryptoJs + '\nreturn installDmCrypto;')(
+    fakeWin,
+    nacl,
+    dmPqc,
+  )) as (B: Record<string, unknown>) => { bind: () => void; run: () => void; exports: Record<string, (...args: unknown[]) => unknown> };
+  const installDmMessage = (new Function('window', dmMessageJs + '\nreturn installDmMessage;')(
+    fakeWin,
+  )) as (B: Record<string, unknown>) => { bind: () => void; run: () => void; exports: Record<string, (...args: unknown[]) => unknown> };
+  const installDmThread = (new Function('window', dmThreadJs + '\nreturn installDmThread;')(
+    fakeWin,
+  )) as (B: Record<string, unknown>) => { bind: () => void; run: () => void; exports: Record<string, (...args: unknown[]) => unknown> };
+
+  function makeEl(tag: string, cls?: string | null, text?: string | number | null): FakeElement {
+    const node = new FakeElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = String(text);
+    return node;
+  }
+
+  let lastActs: { items: Array<{ label: string; fn: () => void }> } | null = null;
+  function buildHarness(key: string, myHash: string, section: FakeElement, bootSig: AbortSignal) {
+    const state: Record<string, unknown> = { key, myHash, prefs: { receipts: 'on' } };
+    const B: Record<string, unknown> = {
+      API: '/api/comments',
+      DM_CACHE: 'mc-dm-cache',
+      MERECAT_BOT_HASH: 'f'.repeat(64),
+      NACL_SRC: '',
+      appConfirm() {},
+      armHold(node: FakeElement & { __openActs?: (at: unknown) => void }, open: (at: unknown) => void) {
+        node.__openActs = open;
+      },
+      attachDraft() {},
+      attachEmoji() {},
+      attachMentions() {},
+      blockedOut: () => false,
+      bootSig,
+      buildEmojiPanel: () => {
+        const p = makeEl('div', 'emoji-panel');
+        p.hidden = true;
+        return Object.assign(p, { openPanel() {}, closePanel() {} });
+      },
+      cachedJson: () => Promise.resolve({ ok: true, calls: { enabled: false } }),
+      closeActs() {},
+      closeActsFor() {},
+      displayName: (h: unknown) => 'Member ' + String(h || '').slice(0, 4),
+      el: makeEl,
+      ensureDmStyles() {},
+      fetchRetry: (url: string, init?: RequestInit) => fetch(url, init),
+      fillBody(node: FakeElement, text: unknown) {
+        node.textContent = String(text == null ? '' : text);
+        return node;
+      },
+      fmtBytes: (n: unknown) => String(n || 0) + ' B',
+      fmtDateTime: (e: unknown) => String(e || 0),
+      fmtTimeCompact: (e: unknown) => String(e || 0),
+      getToken: () => Promise.resolve('tok-1'),
+      go() {},
+      identityAction: (label: string, fn: () => void) => {
+        const b = makeEl('button', 'btn', label);
+        b.addEventListener('click', fn);
+        return b;
+      },
+      insertEmojiItem() {},
+      liveDmBadge() {},
+      loadOgKit: () => Promise.resolve(OgKit),
+      loadingLine: (text: string, cls?: string) => makeEl('div', cls || 'load', text),
+      mcDmBlobGet: () => null,
+      mcDmBlobPut() {},
+      mcDmBlobs: [],
+      mcIcon: (name: string) => makeEl('span', 'mc-ico-' + name),
+      mediaCfg: () => Promise.resolve({ enabled: false, sections: { dm: { kinds: [], voice: false } } }),
+      mediaDownloadLink: () => makeEl('a'),
+      mediaGateFile: () => Promise.resolve(null),
+      notifCacheSet() {},
+      openActs(spec: { items: Array<{ label: string; fn: () => void }> }) {
+        lastActs = spec;
+      },
+      profileHref: (h: string) => 'profile.html?u=' + h,
+      reactPillInto() {},
+      reactionNode: (e: string) => makeEl('span', 'react', e),
+      section,
+      setBlock() {},
+      skeleton: () => makeEl('div', 'skeleton'),
+      spinStatus(node: FakeElement | null, text: string) {
+        if (node) node.textContent = text;
+      },
+      state,
+      trace() {},
+      truncate: (s: string, n: number) => String(s || '').slice(0, n),
+      utilBtnLabel: (b: FakeElement) => b,
+      voiceControl: () => makeEl('button'),
+      warmOnFocus() {},
+      dmAvatarCell: () => makeEl('span', 'dm-av'),
+      dmCollageInto(host: FakeElement) {
+        host.classList.add('dm-collage');
+      },
+      dmForwardPicker() {},
+      dmLabel: (h: unknown, nick: unknown) => String(nick || String(h || '').slice(0, 6)),
+      dmMemberPicker() {},
+      dmSeenLabel: () => 'just now',
+      dmUnreadCheck() {},
+    };
+    const cMod = installDmCrypto(B);
+    Object.assign(B, cMod.exports);
+    const mMod = installDmMessage(B);
+    Object.assign(B, mMod.exports);
+    const tMod = installDmThread(B);
+    Object.assign(B, tMod.exports);
+    cMod.bind();
+    mMod.bind();
+    tMod.bind();
+    return { B, state, crypto: cMod.exports, message: mMod.exports, thread: tMod.exports };
+  }
+
+  const bootAc = new AbortController();
+  OgKit.ogClearDmCache();
+  try {
+    const annHash = 'a'.repeat(64);
+    const bobHash = 'b'.repeat(64);
+    const cyHash = 'c'.repeat(64);
+    const opsHash = 'd'.repeat(64);
+
+    const dummySec = makeEl('section');
+    const ann = buildHarness('key-ann', annHash, dummySec, bootAc.signal);
+    const bob = buildHarness('key-bob', bobHash, makeEl('section'), bootAc.signal);
+    const cy = buildHarness('key-cy', cyHash, makeEl('section'), bootAc.signal);
+    await ann.crypto.ensureNacl();
+    await bob.crypto.ensureNacl();
+    await cy.crypto.ensureNacl();
+
+    const annPub = ann.crypto.dmB64uEnc((ann.crypto.myDmKeypair() as { publicKey: Uint8Array }).publicKey) as string;
+    const bobPub = bob.crypto.dmB64uEnc((bob.crypto.myDmKeypair() as { publicKey: Uint8Array }).publicKey) as string;
+    const cyPub = cy.crypto.dmB64uEnc((cy.crypto.myDmKeypair() as { publicKey: Uint8Array }).publicKey) as string;
+    const annPq = ann.crypto.dmMyPqPubkey() as string;
+    const bobPq = bob.crypto.dmMyPqPubkey() as string;
+    const cyPq = cy.crypto.dmMyPqPubkey() as string;
+
+    const urlPress = 'https://press.merecatholicity.com/titles/the-city-of-god/';
+    const urlEdit = 'https://example.org/patristics';
+    const ogCalls: Array<{ key?: string; urls?: string[]; ephemeral?: boolean }> = [];
+    const sendCalls: Array<Record<string, unknown>> = [];
+    const editCalls: Array<Record<string, unknown>> = [];
+    let threadResp: Record<string, unknown> = {
+      ok: true,
+      thread_id: 77,
+      ttl: 2592000,
+      total: 0,
+      page: 1,
+      per: 40,
+      messages: [],
+      other: null,
+      thread: {
+        id: 77,
+        kind: 1,
+        name: 'Patristics Reading Group',
+        ttl: 2592000,
+        members: [
+          { hash: annHash, nick: 'Ann', pubkey: annPub, pq_pubkey: annPq, is_me: 1, receipts: 1 },
+          { hash: bobHash, nick: 'Bob', pubkey: bobPub, pq_pubkey: bobPq, is_me: 0, receipts: 1 },
+          { hash: cyHash, nick: 'Cy', pubkey: cyPub, pq_pubkey: cyPq, is_me: 0, receipts: 1 },
+        ],
+      },
+    };
+
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const u = String(input);
+      const body = init && init.body ? (JSON.parse(String(init.body)) as Record<string, unknown>) : {};
+      if (u.endsWith('/dm/thread')) {
+        return new Response(JSON.stringify(threadResp), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      if (u.endsWith('/og')) {
+        ogCalls.push(body as { key?: string; urls?: string[]; ephemeral?: boolean });
+        const urls = Array.isArray(body.urls) ? body.urls : [];
+        const cards = urls
+          .map((item) => {
+            if (item === urlPress) {
+              return {
+                url: urlPress,
+                title: 'The City of God',
+                description: 'St. Augustine abridged',
+                site_name: 'Mere Catholicity Press',
+                image: null,
+              };
+            }
+            if (item === urlEdit) {
+              return {
+                url: urlEdit,
+                title: 'Patristics Essay',
+                description: 'Early church notes',
+                site_name: 'Example',
+                image: null,
+              };
+            }
+            return null;
+          })
+          .filter(Boolean);
+        return new Response(JSON.stringify({ ok: true, cards }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      if (u.endsWith('/dm/send')) {
+        sendCalls.push(body);
+        return new Response(JSON.stringify({ ok: true, id: 101, thread_id: 77, created_at: 1784160000 }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+      if (u.endsWith('/dm/edit')) {
+        editCalls.push(body);
+        return new Response(JSON.stringify({ ok: true, edited_at: 1784160100 }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+      return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    }) as typeof fetch;
+
+    const section = (ann.B.section as FakeElement);
+    section.isConnected = true;
+    (document.body as unknown as FakeElement).appendChild(section);
+    ann.thread.viewDm({ thread: 77 });
+
+    await waitFor(() => section.querySelector('.dm-c-ta') !== null && section.querySelector('.dm-c-send') !== null);
+    const ta = section.querySelector('.dm-c-ta')!;
+    const sendBtn = section.querySelector('.dm-c-send')!;
+    const ogBar = section.querySelector('.dm-og-bar')!;
+    assert.equal(ta.disabled, false);
+    assert.equal(sendBtn.disabled, false);
+
+    // 1. Paste a link into the 3-person group DM composer and verify .dm-og-bar unfurls
+    ta.value = `Read ${urlPress}`;
+    ta.dispatchEvent('paste');
+    ta.dispatchEvent('input');
+
+    await waitFor(() => !ogBar.hidden && ogBar.textContent.includes('The City of God'));
+    assert.equal(ogCalls.length, 1);
+    assert.equal(ogCalls[0].ephemeral, true);
+    assert.ok(ogBar.textContent.includes('press.merecatholicity.com'));
+
+    // 2. Click send: E4. ciphertext sealed for all 3 members, OG painted on Ann's local echo, and Bob & Cy decrypt it
+    sendBtn.click();
+    await waitFor(() => sendCalls.length === 1 && section.querySelector('.dm-list [data-dmid="101"] .mc-og-slot > a.mc-og') !== null);
+
+    const sentPayload = sendCalls[0];
+    assert.equal(sentPayload.thread_id, 77);
+    assert.equal(sentPayload.enc, 4);
+    assert.equal(String(sentPayload.body).slice(0, 3), 'E4.');
+    const sentKeys = sentPayload.keys as Record<string, string>;
+    assert.deepEqual(Object.keys(sentKeys).sort(), [annHash, bobHash, cyHash].sort());
+
+    const annEchoCard = section.querySelector('.dm-list [data-dmid="101"] .mc-og-slot > a.mc-og')!;
+    assert.equal(annEchoCard.href, urlPress);
+
+    const expectedOg = {
+      url: urlPress,
+      title: 'The City of God',
+      desc: 'St. Augustine abridged',
+      site: 'Mere Catholicity Press',
+      domain: 'press.merecatholicity.com',
+    };
+    const peerCtx = { kind: 1, pubOf: (h: string) => (h === annHash ? annPub : null), nameOf: (h: string) => h.slice(0, 4) };
+    const bobWire = {
+      id: 101,
+      sender_hash: annHash,
+      enc: 4,
+      body: sentPayload.body,
+      sealed: sentKeys[bobHash],
+      created_at: 1784160000,
+      reactions: [],
+    };
+    const cyWire = { ...bobWire, sealed: sentKeys[cyHash] };
+
+    const bobPt = bob.message.dmParseText(bob.crypto.dmPlain(bobWire, peerCtx)) as { text: string; og?: unknown };
+    const cyPt = cy.message.dmParseText(cy.crypto.dmPlain(cyWire, peerCtx)) as { text: string; og?: unknown };
+    assert.equal(bobPt.text, `Read ${urlPress}`);
+    assert.deepEqual(bobPt.og, expectedOg);
+    assert.equal(cyPt.text, `Read ${urlPress}`);
+    assert.deepEqual(cyPt.og, expectedOg);
+
+    const bobNode = bob.message.dmRenderMsg({ ...bobWire }, peerCtx) as FakeElement;
+    await waitFor(() => bobNode.querySelector('.mc-og-slot > a.mc-og') !== null);
+    assert.equal(bobNode.querySelector('.mc-og-slot > a.mc-og')!.href, urlPress);
+
+    // 3. Edit the sent message in the 3-person group DM with a new URL and verify re-sealed E4. edit carries updated OG
+    const annBubble = section.querySelector('.dm-list [data-dmid="101"]') as FakeElement & { __openActs?: (at: unknown) => void };
+    assert.ok(annBubble.__openActs, 'bubble arms action surface');
+    annBubble.__openActs!(null);
+    const editAct = lastActs!.items.find((it) => it.label === 'Edit');
+    assert.ok(editAct, 'Edit action offered on own group message');
+    editAct.fn();
+    assert.equal(ta.value, `Read ${urlPress}`);
+    assert.equal(ogBar.hidden, false);
+
+    ta.value = `Actually read ${urlEdit}`;
+    ta.dispatchEvent('paste');
+    ta.dispatchEvent('input');
+    await waitFor(() => !ogBar.hidden && ogBar.textContent.includes('Patristics Essay'));
+
+    sendBtn.click();
+    await waitFor(() => editCalls.length === 1 && annBubble.querySelector('.mc-og-slot > a.mc-og')!.href === 'away.html?url=' + encodeURIComponent(urlEdit));
+
+    const editPayload = editCalls[0];
+    assert.equal(editPayload.thread_id, 77);
+    assert.equal(editPayload.id, 101);
+    assert.equal(editPayload.enc, 4);
+    assert.equal(String(editPayload.body).slice(0, 3), 'E4.');
+
+    const bobEditedPt = bob.message.dmParseText(
+      bob.crypto.dmPlain({ ...bobWire, body: editPayload.body }, peerCtx),
+    ) as { text: string; og?: unknown };
+    const cyEditedPt = cy.message.dmParseText(
+      cy.crypto.dmPlain({ ...cyWire, body: editPayload.body }, peerCtx),
+    ) as { text: string; og?: unknown };
+    assert.equal(bobEditedPt.text, `Actually read ${urlEdit}`);
+    assert.deepEqual(bobEditedPt.og, {
+      url: urlEdit,
+      title: 'Patristics Essay',
+      desc: 'Early church notes',
+      site: 'Example',
+      domain: 'example.org',
+    });
+    assert.deepEqual(cyEditedPt.og, bobEditedPt.og);
+
+    // 4. Unestablished 1v1 DM (otherPub: null) and System notices (isOpsNotice: true) make 0 /og requests
+    const ogCallsBefore = ogCalls.length;
+    for (const caseData of [
+      {
+        target: { with: bobHash },
+        resp: { ok: true, thread_id: 0, total: 0, page: 1, per: 40, messages: [], other: { hash: bobHash, nick: 'Bob', pubkey: null } },
+        url: 'https://example.org/unestablished',
+      },
+      {
+        target: { with: opsHash },
+        resp: { ok: true, thread_id: 88, total: 0, page: 1, per: 40, messages: [], other: { hash: opsHash, nick: 'System notices', pubkey: null } },
+        url: 'https://example.org/ops-notice',
+      },
+    ]) {
+      section.textContent = '';
+      threadResp = caseData.resp;
+      ann.thread.viewDm(caseData.target);
+      await waitFor(() => section.querySelector('.dm-c-ta') !== null);
+      const taDisabled = section.querySelector('.dm-c-ta')!;
+      assert.equal(taDisabled.disabled, true);
+      taDisabled.value = `Link ${caseData.url}`;
+      taDisabled.dispatchEvent('paste');
+      taDisabled.dispatchEvent('input');
+      await new Promise((r) => setTimeout(r, 80));
+      assert.equal(ogCalls.length, ogCallsBefore, 'must make 0 /og requests when disabled');
+    }
+  } finally {
+    bootAc.abort();
+    OgKit.ogClearDmCache();
+    globalThis.fetch = prevFetch;
+    if (prevSelf === undefined) delete (globalThis as { self?: unknown }).self;
+    else (globalThis as { self: unknown }).self = prevSelf;
+    if (prevWindow === undefined) delete (globalThis as { window?: unknown }).window;
+    else (globalThis as { window: unknown }).window = prevWindow;
+    if (prevLocation === undefined) delete (globalThis as { location?: unknown }).location;
+    else (globalThis as { location: unknown }).location = prevLocation;
+    if (prevHistory === undefined) delete (globalThis as { history?: unknown }).history;
+    else (globalThis as { history: unknown }).history = prevHistory;
+    if (prevRaf === undefined) delete (globalThis as { requestAnimationFrame?: unknown }).requestAnimationFrame;
+    else (globalThis as { requestAnimationFrame: unknown }).requestAnimationFrame = prevRaf;
+    if (prevStorage === undefined) delete (globalThis as { localStorage?: unknown }).localStorage;
+    else (globalThis as { localStorage: unknown }).localStorage = prevStorage;
     restoreDom();
   }
 });
