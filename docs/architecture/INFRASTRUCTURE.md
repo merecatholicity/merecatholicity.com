@@ -201,6 +201,7 @@ on page one.)
 - **Feed retires circular looping for a finite end card with trampoline back-to-top (2026-12-10)** — `log/2026-12.md`
 - **Group DM OpenGraph link previews, text-forward preview preservation, and non-poisoning DM unfurl cache (2026-12-11)** — `log/2026-12.md`
 - **Sharp DM link previews: the sealed thumbnail at 800px WebP, the caps raised to hold it (2026-12-11)** — `log/2026-12.md`
+- **Lérins Press multi-volume set showcase, cover shelf, `BookSeries` structured data, and build guard (2026-12-11)** — `log/2026-12.md`
 
 ### Testing policy
 

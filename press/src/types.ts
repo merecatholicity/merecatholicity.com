@@ -98,6 +98,15 @@ export interface Recommended {
   coverSize?: [number, number];
 }
 
+/** A title's membership in a multi-volume work or series, linking every volume's listing and cover. */
+export interface VolumeSetRef {
+  slug: string;
+  name: string;
+  no: number;
+  volume: string;
+  note?: string;
+}
+
 export interface Title {
   slug: string;
   title: string;
@@ -143,6 +152,8 @@ export interface Title {
    *  cover and one number (its own collection's), drawn in each of those parts as well as its own,
    *  never twice in one. */
   alsoIn?: { collection: string; part: string }[];
+  /** Its place in a multi-volume work or reader set, linking every volume's listing and cover. */
+  set?: VolumeSetRef;
   /** The link-preview card's path (1200x630, scripts/cards.ts). The build fills it: never
    *  written in titles.json. */
   card?: string;

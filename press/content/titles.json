@@ -110,6 +110,13 @@
       "no": 4.1,
       "part": "anglican"
     },
+    "set": {
+      "slug": "tracts-for-the-times",
+      "name": "Tracts for the Times",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "Tracts of 1833–1836, Catena Patrum I & the Roman Breviary"
+    },
     "lead": [
       "Newman's own Tracts for the Times from 1833 to 1836, from his first appeal to the clergy to the first Catena Patrum and the study of the Roman Breviary."
     ],
@@ -139,6 +146,13 @@
       "slug": "lerins-newman",
       "no": 4.2,
       "part": "anglican"
+    },
+    "set": {
+      "slug": "tracts-for-the-times",
+      "name": "Tracts for the Times",
+      "no": 2,
+      "volume": "Volume 2",
+      "note": "Tracts of 1836–1838, Purgatory, Reserve & the Canon"
     },
     "lead": [
       "Newman's later Tracts for the Times: the end of his study of the Roman Breviary, the second Catena Patrum, On Purgatory, and his English version of the private prayers of Lancelot Andrewes."
@@ -171,6 +185,13 @@
       "no": 5,
       "part": "anglican"
     },
+    "set": {
+      "slug": "parochial-and-plain-sermons",
+      "name": "Parochial and Plain Sermons",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "Holiness & Secret Faults"
+    },
     "lead": [
       "The first of eight volumes of Newman’s parish sermons, opening with Holiness Necessary for Future Blessedness and Secret Faults, plain preaching on what it costs to take the Christian religion seriously."
     ],
@@ -199,6 +220,13 @@
       "slug": "lerins-newman",
       "no": 6,
       "part": "anglican"
+    },
+    "set": {
+      "slug": "parochial-and-plain-sermons",
+      "name": "Parochial and Plain Sermons",
+      "no": 2,
+      "volume": "Volume 2",
+      "note": "The Festivals of the Church Year"
     },
     "lead": [
       "The second volume of Newman’s parish sermons keeps the holy days of the Church year, from St Andrew in late November through Christmas, the feasts of the apostles and evangelists, and on to All Saints."
@@ -229,6 +257,13 @@
       "no": 7,
       "part": "anglican"
     },
+    "set": {
+      "slug": "parochial-and-plain-sermons",
+      "name": "Parochial and Plain Sermons",
+      "no": 3,
+      "volume": "Volume 3",
+      "note": "Old Testament Lives & the Church"
+    },
     "lead": [
       "Old Testament lives from Abraham to Jeroboam, then the visible Church, baptism and the Daily Service, in the third volume of the parish sermons Newman preached at St Mary’s in Oxford."
     ],
@@ -258,6 +293,13 @@
       "no": 8,
       "part": "anglican"
     },
+    "set": {
+      "slug": "parochial-and-plain-sermons",
+      "name": "Parochial and Plain Sermons",
+      "no": 4,
+      "volume": "Volume 4",
+      "note": "The Invisible World & Faith"
+    },
     "lead": [
       "Sermons on the unseen world that surrounds ordinary life, among them The Invisible World, The Ventures of Faith and Watching, in the fourth volume of Newman’s parish preaching at Oxford."
     ],
@@ -284,6 +326,13 @@
       "slug": "lerins-newman",
       "no": 9,
       "part": "anglican"
+    },
+    "set": {
+      "slug": "parochial-and-plain-sermons",
+      "name": "Parochial and Plain Sermons",
+      "no": 5,
+      "volume": "Volume 5",
+      "note": "Advent to the Eve of Lent"
     },
     "lead": [
       "From Advent to the eve of Lent, the fifth volume of Newman’s parish sermons, with Unreal Words, The Thought of God, the Stay of the Soul, and a run of sermons on righteousness and on sin in the baptized."
@@ -312,6 +361,13 @@
       "no": 10,
       "part": "anglican"
     },
+    "set": {
+      "slug": "parochial-and-plain-sermons",
+      "name": "Parochial and Plain Sermons",
+      "no": 6,
+      "volume": "Volume 6",
+      "note": "Lent, the Passion & Eastertide"
+    },
     "lead": [
       "The sixth volume of Newman’s parish sermons follows the Church from the first Sunday in Lent through the Passion and Easter to Ascensiontide, Whitsuntide and Trinity Sunday."
     ],
@@ -339,6 +395,13 @@
       "no": 11,
       "part": "anglican"
     },
+    "set": {
+      "slug": "parochial-and-plain-sermons",
+      "name": "Parochial and Plain Sermons",
+      "no": 7,
+      "volume": "Volume 7",
+      "note": "Eighteen Plain Sermons"
+    },
     "lead": [
       "Eighteen sermons Newman gave to the Tractarians’ series of Plain Sermons, from The Lapse of Time at the turn of the year to The Crucifixion, Mental Prayer and Steadfastness in Old Paths."
     ],
@@ -365,6 +428,13 @@
       "slug": "lerins-newman",
       "no": 12,
       "part": "anglican"
+    },
+    "set": {
+      "slug": "parochial-and-plain-sermons",
+      "name": "Parochial and Plain Sermons",
+      "no": 8,
+      "volume": "Volume 8",
+      "note": "Divine Calls & Closing Sermons"
     },
     "lead": [
       "The last volume of Newman’s parish sermons, with Divine Calls, The Call of David, Jeremiah, a Lesson for the Disappointed and The Shepherd of Our Souls, on how God calls and leads an ordinary life."
@@ -419,6 +489,13 @@
       "slug": "lerins-newman",
       "no": 14,
       "part": "anglican"
+    },
+    "set": {
+      "slug": "the-via-media",
+      "name": "The Via Media",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "The Prophetical Office of the Church"
     },
     "lead": [
       "Newman’s lectures of 1837 on the teaching authority of the Church, his fullest case for an English way between Rome and popular Protestantism, reissued forty years later with a long preface answering it as a Catholic."
@@ -539,6 +616,13 @@
       "no": 18,
       "part": "anglican"
     },
+    "set": {
+      "slug": "the-via-media",
+      "name": "The Via Media",
+      "no": 2,
+      "volume": "Volume 2",
+      "note": "Occasional Letters & Tracts, with Tract 90"
+    },
     "lead": [
       "Newman’s occasional writings of 1830 to 1841, from a letter on the Church Missionary Society to Tract 90 and its censure, gathered late in his life with notes he added as a Catholic."
     ],
@@ -653,6 +737,13 @@
       "slug": "lerins-newman",
       "no": 22,
       "part": "catholic"
+    },
+    "set": {
+      "slug": "difficulties-of-anglicans",
+      "name": "Certain Difficulties Felt by Anglicans in Catholic Teaching",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "Twelve Lectures on the Movement of 1833 & the Church"
     },
     "lead": [
       "Five years after leaving the Church of England, Newman spoke to the friends of the Oxford Movement who had stayed in it, and argued that the movement had never drawn its life from the national church."
@@ -818,6 +909,13 @@
       "no": 28,
       "part": "catholic"
     },
+    "set": {
+      "slug": "difficulties-of-anglicans",
+      "name": "Certain Difficulties Felt by Anglicans in Catholic Teaching",
+      "no": 2,
+      "volume": "Volume 2 · I",
+      "note": "A Letter to the Rev. E. B. Pusey on His Recent Eirenicon"
+    },
     "lead": [
       "Newman’s reply to his old friend Pusey sets out what Catholics believe about the Virgin Mary, drawing on the Fathers, and separates that belief from the devotions that had grown up around it."
     ],
@@ -933,6 +1031,13 @@
       "no": 32,
       "part": "catholic"
     },
+    "set": {
+      "slug": "difficulties-of-anglicans",
+      "name": "Certain Difficulties Felt by Anglicans in Catholic Teaching",
+      "no": 3,
+      "volume": "Volume 2 · II",
+      "note": "A Letter to the Duke of Norfolk on Conscience & the Papacy"
+    },
     "lead": [
       "When Gladstone charged that Catholics after the Vatican Council could not be fully loyal subjects, Newman answered with an account of papal authority, its limits and the rights of conscience."
     ],
@@ -959,6 +1064,13 @@
       "no": 33,
       "part": "catholic"
     },
+    "set": {
+      "slug": "select-treatises-of-st-athanasius",
+      "name": "Select Treatises of St. Athanasius",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "The Treatises in Defence of Nicaea against the Arians"
+    },
     "lead": [
       "Newman’s own translation of the treatises in which Athanasius defended the Council of Nicaea against the Arians, made for the Oxford Library of the Fathers and revised by him as a Catholic in 1881."
     ],
@@ -984,6 +1096,13 @@
       "slug": "lerins-newman",
       "no": 34,
       "part": "catholic"
+    },
+    "set": {
+      "slug": "select-treatises-of-st-athanasius",
+      "name": "Select Treatises of St. Athanasius",
+      "no": 2,
+      "volume": "Volume 2",
+      "note": "Doctrinal & Historical Notes on the Arian Controversy"
     },
     "lead": [
       "The second volume of Newman’s Athanasius is his own reference book to the Arian controversy, a series of short articles on its persons, doctrines and Greek terms, arranged in alphabetical order."
@@ -1117,6 +1236,13 @@
       "no": 39,
       "part": "collected"
     },
+    "set": {
+      "slug": "essays-critical-and-historical",
+      "name": "Essays Critical and Historical",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "Nine Oxford Essays on Poetry, Rationalism & Tradition"
+    },
     "lead": [
       "Nine essays from Newman’s Oxford years, on poetry, rationalism, tradition and the prospects of the English Church, reprinted by him in 1871 with notes on where his mind had since changed."
     ],
@@ -1142,6 +1268,13 @@
       "slug": "lerins-newman",
       "no": 40,
       "part": "collected"
+    },
+    "set": {
+      "slug": "essays-critical-and-historical",
+      "name": "Essays Critical and Historical",
+      "no": 2,
+      "volume": "Volume 2",
+      "note": "Later British Critic Essays & Newman’s Catholic Notes"
     },
     "lead": [
       "The last of Newman’s Anglican journalism, from the British Critic of 1840 to 1842, together with his Catholic review of Keble’s Lyra Innocentium and the notes he added in 1871."
@@ -1221,6 +1354,13 @@
       "no": 43,
       "part": "collected"
     },
+    "set": {
+      "slug": "historical-sketches",
+      "name": "Historical Sketches",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "The Turks, Cicero, Apollonius & Primitive Christianity"
+    },
     "lead": [
       "Newman’s lectures of 1853 on the history of the Turks, given as Russia and Turkey moved toward war, with his early encyclopedia articles on Cicero and Apollonius of Tyana and his Anglican papers on primitive Christianity."
     ],
@@ -1247,6 +1387,13 @@
       "no": 44,
       "part": "collected"
     },
+    "set": {
+      "slug": "historical-sketches",
+      "name": "Historical Sketches",
+      "no": 2,
+      "volume": "Volume 2",
+      "note": "The Church of the Fathers, St. Chrysostom & Theodoret"
+    },
     "lead": [
       "Portraits of the Fathers drawn from their own letters and lives, Basil and Gregory, Antony, Augustine, Martin, Chrysostom and Theodoret, with Newman’s two essays on St. Benedict and the Benedictine schools."
     ],
@@ -1272,6 +1419,13 @@
       "slug": "lerins-newman",
       "no": 45,
       "part": "collected"
+    },
+    "set": {
+      "slug": "historical-sketches",
+      "name": "Historical Sketches",
+      "no": 3,
+      "volume": "Volume 3",
+      "note": "Rise and Progress of Universities & Benedictine Schools"
     },
     "lead": [
       "Newman’s sketch of what a university is and how universities grew, written in Dublin in 1854, with his essays on the Northmen and Normans, on medieval Oxford and on the Convocation of Canterbury."
@@ -1355,6 +1509,13 @@
       "no": 1,
       "part": ""
     },
+    "set": {
+      "slug": "lerins-chesterton",
+      "name": "G. K. Chesterton in Four Volumes",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "Heretics · Orthodoxy"
+    },
     "lead": [
       "G. K. Chesterton’s two books of argument with the modern world, Heretics (1905), on the leading writers and ideas of his day, and Orthodoxy (1908), his account of how he came to believe the Christian faith, in one volume."
     ],
@@ -1384,6 +1545,13 @@
       "no": 2,
       "part": ""
     },
+    "set": {
+      "slug": "lerins-chesterton",
+      "name": "G. K. Chesterton in Four Volumes",
+      "no": 2,
+      "volume": "Volume 2",
+      "note": "The Everlasting Man · The Thing"
+    },
     "lead": [
       "G. K. Chesterton’s two books of his Catholic years, The Everlasting Man (1925), his outline of human and Christian history, and The Thing (1929), his essays in defence of the Catholic faith, in one volume."
     ],
@@ -1411,6 +1579,13 @@
       "no": 3,
       "part": ""
     },
+    "set": {
+      "slug": "lerins-chesterton",
+      "name": "G. K. Chesterton in Four Volumes",
+      "no": 3,
+      "volume": "Volume 3",
+      "note": "What’s Wrong with the World · The Outline of Sanity"
+    },
     "lead": [
       "G. K. Chesterton’s two books on the home and small property, What’s Wrong with the World (1910), his case for the family against the reformers of his day, and The Outline of Sanity (1926), his case for the wide distribution of property, in one volume."
     ],
@@ -1437,6 +1612,13 @@
       "slug": "lerins-chesterton",
       "no": 4,
       "part": ""
+    },
+    "set": {
+      "slug": "lerins-chesterton",
+      "name": "G. K. Chesterton in Four Volumes",
+      "no": 4,
+      "volume": "Volume 4",
+      "note": "Tremendous Trifles · All Things Considered"
     },
     "lead": [
       "Two complete books of G. K. Chesterton’s short essays from the Daily News, Tremendous Trifles (1909) and All Things Considered (1908), in one volume."
@@ -1471,6 +1653,13 @@
       "no": 1,
       "part": ""
     },
+    "set": {
+      "slug": "lerins-macdonald",
+      "name": "George MacDonald in Five Volumes",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "Phantastes · Lilith"
+    },
     "lead": [
       "George MacDonald’s first and last romances for grown readers, Phantastes (1858) and Lilith (1895), in one volume."
     ],
@@ -1499,6 +1688,13 @@
       "slug": "lerins-macdonald",
       "no": 2,
       "part": ""
+    },
+    "set": {
+      "slug": "lerins-macdonald",
+      "name": "George MacDonald in Five Volumes",
+      "no": 2,
+      "volume": "Volume 2",
+      "note": "Unspoken Sermons, Series I–III"
     },
     "lead": [
       "George MacDonald’s three series of Unspoken Sermons, published in 1867, 1885 and 1889, complete in one volume."
@@ -1529,6 +1725,13 @@
       "no": 3,
       "part": ""
     },
+    "set": {
+      "slug": "lerins-macdonald",
+      "name": "George MacDonald in Five Volumes",
+      "no": 3,
+      "volume": "Volume 3",
+      "note": "North Wind · Dealings with the Fairies"
+    },
     "lead": [
       "George MacDonald’s fairy tales for children, At the Back of the North Wind (1871) and the five tales of Dealings with the Fairies (1867), in one volume."
     ],
@@ -1556,6 +1759,13 @@
       "no": 4,
       "part": ""
     },
+    "set": {
+      "slug": "lerins-macdonald",
+      "name": "George MacDonald in Five Volumes",
+      "no": 4,
+      "volume": "Volume 4",
+      "note": "The Princess and the Goblin · Curdie"
+    },
     "lead": [
       "George MacDonald’s two books of the Princess Irene and the miner’s son Curdie, The Princess and the Goblin (1872) and its sequel The Princess and Curdie (1883), in one volume."
     ],
@@ -1582,6 +1792,13 @@
       "slug": "lerins-macdonald",
       "no": 5,
       "part": ""
+    },
+    "set": {
+      "slug": "lerins-macdonald",
+      "name": "George MacDonald in Five Volumes",
+      "no": 5,
+      "volume": "Volume 5",
+      "note": "The Wise Woman · Day Boy & Night Girl"
     },
     "lead": [
       "The rest of George MacDonald’s fairy tales, The Wise Woman (1875), The Day Boy and the Night Girl (1879) and The Carasoyn (1871), in one volume."
@@ -2234,6 +2451,13 @@
       "no": 19,
       "part": ""
     },
+    "set": {
+      "slug": "catena-aurea",
+      "name": "Catena Aurea",
+      "no": 1,
+      "volume": "Gospel I",
+      "note": "Catena Aurea on St. Matthew"
+    },
     "lead": [
       "The Gospel of Matthew expounded verse by verse in a chain of passages from the Greek and Latin Fathers, compiled by Thomas Aquinas for Pope Urban IV in the early 1260s."
     ],
@@ -2261,6 +2485,13 @@
       "slug": "lerins-fathers",
       "no": 20,
       "part": ""
+    },
+    "set": {
+      "slug": "catena-aurea",
+      "name": "Catena Aurea",
+      "no": 2,
+      "volume": "Gospel II",
+      "note": "Catena Aurea on St. Mark"
     },
     "lead": [
       "The Gospel of Mark expounded verse by verse in a chain of passages from the Latin and Greek Fathers, compiled by Thomas Aquinas in the 1260s and dedicated to Cardinal Annibaldo degli Annibaldi."
@@ -2290,6 +2521,13 @@
       "no": 21,
       "part": ""
     },
+    "set": {
+      "slug": "catena-aurea",
+      "name": "Catena Aurea",
+      "no": 3,
+      "volume": "Gospel III",
+      "note": "Catena Aurea on St. Luke"
+    },
     "lead": [
       "The Gospel of Luke expounded verse by verse in a chain of passages from the Latin and Greek Fathers, the third part of the Catena Aurea compiled by Thomas Aquinas in the 1260s."
     ],
@@ -2317,6 +2555,13 @@
       "slug": "lerins-fathers",
       "no": 22,
       "part": ""
+    },
+    "set": {
+      "slug": "catena-aurea",
+      "name": "Catena Aurea",
+      "no": 4,
+      "volume": "Gospel IV",
+      "note": "Catena Aurea on St. John"
     },
     "lead": [
       "The Gospel of John expounded verse by verse in a chain of passages from the Fathers, the last part of the Catena Aurea compiled by Thomas Aquinas in the 1260s."
@@ -3118,6 +3363,13 @@
       "no": 17,
       "part": "union"
     },
+    "set": {
+      "slug": "the-union-in-their-own-words",
+      "name": "The Union in Their Own Words",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "Union State Papers"
+    },
     "lead": [
       "The state papers of the United States in the secession crisis and the war, Abraham Lincoln’s inaugural addresses, proclamations and messages to Congress among them, with the Republican platforms and the speeches of Unionists, 1856–1865."
     ],
@@ -3227,6 +3479,13 @@
       "no": 18,
       "part": "union"
     },
+    "set": {
+      "slug": "the-union-in-their-own-words",
+      "name": "The Union in Their Own Words",
+      "no": 2,
+      "volume": "Volume 2",
+      "note": "Webster · Seward"
+    },
     "lead": [
       "The speeches and writings of Daniel Webster and William H. Seward, with Madison and Jackson against nullification and pieces by Lieber, Lincoln, Curtis and Stevens, on the Union, the rights of the states and slavery, 1830–1865."
     ],
@@ -3302,6 +3561,13 @@
       "slug": "lerins-america",
       "no": 19,
       "part": "union"
+    },
+    "set": {
+      "slug": "the-union-in-their-own-words",
+      "name": "The Union in Their Own Words",
+      "no": 3,
+      "volume": "Volume 3",
+      "note": "Union Generals"
     },
     "lead": [
       "Ulysses S. Grant’s letters to Congressman Elihu B. Washburne and to his own father and sister, 1857–1880, with the reports, orders and letters of Grant, Meade, Sherman and Thomas from Fort Donelson to the war’s end."
@@ -3387,6 +3653,13 @@
       "slug": "lerins-america",
       "no": 20,
       "part": "union"
+    },
+    "set": {
+      "slug": "the-union-in-their-own-words",
+      "name": "The Union in Their Own Words",
+      "no": 4,
+      "volume": "Volume 4",
+      "note": "Papers of Abraham Lincoln"
     },
     "lead": [
       "Abraham Lincoln’s special messages, vetoes, proclamations and orders as President of the United States, from July 1861 to his last public address of April 11, 1865, with his letters to governors, generals and public men and his speeches."
@@ -3526,6 +3799,13 @@
       "no": 21,
       "part": "union"
     },
+    "set": {
+      "slug": "the-union-in-their-own-words",
+      "name": "The Union in Their Own Words",
+      "no": 5,
+      "volume": "Volume 5",
+      "note": "Northern Religion & the War"
+    },
     "lead": [
       "Sermons, review articles and the acts of the Northern churches from 1861 to 1865, by Breckinridge, Hodge, Beecher, Bushnell, Hughes, Garnet, Morais and others, from the secession winter to the burial of Abraham Lincoln."
     ],
@@ -3619,6 +3899,13 @@
       "no": 22,
       "part": "union"
     },
+    "set": {
+      "slug": "the-union-in-their-own-words",
+      "name": "The Union in Their Own Words",
+      "no": 6,
+      "volume": "Volume 6",
+      "note": "Wartime Diaries & Letters"
+    },
     "lead": [
       "Three whole Union texts of the war as it was lived, a staff officer’s letters from Meade’s headquarters, a regimental surgeon’s letters home, and a major’s letter to his wife a week before his mortal wound at Bull Run in 1861."
     ],
@@ -3680,6 +3967,13 @@
       "slug": "lerins-america",
       "no": 23,
       "part": "union"
+    },
+    "set": {
+      "slug": "the-union-in-their-own-words",
+      "name": "The Union in Their Own Words",
+      "no": 7,
+      "volume": "Volume 7",
+      "note": "Union Post-War Reflections"
     },
     "lead": [
       "The Union’s statesmen, soldiers and writers on the war after Appomattox, from Sumner’s Are We a Nation? and Grant’s report on the last year to the Joint Committee’s report and Fleetwood’s The Negro as a Soldier of 1895."
@@ -3765,6 +4059,13 @@
       "no": 24,
       "part": "union"
     },
+    "set": {
+      "slug": "the-union-in-their-own-words",
+      "name": "The Union in Their Own Words",
+      "no": 8,
+      "volume": "Volume 8",
+      "note": "Women of the Union"
+    },
     "lead": [
       "Seven women of the Union write of the cause and the war, in Elizabeth Keckley’s White House memoir, two hospital books, Harriet Beecher Stowe’s 1862 reply against slavery, Julia Ward Howe’s hymn, and two accounts of the Sea Islands and their regiment."
     ],
@@ -3835,6 +4136,13 @@
       "no": 25,
       "part": "union"
     },
+    "set": {
+      "slug": "the-union-in-their-own-words",
+      "name": "The Union in Their Own Words",
+      "no": 9,
+      "volume": "Volume 9",
+      "note": "Northern Debates on Secession"
+    },
     "lead": [
       "Union statesmen debate secession in the winter of 1860 and 1861, in five speeches in the Senate and the House at Washington and the first ten days of the reported proceedings of Missouri’s state convention."
     ],
@@ -3894,6 +4202,13 @@
       "slug": "lerins-america",
       "no": 26,
       "part": "confederacy"
+    },
+    "set": {
+      "slug": "the-confederacy-in-their-own-words",
+      "name": "The Confederacy in Their Own Words",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "Confederate State Papers"
     },
     "lead": [
       "The state papers of the Confederate States in the secession crisis and the war, Jefferson Davis’s inaugural addresses and messages to Congress among them, with the seceding states’ ordinances, declarations of causes and commissioners’ reports, 1860–1865."
@@ -4013,6 +4328,13 @@
       "no": 27,
       "part": "confederacy"
     },
+    "set": {
+      "slug": "the-confederacy-in-their-own-words",
+      "name": "The Confederacy in Their Own Words",
+      "no": 2,
+      "volume": "Volume 2",
+      "note": "Calhoun · Stephens"
+    },
     "lead": [
       "The speeches and writings of John C. Calhoun and Alexander H. Stephens, with Robert Y. Hayne’s reply to Webster and South Carolina’s Ordinance of Nullification, on the Union, the rights of the states and slavery, 1830–1866."
     ],
@@ -4087,6 +4409,13 @@
       "slug": "lerins-america",
       "no": 28,
       "part": "confederacy"
+    },
+    "set": {
+      "slug": "the-confederacy-in-their-own-words",
+      "name": "The Confederacy in Their Own Words",
+      "no": 3,
+      "volume": "Volume 3",
+      "note": "Confederate Generals"
     },
     "lead": [
       "Robert E. Lee’s dispatches to Jefferson Davis, 1862–1865, and Thomas J. Jackson’s battle reports, with the reports, orders and letters of Lee, Johnston and Hood and Patrick R. Cleburne’s memorial, from Gettysburg to Appomattox."
@@ -4181,6 +4510,13 @@
       "no": 29,
       "part": "confederacy"
     },
+    "set": {
+      "slug": "the-confederacy-in-their-own-words",
+      "name": "The Confederacy in Their Own Words",
+      "no": 4,
+      "volume": "Volume 4",
+      "note": "Papers of Jefferson Davis"
+    },
     "lead": [
       "Jefferson Davis’s special messages, vetoes, proclamations and orders as President of the Confederate States, from July 1861 to the Danville address of April 4, 1865, with his letters to governors, generals and public men and his speeches."
     ],
@@ -4272,6 +4608,13 @@
       "slug": "lerins-america",
       "no": 30,
       "part": "confederacy"
+    },
+    "set": {
+      "slug": "the-confederacy-in-their-own-words",
+      "name": "The Confederacy in Their Own Words",
+      "no": 5,
+      "volume": "Volume 5",
+      "note": "Southern Religion & the War"
     },
     "lead": [
       "Sermons, review articles and the acts of the Southern churches from 1850 to 1864, by Thornwell, Palmer, Dabney, Elliott, Verot, Michelbacher and others, from a Charleston sermon of 1850 to the deaths of Thomas J. Jackson and Bishop Leonidas Polk."
@@ -4368,6 +4711,13 @@
       "no": 31,
       "part": "confederacy"
     },
+    "set": {
+      "slug": "the-confederacy-in-their-own-words",
+      "name": "The Confederacy in Their Own Words",
+      "no": 6,
+      "volume": "Volume 6",
+      "note": "Wartime Diaries & Letters"
+    },
     "lead": [
       "Three whole Confederate texts of the war as it was lived, the diary of a gunner in Stuart’s horse artillery, a regimental surgeon’s letters to his wife, and the diary of a Texas Ranger hanged as a spy in 1864."
     ],
@@ -4429,6 +4779,13 @@
       "slug": "lerins-america",
       "no": 32,
       "part": "confederacy"
+    },
+    "set": {
+      "slug": "the-confederacy-in-their-own-words",
+      "name": "The Confederacy in Their Own Words",
+      "no": 7,
+      "volume": "Volume 7",
+      "note": "Post-War Reflections"
     },
     "lead": [
       "The Confederacy’s statesmen, soldiers and writers on the war after Appomattox, from Pollard’s The Lost Cause Regained and Early’s memoir of the last year to Lee’s testimony before Congress and Davis’s speech of 1888."
@@ -4509,6 +4866,13 @@
       "no": 33,
       "part": "confederacy"
     },
+    "set": {
+      "slug": "the-confederacy-in-their-own-words",
+      "name": "The Confederacy in Their Own Words",
+      "no": 8,
+      "volume": "Volume 8",
+      "note": "Women of the Confederacy"
+    },
     "lead": [
       "Five women of the Confederacy write of the cause and the war, in Mary Boykin Chesnut’s diary of 1860 to 1865, Phoebe Yates Pember’s memoir of a Richmond hospital, Julia Gardiner Tyler’s 1853 letter defending slavery, and two war poems."
     ],
@@ -4571,6 +4935,13 @@
       "slug": "lerins-america",
       "no": 34,
       "part": "confederacy"
+    },
+    "set": {
+      "slug": "the-confederacy-in-their-own-words",
+      "name": "The Confederacy in Their Own Words",
+      "no": 9,
+      "volume": "Volume 9",
+      "note": "Southern Debates on Secession"
     },
     "lead": [
       "Confederate statesmen debate secession in the winter of 1860 and 1861, in four speeches before Georgia’s legislature at Milledgeville, the reported first session of Alabama’s convention at Montgomery, and three Deep South commissioners’ addresses at Richmond."
@@ -4635,6 +5006,13 @@
       "slug": "lerins-america",
       "no": 35,
       "part": "destiny"
+    },
+    "set": {
+      "slug": "manifest-destiny-in-their-own-words",
+      "name": "Manifest Destiny in Their Own Words",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "God Shall Enlarge Japheth, Antiquity–1702"
     },
     "lead": [
       "Scripture, the Fathers, the popes, the discoverers and the Puritans on the peopling and planting of the West, from antiquity to 1702: Noah’s blessing of Japheth in Genesis 9, Augustine’s City of God, the bull Romanus Pontifex, Columbus’s letter to Santangel, the Treaty of Tordesillas, Winthrop’s Model of Christian Charity and Mather’s General Introduction to the Magnalia."
@@ -4763,6 +5141,13 @@
       "no": 36,
       "part": "destiny"
     },
+    "set": {
+      "slug": "manifest-destiny-in-their-own-words",
+      "name": "Manifest Destiny in Their Own Words",
+      "no": 2,
+      "volume": "Volume 2",
+      "note": "Westward the Course of Empire, 1710–1823"
+    },
     "lead": [
       "The preachers, poets and statesmen of the westward course of empire, 1710–1823, from Cotton Mather’s Theopolis Americana and Berkeley’s verses on America to Filson’s narrative of Daniel Boone, the Naturalization Act of 1790, the Louisiana Purchase Treaty and the Monroe Doctrine."
     ],
@@ -4870,6 +5255,13 @@
       "slug": "lerins-america",
       "no": 37,
       "part": "destiny"
+    },
+    "set": {
+      "slug": "manifest-destiny-in-their-own-words",
+      "name": "Manifest Destiny in Their Own Words",
+      "no": 3,
+      "volume": "Volume 3",
+      "note": "The Great Nation of Futurity, 1825–1889"
     },
     "lead": [
       "Americans on the westward course of the Republic, 1825–1889, from Benton on the Columbia and the Democratic Review’s “The Great Nation of Futurity” through the Treaty of Guadalupe Hidalgo, Baldwin and Harwood on Japheth and Todd on the Pacific slope to Fiske’s “Manifest Destiny” and Archbishop Ireland’s centenary sermon."
@@ -4983,6 +5375,13 @@
       "slug": "lerins-america",
       "no": 38,
       "part": "destiny"
+    },
+    "set": {
+      "slug": "manifest-destiny-in-their-own-words",
+      "name": "Manifest Destiny in Their Own Words",
+      "no": 4,
+      "volume": "Volume 4",
+      "note": "The March of the Flag, 1890–2025"
     },
     "lead": [
       "American statesmen, scholars, popes, churchmen and judges on the flag carried past the closed frontier, 1890–2025, from Burgess’s chapter on the Teutonic nations and Beveridge’s The March of the Flag to the Thind opinion, Kennedy at Rice and the Second Inaugural of 2025."
@@ -5296,6 +5695,13 @@
       "no": 42,
       "part": "patriots"
     },
+    "set": {
+      "slug": "the-patriots-in-their-own-words",
+      "name": "The Patriots in Their Own Words",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "Patriot Pamphlets and State Papers, 1767–1775"
+    },
     "lead": [
       "The Patriot case in its own words, 1767 to 1775: Dickinson’s Letters from a Farmer in Pennsylvania, the addresses and petition of the First Continental Congress, Hamilton’s Full Vindication and The Farmer Refuted, Adams’s Novanglus and the Declaration of the Causes and Necessity of Taking Up Arms."
     ],
@@ -5370,6 +5776,13 @@
       "slug": "lerins-america",
       "no": 43,
       "part": "patriots"
+    },
+    "set": {
+      "slug": "the-patriots-in-their-own-words",
+      "name": "The Patriots in Their Own Words",
+      "no": 2,
+      "volume": "Volume 2",
+      "note": "The Patriot Pulpit, 1740–1777"
     },
     "lead": [
       "The pulpit of the American cause, 1740 to 1777, framed by the quarrel of Whitefield and Wesley: Whitefield’s Letter to Wesley on free grace, Mayhew’s Discourse Concerning Unlimited Submission, the Newburyport sermon at Whitefield’s grave, Caleb Evans’s and Toplady’s answers to Wesley’s Calm Address, and the war sermons of Langdon, Duché, Sherwood, Witherspoon, Keteltas and Whitaker."
@@ -5447,6 +5860,13 @@
       "no": 44,
       "part": "patriots"
     },
+    "set": {
+      "slug": "the-patriots-in-their-own-words",
+      "name": "The Patriots in Their Own Words",
+      "no": 3,
+      "volume": "Volume 3",
+      "note": "Patriot Soldiers and the War, 1775–1783"
+    },
     "lead": [
       "The Continental soldier’s war in his own words, 1775 to 1783: Joseph Plumb Martin’s Narrative of a Revolutionary Soldier (1830), whole, with Ethan Allen’s Narrative of his captivity (1779) and John Joseph Henry’s account of Arnold’s march to Quebec (1812)."
     ],
@@ -5502,6 +5922,13 @@
       "slug": "lerins-america",
       "no": 45,
       "part": "loyalists"
+    },
+    "set": {
+      "slug": "the-loyalists-in-their-own-words",
+      "name": "The Loyalists in Their Own Words",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "Loyalist Pamphlets and State Papers, 1773–1776"
     },
     "lead": [
       "The Loyalist case in its own words, 1773 to 1776: Governor Hutchinson’s speeches to the General Court, Samuel Seabury’s four Westchester Farmer pamphlets, Chandler’s Friendly Address, Galloway’s Candid Examination with his Plan of Union, Daniel Leonard’s Massachusettensis, Inglis’s answer to Common Sense and Hutchinson’s Strictures on the Declaration of Independence."
@@ -5589,6 +6016,13 @@
       "no": 46,
       "part": "loyalists"
     },
+    "set": {
+      "slug": "the-loyalists-in-their-own-words",
+      "name": "The Loyalists in Their Own Words",
+      "no": 2,
+      "volume": "Volume 2",
+      "note": "The Loyalist Pulpit, 1739–1782"
+    },
     "lead": [
       "The pulpit of the King’s side, 1739 to 1782, framed by the quarrel of Wesley and Whitefield: Wesley’s Free Grace and his sermon on Whitefield’s death, Jonathan Boucher’s discourses on the American episcopate and on civil liberty, Wesley’s Calm Address with Johnson’s Taxation No Tyranny and all his American tracts, Fletcher’s Vindication, Duché’s letter to Washington and Inglis’s sermon on honouring the King."
     ],
@@ -5670,6 +6104,13 @@
       "slug": "lerins-america",
       "no": 47,
       "part": "loyalists"
+    },
+    "set": {
+      "slug": "the-loyalists-in-their-own-words",
+      "name": "The Loyalists in Their Own Words",
+      "no": 3,
+      "volume": "Volume 3",
+      "note": "Loyalist Soldiers and the War, 1776–1783"
     },
     "lead": [
       "The Loyalist soldier’s war in his own words, 1776 to 1783: John Graves Simcoe’s Journal of the Operations of the Queen’s Rangers, whole with its appendix, and the narratives of James Moody of New Jersey, David Fanning of North Carolina and Alexander Chesney of South Carolina."
@@ -5914,6 +6355,13 @@
       "no": 50,
       "part": "frontier"
     },
+    "set": {
+      "slug": "the-frontier-in-their-own-words",
+      "name": "The Frontier in Their Own Words",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "The Journals of Lewis and Clark, 1803–1806"
+    },
     "lead": [
       "The Journals of Lewis and Clark from Fort Mandan to the Pacific and the winter at Fort Clatsop, every entry whole, with Jefferson’s instructions of 1803 and Lewis’s letters home."
     ],
@@ -5990,6 +6438,13 @@
       "slug": "lerins-america",
       "no": 51,
       "part": "frontier"
+    },
+    "set": {
+      "slug": "the-frontier-in-their-own-words",
+      "name": "The Frontier in Their Own Words",
+      "no": 2,
+      "volume": "Volume 2",
+      "note": "Crockett, the Alamo, Kit Carson & the Overland Trail"
     },
     "lead": [
       "David Crockett’s Narrative of his life, Black Hawk’s own story, Travis’s letter from the Alamo, Kit Carson’s dictated memoir, and the pioneers of the Oregon Trail, the Donner Party and the California mines."
@@ -6068,6 +6523,13 @@
       "slug": "lerins-america",
       "no": 52,
       "part": "frontier"
+    },
+    "set": {
+      "slug": "the-frontier-in-their-own-words",
+      "name": "The Frontier in Their Own Words",
+      "no": 3,
+      "volume": "Volume 3",
+      "note": "My Life on the Plains, 1867–1869"
     },
     "lead": [
       "George Armstrong Custer’s My Life on the Plains, whole: the cavalry’s war on the southern Plains from the Hancock expedition of 1867 to the Washita and the winter campaign of 1868-1869."
@@ -6187,6 +6649,13 @@
       "slug": "lerins-america",
       "no": 54,
       "part": "confederacy"
+    },
+    "set": {
+      "slug": "the-confederacy-in-their-own-words",
+      "name": "The Confederacy in Their Own Words",
+      "no": 10,
+      "volume": "Volume 10",
+      "note": "Confederate Civilians"
     },
     "lead": [
       "Two Confederate women of the home front in their own words: Sarah Morgan’s A Confederate Girl’s Diary, kept in Baton Rouge and New Orleans from 1862 to 1865, and Parthenia Antoinette Hague’s A Blockaded Family, on life in southern Alabama under the blockade."
@@ -6311,6 +6780,13 @@
       "no": 56,
       "part": "tocqueville"
     },
+    "set": {
+      "slug": "democracy-in-america",
+      "name": "Democracy in America",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "The Journey Edition, First Part, 1831–1835"
+    },
     "lead": [
       "The first part of Alexis de Tocqueville’s Democracy in America (Paris, 1835), whole, in Henry Reeve’s translation as revised by Francis Bowen, with the notebooks, letters and drawings of the American journey of 1831 and 1832 from which it was written."
     ],
@@ -6420,6 +6896,13 @@
       "slug": "lerins-america",
       "no": 57,
       "part": "tocqueville"
+    },
+    "set": {
+      "slug": "democracy-in-america",
+      "name": "Democracy in America",
+      "no": 2,
+      "volume": "Volume 2",
+      "note": "The Journey Edition, Second Part, 1831–1840"
     },
     "lead": [
       "The second part of Alexis de Tocqueville’s Democracy in America (Paris, 1840), whole in Henry Reeve’s English as Francis Bowen revised it, with A Fortnight in the Wilderness, the travel notebooks and letters of the journey of 1831, Gustave de Beaumont’s drawings and the letters on the making of the book."
@@ -6624,6 +7107,13 @@
       "no": 58,
       "part": "philosophers"
     },
+    "set": {
+      "slug": "philosophers-of-freedom",
+      "name": "Philosophers of Freedom",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "Law Is the Master Whom They Own"
+    },
     "lead": [
       "Athens and the free Greeks in their own historians and philosophers, from Solon’s laws to the fall of the city and the amnesty of 403 B.C.: Herodotus on the tyrants’ fall, Marathon, Thermopylae and Salamis, Aeschylus’s Persians, Plutarch’s Lives of Solon, Themistocles and Pericles, Thucydides’s Funeral Oration and Melian dialogue, Xenophon on the Thirty Tyrants, Books III and IV of Plato’s Laws, and Aristotle’s Constitution of Athens."
     ],
@@ -6725,6 +7215,13 @@
       "no": 59,
       "part": "philosophers"
     },
+    "set": {
+      "slug": "philosophers-of-freedom",
+      "name": "Philosophers of Freedom",
+      "no": 2,
+      "volume": "Volume 2",
+      "note": "A Pattern Laid Up in Heaven"
+    },
     "lead": [
       "Plato’s dialogues of the trial and death of Socrates, the Apology, the Crito and the Phaedo, printed whole, with eight books of the Republic whole and parts of the third and tenth, the opening and close of the Timaeus, and the Critias."
     ],
@@ -6798,6 +7295,13 @@
       "no": 60,
       "part": "philosophers"
     },
+    "set": {
+      "slug": "philosophers-of-freedom",
+      "name": "Philosophers of Freedom",
+      "no": 3,
+      "volume": "Volume 3",
+      "note": "Naturally a Political Animal"
+    },
     "lead": [
       "Aristotle’s Politics, printed whole in William Ellis’s translation of 1776, with six books of the Nicomachean Ethics and the Metaphysics on the desire to know and on God, the first mover."
     ],
@@ -6860,6 +7364,13 @@
       "slug": "lerins-america",
       "no": 61,
       "part": "philosophers"
+    },
+    "set": {
+      "slug": "philosophers-of-freedom",
+      "name": "Philosophers of Freedom",
+      "no": 4,
+      "volume": "Volume 4",
+      "note": "To the Unknown God"
     },
     "lead": [
       "A reader on the knowledge of God among the nations, from Cleanthes’s Hymn to Zeus and Saint Paul at Athens through Josephus, Clement of Alexandria, Augustine and Bede to Sir William Jones and Max Müller, with Adams and Jefferson on Cleanthes in 1813."
@@ -6979,6 +7490,13 @@
       "no": 62,
       "part": "philosophers"
     },
+    "set": {
+      "slug": "philosophers-of-freedom",
+      "name": "Philosophers of Freedom",
+      "no": 5,
+      "volume": "Volume 5",
+      "note": "The Truth Shall Make You Free"
+    },
     "lead": [
       "Bondage and liberty in the Scriptures, the Stoic philosophers and the early Fathers: the Exodus, the jubilee of Leviticus 25, John 8, Galatians and Philemon, with Cicero, Philo, Seneca, Epictetus, Chrysostom, Augustine, Patrick and Gregory the Great."
     ],
@@ -7091,6 +7609,13 @@
       "no": 63,
       "part": "philosophers"
     },
+    "set": {
+      "slug": "philosophers-of-freedom",
+      "name": "Philosophers of Freedom",
+      "no": 6,
+      "volume": "Volume 6",
+      "note": "The Property of a People"
+    },
     "lead": [
       "Polybius’s account of the Roman constitution, Cicero’s Republic, Laws and orations against Catiline, Sallust’s Conspiracy of Catiline and Livy on the founding of the Republic, with Virgil’s fourth eclogue and the Great Seal report of 1782."
     ],
@@ -7161,6 +7686,13 @@
       "slug": "lerins-america",
       "no": 64,
       "part": "philosophers"
+    },
+    "set": {
+      "slug": "philosophers-of-freedom",
+      "name": "Philosophers of Freedom",
+      "no": 7,
+      "volume": "Volume 7",
+      "note": "A Day, an Hour of Virtuous Liberty"
     },
     "lead": [
       "Plutarch’s Lives of Lycurgus, Numa, Publicola, Cato the Younger and Brutus, Joseph Addison’s tragedy Cato of 1713, and twenty of Trenchard and Gordon’s Cato’s Letters on freedom of speech, liberty and the limits of power."
@@ -7253,6 +7785,13 @@
       "no": 65,
       "part": "philosophers"
     },
+    "set": {
+      "slug": "philosophers-of-freedom",
+      "name": "Philosophers of Freedom",
+      "no": 8,
+      "volume": "Volume 8",
+      "note": "The Law of Perfect Liberty"
+    },
     "lead": [
       "Thomas Aquinas on free will, law, the law of liberty, obedience and the tyrant, from the Summa Theologica and On Kingship, with Robert Bellarmine on the forms of government and the consent of the people, and the first book of Richard Hooker’s Laws of Ecclesiastical Polity."
     ],
@@ -7334,6 +7873,13 @@
       "slug": "lerins-america",
       "no": 66,
       "part": "philosophers"
+    },
+    "set": {
+      "slug": "philosophers-of-freedom",
+      "name": "Philosophers of Freedom",
+      "no": 9,
+      "volume": "Volume 9",
+      "note": "Thy Kingdom Come"
     },
     "lead": [
       "The kingdom of God in the words of those who sought it on earth: the prophets and the Gospels, Eusebius on Constantine, Augustine on the Christian emperor and the thousand years, the two powers of pope and emperor from Gelasius to Dante, Hooker on the Christian commonwealth, and Edwards, Carey and Hopkins on the kingdom’s spread."
@@ -7442,6 +7988,13 @@
       "no": 67,
       "part": "philosophers"
     },
+    "set": {
+      "slug": "philosophers-of-freedom",
+      "name": "Philosophers of Freedom",
+      "no": 10,
+      "volume": "Volume 10",
+      "note": "Truly Men"
+    },
     "lead": [
       "The Spanish debate over the nature and rights of the Indians of the New World, from the Dominican sermons of 1511 and Paul III’s Sublimis Deus to Francisco de Vitoria’s lectures On the Indians and On the Law of War, the New Laws of 1542, Bartolomé de las Casas’s Brief Relation of the Destruction of the Indies, Juan Ginés de Sepúlveda’s Democrates Alter and his Apology, the controversy at Valladolid and José de Acosta’s Natural and Moral History."
     ],
@@ -7518,6 +8071,13 @@
       "slug": "lerins-america",
       "no": 68,
       "part": "philosophers"
+    },
+    "set": {
+      "slug": "philosophers-of-freedom",
+      "name": "Philosophers of Freedom",
+      "no": 11,
+      "volume": "Volume 11",
+      "note": "The Birthright of the People"
     },
     "lead": [
       "The ancient constitution of England, from Tacitus’s Germany and the laws of King Alfred to Magna Carta, Bracton, Fortescue, Coke and the Saxon liberty the American founders claimed as their inheritance."
@@ -7598,6 +8158,13 @@
       "slug": "lerins-america",
       "no": 69,
       "part": "philosophers"
+    },
+    "set": {
+      "slug": "philosophers-of-freedom",
+      "name": "Philosophers of Freedom",
+      "no": 12,
+      "volume": "Volume 12",
+      "note": "Rebellion to Tyrants Is Obedience to God"
     },
     "lead": [
       "The writers who asked when a people may resist its king, from John Ponet’s Short Treatise of Politic Power and Calvin’s lesser magistrates through the Vindiciae contra Tyrannos, Buchanan, Mariana, Rutherford’s Lex, Rex and Milton’s Tenure of Kings and Magistrates, with Filmer’s Patriarcha in answer and the motto proposed for the Great Seal in 1776."
@@ -7682,6 +8249,13 @@
       "slug": "lerins-america",
       "no": 70,
       "part": "philosophers"
+    },
+    "set": {
+      "slug": "philosophers-of-freedom",
+      "name": "Philosophers of Freedom",
+      "no": 13,
+      "volume": "Volume 13",
+      "note": "An Empire of Laws, and Not of Men"
     },
     "lead": [
       "Sir Thomas More’s Utopia, printed whole in Ralph Robinson’s Tudor English, with Montaigne on the New World, Campanella’s City of the Sun, Bacon’s fable of Bensalem and Salomon’s House, with five of his essays, the opening of Harrington’s Oceana, the frames of government of Carolina, West New Jersey and Pennsylvania, and Hume’s Idea of a Perfect Commonwealth."
@@ -7771,6 +8345,13 @@
       "no": 71,
       "part": "philosophers"
     },
+    "set": {
+      "slug": "philosophers-of-freedom",
+      "name": "Philosophers of Freedom",
+      "no": 14,
+      "volume": "Volume 14",
+      "note": "An Appeal to Heaven"
+    },
     "lead": [
       "John Locke’s Second Treatise of Government whole, with his Letter Concerning Toleration, and Algernon Sidney’s Discourses Concerning Government in selection, the two books Jefferson’s university named in 1825 as the doctrines of liberty generally approved in America."
     ],
@@ -7840,6 +8421,13 @@
       "slug": "lerins-america",
       "no": 72,
       "part": "philosophers"
+    },
+    "set": {
+      "slug": "philosophers-of-freedom",
+      "name": "Philosophers of Freedom",
+      "no": 15,
+      "volume": "Volume 15",
+      "note": "Written, as with a Sunbeam"
     },
     "lead": [
       "The law of nature and of nations as the founders read it: Grotius on law, rebellion and captives, Pufendorf’s Duty of Man and Citizen whole, Burlamaqui on the best form of government and on tyranny, and Vattel on nations and their sovereigns, closing with the pages of The Farmer Refuted where Alexander Hamilton told a Loyalist to study the law of nature."
@@ -7918,6 +8506,13 @@
       "slug": "lerins-america",
       "no": 73,
       "part": "philosophers"
+    },
+    "set": {
+      "slug": "philosophers-of-freedom",
+      "name": "Philosophers of Freedom",
+      "no": 16,
+      "volume": "Volume 16",
+      "note": "The Oracle Who Is Always Consulted"
     },
     "lead": [
       "Montesquieu’s Spirit of Laws, Blackstone’s Commentaries on the Laws of England and John Witherspoon’s Lectures on Moral Philosophy, with Madison’s Federalist No. 47."
@@ -8002,6 +8597,13 @@
       "slug": "lerins-america",
       "no": 74,
       "part": "philosophers"
+    },
+    "set": {
+      "slug": "philosophers-of-freedom",
+      "name": "Philosophers of Freedom",
+      "no": 17,
+      "volume": "Volume 17",
+      "note": "Where No Secrecy Is Necessary"
     },
     "lead": [
       "The American lodge and the secret orders of the republic from 1734 to 1928, from Anderson’s Constitutions of the Free-Masons and Washington’s letters to the lodges, through the Illuminati alarm and Morgan’s exposure, to the Knights of the Golden Circle, the Klan’s Prescripts and the Joint Select Committee of Congress, with Franklin’s letter of 1787 on the virtue freedom needs at the close."
@@ -8117,6 +8719,13 @@
       "no": 75,
       "part": "civil-war-companions"
     },
+    "set": {
+      "slug": "old-times-there-are-not-forgotten",
+      "name": "Old Times There Are Not Forgotten",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "The Assassination, the Defeated, the West & the Secret Orders"
+    },
     "lead": [
       "The defeated South from 1864 to 1919, in their own words, from the charge that Confederate leaders procured Lincoln’s murder, through the post-war words of Jefferson Davis, Alexander H. Stephens and Robert E. Lee, Jo Shelby’s march into Mexico, the Confederados of Brazil, Frank James on the stand and Cole Younger on Northfield, to the Knights of the White Camelia, the Red Shirts and the winter of 1877."
     ],
@@ -8217,6 +8826,13 @@
       "slug": "lerins-america",
       "no": 76,
       "part": "civil-war-companions"
+    },
+    "set": {
+      "slug": "old-times-there-are-not-forgotten",
+      "name": "Old Times There Are Not Forgotten",
+      "no": 2,
+      "volume": "Volume 2",
+      "note": "Why the South Did Not Rise Again, 1856–2026"
     },
     "lead": [
       "Why the South did not rise again, in their own words, from 1856 to 2026: the war’s causes argued by Lee, Lincoln, the Confederate cabinet, Ramsdell and Owsley, Russia and the blockade, the freedmen’s laws and peonage, the Redeemers and the franchise conventions, the New South and the veterans at Gettysburg, and the federal record from the Southern Manifesto to the Sons of Confederate Veterans’ battle-flag licence plate and the Army posts’ names."
@@ -8486,6 +9102,13 @@
       "no": 1,
       "part": "reader"
     },
+    "set": {
+      "slug": "the-reformed-catholic-reader",
+      "name": "The Reformed Catholic Reader",
+      "no": 1,
+      "volume": "Volume I",
+      "note": "Calvin on the Church, Baptism, and the Supper"
+    },
     "lead": [
       "John Calvin on the Church, on baptism and on the Lord’s Supper, in his own words, the first of three volumes of The Reformed Catholic Reader: Sacramental Calvinism, Calvin, Nevin, and the Confessions."
     ],
@@ -8564,6 +9187,13 @@
       "no": 2,
       "part": "reader"
     },
+    "set": {
+      "slug": "the-reformed-catholic-reader",
+      "name": "The Reformed Catholic Reader",
+      "no": 2,
+      "volume": "Volume II",
+      "note": "Nevin, The Mystical Presence, with the Reformed Confessions"
+    },
     "lead": [
       "John Williamson Nevin’s Mystical Presence of 1846, his vindication of what he called the Reformed or Calvinistic doctrine of the Holy Eucharist, printed whole with the confessions he cites."
     ],
@@ -8634,6 +9264,13 @@
       "slug": "lerins-reformation",
       "no": 3,
       "part": "reader"
+    },
+    "set": {
+      "slug": "the-reformed-catholic-reader",
+      "name": "The Reformed Catholic Reader",
+      "no": 3,
+      "volume": "Volume III",
+      "note": "Mercersburg on the Church, the Catechism, and the Liturgy"
     },
     "lead": [
       "The teachers of Mercersburg on the Church, the catechism and the liturgy: Nevin’s Anxious Bench and his history of the Heidelberg Catechism, Schaff’s Principle of Protestantism, and the Order of Worship of 1866."
@@ -9016,6 +9653,13 @@
       "no": 15,
       "part": "evangelical-catholic-reader"
     },
+    "set": {
+      "slug": "the-evangelical-catholic-reader",
+      "name": "The Evangelical Catholic Reader",
+      "no": 1,
+      "volume": "Volume I",
+      "note": "Luther the Augustinian on Baptism, Confession, and the Altar"
+    },
     "lead": [
       "Martin Luther as an Augustinian friar and as a teacher of the sacraments, in his own words, the first of three volumes of The Evangelical Catholic Reader: Sacramental Lutheranism, Luther, the Augsburg Confession, and Its Heirs."
     ],
@@ -9159,6 +9803,13 @@
       "no": 16,
       "part": "evangelical-catholic-reader"
     },
+    "set": {
+      "slug": "the-evangelical-catholic-reader",
+      "name": "The Evangelical Catholic Reader",
+      "no": 2,
+      "volume": "Volume II",
+      "note": "Augustine, the Augsburg Confession, and the Council of Trent"
+    },
     "lead": [
       "The Augsburg Confession with its Apology, Luther’s Catechisms and Smalcald Articles, and the decrees of the Council of Trent, each beside the passages of Augustine both sides cited, the second of three volumes of The Evangelical Catholic Reader: Sacramental Lutheranism, Luther, the Augsburg Confession, and Its Heirs."
     ],
@@ -9275,6 +9926,13 @@
       "no": 17,
       "part": "evangelical-catholic-reader"
     },
+    "set": {
+      "slug": "the-evangelical-catholic-reader",
+      "name": "The Evangelical Catholic Reader",
+      "no": 3,
+      "volume": "Volume III",
+      "note": "Chemnitz to Söderblom on Trent, the Mass, and the Church"
+    },
     "lead": [
       "The Lutheran churches after Luther on the Mass, the ministry and the Council of Trent, in their own words, the third of three volumes of The Evangelical Catholic Reader: Sacramental Lutheranism, Luther, the Augsburg Confession, and Its Heirs."
     ],
@@ -9356,6 +10014,13 @@
       "slug": "lerins-reformation",
       "no": 18,
       "part": "anglo-catholic-reader"
+    },
+    "set": {
+      "slug": "the-anglo-catholic-reader",
+      "name": "The Anglo-Catholic Reader",
+      "no": 1,
+      "volume": "Volume I",
+      "note": "Bede, Cranmer, and the Prayer Book of 1549, with Elizabeth"
     },
     "lead": [
       "The English Church on baptism and the Lord’s Supper in its own words, from the mission of Augustine to the Elizabethan Settlement, the first of three volumes of The Anglo-Catholic Reader: Sacramental Anglicanism, Cranmer, Hooker, and the Oxford Movement."
@@ -9477,6 +10142,13 @@
       "no": 19,
       "part": "anglo-catholic-reader"
     },
+    "set": {
+      "slug": "the-anglo-catholic-reader",
+      "name": "The Anglo-Catholic Reader",
+      "no": 2,
+      "volume": "Volume II",
+      "note": "Hooker, the Caroline Divines, and the Nonjurors"
+    },
     "lead": [
       "Richard Hooker, the Caroline divines and the Nonjurors on baptism and the Lord’s Supper, in their own words, with the Scottish and American communion offices, the second of three volumes of The Anglo-Catholic Reader."
     ],
@@ -9578,6 +10250,13 @@
       "slug": "lerins-reformation",
       "no": 20,
       "part": "anglo-catholic-reader"
+    },
+    "set": {
+      "slug": "the-anglo-catholic-reader",
+      "name": "The Anglo-Catholic Reader",
+      "no": 3,
+      "volume": "Volume III",
+      "note": "The Oxford Movement on the Church, Baptism, and the Eucharist"
     },
     "lead": [
       "John Keble, John Henry Newman, Edward Bouverie Pusey and the Oxford Movement on the Church, baptism and the Eucharist, in their own words, the third of three volumes of The Anglo-Catholic Reader."
@@ -9701,6 +10380,13 @@
       "no": 2,
       "part": "reading"
     },
+    "set": {
+      "slug": "mcguffeys-eclectic-readers",
+      "name": "McGuffey’s Eclectic Readers",
+      "no": 1,
+      "volume": "Book 1",
+      "note": "Primer, First & Second Readers"
+    },
     "lead": [
       "The first three books of McGuffey’s Eclectic Readers, for the youngest pupils, from the alphabet to their first stories and poems, bound in one volume."
     ],
@@ -9728,6 +10414,13 @@
       "slug": "lerins-schoolhouse",
       "no": 3,
       "part": "reading"
+    },
+    "set": {
+      "slug": "mcguffeys-eclectic-readers",
+      "name": "McGuffey’s Eclectic Readers",
+      "no": 2,
+      "volume": "Book 2",
+      "note": "Third Eclectic Reader"
     },
     "lead": [
       "The third of McGuffey’s Eclectic Readers, for pupils who can read short stories alone, with definitions and questions to every lesson."
@@ -9757,6 +10450,13 @@
       "no": 4,
       "part": "reading"
     },
+    "set": {
+      "slug": "mcguffeys-eclectic-readers",
+      "name": "McGuffey’s Eclectic Readers",
+      "no": 3,
+      "volume": "Book 3",
+      "note": "Fourth Eclectic Reader"
+    },
     "lead": [
       "The fourth of McGuffey’s Eclectic Readers, a graded anthology of prose and verse for reading aloud, with notes on its authors."
     ],
@@ -9784,6 +10484,13 @@
       "slug": "lerins-schoolhouse",
       "no": 5,
       "part": "reading"
+    },
+    "set": {
+      "slug": "mcguffeys-eclectic-readers",
+      "name": "McGuffey’s Eclectic Readers",
+      "no": 4,
+      "volume": "Book 4",
+      "note": "Fifth Eclectic Reader"
     },
     "lead": [
       "The fifth of McGuffey’s Eclectic Readers, an anthology of English and American prose and verse for older pupils, opening with the principles of elocution."
@@ -9813,6 +10520,13 @@
       "no": 6,
       "part": "reading"
     },
+    "set": {
+      "slug": "mcguffeys-eclectic-readers",
+      "name": "McGuffey’s Eclectic Readers",
+      "no": 5,
+      "volume": "Book 5",
+      "note": "Sixth Eclectic Reader"
+    },
     "lead": [
       "The last and most advanced of McGuffey’s Eclectic Readers, the principles of elocution and a large anthology of English and American literature, Shakespeare among it."
     ],
@@ -9839,6 +10553,13 @@
       "slug": "lerins-schoolhouse",
       "no": 7,
       "part": "arithmetic"
+    },
+    "set": {
+      "slug": "rays-new-arithmetics",
+      "name": "Ray’s New Arithmetics",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "Primary & Intellectual Arithmetic"
     },
     "lead": [
       "The first two books of Ray’s New Series, for the youngest pupils, from counting to mental arithmetic with fractions and measures, bound in one volume."
@@ -9867,6 +10588,13 @@
       "no": 8,
       "part": "arithmetic"
     },
+    "set": {
+      "slug": "rays-new-arithmetics",
+      "name": "Ray’s New Arithmetics",
+      "no": 2,
+      "volume": "Volume 2",
+      "note": "New Practical Arithmetic"
+    },
     "lead": [
       "The central book of Ray’s New Series, a full course in written arithmetic and its uses in trade, from notation to percentage, interest and measurement."
     ],
@@ -9893,6 +10621,13 @@
       "slug": "lerins-schoolhouse",
       "no": 9,
       "part": "arithmetic"
+    },
+    "set": {
+      "slug": "rays-new-arithmetics",
+      "name": "Ray’s New Arithmetics",
+      "no": 3,
+      "volume": "Volume 3",
+      "note": "New Higher Arithmetic"
     },
     "lead": [
       "The most advanced book of Ray’s New Series, the theory and practice of arithmetic for high schools, academies and the counting house."
@@ -10105,6 +10840,13 @@
       "no": 8,
       "part": "medieval"
     },
+    "set": {
+      "slug": "the-major-plays-of-shakespeare",
+      "name": "The Major Plays of Shakespeare",
+      "no": 1,
+      "volume": "Volume I",
+      "note": "The Great Tragedies: Hamlet, Othello, King Lear & Macbeth"
+    },
     "lead": [
       "Shakespeare’s four great tragedies, written between about 1600 and 1606, each play whole."
     ],
@@ -10132,6 +10874,13 @@
       "no": 9,
       "part": "medieval"
     },
+    "set": {
+      "slug": "the-major-plays-of-shakespeare",
+      "name": "The Major Plays of Shakespeare",
+      "no": 2,
+      "volume": "Volume II",
+      "note": "Romeo and Juliet, Julius Caesar & The Merchant of Venice"
+    },
     "lead": [
       "Three plays of Shakespeare’s middle years, a tragedy of love, a tragedy of Rome and a comedy of Venice, each whole."
     ],
@@ -10158,6 +10907,13 @@
       "slug": "lerins-classics",
       "no": 10,
       "part": "medieval"
+    },
+    "set": {
+      "slug": "the-major-plays-of-shakespeare",
+      "name": "The Major Plays of Shakespeare",
+      "no": 3,
+      "volume": "Volume III",
+      "note": "The Comedies: Midsummer Night’s Dream, Twelfth Night, Much Ado & Tempest"
     },
     "lead": [
       "Four of Shakespeare’s comedies, from the Athenian wood of A Midsummer Night’s Dream to Prospero’s island in The Tempest, each whole."
@@ -10908,6 +11664,13 @@
       "no": 1,
       "part": "pseudepigrapha"
     },
+    "set": {
+      "slug": "the-old-testament-pseudepigrapha",
+      "name": "The Old Testament Pseudepigrapha",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "The Books of Enoch (1, 2 & 3 Enoch, with Blake’s Drawings)"
+    },
     "lead": [
       "The three books under the name of Enoch, the seventh from Adam, printed whole: 1 Enoch, quoted in the Epistle of Jude and Scripture in the Ethiopian Church, the Slavonic 2 Enoch and the Hebrew 3 Enoch, the first of four volumes of the Old Testament Pseudepigrapha."
     ],
@@ -10957,6 +11720,13 @@
       "slug": "lerins-hidden-books",
       "no": 2,
       "part": "pseudepigrapha"
+    },
+    "set": {
+      "slug": "the-old-testament-pseudepigrapha",
+      "name": "The Old Testament Pseudepigrapha",
+      "no": 2,
+      "volume": "Volume 2",
+      "note": "The Book of Jubilees & the Wider Canons"
     },
     "lead": [
       "The Book of Jubilees, Scripture in the Ethiopian Church, with 2 Baruch, 3 and 4 Maccabees, Psalm 151 and the Syriac psalms, books the Orthodox and Syriac Bibles kept, and the Damascus Document, the second of four volumes of the Old Testament Pseudepigrapha."
@@ -11012,6 +11782,13 @@
       "slug": "lerins-hidden-books",
       "no": 3,
       "part": "pseudepigrapha"
+    },
+    "set": {
+      "slug": "the-old-testament-pseudepigrapha",
+      "name": "The Old Testament Pseudepigrapha",
+      "no": 3,
+      "volume": "Volume 3",
+      "note": "The Testaments of the Twelve Patriarchs & Psalms of Solomon"
     },
     "lead": [
       "The last words of the twelve sons of Jacob, with the Testaments of Abraham, Isaac, Jacob, Job, Moses and Solomon, the Apocalypse of Abraham, 3 Baruch, the Story of Ahikar and the Psalms of Solomon, the third of four volumes of the Old Testament Pseudepigrapha."
@@ -11070,6 +11847,13 @@
       "no": 4,
       "part": "pseudepigrapha"
     },
+    "set": {
+      "slug": "the-old-testament-pseudepigrapha",
+      "name": "The Old Testament Pseudepigrapha",
+      "no": 4,
+      "volume": "Volume 4",
+      "note": "The Sibylline Oracles, Pseudo-Philo & Joseph and Aseneth"
+    },
     "lead": [
       "The Sibylline Oracles, which the Fathers quoted as prophecy, with Pseudo-Philo’s Biblical Antiquities, Joseph and Aseneth and the Letter of Aristeas, the last of four volumes of the Old Testament Pseudepigrapha."
     ],
@@ -11120,6 +11904,13 @@
       "slug": "lerins-hidden-books",
       "no": 5,
       "part": "apocrypha"
+    },
+    "set": {
+      "slug": "the-new-testament-apocrypha",
+      "name": "The New Testament Apocrypha",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "The Apocryphal Gospels (Iconography Edition)"
     },
     "lead": [
       "The gospels the early Church did not receive, each graded, among them the Protevangelium of James, the Infancy Gospel of Thomas, the Gospel of Nicodemus and the Gospel of Peter, with Giotto’s Arena Chapel frescoes beside the passages they paint, the first volume of the New Testament Apocrypha."
@@ -11208,6 +11999,13 @@
       "no": 6,
       "part": "apocrypha"
     },
+    "set": {
+      "slug": "the-new-testament-apocrypha",
+      "name": "The New Testament Apocrypha",
+      "no": 2,
+      "volume": "Volume 2",
+      "note": "The Apocryphal Acts of the Apostles"
+    },
     "lead": [
       "The acts of the apostles the early Church did not receive, each graded: the Acts of John, of Paul and Thecla, of Peter, of Andrew and of Thomas, with the romance of Xanthippe and Polyxena, in the translations of M. R. James and W. A. Craigie, the second volume of the New Testament Apocrypha."
     ],
@@ -11267,6 +12065,13 @@
       "slug": "lerins-hidden-books",
       "no": 7,
       "part": "apocrypha"
+    },
+    "set": {
+      "slug": "the-new-testament-apocrypha",
+      "name": "The New Testament Apocrypha",
+      "no": 3,
+      "volume": "Volume 3",
+      "note": "The Apocryphal Apocalypses & Odes of Solomon"
     },
     "lead": [
       "The apocalypses, acts, letters and hymns the early Church did not receive, each graded, among them the Apocalypses of Peter and Paul, the Ascension of Isaiah, the later acts of Philip, Barnabas, Matthew and Bartholomew, the Epistle of the Apostles, Laodiceans, the letters of Paul and Seneca, and the Odes of Solomon, in the translations of M. R. James, R. H. Charles, Alexander Walker and J. Rendel Harris."

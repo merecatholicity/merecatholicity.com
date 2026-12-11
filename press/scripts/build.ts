@@ -253,6 +253,52 @@ for (const t of titles)
       throw new Error(`${t.slug}: alsoIn names the part it already stands in`);
   }
 
+// Multi-volume sets: each volume's `set` is valid, every set has 2+ volumes with consistent
+// names, consecutive 1..N numbers and distinct volume labels, and unlinked volume siblings fail.
+const sets = new Map<string, Title[]>();
+for (const t of titles) {
+  if (!t.set) continue;
+  const s = t.set;
+  if (!/^[a-z0-9-]+$/.test(s.slug)) throw new Error(`${t.slug}: set.slug "${s.slug}" must be lowercase kebab-case`);
+  if (typeof s.name !== "string" || !s.name || s.name.includes("\n"))
+    throw new Error(`${t.slug}: set.name must be one line of words`);
+  if (typeof s.volume !== "string" || !s.volume || s.volume.includes("\n"))
+    throw new Error(`${t.slug}: set.volume must be one line of words`);
+  if (!Number.isInteger(s.no) || s.no < 1)
+    throw new Error(`${t.slug}: set.no must be a positive integer`);
+  if (s.note !== undefined && (typeof s.note !== "string" || !s.note.length || s.note.includes("\n")))
+    throw new Error(`${t.slug}: set.note must be one line of words`);
+  const list = sets.get(s.slug) ?? [];
+  list.push(t);
+  sets.set(s.slug, list);
+}
+for (const [setSlug, vols] of sets) {
+  if (vols.length < 2) throw new Error(`set "${setSlug}": must contain at least 2 volumes`);
+  const name = vols[0].set!.name;
+  if (vols.some(v => v.set!.name !== name))
+    throw new Error(`set "${setSlug}": every volume must share the exact same set.name`);
+  const nos = vols.map(v => v.set!.no).sort((a, b) => a - b);
+  if (nos.some((n, i) => n !== i + 1))
+    throw new Error(`set "${setSlug}": set.no must be 1..${vols.length} without gaps or duplicates`);
+  if (new Set(vols.map(v => v.set!.volume)).size !== vols.length)
+    throw new Error(`set "${setSlug}": volume labels must be distinct`);
+}
+const unlinkedSets = new Map<string, Title[]>();
+for (const t of titles) {
+  if (t.set) continue;
+  const m = /^(.+),\s*Volume\s+(?:\d+|[IVXLCDM]+)$/i.exec(t.title);
+  const key = m ? m[1].trim().toLowerCase()
+    : t.subtitle?.startsWith("Volume") ? t.title.trim().toLowerCase() : undefined;
+  if (!key) continue;
+  const list = unlinkedSets.get(key) ?? [];
+  list.push(t);
+  unlinkedSets.set(key, list);
+}
+for (const group of unlinkedSets.values()) {
+  if (group.length >= 2)
+    throw new Error(`${group.map(x => x.slug).join(", ")}: multi-volume titles must declare "set" so listings link the whole set`);
+}
+
 // A title on sale has an Amazon link of some format and its release date, or neither.
 for (const t of titles)
   if (!saleLink(t) !== !t.released) throw new Error(`${t.slug}: an Amazon link and "released" go together`);
