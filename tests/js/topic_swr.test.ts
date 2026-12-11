@@ -241,8 +241,8 @@ test('Slice 3 structural contracts: McTopic _painted, McBoardCat data-corner, Mc
   assert.match(boardSrc, /if \(!this\.payload\) this\.err =/, 'McBoardCat keeps peekJson payload on background fetch error');
 
   const profSrc = read('app/views/profile.ts');
-  assert.doesNotMatch(profSrc, /messages\.html&p=/, 'McInbox pager must not emit broken messages.html&p= URL');
-  assert.match(profSrc, /'messages\.html\?p=' \+ i/, 'McInbox pager emits messages.html?p=i');
+  assert.doesNotMatch(profSrc, /messages\.html&p=/, 'McInbox must not emit broken messages.html&p= URL');
+  assert.match(profSrc, /dm-inbox-more/, 'McInbox uses infinite scroll instead of pager links');
   assert.match(profSrc, /if \(!this\.profile\) this\.err = 'load'/, 'McProfile keeps peekJson profile on background fetch error');
 
   const postSrc = read('app/views/post.ts');

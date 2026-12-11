@@ -33,7 +33,6 @@ export function installDmThread(B: Boot) {
   let notifCacheSet: (n: any) => any;
   let mediaCfg: () => Promise<any>;
   let mediaGateFile: (f: any, cfg: any, sec: any, statusEl: any) => any;
-  let pageBar: (total: number, per: number, curPage: number, hrefFor: ((n: number) => string) | null, onGo?: (n: number) => void) => HTMLElement | null;
   let profileHref: (hash: any) => any;
   let section: HTMLElement;
   let setBlock: (hash: any, on: any, done?: any) => any;
@@ -231,10 +230,9 @@ export function installDmThread(B: Boot) {
         /* The resolved door: a pair opened by its other takes its id in the
            address (never a navigation — that re-boots), so a reload, a share
            and the badge all speak of the same conversation. */
-        function dmPageHref(i: any) { return (threadId ? 'messages.html?t=' + threadId : 'messages.html?dm=' + other) + '&p=' + i; }
         function adoptUrl() {
           if (!threadId || !qs.get('dm')) return;
-          var u = 'messages.html?t=' + threadId + (pNum > 0 ? '&p=' + pNum : '') + (mWant > 0 ? '&m=' + mWant : '') + location.hash;
+          var u = 'messages.html?t=' + threadId + (mWant > 0 ? '&m=' + mWant : '') + location.hash;
           try { history.replaceState(history.state, '', u); } catch (e) { /* the door still works */ }
         }
         adoptUrl();
@@ -502,10 +500,17 @@ export function installDmThread(B: Boot) {
         note.addEventListener('click', openInfo);
         list.appendChild(note);
         var dmPages = Math.max(1, Math.ceil(d.total / d.per));
-        function dmHref(i: any) { return dmPageHref(i); }
-        var topBar = pageBar(d.total, d.per, d.page, dmHref);
-        if (topBar) list.appendChild(topBar);   // earlier pages are above; the newest word is at the foot
+        var hasOlder = d.page > 1;
+        var hasNewer = (pNum > 0 || mWant > 0) && d.page < dmPages;
+        var atLive = !hasNewer;
+        var oldestId = 0, newestId = 0, loadingOlder = false, loadingNewer = false, histSettled = false;
+        var topSlot = el('div', 'dm-hist-slot');
+        topSlot.hidden = !hasOlder;
+        list.appendChild(topSlot);
+        var botSlot = el('div', 'dm-hist-slot');
+        botSlot.hidden = !hasNewer;
         section.appendChild(list);
+        section.appendChild(botSlot);
         if (!d.messages.length) {
           list.appendChild(el('p', 'comments-status', 'No messages yet. Say the first word.'));
         }
@@ -558,6 +563,12 @@ export function installDmThread(B: Boot) {
         /* Bubbles land under a day chip — Today, Yesterday, a date — whenever
            the day changes, so each bubble's meta carries only the time. */
         var lastDay = '', lastSender = '';
+        function noteBounds(m: Record<string, unknown>) {
+          var mid = Math.floor(Number(m && m.id) || 0);
+          if (!mid) return;
+          if (!oldestId || mid < oldestId) oldestId = mid;
+          if (mid > newestId) newestId = mid;
+        }
         function placeMsg(m: any) {
           if (m && m.id && list.querySelector('[data-dmid="' + String(m.id).replace(/"/g, '') + '"]')) return null;
           var empty = list.querySelector(':scope > .comments-status');
@@ -567,6 +578,7 @@ export function installDmThread(B: Boot) {
           /* a group names another's bubble once per run of the same sender */
           m._author = kind === 1 && String(m.sender_hash) !== state.myHash && lastSender !== String(m.sender_hash);
           lastSender = String(m.sender_hash || '');
+          noteBounds(m);
           var n = renderMsg(m);
           list.appendChild(n);
           return n;
@@ -621,11 +633,96 @@ export function installDmThread(B: Boot) {
            bubbles end. (spacer and form are the composer's, built below.) */
         function endGap() { return spacer.getBoundingClientRect().top - (form.getBoundingClientRect().top - 8); }
         function scrollToEnd(smooth?: boolean) {
+          if (smooth && hasNewer) { loadNewer(true); return; }
           var delta = endGap();
           if (delta <= 0) return;
           try { window.scrollBy({ top: delta, left: 0, behavior: (smooth ? 'smooth' : 'instant') as any }); } catch (e) { window.scrollBy(0, delta); }
         }
-        function nearEnd() { return endGap() < 240; }
+        function nearEnd() { return !hasNewer && endGap() < 240; }
+        function loadOlder() {
+          if (!hasOlder || loadingOlder || !oldestId || !list.isConnected || !state.key) return;
+          loadingOlder = true;
+          topSlot.hidden = false;
+          spinStatus(topSlot, 'Loading earlier messages…');
+          fetchRetry(API + '/dm/thread', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(Object.assign({ key: state.key, before: oldestId }, ctx.target())),
+          }, [1000, 2500]).then(function (r) { return r.json(); }).then(function (older: { ok?: boolean; total?: number; page?: number; messages?: Array<Record<string, unknown>> }) {
+            loadingOlder = false;
+            if (!list.isConnected || !older || !older.ok) { topSlot.textContent = ''; return; }
+            if (typeof older.total === 'number') d.total = older.total;
+            var rows = Array.isArray(older.messages) ? older.messages.filter(function (m) {
+              return m && m.id && !ctx.byId[String(m.id)] && !list.querySelector('[data-dmid="' + String(m.id).replace(/"/g, '') + '"]');
+            }) : [];
+            hasOlder = (Number(older.page) || 1) > 1 && rows.length > 0;
+            topSlot.textContent = '';
+            topSlot.hidden = !hasOlder;
+            if (!rows.length) return;
+            var anchor = list.querySelector(':scope > [data-dmid]') as HTMLElement | null;
+            var anchorTop = anchor ? anchor.getBoundingClientRect().top : 0;
+            var prevH = document.documentElement.scrollHeight;
+            var frag = document.createDocumentFragment();
+            var pDay = '', pSender = '';
+            rows.forEach(function (m) {
+              var day = new Date((Number(m.created_at) || 0) * 1000).toDateString();
+              if (day !== pDay) { frag.appendChild(dmDayNode(m.created_at)); pDay = day; pSender = ''; }
+              m._author = kind === 1 && String(m.sender_hash) !== state.myHash && pSender !== String(m.sender_hash);
+              pSender = String(m.sender_hash || '');
+              noteBounds(m);
+              frag.appendChild(renderMsg(m));
+            });
+            var insertBefore: ChildNode | null = topSlot.nextSibling;
+            if (anchor) {
+              var aObj = ctx.byId[String(anchor.getAttribute('data-dmid') || '')];
+              if (aObj && new Date((Number(aObj.created_at) || 0) * 1000).toDateString() === pDay) {
+                var prevSib = anchor.previousElementSibling;
+                if (prevSib && prevSib.classList.contains('dm-day')) {
+                  if (insertBefore === prevSib) insertBefore = prevSib.nextSibling;
+                  prevSib.remove();
+                }
+                if (kind === 1 && String(aObj.sender_hash || '') === pSender) {
+                  var ah = anchor.querySelector(':scope > .dm-author');
+                  if (ah) ah.remove();
+                }
+              }
+            }
+            list.insertBefore(frag, insertBefore);
+            paintSeen();
+            var delta = anchor ? (anchor.getBoundingClientRect().top - anchorTop) : (document.documentElement.scrollHeight - prevH);
+            if (delta !== 0) {
+              try { window.scrollBy({ top: delta, left: 0, behavior: 'instant' as ScrollBehavior }); } catch (e) { window.scrollBy(0, delta); }
+            }
+          }).catch(function () { loadingOlder = false; topSlot.textContent = ''; });
+        }
+        function loadNewer(jumpEnd?: boolean) {
+          if (!hasNewer || loadingNewer || !newestId || !list.isConnected || !state.key) return;
+          loadingNewer = true;
+          botSlot.hidden = false;
+          spinStatus(botSlot, 'Loading newer messages…');
+          fetchRetry(API + '/dm/thread', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(Object.assign({ key: state.key, after: newestId }, ctx.target())),
+          }, [1000, 2500]).then(function (r) { return r.json(); }).then(function (newer: { ok?: boolean; total?: number; page?: number; notif_unread?: number; messages?: Array<Record<string, unknown>> }) {
+            loadingNewer = false;
+            if (!list.isConnected || !newer || !newer.ok) { botSlot.textContent = ''; return; }
+            if (typeof newer.total === 'number') d.total = newer.total;
+            var lp = Math.max(1, Math.ceil(d.total / d.per));
+            var rows = Array.isArray(newer.messages) ? newer.messages : [];
+            rows.forEach(function (m) { placeMsg(m); });
+            hasNewer = (Number(newer.page) || lp) < lp && rows.length > 0;
+            atLive = !hasNewer;
+            botSlot.textContent = '';
+            botSlot.hidden = !hasNewer;
+            paintSeen();
+            if (typeof newer.notif_unread === 'number') notifCacheSet(newer.notif_unread);
+            if (jumpEnd) {
+              if (hasNewer) loadNewer(true);
+              else { scrollToEnd(true); updateJump(); }
+            } else {
+              updateJump();
+            }
+          }).catch(function () { loadingNewer = false; botSlot.textContent = ''; });
+        }
         /* Reading back is never interrupted, and never blind (2026-09-11): a
            word that lands while the foot is out of view stays put under an
            "N unread messages" line, the jump button above the composer carries
@@ -644,6 +741,10 @@ export function installDmThread(B: Boot) {
         function bumpUnreadLine(n: number) { if (unreadLine) unreadLine.textContent = unreadText(n); }
         var jump: any = null, jumpN: any = null, jumpRaf = 0;
         function updateJump() {
+          if (histSettled) {
+            if (hasOlder && window.scrollY < 260) loadOlder();
+            if (hasNewer && endGap() < 260) loadNewer();
+          }
           if (!jump) return;
           var away = !nearEnd();
           jump.hidden = !away;
@@ -752,9 +853,8 @@ export function installDmThread(B: Boot) {
                  echo and lands here from the server: placed, no receipt, no
                  unread count, never "seen". */
               if (Number(msg.enc || 0) !== 2) return;
-              var pg = Math.max(1, Math.ceil((d.total + 1) / d.per));
               d.total += 1;
-              if (d.page !== pg) return;
+              if (!atLive) return;
               var near = nearEnd();
               placeMsg(msg);
               if (near) scrollToEnd();
@@ -766,9 +866,8 @@ export function installDmThread(B: Boot) {
                the sender on send); their face moves, my earlier words may tick */
             var sr = byHash[String(msg.sender_hash)];
             if (sr && Number(sr.read_at || 0) < Number(msg.created_at || 0)) { sr.read_at = Number(msg.created_at) || 0; state.dmView.markRead(msg.sender_hash, sr.read_at); }
-            var newMsgPage = Math.max(1, Math.ceil((d.total + 1) / d.per));
             d.total += 1;
-            if (d.page === newMsgPage) {
+            if (atLive) {
               var wasNear = nearEnd();
               var landed = placeMsg(msg);
               if (wasNear) {
@@ -785,7 +884,7 @@ export function installDmThread(B: Boot) {
               paintSeen();
               updateJump();
             } else {
-              liveDmBadge();   // in the thread but paged back in history — still a bell
+              liveDmBadge();   // deep-linked back in history — still a bell
             }
           },
           appendSelf: function (msg: Record<string, unknown>) {
@@ -798,9 +897,8 @@ export function installDmThread(B: Boot) {
                 var keys = msg.keys as Record<string, string>;
                 if (keys[state.myHash]) msg.sealed = keys[state.myHash];
               }
-              var pg = Math.max(1, Math.ceil((d.total + 1) / d.per));
               d.total += 1;
-              if (d.page !== pg) return;
+              if (!atLive) return;
               var near = nearEnd();
               placeMsg(msg);
               if (near) scrollToEnd();
@@ -1429,10 +1527,9 @@ export function installDmThread(B: Boot) {
             ogLookupSeq += 1;
             paintOgBar(null, '');
             grow(); refresh();
-            /* Newest message lands at the bottom of the last page. Show it
-               inline when that page is on screen; else jump to it. */
-            var msgPage = Math.ceil((d.total + 1) / d.per);
-            if (msgPage === d.page) {
+            /* Newest message always lands inline at the bottom; if deep-linked
+               back in history (!atLive), smoothly catch up to the live end. */
+            if (atLive) {
               var echoId = String(d2.id).replace(/"/g, '');
               if (!list.querySelector('[data-dmid="' + echoId + '"]')) d.total += 1;
               if (sending && d2._media_key) {
@@ -1449,7 +1546,8 @@ export function installDmThread(B: Boot) {
               status.textContent = '';
               scrollToEnd();
             } else {
-              go(dmPageHref(msgPage));
+              status.textContent = '';
+              loadNewer(true);
             }
           }).catch(function (err) {
             status.textContent = err.message || 'Network error. Try again in a moment.';
@@ -1490,7 +1588,7 @@ export function installDmThread(B: Boot) {
           try { landOn.scrollIntoView({ block: 'center' }); } catch (e) { landOn.scrollIntoView(); }
           dmFlash(landOn);
           updateJump();
-        } else if (d.messages.length && d.page >= dmPages) {
+        } else if (d.messages.length && atLive) {
           landing();
           if (document.readyState !== 'complete') {
             window.addEventListener('load', function () {
@@ -1500,13 +1598,33 @@ export function installDmThread(B: Boot) {
             }, { once: true, signal: bootSig });
           }
         }
+        /* Arm infinite-scroll history loading AFTER initial landing settles so
+           we never fire an older-page fetch before scrollToEnd() runs. */
+        requestAnimationFrame(function () {
+          if (bootSig.aborted || !list.isConnected) return;
+          histSettled = true;
+          if (typeof IntersectionObserver === 'function') {
+            var histIo = new IntersectionObserver(function (entries) {
+              entries.forEach(function (ent) {
+                if (!ent.isIntersecting) return;
+                if (ent.target === topSlot) loadOlder();
+                else if (ent.target === botSlot) loadNewer();
+              });
+            }, { rootMargin: '240px 0px' });
+            histIo.observe(topSlot);
+            histIo.observe(botSlot);
+            bootSig.addEventListener('abort', function () { histIo.disconnect(); }, { once: true });
+          }
+        });
         document.addEventListener('mc-live-resync', function () {
           if (!list.isConnected || !state.key) return;
           resub();
+          var resyncBody: Record<string, unknown> = Object.assign({ key: state.key }, ctx.target());
+          if (!atLive && pNum > 0) resyncBody.p = pNum;
           fetch(API + '/dm/thread', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(Object.assign({ key: state.key, p: d.page }, ctx.target())),
+            body: JSON.stringify(resyncBody),
           })
             .then(function (r) { return r.json(); })
             .then(function (fresh: {
@@ -1639,7 +1757,6 @@ export function installDmThread(B: Boot) {
     notifCacheSet = B.notifCacheSet;
     mediaCfg = B.mediaCfg;
     mediaGateFile = B.mediaGateFile;
-    pageBar = B.pageBar;
     profileHref = B.profileHref;
     section = B.section;
     setBlock = B.setBlock;

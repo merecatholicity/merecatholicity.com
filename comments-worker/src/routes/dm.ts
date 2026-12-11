@@ -650,29 +650,59 @@ async function handleDmThread(request: Request, env: Env, ctx: ExecutionContext)
   const totRow = await env.DB.prepare('SELECT COUNT(*) AS n' + from).bind(me, thread.id).first<{ n: number }>();
   const total = (totRow && totRow.n) || 0;
   const lastPage = Math.max(1, Math.ceil(total / DM_PER_PAGE));
-  /* A permalink into the conversation (a reaction's bell lands on the very
-     message, 2026-09-12) arrives as find=<message id> and one indexed count
-     places it on the right page — the topic view's own idiom. */
+  /* Cursor pagination (`before=<msg id>` for scrolling up through older history,
+     `after=<msg id>` for scrolling down from a `find=<id>` deep link) keeps
+     scroll-back immune to offset shift when new messages arrive. Default open
+     (no `p`, `find`, `before`, or `after`) always returns the latest full batch
+     of DM_PER_PAGE messages rather than an orphan 1-item final offset page. */
   const find = Math.floor(Number(data.find) || 0);
-  let p = data.p == null ? lastPage : Math.min(1000, Math.max(1, Math.floor(Number(data.p) || 1)));
-  if (find > 0 && data.p == null) {
-    const pos = await env.DB.prepare('SELECT COUNT(*) AS n' + from + ' AND m.id < ?3').bind(me, thread.id, find).first<{ n: number }>();
-    p = Math.floor(((pos && pos.n) || 0) / DM_PER_PAGE) + 1;
-  }
-  /* One query per page: the words, MY sealed key beside each (k.sealed —
-     served to its member alone; the others' stay in the ledger), who saved
-     it, and every reaction on it. */
-  const msgs = await env.DB.prepare(
+  const before = Math.floor(Number(data.before) || 0);
+  const after = Math.floor(Number(data.after) || 0);
+  type RawDmRow = Omit<DmMessage, 'reactions'> & { reactions_json: string | null };
+  const selectSql =
     'SELECT m.id, m.sender_hash, m.body, m.created_at, COALESCE(m.enc, 0) AS enc, COALESCE(m.saved, 0) AS saved, m.saved_by, m.media_key, m.media_size, ' +
     'COALESCE(m.media_expired, 0) AS media_expired, COALESCE(m.redacted, 0) AS redacted, m.edited_at, m.opened_at, m.expires_at, k.sealed, ' +
     "(SELECT json_group_array(json_object('hash', r.hash, 'emoji', r.emoji)) FROM dm_reactions r WHERE r.msg_id = m.id) AS reactions_json" +
-    from.replace(' FROM dms m ', ' FROM dms m LEFT JOIN dm_keys k ON k.msg_id = m.id AND k.hash = ?1 ') + ' ORDER BY m.id LIMIT ?3 OFFSET ?4'
-  ).bind(me, thread.id, DM_PER_PAGE, (p - 1) * DM_PER_PAGE).all<Omit<DmMessage, 'reactions'> & { reactions_json: string | null }>();
+    from.replace(' FROM dms m ', ' FROM dms m LEFT JOIN dm_keys k ON k.msg_id = m.id AND k.hash = ?1 ');
+  let p = lastPage;
+  let pageRows: RawDmRow[] = [];
+  let markRead = true;
+  if (before > 0) {
+    const msgs = await env.DB.prepare(selectSql + ' AND m.id < ?3 ORDER BY m.id DESC LIMIT ?4')
+      .bind(me, thread.id, before, DM_PER_PAGE + 1).all<RawDmRow>();
+    const raw = msgs.results || [];
+    const hasMoreOlder = raw.length > DM_PER_PAGE;
+    pageRows = raw.slice(0, DM_PER_PAGE).reverse();
+    p = hasMoreOlder ? 2 : 1;
+    markRead = false;
+  } else if (after > 0) {
+    const msgs = await env.DB.prepare(selectSql + ' AND m.id > ?3 ORDER BY m.id ASC LIMIT ?4')
+      .bind(me, thread.id, after, DM_PER_PAGE + 1).all<RawDmRow>();
+    const raw = msgs.results || [];
+    const hasMoreNewer = raw.length > DM_PER_PAGE;
+    pageRows = raw.slice(0, DM_PER_PAGE);
+    p = hasMoreNewer ? Math.max(1, lastPage - 1) : lastPage;
+    markRead = !hasMoreNewer;
+  } else if (data.p == null && find === 0) {
+    const msgs = await env.DB.prepare(selectSql + ' ORDER BY m.id DESC LIMIT ?3')
+      .bind(me, thread.id, DM_PER_PAGE).all<RawDmRow>();
+    pageRows = (msgs.results || []).reverse();
+    p = total > pageRows.length ? Math.max(2, lastPage) : 1;
+  } else {
+    p = data.p == null ? lastPage : Math.min(1000, Math.max(1, Math.floor(Number(data.p) || 1)));
+    if (find > 0 && data.p == null) {
+      const pos = await env.DB.prepare('SELECT COUNT(*) AS n' + from + ' AND m.id < ?3').bind(me, thread.id, find).first<{ n: number }>();
+      p = Math.floor(((pos && pos.n) || 0) / DM_PER_PAGE) + 1;
+    }
+    const msgs = await env.DB.prepare(selectSql + ' ORDER BY m.id LIMIT ?3 OFFSET ?4')
+      .bind(me, thread.id, DM_PER_PAGE, (p - 1) * DM_PER_PAGE).all<RawDmRow>();
+    pageRows = msgs.results || [];
+  }
   /* Per-message reactions, one per member (dm_reactions since 0016), told as
      the ledger holds them — the rows alone: a pair's derived react_me /
      react_other and the 2026-08-03 heart's liked_* fields rode beside them
      one deploy and were retired 2026-10-07. */
-  const messages: DmMessage[] = (msgs.results || []).map(({ reactions_json, ...m }) => {
+  const messages: DmMessage[] = pageRows.map(({ reactions_json, ...m }) => {
     let reactions: DmReaction[] = [];
     try {
       reactions = listOf(JSON.parse(reactions_json || '[]')).map(bodyOf)
@@ -682,69 +712,72 @@ async function handleDmThread(request: Request, env: Env, ctx: ExecutionContext)
     out.mine = m.sender_hash === me ? 1 : 0;   // which side the bubble takes, decided here, not guessed there
     return out;
   });
-  /* What this reader has not read yet, told BEFORE this open marks it read
-     (2026-09-11): the count for the jump button's badge, and the first unread
-     word's id, above which the client stands its "N unread messages" line.
-     Held, cleared, pre-joining and expired words never count, nor — in a
-     group — a blocked sender's. */
-  const myReadAt = Number(thread.read_at || 0);
-  const unreadRow = await env.DB.prepare(
-    'SELECT COUNT(*) AS n, MIN(m.id) AS first_id FROM dms m WHERE m.thread_id = ?2 AND COALESCE(m.held, 0) = 0 AND m.sender_hash != ?1 ' +
-    'AND m.created_at > ?3 AND m.created_at > ?4 AND (?5 = 0 OR NOT EXISTS (SELECT 1 FROM dm_blocks bk WHERE bk.owner_hash = ?1 AND bk.blocked_hash = m.sender_hash)) AND ' + dmLive(now)
-  ).bind(me, thread.id, myReadAt, floor, kind).first<{ n: number; first_id: number | null }>();
-  /* One conditional write: only when a visible word from someone else is
-     newer than my stamp. Held, cleared, pre-joining and (in a group) blocked
-     senders' words never trigger it. */
-  const readRes = await env.DB.prepare(
-    'UPDATE dm_members SET read_at = ?2 WHERE thread_id = ?3 AND hash = ?1 AND EXISTS(' +
-    'SELECT 1 FROM dms m WHERE m.thread_id = ?3 AND COALESCE(m.held, 0) = 0 AND m.sender_hash != ?1 ' +
-    'AND m.created_at > COALESCE(dm_members.read_at, 0) AND m.created_at > ?4 ' +
-    'AND (?5 = 0 OR NOT EXISTS (SELECT 1 FROM dm_blocks bk WHERE bk.owner_hash = ?1 AND bk.blocked_hash = m.sender_hash)))'
-  ).bind(me, now, thread.id, floor, kind).run();
-  /* Opening the conversation READS its bells (2026-09-12): every unread
-     notification this conversation rang me — a message, a reaction to my
-     word, a missed call — however I got here, from the bell or on my own.
-     The fresh count rides the payload so the client's badge tells the truth
-     at once. */
-  await env.DB.prepare(
-    "UPDATE notifications SET read_at = ?3 WHERE recipient_hash = ?1 AND kind IN ('dm','dm-react','call') AND topic_id = ?2 AND read_at IS NULL"
-  ).bind(me, thread.id, now).run();
-  /* Start the disappearing-message clock. The messages this viewer is a
-     recipient of, and is opening for the first time, get opened_at = now and a
-     fresh expires_at = now + the conversation ttl, overriding the unopened
-     backstop — the FIRST open by any recipient starts everyone's clock.
-     Idempotent (opened_at IS NULL); saved messages are left alone so a save
-     survives an open. This is why a message "expires N days after opening". */
-  const openRes = await env.DB.prepare(
-    'UPDATE dms SET opened_at = ?2, expires_at = ?2 + ?5 WHERE thread_id = ?3 AND sender_hash != ?1 ' +
-    'AND COALESCE(held, 0) = 0 AND opened_at IS NULL AND COALESCE(saved, 0) = 0 AND created_at > ?4 ' +
-    'AND (?6 = 0 OR NOT EXISTS (SELECT 1 FROM dm_blocks bk WHERE bk.owner_hash = ?1 AND bk.blocked_hash = dms.sender_hash))'
-  ).bind(me, now, thread.id, floor, ttl, kind).run();
-  /* Read receipt: if I just read or opened words others sent, tell every other
-     member (their user:<hash> sockets) that everything up to `now` has been
-     seen — in a group, opened_at is stamped only by the FIRST reader, so
-     gating on readRes as well ensures the 2nd..Nth readers' Seen receipts also
-     fire live. */
-  const didRead = !!(readRes && readRes.meta && readRes.meta.changes > 0);
-  const didOpen = !!(openRes && openRes.meta && openRes.meta.changes > 0);
-  if (didRead) {
-    const selfEv: HubEvent = { v: 1, t: 'dm-sync', kind: 'read', scopes: ['user:' + me], thread_id: thread.id, at: now };
-    if (ctx) publishLive(env, ctx, selfEv); else await publishUser(env, [selfEv]);
-  }
-  if (didRead || didOpen) {
-    /* Reciprocal read receipts: a reader who set receipts to "off" sends none
-       (and, client-side, sees none), so we only emit when their mode allows it. */
-    const myPref = await env.DB.prepare('SELECT receipts_mode FROM profiles WHERE hash = ?1').bind(me).first<{ receipts_mode: string | null }>();
-    if (Prefs.receiptsOn((myPref && myPref.receipts_mode) || 'auto')) {
-      let to = await dmRecipients(env, thread.id, me);
-      if (kind === 1 && to.length) {
-        const blkRows = await env.DB.prepare('SELECT blocked_hash FROM dm_blocks WHERE owner_hash = ?1').bind(me).all<{ blocked_hash: string }>();
-        const blocked = new Set((blkRows.results || []).map((r) => String(r.blocked_hash)));
-        if (blocked.size) to = to.filter((h) => !blocked.has(h));
-      }
-      if (to.length) {
-        const ev: HubEvent = { v: 1, t: 'dm-read', scopes: to.map((h) => 'user:' + h), thread_id: thread.id, reader: me, at: now };
-        if (ctx) publishLive(env, ctx, ev); else await publishUser(env, [ev]);
+  let unreadRow: { n: number; first_id: number | null } | null = null;
+  if (markRead) {
+    /* What this reader has not read yet, told BEFORE this open marks it read
+       (2026-09-11): the count for the jump button's badge, and the first unread
+       word's id, above which the client stands its "N unread messages" line.
+       Held, cleared, pre-joining and expired words never count, nor — in a
+       group — a blocked sender's. */
+    const myReadAt = Number(thread.read_at || 0);
+    unreadRow = await env.DB.prepare(
+      'SELECT COUNT(*) AS n, MIN(m.id) AS first_id FROM dms m WHERE m.thread_id = ?2 AND COALESCE(m.held, 0) = 0 AND m.sender_hash != ?1 ' +
+      'AND m.created_at > ?3 AND m.created_at > ?4 AND (?5 = 0 OR NOT EXISTS (SELECT 1 FROM dm_blocks bk WHERE bk.owner_hash = ?1 AND bk.blocked_hash = m.sender_hash)) AND ' + dmLive(now)
+    ).bind(me, thread.id, myReadAt, floor, kind).first<{ n: number; first_id: number | null }>();
+    /* One conditional write: only when a visible word from someone else is
+       newer than my stamp. Held, cleared, pre-joining and (in a group) blocked
+       senders' words never trigger it. */
+    const readRes = await env.DB.prepare(
+      'UPDATE dm_members SET read_at = ?2 WHERE thread_id = ?3 AND hash = ?1 AND EXISTS(' +
+      'SELECT 1 FROM dms m WHERE m.thread_id = ?3 AND COALESCE(m.held, 0) = 0 AND m.sender_hash != ?1 ' +
+      'AND m.created_at > COALESCE(dm_members.read_at, 0) AND m.created_at > ?4 ' +
+      'AND (?5 = 0 OR NOT EXISTS (SELECT 1 FROM dm_blocks bk WHERE bk.owner_hash = ?1 AND bk.blocked_hash = m.sender_hash)))'
+    ).bind(me, now, thread.id, floor, kind).run();
+    /* Opening the conversation READS its bells (2026-09-12): every unread
+       notification this conversation rang me — a message, a reaction to my
+       word, a missed call — however I got here, from the bell or on my own.
+       The fresh count rides the payload so the client's badge tells the truth
+       at once. */
+    await env.DB.prepare(
+      "UPDATE notifications SET read_at = ?3 WHERE recipient_hash = ?1 AND kind IN ('dm','dm-react','call') AND topic_id = ?2 AND read_at IS NULL"
+    ).bind(me, thread.id, now).run();
+    /* Start the disappearing-message clock. The messages this viewer is a
+       recipient of, and is opening for the first time, get opened_at = now and a
+       fresh expires_at = now + the conversation ttl, overriding the unopened
+       backstop — the FIRST open by any recipient starts everyone's clock.
+       Idempotent (opened_at IS NULL); saved messages are left alone so a save
+       survives an open. This is why a message "expires N days after opening". */
+    const openRes = await env.DB.prepare(
+      'UPDATE dms SET opened_at = ?2, expires_at = ?2 + ?5 WHERE thread_id = ?3 AND sender_hash != ?1 ' +
+      'AND COALESCE(held, 0) = 0 AND opened_at IS NULL AND COALESCE(saved, 0) = 0 AND created_at > ?4 ' +
+      'AND (?6 = 0 OR NOT EXISTS (SELECT 1 FROM dm_blocks bk WHERE bk.owner_hash = ?1 AND bk.blocked_hash = dms.sender_hash))'
+    ).bind(me, now, thread.id, floor, ttl, kind).run();
+    /* Read receipt: if I just read or opened words others sent, tell every other
+       member (their user:<hash> sockets) that everything up to `now` has been
+       seen — in a group, opened_at is stamped only by the FIRST reader, so
+       gating on readRes as well ensures the 2nd..Nth readers' Seen receipts also
+       fire live. */
+    const didRead = !!(readRes && readRes.meta && readRes.meta.changes > 0);
+    const didOpen = !!(openRes && openRes.meta && openRes.meta.changes > 0);
+    if (didRead) {
+      const selfEv: HubEvent = { v: 1, t: 'dm-sync', kind: 'read', scopes: ['user:' + me], thread_id: thread.id, at: now };
+      if (ctx) publishLive(env, ctx, selfEv); else await publishUser(env, [selfEv]);
+    }
+    if (didRead || didOpen) {
+      /* Reciprocal read receipts: a reader who set receipts to "off" sends none
+         (and, client-side, sees none), so we only emit when their mode allows it. */
+      const myPref = await env.DB.prepare('SELECT receipts_mode FROM profiles WHERE hash = ?1').bind(me).first<{ receipts_mode: string | null }>();
+      if (Prefs.receiptsOn((myPref && myPref.receipts_mode) || 'auto')) {
+        let to = await dmRecipients(env, thread.id, me);
+        if (kind === 1 && to.length) {
+          const blkRows = await env.DB.prepare('SELECT blocked_hash FROM dm_blocks WHERE owner_hash = ?1').bind(me).all<{ blocked_hash: string }>();
+          const blocked = new Set((blkRows.results || []).map((r) => String(r.blocked_hash)));
+          if (blocked.size) to = to.filter((h) => !blocked.has(h));
+        }
+        if (to.length) {
+          const ev: HubEvent = { v: 1, t: 'dm-read', scopes: to.map((h) => 'user:' + h), thread_id: thread.id, reader: me, at: now };
+          if (ctx) publishLive(env, ctx, ev); else await publishUser(env, [ev]);
+        }
       }
     }
   }
