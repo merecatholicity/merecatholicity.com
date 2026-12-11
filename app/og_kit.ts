@@ -340,6 +340,24 @@ export function ogArmComposer(
     renderedCard = null;
   }
 
+  function paintLoading(): void {
+    if (renderedCard) return;
+    const slot = ensureSlot(host, opts.before);
+    slot.hidden = hidden;
+    slot.textContent = '';
+    const row = document.createElement('div');
+    row.className = 'mc-og-loading';
+    row.setAttribute('role', 'status');
+    const sp = document.createElement('span');
+    sp.className = 'mc-load-in';
+    sp.setAttribute('aria-hidden', 'true');
+    const tx = document.createElement('span');
+    tx.textContent = 'Loading preview…';
+    row.appendChild(sp);
+    row.appendChild(tx);
+    slot.appendChild(row);
+  }
+
   function paintCard(key: string, card: OgCard): void {
     const slot = ensureSlot(host, opts.before);
     slot.style.position = 'relative';
@@ -433,6 +451,7 @@ export function ogArmComposer(
       }
       return;
     }
+    paintLoading();
     void requestPublicOgBatch(opts.api, opts.getKey(), cands).then((cards) => {
       if (mySeq !== seq || !host.isConnected) return;
       const best = ogPickBestCard(cards);
@@ -459,6 +478,9 @@ export function ogArmComposer(
         : activeCands;
     const key = cands.join('\n');
     if (key && key === renderedKey && host.querySelector(':scope > .mc-og-slot')) return;
+    if (delayMs <= 50 && !renderedCard && cands.length > 0 && !cands.every((u) => pubCache.has(u))) {
+      paintLoading();
+    }
     if (timer) clearTimeout(timer);
     timer = setTimeout(sync, delayMs);
   }

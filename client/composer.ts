@@ -30,6 +30,7 @@ export function installComposer(B: Boot) {
   let mcIcon: (name: any) => any;
   let mediaFilename: (mediaKey: any) => any;
   let showShareMenu: (anchor: any, shareUrl: any, mediaDl: any, saveRef?: any) => any;
+  let spinStatus: Boot['spinStatus'];
   let state: any;
   let wallActions: (post: any) => any;
   let wallAv: (head: HTMLElement, hash: string, avatar: string, nick: string) => void;
@@ -439,7 +440,7 @@ export function installComposer(B: Boot) {
     redo.addEventListener('click', function () { cleanup(); startVoiceRecorder(form, cfg, sec, statusEl, takeFile); });
     use.addEventListener('click', function () {
       use.disabled = true; redo.disabled = true; drop.disabled = true;
-      statusEl.textContent = 'Preparing…';
+      spinStatus(statusEl, 'Preparing…');
       voiceMp3Encode(blob)
         .catch(function () { return voiceRawFile(blob); })
         .then(function (f: any) { statusEl.textContent = ''; cleanup(); takeFile(f); });
@@ -1191,7 +1192,7 @@ export function installComposer(B: Boot) {
         note.textContent = '';
         mediaGateFile(f, cfg, sec, note).then(function (out: any) {
           if (!out) { fileInput.value = ''; return; }
-          note.textContent = 'Uploading…';
+          spinStatus(note, 'Uploading…');
           var fd = new FormData();
           fd.append('key', state.key || '');
           fd.append('file', out);
@@ -1245,16 +1246,16 @@ export function installComposer(B: Boot) {
      "@Name" and remembers that member's hash, and boardPost carries the hashes
      whose token still stands in the body. Picking is the only source of truth,
      since a pseudonym cannot be reversed to a hash. */
-  B.mentionDir = null; var mentionDirLoading = false;
+  B.mentionDir = null; var mentionDirWaiters: Array<() => void> = [];
   var pendingMentions: any[] = [];
   function ensureMentionDir(cb: any) {
     if (B.mentionDir) return cb();
-    if (mentionDirLoading) return;
-    mentionDirLoading = true;
+    mentionDirWaiters.push(cb);
+    if (mentionDirWaiters.length > 1) return;
     fetch(API + '/dm/directory', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: state.key }) })
       .then(function (r) { return r.json(); })
-      .then(function (d) { mentionDirLoading = false; if (d.ok) { B.mentionDir = d.users; cb(); } })
-      .catch(function () { mentionDirLoading = false; });
+      .then(function (d) { var ws = mentionDirWaiters.splice(0); if (d.ok) { B.mentionDir = d.users; ws.forEach(function (fn) { fn(); }); } })
+      .catch(function () { mentionDirWaiters.length = 0; });
   }
   function collectMentions(text: any) {
     return window.mcCore!.mentionsIn(text, pendingMentions);
@@ -1275,6 +1276,14 @@ export function installComposer(B: Boot) {
       if (!m) { current = []; at = -1; sug.hidden = true; return; }
       at = caret - m[2].length - 1;
       var q = m[2].toLowerCase();
+      if (!B.mentionDir) {
+        sug.textContent = '';
+        var lr = el('div', 'dm-suggest-row');
+        lr.setAttribute('role', 'status');
+        spinStatus(lr, 'Loading members…');
+        sug.appendChild(lr);
+        sug.hidden = false;
+      }
       ensureMentionDir(function () {
         current = B.mentionDir
           .filter(function (u: any) { return u.hash !== state.myHash; })
@@ -1444,6 +1453,7 @@ export function installComposer(B: Boot) {
     mcIcon = B.mcIcon;
     mediaFilename = B.mediaFilename;
     showShareMenu = B.showShareMenu;
+    spinStatus = B.spinStatus;
     state = B.state;
     wallActions = B.wallActions;
     wallAv = B.wallAv;

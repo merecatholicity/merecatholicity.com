@@ -61,6 +61,7 @@ export function installBoard(B: Boot) {
   let setBlock: (hash: any, on: any, done?: any) => any;
   let skelInto: (node: any, kind?: string) => any;
   let skeleton: (kind?: string) => any;
+  let spinStatus: Boot['spinStatus'];
   let stampFresh: () => any;
   let state: any;
   let topicAdminCorner: (topic: any, curCat: any) => any;
@@ -215,8 +216,8 @@ export function installBoard(B: Boot) {
       }
       var ogChoice = ta.mcOgChoice ? ta.mcOgChoice() : null;
       save.disabled = true;
-      note.textContent = 'Saving...';
-      fetchRetry(API + '/edit', jsonPost({ id: c.id, key: state.key, body: newBody, og_url: ogChoice }), [1500], function () { note.textContent = 'Network hiccup, retrying...'; })
+      spinStatus(note, 'Saving...');
+      fetchRetry(API + '/edit', jsonPost({ id: c.id, key: state.key, body: newBody, og_url: ogChoice }), [1500], function () { spinStatus(note, 'Network hiccup, retrying...'); })
         .then(function (r) { return r.json(); })
         .then(function (d) {
           if (!d.ok) throw new Error(d.error || 'Could not save the edit.');
@@ -299,9 +300,9 @@ export function installBoard(B: Boot) {
     buttons.forEach(function (b: any) { b.disabled = true; });
     var ogChoice = textarea.mcOgChoice ? textarea.mcOgChoice() : null;
 trace('submit: page comment');
-    status.textContent = 'Verifying...';
+    spinStatus(status, 'Verifying...');
     getToken().then(function (token) {
-      status.textContent = 'Posting...';
+      spinStatus(status, 'Posting...');
       return fetchRetry(API, jsonPost({
           page: pageKey(),
           body: body,
@@ -313,7 +314,7 @@ trace('submit: page comment');
           faith: getFaith(),
           ipv4: state.altIps.ipv4 || '',
           ipv6: state.altIps.ipv6 || '',
-        }), [1500], function () { status.textContent = 'Network hiccup, retrying...'; })
+        }), [1500], function () { spinStatus(status, 'Network hiccup, retrying...'); })
         .then(function (r) { return r.json(); });
     }).then(function (d) {
       if (blockedOut(d)) return;
@@ -452,9 +453,9 @@ trace('submit: page comment');
     var buttons = section.querySelectorAll('.comment-buttons button');
     buttons.forEach(function (b: any) { b.disabled = true; });
 trace('submit: board post');
-    status.textContent = 'Verifying...';
+    spinStatus(status, 'Verifying...');
     getToken().then(function (token) {
-      status.textContent = 'Posting...';
+      spinStatus(status, 'Posting...');
       payload.token = token;
       payload.key = state.key || '';
       payload.website = (section.querySelector('.hp') as HTMLInputElement).value;
@@ -465,7 +466,7 @@ trace('submit: board post');
       payload.ipv6 = state.altIps.ipv6 || '';
       /* An uploaded-but-unposted board attachment rides this post. */
       if (state.boardMedia && state.boardMedia.key) payload.media_key = state.boardMedia.key;
-      return fetchRetry(API, jsonPost(payload), [1500], function () { status.textContent = 'Network hiccup, retrying...'; })
+      return fetchRetry(API, jsonPost(payload), [1500], function () { spinStatus(status, 'Network hiccup, retrying...'); })
         .then(function (r) { return r.json(); });
     }).then(function (d) {
       if (blockedOut(d)) return;
@@ -825,6 +826,14 @@ trace('submit: board post');
       if (input.value !== chosenText) chosen = '';
       var q = input.value.trim().replace(/^@/, '').toLowerCase();
       if (q.length < 1) { current = []; sug.hidden = true; return; }
+      if (!B.mentionDir) {
+        sug.textContent = '';
+        var lr = el('div', 'dm-suggest-row');
+        lr.setAttribute('role', 'status');
+        spinStatus(lr, 'Loading members…');
+        sug.appendChild(lr);
+        sug.hidden = false;
+      }
       ensureMentionDir(function () {
         /* Unlike the mention and DM pickers, the author filter offers you
            yourself too — searching your own posts by author is useful. */
@@ -1024,7 +1033,7 @@ trace('submit: board post');
         var un = el('button', 'mc-btn mc-btn-g', 'Remove');
         un.type = 'button';
         un.addEventListener('click', function () {
-          bookmarkToggle(it.kind, it.ref, false).then(function () { row.remove(); });
+          busy(un, bookmarkToggle(it.kind, it.ref, false)).then(function () { row.remove(); });
         });
         right.appendChild(un);
         row.appendChild(right);
@@ -1092,6 +1101,7 @@ trace('submit: board post');
     setBlock = B.setBlock;
     skelInto = B.skelInto;
     skeleton = B.skeleton;
+    spinStatus = B.spinStatus;
     stampFresh = B.stampFresh;
     state = B.state;
     topicAdminCorner = B.topicAdminCorner;

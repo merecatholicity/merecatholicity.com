@@ -25,6 +25,14 @@
   var wanted = false;
 
   function crumb(msg: string) { try { if (window.mcCrumb) window.mcCrumb(msg); } catch (e) { /* diagnosis only */ } }
+  function spin(s: HTMLElement, t: string) {
+    s.textContent = '';
+    var r = document.createElement('span');
+    r.className = 'mc-load-in';
+    r.setAttribute('aria-hidden', 'true');
+    s.appendChild(r);
+    s.appendChild(document.createTextNode(t));
+  }
   function slot() { return document.querySelector('.contact-ts'); }
   function tokenOf(form: HTMLFormElement) {
     var i = form.querySelector<HTMLInputElement>('input[name="cf-turnstile-response"]');
@@ -86,7 +94,7 @@
          aged out (five minutes) while the message was being written — earn
          another rather than send a request that would be refused. */
       if (!tokenOf(form!) && widgetId !== null) fresh();
-      status.textContent = tokenOf(form!) ? 'Sending...' : 'Verifying...';
+      spin(status, tokenOf(form!) ? 'Sending...' : 'Verifying...');
       var waited = 0;
       (function go() {
         if (!tokenOf(form!)) {
@@ -99,7 +107,7 @@
           setTimeout(go, 250);
           return;
         }
-        status.textContent = 'Sending...';
+        spin(status, 'Sending...');
         fetch(form!.action, { method: 'POST', body: new FormData(form!) })
           .then(function (r) { return r.json(); })
           .then(function (d) {

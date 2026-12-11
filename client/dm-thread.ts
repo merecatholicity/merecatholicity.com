@@ -38,6 +38,7 @@ export function installDmThread(B: Boot) {
   let section: HTMLElement;
   let setBlock: (hash: any, on: any, done?: any) => any;
   let skeleton: (kind?: string) => any;
+  let spinStatus: Boot['spinStatus'];
   let state: Record<string, any>;
   let trace: (why: string) => any;
   let utilBtnLabel: (btn: any, icon: string, word: string) => any;
@@ -1033,6 +1034,16 @@ export function installDmThread(B: Boot) {
             var key = activeUrls.join('\n');
             ogInflightKey = key;
             var excl = Array.from(dismissedOgSet);
+            if (!currentOg) {
+              ogBody.textContent = '';
+              var sp = el('span', 'mc-load-in');
+              sp.setAttribute('aria-hidden', 'true');
+              var who = el('span', 'dm-quote-who');
+              who.appendChild(sp);
+              who.appendChild(document.createTextNode('Loading link preview…'));
+              ogBody.appendChild(who);
+              ogBar.hidden = false;
+            }
             var p = k.ogFetchDmBestPreview(API, state.key, rawVal, excl).then(function (env) {
               if (ogInflightKey === key) { ogInflightKey = ''; ogInflightP = null; }
               if (seq !== ogLookupSeq) return null;
@@ -1046,6 +1057,7 @@ export function installDmThread(B: Boot) {
               return env;
             }).catch(function () {
               if (ogInflightKey === key) { ogInflightKey = ''; ogInflightP = null; }
+              if (!currentOg && seq === ogLookupSeq) paintOgBar(null, '');
               return null;
             });
             ogInflightP = p;
@@ -1279,7 +1291,7 @@ export function installDmThread(B: Boot) {
           var payload: any = Object.assign({ key: state.key, body: sealed.body, enc: sealed.enc, keys: sealed.keys, token: token }, ctx.target());
           if (mediaKey) payload.media_key = mediaKey;
           return fetchRetry(API + '/dm/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) },
-            [1500], function () { status.textContent = 'Network hiccup, retrying...'; })
+            [1500], function () { spinStatus(status, 'Network hiccup, retrying...'); })
             .then(function (r) { return r.json(); })
             .then(function (d2) {
               if (d2 && d2.error === 'roster' && Array.isArray(d2.members) && !retried) {
@@ -1303,7 +1315,7 @@ export function installDmThread(B: Boot) {
             if (ogDismissed || !/https?:\/\//i.test(body)) editOgP = Promise.resolve(null);
             else if (currentOg && currentOgUrl && body.indexOf(currentOgUrl) !== -1) editOgP = Promise.resolve(currentOg);
             else editOgP = resolveOgForSend(body);
-            send.disabled = true; status.textContent = 'Saving…';
+            send.disabled = true; spinStatus(status, 'Saving…');
             editOgP.then(function (nextOg) {
               if (!editing) { send.disabled = false; return; }
               var prevOg = editing.m ? editing.m.og : null;
@@ -1332,7 +1344,7 @@ export function installDmThread(B: Boot) {
           if (!pendingFile && !body.trim()) { ta.focus(); return; }
           send.disabled = true;
           trace('submit: DM send');
-          status.textContent = 'Verifying...';
+          spinStatus(status, 'Verifying...');
           var sending = pendingFile;   // captured: the echo path needs the local file
           var replyAt = replyTo;       // captured: the quote this send answers
           if (ogDebounceT) { clearTimeout(ogDebounceT); ogDebounceT = null; }
@@ -1343,15 +1355,15 @@ export function installDmThread(B: Boot) {
             if (sending) {
               /* Media: encrypt the file in the browser, upload only ciphertext,
                  then send a normal E2E message whose body carries the AES key. */
-              status.textContent = 'Encrypting...';
+              spinStatus(status, 'Encrypting...');
               return dmMediaEncryptFile(sending).then(function (mm: any) {
-                status.textContent = 'Uploading...';
+                spinStatus(status, 'Uploading...');
                 var fd = new FormData();
                 fd.append('key', state.key);
                 fd.append('file', new Blob([mm.ct]), 'blob');
                 return fetch(API + '/dm/media', { method: 'POST', body: fd }).then(function (r) { return r.json(); }).then(function (u) {
                   if (!u.ok) throw new Error(u.error || 'The file could not be uploaded.');
-                  status.textContent = 'Sending...';
+                  spinStatus(status, 'Sending...');
                   if (body.trim()) mm.env.caption = body;
                   if (replyAt) mm.env.reply = replyAt;
                   if (ogAt) {
@@ -1363,7 +1375,7 @@ export function installDmThread(B: Boot) {
                 });
               });
             }
-            status.textContent = 'Sending...';
+            spinStatus(status, 'Sending...');
             ogSent = ogAt ? Object.assign({}, ogAt) : null;
             var plain = dmAttachOgPlain(dmWrapText(body, replyAt), ogSent);
             if (plain.length > 16500 && ogSent && ogSent.thumb) {
@@ -1503,6 +1515,7 @@ export function installDmThread(B: Boot) {
     section = B.section;
     setBlock = B.setBlock;
     skeleton = B.skeleton;
+    spinStatus = B.spinStatus;
     state = B.state;
     trace = B.trace;
     utilBtnLabel = B.utilBtnLabel;

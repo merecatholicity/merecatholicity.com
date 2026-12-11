@@ -23,6 +23,7 @@ export function installDmInbox(B: Boot) {
   let readThrottled: (d: unknown) => boolean;
   let renderIdentity: () => any;
   let section: HTMLElement;
+  let spinStatus: Boot['spinStatus'];
   let state: Record<string, any>;
   let dmE2eBadge: (other?: unknown, otherPubB64?: unknown) => any;
   let dmMemberPicker: (opts: unknown) => any;
@@ -243,7 +244,7 @@ export function installDmInbox(B: Boot) {
     var note = el('p', 'form-status');
     box.appendChild(note);
     var dir: any = null;
-    var loading = false;
+    var waiters: Array<() => void> = [];
     var current: any[] = [];
     /* the list's index: 0 is the New group row, 1… the matching members */
     var sel = 0;
@@ -266,12 +267,13 @@ export function installDmInbox(B: Boot) {
     }
     function ensureDir(cb: any) {
       if (dir) return cb();
-      if (loading) return;
-      loading = true;
+      spinStatus(note, 'Loading members…');
+      waiters.push(cb);
+      if (waiters.length > 1) return;
       fetch(API + '/dm/directory', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: state.key }) })
         .then(function (r) { return r.json(); })
-        .then(function (d) { loading = false; if (d.ok) { dir = d.users; cb(); } })
-        .catch(function () { loading = false; note.textContent = 'The member list could not be loaded.'; });
+        .then(function (d) { var ws = waiters.splice(0); note.textContent = ''; if (d.ok) { dir = d.users; ws.forEach(function (fn) { fn(); }); } })
+        .catch(function () { waiters.length = 0; note.textContent = 'The member list could not be loaded.'; });
     }
     /* ONE list a message starts from (WhatsApp's "New chat"): "New group" is
        its first row — there before a letter is typed and while the matches
@@ -386,6 +388,7 @@ export function installDmInbox(B: Boot) {
     readThrottled = B.readThrottled;
     renderIdentity = B.renderIdentity;
     section = B.section;
+    spinStatus = B.spinStatus;
     state = B.state;
     dmE2eBadge = B.dmE2eBadge;
     dmMemberPicker = B.dmMemberPicker;

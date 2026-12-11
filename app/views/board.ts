@@ -158,7 +158,7 @@ class McBoardIndex extends LitElement {
     const kit = this.kit;
     if (catKey === 'adminsonly') return html`<div class="board-stats"><span class="mc-tag">Admins only</span></div>`;
     const c = this.stats && this.stats[catKey];
-    if (this.stats === null) return html`<div class="board-stats">—</div>`;
+    if (this.stats === null) return html`<div class="board-stats"><span class="mc-load-in" role="status" aria-label="Loading" style="margin-right:0"></span></div>`;
     if (!c) return html`<div class="board-stats board-stats-empty">No posts yet</div>`;
     const latest = c.latest && c.latest.title
       && !(c.latest.author_hash && kit.isMuted(c.latest.author_hash)) ? (() => {

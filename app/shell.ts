@@ -607,7 +607,7 @@ customElements.define('mc-audio-dock', McAudioDock);
      tap on a book is answered in the same frame. */
   var DOC_SKEL_MS = 0;
   var docSkelTimer = 0;
-  function armDocSkeleton(seq: number) {
+  function armDocSkeleton(seq: number, path: string) {
     if (docSkelTimer) clearTimeout(docSkelTimer);
     docSkelTimer = window.setTimeout(function () {
       docSkelTimer = 0;
@@ -615,11 +615,12 @@ customElements.define('mc-audio-dock', McAudioDock);
       var mine = document.querySelector('main');
       if (!mine) return;
       var main = document.createElement('main');
-      main.className = 'prose';
+      main.className = 'prose mc-doc-skel';
       var holder = document.createElement('div');
       skeletonInto(holder);
       main.appendChild(holder);
       mine.replaceWith(main);
+      try { chrome.swap(path); } catch (e) { /* courtesy only */ }
     }, DOC_SKEL_MS);
   }
   function disarmDocSkeleton() {
@@ -645,6 +646,31 @@ customElements.define('mc-audio-dock', McAudioDock);
     mine.replaceWith(main);
     document.title = meta.title;
     return true;
+  }
+  function isHomePath(path: string) {
+    var leaf = path.split('/').pop() || '';
+    return path === '/' || leaf === '' || leaf === 'index.html';
+  }
+  function instantHome(path: string) {
+    if (!isHomePath(path)) return false;
+    var mine = document.querySelector('main');
+    if (!mine) return false;
+    var main = document.createElement('main');
+    main.className = 'prose mc-app-home';
+    main.appendChild(document.createElement('mc-home'));
+    mine.replaceWith(main);
+    document.title = 'Mere Catholicity';
+    return true;
+  }
+  var commentsWarmed = false;
+  function warmPlatformClient() {
+    if (commentsWarmed || loadedScripts['comments.js'] || !window.mcAsset) return;
+    commentsWarmed = true;
+    var link = document.createElement('link');
+    link.rel = 'preload';
+    link.as = 'script';
+    link.href = window.mcAsset('comments.js');
+    document.head.appendChild(link);
   }
   function sameOrigin(url: URL) { return url.origin === location.origin; }
   function pageish(url: URL) {
@@ -694,10 +720,6 @@ customElements.define('mc-audio-dock', McAudioDock);
     markHere();
     dock.sync();
     chrome.sync();
-    /* A gentle fade-in of freshly-swapped content (phones only; CSS-gated). The
-       <main> is a new node each swap, so the class triggers the animation once. */
-    var swapped = document.querySelector('main');
-    if (swapped) swapped.classList.add('mc-swapin');
     commentsClientIfOpen();
   }
 
@@ -825,28 +847,36 @@ customElements.define('mc-audio-dock', McAudioDock);
        page would stand there empty until the document arrived anyway, and the
        real document is the honest way to discover the script. */
     var instant = false;
+    var localHome = false;
     if (platformPage(url.pathname) && loadedScripts['comments.js']) {
+      if (typeof (window as any)[REG['comments.js'].boot] === 'function') {
+        teardownPage();
+        instant = instantMain(url.pathname);
+      }
+    } else if (isHomePath(url.pathname)) {
       teardownPage();
-      instant = instantMain(url.pathname);
+      instant = localHome = instantHome(url.pathname);
+    } else if (platformPage(url.pathname)) {
+      warmPlatformClient();
+    }
+    if (instant) {
+      /* The URL moves with the paint, never before it: this page IS on
+         screen now, so the address bar must agree and Back must return to
+         where the reader actually was. A document-driven page pushes later,
+         at ITS swap, so a navigation that never painted leaves no entry. */
+      if (push) history.pushState({ mcApp: true }, '', url.pathname + url.search + url.hash);
+      lastPath = location.pathname;
+      lastSearch = location.search;
+      if (!url.hash) window.scrollTo(0, 0);
+      /* Boot the client against the local page NOW, so its own data fetches
+         start in this same tick rather than one network round trip later. */
+      if (!localHome && !bootLoaded()) instant = false;
       if (instant) {
-        /* The URL moves with the paint, never before it: this page IS on
-           screen now, so the address bar must agree and Back must return to
-           where the reader actually was. A document-driven page pushes later,
-           at ITS swap, so a navigation that never painted leaves no entry. */
-        if (push) history.pushState({ mcApp: true }, '', url.pathname + url.search + url.hash);
-        lastPath = location.pathname;
-        lastSearch = location.search;
-        if (!url.hash) window.scrollTo(0, 0);
-        /* Boot the client against the local page NOW, so its own data fetches
-           start in this same tick rather than one network round trip later. */
-        if (!bootLoaded()) instant = false;
-        if (instant) {
-          boots();
-          disarmNavload();
-        }
+        boots();
+        disarmNavload();
       }
     }
-    if (!instant) armDocSkeleton(seq);
+    if (!instant) armDocSkeleton(seq, url.pathname);
 
     var key = url.pathname;
     var cached = cache.get(key);
@@ -881,6 +911,7 @@ customElements.define('mc-audio-dock', McAudioDock);
       lastPath = location.pathname;
       lastSearch = location.search;
       if (!url.hash) window.scrollTo(0, 0);
+      chrome.sync();
       return bootPage(doc, url).then(function () {
         if (seq !== navSeq) return;             // superseded mid-boot: the newer nav repaints
         boots();

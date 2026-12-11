@@ -147,7 +147,13 @@
     }
 
     mount.textContent = "";
-    mount.appendChild(el("p", "bible-loading", "Loading the text…"));
+    var loadingP = el("p", "bible-loading");
+    loadingP.setAttribute("role", "status");
+    var loadingSpin = el("span", "mc-load-in");
+    loadingSpin.setAttribute("aria-hidden", "true");
+    loadingP.appendChild(loadingSpin);
+    loadingP.appendChild(document.createTextNode("Loading the text…"));
+    mount.appendChild(loadingP);
     /* The STAMPED address (window.mcAsset, nav.js), the one the Scripture
        hover asks for too: a content-keyed URL is what the edge and the
        browser may hold (terraform/cache.tf). Bare, the 4 MB text went to

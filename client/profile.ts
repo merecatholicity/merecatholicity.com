@@ -48,6 +48,7 @@ export function installProfile(B: Boot) {
   let section: any;
   let setKey: (key: any) => any;
   let skeleton: (kind?: string) => any;
+  let spinStatus: Boot['spinStatus'];
   let stampFresh: () => any;
   let state: any;
   let trace: (why: string) => any;
@@ -538,7 +539,7 @@ export function installProfile(B: Boot) {
         { okLabel: 'Rotate', danger: true },
         function (ok: boolean) {
           if (!ok) return;
-          rotStatus.textContent = 'Rotating — re-sealing your messages…';
+          spinStatus(rotStatus, 'Rotating — re-sealing your messages…');
           rotateKey(function (good: boolean, msg?: string) {
             if (good) {
               rotStatus.textContent = '';
@@ -976,9 +977,9 @@ export function installProfile(B: Boot) {
           avNote.textContent = 'The image could not be brought under 1 MB. Try another.';
           return;
         }
-        avNote.textContent = 'Verifying...';
+        spinStatus(avNote, 'Verifying...');
         getToken().then(function (token) {
-          avNote.textContent = 'Checking image...';
+          spinStatus(avNote, 'Checking image...');
           var fd = new FormData();
           fd.append('key', state.key);
           fd.append('token', token);
@@ -1011,7 +1012,7 @@ export function installProfile(B: Boot) {
     avPick.addEventListener('change', function () {
       var file = avPick.files && avPick.files[0];
       if (!file) return;
-      avNote.textContent = 'Preparing image...';
+      spinStatus(avNote, 'Preparing image...');
       var url = URL.createObjectURL(file);
       var img = new Image();
       img.onerror = function () {
@@ -1033,7 +1034,7 @@ export function installProfile(B: Boot) {
     var gallery = buildAvatarGallery(function (path: any) {
       gallery.closePanel();
       galBtn.textContent = 'Choose from the gallery';
-      avNote.textContent = 'Preparing image...';
+      spinStatus(avNote, 'Preparing image...');
       var pim = new Image();
       pim.onerror = function () { avNote.textContent = 'That gallery image could not be loaded. Try another.'; };
       pim.onload = function () { pushAvatar(pim, 'contain'); };
@@ -1086,12 +1087,12 @@ export function installProfile(B: Boot) {
       var nickErr = checkEditNick();
       if (nickErr) { note.textContent = nickErr; nickIn.focus(); return; }
       save.disabled = true;
-      note.textContent = 'Verifying...';
+      spinStatus(note, 'Verifying...');
       getToken().then(function (token) {
-        note.textContent = 'Saving...';
+        spinStatus(note, 'Saving...');
         return fetchRetry(API + '/profile', jsonPost({ key: state.key, nick: nickIn.value, bio: bioIn.value, signature: sigIn.value,
           faith: chosenFaith, faith_detail: chosenDetail, handle: handleIn.value,
-          links: readLinks(), token: token }), [1500], function () { note.textContent = 'Network hiccup, retrying...'; })
+          links: readLinks(), token: token }), [1500], function () { spinStatus(note, 'Network hiccup, retrying...'); })
           .then(function (r) { return r.json(); });
       })
         .then(function (d) {
@@ -1219,6 +1220,7 @@ export function installProfile(B: Boot) {
     section = B.section;
     setKey = B.setKey;
     skeleton = B.skeleton;
+    spinStatus = B.spinStatus;
     stampFresh = B.stampFresh;
     state = B.state;
     trace = B.trace;

@@ -447,7 +447,9 @@ class McSearch extends LitElement {
       ? html`<p class="comments-status mc-empty">Nothing found for that search. Try fewer or different words.</p>`
       : this.count === 'Type a search above. Put "quotes" around an exact phrase.'
         ? html`<p class="comments-status mc-empty">Search the board. Put "quotes" around an exact phrase.</p>`
-        : html`<p class="comments-status">${this.count}</p>`;
+        : this.count === 'Searching...'
+          ? html`<p class="comments-status" role="status"><span class="mc-load-in" aria-hidden="true"></span>Searching…</p>`
+          : html`<p class="comments-status">${this.count}</p>`;
     return html`
       ${COMMUNITY}
       <h1 class="mc-screen-title">Search</h1>

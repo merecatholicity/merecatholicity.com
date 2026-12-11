@@ -20,6 +20,7 @@ export function installAdmin(B: Boot) {
   let profileLimits: () => { nick: number; bio: number; sig: number };
   let profileLinkFields: (host: HTMLElement, links: Record<string, string> | null | undefined, label: string) => () => Record<string, string>;
   let section: HTMLElement;
+  let spinStatus: Boot['spinStatus'];
   let stampFresh: () => void;
   let state: { key: string };
   let topicAdminItems: (topic: { id: unknown; title: unknown; sticky?: unknown; locked?: unknown; readonly?: unknown }, curCat: unknown) => HTMLElement[];
@@ -157,7 +158,7 @@ export function installAdmin(B: Boot) {
     cancel.addEventListener('click', function (ev) { ev.preventDefault(); location.reload(); });
     function doSave() {
       save.disabled = true;
-      note.textContent = 'Saving…';
+      spinStatus(note, 'Saving…');
       fetchRetry(API + '/profile/admin', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -215,6 +216,7 @@ export function installAdmin(B: Boot) {
     profileLimits = B.profileLimits;
     profileLinkFields = B.profileLinkFields;
     section = B.section;
+    spinStatus = B.spinStatus;
     stampFresh = B.stampFresh;
     state = B.state;
     topicAdminItems = B.topicAdminItems;

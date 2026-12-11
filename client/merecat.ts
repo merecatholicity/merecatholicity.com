@@ -32,6 +32,7 @@ export function installMerecat(B: Boot) {
   let scriptureDecor: (a: any, url: any) => any;
   let section: any;
   let skeleton: (kind?: string) => any;
+  let spinStatus: Boot['spinStatus'];
   let stale: any;
   let stampFresh: () => void;
   let state: any;
@@ -842,7 +843,11 @@ export function installMerecat(B: Boot) {
             more.type = 'button';
             more.addEventListener('click', function () {
               more.disabled = true;
-              more.textContent = 'Loading\u2026';
+              more.textContent = '';
+              var msp = el('span', 'mc-load-in');
+              msp.setAttribute('aria-hidden', 'true');
+              more.appendChild(msp);
+              more.appendChild(document.createTextNode('Loading\u2026'));
               loadTopics(lastQ, lastP + 1, true);
             });
             listBox.appendChild(more);
@@ -888,7 +893,11 @@ export function installMerecat(B: Boot) {
         go.type = 'button';
         go.addEventListener('click', function () {
           go.disabled = true;
-          note.textContent = 'Forwarding\u2026';
+          note.textContent = '';
+          var fsp = el('span', 'mc-load-in');
+          fsp.setAttribute('aria-hidden', 'true');
+          note.appendChild(fsp);
+          note.appendChild(document.createTextNode('Forwarding\u2026'));
           fetchRetry(MERECAT_API + '/forward', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ key: state.key, chat: chatId, msg: msgSel, topic: pickedTopic.id }),
@@ -1042,7 +1051,7 @@ export function installMerecat(B: Boot) {
         st.setAttribute('href', '#');
         st.addEventListener('click', function (ev: any) {
           ev.preventDefault();
-          st.textContent = 'stopping…';
+          spinStatus(st, 'stopping…');
           try { onStop(); } catch (e) { /* socket gone: the watchdogs recover */ }
         });
         wrap.appendChild(st);
@@ -1413,7 +1422,7 @@ export function installMerecat(B: Boot) {
     /* Reopening a saved thread: replay its turns into the log, then the
        composer continues it. A vanished or foreign id falls back to fresh. */
     if (chatId && loggedIn) {
-      var loadNote = el('p', 'comments-status', 'Reopening the conversation…');
+      var loadNote = loadingLine('Reopening the conversation…', 'comments-status');
       log.appendChild(loadNote);
       var reopenTries = 0;
       var reopenGo = function () {
@@ -1480,7 +1489,7 @@ export function installMerecat(B: Boot) {
       }).catch(function () {
         reopenTries += 1;
         if (!stale() && reopenTries < 5) {
-          loadNote.textContent = 'Reopening the conversation… (takes a moment)';
+          spinStatus(loadNote, 'Reopening the conversation… (takes a moment)');
           setTimeout(reopenGo, 6000);
         } else {
           loadNote.textContent = 'Could not reopen the conversation. Reload to retry.';
@@ -1573,6 +1582,7 @@ export function installMerecat(B: Boot) {
     scriptureDecor = B.scriptureDecor;
     section = B.section;
     skeleton = B.skeleton;
+    spinStatus = B.spinStatus;
     stale = B.stale;
     stampFresh = B.stampFresh;
     state = B.state;
