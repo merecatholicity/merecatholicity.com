@@ -159,6 +159,7 @@ export const dmMaxMembers: number = Dm.maxMembers;
 export const dmTypingFanCap: number = Dm.typingFanCap;
 export const dmInboxAvatars: number = Dm.inboxAvatars;
 export const dmGroupNameMax: number = Dm.groupNameMax;
+export const dmPlainMaxChars: number = Dm.plainMaxChars;
 export const dmGroupName = (raw: string): string | null =>
   Maybe.maybe(null)((s: string) => s)(Dm.normalizeGroupName(String(raw == null ? '' : raw)));
 export const dmEnc = { plain: Dm.encPlain as number, pair: Dm.encPair as number, system: Dm.encSystem as number, sealed: Dm.encSealed as number };

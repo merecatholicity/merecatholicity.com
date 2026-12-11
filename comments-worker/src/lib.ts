@@ -270,8 +270,11 @@ export function siteBase(env: Env) { return (env && env.SITE) || SITE; }
 export const MAX_BODY = 4000;
 /* Ciphertext cap for an end-to-end-encrypted DM: base64url of a MAX_BODY-sized
    plaintext plus the nonce/tag and the "E1." header, with generous headroom. The
-   plaintext length is capped in the browser; the server only bounds the blob. */
-export const DM_ENC_MAX = 24000;
+   plaintext length is capped in the browser; the server only bounds the blob. A
+   sealed link preview rides inside it (its thumbnail up to Og.dmThumbMaxChars,
+   48k): 4000 chars of text (12k bytes at worst) + 48k + the envelope, times 4/3
+   for base64 = ~85k, so 96k (2026-12-11; was 24k, which held a blurry 240px thumb). */
+export const DM_ENC_MAX = 96000;
 export const MAX_TITLE = 120;
 /* Known-IPs retention: the fingerprint drawer shows addresses seen inside
    IP_SHOW_DAYS, and the monthly cron deletes rows idle past IP_KEEP_DAYS.
