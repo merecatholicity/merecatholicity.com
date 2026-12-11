@@ -86,6 +86,182 @@ const inFlightPosts = new Set<number>();
 const recentTimers = new WeakMap<HTMLElement, ReturnType<typeof setTimeout>>();
 const pillStates = new WeakMap<HTMLElement, { count: number; btn: HTMLButtonElement | null }>();
 
+type LiveWindow = Window & {
+  mcHaptic?: { haptic?: (kind: string) => void };
+  mcToast?: (msg: string) => void;
+};
+
+function clearFeedNewPill(section: HTMLElement): void {
+  const st = pillStates.get(section);
+  if (!st) return;
+  st.count = 0;
+  if (st.btn) { st.btn.remove(); st.btn = null; }
+}
+
+export function trampolineToTop(sig?: AbortSignal): void {
+  const win = typeof window !== 'undefined' ? (window as LiveWindow) : null;
+  if (!win) return;
+  const startY = win.scrollY || 0;
+  if (startY <= 0) return;
+  try { win.mcHaptic?.haptic?.('tap'); } catch {}
+  const setY = function (y: number): void {
+    try { win.scrollTo({ top: y, left: 0, behavior: 'instant' as ScrollBehavior }); } catch { win.scrollTo(0, y); }
+  };
+  const reduced = typeof win.matchMedia === 'function' && win.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || typeof win.requestAnimationFrame !== 'function') {
+    setY(0);
+    return;
+  }
+  const dur = Math.max(260, Math.min(460, Math.round(180 + startY * 0.08)));
+  const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  let cancelled = false;
+  const stop = function (): void { cancelled = true; };
+  const ac = new AbortController();
+  const cleanup = function (): void { ac.abort(); };
+  win.addEventListener('wheel', stop, { passive: true, signal: ac.signal });
+  win.addEventListener('touchstart', stop, { passive: true, signal: ac.signal });
+  if (sig) sig.addEventListener('abort', function () { stop(); cleanup(); }, { once: true });
+  const step = function (now: number): void {
+    if (cancelled || (sig && sig.aborted)) { cleanup(); return; }
+    const p = Math.min(1, Math.max(0, (now - t0) / dur));
+    /* Quartic ease-in-out: quick trampoline launch, smooth landing at top. */
+    const eased = p < 0.5 ? 8 * p * p * p * p : 1 - Math.pow(-2 * p + 2, 4) / 2;
+    setY(Math.round(startY * (1 - eased)));
+    if (p < 1) win.requestAnimationFrame(step);
+    else cleanup();
+  };
+  win.requestAnimationFrame(step);
+}
+
+function checkFreshFeed(wrap: WallListEl, deps: LiveFeedDeps): Promise<number> {
+  if (!wrap.__mcWallList || !deps.key()) return Promise.resolve(0);
+  let maxId = 0;
+  wrap.querySelectorAll('[id^="post-"]').forEach(function (el) {
+    const n = Number(el.id.slice(5)) || 0;
+    if (n > maxId) maxId = n;
+  });
+  return fetch(deps.api + '/wall/feed', jsonPost({ key: deps.key(), cursor: 0 }))
+    .then(function (r) { return r.json(); })
+    .then(function (d: Record<string, unknown>) {
+      if (!d || !d.ok || !Array.isArray(d.posts)) return 0;
+      const fresh = (d.posts as Array<Record<string, unknown>>)
+        .filter(function (p) {
+          return !!p && !!p.id && (maxId === 0 || Number(p.id) > maxId) && !wrap.querySelector('#post-' + p.id);
+        })
+        .sort(function (a, b) { return Number(a.id) - Number(b.id); });
+      fresh.forEach(function (p) {
+        wrap.__mcWallList?.prepend(p, false);
+        const node = wrap.querySelector('#post-' + p.id);
+        if (node) {
+          node.classList.add('wall-live-new');
+          setTimeout(function () { node.classList.remove('wall-live-new'); }, 2200);
+        }
+      });
+      return fresh.length;
+    })
+    .catch(function () { return 0; });
+}
+
+export function mountFeedEnd(
+  section: HTMLElement,
+  wrap: HTMLElement,
+  sentinel: HTMLElement,
+  deps: LiveFeedDeps,
+  sig: AbortSignal,
+): HTMLElement {
+  const existing = wrap.querySelector(':scope > .wall-end') as HTMLElement | null;
+  if (existing) return existing;
+  const defaultSub = 'Pull up or jump back to the top to check for new posts.';
+  const card = deps.el('div', 'mc-card wall-end');
+  card.setAttribute('role', 'status');
+  card.appendChild(deps.el('div', 'wall-end-t', 'You’re all caught up'));
+  const sub = deps.el('p', 'wall-end-s', defaultSub);
+  card.appendChild(sub);
+  const btn = deps.el('button', 'mc-btn mc-btn-g wall-end-btn', 'Back to top') as HTMLButtonElement;
+  btn.type = 'button';
+  card.appendChild(btn);
+  let launching = false;
+  const launch = function (): void {
+    if (launching || sig.aborted) return;
+    launching = true;
+    clearFeedNewPill(section);
+    sub.textContent = '';
+    const sp = deps.el('span', 'mc-load-in');
+    const spin = deps.el('span', 'mc-spin');
+    spin.setAttribute('aria-hidden', 'true');
+    sp.appendChild(spin);
+    sp.appendChild(deps.el('span', null, 'Checking for new posts…'));
+    sub.appendChild(sp);
+    trampolineToTop(sig);
+    void checkFreshFeed(wrap as WallListEl, deps).then(function (added) {
+      launching = false;
+      if (sig.aborted || !card.isConnected) return;
+      sub.textContent = defaultSub;
+      if (added > 0 && typeof window !== 'undefined') {
+        const toast = (window as LiveWindow).mcToast;
+        if (toast) toast(added === 1 ? '1 new post' : added + ' new posts');
+      }
+    });
+  };
+  btn.addEventListener('click', launch);
+  /* Intentional pull-up-at-bottom trampoline gesture: only arms if the touch
+     begins while already resting at the bottom of the feed, so reading or
+     reacting to the last post is never interrupted. */
+  if (typeof window !== 'undefined') {
+    const win = window as LiveWindow;
+    let startY = -1;
+    let armed = false;
+    const atBottom = function (): boolean {
+      const doc = document.documentElement;
+      const sh = doc ? doc.scrollHeight : 0;
+      return sh > 0 && (win.scrollY + win.innerHeight >= sh - 20);
+    };
+    const resetPull = function (): void {
+      startY = -1;
+      armed = false;
+      card.style.transform = '';
+      card.classList.remove('wall-end-armed');
+      if (!launching) sub.textContent = defaultSub;
+    };
+    win.addEventListener('touchstart', function (ev: TouchEvent) {
+      if (launching || !card.isConnected || ev.touches.length !== 1 || !atBottom()) { startY = -1; return; }
+      const tgt = ev.target as Element | null;
+      if (tgt && tgt.closest && tgt.closest('input, textarea, select, button, a, .mc-sheet, .wall-lightbox')) { startY = -1; return; }
+      startY = ev.touches[0].clientY;
+      armed = false;
+    }, { passive: true, signal: sig });
+    win.addEventListener('touchmove', function (ev: TouchEvent) {
+      if (startY < 0 || !card.isConnected || ev.touches.length !== 1) return;
+      const dy = startY - ev.touches[0].clientY;
+      if (dy <= 0) {
+        if (armed) { armed = false; card.classList.remove('wall-end-armed'); sub.textContent = defaultSub; }
+        card.style.transform = '';
+        return;
+      }
+      card.style.transform = 'translateY(-' + Math.min(24, Math.round(dy * 0.22)) + 'px)';
+      if (dy >= 72 && !armed) {
+        armed = true;
+        card.classList.add('wall-end-armed');
+        sub.textContent = 'Release to launch to top';
+        try { win.mcHaptic?.haptic?.('arm'); } catch {}
+      } else if (dy < 72 && armed) {
+        armed = false;
+        card.classList.remove('wall-end-armed');
+        sub.textContent = defaultSub;
+      }
+    }, { passive: true, signal: sig });
+    win.addEventListener('touchend', function () {
+      if (startY < 0) return;
+      const fire = armed;
+      resetPull();
+      if (fire) launch();
+    }, { passive: true, signal: sig });
+    win.addEventListener('touchcancel', resetPull, { passive: true, signal: sig });
+  }
+  wrap.insertBefore(card, sentinel);
+  return card;
+}
+
 function jsonPost(b: unknown): RequestInit {
   return { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) };
 }
@@ -99,13 +275,8 @@ export function bumpFeedNewPill(
   if (!st) {
     st = { count: 0, btn: null };
     pillStates.set(section, st);
-    const hide = function (): void {
-      if (!st) return;
-      st.count = 0;
-      if (st.btn) { st.btn.remove(); st.btn = null; }
-    };
     window.addEventListener('scroll', function () {
-      if (st && st.btn && window.scrollY <= 120) hide();
+      if (st && st.btn && window.scrollY <= 120) clearFeedNewPill(section);
     }, { passive: true, signal: sig });
   }
   st.count += 1;
@@ -113,11 +284,8 @@ export function bumpFeedNewPill(
     const btn = elFn('button', 'mc-btn mc-btn-p wall-new-pill') as HTMLButtonElement;
     btn.type = 'button';
     btn.addEventListener('click', function () {
-      if (st) {
-        st.count = 0;
-        if (st.btn) { st.btn.remove(); st.btn = null; }
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      clearFeedNewPill(section);
+      trampolineToTop(sig);
     });
     section.appendChild(btn);
     st.btn = btn;

@@ -198,6 +198,7 @@ on page one.)
 - **Immediate frame-0 spinners, instant `<mc-home>` tab swaps, and elimination of soft-nav double-flashes (2026-12-10)** — `log/2026-12.md`
 - **End-to-end real-time WebSocket updates across Feed, Community, and Direct Messages (2026-12-10)** — `log/2026-12.md`
 - **DM threads and Inbox switch from forum pagination to cursor-based infinite scroll (2026-12-10)** — `log/2026-12.md`
+- **Feed retires circular looping for a finite end card with trampoline back-to-top (2026-12-10)** — `log/2026-12.md`
 
 ### Testing policy
 

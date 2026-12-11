@@ -815,37 +815,19 @@ trace('submit: feed post');
     return card;
   }
 
-  /* A reusable infinite-scroll list: `fetcher(cursor)` returns {ok, posts, next}. */
-  /* An endless-scroll list. opts.loop (the global Feed) makes it a true endless
-     scroll: at the end it starts the feed over from the top, and it CAPS the live
-     DOM — pruning the oldest cards (already scrolled past) with exact scroll
-     compensation so memory stays bounded while it "always keeps scrolling". A
-     profile wall passes no loop (it is finite and stops at the end). */
+  /* A reusable infinite-scroll list: `fetcher(cursor)` returns {ok, posts, next}.
+     Stops cleanly at the real end — never loops old posts in circles. On the
+     global Feed (opts.isFeed), reaching the end mounts the "You're all caught
+     up" card with a fast trampoline back-to-top + fresh-posts check. */
   function wallInfiniteList(fetcher: any, opts?: any) {
     opts = opts || {};
+    var isFeed = !!(opts.isFeed || opts.loop);
     var wrap = el('div', 'wall-list') as HTMLElement & { __mcWallList?: { prepend: (row: Record<string, unknown>, live?: boolean) => void; isFeed: boolean } };
     if (opts.authorHash) wrap.setAttribute('data-wall-author', String(opts.authorHash));
     var status = el('p', 'comments-status');
     var sentinel = el('div', 'wall-sentinel');
     wrap.appendChild(sentinel); wrap.appendChild(status);
     var next = 0, loading = false, done = false, any = false;
-    var MAX_NODES = 80;
-    function count() { return wrap.querySelectorAll('.wall-post').length; }
-    function fills() { return wrap.scrollHeight > window.innerHeight * 1.3; }
-    /* Prune the oldest cards once we exceed the cap, but only ones fully scrolled
-       past (their bottom above the viewport), compensating window scroll by the
-       exact height removed so the viewport never jumps. */
-    function prune() {
-      if (!opts.loop) return;
-      while (count() > MAX_NODES) {
-        var first: any = wrap.firstElementChild;
-        if (!first || first === sentinel || first === status) break;
-        if (first.getBoundingClientRect().bottom > 0) break;   // still (partly) visible — stop
-        var before = document.documentElement.scrollHeight;
-        wrap.removeChild(first);
-        window.scrollBy(0, document.documentElement.scrollHeight - before);
-      }
-    }
     function load() {
       if (loading || done) return;
       loading = true; if (!any) skelInto(status, 'short'); else spinStatus(status, 'Loading…');
@@ -853,23 +835,27 @@ trace('submit: feed post');
         loading = false; status.textContent = '';
         if (blockedOut(d)) return;
         if (!d || !d.ok) { status.textContent = 'Could not load. Reload the page.'; return; }
-        (d.posts || []).forEach(function (p: any) { any = true; wrap.insertBefore(wallPostNode(p), sentinel); });
+        (d.posts || []).forEach(function (p: any) {
+          if (p && p.id && wrap.querySelector('#post-' + p.id)) return;
+          any = true; wrap.insertBefore(wallPostNode(p), sentinel);
+        });
         next = Number(d.next) || 0;
         if (!next) {
-          if (!any) { done = true; status.textContent = 'No posts yet'; }
-          else if (opts.loop && fills()) {
-            /* endless scroll: mark the wrap-around and re-read from the top */
-            wrap.insertBefore(el('div', 'wall-loopmark', '· You’re all caught up — earlier posts follow ·'), sentinel);
-            next = 0;
-          } else { done = true; }
+          done = true;
+          if (!any) { status.textContent = 'No posts yet'; }
+          else if (isFeed) {
+            void loadLiveFeedKit().then(function (k) {
+              if (!bootSig.aborted && wrap.isConnected) k.mountFeedEnd(section as HTMLElement, wrap, sentinel, liveFeedDeps(), bootSig);
+            });
+          }
         }
-        prune();
         if (window.mcAds) window.mcAds.interlaceFeed(wrap);
       }).catch(function () { loading = false; status.textContent = 'Could not load. Reload the page.'; });
     }
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (ents) { if (ents.some(function (e) { return e.isIntersecting; })) load(); }, { rootMargin: '600px' });
       io.observe(sentinel);
+      bootSig.addEventListener('abort', function () { io.disconnect(); }, { once: true });
     } else {
       var more = el('button', 'btn', 'Load more'); more.type = 'button';
       more.addEventListener('click', load); wrap.appendChild(more);
@@ -893,7 +879,7 @@ trace('submit: feed post');
          new card simply appears (Facebook's "new post floats in"). */
       if (live && window.scrollY > 240) {
         window.scrollBy(0, document.documentElement.scrollHeight - before);
-        if (opts.loop) {
+        if (isFeed) {
           void loadLiveFeedKit().then(function (k) {
             if (!bootSig.aborted) k.bumpFeedNewPill(section as HTMLElement, el as (tag: string, cls?: string | null, text?: string | number | null) => HTMLElement, bootSig);
           });
@@ -901,7 +887,7 @@ trace('submit: feed post');
       }
       if (live) setTimeout(function () { node.classList.remove('wall-live-new'); }, 2200);
     }
-    wrap.__mcWallList = { prepend: prependFn, isFeed: !!opts.loop };
+    wrap.__mcWallList = { prepend: prependFn, isFeed: isFeed };
     return {
       wrap: wrap,
       prepend: prependFn,
@@ -914,7 +900,7 @@ trace('submit: feed post');
     section.appendChild(wallComposer('post', {}, function (row) { if (row && list) list.prepend(row as Record<string, unknown>); }));
     var list = wallInfiniteList(function (cursor: any) {
       return fetch(API + '/wall/feed', jsonPost({ key: state.key, cursor: cursor })).then(function (r) { return r.json(); });
-    }, { loop: true });
+    }, { isFeed: true });
     list.wrap.setAttribute('data-wall-feed', '1');
     section.appendChild(list.wrap);
     if (window.mcLive) {

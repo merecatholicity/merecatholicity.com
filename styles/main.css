@@ -2452,10 +2452,13 @@ body[data-art]:not(.mc-no-art) main.prose:not(.mc-doc-skel):not(:has(section.boa
 .dm-media-dl { margin-top: 0.35rem; }
 .dm-dl { font-size: 0.85rem; font-weight: 600; }
 
-/* Live-arrived post highlight + endless-scroll wrap marker. */
+/* Live-arrived post highlight + end-of-feed trampoline card. */
 .wall-live-new { animation: wallLiveIn 2s ease; }
 @keyframes wallLiveIn { 0% { background: color-mix(in srgb, var(--maroon) 14%, transparent); } 100% { background: transparent; } }
-.wall-loopmark { text-align: center; color: var(--faint); font-size: 0.82rem; letter-spacing: 0.03em; margin: 1.4rem 0; opacity: 0.7; }
+.wall-end{text-align:center;margin:1.2rem 0 2rem;padding:1.25rem 1rem;transition:transform .18s ease,border-color .18s ease}
+.wall-end-t{font-weight:600;color:var(--ink)}
+.wall-end-s{margin:.3rem 0 .85rem;font-size:.86rem;color:var(--faint)}
+.wall-end-armed{border-color:var(--maroon)}
 .wall-new-pill{position:fixed;top:calc(var(--mc-appbar-h,var(--mc-deskbar-h,3.25rem)) + .6rem);left:50%;transform:translateX(-50%);z-index:30;border-radius:999px;box-shadow:var(--shadow-2)}
 
 /* The media THEATER (lightbox). Desktop: media left, engagement rail right; mobile:
