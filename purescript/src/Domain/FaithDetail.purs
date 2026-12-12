@@ -175,7 +175,7 @@ faithSchema =
           , opt "lbc1689" "1689 London Baptist Confession"
           ]
       }
-  , (emptyTradition "christian" "Christian (just Christian / unsure)")
+  , (emptyTradition "christian" "Christian")
       { catholicQuestion = "Nicene Creed?"
       }
   , (emptyTradition "seeking" "Seeker")
