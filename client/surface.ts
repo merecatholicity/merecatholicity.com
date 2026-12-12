@@ -63,6 +63,10 @@ export function installSurface(B: Boot) {
   function reactionNode(emoji: any) {
     var str = String(emoji || '');
     var tok = /^:([a-z0-9][a-z0-9_+-]{0,39}):$/i.exec(str);
+    /* The size rule (.mc-rx) lives in the act block: a DM pill paints through
+       here without reactRegister or openActs, so it must load the block itself
+       (2026-12-12: the owner's reactions stayed tiny until a hold had opened). */
+    ensureActStyles();
     var node: HTMLElement;
     if (tok && CUSTOM_EMOJI[tok[1].toLowerCase()]) node = emojiImg(CUSTOM_EMOJI[tok[1].toLowerCase()], tok[1].toLowerCase());
     else node = el('span', '', str);

@@ -34,3 +34,8 @@ test('an emoji-only DM is jumbo: the kernel decides, the bubble paints', () => {
   assert.match(dm, /classList\.toggle\('dm-jumbo', !!\(window\.mcCore && window\.mcCore\.jumboEmoji\(/);
   assert.match(dmStyles, /\.comment-body\.dm-jumbo\{font-size:var\(--mc-rx-jumbo,/);
 });
+
+test('every glyph brings its own size rule: reactionNode loads the act block before it paints', () => {
+  const body = surface.slice(surface.indexOf('function reactionNode('), surface.indexOf("node.classList.add('mc-rx')"));
+  assert.match(body, /ensureActStyles\(\);/, 'a DM pill paints without reactRegister or openActs — the rule must not wait for a hold');
+});
