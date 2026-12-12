@@ -204,6 +204,7 @@ on page one.)
 - **Lérins Press multi-volume set showcase, cover shelf, `BookSeries` structured data, and build guard (2026-12-11)** — `log/2026-12.md`
 - **Lérins Press multi-volume integrity & release synchronization automated across CI and CLI (2026-12-11)** — `log/2026-12.md`
 - **Security audit remediation: admin lock & atomic removal, pre-profile weak-key gate, Merecat rekey ledger, and cross-tab logout hygiene (2026-12-11)** — `log/2026-12.md`
+- **Fine-grained Lérins Press ad placement switches across chrome, social, reading, and Journal (2026-12-12)** — `log/2026-12.md`
 
 ### Testing policy
 

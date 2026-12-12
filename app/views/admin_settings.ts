@@ -19,6 +19,7 @@ import {
   defaults as adsDefaults,
   feedEveryRange,
   isTopTierRank,
+  optInSwitchFrom as adsOptInSwitchFrom,
   refreshMinsRange,
   switchFrom as adsSwitchFrom,
   topSchedulePctRange,
@@ -1326,6 +1327,33 @@ function readAdsSwitch(raw: unknown): boolean {
   return raw == null ? true : Boolean(adsSwitchFrom(String(raw)));
 }
 
+function readAdsOptInSwitch(raw: unknown): boolean {
+  return raw == null ? false : Boolean(adsOptInSwitchFrom(String(raw)));
+}
+
+function syncLiveAdsFromSettings(s: Record<string, string> | null): void {
+  if (!s) return;
+  const enabled = readAdsSwitch(s.ads_enabled);
+  const railOn = enabled && readAdsSwitch(s.ads_rail_on);
+  const homeOn = enabled && readAdsSwitch(s.ads_home_on);
+  if (typeof localStorage !== 'undefined') {
+    try {
+      if (railOn) localStorage.removeItem('mc-ads-rail');
+      else localStorage.setItem('mc-ads-rail', '0');
+      if (homeOn) localStorage.removeItem('mc-ads-home');
+      else localStorage.setItem('mc-ads-home', '0');
+    } catch (err) {
+      void err;
+    }
+  }
+  if (typeof window !== 'undefined') {
+    window.mcStore?.invalidate('/api/comments/ads');
+    if (window.mcAds) {
+      void window.mcAds.syncAds();
+    }
+  }
+}
+
 function readAdsInt(raw: unknown, def: number, clamp: (n: number) => number): string {
   const s = raw == null ? '' : String(raw).trim();
   if (!s) return String(def);
@@ -1405,7 +1433,9 @@ class McAdmAds extends AdminSettingsBase {
   declare syncStatus: string;
   declare catLimit: number;
 
-  private readonly _placementsCard: SettingsCard;
+  private readonly _chromeCard: SettingsCard;
+  private readonly _communityCard: SettingsCard;
+  private readonly _readingCard: SettingsCard;
   private readonly _frequencyCard: SettingsCard;
 
   constructor() {
@@ -1417,49 +1447,60 @@ class McAdmAds extends AdminSettingsBase {
     this.syncStatus = '';
     this.catLimit = ADS_PAGE_SIZE;
 
-    this._placementsCard = new SettingsCard(this, {
+    const saveAds = (dirty: Record<string, unknown>) =>
+      this.saveSettings(dirty, () => syncLiveAdsFromSettings(this.settings));
+
+    const optOutField = (key: string, confirmOff?: string) => ({
+      key,
+      read: (s: Record<string, unknown>) => readAdsSwitch(s[key]),
+      write: (v: unknown) => (v ? '1' : '0'),
+      ...(confirmOff ? { confirmOff } : {}),
+    });
+
+    const optInField = (key: string) => ({
+      key,
+      read: (s: Record<string, unknown>) => readAdsOptInSwitch(s[key]),
+      write: (v: unknown) => (v ? '1' : '0'),
+    });
+
+    this._chromeCard = new SettingsCard(this, {
       screen: 'ads',
-      card: 'placements',
+      card: 'chrome',
       getHash: () => this.getHash(),
       fields: [
-        {
-          key: 'ads_enabled',
-          read: (s) => readAdsSwitch(s.ads_enabled),
-          write: (v) => (v ? '1' : '0'),
-          confirmOff: 'Turn off Lérins Press book recommendations across the entire site?',
-        },
-        {
-          key: 'ads_library_on',
-          read: (s) => readAdsSwitch(s.ads_library_on),
-          write: (v) => (v ? '1' : '0'),
-        },
-        {
-          key: 'ads_articles_on',
-          read: (s) => readAdsSwitch(s.ads_articles_on),
-          write: (v) => (v ? '1' : '0'),
-        },
-        {
-          key: 'ads_forum_index_on',
-          read: (s) => readAdsSwitch(s.ads_forum_index_on),
-          write: (v) => (v ? '1' : '0'),
-        },
-        {
-          key: 'ads_topic_on',
-          read: (s) => readAdsSwitch(s.ads_topic_on),
-          write: (v) => (v ? '1' : '0'),
-        },
-        {
-          key: 'ads_feed_on',
-          read: (s) => readAdsSwitch(s.ads_feed_on),
-          write: (v) => (v ? '1' : '0'),
-        },
-        {
-          key: 'ads_search_on',
-          read: (s) => readAdsSwitch(s.ads_search_on),
-          write: (v) => (v ? '1' : '0'),
-        },
+        optOutField('ads_enabled', 'Turn off Lérins Press book recommendations across the entire site?'),
+        optOutField('ads_rail_on'),
+        optOutField('ads_home_on'),
       ],
-      save: (dirty) => this.saveSettings(dirty),
+      save: saveAds,
+    });
+
+    this._communityCard = new SettingsCard(this, {
+      screen: 'ads',
+      card: 'community',
+      getHash: () => this.getHash(),
+      fields: [
+        optOutField('ads_feed_on'),
+        optOutField('ads_forum_index_on'),
+        optOutField('ads_forum_cat_on'),
+        optOutField('ads_topic_on'),
+        optOutField('ads_search_on'),
+      ],
+      save: saveAds,
+    });
+
+    this._readingCard = new SettingsCard(this, {
+      screen: 'ads',
+      card: 'reading',
+      getHash: () => this.getHash(),
+      fields: [
+        optOutField('ads_library_index_on'),
+        optOutField('ads_library_on'),
+        optOutField('ads_articles_on'),
+        optInField('ads_journal_index_on'),
+        optInField('ads_journal_article_on'),
+      ],
+      save: saveAds,
     });
 
     this._frequencyCard = new SettingsCard(this, {
@@ -1493,7 +1534,7 @@ class McAdmAds extends AdminSettingsBase {
           write: (v) => writeAdsInt(v, adsDefaults.refreshMins, clampRefreshMins),
         },
       ],
-      save: (dirty) => this.saveSettings(dirty),
+      save: saveAds,
     });
   }
 
@@ -1506,7 +1547,9 @@ class McAdmAds extends AdminSettingsBase {
   }
 
   protected hydrateCards(s: Record<string, string>): void {
-    this._placementsCard.hydrate(s);
+    this._chromeCard.hydrate(s);
+    this._communityCard.hydrate(s);
+    this._readingCard.hydrate(s);
     this._frequencyCard.hydrate(s);
   }
 
@@ -1667,46 +1710,92 @@ class McAdmAds extends AdminSettingsBase {
     return this.renderShell((kit, s) => [
       card({
         kind: 'settings',
-        title: 'Placements',
-        help: 'Choose where released Lérins Press books appear on Mere Catholicity',
+        title: 'Site chrome and home',
+        help: 'Master switch, desktop sidebar card, and the Home page card after Journal',
         body: [
-          switchRow(this._placementsCard, {
+          switchRow(this._chromeCard, {
             key: 'ads_enabled',
             label: 'Enable Lérins Press ads',
             help: 'Show recommendations for released Lérins Press books site-wide',
           }),
-          switchRow(this._placementsCard, {
-            key: 'ads_library_on',
-            label: 'Library shelves and books',
-            help: 'Show edition cards on Bible pages, Library shelves, and online books',
+          switchRow(this._chromeCard, {
+            key: 'ads_rail_on',
+            label: 'Desktop sidebar',
+            help: 'Show the Lérins Press card below the navigation menu on desktop',
           }),
-          switchRow(this._placementsCard, {
-            key: 'ads_articles_on',
-            label: 'Hosted articles',
-            help: 'Show relevant book cards on hosted Mere Catholicity articles',
-          }),
-          switchRow(this._placementsCard, {
-            key: 'ads_forum_index_on',
-            label: 'Community overviews',
-            help: 'Show a book recommendation at the foot of forum room lists',
-          }),
-          switchRow(this._placementsCard, {
-            key: 'ads_topic_on',
-            label: 'Forum discussions',
-            help: 'Interlace occasional book cards between replies in longer threads',
-          }),
-          switchRow(this._placementsCard, {
-            key: 'ads_feed_on',
-            label: 'Feed and profile walls',
-            help: 'Interlace book cards between posts and comments on feeds and walls',
-          }),
-          switchRow(this._placementsCard, {
-            key: 'ads_search_on',
-            label: 'Search results',
-            help: 'Match a book recommendation to Library and forum searches',
+          switchRow(this._chromeCard, {
+            key: 'ads_home_on',
+            label: 'Home index page',
+            help: 'Show the Lérins Press card after Journal on the Home page',
           }),
         ],
-        savebar: this._placementsCard.savebar(kit),
+        savebar: this._chromeCard.savebar(kit),
+      }),
+      card({
+        kind: 'settings',
+        title: 'Feed and community',
+        help: 'Choose where book cards appear across the Feed, community rooms, threads, and search',
+        body: [
+          switchRow(this._communityCard, {
+            key: 'ads_feed_on',
+            label: 'Feed',
+            help: 'Interlace book cards between posts and comments on feed.html',
+          }),
+          switchRow(this._communityCard, {
+            key: 'ads_forum_index_on',
+            label: 'Community overview',
+            help: 'Show a book card at the foot of community.html',
+          }),
+          switchRow(this._communityCard, {
+            key: 'ads_forum_cat_on',
+            label: 'Community topics',
+            help: 'Show a book card at the foot of category room topic lists',
+          }),
+          switchRow(this._communityCard, {
+            key: 'ads_topic_on',
+            label: 'Community threads',
+            help: 'Interlace book cards between replies in forum discussion threads',
+          }),
+          switchRow(this._communityCard, {
+            key: 'ads_search_on',
+            label: 'Search results',
+            help: 'Match a book card to Community search and Library filter queries',
+          }),
+        ],
+        savebar: this._communityCard.savebar(kit),
+      }),
+      card({
+        kind: 'settings',
+        title: 'Library and articles',
+        help: 'Control book cards across the Library, house articles, and the Journal',
+        body: [
+          switchRow(this._readingCard, {
+            key: 'ads_library_index_on',
+            label: 'Library overview',
+            help: 'Show a book card on library.html and its shelf views',
+          }),
+          switchRow(this._readingCard, {
+            key: 'ads_library_on',
+            label: 'Library books',
+            help: 'Show edition cards on specific hosted books and Bible pages',
+          }),
+          switchRow(this._readingCard, {
+            key: 'ads_articles_on',
+            label: 'House articles',
+            help: 'Show relevant book cards on Mere Catholicity essays and guides',
+          }),
+          switchRow(this._readingCard, {
+            key: 'ads_journal_index_on',
+            label: 'Journal overview',
+            help: 'Show a book card at the foot of journal.html, off by default',
+          }),
+          switchRow(this._readingCard, {
+            key: 'ads_journal_article_on',
+            label: 'Journal articles',
+            help: 'Show a matched book card on Journal entries, off by default',
+          }),
+        ],
+        savebar: this._readingCard.savebar(kit),
       }),
       card({
         kind: 'settings',

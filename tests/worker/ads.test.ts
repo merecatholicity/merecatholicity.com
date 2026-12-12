@@ -15,7 +15,7 @@
  *  4. Admin-gated POST /api/comments/admin/ads/refresh (refuses non-admins
  *     and weak keys, returns 502 on upstream failure, reports count &
  *     topTierCount).
- *  5. POST /api/comments/admin/settings clamping & persistence for all 12
+ *  5. POST /api/comments/admin/settings clamping & persistence for all 18
  *     ads_* keys and omitting ads_catalog_cache from /admin/settings. */
 import { test, before, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
@@ -167,6 +167,26 @@ test('GET /api/comments/ads cold-syncs rss.xml + /schedule/, excludes unpublishe
   const res = await call(worker, env, 'GET', '/api/comments/ads');
   assert.equal(res.status, 200);
   assert.equal(res.json.ok, true);
+  assert.deepEqual(res.json.settings, {
+    enabled: true,
+    railOn: true,
+    homeOn: true,
+    feedOn: true,
+    forumIndexOn: true,
+    forumCatOn: true,
+    topicOn: true,
+    searchOn: true,
+    libraryIndexOn: true,
+    libraryOn: true,
+    articlesOn: true,
+    journalIndexOn: false,
+    journalArticleOn: false,
+    feedEvery: 7,
+    topicEvery: 8,
+    topSchedulePct: 30,
+    topWeightPct: 50,
+    refreshMins: 60,
+  });
   assert.equal(res.json.revised, '2026-12-09');
   assert.equal(res.json.totalScheduled, 4);
   assert.equal(res.json.items.length, 2, 'only the 2 RSS-released titles are included; coming-soon titles are excluded');
@@ -424,22 +444,38 @@ test('POST /api/comments/admin/ads/refresh gates non-admins and weak keys, handl
   db.close();
 });
 
-test('POST /api/comments/admin/settings clamps & persists all 12 ads_* keys and omits ads_catalog_cache', async () => {
+test('POST /api/comments/admin/settings clamps & persists all 18 ads_* keys and omits ads_catalog_cache', async () => {
   const db = freshDb();
   const env = makeEnv({ db, vars: { ADMIN_HASHES: admin.hash } });
 
   db.prepare("INSERT INTO app_settings (k, v, updated_at, updated_by) VALUES ('ads_catalog_cache', '{\"items\":[]}', 1, 'ads-sync')").run();
 
+  /* Initial defaults before any writes: 11 default-ON switches are '1', 2 Journal opt-in switches are '0'. */
+  const init = await call(worker, env, 'POST', '/api/comments/admin/settings', { key: admin.key });
+  assert.equal(init.status, 200);
+  assert.equal(init.json.settings.ads_rail_on, '1');
+  assert.equal(init.json.settings.ads_home_on, '1');
+  assert.equal(init.json.settings.ads_forum_cat_on, '1');
+  assert.equal(init.json.settings.ads_library_index_on, '1');
+  assert.equal(init.json.settings.ads_journal_index_on, '0');
+  assert.equal(init.json.settings.ads_journal_article_on, '0');
+
   const res = await call(worker, env, 'POST', '/api/comments/admin/settings', {
     key: admin.key,
     set: {
       ads_enabled: 'false',
+      ads_rail_on: '',              // default-ON polarity: empty keeps '1'
+      ads_home_on: '0',             // default-ON polarity: '0' -> '0'
       ads_feed_on: '0',
       ads_forum_index_on: '1',
+      ads_forum_cat_on: 'false',    // default-ON polarity: 'false' -> '0'
       ads_topic_on: 'true',
       ads_search_on: '0',
+      ads_library_index_on: 'yes',  // default-ON polarity: non-'0'/'false' -> '1'
       ads_library_on: '1',
       ads_articles_on: 'false',
+      ads_journal_index_on: '1',    // opt-in polarity: '1' -> '1'
+      ads_journal_article_on: '',   // opt-in polarity: empty -> '0'
       ads_feed_every: '1',          // below min 3 -> 3
       ads_topic_every: '999',       // above max 40 -> 40
       ads_top_schedule_pct: '0',    // 0 -> default 30
@@ -452,18 +488,44 @@ test('POST /api/comments/admin/settings clamps & persists all 12 ads_* keys and 
   assert.equal(res.json.ok, true);
   const s = res.json.settings;
   assert.equal(s.ads_enabled, '0');
+  assert.equal(s.ads_rail_on, '1');
+  assert.equal(s.ads_home_on, '0');
   assert.equal(s.ads_feed_on, '0');
   assert.equal(s.ads_forum_index_on, '1');
+  assert.equal(s.ads_forum_cat_on, '0');
   assert.equal(s.ads_topic_on, '1');
   assert.equal(s.ads_search_on, '0');
+  assert.equal(s.ads_library_index_on, '1');
   assert.equal(s.ads_library_on, '1');
   assert.equal(s.ads_articles_on, '0');
+  assert.equal(s.ads_journal_index_on, '1');
+  assert.equal(s.ads_journal_article_on, '0');
   assert.equal(s.ads_feed_every, '3');
   assert.equal(s.ads_topic_every, '40');
   assert.equal(s.ads_top_schedule_pct, '30');
   assert.equal(s.ads_top_weight_pct, '50');
   assert.equal(s.ads_refresh_mins, '1440');
   assert.equal('ads_catalog_cache' in s, false, 'ads_catalog_cache must never appear in /admin/settings');
+
+  /* Flip polarities to verify both default-ON disable and opt-in enable/disable on every new switch. */
+  const flip = await call(worker, env, 'POST', '/api/comments/admin/settings', {
+    key: admin.key,
+    set: {
+      ads_rail_on: 'false',
+      ads_home_on: 'true',
+      ads_forum_cat_on: '1',
+      ads_library_index_on: '0',
+      ads_journal_index_on: 'other',
+      ads_journal_article_on: 'true',
+    },
+  });
+  assert.equal(flip.status, 200);
+  assert.equal(flip.json.settings.ads_rail_on, '0');
+  assert.equal(flip.json.settings.ads_home_on, '1');
+  assert.equal(flip.json.settings.ads_forum_cat_on, '1');
+  assert.equal(flip.json.settings.ads_library_index_on, '0');
+  assert.equal(flip.json.settings.ads_journal_index_on, '0');
+  assert.equal(flip.json.settings.ads_journal_article_on, '1');
   db.close();
 });
 

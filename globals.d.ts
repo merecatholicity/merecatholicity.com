@@ -37,6 +37,7 @@ interface McAds {
   syncBoardSlot: (slot: Element | null, catKey: string) => Promise<void>;
   syncTopic: (list: Element | null, catKey: string, topicTitle: string, pageNum: number) => Promise<void>;
   syncSearch: (slot: Element | null, query: string, catKey: string) => Promise<void>;
+  syncJournal: (root?: Element | null) => Promise<void>;
   interlaceFeed: (wrap: Element | null) => Promise<void>;
   interlaceFeedComments: (list: Element | null, postBody?: string) => Promise<void>;
 }

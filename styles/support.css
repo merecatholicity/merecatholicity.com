@@ -188,3 +188,5 @@ img.mc-og-pic.mc-edition-og-pic {
     width: 3.25rem;
   }
 }
+
+.mc-sb-press[hidden], .mc-home-press[hidden] { display: none; }
