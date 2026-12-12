@@ -30,6 +30,23 @@ export interface JournalRenderDeps {
 
 const JOURNAL_TEASER = 420;
 
+let adQueued = false;
+
+function queueJournalAds(): void {
+  if (adQueued) return;
+  adQueued = true;
+  queueMicrotask(() => {
+    adQueued = false;
+    if (typeof window !== 'undefined' && window.mcAds) void window.mcAds.syncJournal();
+  });
+}
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('mc-ads-ready', () => {
+    if (typeof window !== 'undefined' && window.mcAds) void window.mcAds.syncJournal();
+  });
+}
+
 function journalDateLine(a: JournalArticleInput, deps: JournalRenderDeps): HTMLElement {
   const meta = deps.el('div', 'journal-meta');
   meta.appendChild(deps.el('time', 'journal-date', deps.fmtDateTime(a.created_at)));
@@ -89,6 +106,7 @@ export function renderJournalEntry(a: JournalArticleInput, full: boolean, deps: 
       art.appendChild(deps.el('p', 'comment-note wall-media-gone', 'The attachment expired.'));
     }
     art.appendChild(journalShare(a.id, deps));
+    queueJournalAds();
     return art;
   }
   const teaser = journalTeaser(JOURNAL_TEASER, a.body);
@@ -100,5 +118,6 @@ export function renderJournalEntry(a: JournalArticleInput, full: boolean, deps: 
     more.appendChild(go);
     art.appendChild(more);
   }
+  queueJournalAds();
   return art;
 }

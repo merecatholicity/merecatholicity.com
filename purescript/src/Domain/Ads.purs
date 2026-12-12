@@ -27,6 +27,7 @@ module Domain.Ads
   , clampTopWeightPct
   , clampRefreshMins
   , switchFrom
+  , optInSwitchFrom
   , surfaceEnabled
   , bucketForCollection
   , inferCollection
@@ -53,12 +54,18 @@ import Data.String.CodeUnits (singleton, toCharArray)
 
 type AdsSettings =
   { enabled :: Boolean
+  , railOn :: Boolean
+  , homeOn :: Boolean
   , feedOn :: Boolean
   , forumIndexOn :: Boolean
+  , forumCatOn :: Boolean
   , topicOn :: Boolean
   , searchOn :: Boolean
+  , libraryIndexOn :: Boolean
   , libraryOn :: Boolean
   , articlesOn :: Boolean
+  , journalIndexOn :: Boolean
+  , journalArticleOn :: Boolean
   , feedEvery :: Int
   , topicEvery :: Int
   , topSchedulePct :: Int
@@ -106,12 +113,18 @@ type AdPick =
 defaults :: AdsSettings
 defaults =
   { enabled: true
+  , railOn: true
+  , homeOn: true
   , feedOn: true
   , forumIndexOn: true
+  , forumCatOn: true
   , topicOn: true
   , searchOn: true
+  , libraryIndexOn: true
   , libraryOn: true
   , articlesOn: true
+  , journalIndexOn: false
+  , journalArticleOn: false
   , feedEvery: 7
   , topicEvery: 8
   , topSchedulePct: 30
@@ -162,17 +175,30 @@ switchFrom raw =
   let s = S.toLower (S.trim raw)
   in not (s == "0" || s == "false")
 
+-- | Default-OFF polarity (for opt-in surfaces such as Journal): only an
+-- | explicit "1" or "true" enables a switch.
+optInSwitchFrom :: String -> Boolean
+optInSwitchFrom raw =
+  let s = S.toLower (S.trim raw)
+  in s == "1" || s == "true"
+
 surfaceEnabled :: AdsSettings -> String -> Boolean
 surfaceEnabled s surface =
   if not s.enabled then false
   else case surface of
+    "rail" -> s.railOn
+    "home" -> s.homeOn
     "feed" -> s.feedOn
     "forum_index" -> s.forumIndexOn
+    "forum_cat" -> s.forumCatOn
     "topic" -> s.topicOn
     "search" -> s.searchOn
+    "library_index" -> s.libraryIndexOn
     "library" -> s.libraryOn
     "articles" -> s.articlesOn
-    _ -> true
+    "journal_index" -> s.journalIndexOn
+    "journal_article" -> s.journalArticleOn
+    _ -> false
 
 -- | Classify a Lérins Press collection slug into one of the three broad ad buckets:
 -- |   "politics"  -> Lérins America
@@ -452,7 +478,7 @@ classifyContext ctx =
     else if sh == "rome" || sh == "classics" || A.elem p classicalPages then
       if polHits >= 2 && polHits > clsHits then "politics" else "classics"
     else if A.elem sh religiousShelves then "religious"
-    else if surf == "articles" then
+    else if surf == "articles" || surf == "journal_index" || surf == "journal_article" then
       if polHits >= 2 && polHits > relHits then "politics" else "religious"
     else if A.elem cat religiousCats then
       if polHits >= 2 && polHits > relHits then "politics" else "religious"

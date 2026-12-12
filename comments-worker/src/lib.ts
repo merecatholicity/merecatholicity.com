@@ -1902,12 +1902,18 @@ export const APP_SETTING_DEFAULTS = {
   alert_dm_on: '1',
   /* Lérins Press native book recommendation & ads engine (Domain.Ads). */
   ads_enabled: Ads.defaults.enabled ? '1' : '0',
+  ads_rail_on: Ads.defaults.railOn ? '1' : '0',
+  ads_home_on: Ads.defaults.homeOn ? '1' : '0',
   ads_feed_on: Ads.defaults.feedOn ? '1' : '0',
   ads_forum_index_on: Ads.defaults.forumIndexOn ? '1' : '0',
+  ads_forum_cat_on: Ads.defaults.forumCatOn ? '1' : '0',
   ads_topic_on: Ads.defaults.topicOn ? '1' : '0',
   ads_search_on: Ads.defaults.searchOn ? '1' : '0',
+  ads_library_index_on: Ads.defaults.libraryIndexOn ? '1' : '0',
   ads_library_on: Ads.defaults.libraryOn ? '1' : '0',
   ads_articles_on: Ads.defaults.articlesOn ? '1' : '0',
+  ads_journal_index_on: Ads.defaults.journalIndexOn ? '1' : '0',
+  ads_journal_article_on: Ads.defaults.journalArticleOn ? '1' : '0',
   ads_feed_every: String(Ads.defaults.feedEvery),
   ads_topic_every: String(Ads.defaults.topicEvery),
   ads_top_schedule_pct: String(Ads.defaults.topSchedulePct),
@@ -1918,12 +1924,18 @@ export const APP_SETTING_DEFAULTS = {
 export type Settings = Record<string, string>;
 export type AdsSettings = {
   enabled: boolean;
+  railOn: boolean;
+  homeOn: boolean;
   feedOn: boolean;
   forumIndexOn: boolean;
+  forumCatOn: boolean;
   topicOn: boolean;
   searchOn: boolean;
+  libraryIndexOn: boolean;
   libraryOn: boolean;
   articlesOn: boolean;
+  journalIndexOn: boolean;
+  journalArticleOn: boolean;
   feedEvery: number;
   topicEvery: number;
   topSchedulePct: number;
@@ -1933,12 +1945,18 @@ export type AdsSettings = {
 export function adsSettingsFrom(s: Settings): AdsSettings {
   return {
     enabled: Ads.switchFrom(String(s.ads_enabled ?? '1')),
+    railOn: Ads.switchFrom(String(s.ads_rail_on ?? '1')),
+    homeOn: Ads.switchFrom(String(s.ads_home_on ?? '1')),
     feedOn: Ads.switchFrom(String(s.ads_feed_on ?? '1')),
     forumIndexOn: Ads.switchFrom(String(s.ads_forum_index_on ?? '1')),
+    forumCatOn: Ads.switchFrom(String(s.ads_forum_cat_on ?? '1')),
     topicOn: Ads.switchFrom(String(s.ads_topic_on ?? '1')),
     searchOn: Ads.switchFrom(String(s.ads_search_on ?? '1')),
+    libraryIndexOn: Ads.switchFrom(String(s.ads_library_index_on ?? '1')),
     libraryOn: Ads.switchFrom(String(s.ads_library_on ?? '1')),
     articlesOn: Ads.switchFrom(String(s.ads_articles_on ?? '1')),
+    journalIndexOn: Ads.optInSwitchFrom(String(s.ads_journal_index_on ?? '0')),
+    journalArticleOn: Ads.optInSwitchFrom(String(s.ads_journal_article_on ?? '0')),
     feedEvery: Ads.clampFeedEvery(Math.floor(Number(s.ads_feed_every)) || Ads.defaults.feedEvery),
     topicEvery: Ads.clampTopicEvery(Math.floor(Number(s.ads_topic_every)) || Ads.defaults.topicEvery),
     topSchedulePct: Ads.clampTopSchedulePct(Math.floor(Number(s.ads_top_schedule_pct)) || Ads.defaults.topSchedulePct),

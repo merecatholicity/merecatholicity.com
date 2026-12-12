@@ -38,6 +38,7 @@ interface McWindowView {
     syncBoardSlot: (slot: Element | null, catKey: string) => Promise<void>;
     syncTopic: (list: Element | null, catKey: string, topicTitle: string, pageNum: number) => Promise<void>;
     syncSearch: (slot: Element | null, query: string, catKey: string) => Promise<void>;
+    syncJournal: (root?: Element | null) => Promise<void>;
     interlaceFeed: (wrap: Element | null) => Promise<void>;
     interlaceFeedComments: (list: Element | null, postBody?: string) => Promise<void>;
   };
@@ -59,12 +60,18 @@ export interface AdItem {
 
 export interface AdsSettings {
   enabled: boolean;
+  railOn: boolean;
+  homeOn: boolean;
   feedOn: boolean;
   forumIndexOn: boolean;
+  forumCatOn: boolean;
   topicOn: boolean;
   searchOn: boolean;
+  libraryIndexOn: boolean;
   libraryOn: boolean;
   articlesOn: boolean;
+  journalIndexOn: boolean;
+  journalArticleOn: boolean;
   feedEvery: number;
   topicEvery: number;
   topSchedulePct: number;
@@ -142,10 +149,51 @@ function pageFilename(): string {
   return (location.pathname.split('/').pop() || 'index.html').toLowerCase();
 }
 
-function isBlockedAdUrl(): boolean {
+function isInboxAdUrl(): boolean {
   const page = pageFilename();
-  if (page === 'messages.html' || page === 'journal.html') return true;
-  return typeof location !== 'undefined' && /[?&]dm=/.test(location.search || '');
+  return page === 'messages.html' || (typeof location !== 'undefined' && /[?&]dm=/.test(location.search || ''));
+}
+
+function isProfileAdUrl(): boolean {
+  const page = pageFilename();
+  return page === 'profile.html'
+    || page.startsWith('@')
+    || (typeof location !== 'undefined' && /[?&](?:u|me)=/.test(location.search || ''));
+}
+
+function isBlockedAdUrl(): boolean {
+  return isInboxAdUrl();
+}
+
+function isProfileWall(el: Element): boolean {
+  return isProfileAdUrl() || el.hasAttribute('data-wall-author') || el.closest('[data-wall-author]') !== null;
+}
+
+type AdHideable = Element & { hidden?: boolean | 'until-found'; style?: { display?: string } };
+
+function setAdHidden(el: AdHideable, hide: boolean): void {
+  el.hidden = hide;
+  if (hide) el.setAttribute('hidden', '');
+  else el.removeAttribute('hidden');
+  if (el.style && typeof el.style === 'object') {
+    el.style.display = hide ? 'none' : '';
+  }
+}
+
+function readMirrorOff(key: string): boolean {
+  try {
+    return typeof localStorage !== 'undefined' && localStorage.getItem(key) === '0';
+  } catch {
+    return false;
+  }
+}
+
+function writeMirrorOff(key: string, off: boolean): void {
+  try {
+    if (typeof localStorage === 'undefined') return;
+    if (off) localStorage.setItem(key, '0');
+    else localStorage.removeItem(key);
+  } catch { /* ignore */ }
 }
 
 export function loadAds(): Promise<AdsPayload | null> {
@@ -232,6 +280,7 @@ export function pickForContext(
   ctx: AdContext,
 ): AdPick | null {
   if (!payload || !payload.ok || !payload.settings || !payload.items.length) return null;
+  if (!surfaceEnabled(payload.settings)(ctx.surface)) return null;
   const seed = hashSeed(seedKey + ':' + SESSION_SALT);
   return unMaybe<AdPick>(
     pickAd(payload.settings)(payload.totalScheduled)(payload.items)(excludeSlugs)(seed)(ctx),
@@ -400,17 +449,25 @@ function findPageAnchor(main: Element): { kind: 'after' | 'before'; node: Elemen
 function syncSidebarRail(payload: AdsPayload | null, page: string, contextText: string): void {
   const rail = document.querySelector<HTMLAnchorElement>('a.mc-sb-press');
   if (!rail) return;
-  if (isBlockedAdUrl() || (payload && !payload.settings.enabled)) {
-    rail.hidden = true;
+  if (isInboxAdUrl()) {
+    setAdHidden(rail, true);
     return;
   }
+  if (payload && payload.settings) {
+    const on = Boolean(surfaceEnabled(payload.settings)('rail'));
+    writeMirrorOff('mc-ads-rail', !on);
+    if (!on) {
+      setAdHidden(rail, true);
+      return;
+    }
+  }
   if (!payload || !payload.ok || !payload.items.length) {
-    rail.hidden = false;
+    setAdHidden(rail, readMirrorOff('mc-ads-rail'));
     return;
   }
 
   const shownSlugs = Array.from(
-    document.querySelectorAll('[data-mc-topic-ad],[data-mc-feed-ad],[data-mc-board-ad],[data-mc-lib-ad],[data-mc-page-ad],[data-mc-search-ad]'),
+    document.querySelectorAll('[data-mc-topic-ad],[data-mc-feed-ad],[data-mc-board-ad],[data-mc-lib-ad],[data-mc-page-ad],[data-mc-search-ad],[data-mc-journal-ad]'),
   )
     .map((el) => (
       el.getAttribute('data-mc-topic-ad')
@@ -419,6 +476,7 @@ function syncSidebarRail(payload: AdsPayload | null, page: string, contextText: 
       || el.getAttribute('data-mc-lib-ad')
       || el.getAttribute('data-mc-page-ad')
       || el.getAttribute('data-mc-search-ad')
+      || el.getAttribute('data-mc-journal-ad')
       || ''
     ))
     .filter(Boolean);
@@ -431,11 +489,11 @@ function syncSidebarRail(payload: AdsPayload | null, page: string, contextText: 
     text: contextText,
   });
   if (!pick) {
-    rail.hidden = true;
+    setAdHidden(rail, true);
     return;
   }
 
-  rail.hidden = false;
+  setAdHidden(rail, false);
   const item = pick.item;
   rail.href = safeBookUrl(item.url, item.slug);
   rail.title = item.title;
@@ -447,7 +505,7 @@ function syncSidebarRail(payload: AdsPayload | null, page: string, contextText: 
     if (img.getAttribute('src') !== coverSrc) {
       img.src = coverSrc;
     }
-    if (!img.dataset.mcRailFallback) {
+    if (img.dataset && !img.dataset.mcRailFallback) {
       img.dataset.mcRailFallback = '1';
       img.addEventListener('error', () => {
         if (img.getAttribute('src') !== 'theme/lerins-shield.webp') {
@@ -462,20 +520,35 @@ function syncSidebarRail(payload: AdsPayload | null, page: string, contextText: 
   if (go) go.textContent = 'View edition ›';
 }
 
+function syncHomePress(payload: AdsPayload | null): void {
+  const nodes = document.querySelectorAll('.mc-home-press');
+  if (payload && payload.settings) {
+    const on = Boolean(surfaceEnabled(payload.settings)('home'));
+    writeMirrorOff('mc-ads-home', !on);
+    nodes.forEach((el) => setAdHidden(el as AdHideable, !on));
+  } else if (readMirrorOff('mc-ads-home')) {
+    nodes.forEach((el) => setAdHidden(el as AdHideable, true));
+  }
+}
+
 export async function syncAds(): Promise<void> {
   if (typeof document === 'undefined') return;
+  const rail = document.querySelector<HTMLAnchorElement>('a.mc-sb-press');
   if (isBlockedAdUrl()) {
-    const rail = document.querySelector<HTMLAnchorElement>('a.mc-sb-press');
-    if (rail) rail.hidden = true;
+    if (rail) setAdHidden(rail, true);
     return;
+  }
+  if (rail && readMirrorOff('mc-ads-rail')) setAdHidden(rail, true);
+  if (readMirrorOff('mc-ads-home')) {
+    document.querySelectorAll('.mc-home-press').forEach((el) => setAdHidden(el as AdHideable, true));
   }
 
   const boardIdxSlot = document.querySelector('[data-ad-board-index]');
-  if (boardIdxSlot && !boardIdxSlot.hasChildNodes()) {
+  if (boardIdxSlot) {
     void syncBoardSlot(boardIdxSlot, '');
   }
   const boardCatSlot = document.querySelector('[data-ad-board-cat]');
-  if (boardCatSlot && !boardCatSlot.hasChildNodes()) {
+  if (boardCatSlot) {
     const catHost = boardCatSlot.closest('mc-board-cat') as (Element & { catKey?: string }) | null;
     if (catHost?.catKey) void syncBoardSlot(boardCatSlot, catHost.catKey);
   }
@@ -484,27 +557,32 @@ export async function syncAds(): Promise<void> {
     const libHost = libSlot.closest('mc-library') as (Element & { cat?: string; filter?: string }) | null;
     if (libHost) void syncLibrary(libHost, libHost.cat || '', libHost.filter || '');
   }
+  const journalWrap = document.querySelector('.journal');
+  if (journalWrap) {
+    void syncJournal(journalWrap);
+  }
 
   const page = pageFilename();
   const main = document.querySelector('main');
   const needsPageAd = !!main
     && !main.classList.contains('mc-app-home')
     && !SKIP_PAGES.has(page)
+    && !isProfileAdUrl()
     && !/-p\d+\.html$/.test(page)
     && !document.querySelector('script[src*="flash.js"]');
-  const rail = document.querySelector('a.mc-sb-press');
-  if (!needsPageAd && !rail) return;
+  const homePress = document.querySelector('.mc-home-press');
+  if (!needsPageAd && !rail && !homePress) return;
 
   const stamp = main ? nextStamp(main) : 0;
-  const isArticle = document.querySelector('section[data-comments]') !== null
-    || page === 'where-to-begin.html'
-    || page === 'resources.html';
+  const isBookDom = !!main && main.querySelector('header#title-block-header, #bible-reader') !== null;
+  const isArticle = !isBookDom || document.querySelector('section[data-comments]') !== null;
   const surface = isArticle ? 'articles' : 'library';
   const contextText = ((document.title || '') + ' ' + (main?.querySelector('h1')?.textContent || '')).trim();
 
   const payload = await loadAds();
   if (pageFilename() !== page || isBlockedAdUrl()) return;
 
+  syncHomePress(payload);
   syncSidebarRail(payload, page, contextText);
 
   if (!needsPageAd || !main || !main.isConnected || slotSeq.get(main) !== stamp) return;
@@ -534,7 +612,7 @@ export async function syncLibrary(host: Element, catId: string, filterQuery: str
 
   const stamp = nextStamp(slot);
   const q = (filterQuery || '').trim();
-  const surface = q ? 'search' : 'library';
+  const surface = q ? 'search' : 'library_index';
   const shelf = q ? '' : catId;
   const variant: AdVariant = q ? 'inline' : 'default';
   const text = q || ((host.querySelector('.mc-lib-title')?.textContent || '')
@@ -551,7 +629,11 @@ export async function syncLibrary(host: Element, catId: string, filterQuery: str
     cat: '',
     text,
   });
-  if (pick) slot.appendChild(renderAdCard(pick, variant));
+  if (pick) {
+    const card = renderAdCard(pick, variant);
+    card.setAttribute(q ? 'data-mc-search-ad' : 'data-mc-lib-ad', pick.item.slug);
+    slot.appendChild(card);
+  }
 }
 
 export async function syncBoardSlot(slot: Element | null, catKey: string): Promise<void> {
@@ -562,6 +644,7 @@ export async function syncBoardSlot(slot: Element | null, catKey: string): Promi
   }
 
   const stamp = nextStamp(slot);
+  const surface = catKey ? 'forum_cat' : 'forum_index';
   const catHost = slot.closest('mc-board-cat');
   const text = catKey
     ? ((catHost?.querySelector('.mc-screen-title')?.textContent || '')
@@ -571,15 +654,22 @@ export async function syncBoardSlot(slot: Element | null, catKey: string): Promi
   const payload = await loadAds();
   if (!slot.isConnected || slotSeq.get(slot) !== stamp) return;
 
-  slot.textContent = '';
   const pick = pickForContext(payload, [], 'board:' + catKey, {
-    surface: 'forum_index',
+    surface,
     page: 'community.html',
     shelf: '',
     cat: catKey,
     text,
   });
-  if (pick) slot.appendChild(renderAdCard(pick, catKey ? 'inline' : 'default'));
+  if (!pick) {
+    slot.textContent = '';
+    return;
+  }
+  if (slot.firstElementChild?.getAttribute('data-mc-board-ad') === pick.item.slug) return;
+  slot.textContent = '';
+  const card = renderAdCard(pick, catKey ? 'inline' : 'default');
+  card.setAttribute('data-mc-board-ad', pick.item.slug);
+  slot.appendChild(card);
 }
 
 export function syncTopicWith(
@@ -668,12 +758,24 @@ export async function syncSearch(slot: Element | null, query: string, catKey: st
     cat: catKey,
     text: q,
   });
-  if (pick) slot.appendChild(renderAdCard(pick, 'inline'));
+  if (pick) {
+    const card = renderAdCard(pick, 'inline');
+    card.setAttribute('data-mc-search-ad', pick.item.slug);
+    slot.appendChild(card);
+  }
 }
 
 export function interlaceFeedWith(wrap: Element | null, payload: AdsPayload | null): void {
   if (!wrap) return;
-  if (isBlockedAdUrl() || !payload || !payload.ok || !payload.settings || !payload.items.length || !surfaceEnabled(payload.settings)('feed')) {
+  if (
+    isBlockedAdUrl()
+    || isProfileWall(wrap)
+    || !payload
+    || !payload.ok
+    || !payload.settings
+    || !payload.items.length
+    || !surfaceEnabled(payload.settings)('feed')
+  ) {
     wrap.querySelectorAll('[data-mc-feed-ad]').forEach((el) => el.remove());
     return;
   }
@@ -747,7 +849,11 @@ export function interlaceFeedWith(wrap: Element | null, payload: AdsPayload | nu
 }
 
 export async function interlaceFeed(wrap: Element | null): Promise<void> {
-  if (!wrap || isBlockedAdUrl()) return;
+  if (!wrap) return;
+  if (isBlockedAdUrl() || isProfileWall(wrap)) {
+    wrap.querySelectorAll('[data-mc-feed-ad]').forEach((el) => el.remove());
+    return;
+  }
   const stamp = nextStamp(wrap);
   const payload = await loadAds();
   if (!wrap.isConnected || slotSeq.get(wrap) !== stamp) return;
@@ -762,7 +868,7 @@ export function interlaceFeedCommentsWith(
   if (!list) return;
   list.querySelectorAll('[data-mc-feed-comment-ad]').forEach((el) => el.remove());
 
-  if (isBlockedAdUrl() || !payload || !payload.ok || !payload.settings || !payload.items.length) return;
+  if (isBlockedAdUrl() || isProfileWall(list) || !payload || !payload.ok || !payload.settings || !payload.items.length) return;
   if (!surfaceEnabled(payload.settings)('feed')) return;
 
   const every = clampFeedEvery(payload.settings.feedEvery);
@@ -796,11 +902,89 @@ export function interlaceFeedCommentsWith(
 }
 
 export async function interlaceFeedComments(list: Element | null, postBody = ''): Promise<void> {
-  if (!list || isBlockedAdUrl()) return;
+  if (!list) return;
+  if (isBlockedAdUrl() || isProfileWall(list)) {
+    list.querySelectorAll('[data-mc-feed-comment-ad]').forEach((el) => el.remove());
+    return;
+  }
   const stamp = nextStamp(list);
   const payload = await loadAds();
   if (!list.isConnected || slotSeq.get(list) !== stamp) return;
   interlaceFeedCommentsWith(list, payload, postBody);
+}
+
+export function syncJournalWith(wrap: Element | null, payload: AdsPayload | null): void {
+  if (!wrap) return;
+  const isSingle = wrap.classList.contains('journal-single');
+  const surface = isSingle ? 'journal_article' : 'journal_index';
+  wrap.querySelectorAll('[data-mc-journal-ad]').forEach((el) => el.remove());
+  if (
+    isBlockedAdUrl()
+    || !payload
+    || !payload.ok
+    || !payload.settings
+    || !payload.items.length
+    || !surfaceEnabled(payload.settings)(surface)
+  ) return;
+
+  if (isSingle) {
+    const entry = wrap.querySelector('.journal-full') || wrap.querySelector('.journal-entry');
+    if (!entry) return;
+    const titleTxt = entry.querySelector('.journal-entry-title')?.textContent?.trim() || '';
+    const bodyTxt = entry.querySelector('.journal-body')?.textContent?.trim() || '';
+    const text = (titleTxt + ' ' + bodyTxt).trim();
+    const qs = typeof location !== 'undefined' ? (location.search || '') : '';
+    const pick = pickForContext(payload, [], 'journal:art:' + qs + ':' + titleTxt.slice(0, 48), {
+      surface: 'journal_article',
+      page: 'journal.html',
+      shelf: '',
+      cat: '',
+      text,
+    });
+    if (!pick) return;
+    const card = renderAdCard(pick, 'default');
+    card.setAttribute('data-mc-journal-ad', pick.item.slug);
+    insertAfter(entry, card);
+    return;
+  }
+
+  const entries = wrap.querySelectorAll('.journal-entry');
+  if (!entries.length) return;
+  const titles = Array.from(entries)
+    .map((e) => e.querySelector('.journal-entry-title')?.textContent?.trim() || '')
+    .filter(Boolean)
+    .join(' ');
+  const mast = wrap.querySelector('.journal-title')?.textContent?.trim() || 'Journal';
+  const qs = typeof location !== 'undefined' ? (location.search || '') : '';
+  const pick = pickForContext(payload, [], 'journal:idx:' + qs, {
+    surface: 'journal_index',
+    page: 'journal.html',
+    shelf: '',
+    cat: '',
+    text: (mast + ' ' + titles).trim(),
+  });
+  if (!pick) return;
+  const card = renderAdCard(pick, 'default');
+  card.setAttribute('data-mc-journal-ad', pick.item.slug);
+  const pager = wrap.querySelector('.board-pages');
+  if (pager) insertBefore(pager, card);
+  else wrap.appendChild(card);
+}
+
+export async function syncJournal(root?: Element | null): Promise<void> {
+  if (typeof document === 'undefined') return;
+  const wrap = root
+    ? (root.classList.contains('journal') ? root : (root.querySelector('.journal') || root))
+    : document.querySelector('.journal');
+  if (!wrap) return;
+  if (isBlockedAdUrl()) {
+    wrap.querySelectorAll('[data-mc-journal-ad]').forEach((el) => el.remove());
+    return;
+  }
+  const stamp = nextStamp(wrap);
+  const payload = await loadAds();
+  if (!wrap.isConnected || slotSeq.get(wrap) !== stamp) return;
+  syncJournalWith(wrap, payload);
 }
 
 const mcAds = {
@@ -809,6 +993,7 @@ const mcAds = {
   syncBoardSlot,
   syncTopic,
   syncSearch,
+  syncJournal,
   interlaceFeed,
   interlaceFeedComments,
 };
