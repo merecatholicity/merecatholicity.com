@@ -12,9 +12,9 @@ import {
   ICON, TABS, McAppbar, McTabbar, activeTab, badgeCount, badgeLabel, badgeText,
   mountBars, onCommunity, pageTitle, socialOn, visibleTabs, TAB_CHANGES,
 } from './chromebits.ts';
-import { mountLibrary } from './views/library.ts';
 import { notifLabel, notifHref, tapExcursion, tapVerdict, tapEchoMs } from './core.ts';
-import { urlBase64ToUint8Array, healPushSubscription, browserPushEnv } from './push.ts';
+import { merecatOn } from './merecat_on.ts';
+import { urlBase64ToUint8Array, healPushSubscription, browserPushEnv, pushOwnerTag, broadcastLogout } from './push.ts';
 import { installArtWarm } from './artwarm.ts';
 import { HOME_PRESS, lastReadPos, mountLauncher } from './home.ts';
 
@@ -95,6 +95,27 @@ function applyArt() {
 
 function readKey() {
   try { return localStorage.getItem('mc-comment-key') || ''; } catch (e) { return ''; }
+}
+const LOGOUT_KEYS = [
+  'mc-comment-key', 'mc-push-owner', 'mc-push-resub', 'mc-dm-unread', 'mc-notif-unread',
+  'mc-admin', 'mc-muted', 'mc-my-id', 'mc-my-prof', 'mc-dm-verified', 'mc-faith-v2',
+  'mc-faith-d2', 'mc-key-nudged', 'mc-key-boots',
+];
+export function scrubLogoutStorage(
+  storage: Storage | null | undefined,
+  session?: Storage | null | undefined,
+  isDraftKey: (k: string) => boolean = (k) => k.startsWith('mc-draft:'),
+): void {
+  try {
+    if (storage) {
+      LOGOUT_KEYS.forEach((k) => storage.removeItem(k));
+      for (let i = storage.length - 1; i >= 0; i--) {
+        const lk = storage.key(i);
+        if (lk && isDraftKey(lk)) storage.removeItem(lk);
+      }
+    }
+  } catch (e) { /* blocked */ }
+  try { if (session) session.clear(); } catch (e) { /* blocked */ }
 }
 /* Admin status, bridged from the comments client (loadMyProfile writes the flag)
    so the platform chrome can surface admin-only entries without its own fetch. */
@@ -635,11 +656,16 @@ class McSettings extends LitElement {
     try {
       const reg = await navigator.serviceWorker.ready;
       const key = readKey();
+      const tag = pushOwnerTag(key);
       let owner = '';
       try { owner = localStorage.getItem('mc-push-owner') || ''; } catch (e) { owner = ''; }
+      if (owner && !/^pt1:[0-9a-f]{32}$/.test(owner)) {
+        owner = pushOwnerTag(owner);
+        try { localStorage.setItem('mc-push-owner', owner); } catch (e) { /* blocked */ }
+      }
       // Not this identity's subscription (or permission revoked): show OFF and
       // touch nothing — never re-register someone else's device to this key.
-      if (Notification.permission !== 'granted' || !key || owner !== key) { this.pushOn = false; return; }
+      if (Notification.permission !== 'granted' || !key || owner !== tag) { this.pushOn = false; return; }
       // The VAPID rotation repair — the same code the shell runs on every app
       // open (app/push.ts), so opening Settings is never what a member needs.
       await healPushSubscription(browserPushEnv());
@@ -687,29 +713,26 @@ class McSettings extends LitElement {
       sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: appKey });
     }
     const token = JSON.stringify(sub.toJSON());
-    // If a DIFFERENT identity previously enabled push on this device, drop its
-    // binding first, so one browser is never registered to two identities at once.
-    let prevOwner = '';
-    try { prevOwner = localStorage.getItem('mc-push-owner') || ''; } catch (e) { prevOwner = ''; }
-    if (prevOwner && prevOwner !== key) {
-      this._post('/push/unregister', { key: prevOwner, token }).catch(() => { /* best-effort */ });
-    }
-    // 5) register the token to this identity
+    // 5) register the token to this identity (the server's /push/register
+    // removes any prior owner of the same token; mc-push-owner never holds a raw key)
     const res = await this._post('/push/register', { key, platform: 'web', token }).then((r) => r.json()).catch(() => null);
     if (!res || !res.ok) { this.pushMsg = "Couldn't register for notifications. Try again."; this.pushOn = false; return; }
-    try { localStorage.setItem('mc-push-owner', key); } catch (e) { /* blocked */ }
+    try { localStorage.setItem('mc-push-owner', pushOwnerTag(key)); } catch (e) { /* blocked */ }
     this.pushMsg = ''; this.pushOn = true;
   }
   async _disablePush(key: string) {
-    const reg = await navigator.serviceWorker.ready;
-    const sub = await reg.pushManager.getSubscription();
-    if (sub) {
-      const token = JSON.stringify(sub.toJSON());
-      try { await sub.unsubscribe(); } catch (e) { /* keep going — still unregister */ }
-      this._post('/push/unregister', { key, token }).catch(() => { /* best-effort */ });
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      const sub = await reg.pushManager.getSubscription();
+      if (sub) {
+        const token = JSON.stringify(sub.toJSON());
+        try { await sub.unsubscribe(); } catch (e) { /* keep going — still unregister */ }
+        this._post('/push/unregister', { key, token }).catch(() => { /* best-effort */ });
+      }
+    } finally {
+      try { localStorage.removeItem('mc-push-owner'); localStorage.removeItem('mc-push-resub'); } catch (e) { /* blocked */ }
+      this.pushMsg = ''; this.pushOn = false;
     }
-    try { localStorage.removeItem('mc-push-owner'); } catch (e) { /* blocked */ }
-    this.pushMsg = ''; this.pushOn = false;
   }
 
   /* Fill the QR box once the panel is open: the QR encodes a sign-in link
@@ -932,31 +955,40 @@ class McSettings extends LitElement {
 
   logout() {
     mcConfirm('Log out of this identity? Keep your key saved so you can log back in.',
-      { okLabel: 'Log out', danger: true }).then(async (ok) => {
-      if (!ok) return;
-      // Tear down this device's push subscription FIRST (while the key is still
-      // present), so a logged-out or handed-off browser stops receiving this
-      // identity's OS notifications and the server token row is removed. Best
-      // effort — logout must never hang on it.
-      const key = readKey();
-      if (key && this._pushSupported()) { try { await this._disablePush(key); } catch (e) { /* ignore */ } }
-      try {
-        /* The cached pages belong to the identity, not the device: the next
-           person to use this browser must inherit none of them. */
-        try { if (window.mcStore && window.mcStore.forget) window.mcStore.forget(); } catch (e) { /* ignore */ }
-        ['mc-comment-key', 'mc-dm-unread', 'mc-notif-unread', 'mc-admin', 'mc-muted', 'mc-my-id', 'mc-my-prof',
-          'mc-dm-verified', 'mc-faith-v2', 'mc-faith-d2', 'mc-key-nudged', 'mc-key-boots']
-          .forEach((k) => localStorage.removeItem(k));
-        for (let i = localStorage.length - 1; i >= 0; i--) {
-          const lk = localStorage.key(i);
-          if (lk && lk.startsWith('mc-draft:')) localStorage.removeItem(lk);
-        }
-      } catch (e) { /* blocked */ }
+      { okLabel: 'Log out', danger: true }).then((ok) => {
+      if (ok) return this.performLogout();
+    });
+  }
+  async performLogout(): Promise<void> {
+    const key = readKey();
+    const scrub = () => scrubLogoutStorage(
+      typeof localStorage !== 'undefined' ? localStorage : null,
+      typeof sessionStorage !== 'undefined' ? sessionStorage : null,
+      (k) => k.startsWith('mc-draft:'),
+    );
+    /* The cached pages and credentials belong to the identity, not the device:
+       wipe them IMMEDIATELY before awaiting best-effort push teardown, and
+       notify other open tabs right away. */
+    try { if (window.mcStore && window.mcStore.forget) window.mcStore.forget(); } catch (e) { /* ignore */ }
+    scrub();
+    try { if (window.mcLive && window.mcLive.member) window.mcLive.member.disable(); } catch (e) { /* ignore */ }
+    try { if (window.mcKit && typeof window.mcKit.purgeAuth === 'function') window.mcKit.purgeAuth(); } catch (e) { /* ignore */ }
+    broadcastLogout();
+    try {
+      if (key && this._pushSupported()) {
+        await Promise.race([
+          this._disablePush(key),
+          new Promise<void>((resolve) => setTimeout(resolve, 1500)),
+        ]);
+      }
+    } catch (e) { /* push cleanup failure must never block logout */ }
+    finally {
+      scrub();
       /* Deliberately a FULL load: the identity everything on this page was
          built around is gone, and only a fresh document is certain to leave
          nothing keyed to it standing. */
-      location.href = 'index.html';
-    });
+      if (typeof location !== 'undefined') location.href = 'index.html';
+    }
   }
   _switch(label: string, note: any, on: boolean, onClick: (e?: Event) => any) {
     return html`<button class="mc-set-row mc-set-btn" @click=${onClick}>
@@ -1131,6 +1163,7 @@ class McSettings extends LitElement {
   }
 }
 customElements.define('mc-settings', McSettings);
+export { McSettings };
 
 /* ---- the notifications panel (bell dropdown / sheet, mirrors mc-settings) ----
    Self-contained like mc-settings: reads the identity from storage, fetches the
@@ -1901,7 +1934,7 @@ export function installChrome() {
   function mountLibraryHook() {
     if ((location.pathname.split('/').pop() || '') !== 'library.html') return;
     const main = document.querySelector('main');
-    if (main) mountLibrary(main);
+    if (main) import('./views/library.ts').then((m) => m.mountLibrary(main, merecatOn), () => {});
   }
 
   function sync() { syncThemeArt(); tabbar.sync(); appbar.sync(); deskbar.sync(); sidebar.sync(); mountHome(); mountLibraryHook(); import('./views/board_door.ts').then((m) => m.syncAds(), () => {}); }

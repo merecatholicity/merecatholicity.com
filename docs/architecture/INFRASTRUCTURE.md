@@ -203,6 +203,7 @@ on page one.)
 - **Sharp DM link previews: the sealed thumbnail at 800px WebP, the caps raised to hold it (2026-12-11)** — `log/2026-12.md`
 - **Lérins Press multi-volume set showcase, cover shelf, `BookSeries` structured data, and build guard (2026-12-11)** — `log/2026-12.md`
 - **Lérins Press multi-volume integrity & release synchronization automated across CI and CLI (2026-12-11)** — `log/2026-12.md`
+- **Security audit remediation: admin lock & atomic removal, pre-profile weak-key gate, Merecat rekey ledger, and cross-tab logout hygiene (2026-12-11)** — `log/2026-12.md`
 
 ### Testing policy
 

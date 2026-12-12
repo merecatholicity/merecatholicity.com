@@ -23,6 +23,7 @@ import {
   ensureAdminsSeeded,
   getAppSettings,
   isAdminHash,
+  isAdminRosterHash,
   isDiscordWebhook,
   parseFeedScope,
   scopeLabel,
@@ -286,8 +287,24 @@ async function handleLock(request: Request, env: Env) {
   if (!(await requireAdmin(env, key))) return json({ ok: false, error: 'No.' }, 403);
   if (isSystemBotHash(hash)) return json({ ok: false, error: 'That identity cannot be locked.' }, 400);
   if (data.locked) {
-    await env.DB.prepare('INSERT OR IGNORE INTO locks (hash, created_at) VALUES (?1, ?2)')
-      .bind(hash, Math.floor(Date.now() / 1000)).run();
+    await ensureAdminsSeeded(env);
+    const now = Math.floor(Date.now() / 1000);
+    await env.DB.prepare(
+      'INSERT OR IGNORE INTO locks (hash, created_at) ' +
+      'SELECT ?1, ?2 ' +
+      'WHERE NOT EXISTS (SELECT 1 FROM admins WHERE hash = ?1) ' +
+      'OR EXISTS (' +
+      'SELECT 1 FROM admins AS other ' +
+      'WHERE other.hash != ?1 ' +
+      'AND NOT EXISTS (SELECT 1 FROM locks AS l WHERE l.hash = other.hash) ' +
+      'AND NOT EXISTS (SELECT 1 FROM bans AS b WHERE b.hash = other.hash) ' +
+      'AND NOT EXISTS (SELECT 1 FROM rekey_ledger AS rl WHERE rl.old_hash = other.hash)' +
+      ')'
+    ).bind(hash, now).run();
+    const lockedRow = await env.DB.prepare('SELECT 1 AS l FROM locks WHERE hash = ?1').bind(hash).first();
+    if (!lockedRow) {
+      return json({ ok: false, error: 'This is the last admin. Add another before locking this one.' }, 400);
+    }
   } else {
     await env.DB.prepare('DELETE FROM locks WHERE hash = ?1').bind(hash).run();
   }
@@ -312,7 +329,7 @@ async function handleShadowban(request: Request, env: Env) {
   if (!(await requireAdmin(env, key))) return json({ ok: false, error: 'No.' }, 403);
   /* Never mute a system bot, and never mute an admin (a mute an admin can't
      see would be a foot-gun); the roster stays legible. */
-  if (isSystemBotHash(hash) || (await isAdminHash(env, hash))) {
+  if (isSystemBotHash(hash) || (await isAdminRosterHash(env, hash))) {
     return json({ ok: false, error: 'That identity cannot be shadow banned.' }, 400);
   }
   const on = !!(data.on === true || data.on === 1 || data.on === '1' || data.shadowbanned);
@@ -517,18 +534,35 @@ async function handleAdmin(request: Request, env: Env) {
   if (!(await isAdminHash(env, me))) return json({ ok: false, error: 'No.' }, 403);
   await ensureAdminsSeeded(env);
   if (data.admin) {
-    await env.DB.prepare('INSERT OR IGNORE INTO admins (hash, added_by, created_at) VALUES (?1, ?2, ?3)')
-      .bind(hash, me, Math.floor(Date.now() / 1000)).run();
+    const rotated = await env.DB.prepare('SELECT 1 AS r FROM rekey_ledger WHERE old_hash = ?1').bind(hash).first();
+    if (rotated) return json({ ok: false, error: 'That identity has been rotated.' }, 400);
+    const now = Math.floor(Date.now() / 1000);
+    await env.DB.batch([
+      env.DB.prepare('INSERT OR IGNORE INTO admins (hash, added_by, created_at) VALUES (?1, ?2, ?3)').bind(hash, me, now),
+      env.DB.prepare(
+        "INSERT OR IGNORE INTO app_settings (k, v, updated_at, updated_by) VALUES ('admins_bootstrapped', '1', ?1, ?2)"
+      ).bind(now, me),
+    ]);
     return json({ ok: true, admin: true }, 200);
   }
-  const present = await env.DB.prepare('SELECT 1 AS a FROM admins WHERE hash = ?1').bind(hash).first();
-  if (present) {
-    const cnt = await env.DB.prepare('SELECT COUNT(*) AS n FROM admins').first<{ n: number }>();
-    if (cnt && cnt.n <= 1) {
-      return json({ ok: false, error: 'This is the last admin. Add another before removing this one.' }, 400);
-    }
+  const del = await env.DB.prepare(
+    'DELETE FROM admins ' +
+    'WHERE hash = ?1 ' +
+    'AND EXISTS (' +
+    'SELECT 1 FROM admins AS other ' +
+    'WHERE other.hash != ?1 ' +
+    'AND NOT EXISTS (SELECT 1 FROM locks AS l WHERE l.hash = other.hash) ' +
+    'AND NOT EXISTS (SELECT 1 FROM bans AS b WHERE b.hash = other.hash) ' +
+    'AND NOT EXISTS (SELECT 1 FROM rekey_ledger AS rl WHERE rl.old_hash = other.hash)' +
+    ')'
+  ).bind(hash).run();
+  if (Number(del.meta?.changes) > 0) {
+    return json({ ok: true, admin: false }, 200);
   }
-  await env.DB.prepare('DELETE FROM admins WHERE hash = ?1').bind(hash).run();
+  const stillPresent = await env.DB.prepare('SELECT 1 AS a FROM admins WHERE hash = ?1').bind(hash).first();
+  if (stillPresent) {
+    return json({ ok: false, error: 'This is the last admin. Add another before removing this one.' }, 400);
+  }
   return json({ ok: true, admin: false }, 200);
 }
 

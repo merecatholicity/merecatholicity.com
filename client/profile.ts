@@ -662,8 +662,15 @@ export function installProfile(B: Boot) {
           state.key = newKey;
           setMyId(rr.hash);        // the server's word on the NEW one
           try {
+            var tagOf = window.mcPushOwnerTag;
+            var oldTag = tagOf ? tagOf(oldKey) : '';
+            var newTag = tagOf ? tagOf(newKey) : '';
             ['mc-push-owner', 'mc-push-resub'].forEach(function (k) {
-              if (localStorage.getItem(k) === oldKey) localStorage.setItem(k, newKey);
+              var cur = localStorage.getItem(k);
+              if (cur && (cur === oldTag || cur === oldKey)) {
+                if (newTag) localStorage.setItem(k, newTag);
+                else localStorage.removeItem(k);
+              }
             });
           } catch (e) {}
           stampFresh();

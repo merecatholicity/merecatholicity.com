@@ -109,17 +109,8 @@ export async function keyFloor(env: Env, bucket: Bucket | null | undefined, key:
   if (!key || bucket !== 'POST_LIMIT' || Auth.keyAcceptable(key)) return null;
   const me = await sha256hex(key);
   const known = !!(await env.DB.prepare('SELECT 1 AS v FROM profiles WHERE hash = ?1').bind(me).first());
-  if (known && weakKeyTolerated()) return null;
   return json({ ok: false, error: Auth.keyRefusal(!known)(key), weak_key: true }, 400);
 }
-
-/* RETIRES 2026-10-18 (tests/_support/retirements.json). Until then a weak key
-   with history behind it still writes: the key IS the account, there is no
-   rotation road yet, and a member locked out on the day loses their posts,
-   their messages and their profile with it. Thirty days is the notice; the
-   ledger test goes red that morning so the choice is made deliberately —
-   delete this and its caller above, and the floor holds for every write. */
-function weakKeyTolerated(): boolean { return true; }
 
 /* Keyed-request preamble, single-sourced. Parse the JSON body, rate-limit
    (per member, with the address backstop) on `bucket`, then require + hash
@@ -163,6 +154,7 @@ export type GateOpts = {
   key?: 'required' | 'optional';                 // optional: an empty key hashes to the empty identity, as before
   missing?: string;                              // the 400 sentence for a missing key (default 'Bad request.')
   block?: boolean;                               // the lock/ban gate (blockedReason → blockedJson)
+  allowWeakKey?: boolean;                        // rotation recovery / logout token cleanup for legacy weak keys
 };
 /* A request body as the wire carries it: an object whose fields are unknown
    until the handler coerces them — which every handler does (String/Number/
@@ -194,7 +186,7 @@ export async function gated(request: Request, env: Env, o: GateOpts = {}): Promi
   const key = String((data && data.key) || '');
   if (o.key !== 'optional' && !key) return json({ ok: false, error: o.missing || 'Bad request.' }, 400);
   const me = await sha256hex(key);
-  const floor = await keyFloor(env, o.bucket, key);
+  const floor = o.allowWeakKey ? null : await keyFloor(env, o.bucket, key);
   if (floor) return floor;
   if (o.block) {
     const g = await blockedReason(env, me, ip);
@@ -681,52 +673,126 @@ export function parseOS(ua: string) {
    re-enable themselves if the table is ever emptied (a fresh or wiped DB), so the
    board can never be permanently locked out. Once the table holds anyone, it is
    the sole authority and every admin is an equal, removable row, owners included. */
+export const ADMINS_BOOTSTRAPPED_KEY = 'admins_bootstrapped';
+
 export function rootAdmins(env: Env) {
   return (env.ADMIN_HASHES || '').split(',').map((s) => s.trim()).filter((h) => /^[0-9a-f]{64}$/.test(h));
 }
 
-/* Admin status is membership in the admins table. The env owners count only
-   while the table is still empty (bootstrap), so a live board is governed
-   entirely by the table and no admin is privileged over another. */
+/* Admin status is membership in the admins table, excluding any locked, banned,
+   or rotated key. The env owners count only while the table is empty AND
+   bootstrap has never completed, so removing or rotating admins cannot
+   re-enable ADMIN_HASHES. */
 export async function isAdminHash(env: Env, hash: string | null | undefined) {
-  if (!hash) return false;
-  const row = await env.DB.prepare('SELECT 1 AS a FROM admins WHERE hash = ?1').bind(hash).first();
-  if (row) return true;
-  if (rootAdmins(env).includes(hash)) {
-    const seeded = await env.DB.prepare('SELECT 1 AS a FROM admins LIMIT 1').first();
-    return !seeded;
-  }
+  if (!hash || !/^[0-9a-f]{64}$/.test(hash)) return false;
+  const row = await env.DB.prepare(
+    'SELECT ' +
+    'EXISTS(SELECT 1 FROM locks WHERE hash = ?1) AS locked, ' +
+    'EXISTS(SELECT 1 FROM bans WHERE hash = ?1) AS banned, ' +
+    'EXISTS(SELECT 1 FROM rekey_ledger WHERE old_hash = ?1) AS rotated, ' +
+    'EXISTS(SELECT 1 FROM admins WHERE hash = ?1) AS in_table, ' +
+    'EXISTS(SELECT 1 FROM admins LIMIT 1) AS has_any, ' +
+    "EXISTS(SELECT 1 FROM app_settings WHERE k = 'admins_bootstrapped' AND v = '1') AS bootstrapped"
+  ).bind(hash).first<{
+    locked: number; banned: number; rotated: number;
+    in_table: number; has_any: number; bootstrapped: number;
+  }>();
+  if (Number(row?.locked) || Number(row?.banned) || Number(row?.rotated)) return false;
+  if (Number(row?.in_table)) return true;
+  if (!Number(row?.has_any) && !Number(row?.bootstrapped) && rootAdmins(env).includes(hash)) return true;
   return false;
 }
 
-/* Fill the table from the env owners the first time the console needs it, so
-   they show as ordinary, removable rows rather than a hidden privileged set. A
-   no-op once anyone is in the table (including after owners are removed). */
-export async function ensureAdminsSeeded(env: Env) {
-  const seeded = await env.DB.prepare('SELECT 1 AS a FROM admins LIMIT 1').first();
-  if (seeded) return;
-  const now = Math.floor(Date.now() / 1000);
-  for (const h of rootAdmins(env)) {
-    await env.DB.prepare('INSERT OR IGNORE INTO admins (hash, added_by, created_at) VALUES (?1, ?2, ?3)')
-      .bind(h, 'seed', now).run();
-  }
+/* Roster membership check used only by handleShadowban so a temporarily locked
+   admin still cannot be shadowbanned. */
+export async function isAdminRosterHash(env: Env, hash: string | null | undefined): Promise<boolean> {
+  if (!hash || !/^[0-9a-f]{64}$/.test(hash)) return false;
+  const row = await env.DB.prepare(
+    'SELECT ' +
+    'EXISTS(SELECT 1 FROM admins WHERE hash = ?1) AS in_table, ' +
+    'EXISTS(SELECT 1 FROM admins LIMIT 1) AS has_any, ' +
+    "EXISTS(SELECT 1 FROM app_settings WHERE k = 'admins_bootstrapped' AND v = '1') AS bootstrapped"
+  ).bind(hash).first<{ in_table: number; has_any: number; bootstrapped: number }>();
+  if (Number(row?.in_table)) return true;
+  return !Number(row?.has_any) && !Number(row?.bootstrapped) && rootAdmins(env).includes(hash);
 }
 
-/* WHOM the platform tells: every admin's hash, the one fragment both the
-   alert fan-out (alerts.ts) and anything else that must reach the roster
-   reads. It mirrors `isAdminHash` exactly — the table governs, and the env
-   owners count only while the table is still empty — so a platform nobody has
-   seeded yet still reaches its owner, and a removed admin stops being told the
-   moment the table says so. merecat is never in it: the bot is the sender. */
+/* Fill the table from the env owners the first time the console needs it, and
+   record the persistent one-time bootstrap marker so ADMIN_HASHES never
+   re-seeds after bootstrap has completed. */
+export async function ensureAdminsSeeded(env: Env) {
+  const st = await env.DB.prepare(
+    'SELECT EXISTS(SELECT 1 FROM admins LIMIT 1) AS has_any, ' +
+    "EXISTS(SELECT 1 FROM app_settings WHERE k = 'admins_bootstrapped' AND v = '1') AS bootstrapped"
+  ).first<{ has_any: number; bootstrapped: number }>();
+  const now = Math.floor(Date.now() / 1000);
+  if (Number(st?.has_any)) {
+    if (!Number(st?.bootstrapped)) {
+      await env.DB.prepare(
+        "INSERT OR IGNORE INTO app_settings (k, v, updated_at, updated_by) VALUES ('admins_bootstrapped', '1', ?1, 'seed')"
+      ).bind(now).run();
+    }
+    return;
+  }
+  if (Number(st?.bootstrapped)) return;
+  const roots = rootAdmins(env);
+  if (!roots.length) return;
+  const stmts = roots.map((h) =>
+    env.DB.prepare(
+      "INSERT OR IGNORE INTO admins (hash, added_by, created_at) SELECT ?1, 'seed', ?2 WHERE NOT EXISTS (SELECT 1 FROM rekey_ledger WHERE old_hash = ?1)"
+    ).bind(h, now)
+  );
+  stmts.push(
+    env.DB.prepare(
+      "INSERT OR IGNORE INTO app_settings (k, v, updated_at, updated_by) VALUES ('admins_bootstrapped', '1', ?1, 'seed')"
+    ).bind(now)
+  );
+  await env.DB.batch(stmts);
+}
+
+/* WHOM the platform tells: every active (unlocked, unbanned, unrotated) admin's
+   hash, the one fragment both the alert fan-out (alerts.ts) and anything else
+   that must reach the roster reads. It mirrors `isAdminHash` — the table
+   governs once seeded or bootstrapped, and env owners count only before
+   bootstrap. merecat is never in it: the bot is the sender. */
 export async function adminRoster(env: Env): Promise<string[]> {
-  let rows: { hash: string }[] = [];
+  let rows: { hash: string; inactive: number }[] = [];
   try {
-    const r = await env.DB.prepare('SELECT hash FROM admins').all<{ hash: string }>();
+    const r = await env.DB.prepare(
+      'SELECT a.hash AS hash, ' +
+      'EXISTS(SELECT 1 FROM locks l WHERE l.hash = a.hash) ' +
+      'OR EXISTS(SELECT 1 FROM bans b WHERE b.hash = a.hash) ' +
+      'OR EXISTS(SELECT 1 FROM rekey_ledger rl WHERE rl.old_hash = a.hash) AS inactive ' +
+      'FROM admins a'
+    ).all<{ hash: string; inactive: number }>();
     rows = r.results || [];
-  } catch (e) { rows = []; }
-  const hashes = rows.map((r) => String(r.hash || '')).filter((h) => /^[0-9a-f]{64}$/.test(h));
-  const roster = hashes.length ? hashes : rootAdmins(env);
-  return roster.filter((h) => !isSystemBotHash(h));
+  } catch { rows = []; }
+  if (rows.length > 0) {
+    return rows
+      .filter((r) => !Number(r.inactive))
+      .map((r) => String(r.hash || ''))
+      .filter((h) => /^[0-9a-f]{64}$/.test(h) && !isSystemBotHash(h));
+  }
+  try {
+    const boot = await env.DB.prepare(
+      "SELECT 1 AS b FROM app_settings WHERE k = 'admins_bootstrapped' AND v = '1'"
+    ).first();
+    if (boot) return [];
+  } catch { /* fresh DB */ }
+  const roots = rootAdmins(env).filter((h) => !isSystemBotHash(h));
+  if (!roots.length) return [];
+  try {
+    const ph = inList(roots.length);
+    const inactive = await env.DB.prepare(
+      'SELECT hash FROM locks WHERE hash IN (' + ph + ') ' +
+      'UNION SELECT hash FROM bans WHERE hash IN (' + ph + ') ' +
+      'UNION SELECT old_hash AS hash FROM rekey_ledger WHERE old_hash IN (' + ph + ')'
+    ).bind(...roots).all<{ hash: string }>();
+    const bad = new Set((inactive.results || []).map((r) => String(r.hash || '')));
+    return roots.filter((h) => !bad.has(h));
+  } catch {
+    return roots;
+  }
 }
 
 /* The roster as a set, for stamping the "(admin)" mark on the rows a page of
@@ -912,6 +978,7 @@ export async function recordIps(env: Env, hash: string | null, connIp: string, d
 export async function blockedReason(env: Env, hash: string | null, ip: string): Promise<string | null> {
   const row = await env.DB.prepare(
     "SELECT 'locked' AS r FROM locks WHERE hash = ?1 " +
+    "UNION ALL SELECT 'rotated' FROM rekey_ledger WHERE old_hash = ?1 " +
     "UNION ALL SELECT 'ipban' FROM ip_bans WHERE ip = ?2 " +
     "UNION ALL SELECT 'banned' FROM bans WHERE hash = ?1 LIMIT 1"
   ).bind(hash || '-', ipKey(ip) || '-').first<{ r: string }>();
@@ -920,6 +987,36 @@ export async function blockedReason(env: Env, hash: string | null, ip: string): 
 
 export function blockedJson(reason: string) {
   return json({ ok: false, blocked: reason, error: 'Interaction is not available.' }, 403);
+}
+
+/* Transfer LIBDB Merecat chats and user_usage rows for any pending rotations
+   targeting `newHash`, then mark them migrated in `rekey_ledger`. Throws if
+   `LIBDB.batch` fails so the caller can return a retryable 503 and leave
+   `lib_migrated = 0`. */
+export async function syncRekeyLibrarian(env: Env, newHash: string): Promise<void> {
+  if (!/^[0-9a-f]{64}$/.test(newHash)) return;
+  const rows = await env.DB.prepare(
+    'SELECT old_hash FROM rekey_ledger WHERE new_hash = ?1 AND lib_migrated = 0'
+  ).bind(newHash).all<{ old_hash: string }>();
+  const olds = (rows.results || []).map((r) => String(r.old_hash || '')).filter((h) => /^[0-9a-f]{64}$/.test(h));
+  if (!olds.length) return;
+  if (env.LIBDB) {
+    const libStmts: D1PreparedStatement[] = [];
+    for (const old of olds) {
+      libStmts.push(env.LIBDB.prepare('UPDATE chats SET hash = ?1 WHERE hash = ?2').bind(newHash, old));
+      libStmts.push(
+        env.LIBDB.prepare(
+          'INSERT INTO user_usage (day, hash, q) SELECT day, ?1, q FROM user_usage WHERE hash = ?2 ' +
+          'ON CONFLICT(day, hash) DO UPDATE SET q = user_usage.q + excluded.q'
+        ).bind(newHash, old)
+      );
+      libStmts.push(env.LIBDB.prepare('DELETE FROM user_usage WHERE hash = ?1').bind(old));
+    }
+    await env.LIBDB.batch(libStmts);
+  }
+  await env.DB.prepare(
+    'UPDATE rekey_ledger SET lib_migrated = 1 WHERE new_hash = ?1 AND lib_migrated = 0'
+  ).bind(newHash).run();
 }
 
 /* Returns {status, verdict}. Anything unscreenable is held pending: the
@@ -1857,7 +1954,7 @@ export async function getAppSettings(env: Env): Promise<Settings> {
   try {
     const rows = await env.DB.prepare('SELECT k, v FROM app_settings').all<{ k: string; v: string }>();
     for (const r of (rows.results || [])) {
-      if (r.k === 'ads_catalog_cache') continue;
+      if (r.k === 'ads_catalog_cache' || r.k === ADMINS_BOOTSTRAPPED_KEY) continue;
       s[r.k] = r.v;
     }
   } catch (e) { /* fresh DB: defaults stand */ }
@@ -2150,7 +2247,9 @@ export async function markVerified(env: Env, hash: string, now = Math.floor(Date
    the member directory: that takes a nick, a post or a published DM key
    (handleDmDirectory) — the difference between "has acted" and "is someone". */
 export async function registerMember(env: Env, hash: string, now = Math.floor(Date.now() / 1000)) {
-  await env.DB.prepare('INSERT OR IGNORE INTO profiles (hash, created_at) VALUES (?1, ?2)').bind(hash, now).run();
+  await env.DB.prepare(
+    'INSERT OR IGNORE INTO profiles (hash, created_at) SELECT ?1, ?2 WHERE NOT EXISTS (SELECT 1 FROM rekey_ledger WHERE old_hash = ?1)'
+  ).bind(hash, now).run();
   /* No pubid is stored: it is a pure function of the pepper and the hash
      (pubidOf), and resolveId rebuilds the reverse map from reads, so a member is
      resolvable the moment their hash is in any identity column (the P0 chain, L3). */

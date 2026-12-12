@@ -3,6 +3,7 @@
    machine). Both import shared helpers from lib.ts; index.ts re-exports the
    classes so wrangler finds them on the main module. */
 import { DurableObject } from 'cloudflare:workers';
+import * as Auth from '../../purescript/output/Domain.Auth/index.js';
 import * as Presence from '../../purescript/output/Domain.Presence/index.js';
 import * as Dm from '../../purescript/output/Domain.Dm/index.js';
 import * as Hub from '../../purescript/output/Domain.Hub/index.js';
@@ -34,6 +35,7 @@ import {
   serveId,
   resolveId,
   registerMember,
+  syncRekeyLibrarian,
   hubShards,
   hubShard,
 } from './lib.ts';
@@ -45,7 +47,7 @@ import type { Env } from './env.ts';
 
 /* What one socket's attachment holds (it survives hibernation; the in-memory
    index below is rebuilt from it when the object wakes). */
-type Att = { subs: string[]; n: number; me: string; presenceMode: string; ip: string };
+type Att = { subs: string[]; n: number; me: string; strongKey: boolean; presenceMode: string; ip: string };
 type RelayItem = { scope: string; payload: string };
 
 const HEX64 = /^[0-9a-f]{64}$/;
@@ -57,6 +59,7 @@ function readAtt(ws: WebSocket): Att {
     subs: a && Array.isArray(a.subs) ? a.subs.map(String) : [],
     n: (a && Number(a.n)) || 0,
     me: (a && a.me) ? String(a.me) : '',
+    strongKey: !!(a && a.strongKey),
     presenceMode: (a && a.presenceMode) ? String(a.presenceMode) : 'auto',
     ip: (a && a.ip) ? String(a.ip) : '',
   };
@@ -206,7 +209,7 @@ export class BoardHub extends DurableObject<Env> {
     const server = pair[1];
     const ip = request.headers.get('CF-Connecting-IP') || '';
     this.ctx.acceptWebSocket(server, ['v1']);   // hibernation-eligible; one static tag
-    this.#set(server, { subs: [], n: 0, me: '', presenceMode: 'auto', ip });
+    this.#set(server, { subs: [], n: 0, me: '', strongKey: false, presenceMode: 'auto', ip });
     return new Response(null, { status: 101, webSocket: client });
   }
 
@@ -228,12 +231,13 @@ export class BoardHub extends DurableObject<Env> {
       const key = String(m.key || '');
       let me = key ? await sha256hex(key) : '';
       if (me && (await blockedReason(this.env, me, a.ip))) me = '';
+      const strongKey = !!(me && Auth.keyAcceptable(key));
       const presenceMode = Presence.normalizeMode(String(m.presence || 'auto'));
       const prevMe = a.me;
       const nextSubs = me !== prevMe
         ? sanitizeScopes(a.subs.filter((s) => !s.startsWith('dmview:')), me, BOARD_CATS)
         : a.subs;
-      this.#set(ws, { subs: nextSubs, n, me, presenceMode, ip: a.ip });
+      this.#set(ws, { subs: nextSubs, n, me, strongKey, presenceMode, ip: a.ip });
       if (prevMe && me !== prevMe && !this.#isOnline(prevMe)) {
         await this.#broadcastPresence(prevMe, false);
       }
@@ -325,7 +329,7 @@ export class BoardHub extends DurableObject<Env> {
       if (home) wanted.push(pre + home);                               // an id naming nobody is simply not watched
     }
     const subs = sanitizeScopes(wanted, me, BOARD_CATS);
-    this.#set(ws, { subs, n, me, presenceMode: a.presenceMode, ip: a.ip });
+    this.#set(ws, { subs, n, me, strongKey: a.strongKey, presenceMode: a.presenceMode, ip: a.ip });
     /* Seed each newly-watched member's current presence to this socket — from
        their home shard, which alone holds their sockets. */
     const watched = subs.filter((s) => s.startsWith('presence:')).map((s) => s.slice(9));
@@ -356,13 +360,13 @@ export class BoardHub extends DurableObject<Env> {
     const rem = this.#byMe.get(me);
     const anyOff = rem ? Array.from(rem).some((otherWs) => !Presence.recordsLastSeen(this.#attOf(otherWs).presenceMode)) : false;
     if (anyOff) return;
-    if (Presence.recordsLastSeen((a && a.presenceMode) || 'auto')) await this.#stampLastSeen(me);
+    if (Presence.recordsLastSeen((a && a.presenceMode) || 'auto')) await this.#stampLastSeen(me, !!(a && a.strongKey));
   }
 
-  async #stampLastSeen(hash: string) {
+  async #stampLastSeen(hash: string, strongKey: boolean) {
     const now = Math.floor(Date.now() / 1000);
     try {
-      await registerMember(this.env, hash, now);
+      if (strongKey) await registerMember(this.env, hash, now);
       await this.env.DB.prepare('UPDATE profiles SET last_seen_at = ?2 WHERE hash = ?1').bind(hash, now).run();
     } catch (e) { console.log(JSON.stringify({ event: 'hub_last_seen_error', error: String(e) })); }
   }
@@ -780,6 +784,9 @@ export class ChatRoom extends DurableObject<Env> {
     const key = String(m.key || '');
     if (!key) { fail('Missing key.'); return; }
     const me = await sha256hex(key);
+    const gate = await blockedReason(this.env, me, a.ip || '');
+    if (gate) { fail('Interaction is not available.'); return; }
+    try { await syncRekeyLibrarian(this.env, me); } catch { /* handled below */ }
     const cid = a.chatId || Number(m.chat) || 0;
     if (cid) {
       const own = await this.env.LIBDB.prepare('SELECT id FROM chats WHERE id = ?1 AND hash = ?2').bind(cid, me).first();
@@ -803,9 +810,13 @@ export class ChatRoom extends DurableObject<Env> {
        gets no answer either — the same nonexistence the HTTP roads give. */
     if (await merecatOff(this.env)) { this.#send(ws, '{"t":"state","phase":"error","error":"No such page."}'); return; }
     const me = a.me;
-    const admin = !!a.admin;
     const gate = await blockedReason(this.env, me, a.ip || '');
     if (gate) { this.#send(ws, '{"t":"state","phase":"error","error":"blocked"}'); return; }
+    const admin = await isAdminHash(this.env, me);
+    if (this.chatId) {
+      const own = await this.env.LIBDB.prepare('SELECT 1 AS ok FROM chats WHERE id = ?1 AND hash = ?2').bind(this.chatId, me).first();
+      if (!own) { this.#send(ws, '{"t":"state","phase":"error","error":"No such conversation."}'); return; }
+    }
     const cfg = await merecatConfig(this.env);
     const day = merecatDay();
     let youQ = 0; let todayQ = 0;

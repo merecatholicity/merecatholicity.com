@@ -40,7 +40,7 @@ import { installHaptic } from './haptic.ts';
 import { installBadges } from './badges.ts';
 import { installLazyViews, holdSection } from './lazyviews.ts';
 import { installChrome } from './appchrome.ts';
-import { installPushHeal } from './push.ts';
+import { installPushHeal, pushOwnerTag, broadcastLogout, AUTH_CHANNEL } from './push.ts';
 import './richtext.js';
 import './views/post.js';
 import './views/board.js';
@@ -118,11 +118,50 @@ window.mcTransport = transport;
    identity key, and it is wired as a LAZY GETTER, so the eight-second poll that
    used to wait for window.mcKit to appear is gone (P1, 2026-09-17). The getter
    reads the classic boot's state until P1's identity slice moves it. */
+window.mcPushOwnerTag = pushOwnerTag;
+window.mcBroadcastLogout = broadcastLogout;
+
 window.mcApi = api as unknown as NonNullable<typeof window.mcApi>;
 api.configure({ key: () => {
-  if (window.mcKit?.state) return window.mcKit.state.key || '';
-  try { return localStorage.getItem('mc-comment-key') || ''; } catch { return ''; }
+  let stored = '';
+  try { stored = localStorage.getItem('mc-comment-key') || ''; } catch { stored = ''; }
+  if (!stored) return '';
+  const mem = window.mcKit?.state?.key;
+  return mem && mem === stored ? mem : stored;
 } });
+
+export function handleCrossTabLogout(win: Window = window): void {
+  try { store.forget(); } catch {}
+  try { win.mcLive?.member?.disable?.(); } catch {}
+  try { win.mcBadges?.set('dm', 0); win.mcBadges?.set('notif', 0); } catch {}
+  try { win.mcSheet?.close?.(); } catch {}
+  try { if (win.mcKit && typeof win.mcKit.purgeAuth === 'function') win.mcKit.purgeAuth(); } catch {}
+  if (/\/(admin|inbox|messages|profile|merecat|merecat-ai)\.html$/i.test(win.location?.pathname || '')) {
+    win.location.replace('index.html');
+  }
+}
+
+const wAuth = window as unknown as { __mcAuthWatch?: boolean };
+if (!wAuth.__mcAuthWatch) {
+  wAuth.__mcAuthWatch = true;
+  window.addEventListener('storage', (e: StorageEvent) => {
+    if ((e.key === 'mc-comment-key' && !e.newValue) || (e.key === null && !localStorage.getItem('mc-comment-key'))) {
+      handleCrossTabLogout(window);
+    } else if (e.key === 'mc-comment-key' && e.newValue && e.newValue !== e.oldValue) {
+      try { store.forget(); } catch {}
+      if (window.mcCommentsTeardown) window.mcCommentsTeardown();
+      if (window.mcCommentsBoot) window.mcCommentsBoot();
+    }
+  });
+  if (typeof BroadcastChannel !== 'undefined') {
+    try {
+      const authCh = new BroadcastChannel(AUTH_CHANNEL);
+      authCh.addEventListener('message', (ev) => {
+        if (ev?.data && ev.data.type === 'logout') handleCrossTabLogout(window);
+      });
+    } catch {}
+  }
+}
 
 /* A thin top progress bar while a page is on its way. Light DOM so
    style.css and the theme own it. */

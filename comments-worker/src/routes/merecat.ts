@@ -30,6 +30,7 @@ import {
   gated,
   adminGated,
   registerMember,
+  syncRekeyLibrarian,
   throttle,
   bodyOf,
   listOf,
@@ -126,6 +127,7 @@ async function handleMerecatChats(request: Request, env: Env) {
   const pre = await gated(request, env, { bucket: 'READ_LIMIT', limited: 'Too many requests. Slow down.', block: true });
   if (pre instanceof Response) return pre;
   const { me } = pre;
+  try { await syncRekeyLibrarian(env, me); } catch { /* retry on next read or rekey */ }
   const cut = Math.floor(Date.now() / 1000) - MERECAT_CHAT_DAYS * 86400;
   // saved threads are kept permanently: the expiry sweeps pass them by
   await env.LIBDB.batch([
@@ -149,6 +151,7 @@ async function handleMerecatChat(request: Request, env: Env) {
   if (!Number.isInteger(id) || id < 1) return json({ ok: false, error: 'Bad request.' }, 400);
   const gate = await blockedReason(env, me, ip);
   if (gate) return blockedJson(gate);
+  try { await syncRekeyLibrarian(env, me); } catch { /* retry on next read or rekey */ }
   const chat = await env.LIBDB.prepare(
     'SELECT id, title, msgs, created_at, last_at FROM chats WHERE id = ?1 AND hash = ?2'
   ).bind(id, me).first();
@@ -168,6 +171,7 @@ async function handleMerecatChatDelete(request: Request, env: Env) {
   if (!Number.isInteger(id) || id < 1) return json({ ok: false, error: 'Bad request.' }, 400);
   const gate = await blockedReason(env, me, ip);
   if (gate) return blockedJson(gate);
+  try { await syncRekeyLibrarian(env, me); } catch { /* retry on next read or rekey */ }
   const own = await env.LIBDB.prepare('SELECT id FROM chats WHERE id = ?1 AND hash = ?2')
     .bind(id, me).first();
   if (!own) return json({ ok: false, error: 'No such conversation.' }, 404);
@@ -198,6 +202,7 @@ async function handleMerecatChatSave(request: Request, env: Env) {
   const me = await sha256hex(key);
   const gate = await blockedReason(env, me, ip);
   if (gate) return blockedJson(gate);
+  try { await syncRekeyLibrarian(env, me); } catch { /* retry on next read or rekey */ }
   const save = data.save ? 1 : 0;
   const own = await env.LIBDB.prepare('SELECT id FROM chats WHERE id = ?1 AND hash = ?2')
     .bind(id, me).first();
@@ -721,6 +726,7 @@ async function handleMerecatAskInit(request: Request, env: Env) {
   const pre = await gated(request, env, { bucket: 'POST_LIMIT', limited: 'Too many questions at once. Wait a minute.', block: true });
   if (pre instanceof Response) return pre;
   const { data, me } = pre;
+  try { await syncRekeyLibrarian(env, me); } catch { /* retry on next read or rekey */ }
   await registerMember(env, me);
   const cfg = await merecatConfig(env);
   /* The account's own wall (quota.ts), before anything is minted and admins

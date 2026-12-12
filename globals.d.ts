@@ -84,6 +84,8 @@ declare global {
     /* badges everywhere (app/badges.ts, 2026-09-12): the shell's refresh of the two counts */
     /* `wait` is the debounce: a live frame takes the default, a fresh open asks with 0 (2026-09-17) */
     mcBadges?: { refresh: (which: 'dm' | 'notif', wait?: number) => void; set: (which: 'dm' | 'notif', n: number) => void };
+    mcPushOwnerTag?: (key: string) => string;
+    mcBroadcastLogout?: () => void;
     mcHaptic?: { haptic: (kind: string) => boolean; ringStart: () => void; ringStop: () => void };
     mcKeyboard?: { region: () => { top: number; bottom: number }; align: (el: Element, region?: { top: number; bottom: number }) => boolean; inset: () => number; isField: (el: unknown) => boolean; pretend: (raw: { top: number; bottom: number } | null) => void };
     mcGetDark?: () => string;

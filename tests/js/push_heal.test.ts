@@ -14,7 +14,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { healPushSubscription, urlBase64ToUint8Array, sameBytes } from '../../app/push.ts';
+import { healPushSubscription, pushOwnerTag, urlBase64ToUint8Array, sameBytes } from '../../app/push.ts';
 import type { PushEnv, PushManagerLike, SubLike } from '../../app/push.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -27,10 +27,18 @@ const OLD = point(1), NEW = point(2);
 
 type WorldOpts = { key?: string; owner?: string; perm?: string; pending?: string; served?: string;
   sub?: string | null; pm?: boolean; refuseUntilGesture?: boolean };
-function world({ key = 'K', owner = 'K', perm = 'granted', pending = '', served = b64u(NEW),
+function world({ key = 'K', owner = undefined, perm = 'granted', pending = '', served = b64u(NEW),
   sub = 'old', pm = true, refuseUntilGesture = false }: WorldOpts = {}) {
   const log: string[] = [];
-  const state: { pending: string; gesture: (() => void) | null; inGesture: boolean; healed: number; sub: SubLike | null } = { pending, gesture: null, inGesture: false, healed: 0, sub: null };
+  const state: { key: string; pending: string; gesture: (() => void) | null; inGesture: boolean; healed: number; sub: SubLike | null } = {
+    key,
+    pending,
+    gesture: null,
+    inGesture: false,
+    healed: 0,
+    sub: null,
+  };
+  const resolvedOwner = owner !== undefined ? owner : pushOwnerTag(key);
   const makeSub = (bytes: Uint8Array<ArrayBuffer>, name: string) => ({
     name,
     options: { applicationServerKey: bytes.buffer.slice(0) },
@@ -49,8 +57,8 @@ function world({ key = 'K', owner = 'K', perm = 'granted', pending = '', served 
     },
   };
   const env: PushEnv = {
-    key: () => key,
-    owner: () => owner,
+    key: () => state.key,
+    owner: () => resolvedOwner,
     pending: () => state.pending,
     setPending: (v: string) => { state.pending = v; },
     permission: () => perm,
@@ -109,13 +117,24 @@ test('a rotated key moves the subscription, in order, and registers the new toke
 test('WebKit: refused without a gesture, it finishes on the next tap anywhere — subscribe() started inside the handler', async () => {
   const w = world({ refuseUntilGesture: true });
   assert.equal(await healPushSubscription(w.env), 'deferred');
-  assert.equal(w.state.pending, 'K', 'the unfinished move is remembered for the next open');
+  assert.equal(w.state.pending, pushOwnerTag('K'), 'the unfinished move is remembered for the next open');
+  assert.notEqual(w.state.pending, 'K', 'pending recovery never stores the raw credential');
   assert.ok(w.log.includes('gesture armed'), 'no toggle: the next tap is enough');
   await w.tap();
   assert.ok(w.log.includes('subscribe@gesture'), 'subscribe() ran while the gesture was live');
   assert.ok(w.log.includes('POST /api/comments/push/register https://push.example/fresh'));
   assert.equal(w.state.pending, '', 'and the move is marked done');
   assert.equal(w.state.healed, 1, 'an open Settings sheet is told, so its toggle catches up');
+});
+
+test('WebKit: logging out before the armed gesture fires cancels push subscribe and register', async () => {
+  const w = world({ refuseUntilGesture: true });
+  assert.equal(await healPushSubscription(w.env), 'deferred');
+  assert.ok(w.log.includes('gesture armed'));
+  w.state.key = '';
+  await w.tap();
+  assert.ok(!w.log.includes('subscribe@gesture'), 'must not call subscribe() after logout');
+  assert.ok(!w.log.some((l) => l.startsWith('POST /api/comments/push/register')), 'must not register a token after logout');
 });
 
 test('a move left unfinished (the app closed before the tap) is completed on the next open', async () => {

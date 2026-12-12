@@ -14,11 +14,7 @@ import { gated, adminGated, readLimited, sha256hex } from '../../comments-worker
 import { pipelineGated } from '../../comments-worker/src/oidc.ts';
 import type { Gated } from '../../comments-worker/src/lib.ts';
 import type { Row } from '../_support/worker.ts';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 type Env = Parameters<typeof gated>[1];
 type Ident = { key: string; hash: string };
 type Piped = Exclude<Awaited<ReturnType<typeof pipelineGated>>, Response>;
@@ -122,21 +118,19 @@ test('keyFloor: a weak key is refused on a WRITE and never on a read, and the an
   db.close();
 });
 
-test('keyFloor: a weak key with history behind it still writes until its due date, and the ledger carries the date', async () => {
+test('keyFloor: a weak key with history behind it is refused on normal writes, while READ_LIMIT and allowWeakKey rotation recovery remain open', async () => {
   const db = freshDb();
   const env = makeEnv({ db }) as unknown as Env;
   db.prepare('INSERT INTO profiles (hash, created_at) VALUES (?, 1)').run(weak.hash);
-  const r = await gated(req({ key: weak.key }), env, { bucket: 'POST_LIMIT' }) as Gated;
-  assert.equal(r.me, weak.hash, 'an existing member is not locked out of their own account overnight');
-  /* the tolerance is dated, not permanent: tests/worker/retire.test.ts goes red
-     on the due date, which is the whole point of putting it in the ledger */
-  const ledger = JSON.parse(readFileSync(join(root, 'tests', '_support', 'retirements.json'), 'utf8'));
-  const entry = ledger.find((e: Row) => /weakKeyTolerated/.test(e.pattern));
-  assert.ok(entry, 'the tolerance is named in the retirement ledger');
-  /* moved twice, from 2026-10-18 (2026-10-19) and from 2026-11-02 (2026-11-04):
-     the key audit and the members' heads-up come first. A move is a change to
-     this line too, never silent. */
-  assert.equal(entry.due, '2027-01-03');
+  const r = await body(await gated(req({ key: weak.key }), env, { bucket: 'POST_LIMIT' }));
+  assert.equal(r.status, 400);
+  assert.equal(r.ok, false);
+  assert.equal(r.weak_key, true);
+  assert.match(r.error, /posting under it is no longer allowed/i, 'an existing member receives the non-fresh key refusal');
+  const read = await gated(req({ key: weak.key }), env, { bucket: 'READ_LIMIT' }) as Gated;
+  assert.equal(read.me, weak.hash, 'READ_LIMIT still opens for legacy weak keys');
+  const recover = await gated(req({ key: weak.key }), env, { bucket: 'POST_LIMIT', allowWeakKey: true }) as Gated;
+  assert.equal(recover.me, weak.hash, 'allowWeakKey permits rotation recovery and logout token cleanup');
   db.close();
 });
 
