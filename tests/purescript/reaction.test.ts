@@ -45,8 +45,8 @@ test('each target rings its own bell: a board post `react`, the feed `wall-react
 
 test('jumboEmoji: one to three emoji and nothing else show big, as a phone shows them (2026-12-12)', () => {
   const j = (s: string) => Reaction.jumboEmoji(s);
-  for (const s of ['😂', '❤️ ❤️ ❤️', ' 👍🏽 ', '🇺🇸', '👨‍👩‍👧‍👦', '#️⃣', ':pepeheart:', ':PepeHeart: 😂'])
+  for (const s of ['😂', '❤️ ❤️ ❤️', ' 👍🏽 ', '🇺🇸', '👨‍👩‍👧‍👦', '#️⃣'])
     assert.equal(j(s), true, JSON.stringify(s));
-  for (const s of ['', '😂😂😂😂', 'hi 😂', 'ok', '1', '©', ':nope:'])
+  for (const s of ['', '😂😂😂😂', 'hi 😂', 'ok', '1', '©', ':pepeheart:', ':nope:'])
     assert.equal(j(s), false, JSON.stringify(s));
 });

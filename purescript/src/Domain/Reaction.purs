@@ -27,8 +27,8 @@ import Data.Foldable (any, elem)
 import Data.Maybe (Maybe(..), fromMaybe)
 import Data.String (toLower, trim)
 import Data.String.CodeUnits as CU
-import Data.String.Regex (Regex, replace', test)
-import Data.String.Regex.Flags (global, ignoreCase, noFlags, unicode)
+import Data.String.Regex (Regex, test)
+import Data.String.Regex.Flags (noFlags, unicode)
 import Data.String.Regex.Unsafe (unsafeRegex)
 import Domain.Emoji as Emoji
 
@@ -58,40 +58,32 @@ reactionMaxUnits = 32
 emojiRe :: Regex
 emojiRe = unsafeRegex ("^" <> emojiUnit <> "$") unicode
 
--- | One emoji, unanchored: the grammar above, shared with `jumboEmoji`.
+-- | One emoji, unanchored: the grammar above, shared with `jumboEmoji`. The
+-- | properties go by their standard short aliases (RI = Regional_Indicator,
+-- | ExtPict = Extended_Pictographic, EMod = Emoji_Modifier, EPres =
+-- | Emoji_Presentation; the same sets, checked code point by code point
+-- | 2026-12-12): this string rides the eager chunk, whose bytes are budgeted.
 emojiUnit :: String
 emojiUnit =
-  "(?:\\p{Regional_Indicator}{2}"
+  "(?:\\p{RI}{2}"
   <> "|[0-9#*]\\uFE0F?\\u20E3"
-  <> "|\\p{Extended_Pictographic}(?:\\uFE0F|\\p{Emoji_Modifier}){0,2}(?:[\\u{E0020}-\\u{E007E}]+\\u{E007F})?"
-  <> "(?:\\u200D\\p{Extended_Pictographic}(?:\\uFE0F|\\p{Emoji_Modifier}){0,2})*)"
+  <> "|\\p{ExtPict}(?:\\uFE0F|\\p{EMod}){0,2}(?:[\\u{E0020}-\\u{E007E}]+\\u{E007F})?"
+  <> "(?:\\u200D\\p{ExtPict}(?:\\uFE0F|\\p{EMod}){0,2})*)"
 
--- | One to three emoji and nothing else, whitespace between them allowed.
+-- | One to three emoji and nothing else, whitespace between them allowed, and
+-- | at least one a picture rather than a text symbol (emoji presentation, or a
+-- | selector asking for it): a bare © or ™ is pictographic but types as text.
 jumboRe :: Regex
-jumboRe = unsafeRegex ("^(?:" <> emojiUnit <> "\\s*){1,3}$") unicode
-
--- | A picture, not a text symbol: emoji presentation, or a selector asking for
--- | it. A bare © or ™ is pictographic but types as text, and stays text-sized.
-pictureRe :: Regex
-pictureRe = unsafeRegex "[\\p{Emoji_Presentation}\\uFE0F\\u20E3]" unicode
-
--- | Every `:code:` shape in a text, to be weighed against the packs.
-tokenRe :: Regex
-tokenRe = unsafeRegex ":[a-z0-9][a-z0-9_+-]{0,39}:" (global <> ignoreCase)
+jumboRe = unsafeRegex
+  ("^(?=.*[\\p{EPres}\\uFE0F\\u20E3])(?:" <> emojiUnit <> "\\s*){1,3}$")
+  unicode
 
 -- | A message the reader's phone would show JUMBO (2026-12-12, the owner's
--- | iMessage comparison): one to three emoji and nothing else. A known pack
--- | token counts as one emoji (it renders as one picture); an unknown `:code:`
--- | is prose, and so is a bare text symbol (©). Prose, a fourth emoji, or an empty message is not jumbo.
+-- | iMessage comparison): one to three emoji and nothing else. Prose, a fourth
+-- | emoji, a bare text symbol (©), a pack `:token:` (already a picture, sized
+-- | by its own rule) or an empty message is not jumbo.
 jumboEmoji :: String -> Boolean
-jumboEmoji raw =
-  let
-    s = trim raw
-    -- a known token stands in as one pictograph; an unknown one becomes prose
-    asOne m _ = if isCustomReaction m then "⭐" else "x"
-    t = replace' tokenRe asOne s
-  in
-    s /= "" && CU.length t <= 3 * reactionMaxUnits && test jumboRe t && test pictureRe t
+jumboEmoji = test jumboRe <<< trim
 
 -- | The custom-pack token grammar: the same `:code:` the composer inserts and the
 -- | body renderer resolves (comments.js CUSTOM_EMOJI), compared case-insensitively.

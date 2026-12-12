@@ -847,7 +847,7 @@ export function installDmMessage(B: Boot) {
   }
   /* The text, rendered; one to three emoji and nothing else show JUMBO, as a
      phone's own messenger does (the kernel's jumboEmoji says which). */
-  function dmFillText(bodyEl: HTMLElement, text: any) {
+  function dmFillText(bodyEl: HTMLElement, text: string) {
     fillBody(bodyEl, text);
     bodyEl.classList.toggle('dm-jumbo', !!(window.mcCore && window.mcCore.jumboEmoji(String(text || ''))));
     return bodyEl;
