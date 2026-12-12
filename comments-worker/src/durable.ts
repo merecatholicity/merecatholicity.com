@@ -92,6 +92,7 @@ export class BoardHub extends DurableObject<Env> {
   #att = new Map<WebSocket, Att>();
   #bySub = new Map<string, Set<WebSocket>>();
   #byMe = new Map<string, Set<WebSocket>>();
+  #strongHashes = new Set<string>();
   #misrouted = new WeakSet<WebSocket>();
   #ctrlCount = new WeakMap<WebSocket, number>();
   /* the watch registry (2026-09-17): members homed on a sibling that this
@@ -126,7 +127,10 @@ export class BoardHub extends DurableObject<Env> {
     if (this.#att.has(ws)) this.#untrack(ws);
     this.#att.set(ws, a);
     for (const s of a.subs) addTo(this.#bySub, s, ws);
-    if (a.me) addTo(this.#byMe, a.me, ws);
+    if (a.me) {
+      addTo(this.#byMe, a.me, ws);
+      if (a.strongKey) this.#strongHashes.add(a.me);
+    }
   }
   #untrack(ws: WebSocket) {
     const a = this.#att.get(ws);
@@ -360,13 +364,14 @@ export class BoardHub extends DurableObject<Env> {
     const rem = this.#byMe.get(me);
     const anyOff = rem ? Array.from(rem).some((otherWs) => !Presence.recordsLastSeen(this.#attOf(otherWs).presenceMode)) : false;
     if (anyOff) return;
-    if (Presence.recordsLastSeen((a && a.presenceMode) || 'auto')) await this.#stampLastSeen(me, !!(a && a.strongKey));
+    if (Presence.recordsLastSeen((a && a.presenceMode) || 'auto')) await this.#stampLastSeen(me);
   }
 
-  async #stampLastSeen(hash: string, strongKey: boolean) {
+  async #stampLastSeen(hash: string) {
     const now = Math.floor(Date.now() / 1000);
+    const strong = this.#strongHashes.delete(hash);
     try {
-      if (strongKey) await registerMember(this.env, hash, now);
+      if (strong) await registerMember(this.env, hash, now);
       await this.env.DB.prepare('UPDATE profiles SET last_seen_at = ?2 WHERE hash = ?1').bind(hash, now).run();
     } catch (e) { console.log(JSON.stringify({ event: 'hub_last_seen_error', error: String(e) })); }
   }

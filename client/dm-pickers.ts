@@ -277,7 +277,7 @@ export function installDmPickers(B: Boot) {
     fetchRetry = B.fetchRetry;
     freshParam = B.freshParam;
     getToken = B.getToken;
-    jsonPost = B.jsonPost || function (b: unknown) { return { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }; };
+    jsonPost = B.jsonPost;
     warmToken = B.warmToken;
     skelInto = B.skelInto;
     spinStatus = B.spinStatus;
