@@ -36,7 +36,7 @@ faithList =
   , { code: "lutheran", label: "Lutheran" }
   , { code: "anglican", label: "Anglican" }
   , { code: "reformed", label: "Reformed" }
-  , { code: "christian", label: "Christian (just Christian / unsure)" }
+  , { code: "christian", label: "Christian" }
   , { code: "seeking", label: "Seeker" }
   ]
 

@@ -64,7 +64,7 @@ test('faithList and faithSchema: 9 traditions in exact order', () => {
       ['lutheran', 'Lutheran'],
       ['anglican', 'Anglican'],
       ['reformed', 'Reformed'],
-      ['christian', 'Christian (just Christian / unsure)'],
+      ['christian', 'Christian'],
       ['seeking', 'Seeker'],
     ],
   );
