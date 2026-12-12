@@ -43,14 +43,17 @@ async function handlePushRegister(request: Request, env: Env) {
   if (!token || !/^[a-z0-9_-]{1,20}$/i.test(platform)) return json({ ok: false, error: 'Bad request.' }, 400);
   const gate = await blockedReason(env, me, ip);
   if (gate) return blockedJson(gate);
-  await env.DB.prepare('INSERT OR REPLACE INTO push_tokens (hash, platform, token, created_at) VALUES (?1, ?2, ?3, ?4)')
-    .bind(me, platform, token, Math.floor(Date.now() / 1000)).run();
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM push_tokens WHERE token = ?1 AND hash != ?2').bind(token, me),
+    env.DB.prepare('INSERT OR REPLACE INTO push_tokens (hash, platform, token, created_at) VALUES (?1, ?2, ?3, ?4)')
+      .bind(me, platform, token, Math.floor(Date.now() / 1000)),
+  ]);
   return json({ ok: true }, 200);
 }
 
 /* Drop one device token (logout / uninstall). */
 async function handlePushUnregister(request: Request, env: Env) {
-  const pre = await gated(request, env, { bucket: 'POST_LIMIT' });
+  const pre = await gated(request, env, { bucket: 'POST_LIMIT', allowWeakKey: true });
   if (pre instanceof Response) return pre;
   const { data, key, me } = pre;
   const token = String(data.token || '');

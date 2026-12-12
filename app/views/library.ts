@@ -8,7 +8,12 @@
    shell on library.html via mountLibrary() in appchrome. */
 
 import { LitElement, html, nothing } from 'lit';
-import { merecatOn } from '../merecat_on.ts';
+import { cacheSchema } from '../core.ts';
+
+/* Keep shared runtime helpers anchored to the core/lit chunks so lazy-loading
+   library.ts never adds a third chunk import to chrome.js. */
+void cacheSchema;
+let merecatOn: () => boolean = () => false;
 
 interface WorkLink { label: string; href: string | null; }
 interface Work { title: string; links: WorkLink[]; note: string; id: string; }
@@ -166,7 +171,8 @@ customElements.define('mc-library', McLibrary);
 /* Called by the shell (appchrome) on the library route: parse the flat catalog,
    remove it from the live DOM (SEO/no-JS readers already have it from the served
    HTML), and drop the drill-down in its place. Idempotent per main render. */
-export function mountLibrary(main: Element | null) {
+export function mountLibrary(main: Element | null, isMerecatOn?: () => boolean) {
+  if (isMerecatOn) merecatOn = isMerecatOn;
   if (!main || main.querySelector('mc-library')) return;
   void import('./board_door.ts').then((m) => m.mountParsedLibrary(main), () => {});
 }

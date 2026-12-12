@@ -277,6 +277,7 @@ async function handlePrefs(request: Request, env: Env) {
   const { ip, data, key, me } = pre;
   const now = Math.floor(Date.now() / 1000);
   if (data.set && typeof data.set === 'object') {
+    { const floor = await keyFloor(env, 'POST_LIMIT', key); if (floor) return floor; }
     await registerMember(env, me, now);
     const set = bodyOf(data.set);
     const parts = [];

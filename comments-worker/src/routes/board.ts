@@ -1,6 +1,7 @@
 /* comments-worker/src/routes/board.ts — the forum: the page resolver, the board and topic reads, the post and the edit, the self-delete, the RSS feed, the journal, the fingerprint drawer, search, the back room, moderation and moves, trust, the audit, watch and the read marks, reports, approval and the pending queue.
    Every handler here moved verbatim from index.ts (2026-09-16, the route split);
    index.ts keeps the ROUTES table and imports what it mounts. */
+import * as Auth from '../../../purescript/output/Domain.Auth/index.js';
 import * as Comments from '../../../purescript/output/Domain.Comments/index.js';
 import { ipKey } from '../pure.ts';
 import { inList, withNames, postCountsFor } from '../db.ts';
@@ -1190,11 +1191,13 @@ async function handleBoardUnread(request: Request, env: Env) {
   if (pre instanceof Response) return pre;
   const { ip, data, key, me } = pre;
   /* A keyed board visit registers the member too (see the ask-side note). */
-  await registerMember(env, me);
+  if (Auth.keyAcceptable(key)) await registerMember(env, me);
   let floor = await boardFloor(env, me);
   if (floor === null) {
     floor = Math.floor(Date.now() / 1000);
-    try { await env.DB.prepare('INSERT OR IGNORE INTO thread_reads (hash, topic_id, read_at) VALUES (?1, 0, ?2)').bind(me, floor).run(); } catch (e) {}
+    if (Auth.keyAcceptable(key)) {
+      try { await env.DB.prepare('INSERT OR IGNORE INTO thread_reads (hash, topic_id, read_at) VALUES (?1, 0, ?2)').bind(me, floor).run(); } catch (e) {}
+    }
   }
   const adm = await isAdminHash(env, me);
   const rows = await env.DB.prepare(

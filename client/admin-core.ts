@@ -14,6 +14,7 @@ export function installAdminCore(B: Boot) {
   let catByKey: (key: any) => any;
   let el: (tag: string, cls?: string | null, text?: string | number | null) => any;
   let fetchRetry: (url: string, opts: RequestInit | undefined, delays: number[], onRetry?: () => void) => Promise<Response>;
+  let getKey: () => string;
   let isSharedV4Client: (ip: any) => any;
   let pageKey: any;
   let postMenu: (opts: any) => any;
@@ -27,6 +28,27 @@ export function installAdminCore(B: Boot) {
      which no row or id on this side of the wire is, so every lookup in it missed.
      A row says its own author is an admin (`author_admin`, stamped by the worker);
      the pre-load hint is this device's last answer (comments.ts lastAdminAnswer). */
+
+  function activeAdminKey(): string {
+    var live = getKey ? getKey() : '';
+    if (!live || !state.key || state.key !== live) {
+      state.key = '';
+      state.myAdmin = false;
+      state.adminHint = false;
+      return '';
+    }
+    return live;
+  }
+
+  function adminPost(path: string, extra: Record<string, unknown>, onOut?: () => void) {
+    var k = activeAdminKey();
+    if (!k) { if (onOut) onOut(); return null; }
+    return fetch(API + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.assign({}, extra, { key: k })),
+    }).then(function (r) { return r.json(); });
+  }
 
   function isAdmin() {
     return window.mcCore!.authIsAdmin(authSig());
@@ -93,11 +115,9 @@ export function installAdminCore(B: Boot) {
 
   function annotateMeta(forPage?: any) {
     if (!isAdmin()) return;
-    fetch(API + '/meta', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ page: forPage || pageKey(), key: state.key }),
-    }).then(function (r) { return r.json(); }).then(function (d) {
+    var req = adminPost('/meta', { page: forPage || pageKey() });
+    if (!req) return;
+    req.then(function (d) {
       if (!d.ok) return;
       d.meta.forEach(function (m: any) {
         var node = document.getElementById('comment-' + m.id);
@@ -121,11 +141,9 @@ export function installAdminCore(B: Boot) {
       e.preventDefault();
       var verb = locked ? 'unlock' : 'lock';
       var doLock = function () {
-        fetch(API + '/lock', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ key: state.key, hash: hash, locked: !locked }),
-        }).then(function (r) { return r.json(); }).then(function (d) {
+        var req = adminPost('/lock', { hash: hash, locked: !locked }, function () { lineErr(line, 'Signed out — reload the page.'); });
+        if (!req) return;
+        req.then(function (d) {
           if (d && d.ok) { stampFresh(); location.reload(); return; }
           lineErr(line, 'Could not ' + verb + ': ' + ((d && d.error) || 'request failed'));
         }).catch(function () { lineErr(line, 'Could not ' + verb + ' — check your connection'); });
@@ -154,11 +172,9 @@ export function installAdminCore(B: Boot) {
         e.preventDefault();
         var verb = on ? 'lift shadow ban' : 'shadow ban';
         var doShadow = function () {
-          fetch(API + '/shadowban', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ key: state.key, hash: hash, on: !on }),
-          }).then(function (r) { return r.json(); }).then(function (d) {
+          var req = adminPost('/shadowban', { hash: hash, on: !on }, function () { lineErr(line, 'Signed out — reload the page.'); });
+          if (!req) return;
+          req.then(function (d) {
             if (d && d.ok) { stampFresh(); render(!!d.shadowbanned); return; }
             lineErr(line, 'Could not ' + verb + ': ' + ((d && d.error) || 'request failed'));
           }).catch(function () { lineErr(line, 'Could not ' + verb + ' — check your connection'); });
@@ -236,11 +252,9 @@ export function installAdminCore(B: Boot) {
 
   function ipbanRequest(keys: any, banned: any, line: HTMLElement) {
     var verb = banned ? 'ban' : 'unban';
-    fetch(API + '/ipban', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ key: state.key, ips: keys, banned: banned }),
-    }).then(function (r) { return r.json(); }).then(function (d) {
+    var req = adminPost('/ipban', { ips: keys, banned: banned }, function () { lineErr(line, 'Signed out — reload the page.'); });
+    if (!req) return;
+    req.then(function (d) {
       if (d && d.ok) { stampFresh(); location.reload(); return; }
       lineErr(line, 'Could not ' + verb + ': ' + ((d && d.error) || 'request failed'));
     }).catch(function () { lineErr(line, 'Could not ' + verb + ' — check your connection'); });
@@ -257,11 +271,9 @@ export function installAdminCore(B: Boot) {
       var want = rows.map(function (r: any) { return r.ip_display; })
         .filter(function (ip: any) { return !(ip in rdnsCache); });
       if (!want.length) return fillRdns(details);
-      fetch(API + '/rdns', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ key: state.key, ips: want }),
-      }).then(function (r) { return r.json(); }).then(function (d) {
+      var req = adminPost('/rdns', { ips: want });
+      if (!req) return;
+      req.then(function (d) {
         if (d.ok && d.rdns) Object.keys(d.rdns).forEach(function (ip) { rdnsCache[ip] = d.rdns[ip] || ''; });
         fillRdns(details);
       }).catch(function () {});
@@ -290,11 +302,9 @@ export function installAdminCore(B: Boot) {
         if (!ok1) return;
         appConfirm('Are you sure? There is no undo.', { okLabel: 'Delete user', danger: true }, function (ok2: any) {
           if (!ok2) return;
-          fetch(API + '/deleteuser', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ key: state.key, hash: hash }),
-          }).then(function (r) { return r.json(); }).then(function (d) {
+          var req = adminPost('/deleteuser', { hash: hash }, function () { lineErr(line, 'Signed out — reload the page.'); });
+          if (!req) return;
+          req.then(function (d) {
             if (d && d.ok) { stampFresh(); location.reload(); return; }
             lineErr(line, 'Could not delete user: ' + ((d && d.error) || 'request failed'));
           }).catch(function () { lineErr(line, 'Could not delete user — check your connection'); });
@@ -317,11 +327,9 @@ export function installAdminCore(B: Boot) {
     a.addEventListener('click', function (e: any) {
       e.preventDefault();
       var doAct = function () {
-        fetch(API + '/moderate', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ key: state.key, id: id, act: act }),
-        }).then(function (r) { return r.json(); }).then(function (d) {
+        var req = adminPost('/moderate', { id: id, act: act }, function () { reportErr('Signed out — reload the page.'); });
+        if (!req) return;
+        req.then(function (d) {
           if (d && d.ok) { stampFresh(); location.reload(); return; }
           reportErr('Could not ' + label.toLowerCase() + ': ' + ((d && d.error) || 'request failed'));
         }).catch(function () { reportErr('Could not ' + label.toLowerCase() + ' — check your connection'); });
@@ -350,11 +358,12 @@ export function installAdminCore(B: Boot) {
       var name = catByKey(target)![1];
       appConfirm('Move "' + topic.title + '" to ' + name + '? The original poster will be notified by DM.', { okLabel: 'Move' }, function (ok: boolean) {
         if (!ok) { resetMove(); return; }
-        fetch(API + '/move', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ key: state.key, id: topic.id, cat: target, catName: name }),
-        }).then(function (r) { return r.json(); }).then(function (d) {
+        var req = adminPost('/move', { id: topic.id, cat: target, catName: name }, function () {
+          resetMove();
+          if (onErr) onErr('Signed out — reload the page.');
+        });
+        if (!req) return;
+        req.then(function (d) {
           if (d && d.ok) { stampFresh(); location.reload(); return; }
           resetMove();
           if (onErr) onErr('Could not move topic: ' + ((d && d.error) || 'request failed'));
@@ -412,6 +421,7 @@ export function installAdminCore(B: Boot) {
     catByKey = B.catByKey;
     el = B.el;
     fetchRetry = B.fetchRetry;
+    getKey = B.getKey;
     isSharedV4Client = B.isSharedV4Client;
     pageKey = B.pageKey;
     postMenu = B.postMenu;

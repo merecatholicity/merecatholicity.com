@@ -174,6 +174,7 @@ type OgKit = typeof import('../app/og_kit.ts');
   let commentNode: (c: any, pending: any, quoteCtx: any, reveal?: boolean) => any;
   let dmB64uEnc: (bytes: any) => any;
   let dmCacheSet: (n: any) => any;
+  let dmClearKeys: () => void;
   let dmLabel: (hash: any, nick: any) => any;
   let dmPublishAndMigrate: (api: string, forKey: string) => Promise<boolean>;
   let dmScore: (q: any, name: any) => any;
@@ -549,6 +550,7 @@ type OgKit = typeof import('../app/og_kit.ts');
     state.adminHint = false;
   }
   function dropKeyCaches() {
+    if (typeof dmClearKeys === 'function') dmClearKeys();
     if (window.mcStore) { if (window.mcStore.forget) window.mcStore.forget(); else window.mcStore.invalidate(); }
     try {
       localStorage.removeItem('mc-admin');
@@ -567,16 +569,35 @@ type OgKit = typeof import('../app/og_kit.ts');
   }
   function clearKey() {
     dropKeyCaches();
-    try { [STORAGE, 'mc-my-id', 'mc-faith-v2', 'mc-faith-d2'].forEach((k) => localStorage.removeItem(k)); } catch {}
+    try { [STORAGE, 'mc-my-id', 'mc-faith-v2', 'mc-faith-d2', 'mc-push-owner', 'mc-push-resub'].forEach((k) => localStorage.removeItem(k)); } catch {}
+    state.key = '';
     setMyId('');
     state.adminHint = false;
     state.myAdmin = false;
+    if (window.mcLive && window.mcLive.member) { try { window.mcLive.member.disable(); } catch (e) {} }
+    if (window.mcBroadcastLogout) { try { window.mcBroadcastLogout(); } catch (e) {} }
   }
   /* What this device last heard from the server about this key's admin status
      (loadMyProfile writes the flag, setKey and clearKey drop it): the pre-load
      hint authSig carries, read once per boot. */
   function lastAdminAnswer() {
     try { return localStorage.getItem('mc-admin') === '1'; } catch (e) { return false; }
+  }
+  function purgeAuth() {
+    state.key = '';
+    dropKeyCaches();
+    state.myHash = '';
+    state.myAdmin = false;
+    state.adminHint = false;
+    state.profileLoaded = true;
+    if (window.mcLive && window.mcLive.member) { try { window.mcLive.member.disable(); } catch (e) {} }
+    try { document.querySelectorAll('.mc-dialog-scrim').forEach(function (n) { n.remove(); }); } catch (e) {}
+    try { if (window.mcSheet && window.mcSheet.close) window.mcSheet.close(); } catch (e) {}
+    if (BOARD && section.isConnected) {
+      if (!/\/(admin|inbox|messages|profile|merecat|merecat-ai)\.html$/i.test(location.pathname || '')) routeSafe();
+    } else if (!BOARD && state.started && section.isConnected) {
+      load();
+    }
   }
 
   /* ---- The two identities, which are NOT the same thing (2026-09-19) -------
@@ -1007,6 +1028,10 @@ type OgKit = typeof import('../app/og_kit.ts');
       mcTsArmed = false;
       if (state.tokenWait) { state.tokenWait.reject(new Error('challenge failed')); state.tokenWait = null; }
     }
+  }, { signal: bootSig });
+
+  window.addEventListener('storage', function (ev: StorageEvent) {
+    if ((ev.key === STORAGE && !ev.newValue) || (ev.key === null && !getKey())) purgeAuth();
   }, { signal: bootSig });
 
   /* The server's word on whether THIS identity is spared, remembered for the
@@ -1748,7 +1773,7 @@ type OgKit = typeof import('../app/og_kit.ts');
     }).catch(function () {});
   }
   /* ---- Wave F: the feature modules, installed per boot ---- */
-  Object.assign(B, { API, BOARD, MERECAT_API, MERECAT_BOT_HASH, NACL_SRC, appConfirm, asset, attachOg, authorNode, badgeChanged, bootSig, browserTz, busy, cachedJson, clampBody, clearKey, collectAltIps, displayName, el, enableMemberLive, fetchRetry, fillBody, fmtDateTime, fmtSecs, fmtTimeCompact, freshOpts, freshParam, getToken, go, isSharedV4Client, load, loadOgKit, loadingLine, loginToInteract, makeKey, markThreadRead, mcDmBlobGet, mcDmBlobPut, mcDmBlobs, mountComments, myPostCount, peekJson, resolveMyId, setMyId, pageBar, pageHref, pageKey, rankLine, readEase, readMark, readThrottled, route, section, setKey, sha256hex, skelInto, skeleton, spinStatus, stale, stampFresh, state, trace, warmToken });
+  Object.assign(B, { API, BOARD, MERECAT_API, MERECAT_BOT_HASH, NACL_SRC, appConfirm, asset, attachOg, authorNode, badgeChanged, bootSig, browserTz, busy, cachedJson, clampBody, clearKey, collectAltIps, displayName, el, enableMemberLive, fetchRetry, fillBody, fmtDateTime, fmtSecs, fmtTimeCompact, freshOpts, freshParam, getKey, getToken, go, isSharedV4Client, jsonPost, load, loadOgKit, loadingLine, loginToInteract, makeKey, markThreadRead, mcDmBlobGet, mcDmBlobPut, mcDmBlobs, mountComments, myPostCount, peekJson, resolveMyId, setMyId, pageBar, pageHref, pageKey, rankLine, readEase, readMark, readThrottled, route, section, setKey, sha256hex, skelInto, skeleton, spinStatus, stale, stampFresh, state, trace, warmToken });
   /* Fetch a lazy module's chunk (once per document), install it into THIS boot,
      bind and run it, and put its exports on B. A later boot installs it eagerly. */
   B.ensure = function (name: string): Promise<void> {
@@ -1802,6 +1827,7 @@ type OgKit = typeof import('../app/og_kit.ts');
   commentNode = B.commentNode;
   dmB64uEnc = B.dmB64uEnc;
   dmCacheSet = B.dmCacheSet;
+  dmClearKeys = B.dmClearKeys;
   dmLabel = B.dmLabel;
   dmPublishAndMigrate = B.dmPublishAndMigrate;
   dmScore = B.dmScore;
@@ -1932,6 +1958,7 @@ type OgKit = typeof import('../app/og_kit.ts');
     mintIdentity: mintIdentity, loginWithKey: loginWithKey, mountFaithPicker: mountFaithPicker, syncMyProfile: syncMyProfile,
     /* admin read/observe cluster (Wave C-reads 3) */
     MERECAT_API: MERECAT_API,
+    purgeAuth: purgeAuth,
     onProfile: function (cb: any) { B.profileWaiters.push(cb); },
     /* re-render the current view in place (mute and friends must not force a
        full page reload inside the SPA) */

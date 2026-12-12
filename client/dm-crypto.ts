@@ -56,6 +56,14 @@ export function installDmCrypto(B: Boot) {
      it internally when it computes the public half. */
   var _dmKP: any = null, _dmKPFor: any = null;
 
+  function dmClearKeys() {
+    if (_dmKP && _dmKP.secretKey && _dmKP.secretKey.fill) {
+      try { _dmKP.secretKey.fill(0); } catch (e) {}
+    }
+    _dmKP = null;
+    _dmKPFor = null;
+  }
+
   function myDmKeypair() {
     if (_dmKP && _dmKPFor === state.key) return _dmKP;
     var seed = nacl.hash(new TextEncoder().encode('mc/dm/x25519/v1|' + state.key)).subarray(0, 32);
@@ -316,5 +324,5 @@ export function installDmCrypto(B: Boot) {
     state = B.state;
   }
   function run() { /* nothing of this module ran at the boot's top level */ }
-  return { bind, run, exports: { dmB64uDec, dmB64uEnc, dmE2eBadge, dmE2eExplainer, dmMyPqPubkey, dmNewPqPubkey, dmNewPubkey, dmNotePqPub, dmPlain, dmPublishAndMigrate, dmReseal, dmRekeyReseal, dmRunRekey, dmSealFor, dmVerified, dmVerifyPanel, ensureNacl, myDmKeypair } };
+  return { bind, run, exports: { dmB64uDec, dmB64uEnc, dmClearKeys, dmE2eBadge, dmE2eExplainer, dmMyPqPubkey, dmNewPqPubkey, dmNewPubkey, dmNotePqPub, dmPlain, dmPublishAndMigrate, dmReseal, dmRekeyReseal, dmRunRekey, dmSealFor, dmVerified, dmVerifyPanel, ensureNacl, myDmKeypair } };
 }

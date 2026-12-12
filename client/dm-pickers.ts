@@ -15,6 +15,7 @@ export function installDmPickers(B: Boot) {
   let fetchRetry: (url: string, opts: RequestInit | undefined, delays: number[], onRetry?: () => void) => Promise<Response>;
   let freshParam: (sep: any) => any;
   let getToken: () => Promise<any>;
+  let jsonPost: (body: unknown) => RequestInit;
   let warmToken: () => void;
   let skelInto: (node: any, kind?: string) => any;
   let spinStatus: Boot['spinStatus'];
@@ -55,7 +56,7 @@ export function installDmPickers(B: Boot) {
     spinStatus(status, 'Sealing…');
     return getToken().then(function (token) {
       return Promise.all(targets.map(function (t: any) {
-        return fetch(API + '/dm/roster', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ key: state.key }, t)) })
+        return fetch(API + '/dm/roster', jsonPost(Object.assign({ key: state.key }, t)))
           .then(function (r) { return r.json(); })
           .then(function (d) {
             if (!d || !d.ok || !Array.isArray(d.members) || !d.members.length) return null;
@@ -71,8 +72,7 @@ export function installDmPickers(B: Boot) {
         var live = items.filter(Boolean);
         if (!live.length) throw new Error('Nobody to forward to — a member may not have set up encryption yet.');
         spinStatus(status, 'Sending…');
-        return fetch(API + '/dm/forward', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ key: state.key, token: token, items: live }) }).then(function (r) { return r.json(); });
+        return fetch(API + '/dm/forward', jsonPost({ key: state.key, token: token, items: live })).then(function (r) { return r.json(); });
       });
     }).then(function (d) {
       if (blockedOut(d)) return 0;
@@ -122,7 +122,7 @@ export function installDmPickers(B: Boot) {
           .forEach(function (x: any) { rowFor('h:' + x.u.hash, dmLabel(x.u.hash, x.u.nick), 'member', { with: x.u.hash }, true); });
       };
       if (dir) return run();
-      fetch(API + '/dm/directory', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: state.key }) }).then(function (r) { return r.json(); }).then(function (d) { if (d && d.ok) { dir = d.users || []; run(); } }).catch(function () { /* the list alone */ });
+      fetch(API + '/dm/directory', jsonPost({ key: state.key })).then(function (r) { return r.json(); }).then(function (d) { if (d && d.ok) { dir = d.users || []; run(); } }).catch(function () { /* the list alone */ });
     }
     search.addEventListener('input', function () { clearTimeout(dirT); dirT = setTimeout(suggest, 200); });
     box.appendChild(search);
@@ -130,7 +130,7 @@ export function installDmPickers(B: Boot) {
     box.appendChild(sendBtn);
     box.appendChild(status);
     skelInto(list);
-    fetchRetry(API + '/dm/threads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: state.key, p: 1 }) }, [1000])
+    fetchRetry(API + '/dm/threads', jsonPost({ key: state.key, p: 1 }), [1000])
       .then(function (r) { return r.json(); })
       .then(function (d) {
         list.textContent = '';
@@ -218,7 +218,7 @@ export function installDmPickers(B: Boot) {
       };
       if (dir) return run();
       spinStatus(status, 'Loading members…');
-      fetch(API + '/dm/directory', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: state.key }) }).then(function (r) { return r.json(); }).then(function (d) { if (d && d.ok) { status.textContent = ''; dir = d.users || []; run(); } }).catch(function () { status.textContent = 'The member list could not be loaded.'; });
+      fetch(API + '/dm/directory', jsonPost({ key: state.key })).then(function (r) { return r.json(); }).then(function (d) { if (d && d.ok) { status.textContent = ''; dir = d.users || []; run(); } }).catch(function () { status.textContent = 'The member list could not be loaded.'; });
     }
     search.addEventListener('input', function () { clearTimeout(dirT); dirT = setTimeout(suggest, 200); });
     if (nameIn) box.appendChild(nameIn);
@@ -277,6 +277,7 @@ export function installDmPickers(B: Boot) {
     fetchRetry = B.fetchRetry;
     freshParam = B.freshParam;
     getToken = B.getToken;
+    jsonPost = B.jsonPost;
     warmToken = B.warmToken;
     skelInto = B.skelInto;
     spinStatus = B.spinStatus;
