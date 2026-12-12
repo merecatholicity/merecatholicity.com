@@ -286,7 +286,7 @@ body {
    small meta text down to ~12px); emoji-only messages show jumbo. Fixed in rem
    so the feed's small summary row and a bubble's pill read the same. A surface
    that wants a bigger glyph (the reaction bar) sets --mc-rx locally. */
-:root { --mc-rx: 1.2rem; --mc-rx-jumbo: 2.9rem; }
+:root { --mc-rx: 1.2rem; --mc-rx-jumbo: 1.9rem; }
 @media (min-width: 992px) { body { max-width: 960px; } :root { --frame: 960px; } }
 @media (min-width: 1200px) { body { max-width: 1140px; } :root { --frame: 1140px; } }
 @media (min-width: 1400px) { body { max-width: 1320px; } :root { --frame: 1320px; } }
