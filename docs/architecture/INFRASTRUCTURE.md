@@ -184,6 +184,7 @@ on page one.)
 - **Four view modules leave the shell, and the budget that should have noticed learns to add (2026-09-18).** — `log/2026-09.md`
 - **A thread showed twice for an admin: a lazy view mounted once for every route that called it, and every admin's boot routed twice (2026-11-04)** — `log/2026-11.md`
 - **The journal's overview is teasers, the entry's page the whole (2026-11-11)** — `log/2026-11.md`
+- **Emoji at a phone's own size (2026-12-12)** — `log/2026-12.md`
 - **The social layer is an app, not a forum — S0 through S4 (2026-12-08)** — `log/2026-12.md`
 - **The admin is one system, and `ADMIN_UI.md` is its rulebook (2026-12-08)** — `log/2026-12.md`
 - **Legacy breadcrumbs and forum subordination are retired across Admin and Social UI (2026-12-08)** — `log/2026-12.md`

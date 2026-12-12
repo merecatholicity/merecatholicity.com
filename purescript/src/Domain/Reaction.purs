@@ -14,6 +14,7 @@ module Domain.Reaction
   , reactionMaxUnits
   , isCustomReaction
   , normalizeReaction
+  , jumboEmoji
   , targets
   , isTarget
   , notifKind
@@ -55,13 +56,34 @@ reactionMaxUnits = 32
 -- | further bases. Two emoji side by side are two reactions, and are refused.
 -- | The `u` flag makes `\p{…}` and `\u{…}` mean what they say.
 emojiRe :: Regex
-emojiRe = unsafeRegex
-  ( "^(?:\\p{Regional_Indicator}{2}"
+emojiRe = unsafeRegex ("^" <> emojiUnit <> "$") unicode
+
+-- | One emoji, unanchored: the grammar above, shared with `jumboEmoji`. The
+-- | properties go by their standard short aliases (RI = Regional_Indicator,
+-- | ExtPict = Extended_Pictographic, EMod = Emoji_Modifier, EPres =
+-- | Emoji_Presentation; the same sets, checked code point by code point
+-- | 2026-12-12): this string rides the eager chunk, whose bytes are budgeted.
+emojiUnit :: String
+emojiUnit =
+  "(?:\\p{RI}{2}"
   <> "|[0-9#*]\\uFE0F?\\u20E3"
-  <> "|\\p{Extended_Pictographic}(?:\\uFE0F|\\p{Emoji_Modifier}){0,2}(?:[\\u{E0020}-\\u{E007E}]+\\u{E007F})?"
-  <> "(?:\\u200D\\p{Extended_Pictographic}(?:\\uFE0F|\\p{Emoji_Modifier}){0,2})*)$"
-  )
+  <> "|\\p{ExtPict}(?:\\uFE0F|\\p{EMod}){0,2}(?:[\\u{E0020}-\\u{E007E}]+\\u{E007F})?"
+  <> "(?:\\u200D\\p{ExtPict}(?:\\uFE0F|\\p{EMod}){0,2})*)"
+
+-- | One to three emoji and nothing else, whitespace between them allowed, and
+-- | at least one a picture rather than a text symbol (emoji presentation, or a
+-- | selector asking for it): a bare © or ™ is pictographic but types as text.
+jumboRe :: Regex
+jumboRe = unsafeRegex
+  ("^(?=.*[\\p{EPres}\\uFE0F\\u20E3])(?:" <> emojiUnit <> "\\s*){1,3}$")
   unicode
+
+-- | A message the reader's phone would show JUMBO (2026-12-12, the owner's
+-- | iMessage comparison): one to three emoji and nothing else. Prose, a fourth
+-- | emoji, a bare text symbol (©), a pack `:token:` (already a picture, sized
+-- | by its own rule) or an empty message is not jumbo.
+jumboEmoji :: String -> Boolean
+jumboEmoji = test jumboRe <<< trim
 
 -- | The custom-pack token grammar: the same `:code:` the composer inserts and the
 -- | body renderer resolves (comments.js CUSTOM_EMOJI), compared case-insensitively.

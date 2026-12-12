@@ -735,7 +735,7 @@ export function installDmMessage(B: Boot) {
         if (!d || !d.ok) return { ok: false, error: (d && d.error) || 'Could not save.' };
         m.body = nv; m.og = nextOg; m.edited_at = d.edited_at || Math.floor(Date.now() / 1000);
         var bodyEl = node.querySelector(':scope > .comment-body');
-        if (bodyEl) { bodyEl.textContent = ''; fillBody(bodyEl, nv); }
+        if (bodyEl) { bodyEl.textContent = ''; dmFillText(bodyEl, nv); }
         dmPaintOg(m, node);
         dmMarkEdited(node);
         return { ok: true, error: '' };
@@ -843,7 +843,14 @@ export function installDmMessage(B: Boot) {
   /* A text bubble: the shared frame around the rendered body (m.body is the
      plaintext dmRenderMsg decrypted; m.reply the envelope's quote, if any). */
   function dmMsgNode(m: any, ctx: any, sysLabel: any) {
-    return dmBubble(m, fillBody(el('div', 'comment-body'), m.body), { sysLabel: sysLabel, reply: m.reply, ctx: ctx });
+    return dmBubble(m, dmFillText(el('div', 'comment-body'), m.body), { sysLabel: sysLabel, reply: m.reply, ctx: ctx });
+  }
+  /* The text, rendered; one to three emoji and nothing else show JUMBO, as a
+     phone's own messenger does (the kernel's jumboEmoji says which). */
+  function dmFillText(bodyEl: HTMLElement, text: string) {
+    fillBody(bodyEl, text);
+    bodyEl.classList.toggle('dm-jumbo', !!(window.mcCore && window.mcCore.jumboEmoji(String(text || ''))));
+    return bodyEl;
   }
 
   /* A deleted (redacted) message: the ciphertext is gone server-side, and both
