@@ -290,8 +290,8 @@ function el(tag: string, cls?: string | null, text?: string | null): HTMLElement
       '.mc-emoji{display:inline-block;height:1.35em;width:auto;vertical-align:-0.28em;margin:0 .04em}' +
       '.emoji-suggest{max-height:15em;overflow-y:auto}' +
       'a.emoji-suggest-row{align-items:center}' +
-      '.emoji-suggest-glyph{display:inline-flex;align-items:center;justify-content:center;min-width:1.6em;font-size:1.15rem}' +
-      '.emoji-suggest-glyph .mc-emoji{height:1.4em}' +
+      '.emoji-suggest-glyph{display:inline-flex;align-items:center;justify-content:center;min-width:1.6em;font-size:1.4rem}' +
+      '.emoji-suggest-glyph .mc-emoji{height:1.2em}' +
       '.emoji-panel{margin:.45em 0 0;border:1px solid var(--rule);border-radius:8px;background:var(--surface,#fff);box-shadow:0 2px 10px rgba(0,0,0,.08);overflow:hidden}' +
       '.emoji-search-row{padding:.5em;border-bottom:1px solid var(--rule)}' +
       '.emoji-search{width:100%;box-sizing:border-box;padding:.4em .6em;border:1px solid var(--rule);border-radius:6px;font:inherit;background:var(--surface,#fff);color:var(--ink,#1a1a1a)}' +
@@ -302,9 +302,9 @@ function el(tag: string, cls?: string | null, text?: string | null): HTMLElement
       '.emoji-body{max-height:15em;overflow-y:auto;padding:.4em .5em .6em}' +
       '.emoji-group-head{position:sticky;top:0;background:var(--surface,#fff);color:var(--faint);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;padding:.4em .15em .2em}' +
       '.emoji-grid{display:flex;flex-wrap:wrap;gap:.1em}' +
-      '.emoji-cell{width:2em;height:2em;display:inline-flex;align-items:center;justify-content:center;border:none;background:none;border-radius:6px;cursor:pointer;font-size:1.25rem;line-height:1;padding:0}' +
+      '.emoji-cell{width:1.75em;height:1.75em;display:inline-flex;align-items:center;justify-content:center;border:none;background:none;border-radius:6px;cursor:pointer;font-size:1.5rem;line-height:1;padding:0}' +
       '.emoji-cell:hover{background:var(--cream,#f9f3e6)}' +
-      '.emoji-cell .mc-emoji{height:1.5em}' +
+      '.emoji-cell .mc-emoji{height:1.2em}' +
       '.emoji-empty{color:var(--faint);padding:.5em;margin:0}' +
       '.av-body{max-height:17em}' +
       '.av-grid{gap:.35em}' +
@@ -335,7 +335,7 @@ function el(tag: string, cls?: string | null, text?: string | null): HTMLElement
       '.btn-preview:hover{background:var(--maroon);color:var(--bg,#fff)}' +
       '.btn-preview:disabled{opacity:.6;cursor:default}' +
       // scripture-sel 16px on phones: a sub-16px focused control zooms the iOS viewport (and the zoom outlives it)
-      '@media (max-width:620px){.emoji-body,.emoji-suggest{max-height:40vh}.emoji-cell{width:2.4em;height:2.4em;font-size:1.45rem}.av-cell{width:3.4em;height:3.4em}.scripture-sel{max-width:9em;font-size:16px}}';
+      '@media (max-width:620px){.emoji-body,.emoji-suggest{max-height:40vh}.emoji-cell{width:1.9em;height:1.9em;font-size:1.85rem}.av-cell{width:3.4em;height:3.4em}.scripture-sel{max-width:9em;font-size:16px}}';
     var st = el('style'); st.id = 'mc-emoji-css'; st.textContent = css;
     document.head.appendChild(st);
   }

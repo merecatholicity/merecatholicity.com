@@ -42,3 +42,11 @@ test('each target rings its own bell: a board post `react`, the feed `wall-react
   assert.equal(orNull(Reaction.notifKind('wallc')), 'wall-react');
   assert.equal(orNull(Reaction.notifKind('dm')), null);
 });
+
+test('jumboEmoji: one to three emoji and nothing else show big, as a phone shows them (2026-12-12)', () => {
+  const j = (s: string) => Reaction.jumboEmoji(s);
+  for (const s of ['😂', '❤️ ❤️ ❤️', ' 👍🏽 ', '🇺🇸', '👨‍👩‍👧‍👦', '#️⃣', ':pepeheart:', ':PepeHeart: 😂'])
+    assert.equal(j(s), true, JSON.stringify(s));
+  for (const s of ['', '😂😂😂😂', 'hi 😂', 'ok', '1', '©', ':nope:'])
+    assert.equal(j(s), false, JSON.stringify(s));
+});

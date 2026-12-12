@@ -63,8 +63,12 @@ export function installSurface(B: Boot) {
   function reactionNode(emoji: any) {
     var str = String(emoji || '');
     var tok = /^:([a-z0-9][a-z0-9_+-]{0,39}):$/i.exec(str);
-    if (tok && CUSTOM_EMOJI[tok[1].toLowerCase()]) return emojiImg(CUSTOM_EMOJI[tok[1].toLowerCase()], tok[1].toLowerCase());
-    return document.createTextNode(str);
+    var node: HTMLElement;
+    if (tok && CUSTOM_EMOJI[tok[1].toLowerCase()]) node = emojiImg(CUSTOM_EMOJI[tok[1].toLowerCase()], tok[1].toLowerCase());
+    else node = el('span', '', str);
+    /* .mc-rx: the glyph at --mc-rx, never the em of the text around it */
+    node.classList.add('mc-rx');
+    return node;
   }
   /* A short haptic where the device has one — the shell's engine
      (app/haptic.ts: the Vibration API on Android, the switch haptic on iOS)
@@ -561,10 +565,10 @@ export function installSurface(B: Boot) {
       '.dm-act-desk .dm-act-scrim{inset:0;background:transparent}' +
       '.dm-act-bar{position:fixed;display:flex;gap:2px;align-items:center;padding:4px;border-radius:999px;background:var(--surface,#fff);border:1px solid var(--rule);box-shadow:var(--shadow-2);max-width:calc(100vw - 20px);overflow-x:auto;overscroll-behavior:contain;animation:dm-act-in .16s ease-out;transform-origin:bottom left}' +
       '.dm-act-mine .dm-act-bar,.dm-act-mine .dm-act-menu{transform-origin:bottom right}' +
-      '.dm-act-emoji{width:2.4em;height:2.4em;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;border-radius:999px;font:inherit;font-size:1.35rem;line-height:1;cursor:pointer;padding:0;flex:none;color:var(--ink)}' +
+      '.dm-act-emoji{--mc-rx:1.65rem;width:2.75rem;height:2.75rem;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;border-radius:999px;font:inherit;line-height:1;cursor:pointer;padding:0;flex:none;color:var(--ink)}' +
       '.dm-act-emoji:hover{background:color-mix(in srgb,var(--maroon,#8b1a1a) 8%,transparent)}' +
       '.dm-act-emoji.on{background:color-mix(in srgb,var(--maroon,#8b1a1a) 16%,transparent);box-shadow:0 0 0 2px var(--maroon,#8b1a1a) inset}' +
-      '.dm-act-emoji .mc-emoji{height:1.3em;margin:0;vertical-align:middle}' +
+      
       '.dm-act-more{font-size:1.45rem;color:var(--faint);border:1px solid var(--rule);width:2.1em;height:2.1em;margin-left:2px}' +
       '.dm-act-menu{position:fixed;min-width:12.5rem;max-width:calc(100vw - 20px);background:var(--surface,#fff);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--shadow-2);padding:.3rem;animation:dm-act-in .16s ease-out;transform-origin:top left;overscroll-behavior:contain}' +
       '.dm-act-item{display:flex;align-items:center;gap:.7em;width:100%;text-align:left;font:inherit;font-size:1rem;color:var(--ink);background:none;border:0;border-radius:9px;padding:.6rem .7rem;cursor:pointer;margin:0;text-decoration:none;box-sizing:border-box}' +
@@ -588,11 +592,12 @@ export function installSurface(B: Boot) {
       /* the pill under a post: one chip per emoji, mine lit */
       '.mc-react-pill{display:flex;flex-wrap:wrap;gap:.3em;margin:.4em 0 0}' +
       '.mc-react-pill[hidden]{display:none!important}' +
-      '.mc-react-chip{display:inline-flex;align-items:center;gap:.28em;font:inherit;font-size:.85em;line-height:1;padding:.25em .55em;border:1px solid var(--rule);border-radius:999px;background:var(--surface,#fff);color:var(--ink);cursor:pointer;margin:0}' +
+      '.mc-react-chip{display:inline-flex;align-items:center;gap:.3rem;font:inherit;font-size:.85rem;line-height:1;padding:.3rem .6rem .3rem .45rem;border:1px solid var(--rule);border-radius:999px;background:var(--surface,#fff);color:var(--ink);cursor:pointer;margin:0}' +
       '.mc-react-chip.on{border-color:var(--maroon,#8b1a1a);background:color-mix(in srgb,var(--maroon,#8b1a1a) 10%,transparent);color:var(--maroon,#8b1a1a)}' +
-      '.mc-react-chip .mc-emoji{height:1.25em;margin:0;vertical-align:-.2em}' +
+      '.mc-rx{font-size:var(--mc-rx,1.2rem);line-height:1;display:inline-block}' +
+      'img.mc-rx{height:var(--mc-rx,1.2rem);width:auto;margin:0;vertical-align:middle}' +
       '.mc-react-n{font-variant-numeric:tabular-nums;opacity:.85}' +
-      '.mc-who-emoji{margin-left:auto;padding-left:.5em}.mc-who-emoji .mc-emoji{height:1.2em;margin:0}';
+      '.mc-who-emoji{margin-left:auto;padding-left:.5em}';
     var st = el('style');
     st.id = 'mc-act-css';
     st.textContent = css;

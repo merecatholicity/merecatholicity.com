@@ -134,6 +134,10 @@ export const reaction = (raw: string): string | null =>
   Maybe.maybe(null)((s: string) => s)(Reaction.normalizeReaction(String(raw == null ? '' : raw)));
 export const reactionTargets: ReadonlyArray<string> = Reaction.targets;
 export const isReactionTarget = (t: string): boolean => Reaction.isTarget(String(t == null ? '' : t));
+/* jumboEmoji(text) -> true when a message is one to three emoji and nothing
+   else (a known pack token counts as one): the bubble shows them big, as a
+   phone's own messenger does (2026-12-12). */
+export const jumboEmoji = (s: string): boolean => Reaction.jumboEmoji(String(s == null ? '' : s));
 export const dmQuickReactions = quickReactions;
 export const dmReaction = reaction;
 /* dmReplyExcerpt(s) -> the quote a reply carries of the message it answers;
