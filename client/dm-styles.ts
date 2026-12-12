@@ -88,7 +88,7 @@ export function installDmStyles(B: Boot) {
       '@keyframes dm-flash{0%,55%{box-shadow:0 0 0 3px color-mix(in srgb,var(--maroon,#8b1a1a) 60%,transparent)}100%{box-shadow:none}}' +
       '.dm-react-pill{position:absolute;bottom:-1.2rem;right:.6rem;display:inline-flex;align-items:center;gap:.2rem;font:inherit;font-size:.8rem;line-height:1;padding:.3rem .45rem;border:1px solid var(--rule);border-radius:999px;background:var(--surface,#fff);color:var(--ink);box-shadow:var(--shadow-1);cursor:pointer;z-index:1}' +
       '.dm-msg:not(.dm-mine) .dm-react-pill{right:auto;left:.6rem}' +
-      '.dm-msg .comment-body.dm-jumbo{font-size:var(--mc-rx-jumbo,2.9rem);line-height:1.15;letter-spacing:.04em}' +
+      '.dm-msg .comment-body.dm-jumbo{font-size:var(--mc-rx-jumbo,1.9rem);line-height:1.25;letter-spacing:.04em}' +
       '.dm-msg .comment-body.dm-jumbo .mc-emoji{height:1.1em;vertical-align:-.15em}' +
       '.dm-react-n{font-size:.85em;color:var(--faint);margin-left:.1em}' +
       '.dm-msg.dm-has-react{margin-bottom:1.6rem}' +
