@@ -520,9 +520,6 @@ ul.doors li { margin: 0.7em 0; }
 .btn-read:hover { filter: brightness(1.07); color: var(--accent-on); }
 .btn-pdf { background: transparent; border-color: var(--maroon); color: var(--maroon); }
 .btn-pdf:hover { background: var(--maroon); color: var(--accent-on); }
-.btn-amazon { background: transparent; border-color: var(--brown); color: var(--brown); }
-span.btn-amazon { opacity: 0.68; cursor: default; }
-a.btn-amazon:hover { background: var(--brown); border-color: var(--brown); color: var(--surface); }
 
 /* Contact form */
 form.contact { max-width: 34rem; margin: 1.5rem auto; }
@@ -1796,7 +1793,7 @@ nav.site { display: none !important; }
 /* ---- system-sans on the platform UI (ungated) ---- */
 /* Applied to UI CONTAINERS; their descendants inherit. Long-form article prose is
    NOT in any of these containers, so it keeps the body serif. */
-.btn, .btn-read, .btn-pdf, .btn-amazon, .btn-send, .btn-anon, .md-btn,
+.btn, .btn-read, .btn-pdf, .btn-send, .btn-anon, .md-btn,
 section.comments, .board-cats, .board-topics, .board-pages,
 .profile, .mc-cardnav, .mc-screen-title,
 mc-deskbar, mc-appbar, mc-tabbar, mc-sheet, mc-home, mc-settings, mc-sidebar,
