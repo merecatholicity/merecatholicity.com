@@ -1185,7 +1185,11 @@ a.body-link { color: var(--maroon); overflow-wrap: anywhere; }
 /* The chrome elements exist in the DOM on every page (the shell mounts them once
    with data-mc-app), but are hidden everywhere by default; the phone media query
    turns them on. So desktop never shows them. */
-mc-appbar, mc-tabbar, mc-sheet, mc-home { display: none; }
+mc-appbar, mc-tabbar, mc-sheet { display: none; }
+/* The Home launcher shows at EVERY width (it was turned on twice, once per
+   breakpoint, with the same two rules): it, not the marketing siblings. */
+mc-home { display: block; }
+main.mc-app-home > :not(mc-home) { display: none; }
 /* The merecat starter blank slate shows on EVERY breakpoint now (first-use
    guidance was phones-only, which hid it from the two audiences that most
    need it: visitors and desktop readers). The phone media query keeps its
@@ -1364,10 +1368,6 @@ mc-appbar, mc-tabbar, mc-sheet, mc-home { display: none; }
   }
   .mc-set-switch.on .mc-set-knob { transform: translateX(1.1rem); }
 
-  /* ---- the Home launcher: show it, hide the marketing siblings (the layout
-     rules are global below, so mc-home looks right on desktop too) ---- */
-  mc-home { display: block; }
-  main.mc-app-home > :not(mc-home) { display: none; }
 }
 
 /* P2-b: the page title rides the app chrome (deskbar on desktop, app bar on
@@ -1392,7 +1392,8 @@ html:not(.mc-noapp) body:not(.mc-app) main.prose > #title-block-header {
    media block, the desktop launcher rendered unstyled with giant raw emoji). */
 .mc-home { padding: 0.4rem 0 1rem; max-width: 34rem; margin: 0 auto; }
 .mc-home-hero { text-align: center; padding: 1.4rem 1rem 0.6rem; }
-.mc-home-cross { font-size: 2.4rem; color: var(--maroon); display: block; }
+/* Drawn, not U+271D: iOS paints that as an emoji (log 2026-12-12). */
+.mc-home-cross { display: block; width: 1.4rem; height: 2rem; margin: .5rem auto; background: linear-gradient(var(--maroon) 0 0) 50%/2px 100% no-repeat, linear-gradient(var(--maroon) 0 0) 0 30%/100% 2px no-repeat; }
 .mc-home-hero p { margin: 0.4rem 0 0; color: var(--faint); font-size: 0.98rem; }
 .mc-home-rule { border: 0; border-top: 1px solid var(--rule); margin: 0.4rem 1rem 1.1rem; }
 .mc-home-feats { display: flex; flex-direction: column; gap: 0.7rem; padding: 0 1rem; }
@@ -2069,9 +2070,6 @@ body.mc-app > footer { display: none; }
   /* history back/forward group on the top bar */
   .mc-db-hist { display: flex; align-items: center; gap: 0.1rem; flex: none; }
 
-  /* ---- desktop Home becomes the launcher, exactly like the phone Home ---- */
-  mc-home { display: block; }
-  main.mc-app-home > :not(mc-home) { display: none; }
 }
 
 /* Anti-flash: on the home page in app mode, the synchronous head script

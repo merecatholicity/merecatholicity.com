@@ -124,7 +124,7 @@ export function homeTree(): HNode {
     ] })) });
   });
   const head: HNode[] = [
-    { t: 'div', c: 'mc-home-hero', k: [{ t: 'span', c: 'mc-home-cross', k: ['✝'] }, { t: 'p', k: ['One, holy, catholic, and apostolic.'] }] },
+    { t: 'div', c: 'mc-home-hero', k: [{ t: 'span', c: 'mc-home-cross', a: { 'aria-hidden': 'true' } }, { t: 'p', k: ['One, holy, catholic, and apostolic.'] }] },
     { t: 'hr', c: 'mc-home-rule' },
     { t: 'div', c: 'mc-home-feats', k: [feat('📖', 'Continue reading', '\u00a0', 'library.html', 'mc-home-cont')]
       .concat(HOME_FEATURES.map((f) => feat(f.icon, f.title, f.sub, f.href)), [pressCard()]) },
