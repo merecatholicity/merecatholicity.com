@@ -162,6 +162,7 @@ on page one.)
 - **The Scripture and confession pages carry the press's thanks box, a door to its recommended books or an Amazon affiliate link (2026-11-28)** — `log/2026-11.md`
 - **Every Library work's door to print reads one ledger, content/affiliate.json (2026-11-28)** — `log/2026-11.md`
 - **Our bookstore first, Amazon second; and the board's front page carries the Summa (2026-11-28)** — `log/2026-11.md`
+- **The cross is drawn, never the character (2026-12-12)** — `log/2026-12.md`
 - **Three old addresses send the reader home (2026-12-03)** — `log/2026-12.md`
 - **Originals is drawn only while a title stands in no collection (2026-12-03)** — `log/2026-12.md`
 - **The press has a search, and it costs a page nothing it does not show (2026-12-10)** — `log/2026-12.md`

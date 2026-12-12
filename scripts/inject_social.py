@@ -122,13 +122,14 @@ NOINDEX_RE = re.compile(r'<meta name="robots" content="[^"]*noindex', re.I)
 # in place when the template changes, and re-applied on every `make html`.
 
 SPLASH_CSS = (
-    # the ground, the glow and the cross, all in one element
-    'html.mc-splash::before{content:"\\271D";position:fixed;inset:0;z-index:9995;'
-    'display:flex;align-items:center;justify-content:center;padding-bottom:3.4rem;'
+    # the ground, the glow and the cross, all in one element. The cross is two
+    # DRAWN bars, never the U+271D character: iOS paints that as the purple-tile
+    # emoji (2026-12-12), the reason the launcher's .mc-home-cross is drawn too.
+    'html.mc-splash::before{content:"";position:fixed;inset:0;z-index:9995;'
     'pointer-events:none;'
-    'background:#0f1113 radial-gradient(58% 42% at 50% 43%,rgba(160,53,53,.22),transparent 70%);'
-    'font:400 4.4rem/1 Georgia,"Times New Roman",serif;color:#a03535;'
-    'text-shadow:0 0 30px rgba(160,53,53,.45);'
+    'background:linear-gradient(#a03535,#a03535) 50% calc(50% - 1.7rem)/.24rem 3.6rem no-repeat,'
+    'linear-gradient(#a03535,#a03535) 50% calc(50% - 2.45rem)/2.4rem .24rem no-repeat,'
+    '#0f1113 radial-gradient(58% 42% at 50% 43%,rgba(160,53,53,.22),transparent 70%);'
     'animation:mc-sp-rise .85s cubic-bezier(.2,.75,.25,1) both}'
     # the wordmark, settling out of a wide letter-spacing
     'html.mc-splash::after{content:"Mere Catholicity";position:fixed;left:0;right:0;'
@@ -141,8 +142,9 @@ SPLASH_CSS = (
     '100%{opacity:.9;letter-spacing:.24em}}'
     # light theme
     'html.mc-splash[data-theme=light]::before{'
-    'background:#fffdf7 radial-gradient(58% 42% at 50% 43%,rgba(139,26,26,.14),transparent 70%);'
-    'color:#8b1a1a;text-shadow:0 0 24px rgba(139,26,26,.22)}'
+    'background:linear-gradient(#8b1a1a,#8b1a1a) 50% calc(50% - 1.7rem)/.24rem 3.6rem no-repeat,'
+    'linear-gradient(#8b1a1a,#8b1a1a) 50% calc(50% - 2.45rem)/2.4rem .24rem no-repeat,'
+    '#fffdf7 radial-gradient(58% 42% at 50% 43%,rgba(139,26,26,.14),transparent 70%)}'
     'html.mc-splash[data-theme=light]::after{color:#3a3226}'
     # the exit
     'html.mc-splash-out::before,html.mc-splash-out::after{animation:mc-sp-out .34s ease both}'

@@ -1392,7 +1392,16 @@ html:not(.mc-noapp) body:not(.mc-app) main.prose > #title-block-header {
    media block, the desktop launcher rendered unstyled with giant raw emoji). */
 .mc-home { padding: 0.4rem 0 1rem; max-width: 34rem; margin: 0 auto; }
 .mc-home-hero { text-align: center; padding: 1.4rem 1rem 0.6rem; }
-.mc-home-cross { font-size: 2.4rem; color: var(--maroon); display: block; }
+/* The cross is DRAWN, two bars, never a character (2026-12-12): iOS paints
+   U+271D as the purple-tile emoji (a U+FE0E is no promise without a text font
+   holding the glyph), so the thin red cross desktop showed is made here, the
+   same on every platform. */
+.mc-home-cross {
+  display: block; width: 1.4rem; height: 2rem; margin: 0.55rem auto 0.45rem;
+  background:
+    linear-gradient(var(--maroon), var(--maroon)) 50% 0 / 2px 100% no-repeat,
+    linear-gradient(var(--maroon), var(--maroon)) 50% 30% / 100% 2px no-repeat;
+}
 .mc-home-hero p { margin: 0.4rem 0 0; color: var(--faint); font-size: 0.98rem; }
 .mc-home-rule { border: 0; border-top: 1px solid var(--rule); margin: 0.4rem 1rem 1.1rem; }
 .mc-home-feats { display: flex; flex-direction: column; gap: 0.7rem; padding: 0 1rem; }
