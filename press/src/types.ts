@@ -19,7 +19,7 @@ export interface Press {
    *  Shaped as a collection so the filter and its page treat it as one, but it has no numbers
    *  and no series line. */
   originals: Collection;
-  /** The recommendation shelves (Bibles, Catechisms): other publishers' books the press
+  /** The recommendation shelves (Catechisms): other publishers' books the press
    *  recommends, bought on Amazon through its affiliate links. Each its own page (/<slug>/), a
    *  pill after Originals in this order, and under All after Originals, once the press's own
    *  books are all drawn (owner, 2026-11-28). */
@@ -65,7 +65,7 @@ export interface Affiliate {
   thanks: string[];
 }
 
-/** A page of other publishers' books the press recommends (Bibles, Catechisms): a shelf of
+/** A page of other publishers' books the press recommends (Catechisms): a shelf of
  *  cards, each opening its own page (/<slug>/<item>/). */
 export interface Recommendations {
   /** The page's address, /<slug>/: never a word the site's own pages use. */

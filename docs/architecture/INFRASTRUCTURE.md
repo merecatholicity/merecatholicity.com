@@ -167,6 +167,7 @@ on page one.)
 - **Three old addresses send the reader home (2026-12-03)** — `log/2026-12.md`
 - **Originals is drawn only while a title stands in no collection (2026-12-03)** — `log/2026-12.md`
 - **The press has a search, and it costs a page nothing it does not show (2026-12-10)** — `log/2026-12.md`
+- **The press keeps one recommendation shelf, Catechisms (2026-12-13)** — `log/2026-12.md`
 
 ### The PureScript application layer
 
