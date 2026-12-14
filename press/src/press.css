@@ -528,21 +528,21 @@ main > .filter:first-child { margin-top: 18px; }
 .part-col { min-width: 0; border-top: 1px solid var(--rule); padding-top: 18px; display: flex; flex-direction: column; }
 .part-col .head-line { margin: 0 0 12px; }
 .part-col .part-tag { margin: -4px 0 18px; font-size: 0.9rem; line-height: 1.45; }
-.shelf-compact { display: block; margin-top: auto; }
-.shelf-compact .card { max-width: none; gap: 10px; }
-.shelf-compact .card-link {
+.part-col .shelf { display: block; margin-top: auto; }
+.part-col .shelf .card { max-width: none; gap: 10px; }
+.part-col .shelf .card-link {
   display: grid; grid-template-columns: 140px minmax(0, 1fr);
   column-gap: 18px; row-gap: 4px; align-content: start; align-items: start;
 }
-.shelf-compact .card-link .cover { grid-column: 1; grid-row: 1 / span 6; margin-bottom: 0; }
-.shelf-compact .card-link > :not(.cover) { grid-column: 2; min-width: 0; }
-.shelf-compact .card-buy { padding-left: 158px; margin-top: -2px; }
+.part-col .shelf .card-link .cover { grid-column: 1; grid-row: 1 / span 6; margin-bottom: 0; }
+.part-col .shelf .card-link > :not(.cover) { grid-column: 2; min-width: 0; }
+.part-col .shelf .card-buy { padding-left: 158px; margin-top: -2px; }
 @media (max-width: 780px) {
   .parts-grid { grid-template-columns: 1fr; gap: 32px; margin-top: 28px; }
 }
 @media (max-width: 460px) {
-  .shelf-compact .card-link { grid-template-columns: 108px minmax(0, 1fr); column-gap: 14px; }
-  .shelf-compact .card-buy { padding-left: 122px; }
+  .part-col .shelf .card-link { grid-template-columns: 108px minmax(0, 1fr); column-gap: 14px; }
+  .part-col .shelf .card-buy { padding-left: 122px; }
 }
 /* Every head a link can be shared to (owner, 2026-11-28): the heading and, beside it, its
    copy-link control (src/views.ts `anchor`, src/anchors.ts), a 44px target whose negative margins
