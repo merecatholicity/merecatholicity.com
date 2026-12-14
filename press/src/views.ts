@@ -477,16 +477,36 @@ function collectionShelf(c: Collection, cat: Catalogue, placed: Placed[], named:
   const name = shelfName(c, cat);
   const mine = placed.filter(s => s.c === c);
   if (!mine.length) return nothing;
-  const run = (cards: Placed[]) => html`<ul class="shelf">${cards.map(s => card(s, !named && s.i < 4, !named && s.i < 2))}</ul>`;
+  const run = (cards: Placed[]) =>
+    html`<ul class="shelf">${cards.map(s => card(s, !named && s.i < 4, !named && s.i < 2))}</ul>`;
+  const renderParts = () => {
+    const groups = c.parts
+      .map(p => ({ p, cards: mine.filter(s => s.part === p.slug) }))
+      .filter(g => g.cards.length > 0);
+    // Group runs of 2+ consecutive single-book parts (e.g. Lérins Sacred Music's five traditions)
+    // into a two-column category grid on desktop so each tradition does not take a whole vertical row.
+    const out: TemplateResult[] = [];
+    for (let i = 0; i < groups.length;) {
+      if (groups[i].cards.length === 1) {
+        let j = i;
+        while (j < groups.length && groups[j].cards.length === 1) j++;
+        if (j - i >= 2) {
+          out.push(html`<div class="parts-grid">${groups.slice(i, j).map(g =>
+            html`<div class="part-col">${partHead(c, g.p, !named)}${run(g.cards)}</div>`)}</div>`);
+          i = j;
+          continue;
+        }
+      }
+      const g = groups[i++];
+      out.push(html`${partHead(c, g.p, !named)}${run(g.cards)}`);
+    }
+    return out;
+  };
   return html`<section class="collection" aria-labelledby=${collectionId(c)} data-theme=${THEMED[c.slug] ?? nothing}>
     ${named ? html`<div class="head-line head-line-c"><h3 class="collection-head" id=${collectionId(c)}>
       <a href=${pathOf({ kind: "collection", collection: c })}>${name}</a></h3>${anchor(collectionId(c), name)}</div>
       <p class="collection-tag">${c.tagline}</p>` : nothing}
-    ${c.parts.length ? c.parts.map(p => {
-      const cards = mine.filter(s => s.part === p.slug);
-      // under the collection page's own h1 a part is h2; on the home shelf, under its collection's h3, h4
-      return cards.length ? html`${partHead(c, p, !named)}${run(cards)}` : nothing;
-    }) : run(mine)}
+    ${c.parts.length ? renderParts() : run(mine)}
   </section>`;
 }
 
