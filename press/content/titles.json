@@ -12351,23 +12351,30 @@
       "note": "The Apocryphal Acts of the Apostles"
     },
     "lead": [
-      "The acts of the apostles outside the New Testament: the Acts of John, of Paul and Thecla, of Peter, of Andrew and of Thomas, with the romance of Xanthippe and Polyxena, in the translations of M. R. James and W. A. Craigie, the second volume of the New Testament Apocrypha."
+      "The acts of the apostles outside the New Testament, including the Acts of John, of Paul and Thecla, of Peter, of Andrew and of Thomas, with the romance of Xanthippe and Polyxena, accompanied by the testimony of the Fathers, Nicaea II, Photius and modern scholarship, the second volume of the New Testament Apocrypha."
     ],
     "description": [
-      "The New Testament says little of what became of most of the apostles. In the second and third centuries long romances filled the silence: the Acts of John, of Paul, of Peter, of Andrew and of Thomas. From them come Thecla, the convert who followed Paul, Peter’s question on the road from Rome, Quo vadis?, and his crucifixion head downward, the death of Andrew at Patras, and the mission of Thomas to India with the Hymn of the Pearl. The Second Council of Nicaea condemned the Acts of John, and Tertullian says the presbyter who wrote the Acts of Paul was deposed for it.",
-      "With them stands the Acts of Xanthippe and Polyxena, a romance of two sisters in Spain, converts of Paul, which survives in a single Greek manuscript. The later acts of Philip, Barnabas, Matthew, Bartholomew and the rest follow in Volume 3, The Apocryphal Apocalypses.",
-      "Each work is printed whole, in the translations of M. R. James and W. A. Craigie, from editions of 1896 to 1924.",
+      "The New Testament says little of what became of most of the apostles. In the second and third centuries long narratives filled the silence, among them the Acts of John, of Paul, of Peter, of Andrew and of Thomas. Here are Thecla, the convert who followed Paul, Peter’s question on the road from Rome, Quo vadis?, and his crucifixion head downward, the death of Andrew at Patras, and the mission of Thomas to India with the Hymn of the Pearl.",
+      "The ancient Church knew these books and distinguished the apostolic traditions they kept from the books themselves. Tertullian tells of the presbyter who wrote under Paul’s name and was removed from his office, yet St. Ambrose praises Thecla and St. Methodius gives her a full discourse in his Banquet of the Ten Virgins. St. Ambrose recounts Peter’s meeting with Christ outside Rome, and St. Ephrem the Syrian sings of Thomas in India and his relics at Edessa. The Second Council of Nicaea examined and condemned the Acts of John, and St. Photius later recorded his reading of all five Acts in Codex 114 of his Bibliotheca. Their testimony is given here in their own words in a dedicated third part.",
+      "With these works stands the Acts of Xanthippe and Polyxena, a Christian romance of two sisters in Spain whose adventures bring them among Paul, Andrew and the other apostles. The later acts of Philip, Barnabas, Matthew, Bartholomew and the rest follow in Volume 3, The Apocryphal Apocalypses.",
+      "Each work is printed whole as far as it survives, in the historic translations of M. R. James and W. A. Craigie, from editions of 1896 to 1924.",
+      "The introduction and annotations draw upon modern scholarship cited by author and page, including Hans-Josef Klauck on the five great Acts and Xanthippe and Polyxena, Bruce M. Metzger on the New Testament canon, early versions and the Third Epistle to the Corinthians, Jean Daniélou on early Syrian asceticism and sacramental symbolism, John Behr on early Christian theology of the body and martyrdom, N. T. Wright on resurrection in the Acts of Thomas, and Stephen De Young on the apostolic mission and Orthodox reception. Where ancient witnesses or modern scholars differ, those differences are stated plainly.",
       "This book is No. 6 of Lérins Hidden Books, Volume 2 of its part The New Testament Apocrypha."
     ],
     "points": [
-      "A new introduction on the acts of the apostles and their readers",
-      "A headnote to each work, and notes on persons, places, words and Scripture",
-      "Notes on the journeys, miracles, baptisms and martyrdoms the stories tell",
-      "Notes drawing on modern scholarship, cited by name and page",
+      "A new introduction on the Acts, their readers and their place in history",
+      "The testimony of Tertullian, Jerome, Ambrose, Augustine and other Fathers",
+      "The discourse of St. Thecla in St. Methodius’s Banquet of the Ten Virgins",
+      "St. Ephrem the Syrian’s hymn on the Apostle Thomas and India",
+      "Proceedings of the Second Council of Nicaea on the Acts of John",
+      "St. Photius’s Bibliotheca account reviewing all five apocryphal Acts",
+      "A headnote to each work, with notes on persons, places, words and Scripture",
+      "Notes drawing on modern scholarship, cited by author and page",
       "A list of works cited, a glossary and an index"
     ],
     "contents": [
       {
+        "part": "Front matter",
         "items": [
           "Introduction",
           "A Note on the Texts"
@@ -12390,10 +12397,46 @@
         ]
       },
       {
+        "part": "Part III. The Testimony of the Ancient Church",
+        "items": [
+          "I. The Acts of John (Augustine, Amphilochius and the Second Council of Nicaea)",
+          "II. Paul and Thecla (Tertullian, Jerome, Hippolytus, Ambrose and St. Methodius’s Discourse VIII)",
+          "III. The Martyrdom of Peter (Clement of Rome, Irenaeus, Tertullian, Origen, Ambrose and Jerome)",
+          "IV. The Traditions of Andrew (Eusebius, Epiphanius and Gregory of Tours)",
+          "V. Thomas in the East (Origen, Gregory Nazianzen, Augustine and St. Ephrem’s Nisibene Hymn 42)",
+          "VI. Xanthippe and Polyxena (The Byzantine Liturgical Tradition)",
+          "VII. The Reception of the Apocryphal Acts (Eusebius, Epiphanius, Augustine, the Gelasian Decree and St. Photius’s Bibliotheca, Codex 114)"
+        ]
+      },
+      {
+        "part": "Reference material",
         "items": [
           "Works Cited",
           "Glossary",
           "Index"
+        ]
+      }
+    ],
+    "authorities": [
+      {
+        "field": "Apocryphal Acts, Canon and Versions",
+        "scholars": [
+          "Hans-Josef Klauck",
+          "Bruce M. Metzger"
+        ]
+      },
+      {
+        "field": "Early Christian Theology, Asceticism and Resurrection",
+        "scholars": [
+          "Jean Daniélou",
+          "John Behr",
+          "N. T. Wright"
+        ]
+      },
+      {
+        "field": "Apostolic Mission and Ecclesiastical Reception",
+        "scholars": [
+          "Stephen De Young"
         ]
       }
     ]
