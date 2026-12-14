@@ -11,7 +11,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { nothing, type TemplateResult } from 'lit';
-import { bookCount, collectionId, contentsIds, headIndex, page, partId, placesOf, routeOf, seriesLine, shelfOrder, shelves } from '../../press/src/views.ts';
+import { SHELF_BATCH, bookCount, collectionId, contentsIds, drawnOf, headIndex, page, partId, placesOf, routeOf, seriesLine, shelfOrder, shelves } from '../../press/src/views.ts';
 import type { Catalogue, Collection, Title } from '../../press/src/types.ts';
 
 const coll = (slug: string, parts: Collection['parts']): Collection =>
@@ -125,10 +125,20 @@ test('a deep link finds where its head first stands in the lazy shelf\'s order',
   assert.equal(headIndex({ kind: 'collection', collection: civil }, cat, 'c-lerins-civil'), -1);
   assert.equal(headIndex({ kind: 'collection', collection: civil }, cat, 'civil-south'), 2);
   assert.equal(headIndex(homeRoute, cat, 'books'), -1);
-  // drawn only up to the first card, the part's head is not there yet; drawn through it, it is
+  // drawn only up to the first card, the part's head is not there yet; drawn through it, it is.
+  // This small shelf leaves less than half a batch after that card, so it is drawn whole (drawnOf).
   const at = headIndex(homeRoute, cat, 'civil-lodge');
-  assert.ok(!ids(home(at)).includes('civil-lodge'));
+  if (drawnOf(at, order.length) === at) assert.ok(!ids(home(at)).includes('civil-lodge'));
+  else assert.ok(ids(home(at)).includes('civil-lodge'));
   assert.ok(ids(home(at + 1)).includes('civil-lodge'));
+});
+
+test('a short tail is drawn with its shelf, never left for a scroll (the Hidden Books page showed 12 of 13)', () => {
+  assert.equal(drawnOf(SHELF_BATCH, SHELF_BATCH + 1), SHELF_BATCH + 1);
+  assert.equal(drawnOf(SHELF_BATCH, SHELF_BATCH + SHELF_BATCH / 2 - 1), SHELF_BATCH + SHELF_BATCH / 2 - 1);
+  assert.equal(drawnOf(SHELF_BATCH, SHELF_BATCH + SHELF_BATCH / 2), SHELF_BATCH);
+  assert.equal(drawnOf(2 * SHELF_BATCH, 100), 2 * SHELF_BATCH);
+  assert.equal(drawnOf(Infinity, 5), 5);
 });
 
 test('a title\'s Contents groups: an id in words, a second of one name numbered, none unnamed', () => {

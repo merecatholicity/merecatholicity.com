@@ -525,6 +525,11 @@ function filter(cat: Catalogue, current?: Collection | Recommendations): Templat
   </nav>`;
 }
 
+/** How many of a shelf's cards a page draws: `shown`, unless fewer than half a batch would be left
+ *  for later, when the whole shelf is drawn (owner, 2026-12-13: a thirteen-book collection showed
+ *  twelve, and a reader or a crawler that did not scroll never met No. 12). */
+export const drawnOf = (shown: number, total: number) => total - shown < SHELF_BATCH / 2 ? total : shown;
+
 const more = (shown: number, order: Slot[]) =>
   shown < order.length ? html`<p class="shelf-more" aria-hidden="true"></p>` : nothing;
 
@@ -571,6 +576,7 @@ function featured(cat: Catalogue): TemplateResult {
 function home(cat: Catalogue, shown: number): TemplateResult {
   const { press } = cat;
   const order = shelfOrder({ kind: "home" }, cat);
+  shown = drawnOf(shown, order.length);
   const placed = order.map((s, i) => ({ ...s, i })).filter(({ i }) => i < shown);
   return html`
     <section class="hero">
@@ -605,8 +611,37 @@ function recommendedShelves(cat: Catalogue): TemplateResult {
     </section>`)}`;
 }
 
+/** A collection's next releases (owner, 2026-12-13, on the Hidden Books page: its dates "deserve
+ *  greater prominence"): the first weeks of the public schedule that hold any of its titles not yet
+ *  out, each title in its format, then the whole schedule. Read from the schedule, so it moves when
+ *  the schedule does; nothing when nothing of the collection waits. */
+const RELEASE_WEEKS = 3;
+function collectionReleases(c: Collection, cat: Catalogue): TemplateResult | typeof nothing {
+  const s = cat.schedule;
+  if (!s) return nothing;
+  const bySlug = new Map(cat.titles.map(t => [t.slug, t]));
+  const mine = (it: ScheduleItem, fmt: "hardcover" | "paper") => {
+    const t = bySlug.get(it.slug);
+    if (!t || t.collection?.slug !== c.slug) return false;
+    return !(it.out || (!it.volume && !!(fmt === "hardcover" ? t.hardcover : (t.amazon || t.kindle))));
+  };
+  const weeks = s.weeks.map(w => ({ week: w.week, items: [
+    ...w.paper.filter(it => mine(it, "paper")).map(it => ({ it, fmt: "paperback" })),
+    ...w.hardcover.filter(it => mine(it, "hardcover")).map(it => ({ it, fmt: "hardcover" })),
+  ] })).filter(w => w.items.length).slice(0, RELEASE_WEEKS);
+  if (!weeks.length) return nothing;
+  return html`<section class="collection-releases" aria-labelledby="releases-head">
+    <h2 id="releases-head">Coming next</h2>
+    <ul>${weeks.map(w => html`<li><span class="rel-week">Week of ${weekName(w.week)}</span> ${
+      w.items.map(({ it, fmt }, i) => html`${i ? ", " : ""}<a href="/titles/${it.slug}/">${bySlug.get(it.slug)!.title}</a>${
+        it.volume ? `, ${it.volume}` : ""} <span class="rel-fmt">(${fmt})</span>`)}</li>`)}</ul>
+    <p class="rel-note">Every date is an estimate. <a href="/schedule/">The release schedule</a></p>
+  </section>`;
+}
+
 function collectionPage(c: Collection, cat: Catalogue, shown: number): TemplateResult {
   const order = shelfOrder({ kind: "collection", collection: c }, cat);
+  shown = drawnOf(shown, order.length);
   const placed = order.map((s, i) => ({ ...s, i })).filter(({ i }) => i < shown);
   const books = bookCount(order);
   return html`
@@ -619,6 +654,7 @@ function collectionPage(c: Collection, cat: Catalogue, shown: number): TemplateR
       <p class="collection-tagline">${c.tagline}</p>
       <p class="ornament" aria-hidden="true"><span></span></p>
       ${c.about.map(p => html`<p>${p}</p>`)}
+      ${collectionReleases(c, cat)}
     </header>
     ${collectionShelf(c, cat, placed, false)}
     ${more(shown, order)}`;
