@@ -13284,5 +13284,74 @@
       }
     ],
     "coverCredit": "Front after King David Playing the Harp with Melodia, Paris Psalter (c. 960), Bibliothèque nationale de France, MS gr. 139, fol. 1v."
+  },
+  {
+    "slug": "music-anglican-plainsong-and-hymns",
+    "title": "The Anglican Chant and Hymnal Treasury",
+    "subtitle": "Merbecke's 1550 Plainsong, Pointed Psalter, English Hymnal Classics, and a Complete Guide to Singing",
+    "author": "The Anglican Tradition",
+    "format": "Paperback",
+    "listed": "2026-12-14",
+    "cover": "music-anglican-plainsong-and-hymns",
+    "collection": {
+      "slug": "lerins-sacred-music",
+      "no": 3,
+      "part": "anglican-song"
+    },
+    "lead": [
+      "John Merbecke’s 1550 plainsong, fifty-eight four-part Anglican chants, the pointed Coverdale Psalter and core hymns of the English Church in one annotated volume with a singing primer and fifteen full-color plates."
+    ],
+    "description": [
+      "If an Anglican family, parish or choir could keep only one book of sacred music to preserve the English liturgical singing tradition and hand it down to the next generation, this volume is built to be that book. From John Merbecke's plainsong adaptation of the first English Prayer Book in 1550 through Thomas Tallis, Henry Purcell and the cathedral Psalter to the revival of Sarum plainsong and the landmark 1906 <i>English Hymnal</i>, English sacred music binds ancient plainchant, Tudor polyphony and congregational hymnody into one continuous stream.",
+      "The volume begins with a self-contained primer written so that a family, parish or choir with no formal training can learn and teach the tradition from the ground up. It explains four-line English plainsong notation, the pointing of Miles Coverdale's Psalter for speech-rhythm chanting, the structure of single and double four-part Anglican chants, and the singing of Matins, Evensong and Holy Communion. Part Two presents John Merbecke's complete <i>Booke of Common Praier Noted</i> (1550) newly engraved in crimson-stave plainsong alongside Tallis's Festal Preces and Responses, the Litany and core Tudor motets.",
+      "Part Three pairs fifty-eight newly engraved four-part Anglican chants by Tallis, Purcell, Croft, Attwood, Wesley, Goss, Turle and Stanford with the Coverdale Psalter and historic pointing from the <i>Cathedral Psalter</i> and Briggs and Frere's <i>Manual of Plainsong</i>. Part Four gathers the great hymns of the English Church from <i>The Hymnal Noted</i> (1851), <i>Hymns Ancient and Modern</i> (1889 and 1904) and <i>The English Hymnal</i> (1906) in newly engraved four-part scores and Sarum plainsong settings arranged across the Church year.",
+      "Fifteen full-color historical plates from English medieval illuminated psalters, Tudor Prayer Book woodcuts, Gothic cathedrals and Victorian stained glass accompany the music with archival captions. Explanatory historical and liturgical notes, a musical glossary and complete indices close the volume. This book is No. 3 of Lérins Sacred Music."
+    ],
+    "points": [
+      "Self-contained primer on English plainsong, pointing and Anglican chant",
+      "Merbecke's 1550 Booke of Common Praier Noted engraved in four-line chant",
+      "Fifty-eight engraved four-part Anglican chants and pointed Psalter guide",
+      "Core hymns from the 1906 English Hymnal and Hymns Ancient and Modern",
+      "Fifteen full-color English medieval psalter, cathedral and art plates",
+      "Historical and liturgical notes, musical glossary and reference indices"
+    ],
+    "contents": [
+      {
+        "part": "Part I. Introduction and Generational Primer",
+        "items": [
+          "Editors’ Introduction: From Sarum Plainsong to the English Hymnal",
+          "How to Read and Sing English Plainsong, Pointed Psalms and Four-Part Anglican Chant"
+        ]
+      },
+      {
+        "part": "Part II. The Core Sung Liturgy",
+        "items": [
+          "John Merbecke’s Booke of Common Praier Noted (1550) in Crimson-Stave Four-Line Plainsong",
+          "Thomas Tallis’s Festal Preces and Responses, the Litany and Tudor Polyphonic Classics"
+        ]
+      },
+      {
+        "part": "Part III. Anglican Chant and the Pointed Psalter",
+        "items": [
+          "Fifty-Eight Newly Engraved Four-Part Single and Double Anglican Chants",
+          "The Coverdale Psalter Pointed for Plainsong and Anglican Chant"
+        ]
+      },
+      {
+        "part": "Part IV. The Great Hymns of the English Tradition",
+        "items": [
+          "Sarum Plainsong Office Hymns from The Hymnal Noted (1851)",
+          "Core Four-Part Hymns from Hymns Ancient and Modern (1889, 1904) and The English Hymnal (1906)"
+        ]
+      },
+      {
+        "part": "Part V. Full-Color Museum Plates and Apparatus",
+        "items": [
+          "Fifteen Full-Color English Medieval Psalter, Cathedral and Stained-Glass Plates",
+          "Historical and Liturgical Notes, Musical Glossary and Reference Indices"
+        ]
+      }
+    ],
+    "coverCredit": "Front after J. M. W. Turner, South View of Salisbury Cathedral from the Cloisters (1802), Victoria and Albert Museum."
   }
 ]
