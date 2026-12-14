@@ -146,8 +146,10 @@ export interface Title {
   /** The table of contents, shown under the description: groups in the book's order, each with
    *  its part's heading where the book has one. No page numbers. */
   contents?: { part?: string; items: string[] }[];
-  /** Its place in a collection: the collection's slug, its number there, and its part. */
-  collection?: { slug: string; no: number; part: string };
+  /** Its place in a collection: the collection's slug, its number there, and its part. A book
+   *  with no number (Lérins Hidden Books' The Deuterocanonical Books, owner 2026-12-13: never
+   *  "No. 0") shows no "No." anywhere and stands first on its shelf. */
+  collection?: { slug: string; no?: number; part: string };
   /** The other parts it is also shelved in, by collection and part slug: one book, one page, one
    *  cover and one number (its own collection's), drawn in each of those parts as well as its own,
    *  never twice in one. */
