@@ -11664,29 +11664,36 @@
       "part": "deuterocanon"
     },
     "lead": [
-      "The deuterocanonical books whole, in the King James Version and in the order of 1611: Scripture to the Catholic and Orthodox Churches, read in the Church of England and set between the Testaments by Luther, at the head of Lérins Hidden Books."
+      "The complete King James Apocrypha in the order of 1611, uniting three layers of witness in one study edition, the restored 1611 translators’ apparatus and preface, a Patristic Appendix of the ancient Church, the recovered seventy verses of 2 Esdras, and modern scholarship cited by author and page, standing unnumbered at the head of Lérins Hidden Books."
     ],
     "description": [
-      "The books that the King James Bible of 1611 printed between the Old Testament and the New are given here whole, in the King James Version and in its own order: the First and Second Books of Esdras, Tobit, Judith, the rest of Esther, the Wisdom of Solomon, Ecclesiasticus or the Wisdom of Jesus the son of Sirach, Baruch with the Epistle of Jeremy, the Song of the Three Holy Children, the History of Susanna, Bel and the Dragon, the Prayer of Manasses, and the First and Second Books of the Maccabees.",
-      "Most of them are Holy Scripture to the Catholic Church and to the Orthodox Churches. The two Books of Esdras and the Prayer of Manasses are not among the Catholic deuterocanon, and the Vulgate prints them in an appendix, but the Orthodox Bibles keep 1 Esdras and the Prayer of Manasses, with 3 Maccabees and Psalm 151, and 4 Maccabees beside them, the last three printed in No. 2 of the shelf, The Book of Jubilees. The Church of England reads them “for example of life and instruction of manners”, and Luther set them between the Testaments of his Bible as good and profitable to read. Here are Tobit and the angel Raphael, Judith and Holofernes, the praise of wisdom, the proverbs of Sirach, the Maccabees’ war for the Temple and the mother with her seven sons, and the Benedicite, the song of the three young men in the furnace.",
-      "The text is the Authorized Version in the standard text of 1769, the text of the common printings, checked against the first edition of 1611, with the translators’ italics for the words they supplied.",
+      "The fourteen books that the King James Bible of 1611 printed between the Old Testament and the New are given here whole, in the Authorized Version and in its historic 1611 order, the First and Second Books of Esdras, Tobit, Judith, the Rest of Esther, the Wisdom of Solomon, Ecclesiasticus or the Wisdom of Jesus the Son of Sirach, Baruch with the Epistle of Jeremy, the Song of the Three Holy Children, the History of Susanna, Bel and the Dragon, the Prayer of Manasses, and the First and Second Books of the Maccabees. Most of them are Holy Scripture to the Catholic Church and to the Orthodox Churches, with 1 Esdras and the Prayer of Manasses kept in Orthodox Bibles and 2 Esdras and the Prayer of Manasses printed in the appendix of the Clementine Vulgate. The Church of England reads them “for example of life and instruction of manners” under Article VI, Martin Luther set them between the Testaments as good and profitable to read, and the Westminster Confession set them apart from the canon. The wider Eastern biblical writings beyond the King James Apocrypha, 3 and 4 Maccabees, Psalm 151, 2 Baruch and the Syriac psalms, stand in No. 2 of the shelf, The Book of Jubilees.",
+      "Built on three complementary layers of witness, the edition opens with the work of the 1611 translators. The complete standard 1769 King James text preserves the translators’ italics and brackets while restoring the original 1611 chapter summaries, all 295 original translators’ marginal notes (alternative readings and Greek and Latin renderings, clearly set apart from the editors’ notes), the Epistle Dedicatory to King James, The Translators to the Reader in full, and the fifteen historical rules of translation, alongside a historical account of the Second Cambridge Company and Samuel Ward’s surviving notebook (MS Ward B, covering 1 Esdras, Wisdom 3-4 and Judith 2:26). A clearly marked textual supplement adds the recovered seventy verses of the Second Book of Esdras (7:36-105) in the 1895 Revised Version, with a verse-numbering guide.",
+      "The second layer gathers the witness of the early Church. Per-book patristic testimony is joined by a dedicated appendix, The Testimony of the Ancient Church, presenting primary texts in their own words, St. Jerome’s prefaces, St. Augustine’s canonical discussions, the correspondence of Origen and Julius Africanus on Susanna, Hippolytus, St. Cyprian, St. Athanasius’s Festal Letter XXXIX, St. Cyril of Jerusalem, Rufinus, the Apostolic Constitutions, the Councils of Hippo and Carthage, St. Gregory Nazianzen, St. Ambrose and St. John Chrysostom. Genuine ancient disagreements over the extent of the Old Testament canon stand side by side on their own terms.",
+      "The third layer brings modern scholarship and compact historical reference tools to bear on every book. The introductions and provenance-labeled annotations draw upon and cite by author and page the published work of Bruce M. Metzger and Stephen De Young on the Apocrypha and the historic canons, N. T. Wright, Richard Bauckham, Scott W. Hahn and Jean Daniélou on Second Temple Judaism, covenant, resurrection and early Christian reception, and John J. Collins, James C. VanderKam, James L. Kugel, Loren T. Stuckenbruck, George W. E. Nickelsburg and James H. Charlesworth on textual history, the Dead Sea Scrolls and early Jewish interpretation. Comparative canonical tables, an Esdras and Septuagint concordance, chronology, a Hasmonean genealogy, maps, and indices of New Testament parallels and patristic citations complete the volume.",
       "This book has no number. It stands at the head of Lérins Hidden Books, in a part of its own, The Deuterocanonical Books."
     ],
     "points": [
-      "A new introduction to each book and to its place in the Bibles of the Church",
-      "Notes on names, places and the older English of the King James Version",
-      "Notes on where the New Testament and the Fathers echo these books",
-      "Notes drawing on modern scholarship, cited by name and page",
-      "A list of works cited, a glossary and an index"
+      "New introductions to all fourteen books and their place across Church Bibles",
+      "An account of the 1611 translators, their rules and Samuel Ward’s draft",
+      "A Patristic Appendix gathering St. Jerome, St. Augustine and early Fathers",
+      "Notes on the older English, textual history, the New Testament and Fathers",
+      "Modern scholarship cited by author and page across all fourteen books",
+      "Canonical tables, maps, chronology, works cited, a glossary and indices"
     ],
     "contents": [
       {
+        "part": "Front matter and 1611 preliminaries",
         "items": [
-          "Introduction",
-          "A Note on the Text"
+          "General Introduction",
+          "A Note on the Text and the Restored 1611 Apparatus",
+          "Canonical Tables, Concordance, Chronology, Hasmonean Genealogy and Maps",
+          "The Epistle Dedicatory to King James (1611)",
+          "The Translators to the Reader (1611)"
         ]
       },
       {
+        "part": "The Apocrypha of the King James Bible",
         "items": [
           "The First Book of Esdras",
           "The Second Book of Esdras",
@@ -11705,10 +11712,51 @@
         ]
       },
       {
+        "part": "Supplements and appendices",
+        "items": [
+          "The Missing Fragment of the Second Book of Esdras (7:36-105, 1895 Revised Version)",
+          "The Historical Rules Observed in the Translation of 1611",
+          "The Testimony of the Ancient Church (Patristic Appendix)"
+        ]
+      },
+      {
+        "part": "Reference material",
         "items": [
           "Works Cited",
           "Glossary",
-          "Index"
+          "Index of New Testament Quotations, Parallels and Allusions",
+          "Index of Patristic Citations",
+          "General Index"
+        ]
+      }
+    ],
+    "authorities": [
+      {
+        "field": "Apocrypha and biblical canon",
+        "scholars": [
+          "Bruce M. Metzger",
+          "Stephen De Young",
+          "John J. Collins"
+        ]
+      },
+      {
+        "field": "Second Temple Judaism and New Testament context",
+        "scholars": [
+          "N. T. Wright",
+          "Richard Bauckham",
+          "Scott W. Hahn",
+          "Jean Daniélou"
+        ]
+      },
+      {
+        "field": "Textual history, Dead Sea Scrolls and early interpretation",
+        "scholars": [
+          "James C. VanderKam",
+          "James L. Kugel",
+          "Loren T. Stuckenbruck",
+          "George W. E. Nickelsburg",
+          "James H. Charlesworth",
+          "R. H. Charles"
         ]
       }
     ]
@@ -11734,28 +11782,33 @@
       "note": "The Books of Enoch (1, 2 & 3 Enoch, with Blake’s Drawings)"
     },
     "lead": [
-      "The three books under the name of Enoch, the seventh from Adam, printed whole: 1 Enoch, quoted in the Epistle of Jude and Scripture in the Ethiopian and Eritrean Orthodox Churches, the Slavonic 2 Enoch and the Hebrew 3 Enoch, the first of four volumes of the Old Testament Pseudepigrapha."
+      "The three books under the name of Enoch, the seventh from Adam, in their historic English translations, with William Blake’s drawings, new introductions, the testimony of the ancient Church, and annotations drawing on the Dead Sea Scrolls and modern scholarship."
     ],
     "description": [
-      "Enoch, the seventh from Adam, walked with God, and God took him (Genesis 5). Three books bear his name. The first, kept whole only in the Ge’ez of the Ethiopian Church and found in Aramaic among the Dead Sea Scrolls, tells of the Watchers who came down to the daughters of men, Enoch’s journeys through the earth and the heavens, and the judgment to come. The Epistle of Jude quotes it. The second, kept in Old Church Slavonic, takes Enoch through the heavens and sends him back to teach his sons. The third, a Hebrew book of the Jewish mystics, tells how Enoch became the angel Metatron.",
-      "The three are printed whole: 1 Enoch in R. H. Charles’s translation of 1912, 2 Enoch in W. R. Morfill’s of 1896, edited by Charles, and 3 Enoch in Hugo Odeberg’s of 1928. William Blake’s drawings for the Book of Enoch stand beside the passages they show.",
+      "Enoch, the seventh from Adam, walked with God, and God took him (Genesis 5). Around that brief notice grew three distinct books preserved across different centuries, languages and traditions. The first, kept whole in Ge’ez by the Ethiopian and Eritrean Orthodox Churches and attested in Aramaic among the Dead Sea Scrolls, tells of the Watchers who came down to the daughters of men, the giants who filled the earth with violence, Enoch’s journeys through the heavens, the Son of Man and the judgment to come. The second, preserved in Old Church Slavonic, takes Enoch through the heavens, recounts the mysteries of creation and sends him back to instruct his sons. The third belongs to the Hebrew literature of the Jewish mystics, where Enoch is identified with Metatron, the exalted angel of the divine presence.",
+      "The three are printed in their historic English translations, distinguished from one another as separate compositions: 1 Enoch whole (chapters I–CVIII) in R. H. Charles’s translation of 1912, 2 Enoch in W. R. Morfill’s translation of 1896 edited by Charles (the longer recension, chapters I–LXVIII, with the 357 textual notes giving the shorter recension’s variant readings kept beside it), and 3 Enoch whole (chapters I–XLVIII and Odeberg’s additions) in Hugo Odeberg’s translation of 1928. Because these editions predate the Qumran discoveries, the editors’ notes show where the Aramaic fragments of 1 Enoch and the Book of Giants confirm, illuminate or question the older translation, while keeping the historical text intact.",
+      "Few writings outside most Christian canons stand closer to the world of the New Testament. The Epistle of Jude quotes the prophecy of 1 Enoch, and ancient Christians judged the work differently: Tertullian defended its authority, while St. Augustine acknowledged Jude’s quotation yet declined to receive the surviving apocryphal books into the canon. In the Ethiopian and Eritrean Orthodox Tewahedo Churches, 1 Enoch remains Holy Scripture. The introductions and notes set these traditions side by side on their own terms.",
+      "The editors’ annotations draw upon and cite by author and page the published work of George W. E. Nickelsburg, James C. VanderKam, Loren T. Stuckenbruck and Matthew Black on 1 Enoch, the Watchers and the Dead Sea Scrolls, Andrei A. Orlov and Gershom Scholem on 2 Enoch, 3 Enoch and Jewish mysticism, Richard Bauckham and N. T. Wright on Jude and the Jewish world of the New Testament, and Stephen De Young on the reception of extra-biblical literature in historic Christianity. Where scholars differ on date, text or interpretation, their differences stand side by side. William Blake’s drawings for the Book of Enoch, made in the closing years of his life, accompany the passages that inspired them.",
       "This book is No. 1 of Lérins Hidden Books, Volume 1 of its part The Old Testament Pseudepigrapha."
     ],
     "points": [
-      "A new introduction to the three books of Enoch, their texts and readers",
-      "Notes on where the Dead Sea Scrolls confirm or correct the old translation",
-      "Notes on Enoch in Jude, the rest of the New Testament and the Fathers",
-      "Notes drawing on modern scholarship, cited by name and page",
-      "A list of works cited, a glossary of angels, places and names, and an index"
+      "New introductions to the three books of Enoch, their texts and history",
+      "Notes on the Aramaic Dead Sea Scrolls fragments beside Charles's Ethiopic",
+      "Notes on Enoch in Jude, the New Testament and the Fathers of the Church",
+      "Modern scholarship cited by author and page across all three works",
+      "William Blake's drawings for the Book of Enoch beside the passages shown",
+      "Works cited, a glossary of angels, places and names, and an index"
     ],
     "contents": [
       {
+        "part": "Front matter",
         "items": [
           "Introduction",
           "A Note on the Texts"
         ]
       },
       {
+        "part": "The Books of Enoch",
         "items": [
           "1 Enoch, or the Ethiopic Book of Enoch (R. H. Charles, 1912)",
           "2 Enoch, or the Slavonic Book of the Secrets of Enoch (W. R. Morfill and R. H. Charles, 1896)",
@@ -11763,10 +11816,48 @@
         ]
       },
       {
+        "part": "Reference material",
         "items": [
           "Works Cited",
           "Glossary",
           "Index"
+        ]
+      }
+    ],
+    "authorities": [
+      {
+        "field": "1 Enoch, the Watchers and the Dead Sea Scrolls",
+        "scholars": [
+          "George W. E. Nickelsburg",
+          "James C. VanderKam",
+          "Loren T. Stuckenbruck",
+          "Matthew Black",
+          "R. H. Charles"
+        ]
+      },
+      {
+        "field": "2 Enoch, 3 Enoch and Jewish mysticism",
+        "scholars": [
+          "Andrei A. Orlov",
+          "Gabriele Boccaccini",
+          "Gershom Scholem"
+        ]
+      },
+      {
+        "field": "Second Temple Judaism and the New Testament",
+        "scholars": [
+          "Richard Bauckham",
+          "N. T. Wright",
+          "James H. Charlesworth",
+          "John J. Collins",
+          "James L. Kugel"
+        ]
+      },
+      {
+        "field": "Christian and Ethiopian reception",
+        "scholars": [
+          "Stephen De Young",
+          "David Allan Hubbard"
         ]
       }
     ]
@@ -11792,44 +11883,96 @@
       "note": "The Book of Jubilees & the Wider Canons"
     },
     "lead": [
-      "The Book of Jubilees, Scripture in the Ethiopian and Eritrean Orthodox Churches, with 2 Baruch, 3 and 4 Maccabees, Psalm 151 and the Syriac psalms, books the Orthodox and Syriac Bibles kept, and the Damascus Document, the second of four volumes of the Old Testament Pseudepigrapha."
+      "The Book of Jubilees, Scripture in the Ethiopian and Eritrean Orthodox Churches, gathered with the ancient writings preserved in the wider Bibles of the Christian East and the Damascus Document, in their historic English translations, with new introductions, a Patristic Appendix, and annotations drawing on the Dead Sea Scrolls and modern scholarship."
     ],
     "description": [
-      "The Book of Jubilees retells Genesis and the opening of Exodus as the angel of the presence revealed them to Moses on Sinai, the years counted in jubilees of forty-nine. It stands in the Bible of the Ethiopian and Eritrean Orthodox Churches, and Hebrew copies were found among the Dead Sea Scrolls.",
-      "This volume gathers it with books that other ancient Bibles kept: 2 Baruch, an apocalypse set at the fall of Jerusalem and copied whole in a great Syriac Bible of the sixth or seventh century, 3 Maccabees, in the Bible of the Orthodox Churches, 4 Maccabees, printed in an appendix to the Greek Bible, Psalm 151, set after the Psalter in the Septuagint and in the Bibles of the Orthodox, Armenian, Coptic and Ethiopian Churches, and the five psalms of a Syriac manuscript, which begin with another form of it. Last comes the Damascus Document, the rule of a Jewish sect, found in the Cairo Genizah and again among the Scrolls, which names the Book of Jubilees.",
-      "The texts are printed whole in the translations of R. H. Charles, C. W. Emmet, R. B. Townshend, Sir Lancelot Brenton and William Wright, from editions of 1844 to 1917, with Charles’s own notes to Jubilees.",
+      "The Book of Jubilees retells Genesis and the opening of Exodus as the angel of the presence revealed them to Moses on Sinai, reckoning sacred history in jubilees of forty-nine years. Known in antiquity as the Little Genesis, it relates the creation, Adam and Eve, the generations before the Flood, Abraham and the covenant, the lives of the patriarchs, the Sabbath, the appointed festivals and the ordering of sacred time. Preserved whole in Ge’ez, it remains Holy Scripture in the Ethiopian and Eritrean Orthodox Tewahedo Churches, and Hebrew copies discovered among the Dead Sea Scrolls confirmed its antiquity and supplied new evidence for its study.",
+      "This volume gathers Jubilees with six ancient Jewish writings preserved in the wider Bibles and manuscript traditions of the Christian East and among the Dead Sea Scrolls. 2 Baruch, set amid the fall of Jerusalem, reflects on divine judgment, the suffering of the righteous, resurrection and the age to come, and survives whole in the sixth- or seventh-century Syriac Codex Ambrosianus, with its closing Epistle of Baruch carried in many Syriac biblical manuscripts. 3 Maccabees recounts the deliverance of the Jews of Egypt from persecution and stands in the Greek Orthodox and Armenian Bibles (and in the Russian Synodal Bible marked non-canonical). 4 Maccabees examines godly reason and the fidelity of the Maccabean martyrs and is printed in an appendix to the Greek Bible. Psalm 151 follows the Psalter in the Septuagint and in the Bibles of the Orthodox, Armenian, Coptic and Ethiopian Churches, set beside five additional Syriac psalms preserved in manuscripts including the Book of Discipline of the tenth-century East Syriac bishop Elijah of al-Anbar. Last comes the Damascus Document, the covenant rule of an ancient Jewish community first found in two medieval Cairo Genizah copies and later attested among the Dead Sea Scrolls, which names the Book of Jubilees.",
+      "All seven works are printed whole in their historic English translations from editions of 1844 to 1917. Jubilees appears in R. H. Charles’s translation of 1902 as reissued in 1917 with G. H. Box’s historical footnotes kept beside the editors’ notes. 2 Baruch and the Cairo Genizah texts of the Damascus Document appear in Charles’s translations, 3 Maccabees in C. W. Emmet’s, 4 Maccabees in R. B. Townshend’s, Greek Psalm 151 in Sir Lancelot C. L. Brenton’s, and the five Syriac psalms in William Wright’s translation of 1887 with his original introductory remarks. Because these editions predate the Qumran discoveries, the editors’ notes distinguish the older translations from the later Hebrew evidence of Jubilees, the Great Psalms Scroll (which preserves Hebrew counterparts behind Greek Psalm 151 and Syriac Psalms 154 and 155) and the Qumran fragments of the Damascus Document, without overwriting the historic texts.",
+      "Ancient Christians knew and used several of these writings while distinguishing historical use and manuscript preservation from canonical authority. St. Jerome consulted the Little Genesis in his Letter 78 to Fabiola, St. Epiphanius of Salamis drew upon it in the Panarion, and Didymus of Alexandria cited its traditions on Cain and Abel. St. Irenaeus preserved traditions of Papias parallel to the visions of 2 Baruch. Eusebius and St. Jerome knew 4 Maccabees under the title On the Supremacy of Reason, while Origen, St. Ambrose, St. Gregory Nazianzen and St. John Chrysostom drew upon the Maccabean martyrs in their writings and preaching. Primary witnesses from the Fathers, the ancient canons and Eastern Christian transmission are gathered in the appendix, The Testimony of the Ancient Church. Readers seeking the wider Old Testament books of the King James Apocrypha will find them in The Deuterocanonical Books, at the head of Lérins Hidden Books.",
+      "The editors’ introductions and notes draw upon and cite by author and page the published work of James C. VanderKam, James L. Kugel and Loren T. Stuckenbruck on Jubilees, its manuscripts, sacred calendars and interpretation of Genesis and Exodus, John J. Collins and James H. Charlesworth on Jewish apocalyptic literature and the Dead Sea Scrolls, N. T. Wright, Richard Bauckham and Scott W. Hahn on covenant, resurrection and the Jewish world of the New Testament, and Bruce M. Metzger, Stephen De Young and David Allan Hubbard on the wider biblical canons and Eastern Christian reception. Where scholars differ on date, text or interpretation, their differences stand side by side.",
       "This book is No. 2 of Lérins Hidden Books, Volume 2 of its part The Old Testament Pseudepigrapha."
     ],
     "points": [
-      "A new introduction to the books, their texts and the Bibles that kept them",
-      "Notes on where the Dead Sea Scrolls confirm or correct the translations",
-      "Notes on the Genesis and Exodus they retell, the calendar and the covenant",
-      "Notes drawing on modern scholarship, cited by name and page",
+      "New introductions to all seven works, their texts and biblical traditions",
+      "Notes on the Dead Sea Scrolls witnesses to Jubilees, Psalms and Damascus",
+      "Notes on Genesis and Exodus, the sacred calendar, covenant and the Law",
+      "A Patristic Appendix on the Fathers and the traditions of the Christian East",
+      "Modern scholarship cited by author and page across all seven works",
       "A list of works cited, a glossary and an index"
     ],
     "contents": [
       {
+        "part": "Front matter",
         "items": [
           "Introduction",
           "A Note on the Texts"
         ]
       },
       {
+        "part": "Jubilees and the Wider Biblical Traditions",
         "items": [
           "The Book of Jubilees, or the Little Genesis (R. H. Charles, 1902)",
           "2 Baruch, or the Syriac Apocalypse of Baruch, with the Epistle of Baruch (R. H. Charles, 1896)",
           "3 Maccabees (C. W. Emmet, 1913)",
           "4 Maccabees (R. B. Townshend, 1913)",
           "Psalm 151, from the Septuagint (Sir Lancelot C. L. Brenton, 1844)",
-          "Five Psalms of David (the Syriac Psalms 151-155) (William Wright, 1887)",
-          "The Damascus Document (Fragments of a Zadokite Work) (R. H. Charles, 1913)"
+          "Five Psalms of David, the Syriac Psalms 151-155 (William Wright, 1887)"
         ]
       },
       {
+        "part": "The Literature of the Covenant",
+        "items": [
+          "The Damascus Document, or Fragments of a Zadokite Work (R. H. Charles, 1913)"
+        ]
+      },
+      {
+        "part": "Appendix",
+        "items": [
+          "The Testimony of the Ancient Church: The Reception of Jubilees and the Wider Biblical Traditions in the Fathers and Eastern Christianity"
+        ]
+      },
+      {
+        "part": "Reference material",
         "items": [
           "Works Cited",
           "Glossary",
           "Index"
+        ]
+      }
+    ],
+    "authorities": [
+      {
+        "field": "Jubilees, Qumran and biblical interpretation",
+        "scholars": [
+          "James C. VanderKam",
+          "James L. Kugel",
+          "Loren T. Stuckenbruck",
+          "George W. E. Nickelsburg"
+        ]
+      },
+      {
+        "field": "Apocalypticism, the Dead Sea Scrolls and Pseudepigrapha",
+        "scholars": [
+          "John J. Collins",
+          "James H. Charlesworth",
+          "R. H. Charles"
+        ]
+      },
+      {
+        "field": "Covenant, resurrection and the New Testament world",
+        "scholars": [
+          "N. T. Wright",
+          "Richard Bauckham",
+          "Scott W. Hahn"
+        ]
+      },
+      {
+        "field": "Wider biblical canons and Eastern Christian reception",
+        "scholars": [
+          "Bruce M. Metzger",
+          "Stephen De Young",
+          "David Allan Hubbard"
         ]
       }
     ]
@@ -11855,36 +11998,47 @@
       "note": "The Testaments of the Twelve Patriarchs & Psalms of Solomon"
     },
     "lead": [
-      "The last words of the twelve sons of Jacob, with the Testaments of Abraham, Isaac, Jacob, Job, Moses and Solomon, the Apocalypse of Abraham, 3 Baruch, the Story of Ahikar and the Psalms of Solomon, the third of four volumes of the Old Testament Pseudepigrapha."
+      "The farewell words of the twelve sons of Jacob, gathered with the Testaments of Abraham, Isaac, Jacob, Job, Moses and Solomon, the Apocalypse of Abraham, 3 Baruch, the Story of Ahikar and the Psalms of Solomon, in their historic English translations, with The Lost Assumption of Moses supplement, a Patristic Appendix, and annotations drawing on modern scholarship."
     ],
     "description": [
-      "Before he died Jacob blessed his twelve sons (Genesis 49). The Testaments of the Twelve Patriarchs give each son last words of his own: Reuben on lust, Simeon on envy, Joseph on chastity and brotherly love, each telling his life and warning his children, and Levi and Judah foretelling the priest and the king to come.",
-      "This volume gathers them with the other farewells of the fathers of Israel: the Testament of Abraham, in which the archangel Michael comes for Abraham and is refused, the Coptic Testaments of Isaac and Jacob, the Testament of Job, the Assumption of Moses, whose lost ending Origen named as the source of Jude 9, and the Testament of Solomon, a book of magic in which Solomon binds the demons with a ring to build the Temple. Then come the Apocalypse of Abraham, kept only in Slavonic, 3 Baruch, a journey through the heavens, the Story of Ahikar, the wise counsellor of the Assyrian kings, and the Psalms of Solomon.",
-      "The texts are printed whole, in the translations of R. H. Charles, G. H. Box, Kaufmann Kohler, F. C. Conybeare and others, from editions of 1891 to 1927.",
+      "Before he died Jacob blessed his twelve sons (Genesis 49). The Testaments of the Twelve Patriarchs give each son last words of his own, Reuben on lust, Simeon on envy, Joseph on chastity and brotherly love, each telling his life and warning his children, while Levi and Judah foretell the priest and the king to come. Around that farewell tradition this volume gathers the other ancient testaments of the fathers of Israel, the Testament of Abraham in both its longer and shorter Greek versions, the Coptic Testaments of Isaac and Jacob, the Testament of Job, the Assumption of Moses, and the Testament of Solomon, in which Solomon binds the demons with a ring to build the Temple. With them stand the Apocalypse of Abraham, preserved in Old Church Slavonic, 3 Baruch, a journey through the heavens, the Story of Ahikar, the wise counsellor named in the Book of Tobit, and the Psalms of Solomon, whose closing hymns look for a righteous Davidic Messiah.",
+      "All ten works are printed whole in their historic English translations from editions of 1891 to 1927, by R. H. Charles, G. H. Box, S. Gaselee, Kaufmann Kohler, F. C. Conybeare, J. I. Landsman, H. Maldwyn Hughes, J. Rendel Harris, Agnes Smith Lewis, H. E. Ryle and M. R. James. The editors’ introductions and notes distinguish the older translators’ conclusions from modern research on the provenance, dating and transmission of these writings, including the ongoing scholarly debate over how ancient Jewish traditions and later Christian composition or editing stand together in the surviving texts.",
+      "Because the surviving Latin text of the Assumption of Moses lacks the dispute between Michael the archangel and the devil over the body of Moses known to the Epistle of Jude, this edition adds a separate textual supplement, The Lost Assumption of Moses, gathering the fragments and testimonies preserved by Clement of Alexandria, Origen, Didymus the Blind, Gelasius of Cyzicus and other ancient Christian writers, alongside the scholarly disagreement over whether the surviving Testament and the lost Assumption were originally one work or two.",
+      "The traditions gathered here were known, discussed and copied across the ancient and medieval Christian world. Origen discusses the Testaments of the Twelve Patriarchs in his Homilies on Joshua, St. Jerome refers to an apocryphal book of the patriarchs, and the thirteenth-century chronicler Matthew Paris records how Robert Grosseteste, Bishop of Lincoln, translated the Testaments from Greek into Latin. Clement of Alexandria knew the ancient wisdom attributed to Ahikar, the Testaments of Abraham, Isaac and Jacob were preserved in the Christian traditions of Egypt around the commemoration of 28 Mesore, the Gelasian Decree listed the Testament of Job, the fourth-century pilgrim Egeria recorded the Good Friday display of the ring believed to have belonged to Solomon in Jerusalem, and the Psalms of Solomon appear in the fifth-century table of contents of Codex Alexandrinus. Primary witnesses from the Fathers, ancient biblical manuscripts and Eastern Christian transmission are gathered in the appendix, The Testimony of the Ancient Church, noting plainly wherever an ancient identification remains uncertain.",
+      "The editors’ introductions and notes draw upon and cite by author and page the published work of Richard Bauckham and James H. Charlesworth on the provenance, genre and reception of the Old Testament Pseudepigrapha, N. T. Wright and Scott W. Hahn on covenant, Israel’s restoration and the Davidic Messiah of the Psalms of Solomon, Andrei A. Orlov and Gershom Scholem on the Apocalypse of Abraham, 3 Baruch and Slavonic transmission, James L. Kugel, James C. VanderKam and George W. E. Nickelsburg on the patriarchal traditions and the Aramaic Levi fragments from Qumran, and Jean Daniélou and Stephen De Young on early Jewish-Christian theology and reception. Where scholars differ on date, provenance or interpretation, their differences stand side by side.",
       "This book is No. 3 of Lérins Hidden Books, Volume 3 of its part The Old Testament Pseudepigrapha."
     ],
     "points": [
-      "A new introduction to the testaments of the fathers and the books beside them",
-      "Notes on the Scripture, the angels and the legends behind each book",
-      "Notes on how each book was written, copied and added to",
-      "Notes drawing on modern scholarship, cited by name and page",
+      "New introductions to all ten works, their texts and Christian reception",
+      "The Lost Assumption of Moses, gathering the patristic fragments behind Jude 9",
+      "A Patristic Appendix on the Fathers, Coptic and Eastern Christian witnesses",
+      "Notes on Jewish origins, Christian transmission, angels and messianic hope",
+      "Modern scholarship cited by author and page across all ten works",
       "A list of works cited, a glossary and an index"
     ],
     "contents": [
       {
+        "part": "Front matter",
         "items": [
           "Introduction",
           "A Note on the Texts"
         ]
       },
       {
+        "part": "The Testaments of the Patriarchs",
         "items": [
           "The Testaments of the Twelve Patriarchs (R. H. Charles, 1908)",
           "The Testament of Abraham, in Its Longer and Shorter Versions (G. H. Box, 1927)",
           "The Testaments of Isaac and Jacob (S. Gaselee, 1927)",
           "The Testament of Job (Kaufmann Kohler, 1897)",
           "The Assumption of Moses (the Testament of Moses) (R. H. Charles, 1897)",
-          "The Testament of Solomon (F. C. Conybeare, 1898)",
+          "The Lost Assumption of Moses (Fragments and Testimonies Preserved by the Fathers)",
+          "The Testament of Solomon (F. C. Conybeare, 1898)"
+        ]
+      },
+      {
+        "part": "Apocalypses, Wisdom and Psalms",
+        "items": [
           "The Apocalypse of Abraham (G. H. Box and J. I. Landsman, 1918)",
           "3 Baruch, or the Greek Apocalypse of Baruch (H. Maldwyn Hughes, 1913)",
           "The Story of Ahikar (F. C. Conybeare, J. Rendel Harris and Agnes Smith Lewis, 1913)",
@@ -11892,10 +12046,51 @@
         ]
       },
       {
+        "part": "Appendix",
+        "items": [
+          "The Testimony of the Ancient Church: The Patriarchal Traditions in the Fathers and the Literature of Eastern Christianity"
+        ]
+      },
+      {
+        "part": "Reference material",
         "items": [
           "Works Cited",
           "Glossary",
           "Index"
+        ]
+      }
+    ],
+    "authorities": [
+      {
+        "field": "Provenance, genre and Old Testament Pseudepigrapha",
+        "scholars": [
+          "Richard Bauckham",
+          "James H. Charlesworth",
+          "R. H. Charles"
+        ]
+      },
+      {
+        "field": "Patriarchal traditions and Qumran parallels",
+        "scholars": [
+          "James L. Kugel",
+          "James C. VanderKam",
+          "George W. E. Nickelsburg"
+        ]
+      },
+      {
+        "field": "Messianism, covenant and early Christian reception",
+        "scholars": [
+          "N. T. Wright",
+          "Scott W. Hahn",
+          "Jean Daniélou",
+          "Stephen De Young"
+        ]
+      },
+      {
+        "field": "Slavonic apocalypses and mystical traditions",
+        "scholars": [
+          "Andrei A. Orlov",
+          "Gershom Scholem"
         ]
       }
     ]
