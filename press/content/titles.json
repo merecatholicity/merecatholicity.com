@@ -12462,23 +12462,31 @@
       "note": "The Apocryphal Apocalypses & Odes of Solomon"
     },
     "lead": [
-      "The apocalypses, acts, letters and hymns outside the New Testament, among them the Apocalypses of Peter and Paul, the Ascension of Isaiah, the later acts of Philip, Barnabas, Matthew and Bartholomew, the Epistle of the Apostles, Laodiceans, the letters of Paul and Seneca, and the Odes of Solomon, in the translations of M. R. James, R. H. Charles, Alexander Walker and J. Rendel Harris."
+      "The apocalypses, later acts, letters and hymns outside the New Testament, among them the Apocalypses of Peter and Paul, the Ascension of Isaiah, the later acts of the apostles, the Epistle of the Apostles, Laodiceans, Paul and Seneca, and the Odes of Solomon, with the Muratorian Fragment, the testimony of the Fathers and modern scholarship, closing the New Testament Apocrypha."
     ],
     "description": [
-      "In the second century a book under Peter’s name showed the punishments of hell. The Muratorian Fragment, an early list of the New Testament books, names it beside the Revelation of John, adding that some would not have it read in church, and Clement of Alexandria quoted it as Scripture. Here it stands with the other apocalypses outside the New Testament: the Vision of Paul, which Augustine called full of fables, the Apocalypses of Thomas, John, the Virgin, Esdras and Sedrach, the Narrative of Zosimus, and the Ascension of Isaiah, which tells of the prophet sawn asunder.",
-      "After them come the later acts of the apostles, Peter and Paul at Rome, Philip, Barnabas, Andrew among the man-eaters, the martyrdoms of Matthew and Bartholomew, then the Epistle of the Apostles, Laodiceans, the letters of Paul and Seneca, the Letter of Lentulus, and the Odes of Solomon, early Christian hymns found again in 1909.",
-      "Each work is printed whole, in the translations of M. R. James, R. H. Charles, J. Rendel Harris, Alexander Walker, Andrew Rutherfurd and W. A. Craigie, from editions of 1870 to 1924.",
+      "In the second century a book under Peter’s name showed the judgments of the world to come. The Muratorian Fragment, an ancient list of the New Testament books, names it beside the Revelation of John, adding that some would not have it read in church. St. Clement of Alexandria quoted it, and Sozomen records that it was still read in certain churches of Palestine centuries later.",
+      "Here it stands with the other apocalypses outside the New Testament, among them the Vision of Paul, which St. Augustine rejected, the Apocalypses of Thomas, John, the Virgin, Esdras and Sedrach, the Narrative of Zosimus, and the Ascension of Isaiah, which tells of the prophet sawn asunder and his vision of the seven heavens.",
+      "After them come the later acts of the apostles, Peter and Paul at Rome, Philip, Barnabas, Andrew among the man-eaters, and the martyrdoms of Matthew and Bartholomew. Then follow the Epistle of the Apostles, Laodiceans, the letters of Paul and Seneca, the Letter of Lentulus, and the Odes of Solomon, early religious hymns whose Syriac text was rediscovered in 1909.",
+      "The testimony of the ancient Church is given in the words of its own writers in a dedicated sixth part. Alongside the complete surviving Muratorian Fragment, Origen discusses the martyrdom of Isaiah, Macarius Magnes answers objections drawn from the Apocalypse of Peter, St. Jerome records the circulation of the letters of Paul and Seneca, and Lactantius quotes the nineteenth Ode of Solomon in his account of the Virgin Birth. With them stand Sozomen, St. Augustine, St. Clement of Alexandria, Eusebius, the Council of Ephesus and the Gelasian Decree.",
+      "Each work is printed whole as far as it survives, in the historic translations of M. R. James, R. H. Charles, J. Rendel Harris, Alexander Walker, Andrew Rutherfurd and W. A. Craigie, from editions of 1870 to 1924.",
+      "The introduction and annotations draw upon modern scholarship cited by author and page, including Richard Bauckham on the Apocalypse of Peter, the Ascension of Isaiah and tours of hell, James H. Charlesworth on the Odes of Solomon and Papyrus Bodmer XI, John J. Collins and R. H. Charles on apocalyptic eschatology, Bruce M. Metzger on canon formation and apocryphal letters, Hans-Josef Klauck on the later acts, Jean Daniélou and Andrei A. Orlov on early Christian cosmology, Sebastian Brock on comparative Syriac hymnography, N. T. Wright on bodily resurrection, Loren T. Stuckenbruck on angelic veneration, and Stephen De Young on ecclesiastical reception. Where ancient witnesses or modern scholars differ, those differences are stated plainly.",
       "This book is No. 7 of Lérins Hidden Books, Volume 3 of its part The New Testament Apocrypha."
     ],
     "points": [
-      "A new introduction on the apocalypses, the later acts, the letters and the Odes",
-      "A headnote to each work, and notes on persons, places, words and Scripture",
-      "Notes on heaven, judgment and the resurrection in these books and the Fathers",
-      "Notes drawing on modern scholarship, cited by name and page",
-      "A list of works cited, a glossary and an index"
+      "A new introduction on these writings and their ancient reception",
+      "The complete surviving Muratorian Fragment on the New Testament canon",
+      "The testimony of Clement of Alexandria, Origen, Sozomen, Augustine and Jerome",
+      "Macarius Magnes answering ancient objections on the Apocalypse of Peter",
+      "Ancient witnesses on Isaiah’s martyrdom and the traditions of the apostles",
+      "Lactantius’s testimony to Ode 19 of Solomon and ancient canon lists",
+      "A headnote to each work, with notes on persons, places, words and Scripture",
+      "Notes on heaven, judgment, paradise and the resurrection",
+      "Modern scholarship cited by author and page, works cited, glossary and index"
     ],
     "contents": [
       {
+        "part": "Front matter",
         "items": [
           "Introduction",
           "A Note on the Texts"
@@ -12531,10 +12539,55 @@
         ]
       },
       {
+        "part": "Part VI. The Testimony of the Ancient Church",
+        "items": [
+          "I. The Reception of the Apocalypses (The Muratorian Fragment, Clement of Alexandria, Methodius, Eusebius, Sozomen and Augustine)",
+          "II. The Apocalypse of Peter and Its Critics (Macarius Magnes, Apocriticus IV.6-7 and IV.16)",
+          "III. The Martyrdom of Isaiah (Justin Martyr, Tertullian, Origen, Lactantius, Augustine and Jerome)",
+          "IV. The Traditions of the Apostles (Clement of Rome, Dionysius of Corinth, Polycrates, Papias, Eusebius, Clement of Alexandria, Jerome and Council of Ephesus Canon 8)",
+          "V. The Letters under the Apostles’ Names (Jerome, Augustine, Chrysostom and Theodoret)",
+          "VI. The Odes of Solomon (Lactantius, Ancient Catalogues and Separately Labeled Reception in the Pistis Sophia)",
+          "VII. The Reception and Rejection of Apocryphal Books (The Gelasian Decree)"
+        ]
+      },
+      {
+        "part": "Reference material",
         "items": [
           "Works Cited",
           "Glossary",
           "Index"
+        ]
+      }
+    ],
+    "authorities": [
+      {
+        "field": "Apocalypses, Eschatology and Heavenly Ascent",
+        "scholars": [
+          "Richard Bauckham",
+          "John J. Collins",
+          "R. H. Charles",
+          "N. T. Wright",
+          "Andrei A. Orlov",
+          "Loren T. Stuckenbruck",
+          "George W. E. Nickelsburg",
+          "James C. VanderKam",
+          "Gershom Scholem"
+        ]
+      },
+      {
+        "field": "The Odes of Solomon and Syriac Poetry",
+        "scholars": [
+          "James H. Charlesworth",
+          "Sebastian Brock"
+        ]
+      },
+      {
+        "field": "Canon, Later Acts and Early Christian Reception",
+        "scholars": [
+          "Bruce M. Metzger",
+          "Hans-Josef Klauck",
+          "Jean Daniélou",
+          "Stephen De Young"
         ]
       }
     ]
