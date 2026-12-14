@@ -11740,10 +11740,11 @@
       "This book is No. 1 of Lérins Hidden Books, Volume 1 of its part The Old Testament Pseudepigrapha."
     ],
     "points": [
-      "A new introduction to the three books of Enoch and their readers",
+      "A new introduction to the three books of Enoch, their texts and readers",
       "Notes on where the Dead Sea Scrolls confirm or correct the old translation",
-      "Notes on Enoch in the New Testament and the Fathers",
-      "A glossary of angels, places and names, and an index"
+      "Notes on Enoch in Jude, the rest of the New Testament and the Fathers",
+      "Notes drawing on modern scholarship, cited by name and page",
+      "A list of works cited, a glossary of angels, places and names, and an index"
     ],
     "contents": [
       {
@@ -11761,6 +11762,7 @@
       },
       {
         "items": [
+          "Works Cited",
           "Glossary",
           "Index"
         ]
@@ -11797,10 +11799,11 @@
       "This book is No. 2 of Lérins Hidden Books, Volume 2 of its part The Old Testament Pseudepigrapha."
     ],
     "points": [
-      "A new introduction to the books and the Bibles that kept them",
+      "A new introduction to the books, their texts and the Bibles that kept them",
       "Notes on where the Dead Sea Scrolls confirm or correct the translations",
-      "Notes on the passages of Genesis and Exodus the books retell",
-      "A glossary and an index"
+      "Notes on the Genesis and Exodus they retell, the calendar and the covenant",
+      "Notes drawing on modern scholarship, cited by name and page",
+      "A list of works cited, a glossary and an index"
     ],
     "contents": [
       {
@@ -11822,6 +11825,7 @@
       },
       {
         "items": [
+          "Works Cited",
           "Glossary",
           "Index"
         ]
@@ -11860,7 +11864,9 @@
     "points": [
       "A new introduction to the testaments of the fathers and the books beside them",
       "Notes on the Scripture, the angels and the legends behind each book",
-      "A glossary and an index"
+      "Notes on how each book was written, copied and added to",
+      "Notes drawing on modern scholarship, cited by name and page",
+      "A list of works cited, a glossary and an index"
     ],
     "contents": [
       {
@@ -11885,6 +11891,7 @@
       },
       {
         "items": [
+          "Works Cited",
           "Glossary",
           "Index"
         ]
@@ -11923,7 +11930,9 @@
     "points": [
       "A new introduction to the Sibyl and the books beside her",
       "Notes on the Fathers who quoted the Sibyl and on the history behind each book",
-      "A glossary and an index"
+      "Notes on when each book of the Oracles was written",
+      "Notes drawing on modern scholarship, cited by name and page",
+      "A list of works cited, a glossary and an index"
     ],
     "contents": [
       {
@@ -11942,6 +11951,7 @@
       },
       {
         "items": [
+          "Works Cited",
           "Glossary",
           "Index"
         ]
@@ -11978,11 +11988,11 @@
       "This book is No. 5 of Lérins Hidden Books, Volume 1 of its part The New Testament Apocrypha."
     ],
     "points": [
-      "A new introduction on the apocryphal gospels, the feasts and the paintings they gave the Church",
+      "A new introduction on the gospels, the feasts and paintings they gave the Church",
       "Giotto’s Arena Chapel frescoes beside the passages they paint",
-      "A headnote to each work",
-      "Notes on persons, places, words and the Scripture each book echoes",
-      "A glossary and an index"
+      "A headnote to each work, and notes on persons, places, words and Scripture",
+      "Notes drawing on modern scholarship, cited by name and page",
+      "A list of works cited, a glossary and an index"
     ],
     "contents": [
       {
@@ -12035,6 +12045,7 @@
       },
       {
         "items": [
+          "Works Cited",
           "Glossary",
           "Index"
         ]
@@ -12072,9 +12083,10 @@
     ],
     "points": [
       "A new introduction on the acts of the apostles and their readers",
-      "A headnote to each work",
-      "Notes on persons, places, words and the Scripture each book echoes",
-      "A glossary and an index"
+      "A headnote to each work, and notes on persons, places, words and Scripture",
+      "Notes on the journeys, miracles, baptisms and martyrdoms the stories tell",
+      "Notes drawing on modern scholarship, cited by name and page",
+      "A list of works cited, a glossary and an index"
     ],
     "contents": [
       {
@@ -12101,6 +12113,7 @@
       },
       {
         "items": [
+          "Works Cited",
           "Glossary",
           "Index"
         ]
@@ -12138,9 +12151,10 @@
     ],
     "points": [
       "A new introduction on the apocalypses, the later acts, the letters and the Odes",
-      "A headnote to each work",
-      "Notes on persons, places, words and the Scripture each book echoes",
-      "A glossary and an index"
+      "A headnote to each work, and notes on persons, places, words and Scripture",
+      "Notes on heaven, judgment and the resurrection in these books and the Fathers",
+      "Notes drawing on modern scholarship, cited by name and page",
+      "A list of works cited, a glossary and an index"
     ],
     "contents": [
       {
@@ -12197,6 +12211,7 @@
       },
       {
         "items": [
+          "Works Cited",
           "Glossary",
           "Index"
         ]
@@ -12227,9 +12242,10 @@
     ],
     "points": [
       "A new introduction on the books of Adam and Eve and how they grew",
-      "A headnote to each work",
-      "Notes on persons, places, words and the Scripture behind the stories",
-      "A glossary and an index"
+      "A headnote to each work, and notes on the Scripture behind the stories",
+      "Notes on Paradise, the Fall and repentance in the Fathers, Ephrem among them",
+      "Notes drawing on modern scholarship, cited by name and page",
+      "A list of works cited, a glossary and an index"
     ],
     "contents": [
       {
@@ -12258,6 +12274,7 @@
       },
       {
         "items": [
+          "Works Cited",
           "Glossary",
           "Index"
         ]
@@ -12289,7 +12306,9 @@
     "points": [
       "A new introduction on the Book of Jasher and the books of that name",
       "Notes on persons, places, words and the Scripture it retells",
-      "A glossary and an index"
+      "Notes on the older Jewish traditions behind its stories",
+      "Notes drawing on modern scholarship, cited by name and page",
+      "A list of works cited, a glossary and an index"
     ],
     "contents": [
       {
@@ -12312,6 +12331,7 @@
       },
       {
         "items": [
+          "Works Cited",
           "Glossary",
           "Index"
         ]
@@ -12343,7 +12363,9 @@
     "points": [
       "A new introduction on the Kebra Nagast and the kings of Ethiopia",
       "Notes on persons, places, words and the Scripture it draws on",
-      "A glossary and an index"
+      "Notes on the Ark, Solomon and Sheba in the Ethiopian Church’s tradition",
+      "Notes drawing on modern scholarship, cited by name and page",
+      "A list of works cited, a glossary and an index"
     ],
     "contents": [
       {
@@ -12359,6 +12381,7 @@
       },
       {
         "items": [
+          "Works Cited",
           "Glossary",
           "Index"
         ]
@@ -12389,9 +12412,10 @@
     ],
     "points": [
       "A new introduction on the Sefer Yetzirah, the Zohar and their history",
-      "A headnote to each work",
-      "Notes on persons, Hebrew terms and the Scripture they expound",
-      "A glossary and an index"
+      "A headnote to each work, and notes on persons, Hebrew terms and Scripture",
+      "Notes on the older Jewish mysticism behind them and their Christian readers",
+      "Notes drawing on modern scholarship, cited by name and page",
+      "A list of works cited, a glossary and an index"
     ],
     "contents": [
       {
@@ -12416,6 +12440,7 @@
       },
       {
         "items": [
+          "Works Cited",
           "Glossary",
           "Index"
         ]
@@ -12425,8 +12450,8 @@
   {
     "slug": "gnostic-heresies",
     "title": "The Gnostic Heresies",
-    "subtitle": "The Gnostic Systems and Fragments as Recorded by Irenaeus, Hippolytus and Clement of Alexandria",
-    "author": "Irenaeus, Hippolytus and Clement of Alexandria",
+    "subtitle": "The Gnostic Systems and Fragments as Recorded by Irenaeus, Hippolytus, Clement of Alexandria and Origen",
+    "author": "Irenaeus, Hippolytus, Clement of Alexandria and Origen",
     "format": "Paperback",
     "listed": "2026-11-29",
     "cover": "gnostic-heresies",
@@ -12436,19 +12461,20 @@
       "part": "kabbalah"
     },
     "lead": [
-      "What the gnostic teachers of the second century taught, in the words the Fathers who answered them recorded and quoted, from the first book of Irenaeus’s Against Heresies, Books V to VIII of the Refutation of All Heresies and Clement of Alexandria’s quotations of Valentinus, Basilides and Isidore, each Father named as the witness."
+      "What the gnostic teachers of the second century taught, in the words the Fathers who answered them recorded and quoted, from the first book of Irenaeus’s Against Heresies, Books V to VIII of the Refutation of All Heresies, Clement of Alexandria’s quotations of Valentinus, Basilides and Isidore, and Origen’s answers to Heracleon, each Father named as the witness."
     ],
     "description": [
-      "The gnostic teachers of the second century, Valentinus, Basilides, Ptolemy, Marcus and others, wrote books that are almost all lost. Much of what they taught survives in their own words only because the Fathers who answered them wrote it down.",
-      "Irenaeus, bishop of Lyons, set out their systems about the year 180 in the first book of Against Heresies, often in their own terms, among them Ptolemy’s reading of the prologue of John. The Refutation of All Heresies, written at Rome some decades later and traditionally ascribed to Hippolytus, was lost until a manuscript was found at Mount Athos in 1842. It quotes their books at length, the Naassene Sermon, Justin’s Book of Baruch and Simon’s Great Announcement among them. Clement of Alexandria quotes Valentinus, Basilides and his son Isidore by name, in order to answer them.",
-      "This edition prints the first book of Against Heresies, Books V to VIII of the Refutation, the six chapters of Clement’s Stromata that quote the gnostic teachers, and the quoted fragments of their lost gospels, each Father named as the witness, in the Ante-Nicene translations of 1868 and 1869 and M. R. James’s of 1924.",
+      "The gnostic teachers of the second century, Valentinus, Basilides, Ptolemy, Heracleon, Marcus and others, wrote books that are almost all lost. Much of what they taught survives in their own words only because the Fathers who answered them wrote it down.",
+      "Irenaeus, bishop of Lyons, set out their systems about the year 180 in the first book of Against Heresies, often in their own terms, and set against them the one faith the Churches had received from the apostles. The Refutation of All Heresies, written at Rome some decades later and traditionally ascribed to Hippolytus, was lost until a manuscript was found at Mount Athos in 1842. It quotes their books at length, the Naassene Sermon, Justin’s Book of Baruch and Simon’s Great Announcement among them. Clement of Alexandria quotes Valentinus, Basilides and his son Isidore by name. Origen, writing his own commentary on the Gospel of John, quotes the first known commentary on it, by the Valentinian Heracleon, sentence by sentence, and answers it.",
+      "This edition prints the first book of Against Heresies, Books V to VIII of the Refutation, the six chapters of Clement’s Stromata that quote the gnostic teachers, the fifteen chapters of Origen’s Commentary on John that quote Heracleon, and the quoted fragments of lost gnostic gospels, each Father named as the witness, in the Ante-Nicene translations of 1868, 1869 and 1896 and M. R. James’s of 1924.",
       "This book is No. 12 of Lérins Hidden Books, in its part Kabbalah and the Gnostics."
     ],
     "points": [
-      "A new introduction on the gnostic teachers and their witnesses",
-      "A headnote to each work",
-      "Notes on persons, sects, terms and the Scripture they cite",
-      "A glossary and an index"
+      "A new introduction on the gnostic teachers and the Fathers who recorded them",
+      "A headnote to each work, and notes on persons, sects, terms and Scripture",
+      "Notes on where the books found at Nag Hammadi bear on the Fathers’ reports",
+      "Notes drawing on modern scholarship, cited by name and page",
+      "A list of works cited, a glossary and an index"
     ],
     "contents": [
       {
@@ -12476,13 +12502,20 @@
         ]
       },
       {
-        "part": "Part IV. Fragments of Lost Gnostic Books",
+        "part": "Part IV. Origen",
+        "items": [
+          "Origen, Commentary on John, the Chapters on Heracleon (Books II, VI and X) (Allan Menzies, 1896)"
+        ]
+      },
+      {
+        "part": "Part V. Fragments of Lost Gnostic Books",
         "items": [
           "Fragments of Lost Gnostic Books: the Gospel of Philip, the Traditions of Matthias, the Birth of Mary, and the Gospel quoted by the Adversary of the Law (M. R. James, 1924)"
         ]
       },
       {
         "items": [
+          "Works Cited",
           "Glossary",
           "Index"
         ]
