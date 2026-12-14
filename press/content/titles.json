@@ -13152,5 +13152,72 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "music-gregorian-chant",
+    "title": "The Gregorian Chant Treasury",
+    "subtitle": "The Vatican Kyriale, Core Feasts, Latin Hymns, and a Complete Guide to Singing Plainchant",
+    "author": "The Roman Rite",
+    "format": "Paperback",
+    "listed": "2026-12-14",
+    "cover": "music-gregorian-chant",
+    "collection": {
+      "slug": "lerins-sacred-music",
+      "no": 1,
+      "part": "western-chant"
+    },
+    "lead": [
+      "One hundred newly engraved Gregorian plainchant scores in crimson-stave square notation, paired with a self-contained primer, facing English hymn translations, fourteen full-color medieval manuscript plates and historical notes."
+    ],
+    "description": [
+      "If a Roman Catholic family, parish or choir could keep only one book of sacred music to preserve the chant of the Roman Rite and hand it down to the next generation, this volume is built to be that book. For more than a millennium, Gregorian plainchant has carried the Mass, the Psalms and the hours of prayer in a single unadorned musical language. Most editions either assume a trained choirmaster or print Latin melodies without English translations, instruction or historical context.",
+      "This treasury opens with a complete, self-contained primer designed for readers with no prior training in square notation. It teaches the four-line staff, the Do and Fa clefs, single and compound neumes, Latin liturgical pronunciation, the eight Church modes, pitch-finding without an instrument and the recitation of the Psalm tones. From that foundation, the volume prints one hundred newly engraved scores in crimson-stave square notation drawn from the 1905 Vatican <i>Kyriale</i>, the 1908 <i>Graduale Romanum</i> and the 1912 <i>Antiphonale Romanum</i>, including seven complete Mass Ordinaries (Masses I, IV, VIII <i>De Angelis</i>, IX <i>Cum jubilo</i>, XI <i>Orbis factor</i>, XVII and XVIII), Credos I and III, the rites of aspersion, the complete Requiem Mass and burial chants, the eight Psalm tones and the <i>Magnificat</i>.",
+      "Alongside the liturgical ordinary stand the great seasonal treasures of the Roman year: all four seasonal Marian antiphons in simple and solemn tones, the five historic sequences of the Roman Missal (<i>Victimae paschali laudes</i>, <i>Veni Sancte Spiritus</i>, <i>Lauda Sion</i>, <i>Stabat Mater</i> and <i>Dies Irae</i>), ten major feast Propers from Advent to Corpus Christi, and twenty-one classic Latin hymns and Eucharistic chants including <i>Pange lingua</i>, <i>Veni Creator Spiritus</i>, <i>Te Deum</i>, <i>Adoro te devote</i>, <i>Ave Verum Corpus</i> and <i>Ubi Caritas</i>. Classic English verse translations by Edward Caswall and John Mason Neale accompany the Latin texts.",
+      "Fourteen full-color museum plates from medieval choirbooks, St. Gallen cantatoria and illuminated graduals accompany the music with archival captions. Explanatory historical and liturgical notes, a glossary of chant and liturgical terms, and five reference indices (Latin first lines, English first lines, liturgical seasons, modes and Scripture) complete the edition. This book is No. 1 of Lérins Sacred Music."
+    ],
+    "points": [
+      "Self-contained primer teaching how to read and sing Gregorian plainchant",
+      "100 newly engraved scores in four-line crimson-stave square notation",
+      "Seven Vatican Kyriale Masses, Credo settings, Requiem and Psalm Tones",
+      "Core feast Propers, sequences, Marian antiphons and Latin hymns translated",
+      "Fourteen full-color medieval illuminated manuscript plates with captions",
+      "Historical and liturgical notes, chant glossary and five reference indices"
+    ],
+    "contents": [
+      {
+        "part": "Part I. Introduction and Generational Primer",
+        "items": [
+          "Editors’ Introduction: History and Theology of Roman Plainchant",
+          "How to Read and Sing Gregorian Chant: Staves, Clefs, Neumes, Modes and Latin Pronunciation"
+        ]
+      },
+      {
+        "part": "Part II. The Core Sung Liturgy",
+        "items": [
+          "Rites of Aspersion (Asperges me and Vidi aquam)",
+          "Seven Vatican Kyriale Masses (I, IV, VIII De Angelis, IX Cum jubilo, XI Orbis factor, XVII, XVIII) and Credo I & III",
+          "Missa pro defunctis: Complete Requiem Mass and Burial Chants",
+          "The Eight Psalm Tones, Tonus Peregrinus and the Magnificat"
+        ]
+      },
+      {
+        "part": "Part III. Seasons, Sequences and Latin Hymns",
+        "items": [
+          "The Four Seasonal Marian Antiphons (Simple and Solemn Tones)",
+          "The Five Sequences of the Roman Missal",
+          "Core Feast Propers Through the Liturgical Year",
+          "Twenty-One Classic Latin Hymns, Eucharistic Chants and Canticles with Facing English Translations"
+        ]
+      },
+      {
+        "part": "Part IV. Full-Color Museum Plates and Apparatus",
+        "items": [
+          "Fourteen Full-Color Medieval Manuscript Plates with Archival Captions",
+          "Explanatory Historical and Liturgical Notes",
+          "Glossary of Chant Terms and Five Reference Indices"
+        ]
+      }
+    ],
+    "coverCredit": "Front after Initial C: Monks Singing, Italian Noted Breviary (c. 1420), J. Paul Getty Museum, Ms. 24."
   }
 ]
