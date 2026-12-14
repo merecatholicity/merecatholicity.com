@@ -11,7 +11,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { nothing, type TemplateResult } from 'lit';
-import { bookCount, collectionId, contentsIds, headIndex, page, partId, placesOf, routeOf, shelfOrder, shelves } from '../../press/src/views.ts';
+import { bookCount, collectionId, contentsIds, headIndex, page, partId, placesOf, routeOf, seriesLine, shelfOrder, shelves } from '../../press/src/views.ts';
 import type { Catalogue, Collection, Title } from '../../press/src/types.ts';
 
 const coll = (slug: string, parts: Collection['parts']): Collection =>
@@ -160,4 +160,22 @@ test('a title page\'s shelf link names its own part\'s head id; a book with no c
   assert.match(titleOf('o1'), /href=\/collections\/other\/#other-one>Back to/);
   assert.doesNotMatch(titleOf('orig').split('</nav>')[1], /#[\w-]+>Back to/);
   assert.ok(ids(draw(civil)).includes('civil-south'));
+});
+
+/* An unnumbered book (Lérins Hidden Books' The Deuterocanonical Books, owner 2026-12-13: "I dislike
+ * calling it a 'volume 0'"). What would break silently: a "No. undefined" or "No. 0" on its card,
+ * page or series line, or the book sorted after the numbered ones instead of at the head. */
+test('an unnumbered book heads its shelf and carries no number anywhere', () => {
+  const hidden = coll('lerins-hidden', [{ slug: 'head', name: 'Head' }, { slug: 'one', name: 'One' }]);
+  const d = book('deutero', { slug: 'lerins-hidden', part: 'head' });
+  const c2: Catalogue = { ...cat, press: { ...cat.press, collections: [hidden] },
+    titles: [book('h1', { slug: 'lerins-hidden', no: 1, part: 'one' }), d] };
+  assert.deepEqual(shelfOrder({ kind: 'collection', collection: hidden }, c2).map(s => s.t.slug), ['deutero', 'h1']);
+  assert.equal(seriesLine(d, c2), 'lerins-hidden');
+  for (const h of [flat(page({ kind: 'collection', collection: hidden }, c2)), flat(page(routeOf('/titles/deutero/', c2), c2))]) {
+    assert.ok(!/No\.\s*(undefined|0\b)/.test(h));
+  }
+  // its card goes straight from the cover to the title: no number between them
+  assert.match(flat(page({ kind: 'collection', collection: hidden }, c2)).replace(/\s+/g, ' '),
+    /deutero\/"> ?<picture[^]*?<\/picture> ?<span class="card-title">deutero</);
 });

@@ -12,10 +12,12 @@ export const SHELF_BATCH = 12;
 export const collectionOf = (t: Title, cat: Catalogue): Collection | undefined =>
   t.collection && cat.press.collections.find(c => c.slug === t.collection!.slug);
 
-/** A collection's series line for a title in it: "Lérins Newman · No. 31". */
+/** A collection's series line for a title in it: "Lérins Newman · No. 31", or the name alone
+ *  for an unnumbered book. */
 export function seriesLine(t: Title, cat: Catalogue): string | undefined {
   const c = collectionOf(t, cat);
-  return c ? `${c.name} · No. ${t.collection!.no}` : undefined;
+  if (!c) return undefined;
+  return t.collection!.no === undefined ? c.name : `${c.name} · No. ${t.collection!.no}`;
 }
 
 /** Every volume of the multi-volume set `t` belongs to, in volume order (empty for standalone books). */
@@ -442,7 +444,7 @@ const firstBuy = (t: Title) =>
 const card = ({ t, c }: Slot, eager: boolean, high = false) => html`<li class="card">
   <a class="card-link" href="/titles/${t.slug}/">
     ${cover(t, "(max-width: 600px) 45vw, 230px", eager, high)}
-    ${t.collection?.slug === c.slug ? html`<span class="card-no">No. ${t.collection.no}</span>` : nothing}
+    ${t.collection?.slug === c.slug && t.collection.no !== undefined ? html`<span class="card-no">No. ${t.collection.no}</span>` : nothing}
     <span class="card-title">${t.title}</span>
     ${t.subtitle ? html`<span class="card-sub">${t.subtitle}</span>` : nothing}
     ${t.author ? html`<span class="card-author">${t.author}</span>` : nothing}

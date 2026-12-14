@@ -50,7 +50,11 @@ function validateCollections(cat: Catalogue): void {
       if (!c) throw new Error(`${t.slug}: collection "${t.collection.slug}" does not exist`);
       if (t.collection.part && !c.parts.some(p => p.slug === t.collection!.part))
         throw new Error(`${t.slug}: collection "${t.collection.slug}" has no part "${t.collection.part}"`);
-      if (!Number.isFinite(t.collection.no) || t.collection.no <= 0)
+      // An unnumbered book (no `no`) heads its shelf and needs a part; never a 0.
+      if (t.collection.no === undefined) {
+        if (!t.collection.part) throw new Error(`${t.slug}: an unnumbered collection title needs its part`);
+        if (t.set) throw new Error(`${t.slug}: an unnumbered collection title cannot be a set volume`);
+      } else if (!Number.isFinite(t.collection.no) || t.collection.no <= 0)
         throw new Error(`${t.slug}: collection.no must be a positive number`);
     }
     for (const a of t.alsoIn ?? []) {
@@ -94,7 +98,7 @@ function validateSets(titles: Title[]): void {
     const colSlug = ordered[0].collection?.slug;
     if (colSlug && ordered.every(v => v.collection?.slug === colSlug)) {
       for (let i = 1; i < ordered.length; i++) {
-        if (!(ordered[i].collection!.no > ordered[i - 1].collection!.no)) {
+        if (!((ordered[i].collection!.no ?? 0) > (ordered[i - 1].collection!.no ?? 0))) {
           throw new Error(`set "${setSlug}": collection.no must strictly increase in set.no order (${ordered[i - 1].slug} #${ordered[i - 1].collection!.no} -> ${ordered[i].slug} #${ordered[i].collection!.no})`);
         }
       }
@@ -114,9 +118,9 @@ function validateUnlinkedVolumes(titles: Title[]): void {
   };
 
   for (const t of titles) {
-    if (t.collection) push(slots, `${t.collection.slug}#${Math.trunc(t.collection.no)}`, t);
+    if (t.collection && t.collection.no !== undefined) push(slots, `${t.collection.slug}#${Math.trunc(t.collection.no)}`, t);
     if (t.set) continue;
-    if (t.collection && !Number.isInteger(t.collection.no))
+    if (t.collection && t.collection.no !== undefined && !Number.isInteger(t.collection.no))
       throw new Error(`${t.slug}: fractional collection number ${t.collection.no} requires "set"`);
     if (SINGLE_VOLUME_TITLE_RE.test(t.title))
       throw new Error(`${t.slug}: volume marker in title "${t.title}" requires "set"`);
