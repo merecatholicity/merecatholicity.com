@@ -1,6 +1,15 @@
 # Workers static assets read this file (it is not served). The recommendation shelves the
-# press dropped (owner, 2026-12-13) send an old link home rather than to a 404.
+# press dropped (owner, 2026-12-13, 2026-12-14) send old links to their new homes rather than 404.
 /bibles/ / 301
 /summa/ / 301
 /orthodoxy/ / 301
 /rosary/ / 301
+/catechisms/ /collections/catechisms/ 301
+/catechisms/catechism-of-trent/ /titles/catechism-of-trent/ 301
+/catechisms/longer-catechism-philaret/ /titles/longer-catechism-philaret/ 301
+/catechisms/concordia-pocket/ /titles/book-of-concord/ 301
+/catechisms/westminster-standards/ /titles/westminster-standards/ 301
+/catechisms/three-forms-of-unity/ /titles/three-forms-of-unity/ 301
+/catechisms/book-of-common-prayer-1928/ /titles/book-of-common-prayer-1928/ 301
+/catechisms/my-catholic-faith/ /collections/catechisms/ 301
+/catechisms/holy-standards/ /collections/catechisms/ 301
