@@ -12719,45 +12719,80 @@
       "part": "legends"
     },
     "lead": [
-      "The Sefer ha-Yashar, the Hebrew retelling of the history from Adam to the judges, whole in the New York translation of 1840 with its prefaces."
+      "The Sefer ha-Yashar, the Hebrew retelling of the history from Adam to the judges, whole in the 1840 New York translation attributed to Moses Samuel with its historical prefaces, ancient Jewish and Christian witnesses and modern scholarship."
     ],
     "description": [
-      "Twice the Bible names a book of Jasher. Joshua 10:13 tells of the sun standing still over Gibeon and asks, “Is not this written in the book of Jasher?” and 2 Samuel 1:18 says that David’s lament for Saul and Jonathan is written there. That book is lost.",
-      "In 1625 a Hebrew book called Sefer ha-Yashar, the Book of the Upright, was printed at Venice. It tells the history of the world from Adam to the days of the judges, with legends that Genesis does not tell, among them Cain slain by Lamech, Abraham cast into the furnace of Nimrod, the wars of the sons of Jacob, the death of Esau. In 1840 Mordecai M. Noah and A. S. Gould published an English translation at New York, and it was reprinted at Salt Lake City in 1887.",
-      "This edition prints the translation of 1840 whole, with its prefaces.",
+      "Twice the Bible names a book of Jasher. Joshua 10:13 tells of the sun standing still over Gibeon and asks, “Is not this written in the book of Jasher?” and 2 Samuel 1:18 names it in connection with David’s lament for Saul and Jonathan. That ancient book is lost.",
+      "In 1625 a Hebrew book called Sefer ha-Yashar, the Book of the Upright, was printed at Venice. It tells the history of the world from Adam to the days of the judges, with legends that Genesis does not tell, among them Cain slain by Lamech, Abraham cast into the furnace of Nimrod, the wars of the sons of Jacob and the death of Esau. Many of its stories preserve older traditions found in the writings of the Jewish rabbis.",
+      "The ancient witnesses are given in their own words in a compact third part. The rabbis of the Babylonian Talmud debated the identity of the Book of Jasher, Josephus wrote of ancient records kept in the Temple, Theodoret of Cyrus considered its place among the sources of biblical history, and St. Augustine wrote concerning the books named in Scripture but not received into its canon. St. Jerome records the Jewish tradition of Abraham’s deliverance from the furnace centuries before the surviving Sefer ha-Yashar was printed, set here beside selected passages from Pirkei de-Rabbi Eliezer.",
+      "In 1840 Mordecai M. Noah and A. S. Gould published an English translation at New York, attributed to Moses Samuel of Liverpool, and it was reprinted at Salt Lake City in 1887. This edition prints the complete 1840 translation with its historical prefaces intact, distinguishing the seven different books and editions that have borne the name of Jasher.",
+      "The introduction and annotations draw upon modern scholarship cited by author and page, including the Jewish scholar James L. Kugel on the ancient interpretive traditions behind Genesis through Deuteronomy, James H. Charlesworth on earlier Jewish narrative expansions, Gary A. Anderson on rabbinic and Christian Genesis traditions, James C. VanderKam on parallels with the Book of Jubilees, Jean Daniélou on early reception of Jewish midrash, Scott W. Hahn on the patriarchal covenants, and N. T. Wright on Israel’s storytelling. Where ancient witnesses or modern scholars differ, those differences are stated plainly.",
       "This book is No. 9 of Lérins Hidden Books, in its part Legends of the Patriarchs and Kings."
     ],
     "points": [
-      "A new introduction on the Book of Jasher and the books of that name",
+      "A new introduction on the Book of Jasher and the several books of that name",
+      "Ancient Jewish and Christian witnesses on the Book of Jasher in Scripture",
+      "The testimony of St. Jerome, St. Augustine and St. Theodoret of Cyrus",
+      "Babylonian Talmud Avodah Zarah 25a and Josephus on the biblical records",
+      "Notes tracing the older rabbinic and midrashic traditions behind its stories",
       "Notes on persons, places, words and the Scripture it retells",
-      "Notes on the older Jewish traditions behind its stories",
-      "Notes drawing on modern scholarship, cited by name and page",
+      "Notes drawing on modern scholarship, cited by author and page",
       "A list of works cited, a glossary and an index"
     ],
     "contents": [
       {
+        "part": "Front matter",
         "items": [
           "Introduction",
           "A Note on the Texts"
         ]
       },
       {
-        "part": "The Prefaces of 1840",
+        "part": "Part I. The Historical Prefaces",
         "items": [
-          "The Prefaces: the Advertisement to the Second Edition with its certificates, the American publishers’ Preface, the Translator’s Preface, the Translation of the Hebrew Preface, and the Printer’s Preface (the translation of 1840)"
+          "The Prefaces of 1840: the Certificates, the American Publishers’ Preface, the Translator’s Preface, the Translation of the Hebrew Preface, and the Printer’s Preface"
         ]
       },
       {
-        "part": "The Book of Jasher",
+        "part": "Part II. The Book of Jasher",
         "items": [
-          "The Book of Jasher, Chapters I-XCI (the translation of 1840)"
+          "The Book of Jasher, Chapters I-XCI (English translation of 1840, attributed to Moses Samuel)"
         ]
       },
       {
+        "part": "Part III. The Ancient Jewish and Christian Witnesses",
+        "items": [
+          "I. The Book of Jasher in Scripture (Joshua 10:12-14 and 2 Samuel 1:17-27)",
+          "II. The Testimony of the Jewish Tradition (Babylonian Talmud Avodah Zarah 25a and Josephus, Antiquities V.1.17)",
+          "III. The Testimony of the Ancient Church (Theodoret of Cyrus, Questions on Joshua and Kings, and St. Augustine, City of God XVIII.38)",
+          "IV. The Traditions of Abraham (St. Jerome, Hebrew Questions on Genesis, and Selected Passages from Pirkei de-Rabbi Eliezer)"
+        ]
+      },
+      {
+        "part": "Reference material",
         "items": [
           "Works Cited",
           "Glossary",
           "Index"
+        ]
+      }
+    ],
+    "authorities": [
+      {
+        "field": "Ancient Jewish Biblical Interpretation and Expansions",
+        "scholars": [
+          "James L. Kugel",
+          "James H. Charlesworth",
+          "Gary A. Anderson",
+          "James C. VanderKam"
+        ]
+      },
+      {
+        "field": "Covenant, Midrashic Reception and Israel’s Story",
+        "scholars": [
+          "Jean Daniélou",
+          "Scott W. Hahn",
+          "N. T. Wright"
         ]
       }
     ]
@@ -12776,38 +12811,79 @@
       "part": "legends"
     },
     "lead": [
-      "Ethiopia’s book of the Queen of Sheba, Solomon, their son Menyelek and the Ark of the Covenant, honoured in the Ethiopian Orthodox Church and sacred to the Rastafari, whole in Sir E. A. Wallis Budge’s translation of 1922."
+      "Ethiopia’s book of the Queen of Sheba, Solomon, their son Menyelek and the Ark of the Covenant, honoured in the Ethiopian Orthodox Church and sacred to Rastafari, whole in Sir E. A. Wallis Budge’s 1922 edition with restored apparatus, ancient witnesses, the Ethiopian Synaxarium and modern scholarship."
     ],
     "description": [
       "The Queen of Sheba came to Jerusalem to prove Solomon with hard questions, says the First Book of Kings, and went home to her own country. The Kebra Nagast, the Glory of Kings, tells what followed in Ethiopia’s telling. The queen bore Solomon a son, Menyelek, who came to see his father, and the Ark of the Covenant went back with him to Ethiopia, where the Ethiopian Church holds it is kept at Aksum to this day.",
-      "Compiled in the fourteenth century from older matter, the book became the charter of the Solomonic kings, who ruled Ethiopia until 1974. It is honoured in the Ethiopian Orthodox Church and held sacred by the Rastafari.",
-      "This edition prints the whole book, every chapter and the colophon, in Sir E. A. Wallis Budge’s translation from the Ethiopic as first published in 1922.",
+      "Compiled in the fourteenth century from older matter, the book became the charter of Ethiopia’s Solomonic kings. Its story brings together the history of the patriarchs, the wisdom of Solomon, the glory of Zion, the prophecies concerning Christ and the traditions of the Christian kings of Ethiopia and Rome. It is honoured in the Ethiopian Orthodox Church and holds a sacred place in Rastafari.",
+      "The ancient witnesses are given in their own words in a dedicated second part. Josephus tells of the Queen of Egypt and Ethiopia who came to Solomon, and St. John Chrysostom considers her journey in the light of the Gospel. St. Athanasius preserves the emperor’s letter concerning Frumentius, the first bishop of Aksum, and Socrates Scholasticus, Sozomen and Theodoret recount the coming of Christianity to Ethiopia alongside the authentic records of Nicaea and St. Helena’s finding of the True Cross. Cosmas Indicopleustes and Procopius bear contemporary witness to King Kaleb and sixth-century Aksum, joined by selected readings from the Ethiopian Church’s own book of saints, including the commemoration of Abba Salama.",
+      "This edition prints the whole book, all 117 chapters and the colophon, in Sir E. A. Wallis Budge’s translation from the Ethiopic first published in 1922, together with Budge’s original preface, historical introduction and explanatory notes kept cleanly apart from the editors’ apparatus.",
+      "The introduction and annotations draw upon modern scholarship cited by author and page, including David Allan Hubbard on the biblical, rabbinic, apocryphal and patristic literary sources of the Kebra Nagast, Bruce M. Metzger on the Ethiopic biblical tradition and Aksumite origins, Sebastian Brock on Syriac symbolism of the Tabernacle and Ark, James C. VanderKam and George W. E. Nickelsburg on the books Ethiopia preserved, Scott W. Hahn on the Davidic covenant, and Jean Daniélou on early Christian typology. Where ancient witnesses or modern scholars differ, those differences are stated plainly.",
       "This book is No. 10 of Lérins Hidden Books, in its part Legends of the Patriarchs and Kings."
     ],
     "points": [
-      "A new introduction on the Kebra Nagast and the kings of Ethiopia",
-      "Notes on persons, places, words and the Scripture it draws on",
-      "Notes on the Ark, Solomon and Sheba in the Ethiopian Church’s tradition",
-      "Notes drawing on modern scholarship, cited by name and page",
+      "A new introduction on the Glory of Kings, its sources and Ethiopia’s kings",
+      "Sir E. A. Wallis Budge’s restored 1922 preface, introduction and notes",
+      "Ancient Jewish and Christian witnesses on Solomon and the Queen of Sheba",
+      "St. Athanasius, Socrates and Theodoret on Frumentius and St. Helena",
+      "Cosmas Indicopleustes and Procopius on sixth-century Aksum and King Kaleb",
+      "Selected readings from the Ethiopian Synaxarium, including Abba Salama",
+      "Notes on Zion, the Ark of the Covenant, Christian kingship and Scripture",
+      "Notes drawing on modern scholarship, cited by author and page",
       "A list of works cited, a glossary and an index"
     ],
     "contents": [
       {
+        "part": "Front matter",
         "items": [
           "Introduction",
-          "A Note on the Texts"
+          "A Note on the Text",
+          "Sir E. A. Wallis Budge’s Original Preface and Introduction (1922)"
         ]
       },
       {
+        "part": "Part I. The Glory of Kings",
         "items": [
           "Kebra Nagast (The Glory of Kings), Chapters 1-117, with the Colophon (Sir E. A. Wallis Budge, 1922)"
         ]
       },
       {
+        "part": "Part II. The Testimony of the Ancient Church and the Ethiopian Tradition",
+        "items": [
+          "I. Solomon and the Queen of Sheba (Josephus, St. John Chrysostom and Selected Patristic Witnesses)",
+          "II. Zion and the Ark of the Covenant (Selected Patristic Witnesses on the Heavenly Sanctuary and Mary as the Ark)",
+          "III. The Conversion of Ethiopia (Irenaeus, Eusebius, St. Athanasius, Socrates, Sozomen and Theodoret)",
+          "IV. The Council of Nicaea (Selected Authentic Nicene Documents)",
+          "V. St. Helena and the Christian Kings (Theodoret, Socrates, Sozomen and Ancient Witnesses)",
+          "VI. King Kaleb and the Christians of Arabia (Cosmas Indicopleustes and Procopius)",
+          "VII. The Testimony of the Ethiopian Church (Selected Readings from the Ethiopian Synaxarium, including Abba Salama)"
+        ]
+      },
+      {
+        "part": "Reference material",
         "items": [
           "Works Cited",
           "Glossary",
           "Index"
+        ]
+      }
+    ],
+    "authorities": [
+      {
+        "field": "Kebra Nagast Sources and Ethiopic Tradition",
+        "scholars": [
+          "David Allan Hubbard",
+          "Bruce M. Metzger",
+          "James C. VanderKam",
+          "George W. E. Nickelsburg"
+        ]
+      },
+      {
+        "field": "Syriac Symbolism, Covenant and Typology",
+        "scholars": [
+          "Sebastian Brock",
+          "Scott W. Hahn",
+          "Jean Daniélou"
         ]
       }
     ]
@@ -12826,23 +12902,31 @@
       "part": "kabbalah"
     },
     "lead": [
-      "Two books of the Jewish mystics in their own words, the Sefer Yetzirah, the Book of Formation, and three tracts of the Zohar, the Book of Concealed Mystery and the Greater and Lesser Holy Assemblies, in the translations of Isidor Kalisch and S. L. MacGregor Mathers."
+      "The Sefer Yetzirah and three tracts of the Zohar, presented first as Jewish mystical texts alongside restored historical apparatus, ancient Jewish and Christian witnesses, Renaissance Christian readers from Pico to Knorr von Rosenroth, and modern scholarship."
     ],
     "description": [
-      "Kabbalah is the mystical tradition of Judaism, and these are two of its books in their own words. The Sefer Yetzirah, the Book of Formation, ascribed by tradition to Abraham, tells in a few pages how God created the world by thirty-two paths of wisdom, the ten numbers and the twenty-two letters of the Hebrew alphabet.",
-      "The Zohar, the chief book of Kabbalah, first circulated in thirteenth-century Castile, where Moses de León presented it as the teaching of Rabbi Simeon ben Yochai. Here are three of its tracts. In the Book of Concealed Mystery and the Greater Holy Assembly the rabbi and his companions gather in a field to expound the mysteries of the Ancient of Days, and the Lesser Holy Assembly gives his last discourse, on the day of his death.",
-      "Christians have read these books since the Renaissance, when Pico della Mirandola and Johann Reuchlin looked in Kabbalah for witnesses to the Trinity and the name of Jesus. The Zohar’s tracts are printed whole in S. L. MacGregor Mathers’s translation of 1887, made from the Kabbala Denudata of the Christian Hebraist Christian Knorr von Rosenroth, and the Sefer Yetzirah in Isidor Kalisch’s translation of 1877.",
+      "Kabbalah is a Jewish mystical tradition, and this volume presents two of its foundational books first in their own historical setting. The Sefer Yetzirah, the Book of Formation, ascribed by tradition to Abraham, sets forth in six brief chapters how God formed the world through thirty-two paths of wisdom, the ten sefirot and the twenty-two letters of the Hebrew alphabet. The Zohar, the chief work of medieval Kabbalah, first circulated in thirteenth-century Castile through Moses de León as the teaching of Rabbi Simeon ben Yochai. Here stand three of its most influential tracts, the Book of Concealed Mystery, the Greater Holy Assembly and the Lesser Holy Assembly.",
+      "A central aim of this edition is to keep three distinct historical traditions clearly apart, Jewish Kabbalah, Renaissance and early-modern Christian Kabbalah, and nineteenth-century Hermetic Qabalah. The introduction traces the historical strata from biblical wisdom, Merkabah mysticism and Hekhalot literature through the Sefer Yetzirah, the Zohar and Lurianic Kabbalah, distinguishing the older sense of sefirot from later medieval systems and never projecting medieval Kabbalah back onto the Church Fathers.",
+      "The ancient Jewish and Christian witnesses are gathered in Part III. Mishnah Hagigah 2.1, Babylonian Talmud Hagigah 11b to 14b with the account of the four who entered Pardes, Sanhedrin 65b and Genesis Rabbah 1.1 illuminate the early rabbinic setting of creation and heavenly mysteries. Beside them stand St. Jerome on the twenty-two Hebrew letters, St. Augustine on sacred numbers in Scripture, St. John of Damascus on the Hebrew alphabet and biblical canon, and Pseudo-Dionysius the Areopagite’s Mystical Theology and selections from On the Divine Names as comparative Christian apophatic theology.",
+      "Part IV brings together the Christian readers of Kabbalah in their own words, kept cleanly separate from the Jewish primary texts. New formal-equivalence translations from the Latin present Giovanni Pico della Mirandola’s Kabbalistic Conclusions of 1486, selections from Johann Reuchlin’s De Verbo Mirifico and De Arte Cabalistica, and passages from Christian Knorr von Rosenroth’s Kabbala Denudata and Adumbratio Kabbalae Christianae, the seventeenth-century Latin work through which these Zohar tracts reached English readers.",
+      "The Sefer Yetzirah is printed whole in Isidor Kalisch’s translation of 1877 with his original preface, explanatory notes and glossary restored, and the three Zohar tracts appear whole in S. L. MacGregor Mathers’s translation of 1887, made from Knorr von Rosenroth’s Latin, with Mathers’s introduction and tables kept cleanly labelled as his own nineteenth-century interpretation. Throughout the notes, what the original Jewish texts say is distinguished from Rosenroth’s Latin, Mathers’s English and modern scholarship.",
+      "The introduction and annotations draw upon modern scholarship cited by author and page, including the Jewish historian Gershom Scholem and the Jewish scholar Rabbi Aryeh Kaplan on the Sefer Yetzirah, the Zohar and the history of Jewish mysticism, Andrei A. Orlov and Gabriele Boccaccini on Merkabah, Metatron and Hekhalot antecedents, Loren T. Stuckenbruck on Jewish monotheism and angel veneration, James H. Charlesworth on ancient pseudepigraphal ascent traditions, Jean Daniélou on early Christian symbolic theology, and Stephen De Young on Second Temple traditions of the divine Name and Glory. Where ancient witnesses or modern scholars differ, those differences are stated plainly.",
       "This book is No. 11 of Lérins Hidden Books, in its part Kabbalah and the Gnostics."
     ],
     "points": [
-      "A new introduction on the Sefer Yetzirah, the Zohar and their history",
-      "A headnote to each work, and notes on persons, Hebrew terms and Scripture",
-      "Notes on their Jewish roots and Christian readers, Pico to Rosenroth",
-      "Notes drawing on modern scholarship, cited by name and page",
+      "A new introduction distinguishing Jewish, Christian and Hermetic Kabbalah",
+      "Kalisch’s 1877 preface, notes and glossary, and Mathers’s 1887 introduction",
+      "Ancient Talmudic and midrashic witnesses, including the Four in Pardes",
+      "St. Jerome, St. Augustine and St. John of Damascus on letters and numbers",
+      "Pseudo-Dionysius’s Mystical Theology as comparative Christian theology",
+      "Christian readers of Kabbalah from Pico and Reuchlin to Knorr von Rosenroth",
+      "Notes on Hebrew terms, Scripture, Rosenroth’s Latin and Mathers’s English",
+      "Notes drawing on modern scholarship, cited by author and page",
       "A list of works cited, a glossary and an index"
     ],
     "contents": [
       {
+        "part": "Front matter",
         "items": [
           "Introduction",
           "A Note on the Texts"
@@ -12851,22 +12935,67 @@
       {
         "part": "Part I. The Sefer Yetzirah",
         "items": [
-          "Sefer Yetzirah, the Book of Formation, Chapters I-VI (Isidor Kalisch, 1877)"
+          "Translator’s Preface (Isidor Kalisch, 1877)",
+          "Sefer Yetzirah, the Book of Formation, Chapters I-VI (Isidor Kalisch, 1877)",
+          "Translator’s Explanatory Notes and Glossary (Isidor Kalisch, 1877)"
         ]
       },
       {
-        "part": "Part II. The Zohar",
+        "part": "Part II. Three Tracts of the Zohar",
         "items": [
+          "Translator’s Historical Introduction and Tables (S. L. MacGregor Mathers, 1887)",
           "The Book of Concealed Mystery (Siphra Dtzenioutha), Chapters I-V (S. L. MacGregor Mathers, 1887)",
           "The Greater Holy Assembly (Idra Rabba Qadisha) (S. L. MacGregor Mathers, 1887)",
           "The Lesser Holy Assembly (Idra Zuta Qadisha) (S. L. MacGregor Mathers, 1887)"
         ]
       },
       {
+        "part": "Part III. The Ancient Jewish and Christian Witnesses",
+        "items": [
+          "I. Ancient Jewish Witnesses on Creation and Heavenly Mysteries (Mishnah Hagigah 2.1, Babylonian Talmud Hagigah 11b-14b including the Four Who Entered Pardes, Sanhedrin 65b, and Genesis Rabbah 1.1)",
+          "II. The Church Fathers on Sacred Letters and Numbers (St. Jerome, Helmeted Prologue; St. Augustine, On Christian Doctrine II.16 and II.38; St. John of Damascus, Orthodox Faith IV.17)",
+          "III. Apophatic Theology and the Divine Names (Pseudo-Dionysius the Areopagite, The Mystical Theology and Selections from On the Divine Names I-II)"
+        ]
+      },
+      {
+        "part": "Part IV. The Christian Readers of Kabbalah",
+        "items": [
+          "I. Giovanni Pico della Mirandola, Kabbalistic Conclusions (1486)",
+          "II. Johann Reuchlin, Selections from De Verbo Mirifico (1494) and De Arte Cabalistica (1517)",
+          "III. Christian Knorr von Rosenroth, Selections from Kabbala Denudata and Adumbratio Kabbalae Christianae (1677-1684)"
+        ]
+      },
+      {
+        "part": "Reference material",
         "items": [
           "Works Cited",
           "Glossary",
           "Index"
+        ]
+      }
+    ],
+    "authorities": [
+      {
+        "field": "Jewish Mysticism, the Sefer Yetzirah and the Zohar",
+        "scholars": [
+          "Gershom Scholem",
+          "Aryeh Kaplan"
+        ]
+      },
+      {
+        "field": "Merkabah, Metatron, Hekhalot and Early Jewish Antecedents",
+        "scholars": [
+          "Andrei A. Orlov",
+          "Gabriele Boccaccini",
+          "Loren T. Stuckenbruck",
+          "James H. Charlesworth"
+        ]
+      },
+      {
+        "field": "Early Christian Symbolic Theology and Second Temple Background",
+        "scholars": [
+          "Jean Daniélou",
+          "Stephen De Young"
         ]
       }
     ]
