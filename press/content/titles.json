@@ -13353,5 +13353,73 @@
       }
     ],
     "coverCredit": "Front after J. M. W. Turner, South View of Salisbury Cathedral from the Cloisters (1802), Victoria and Albert Museum."
+  },
+  {
+    "slug": "music-reformed-metrical-psalter",
+    "title": "The Reformed Metrical Psalter Treasury",
+    "subtitle": "The Complete 1650 Scottish Psalter, Genevan Psalms, Four-Part Tunes, and a Complete Guide to Psalm Singing",
+    "author": "The Reformed Tradition",
+    "format": "Paperback",
+    "listed": "2026-12-14",
+    "cover": "music-reformed-metrical-psalter",
+    "collection": {
+      "slug": "lerins-sacred-music",
+      "no": 4,
+      "part": "reformed-psalmody"
+    },
+    "lead": [
+      "All one hundred and fifty Psalms of the 1650 Scottish Metrical Psalter alongside sixty engraved four-part historic tunes, John Calvin’s 1543 Preface on music, Genevan Psalms, fourteen period plates and a complete singing primer."
+    ],
+    "description": [
+      "If a Reformed or Presbyterian family or congregation could keep only one book of sacred music to preserve the historic practice of metrical psalmody and hand it down to the next generation, this volume is built to be that book. From John Calvin's Geneva and the Scottish Reformation to the Westminster Assembly and early New England, Reformed worship placed the entire Psalter in meter on the lips of ordinary men, women and children. Most printings today offer bare text with no music, no history and no instruction on how to sing the Psalms in four-part harmony.",
+      "This treasury opens with a complete, self-contained primer on metrical psalm singing. Alongside John Calvin's complete 1543 Preface to the Genevan Psalter on music in public worship, it teaches Common Meter, Long Meter, Short Meter and the historic Genevan meters, explains how to match any Psalm to any tune of its meter, and shows families and precentors how to pitch and lead unaccompanied four-part singing. The volume then prints all one hundred and fifty Psalms of the 1650 Scottish Metrical Psalter whole, with traditional second versions, meter headings and recommended tune pairings.",
+      "Alongside Scotland's Psalter stand landmark Psalms and melodies from the 1562 Genevan Psalter of Clément Marot, Theodore Beza and Louis Bourgeois, together with a historical selection from the 1640 <i>Bay Psalm Book</i>. A full tune treasury prints sixty newly engraved four-part psalm tunes drawn from the 1635 Scottish Psalter, Thomas Ravenscroft's 1621 <i>Whole Booke of Psalmes</i>, the 1562 Genevan melodies and the 1899 Scottish and Irish <i>Psalter in Metre</i>, including <i>Old 100th</i>, <i>Dundee</i>, <i>French</i>, <i>York</i>, <i>Martyrs</i>, <i>St. Anne</i>, <i>Martyrdom</i>, <i>Kilmarnock</i>, <i>Duke Street</i>, <i>Crimond</i> and <i>Old 124th</i>.",
+      "Fourteen full-color period plates from medieval psalters, Reformation woodcuts, historic title pages and paintings of Geneva, Edinburgh and the Scottish Kirk illuminate the volume with archival captions. Historical, textual and theological annotations, a glossary of psalmody terms and complete indices of meters, tunes, first lines and Scripture finish the book. This book is No. 4 of Lérins Sacred Music."
+    ],
+    "points": [
+      "Self-contained primer on psalm meters, tune pairing and four-part singing",
+      "Complete 1650 Scottish Metrical Psalter with all 150 Psalms printed whole",
+      "Sixty newly engraved four-part Scottish, English and Genevan psalm tunes",
+      "John Calvin's 1543 Preface on sacred music, Genevan Psalms and Bay Psalm",
+      "Fourteen full-color Reformation woodcuts, King David and Kirk art plates",
+      "Historical, textual and theological notes, glossary and reference indices"
+    ],
+    "contents": [
+      {
+        "part": "Part I. Introduction and Generational Primer",
+        "items": [
+          "Editors’ Introduction: Reformed Worship and the Singing of the Psalms",
+          "John Calvin’s 1543 Preface to the Genevan Psalter (Epistle to the Reader)",
+          "How to Read and Sing Metrical Psalms: Meters, Tune Pairing and Unaccompanied Four-Part Singing"
+        ]
+      },
+      {
+        "part": "Part II. The Complete 1650 Scottish Metrical Psalter",
+        "items": [
+          "Psalms 1 to 150 Printed Whole with Traditional Second Versions, Meter Headings and Tune Pairings"
+        ]
+      },
+      {
+        "part": "Part III. The Genevan Psalter and the Bay Psalm Book",
+        "items": [
+          "Landmark Psalms and Melodies of the 1562 Genevan Psalter (Marot, Beza and Bourgeois)",
+          "Historical Selection from the 1640 Bay Psalm Book"
+        ]
+      },
+      {
+        "part": "Part IV. Treasury of Sixty Engraved Four-Part Psalm Tunes",
+        "items": [
+          "Common Meter, Long Meter, Short Meter and Genevan Four-Part Tunes from 1562 to 1899"
+        ]
+      },
+      {
+        "part": "Part V. Full-Color Museum Plates and Apparatus",
+        "items": [
+          "Fourteen Full-Color Medieval Psalter, Reformation Woodcut and Scottish Kirk Plates",
+          "Historical, Textual and Theological Notes, Glossary and Reference Indices"
+        ]
+      }
+    ],
+    "coverCredit": "Front after Gerard van Honthorst, King David Playing the Harp (1622), Centraal Museum, Utrecht."
   }
 ]
