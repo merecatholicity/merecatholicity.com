@@ -508,15 +508,6 @@ main > .filter:first-child { margin-top: 18px; }
 .collection-intro h1 span { display: block; }
 .collection-intro .ornament { margin: 18px auto 20px; }
 .collection-intro > p:not(.ornament):not(.collection-kicker):not(.collection-tagline) { color: var(--ink-soft); text-align: left; }
-/* A collection's next releases (views.ts collectionReleases): a quiet box under its words, the
-   weeks read from the public schedule, each date an estimate. */
-.collection-releases { margin: 22px 0 4px; padding: 12px 16px; border-left: 3px solid var(--gold); text-align: left; }
-.collection-releases h2 { margin: 0 0 6px; font: 600 0.75rem var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
-.collection-releases ul { margin: 0; padding: 0; list-style: none; }
-.collection-releases li { margin: 4px 0; color: var(--ink-soft); overflow-wrap: anywhere; }
-.rel-week { font-weight: 600; color: var(--ink); margin-right: 4px; }
-.rel-fmt { color: var(--muted-c); font-size: 0.9rem; }
-.rel-note { margin: 8px 0 0; font-size: 0.9rem; color: var(--muted-c); }
 .collection-kicker { margin: 0; font: 600 0.75rem var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
 .collection-tagline { margin: 10px 0 0; font-style: italic; font-size: 1.15rem; color: var(--muted); }
 .part-head {
