@@ -13421,5 +13421,72 @@
       }
     ],
     "coverCredit": "Front after Gerard van Honthorst, King David Playing the Harp (1622), Centraal Museum, Utrecht."
+  },
+  {
+    "slug": "music-lutheran-chorale-treasury",
+    "title": "The Lutheran Chorale Treasury",
+    "subtitle": "Luther's Hymns, Bach Four-Part Chorales, the Sung Liturgy, and a Complete Guide to the Singing Church",
+    "author": "The Lutheran Tradition",
+    "format": "Paperback",
+    "listed": "2026-12-14",
+    "cover": "music-lutheran-chorale-treasury",
+    "collection": {
+      "slug": "lerins-sacred-music",
+      "no": 5,
+      "part": "lutheran-chorale"
+    },
+    "lead": [
+      "Martin Luther’s complete thirty-six hymns and music prefaces, over eighty four-part J. S. Bach chorale harmonizations, the sung Common Service, fourteen Cranach and Dürer period plates and a complete singing primer."
+    ],
+    "description": [
+      "If a Lutheran family, parish or choir could keep only one book of sacred music to preserve the heritage of the Singing Church and hand it down to the next generation, this volume is built to be that book. Martin Luther placed music next to theology itself, and from his 1524 Wittenberg hymnals through Paul Gerhardt, Philipp Nicolai and Johann Crüger to the four-part chorale harmonizations of Johann Sebastian Bach, the Lutheran chorale became one of the supreme monuments of Christian sacred art.",
+      "The edition opens with a self-contained generational primer on reading and singing the Lutheran chorale and the historic Divine Service. Alongside Martin Luther's own prefaces of 1524, 1538 (<i>Encomion Musices</i>), 1542 and 1545 on the office of music in the Church, it explains German bar form, rhythmic Reformation melodies, four-part choral harmony and the chanting of the liturgy. Part Two prints the complete sung ordinary of the historic 1917 <i>Common Service Book</i>, including the Kyrie, Gloria in Excelsis, Sanctus, Agnus Dei, Nunc Dimittis, Magnificat and Litany.",
+      "Part Three gathers all thirty-six hymns written by Martin Luther with their German incipits, classic English translations and historical notes. Part Four presents a full Church-year treasury of over eighty foundational Lutheran chorales by Luther, Gerhardt, Nicolai, Crüger, Decius, Franck, Rinkart and Weisse in newly engraved four-part harmonizations by Johann Sebastian Bach, accompanied by the classic English verse translations of Catherine Winkworth (<i>Lyra Germanica</i> and <i>The Chorale Book for England</i>) and the historic 1912 and 1917 Lutheran hymnals, from <i>Nun komm, der Heiden Heiland</i> and <i>Vom Himmel hoch</i> through <i>O Haupt voll Blut und Wunden</i>, <i>Christ lag in Todesbanden</i>, <i>Wachet auf</i> and <i>Ein feste Burg</i>.",
+      "Fourteen full-color period museum plates by Lucas Cranach the Elder, Albrecht Dürer, Michael Praetorius and the 1545 <i>Babstsches Gesangbuch</i> illuminate the seasons of the Church year with archival captions. Historical, liturgical and musical annotations, a glossary and complete indices close the volume. This book is No. 5 of Lérins Sacred Music."
+    ],
+    "points": [
+      "Self-contained primer on the Lutheran chorale, bar form and sung liturgy",
+      "Martin Luther's complete 36 hymns with German incipits and music prefaces",
+      "Over eighty four-part J. S. Bach chorale harmonizations across the year",
+      "The sung liturgy of the historic Lutheran Common Service newly engraved",
+      "Fourteen full-color Cranach, Dürer and Reformation period museum plates",
+      "Historical, liturgical and musical notes, glossary and reference indices"
+    ],
+    "contents": [
+      {
+        "part": "Part I. Introduction, Prefaces and Generational Primer",
+        "items": [
+          "Editors’ Introduction: The Singing Church from Wittenberg to Leipzig",
+          "Martin Luther’s Prefaces on Sacred Music (1524, 1538, 1542 and 1545)",
+          "How to Read and Sing the Lutheran Chorale: Bar Form, Four-Part Harmony and Liturgical Chant"
+        ]
+      },
+      {
+        "part": "Part II. The Sung Liturgy of the Common Service",
+        "items": [
+          "Kyrie, Gloria in Excelsis, Sanctus, Agnus Dei, Nunc Dimittis, Magnificat and Litany"
+        ]
+      },
+      {
+        "part": "Part III. The Complete Thirty-Six Hymns of Martin Luther",
+        "items": [
+          "All Thirty-Six Hymns with Original German Incipits, Classic English Translations and Notes"
+        ]
+      },
+      {
+        "part": "Part IV. The Four-Part Chorale Treasury Across the Church Year",
+        "items": [
+          "Over Eighty Foundational Chorales in Four-Part J. S. Bach Harmonizations (Advent through Trinity, Sacraments, Daily Life and Reformation)"
+        ]
+      },
+      {
+        "part": "Part V. Full-Color Museum Plates and Apparatus",
+        "items": [
+          "Fourteen Full-Color Cranach, Dürer, Praetorius and 1545 Babstsches Gesangbuch Plates",
+          "Historical, Liturgical and Musical Notes, Glossary and Reference Indices"
+        ]
+      }
+    ],
+    "coverCredit": "Front after Elias Gottlob Haussmann, Portrait of Johann Sebastian Bach (1746), Stadtgeschichtliches Museum Leipzig."
   }
 ]
