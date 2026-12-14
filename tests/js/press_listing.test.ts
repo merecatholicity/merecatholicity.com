@@ -499,3 +499,15 @@ test('authorities field validates cleanly and renders collapsible scholarly libr
   badScholars.titles[0]!.authorities = [{ field: 'Canon', scholars: [] }];
   assert.throws(() => validateCatalogue(badScholars), /needs a non-empty list of scholar names/);
 });
+
+test('title pages never display expected publication weeks or estimate disclaimers from the schedule', () => {
+  const c = makeValidCatalogue();
+  for (const t of c.titles) {
+    const h = flat(page({ kind: 'title', title: t }, c)).replace(/\s+/g, ' ');
+    assert.ok(!h.includes('book-expected'), `${t.slug}: unexpected book-expected element`);
+    assert.ok(!h.includes('expected the week of'), `${t.slug}: unexpected expected-week copy`);
+    assert.ok(!h.includes('Every date is an estimate'), `${t.slug}: unexpected estimate disclaimer`);
+  }
+  const schedHtml = flat(page({ kind: 'schedule' }, c)).replace(/\s+/g, ' ');
+  assert.ok(schedHtml.includes('Every date here is our best estimate.'));
+});
