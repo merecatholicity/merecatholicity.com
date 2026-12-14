@@ -632,22 +632,6 @@ function recommendedShelves(cat: Catalogue): TemplateResult | typeof nothing {
     </section>`)}`;
 }
 
-/** When a title is expected (marketing review, 2026-12-13: "display expected publication dates rather
- *  than exclusively showing Coming soon"): for each format the public schedule still holds for it, the
- *  first week it stands in, as the collection page reckons it. Nothing once every format is out. */
-function titleExpected(t: Title, cat: Catalogue): TemplateResult | typeof nothing {
-  const s = cat.schedule;
-  if (!s) return nothing;
-  const waits = (it: ScheduleItem, fmt: "hardcover" | "paper") => it.slug === t.slug &&
-    !(it.out || (!it.volume && !!(fmt === "hardcover" ? t.hardcover : (t.amazon || t.kindle))));
-  const first = (fmt: "hardcover" | "paper") => s.weeks.find(w => w[fmt].some(it => waits(it, fmt)));
-  const found = ([["paper", "Paperback"], ["hardcover", "Hardcover"]] as const)
-    .map(([fmt, name]) => ({ name, w: first(fmt) })).filter(x => x.w);
-  if (!found.length) return nothing;
-  return html`<p class="book-expected">${found.map((x, i) => html`${i ? " · " : ""}${x.name} expected the week of ${
-    longDate(x.w!.week)}`)}. <a href="/schedule/">Every date is an estimate</a>.</p>`;
-}
-
 function collectionPage(c: Collection, cat: Catalogue, shown: number): TemplateResult {
   const order = shelfOrder({ kind: "collection", collection: c }, cat);
   shown = drawnOf(shown, order.length);
@@ -867,7 +851,6 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
         <p class="actions">
           ${buy(t)}
         </p>
-        ${titleExpected(t, cat)}
         ${share(t, cat)}
         ${volumeSet(t, vols)}
         ${t.description.length ? html`<div class="book-desc">${t.points?.length ? html`<ul class="book-points">${

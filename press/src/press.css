@@ -955,7 +955,3 @@ main > .filter:first-child { margin-top: 18px; }
   .search-btn-top { position: absolute; top: 25px; right: var(--page-pad); background: rgba(25, 28, 32, 0.6); }
 }
 @media (max-width: 480px) { .search-btn-top { top: 16px; } }
-
-/* a title's expected week(s), under its buy line (2026-12-13) */
-.book-expected { margin: -4px 0 16px; font-size: 0.9rem; color: var(--muted-c); }
-.book-expected a { color: inherit; }
