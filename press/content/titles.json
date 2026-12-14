@@ -12606,23 +12606,29 @@
       "part": "legends"
     },
     "lead": [
-      "The legends of Adam and Eve after Eden in their three chief books, the Conflict of Adam and Eve with Satan, all four books, the Syriac Cave of Treasures, and the Life of Adam and Eve, in the translations of S. C. Malan, Sir E. A. Wallis Budge and L. S. A. Wells."
+      "The legends of Adam and Eve after Eden in their three chief books, all four books of the Conflict of Adam and Eve with Satan, the Syriac Cave of Treasures, and the Life of Adam and Eve, with St. Irenaeus, St. Ephrem the Syrian, ancient Golgotha witnesses and modern scholarship."
     ],
     "description": [
-      "Genesis says little of Adam and Eve after they left the garden. These books tell the rest. They tell of the first night outside Eden and the cave where the two lived, Satan coming to them as an angel of light, the death of Abel, Seth’s journey to Paradise for the oil of mercy, and Adam’s body carried in the ark and buried at last at Golgotha, where the cross would stand.",
-      "The Conflict of Adam and Eve with Satan, an Ethiopic book of Egyptian Christian origin, is printed in all four of its books in S. C. Malan’s translation of 1882. Its first two books are the First and Second Books of Adam and Eve of popular reprints. The Book of the Cave of Treasures, a Syriac history from the Creation to the Crucifixion, follows in Sir E. A. Wallis Budge’s translation of 1927, and last the older Jewish Life of Adam and Eve in its Latin, Greek and Slavonic forms, translated by L. S. A. Wells in 1913. There Satan tells why he fell. He would not worship Adam, made in the image of God.",
-      "Each work is printed whole.",
+      "Genesis says little of Adam and Eve after they left the garden. These books tell the stories that grew up around them. They tell of the first night outside Eden and the cave where the two lived, Satan coming to them as an angel of light, the death of Abel, Seth’s journey to Paradise for the oil of mercy, and Adam’s body carried in the ark and buried at last at Golgotha, where the cross would stand.",
+      "The Conflict of Adam and Eve with Satan, an Ethiopic work of the Eastern Christian tradition, is printed in all four of its books in S. C. Malan’s translation of 1882. Its first two books are the First and Second Books of Adam and Eve of popular reprints. The Book of the Cave of Treasures, a Syriac history from the Creation through the coming of Christ, follows in Sir E. A. Wallis Budge’s translation of 1927, and last stand the older traditions of the Life of Adam and Eve in their Latin, Greek and Slavonic forms as L. S. A. Wells translated them in 1913. There Satan tells why he fell. He would not bow before Adam, made in the image of God.",
+      "The testimony of the ancient Church is given in the words of its own writers in a dedicated fourth part. St. Irenaeus defends the salvation of Adam, Tertullian writes of his repentance, and St. Ephrem the Syrian sings of Paradise in two hymns translated by Henry Burgess. Aphrahat tells of the reign of death and its overthrow by Christ, and St. John of Damascus writes of Paradise and the Fall. St. John Chrysostom and Sts. Paula and Eustochium recount the tradition of Adam’s burial at Golgotha, while St. Jerome records his reasons for setting it aside. With their testimony stand later Eastern Christian witnesses in George Syncellus and selected passages from Solomon of Basra’s Book of the Bee.",
+      "The introduction and annotations draw upon modern scholarship cited by author and page, including Gary A. Anderson on Adam and Eve in Jewish and Christian imagination, Sebastian Brock on St. Ephrem and the Syriac theology of Paradise, John Behr on Irenaeus and the restoration of humanity, James L. Kugel on ancient Jewish expansions of Genesis, James H. Charlesworth on the textual traditions of the Life of Adam and Eve, Andrei A. Orlov on Slavonic Adamic lore and Satanael, David Allan Hubbard on Ethiopian transmission, Jean Daniélou on early Genesis exegesis, N. T. Wright and Scott W. Hahn on Adam, covenant and resurrection, and Stephen De Young on Paradise and the Cross. Where ancient witnesses or modern scholars differ, those differences are stated plainly.",
       "This book is No. 8 of Lérins Hidden Books, in its part Legends of the Patriarchs and Kings."
     ],
     "points": [
       "A new introduction on the books of Adam and Eve and how they grew",
+      "St. Irenaeus’s complete defence of the salvation of Adam",
+      "St. Ephrem the Syrian’s two hymns on Paradise in Henry Burgess’s translation",
+      "The testimony of Tertullian, Aphrahat, Chrysostom, Jerome and John of Damascus",
+      "Ancient witnesses on Adam’s burial at Golgotha and its place in Christian art",
+      "George Syncellus on the Life of Adam and extracts from the Book of the Bee",
       "A headnote to each work, and notes on the Scripture behind the stories",
-      "Notes on Paradise, the Fall and repentance in the Fathers, Ephrem among them",
-      "Notes drawing on modern scholarship, cited by name and page",
+      "Notes drawing on modern scholarship, cited by author and page",
       "A list of works cited, a glossary and an index"
     ],
     "contents": [
       {
+        "part": "Front matter",
         "items": [
           "Introduction",
           "A Note on the Texts"
@@ -12647,10 +12653,54 @@
         ]
       },
       {
+        "part": "Part IV. The Testimony of the Ancient Church",
+        "items": [
+          "I. The Repentance and Salvation of Adam (St. Irenaeus, Against Heresies III.23, and Tertullian, On Repentance XII)",
+          "II. The Hymns of Paradise (St. Ephrem the Syrian, Two Hymns on Paradise, trans. Henry Burgess, 1853)",
+          "III. Adam’s Death and the Resurrection (Aphrahat, Demonstration XXII, and St. Cyril of Jerusalem, Catechetical Lecture XIII)",
+          "IV. Adam’s Burial at Golgotha (St. John Chrysostom, Sts. Paula and Eustochium, St. Jerome and Ancient Witnesses)",
+          "V. Paradise and the Fall (St. John of Damascus, Exposition of the Orthodox Faith II.11)",
+          "VI. The Later Eastern Christian Tradition (George Syncellus on the Life of Adam, and Selected Passages from Solomon of Basra’s Book of the Bee)"
+        ]
+      },
+      {
+        "part": "Reference material",
         "items": [
           "Works Cited",
           "Glossary",
           "Index"
+        ]
+      }
+    ],
+    "authorities": [
+      {
+        "field": "Adam and Eve, Syriac Eden and Patristic Restoration",
+        "scholars": [
+          "Gary A. Anderson",
+          "Sebastian Brock",
+          "John Behr",
+          "Jean Daniélou"
+        ]
+      },
+      {
+        "field": "Ancient Jewish Expansions, Demonology and Slavonic Traditions",
+        "scholars": [
+          "James L. Kugel",
+          "James H. Charlesworth",
+          "Andrei A. Orlov",
+          "Gabriele Boccaccini",
+          "James C. VanderKam",
+          "George W. E. Nickelsburg"
+        ]
+      },
+      {
+        "field": "Biblical Theology, Covenant and Eastern Transmission",
+        "scholars": [
+          "David Allan Hubbard",
+          "Richard Bauckham",
+          "N. T. Wright",
+          "Scott W. Hahn",
+          "Stephen De Young"
         ]
       }
     ]
