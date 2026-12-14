@@ -11668,7 +11668,7 @@
     ],
     "description": [
       "The books that the King James Bible of 1611 printed between the Old Testament and the New are given here whole, in the King James Version and in its own order: the First and Second Books of Esdras, Tobit, Judith, the rest of Esther, the Wisdom of Solomon, Ecclesiasticus or the Wisdom of Jesus the son of Sirach, Baruch with the Epistle of Jeremy, the Song of the Three Holy Children, the History of Susanna, Bel and the Dragon, the Prayer of Manasses, and the First and Second Books of the Maccabees.",
-      "Most of them are Holy Scripture to the Catholic Church and to the Orthodox Churches, whose Bibles also keep 1 Esdras and the Prayer of Manasses. The Church of England reads them “for example of life and instruction of manners”, and Luther set them between the Testaments of his Bible as good and profitable to read. Here are Tobit and the angel Raphael, Judith and Holofernes, the praise of wisdom, the proverbs of Sirach, the Maccabees’ war for the Temple and the mother with her seven sons, and the Benedicite, the song of the three young men in the furnace.",
+      "Most of them are Holy Scripture to the Catholic Church and to the Orthodox Churches, whose Bibles also keep 1 Esdras and the Prayer of Manasses, printed here, and 3 Maccabees and Psalm 151, with 4 Maccabees beside them, printed in No. 2 of the shelf, The Book of Jubilees. The Church of England reads them “for example of life and instruction of manners”, and Luther set them between the Testaments of his Bible as good and profitable to read. Here are Tobit and the angel Raphael, Judith and Holofernes, the praise of wisdom, the proverbs of Sirach, the Maccabees’ war for the Temple and the mother with her seven sons, and the Benedicite, the song of the three young men in the furnace.",
       "The text is the Authorized Version in the standard text of 1769, the text of the common printings, checked against the first edition of 1611, with the translators’ italics for the words they supplied.",
       "This book has no number. It stands at the head of Lérins Hidden Books, in a part of its own, The Deuterocanonical Books."
     ],
@@ -11676,7 +11676,8 @@
       "A new introduction to each book and to its place in the Bibles of the Church",
       "Notes on names, places and the older English of the King James Version",
       "Notes on where the New Testament and the Fathers echo these books",
-      "A glossary and an index"
+      "Notes drawing on modern scholarship, cited by name and page",
+      "A list of works cited, a glossary and an index"
     ],
     "contents": [
       {
@@ -11705,6 +11706,7 @@
       },
       {
         "items": [
+          "Works Cited",
           "Glossary",
           "Index"
         ]
