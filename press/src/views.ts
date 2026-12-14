@@ -619,7 +619,8 @@ function home(cat: Catalogue, shown: number): TemplateResult {
 /** The recommendation shelves under All (owner, 2026-11-28), after Originals and only once the
  *  press's own books are all drawn: a head of their own, the thanks once, then each shelf's
  *  name (a link to its page) and its cards. */
-function recommendedShelves(cat: Catalogue): TemplateResult {
+function recommendedShelves(cat: Catalogue): TemplateResult | typeof nothing {
+  if (!cat.press.recommended.length) return nothing;
   const tag = cat.press.affiliate.tag;
   return html`<h2 class="rule-head rule-head-books" id="recommended"><span>Recommended by Lérins Press</span></h2>
     ${thanks(cat)}
@@ -681,7 +682,8 @@ const strong = (p: string) => p.split("**").map((part, i) => i % 2 ? html`<stron
 /** The thanks and the affiliate disclosure, from the heart: a gold heart, the thanks in the
  *  press's script, the words with their heart in bold, and Amazon's required line beneath. On a shelf it stands above the
  *  cards; on a book's page, beside its Amazon buttons (`small`). */
-const thanks = (cat: Catalogue, small = false) => html`<aside class=${small ? "rec-thanks rec-thanks-small" : "rec-thanks"}
+const thanks = (cat: Catalogue, small = false) => !cat.press.affiliate.thanks.length ? nothing
+  : html`<aside class=${small ? "rec-thanks rec-thanks-small" : "rec-thanks"}
   aria-label="About these links">
   <p class="rec-heart" aria-hidden="true">♥</p>
   <p class="rec-thanks-head">With our thanks</p>

@@ -44,195 +44,10 @@
     ],
     "parts": []
   },
-  "recommended": [
-    {
-      "slug": "catechisms",
-      "name": "Catechisms",
-      "short": "Catechisms",
-      "tagline": "Catechisms of the faith the press recommends",
-      "about": [
-        "Lérins Press does not print these catechisms. They are editions from other publishers that we recommend for learning the faith beside our own books."
-      ],
-      "items": [
-        {
-          "slug": "catechism-of-trent",
-          "title": "The Catechism of the Council of Trent",
-          "subtitle": "The Roman Catechism, Published by Order of St. Pius V",
-          "publisher": "Baronius Press",
-          "cover": "catechism-trent",
-          "buy": [
-            {
-              "format": "Hardcover",
-              "url": "https://www.amazon.com/dp/1905574355?linkCode=ll2&tag=lerinspress-20&linkId=73b1ad6c36c7b46dc4768ba807afe49e&language=en_US&ref_=as_li_ss_tl"
-            }
-          ],
-          "lead": [
-            "The catechism the Council of Trent called for and St. Pius V published in 1566, written for parish priests to teach the faith from."
-          ],
-          "description": [
-            "The Council of Trent asked for a catechism for the clergy, and it appeared in 1566 by order of Pope St. Pius V, which is why it is also called the Roman Catechism. It was made in the years of the Reformation to set out the Catholic faith clearly and calmly in the face of Protestant objections.",
-            "It follows the old order of instruction: the Creed, the sacraments, the Ten Commandments and the Lord's Prayer. It remains one of the fullest compendiums of the Church's traditional belief and life. This edition is a hardcover of 608 pages."
-          ]
-        },
-        {
-          "slug": "my-catholic-faith",
-          "title": "My Catholic Faith",
-          "subtitle": "The 1954 Edition",
-          "publisher": "Sarto House",
-          "cover": "catechism-my-catholic-faith",
-          "buy": [
-            {
-              "format": "Hardcover",
-              "url": "https://www.amazon.com/dp/0963903268?linkCode=ll2&tag=lerinspress-20&linkId=970f6a34ac798509743614e74157e5e6&language=en_US&ref_=as_li_ss_tl"
-            }
-          ],
-          "lead": [
-            "Bishop Louis LaRavoire Morrow's illustrated catechism, long a family favourite, in its classic 1954 edition."
-          ],
-          "description": [
-            "It teaches the faith in 193 short chapters in three parts: what to believe, what to do, and the means of grace. The text is full of quotations from Scripture, with charts, lists and diagrams, and pictures throughout.",
-            "It treats the nature of the Church and the Holy Sacrifice of the Mass at length. This edition is bound in a burgundy hardcover stamped in gold."
-          ]
-        },
-        {
-          "slug": "longer-catechism-philaret",
-          "title": "The Longer Catechism of the Eastern Orthodox Church",
-          "subtitle": "The Catechism of St. Philaret of Moscow",
-          "publisher": "Independently published",
-          "cover": "catechism-philaret",
-          "buy": [
-            {
-              "format": "Paperback",
-              "url": "https://www.amazon.com/dp/B08J5HHWX9?linkCode=ll2&tag=lerinspress-20&linkId=92b69a07965a261bbf215b4ca0835908&language=en_US&ref_=as_li_ss_tl"
-            },
-            {
-              "format": "Hardcover",
-              "url": "https://www.amazon.com/dp/B0BJX13DTM?linkCode=ll2&tag=lerinspress-20&linkId=8a46091d7fe974ca4763065e683a0548&language=en_US&ref_=as_li_ss_tl"
-            }
-          ],
-          "lead": [
-            "St. Philaret of Moscow's catechism of the Orthodox faith and way of life, in 611 questions and answers."
-          ],
-          "description": [
-            "St. Philaret, Metropolitan of Moscow, wrote the Longer Catechism to help the faithful understand the essentials of the Orthodox faith. It builds on the three pillars of faith, hope and love: under faith it treats the Creed, under hope the Lord's Prayer and the Beatitudes, and under love the Ten Commandments.",
-            "Its answers are short and exact. Christian hope, it says, is “the resting of the heart on God, with the full trust that he ever cares for our salvation, and will give us the happiness he has promised.” This edition adds his Shorter Catechism and a sermon of his on the Cross of Christ.",
-            "It is offered in two bindings: paperback, and hardcover."
-          ]
-        },
-        {
-          "slug": "holy-standards",
-          "title": "The Holy Standards",
-          "subtitle": "The Creeds, Confessions of Faith, and Catechisms of the Eastern Orthodox Church",
-          "publisher": "Independently published",
-          "cover": "catechism-holy-standards",
-          "buy": [
-            {
-              "format": "Paperback",
-              "url": "https://www.amazon.com/dp/B08MHPYQGK?linkCode=ll2&tag=lerinspress-20&linkId=913083da266df9230fa6ddbcd0b5b588&language=en_US&ref_=as_li_ss_tl"
-            },
-            {
-              "format": "Hardcover",
-              "url": "https://www.amazon.com/dp/B0BJYJTG1Z?linkCode=ll2&tag=lerinspress-20&linkId=45ad3957ce9f935acd9dfc298fe321e7&language=en_US&ref_=as_li_ss_tl"
-            }
-          ],
-          "lead": [
-            "The Orthodox Church's creeds, confessions and catechisms gathered in one volume, its compiler says for the first time in English."
-          ],
-          "description": [
-            "It holds the Nicene-Constantinopolitan Creed, the Athanasian Creed, the Confession of Chalcedon, the Confession of Dositheus, the Shorter and Longer Catechisms of St. Philaret of Moscow, the Catechism of St. Peter Mogila, and the Synodikon of Orthodoxy.",
-            "These are the statements of faith the Orthodox Church has formally approved, put together for the instruction of the faithful: summaries of the faith that have stood the test of time, in the Church's own words rather than any one writer's.",
-            "It is offered in two bindings: paperback, and hardcover."
-          ]
-        },
-        {
-          "slug": "concordia-pocket",
-          "title": "Concordia: The Lutheran Confessions",
-          "subtitle": "Pocket Edition",
-          "publisher": "Concordia Publishing House",
-          "binding": "Paperback, 4 x 6.5 in.",
-          "cover": "catechism-concordia-pocket",
-          "buy": [
-            {
-              "format": "Paperback",
-              "url": "https://www.amazon.com/dp/0758617208?linkCode=ll2&tag=lerinspress-20&linkId=658cf54d443e1b5776c3525363d9b6fd&language=en_US&ref_=as_li_ss_tl"
-            }
-          ],
-          "lead": [
-            "The Book of Concord, the Lutheran churches' confession since 1580, whole and in a pocket-sized reader's edition: the creeds, the Augsburg Confession, both of Luther's catechisms, the Smalcald Articles and the Formula of Concord."
-          ],
-          "description": [
-            "The Book of Concord gathers the confessions the Lutheran churches subscribe: the three ecumenical creeds, the Augsburg Confession and its Apology, the Smalcald Articles and the Treatise on the Power and Primacy of the Pope, Luther's Small and Large Catechisms, and the Formula of Concord. Together they set out what the Lutheran Reformation taught on the Trinity, original sin, justification by faith, Baptism, the Lord's Supper, repentance, the Church and the Christian life.",
-            "Concordia Publishing House's Pocket Edition gives the whole text in clear, updated English at 4 by 6.5 inches, in 9.5-point type, with page numbers that match its full-size reader's edition and a reading guide for going through the Book of Concord in a year. It is a paperback."
-          ]
-        },
-        {
-          "slug": "westminster-standards",
-          "title": "The Westminster Confession of Faith and Catechisms",
-          "subtitle": "As Adopted by the Presbyterian Church in America, with Proof Texts",
-          "publisher": "Christian Education and Publications",
-          "cover": "catechism-westminster",
-          "buy": [
-            {
-              "format": "Hardcover",
-              "url": "https://www.amazon.com/dp/0979377005?linkCode=ll2&tag=lerinspress-20&linkId=cc70d4461cfe193508c2e5683a683ea1&language=en_US&ref_=as_li_ss_tl"
-            }
-          ],
-          "lead": [
-            "The Westminster Standards, the Confession with the Larger and Shorter Catechisms, in the text the Presbyterian Church in America has adopted."
-          ],
-          "description": [
-            "The Westminster Assembly drew up the Confession of Faith in 1646 and the Larger and Shorter Catechisms in 1647, and they have been the doctrinal standards of the Presbyterian churches ever since.",
-            "This edition prints all three in the form adopted by the General Assembly of the Presbyterian Church in America, with the Scripture proof texts set out in full from the King James Version. It is a small hardcover, 4¾ by 7¼ inches, made to be carried."
-          ]
-        },
-        {
-          "slug": "three-forms-of-unity",
-          "title": "The Three Forms of Unity",
-          "subtitle": "Belgic Confession of Faith, Heidelberg Catechism & Canons of Dort",
-          "publisher": "Solid Ground Christian Books",
-          "cover": "catechism-three-forms",
-          "buy": [
-            {
-              "format": "Paperback",
-              "url": "https://www.amazon.com/dp/159925378X?linkCode=ll2&tag=lerinspress-20&linkId=25ed940e8fd05d9c43e546a6cf762f29&language=en_US&ref_=as_li_ss_tl"
-            }
-          ],
-          "lead": [
-            "The doctrinal standards of the Dutch Reformed churches, the Belgic Confession, the Heidelberg Catechism and the Canons of Dort, in one small volume."
-          ],
-          "description": [
-            "Guido de Brès wrote the Belgic Confession in 1561, the Heidelberg Catechism was published in 1563, and the Synod of Dort drew up its Canons in 1618 and 1619. Together they became the Three Forms of Unity, the common confession of the Reformed churches of the Netherlands and their daughters abroad.",
-            "This edition is the one edited and introduced by Joel Beeke of Puritan Reformed Theological Seminary, with a Scripture index. It adds the three ecumenical creeds: the Apostles’, the Nicene and the Athanasian. It is a paperback of 176 pages."
-          ]
-        },
-        {
-          "slug": "book-of-common-prayer-1928",
-          "title": "The 1928 Book of Common Prayer",
-          "publisher": "Oxford University Press",
-          "cover": "catechism-bcp-1928",
-          "buy": [
-            {
-              "format": "Hardcover",
-              "url": "https://www.amazon.com/dp/0195285069?linkCode=ll2&tag=lerinspress-20&linkId=ff51fd842bb349ea9a6d68de3656a503&language=en_US&ref_=as_li_ss_tl"
-            }
-          ],
-          "lead": [
-            "The traditional American prayer book, its catechism set in the Offices of Instruction, in the majesty of the King James tongue."
-          ],
-          "description": [
-            "The Book of Common Prayer of 1928 was the prayer book of the Episcopal Church until 1979 and is still the book of many traditional Anglicans. Beside the daily offices, the Holy Communion and the Psalter, it carries the Church's catechism in the Offices of Instruction, where the Creed, the Commandments, the Lord's Prayer and the sacraments are taught by question and answer.",
-            "This Oxford edition adds presentation pages with certificates of Baptism, Confirmation and Marriage. It is bound in a burgundy hardcover stamped with a gold cross."
-          ]
-        }
-      ]
-    }
-  ],
+  "recommended": [],
   "affiliate": {
-    "tag": "lerinspress-20",
-    "thanks": [
-      "Thank you for buying through these links. The Amazon links here are affiliate links: when you buy through one, Amazon pays a small commission, **at no extra cost to you, and it helps support the Mere Catholicity Project.** We are grateful for every one.",
-      "As an Amazon Associate, Lérins Press earns from qualifying purchases."
-    ]
+    "tag": "",
+    "thanks": []
   },
   "collections": [
     {
@@ -560,6 +375,18 @@
           "tagline": "Luther’s hymns, Bach four-part chorales and the sung liturgy of the Evangelical Catholic Church"
         }
       ]
+    },
+    {
+      "slug": "lerins-catechisms",
+      "name": "Catechisms",
+      "short": "Catechisms",
+      "tagline": "Historic catechisms, confessions and prayer books of the Christian traditions",
+      "accent": "#6e4b1f",
+      "about": [
+        "Before the divisions of the modern world, each great Christian tradition set down the faith it received in a book meant to be learned by heart, taught in the parish, and handed from parents to children: the Catechism of the Council of Trent, St. Philaret’s Longer Catechism of the Eastern Orthodox Church, the Lutheran Book of Concord, the Westminster Standards, the Three Forms of Unity, and the 1928 Book of Common Prayer.",
+        "Lérins Press publishes these monumental works in its own illustrated editions, set from their authentic historic texts and accompanied by period artwork drawn from the art, iconography, woodcuts and architecture of each tradition’s own world. Each work stands intact in its original form, with light historical notes marking where conservative confessional churches still faithful to the standard have adopted a settled textual amendment."
+      ],
+      "parts": []
     }
   ],
   "privacy": [

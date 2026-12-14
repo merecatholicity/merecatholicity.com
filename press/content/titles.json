@@ -13493,5 +13493,324 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "catechism-of-trent",
+    "title": "The Catechism of the Council of Trent",
+    "subtitle": "The Roman Catechism, Issued by Order of Pope St. Pius V",
+    "author": "The Council of Trent",
+    "format": "Hardcover",
+    "listed": "2026-12-14",
+    "cover": "catechism-of-trent",
+    "collection": {
+      "slug": "lerins-catechisms",
+      "no": 1,
+      "part": ""
+    },
+    "lead": [
+      "The catechism the Council of Trent called for and Pope St. Pius V published in 1566, in the 1923 McHugh and Callan translation, illustrated with sixteenth-century Roman art."
+    ],
+    "description": [
+      "The Council of Trent called for a clear, authoritative manual of Christian doctrine for parish priests, and Pope St. Pius V published it in 1566 as the <i>Catechism of the Council of Trent</i>, also known as the Roman Catechism. Prepared by theologians under St. Charles Borromeo, it set forth the traditional Catholic faith calmly and methodically in the century of the Reformation.",
+      "This edition prints the complete text in the renowned 1923 first edition translation of John A. McHugh, O.P., and Charles J. Callan, O.P., across all four classic divisions of Christian instruction, the Apostles’ Creed, the Seven Sacraments, the Ten Commandments, and the Lord’s Prayer. The classic text stands intact and unmodernized, accompanied by a concise historical introduction and light historical notes.",
+      "Throughout the volume stand period paintings, frescoes and engravings from sixteenth-century Rome and the Counter-Reformation, including Pasquale Cati’s 1588 fresco of the Council of Trent in Santa Maria in Trastevere. No AI imagery is used anywhere in the book.",
+      "This book is No. 1 of the Lérins Press Catechisms collection."
+    ],
+    "points": [
+      "Period 16th-century Roman and Counter-Reformation art throughout",
+      "Complete 1923 McHugh and Callan first edition English translation",
+      "A concise new introduction on the making of the Roman Catechism",
+      "Light historical notes preserving the classic text intact",
+      "Complete four-part structure covering Creed, Sacraments, Decalogue and Prayer"
+    ],
+    "contents": [
+      {
+        "part": "Front matter",
+        "items": [
+          "Introduction",
+          "Translators’ Preface (1923)",
+          "Introductory"
+        ]
+      },
+      {
+        "part": "The Catechism of the Council of Trent",
+        "items": [
+          "Part I: The Creed (Articles I–XII)",
+          "Part II: The Sacraments (Baptism, Confirmation, Eucharist, Penance, Extreme Unction, Holy Orders, Matrimony)",
+          "Part III: The Decalogue (The Ten Commandments)",
+          "Part IV: The Lord’s Prayer (The Seven Petitions and Conclusion)"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "longer-catechism-philaret",
+    "title": "The Longer Catechism of the Eastern Orthodox Church",
+    "subtitle": "With the Shorter Catechism, by St. Philaret of Moscow",
+    "author": "St. Philaret of Moscow",
+    "format": "Hardcover",
+    "listed": "2026-12-14",
+    "cover": "longer-catechism-philaret",
+    "collection": {
+      "slug": "lerins-catechisms",
+      "no": 2,
+      "part": ""
+    },
+    "lead": [
+      "St. Philaret of Moscow’s Longer Catechism (611 questions and answers) bound with his Shorter Catechism in R. W. Blackmore’s classic 1845 translation, illustrated with historic Orthodox icons."
+    ],
+    "description": [
+      "St. Philaret, Metropolitan of Moscow, compiled the <i>Longer Catechism of the Orthodox, Catholic, Eastern Church</i> for the instruction of the faithful, and the Most Holy Governing Synod approved it in 1839. Built upon the three theological virtues of faith, hope and love, it expounds the Nicene-Constantinopolitan Creed under faith, the Lord’s Prayer and the Beatitudes under hope, and the Ten Commandments under love.",
+      "This edition prints all 611 questions and answers of the Longer Catechism alongside all 96 questions and answers of St. Philaret’s <i>Shorter Catechism</i> in the classic English translation of R. W. Blackmore (1845), as preserved in Philip Schaff’s <i>Creeds of Christendom</i> (1877) and checked against the 1845 printing. The historic text stands intact, accompanied by a concise introduction and light notes glossing liturgical and historical terms.",
+      "Traditional Byzantine and Russian Orthodox iconography accompanies the text throughout, opening with Theophanes the Greek’s fifteenth-century icon of the Transfiguration. No AI imagery is used anywhere in the book.",
+      "This book is No. 2 of the Lérins Press Catechisms collection."
+    ],
+    "points": [
+      "Historic Byzantine and Russian Orthodox icons paired with each part",
+      "Complete Longer Catechism of 1839 in all 611 questions and answers",
+      "Includes St. Philaret’s Shorter Catechism in R. W. Blackmore’s translation",
+      "A concise introduction and light notes on Orthodox liturgical terms",
+      "Classic text preserved intact from Blackmore’s 1845 edition"
+    ],
+    "contents": [
+      {
+        "part": "Front matter",
+        "items": [
+          "Introduction"
+        ]
+      },
+      {
+        "part": "The Longer Catechism (1839)",
+        "items": [
+          "Introduction (Questions 1–65)",
+          "Part I: On Faith — The Nicene-Constantinopolitan Creed (Questions 66–385)",
+          "Part II: On Hope — The Lord’s Prayer and the Beatitudes (Questions 386–480)",
+          "Part III: On Love — The Ten Commandments and Conclusion (Questions 481–611)"
+        ]
+      },
+      {
+        "part": "The Shorter Catechism",
+        "items": [
+          "Introduction, the Creed, the Lord’s Prayer, and the Ten Commandments (Questions 1–96)"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "book-of-concord",
+    "title": "The Book of Concord",
+    "subtitle": "The Confessions of the Evangelical Lutheran Church",
+    "author": "Martin Luther, Philip Melanchthon, and the Lutheran Confessors",
+    "format": "Hardcover",
+    "listed": "2026-12-14",
+    "cover": "book-of-concord",
+    "collection": {
+      "slug": "lerins-catechisms",
+      "no": 3,
+      "part": ""
+    },
+    "lead": [
+      "The complete Lutheran Confessions of 1580 in the 1921 Concordia Triglotta translation, in two volumes, illustrated with sixteenth-century German Reformation paintings and woodcuts."
+    ],
+    "description": [
+      "Published at Dresden on 25 June 1580, the fiftieth anniversary of the Diet of Augsburg, the <i>Book of Concord</i> gathers the doctrinal confessions to which the historic Lutheran churches subscribe. Across its pages stand the three Ecumenical Creeds, the Augsburg Confession and Philip Melanchthon’s Apology, Martin Luther’s Smalcald Articles, the Treatise on the Power and Primacy of the Pope, Luther’s Small and Large Catechisms, and the Formula of Concord.",
+      "This Lérins Press edition prints the complete English text of F. Bente and W. H. T. Dau’s landmark <i>Concordia Triglotta</i> (1921) in two volumes, retaining standard confessional paragraph numbering throughout. Volume I holds the Preface of 1580, the Three Ecumenical Creeds, the Augsburg Confession and its Apology. Volume II holds the Smalcald Articles, the Treatise on the Power and Primacy of the Pope, the Small and Large Catechisms, and the Epitome and Solid Declaration of the Formula of Concord.",
+      "Sixteenth-century German Reformation artwork accompanies both volumes, drawn from the paintings and woodcuts of Lucas Cranach the Elder and Younger, Albrecht Dürer and Hans Holbein the Younger, opening with Cranach’s 1547 Wittenberg Altarpiece. Light historical notes preserve the original text intact for confessional readers.",
+      "This set is No. 3 of the Lérins Press Catechisms collection."
+    ],
+    "points": [
+      "16th-century Reformation paintings and woodcuts by Cranach and Dürer",
+      "Complete 1921 Concordia Triglotta English text in two volumes",
+      "All ten Lutheran confessional writings with standard paragraph numbers",
+      "A concise historical introduction and light textual notes",
+      "Original 1580 confessions preserved intact without modern alteration"
+    ],
+    "contents": [
+      {
+        "part": "Volume I",
+        "items": [
+          "Introduction",
+          "Preface to the Christian Book of Concord (1580)",
+          "The Three Ecumenical Creeds (Apostles’, Nicene, Athanasian)",
+          "The Augsburg Confession (1530)",
+          "The Apology of the Augsburg Confession (1531)"
+        ]
+      },
+      {
+        "part": "Volume II",
+        "items": [
+          "The Smalcald Articles (1537)",
+          "Treatise on the Power and Primacy of the Pope (1537)",
+          "Dr. Martin Luther’s Small Catechism (1529)",
+          "Dr. Martin Luther’s Large Catechism (1529)",
+          "The Formula of Concord: The Epitome (1577)",
+          "The Formula of Concord: The Solid Declaration (1577)"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "westminster-standards",
+    "title": "The Westminster Standards",
+    "subtitle": "The Confession of Faith, Larger Catechism, and Shorter Catechism",
+    "author": "The Westminster Assembly",
+    "format": "Hardcover",
+    "listed": "2026-12-14",
+    "cover": "westminster-standards",
+    "collection": {
+      "slug": "lerins-catechisms",
+      "no": 4,
+      "part": ""
+    },
+    "lead": [
+      "The complete Westminster Confession of Faith, Larger Catechism, and Shorter Catechism in their authentic historic text with Scripture proofs, illustrated with seventeenth-century British and Scottish art."
+    ],
+    "description": [
+      "Summoned to Westminster Abbey in 1643, the Westminster Assembly of Divines drew up the <i>Confession of Faith</i> in 1646 and the <i>Larger</i> and <i>Shorter Catechisms</i> in 1647 and 1648. Together these three writings have stood for nearly four centuries as the doctrinal standards of the Presbyterian churches across Scotland, Britain, America and the world.",
+      "This Lérins Press edition prints all three standards complete in their authentic historic text, all thirty-three chapters of the Confession of Faith with Scripture proof references, all 196 questions and answers of the Larger Catechism, and all 107 questions and answers of the Shorter Catechism with Scripture proofs. Original 1647 readings stand intact in the text, while light historical footnotes record where conservative confessional Presbyterian churches adopted settled amendments such as the 1788 American magistrate revisions and Chapter 25.6.",
+      "Period British and Scottish historical paintings, Westminster Abbey engravings by Wenceslaus Hollar and portraits of the Westminster divines accompany the text throughout, opening with John Rogers Herbert’s painting of the Westminster Assembly in the Jerusalem Chamber. No AI imagery is used anywhere in the book.",
+      "This book is No. 4 of the Lérins Press Catechisms collection."
+    ],
+    "points": [
+      "17th-century British and Scottish Reformation paintings and engravings",
+      "Complete Confession of Faith, Larger Catechism and Shorter Catechism",
+      "Original 1646 and 1647 Westminster text preserved intact throughout",
+      "Scripture proof references and a concise new historical introduction",
+      "Light footnotes marking settled conservative Presbyterian amendments"
+    ],
+    "contents": [
+      {
+        "part": "Front matter",
+        "items": [
+          "Introduction"
+        ]
+      },
+      {
+        "part": "The Westminster Standards (1646–1648)",
+        "items": [
+          "The Westminster Confession of Faith (Chapters I–XXXIII)",
+          "The Westminster Larger Catechism (Questions 1–196)",
+          "The Westminster Shorter Catechism (Questions 1–107)"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "three-forms-of-unity",
+    "title": "The Three Forms of Unity",
+    "subtitle": "The Belgic Confession, Heidelberg Catechism, and Canons of Dort, with the Three Ecumenical Creeds",
+    "author": "Guido de Brès, Zacharias Ursinus, Caspar Olevianus, and the Synod of Dort",
+    "format": "Hardcover",
+    "listed": "2026-12-14",
+    "cover": "three-forms-of-unity",
+    "collection": {
+      "slug": "lerins-catechisms",
+      "no": 5,
+      "part": ""
+    },
+    "lead": [
+      "The historic standards of the Continental Reformed churches, the Belgic Confession, Heidelberg Catechism and unabridged Canons of Dort with the Three Ecumenical Creeds, illustrated with Dutch Golden Age art."
+    ],
+    "description": [
+      "Three historic documents form the common confessional standard of the Continental and Dutch Reformed churches: Guido de Brès’s <i>Belgic Confession</i> of 1561, the <i>Heidelberg Catechism</i> of 1563 organized into fifty-two Lord’s Days, and the <i>Canons of the Synod of Dort</i> of 1618 and 1619. Together with the Apostles’, Nicene and Athanasian Creeds, they bind the Reformed churches to the faith of the ancient Catholic Church.",
+      "This Lérins Press edition prints all three standards complete in classic historic English, including all thirty-seven articles of the Belgic Confession, all 129 questions and answers of the Heidelberg Catechism with Scripture citations, and the unabridged Canons of Dort with all five Heads of Doctrine, every Rejection of Errors section, and the Conclusion in Thomas Scott’s 1818 translation. Original readings stand intact in the text, while light historical footnotes record where conservative Reformed synods adopted settled amendments such as on Belgic Article 36 and Heidelberg Question 80.",
+      "Period Dutch Golden Age and Reformation artwork accompanies the text throughout, including Pouwels Weyts’s 1621 painting of the Synod of Dordrecht, church interiors by Pieter Saenredam and biblical works by Rembrandt. No AI imagery is used anywhere in the book.",
+      "This book is No. 5 of the Lérins Press Catechisms collection."
+    ],
+    "points": [
+      "17th-century Dutch Golden Age paintings, church interiors and etchings",
+      "Complete Belgic Confession, Heidelberg Catechism and unabridged Dort",
+      "Includes the Apostles’, Nicene and Athanasian Creeds in full",
+      "Original historic English texts preserved intact with light footnotes",
+      "Notes marking settled conservative Reformed synodical amendments"
+    ],
+    "contents": [
+      {
+        "part": "Front matter",
+        "items": [
+          "Introduction"
+        ]
+      },
+      {
+        "part": "The Ecumenical Creeds",
+        "items": [
+          "The Apostles’ Creed",
+          "The Nicene Creed",
+          "The Athanasian Creed"
+        ]
+      },
+      {
+        "part": "The Three Forms of Unity",
+        "items": [
+          "The Belgic Confession of Faith (1561, revised 1619, Articles I–XXXVII)",
+          "The Heidelberg Catechism (1563, 52 Lord’s Days, Questions 1–129)",
+          "The Canons of the Synod of Dort (1618–1619, Five Heads of Doctrine, Rejection of Errors, and Conclusion)"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "book-of-common-prayer-1928",
+    "title": "The 1928 Book of Common Prayer",
+    "subtitle": "According to the Use of the Protestant Episcopal Church in the United States of America",
+    "author": "The Episcopal Church",
+    "format": "Hardcover",
+    "listed": "2026-12-14",
+    "cover": "book-of-common-prayer-1928",
+    "collection": {
+      "slug": "lerins-catechisms",
+      "no": 6,
+      "part": ""
+    },
+    "lead": [
+      "The classic 1928 American Book of Common Prayer complete with Daily Offices, Holy Communion, Offices of Instruction, the Psalter, Ordinal and Thirty-Nine Articles, illustrated with historic English cathedral and liturgical art."
+    ],
+    "description": [
+      "The 1928 <i>Book of Common Prayer</i> stands as the classic American heir to Thomas Cranmer’s prayer books of 1549 and 1662, keeping the cadence of King James English and the ordered rhythm of daily prayer, the Christian Year and the sacraments. Long the standard of the Episcopal Church and still treasured by traditional Anglicans and Anglo-Catholics, it unites worship, Scripture and catechesis in one book.",
+      "This Lérins Press edition prints the complete official 1928 text intact without modern alteration, holding the Preface, Calendar and Tables, Daily Morning and Evening Prayer, the Litany, the Holy Communion with its historic manual acts, all one hundred Propers of the Christian Year, Baptism, the Offices of Instruction and Catechism, Confirmation, Matrimony, Visitation of the Sick, Burial of the Dead, the complete Psalter of 150 Psalms, the Ordinal, Family Prayer and the Thirty-Nine Articles of Religion.",
+      "Period English cathedral paintings, Tudor and Caroline engravings, Pre-Raphaelite stained glass and medieval Psalter illuminations accompany the text throughout, opening with John Constable’s 1823 painting of Salisbury Cathedral. Light historical notes trace the American book’s continuity with 1662 and the Scottish and Nonjuring tradition.",
+      "This book is No. 6 of the Lérins Press Catechisms collection."
+    ],
+    "points": [
+      "Historic English cathedral paintings, stained glass and Psalter art",
+      "Complete official 1928 American Book of Common Prayer intact",
+      "Includes Daily Offices, Holy Communion, all 100 Propers and 150 Psalms",
+      "Offices of Instruction, Catechism, Ordinal and all 39 Articles included",
+      "A concise introduction and light historical notes for traditional readers"
+    ],
+    "contents": [
+      {
+        "part": "Front matter and Daily Offices",
+        "items": [
+          "Introduction",
+          "The Ratification, Preface, Calendar and Tables",
+          "Daily Morning Prayer and Daily Evening Prayer",
+          "Prayers and Thanksgivings, the Litany, and the Penitential Office"
+        ]
+      },
+      {
+        "part": "The Eucharist and the Christian Year",
+        "items": [
+          "The Order for the Administration of the Lord’s Supper, or Holy Communion",
+          "The Collects, Epistles, and Gospels (All 100 Propers)"
+        ]
+      },
+      {
+        "part": "Sacraments, Instruction, and Pastoral Offices",
+        "items": [
+          "The Ministration of Holy Baptism",
+          "Offices of Instruction and A Catechism",
+          "The Order of Confirmation, Matrimony, Churching of Women, Visitation of the Sick, and Burial of the Dead"
+        ]
+      },
+      {
+        "part": "Psalter, Ordinal, and Articles",
+        "items": [
+          "The Psalter, or Psalms of David (Psalms 1–150)",
+          "The Ordinal, Consecration of a Church, Institution of Ministers, and Family Prayer",
+          "Articles of Religion (Articles I–XXXIX)"
+        ]
+      }
+    ]
   }
 ]
