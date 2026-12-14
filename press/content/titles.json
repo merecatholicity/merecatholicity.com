@@ -11662,13 +11662,15 @@
       "The fourteen books the King James Bible of 1611 printed between the Old Testament and the New are given here whole, in the Authorized Version. In their 1611 order, they are the First and Second Books of Esdras, Tobit, Judith, the Rest of Esther, the Wisdom of Solomon, Ecclesiasticus or the Wisdom of Jesus the Son of Sirach, Baruch with the Epistle of Jeremy, the Song of the Three Holy Children, the History of Susanna, Bel and the Dragon, the Prayer of Manasses, and the First and Second Books of the Maccabees. Most of them are Holy Scripture to the Catholic Church and to the Orthodox Churches, with 1 Esdras and the Prayer of Manasses kept in Orthodox Bibles and 2 Esdras and the Prayer of Manasses printed in the appendix of the Clementine Vulgate. The Church of England reads them “for example of life and instruction of manners” under Article VI, Martin Luther set them between the Testaments as good and profitable to read, and the Westminster Confession set them apart from the canon. The wider Eastern biblical writings beyond the King James Apocrypha (3 and 4 Maccabees, Psalm 151, 2 Baruch and the Syriac psalms) appear in No. 2, The Book of Jubilees.",
       "The complete standard 1769 King James text preserves the translators’ italics and brackets while restoring the original 1611 chapter summaries, all 295 original translators’ marginal notes (alternative readings and Greek and Latin renderings, clearly set apart from the editors’ notes), the Epistle Dedicatory to King James, The Translators to the Reader in full, and the fifteen historical rules of translation, alongside a historical account of the Second Cambridge Company and Samuel Ward’s surviving notebook (MS Ward B, covering 1 Esdras, Wisdom 3-4 and Judith 2:26). A clearly marked textual supplement adds the recovered seventy verses of the Second Book of Esdras (7:36-105) in the 1895 Revised Version, with a verse-numbering guide.",
       "Per-book patristic testimony is joined by an appendix, The Testimony of the Ancient Church. It includes St. Jerome’s prefaces, St. Augustine’s canonical discussions, the correspondence of Origen and Julius Africanus on Susanna, Hippolytus, St. Cyprian, St. Athanasius’s Festal Letter XXXIX, St. Cyril of Jerusalem, Rufinus, the Apostolic Constitutions, the Councils of Hippo and Carthage, St. Gregory Nazianzen, St. Ambrose and St. John Chrysostom.",
-      "The introductions and provenance-labeled annotations draw upon and cite by author and page the published work of Bruce M. Metzger and Stephen De Young on the Apocrypha and the historic canons, N. T. Wright, Richard Bauckham, Scott W. Hahn and Jean Daniélou on Second Temple Judaism, covenant, resurrection and early Christian reception, and John J. Collins, James C. VanderKam, James L. Kugel, Loren T. Stuckenbruck, George W. E. Nickelsburg and James H. Charlesworth on textual history, the Dead Sea Scrolls and early Jewish interpretation. Comparative canonical tables, an Esdras and Septuagint concordance, chronology, a Hasmonean genealogy, maps, and indices of New Testament parallels and patristic citations complete the volume."
+      "The introductions and provenance-labeled annotations draw upon and cite by author and page the published work of Bruce M. Metzger and Stephen De Young on the Apocrypha and the historic canons, N. T. Wright, Richard Bauckham and Jean Daniélou on Second Temple Judaism, covenant, resurrection and early Christian reception, and John J. Collins, James C. VanderKam, James L. Kugel, Loren T. Stuckenbruck, George W. E. Nickelsburg and James H. Charlesworth on textual history, the Dead Sea Scrolls and early Jewish interpretation. Comparative canonical tables, an Esdras and Septuagint concordance, chronology, a Hasmonean genealogy, maps, and indices of New Testament parallels and patristic citations complete the volume.",
+      "A modern textual apparatus supplements the original marginal notes of 1611 with alternative renderings from the ancient languages, significant manuscript variants, and readings brought to light by subsequent discoveries and textual scholarship. The King James text itself remains unchanged."
     ],
     "points": [
       "New introductions to all fourteen books and their place across Church Bibles",
       "An account of the 1611 translators, their rules and Samuel Ward’s draft",
       "A Patristic Appendix gathering St. Jerome, St. Augustine and early Fathers",
       "Notes on the older English, textual history, the New Testament and Fathers",
+      "Alternative renderings and textual variants from ancient manuscript evidence",
       "Modern scholarship cited by author and page across all fourteen books",
       "Canonical tables, maps, chronology, works cited, a glossary and indices"
     ],
@@ -11735,7 +11737,6 @@
         "scholars": [
           "N. T. Wright",
           "Richard Bauckham",
-          "Scott W. Hahn",
           "Jean Daniélou"
         ]
       },
