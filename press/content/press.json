@@ -520,6 +520,46 @@
           "tagline": "The Jewish mystics in their own books, the gnostics in their witnesses"
         }
       ]
+    },
+    {
+      "slug": "lerins-sacred-music",
+      "name": "Lérins Sacred Music",
+      "short": "Sacred Music",
+      "tagline": "The historic chant, psalmody and hymnody of the Church",
+      "accent": "#a32b24",
+      "about": [
+        "From the earliest centuries the Church has sung the faith before it argued it. St. Augustine wrote that singing belongs to one who loves, and each historic branch of Christendom shaped a distinct musical inheritance to carry the Psalms, the liturgy and the great hymns from one generation to the next.",
+        "Lérins Sacred Music gathers that inheritance in five heirloom volumes, one for each of the great historic traditions of liturgical song. Roman Catholic Gregorian chant stands beside Eastern Orthodox Byzantine and Slavic chant, English plainsong and Anglican hymnody, Reformed and Scottish metrical psalmody, and the Lutheran chorale and sung liturgy.",
+        "Every volume is conceived as the single book a family, parish or choir could keep and hand down so that a tradition of worship is never lost. Each opens with a self-contained primer teaching how to read and sing its music from first principles, followed by newly engraved musical scores, the complete historic texts and classic translations, period artwork drawn from manuscripts, icons and engravings of the era, and scholarly historical and liturgical notes.",
+        "Each tradition is presented whole and on its own terms, with its own texts, notation, rubrics and history. Together the five volumes preserve the voice of historic Christian worship for readers, singers and congregations today."
+      ],
+      "parts": [
+        {
+          "slug": "western-chant",
+          "name": "Roman Catholic Chant",
+          "tagline": "Gregorian plainchant, the Vatican Kyriale and the Latin hymns of the Roman Rite"
+        },
+        {
+          "slug": "eastern-chant",
+          "name": "Eastern Orthodox Chant",
+          "tagline": "Byzantine eight-tone chant, Slavic liturgical song and the hymns of the Eastern Church"
+        },
+        {
+          "slug": "anglican-song",
+          "name": "Anglican Plainsong and Hymnody",
+          "tagline": "Merbecke’s 1550 plainsong, the pointed Psalter and the classics of English hymnody"
+        },
+        {
+          "slug": "reformed-psalmody",
+          "name": "Reformed Metrical Psalmody",
+          "tagline": "The 1650 Scottish Metrical Psalter, the Genevan Psalms and historic four-part tunes"
+        },
+        {
+          "slug": "lutheran-chorale",
+          "name": "Lutheran Chorale and Liturgy",
+          "tagline": "Luther’s hymns, Bach four-part chorales and the sung liturgy of the Evangelical Catholic Church"
+        }
+      ]
     }
   ],
   "privacy": [
