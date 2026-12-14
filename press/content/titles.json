@@ -12452,8 +12452,8 @@
   {
     "slug": "gnostic-heresies",
     "title": "The Gnostic Heresies",
-    "subtitle": "The Gnostic Systems and Fragments as Recorded by Irenaeus, Hippolytus, Clement of Alexandria and Origen",
-    "author": "Irenaeus, Hippolytus, Clement of Alexandria and Origen",
+    "subtitle": "The Gnostic Systems and Fragments as Recorded by Irenaeus, Hippolytus, Clement of Alexandria, Origen and Epiphanius",
+    "author": "Irenaeus, Hippolytus, Clement of Alexandria, Origen and Epiphanius",
     "format": "Paperback",
     "listed": "2026-11-29",
     "cover": "gnostic-heresies",
@@ -12463,12 +12463,12 @@
       "part": "kabbalah"
     },
     "lead": [
-      "What the gnostic teachers of the second century taught, in the words the Fathers who answered them recorded and quoted, from the first book of Irenaeus’s Against Heresies, Books V to VIII of the Refutation of All Heresies, Clement of Alexandria’s quotations of Valentinus, Basilides and Isidore, and Origen’s answers to Heracleon, each Father named as the witness."
+      "What the gnostic teachers of the second century taught, in the words the Fathers who answered them recorded and quoted, from the first book of Irenaeus’s Against Heresies, Books V to VIII of the Refutation of All Heresies, Clement of Alexandria’s quotations of Valentinus, Basilides and Isidore and his Excerpts from Theodotus, Origen’s answers to Heracleon, and Ptolemy’s Letter to Flora as Epiphanius kept it, each Father named as the witness."
     ],
     "description": [
       "The gnostic teachers of the second century, Valentinus, Basilides, Ptolemy, Heracleon, Marcus and others, wrote books that are almost all lost. Much of what they taught survives in their own words only because the Fathers who answered them wrote it down.",
-      "Irenaeus, bishop of Lyons, set out their systems about the year 180 in the first book of Against Heresies, often in their own terms, and set against them the one faith the Churches had received from the apostles. The Refutation of All Heresies, written at Rome some decades later and traditionally ascribed to Hippolytus, was lost until a manuscript was found at Mount Athos in 1842. It quotes their books at length, the Naassene Sermon, Justin’s Book of Baruch and Simon’s Great Announcement among them. Clement of Alexandria quotes Valentinus, Basilides and his son Isidore by name. Origen, writing his own commentary on the Gospel of John, quotes the first known commentary on it, by the Valentinian Heracleon, sentence by sentence, and answers it.",
-      "This edition prints the first book of Against Heresies, Books V to VIII of the Refutation, the six chapters of Clement’s Stromata that quote the gnostic teachers, the fifteen chapters of Origen’s Commentary on John that quote Heracleon, and the quoted fragments of lost gnostic gospels, each Father named as the witness, in the Ante-Nicene translations of 1868, 1869 and 1896 and M. R. James’s of 1924.",
+      "Irenaeus, bishop of Lyons, set out their systems about the year 180 in the first book of Against Heresies, often in their own terms, and set against them the one faith the Churches had received from the apostles. The Refutation of All Heresies, written at Rome some decades later and traditionally ascribed to Hippolytus, quotes their books at length, the Naassene Sermon, Justin’s Book of Baruch and Simon’s Great Announcement among them. Its Books IV to X were lost until a manuscript was found at Mount Athos in 1842. Clement of Alexandria quotes Valentinus, Basilides and his son Isidore by name, and kept notes on the teaching of the Valentinian Theodotus. Origen, writing his own commentary on the Gospel of John, quotes the first known commentary on it, by the Valentinian Heracleon, sentence by sentence, and answers it. Epiphanius, bishop of Salamis, copied Ptolemy’s Letter to Flora whole into his book against the heresies.",
+      "This edition prints the first book of Against Heresies, Books V to VIII of the Refutation, the seventeen chapters of Clement’s Stromata that name or quote the gnostic teachers, his Excerpts from Theodotus, the forty-eight chapters of Origen’s Commentary on John that quote or name Heracleon, Ptolemy’s Letter to Flora, and the quoted fragments of lost gnostic gospels, each Father named as the witness. They are given in the Ante-Nicene translations of 1868, 1869 and 1896, in M. R. James’s of 1924, and in new translations made for this edition from the Greek where no older English exists.",
       "This book is No. 12 of Lérins Hidden Books, in its part Kabbalah and the Gnostics."
     ],
     "points": [
@@ -12500,17 +12500,26 @@
       {
         "part": "Part III. Clement of Alexandria",
         "items": [
-          "Clement of Alexandria, Stromata II.8 and II.20, IV.9, IV.12 and IV.13, and VI.6 (William Wilson, 1869)"
+          "Clement of Alexandria, Stromata II.8 and II.20, IV.9, IV.12 and IV.13, and VI.6 (William Wilson, 1869)",
+          "Clement of Alexandria, Stromata III, the Chapters on the Gnostic Teachers (the Editors of the Mere Catholicity Project, 2026)",
+          "Clement of Alexandria, Excerpts from Theodotus (the Editors of the Mere Catholicity Project, 2026)"
         ]
       },
       {
         "part": "Part IV. Origen",
         "items": [
-          "Origen, Commentary on John, the Chapters on Heracleon (Books II, VI and X) (Allan Menzies, 1896)"
+          "Origen, Commentary on John, the Chapters on Heracleon, Books II, VI and X (Allan Menzies, 1896)",
+          "Origen, Commentary on John, the Chapters on Heracleon, Books XIII, XIX and XX (the Editors of the Mere Catholicity Project, 2026)"
         ]
       },
       {
-        "part": "Part V. Fragments of Lost Gnostic Books",
+        "part": "Part V. Epiphanius",
+        "items": [
+          "Epiphanius, Panarion 33.3-7, Ptolemy’s Letter to Flora (the Editors of the Mere Catholicity Project, 2026)"
+        ]
+      },
+      {
+        "part": "Part VI. Fragments of Lost Gnostic Books",
         "items": [
           "Fragments of Lost Gnostic Books: the Gospel of Philip, the Traditions of Matthias, the Birth of Mary, and the Gospel quoted by the Adversary of the Law (M. R. James, 1924)"
         ]
