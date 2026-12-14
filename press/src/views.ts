@@ -853,6 +853,13 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
           : c ? html`<div class="book-desc">
             <p class="book-pending">This edition is in preparation. From the collection:</p>
             ${c.about.map(p => html`<p>${p}</p>`)}</div>` : nothing}
+        ${t.authorities?.length ? html`<details class="book-authorities">
+          <summary>From the scholarly library</summary>
+          <dl class="book-authorities-list">${t.authorities.map(g => html`
+            <div><dt>${g.field}</dt><dd>${g.scholars.join(", ")}</dd></div>`)}
+          </dl>
+          <p class="book-authorities-note">Published works cited in the introductions and notes. Citation implies no endorsement or affiliation.</p>
+        </details>` : nothing}
         ${t.contents?.length ? html`<section class="book-toc" aria-labelledby="toc-head">
           <h2 id="toc-head">Contents</h2>
           ${t.contents.map((g, i) => html`${g.part ? html`<div class="head-line head-line-toc"><h3 id=${ids[i]!}>${

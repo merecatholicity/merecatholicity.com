@@ -473,3 +473,29 @@ test('normalizeAmazonUrl and applyRelease synchronize titles, featured, schedule
   assert.throws(() => applyRelease(unsplit, { slug: 'v1', hardcover: 'B0HVGNHTX9', date: '2026-12-12' }),
     /split multi-volume title into separate volume listings with "set"/);
 });
+
+test('authorities field validates cleanly and renders collapsible scholarly library block', () => {
+  const c = makeValidCatalogue();
+  c.titles[0]!.authorities = [
+    { field: 'Apocrypha and canon', scholars: ['Bruce M. Metzger', 'Stephen De Young'] },
+    { field: 'Second Temple Judaism', scholars: ['N. T. Wright', 'Richard Bauckham'] },
+  ];
+  validateCatalogue(c);
+
+  const htmlWith = flat(page({ kind: 'title', title: c.titles[0]! }, c)).replace(/\s+/g, ' ');
+  assert.ok(htmlWith.includes('<details class="book-authorities">'));
+  assert.ok(htmlWith.includes('<summary>From the scholarly library</summary>'));
+  assert.ok(htmlWith.includes('<dt>Apocrypha and canon</dt><dd>Bruce M. Metzger, Stephen De Young</dd>'));
+  assert.ok(htmlWith.includes('Citation implies no endorsement or affiliation.'));
+
+  const htmlWithout = flat(page({ kind: 'title', title: c.titles[1]! }, c)).replace(/\s+/g, ' ');
+  assert.ok(!htmlWithout.includes('book-authorities'));
+
+  const badEmpty = makeValidCatalogue();
+  badEmpty.titles[0]!.authorities = [];
+  assert.throws(() => validateCatalogue(badEmpty), /authorities must be a non-empty list/);
+
+  const badScholars = makeValidCatalogue();
+  badScholars.titles[0]!.authorities = [{ field: 'Canon', scholars: [] }];
+  assert.throws(() => validateCatalogue(badScholars), /needs a non-empty list of scholar names/);
+});

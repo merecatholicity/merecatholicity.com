@@ -217,6 +217,16 @@ export function validateCatalogue(cat: Catalogue): void {
       throw new Error(`${t.slug}: an Amazon link and "released" go together`);
     if (t.released !== undefined && !ISO_DATE_RE.test(t.released))
       throw new Error(`${t.slug}: released date "${t.released}" must be YYYY-MM-DD`);
+    if (t.authorities !== undefined) {
+      if (!Array.isArray(t.authorities) || !t.authorities.length)
+        throw new Error(`${t.slug}: authorities must be a non-empty list`);
+      for (const g of t.authorities) {
+        if (!isSingleLine(g?.field))
+          throw new Error(`${t.slug}: each authorities entry needs a single-line field`);
+        if (!Array.isArray(g.scholars) || !g.scholars.length || g.scholars.some(s => !isSingleLine(s)))
+          throw new Error(`${t.slug}: authorities "${g.field}" needs a non-empty list of scholar names`);
+      }
+    }
   }
 
   if (cat.schedule) validateSchedule(cat.schedule, bySlug);
