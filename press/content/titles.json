@@ -13152,5 +13152,341 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "music-gregorian-chant",
+    "title": "The Gregorian Chant Treasury",
+    "subtitle": "The Vatican Kyriale, Core Feasts, Latin Hymns, and a Complete Guide to Singing Plainchant",
+    "author": "The Roman Rite",
+    "format": "Paperback",
+    "listed": "2026-12-14",
+    "cover": "music-gregorian-chant",
+    "collection": {
+      "slug": "lerins-sacred-music",
+      "no": 1,
+      "part": "western-chant"
+    },
+    "lead": [
+      "One hundred newly engraved Gregorian plainchant scores in crimson-stave square notation, paired with a self-contained primer, facing English hymn translations, fourteen full-color medieval manuscript plates and historical notes."
+    ],
+    "description": [
+      "If a Roman Catholic family, parish or choir could keep only one book of sacred music to preserve the chant of the Roman Rite and hand it down to the next generation, this volume is built to be that book. For more than a millennium, Gregorian plainchant has carried the Mass, the Psalms and the hours of prayer in a single unadorned musical language. Most editions either assume a trained choirmaster or print Latin melodies without English translations, instruction or historical context.",
+      "This treasury opens with a complete, self-contained primer designed for readers with no prior training in square notation. It teaches the four-line staff, the Do and Fa clefs, single and compound neumes, Latin liturgical pronunciation, the eight Church modes, pitch-finding without an instrument and the recitation of the Psalm tones. From that foundation, the volume prints one hundred newly engraved scores in crimson-stave square notation drawn from the 1905 Vatican <i>Kyriale</i>, the 1908 <i>Graduale Romanum</i> and the 1912 <i>Antiphonale Romanum</i>, including seven complete Mass Ordinaries (Masses I, IV, VIII <i>De Angelis</i>, IX <i>Cum jubilo</i>, XI <i>Orbis factor</i>, XVII and XVIII), Credos I and III, the rites of aspersion, the complete Requiem Mass and burial chants, the eight Psalm tones and the <i>Magnificat</i>.",
+      "Alongside the liturgical ordinary stand the great seasonal treasures of the Roman year: all four seasonal Marian antiphons in simple and solemn tones, the five historic sequences of the Roman Missal (<i>Victimae paschali laudes</i>, <i>Veni Sancte Spiritus</i>, <i>Lauda Sion</i>, <i>Stabat Mater</i> and <i>Dies Irae</i>), ten major feast Propers from Advent to Corpus Christi, and twenty-one classic Latin hymns and Eucharistic chants including <i>Pange lingua</i>, <i>Veni Creator Spiritus</i>, <i>Te Deum</i>, <i>Adoro te devote</i>, <i>Ave Verum Corpus</i> and <i>Ubi Caritas</i>. Classic English verse translations by Edward Caswall and John Mason Neale accompany the Latin texts.",
+      "Fourteen full-color museum plates from medieval choirbooks, St. Gallen cantatoria and illuminated graduals accompany the music with archival captions. Explanatory historical and liturgical notes, a glossary of chant and liturgical terms, and five reference indices (Latin first lines, English first lines, liturgical seasons, modes and Scripture) complete the edition. This book is No. 1 of Lérins Sacred Music."
+    ],
+    "points": [
+      "Self-contained primer teaching how to read and sing Gregorian plainchant",
+      "100 newly engraved scores in four-line crimson-stave square notation",
+      "Seven Vatican Kyriale Masses, Credo settings, Requiem and Psalm Tones",
+      "Core feast Propers, sequences, Marian antiphons and Latin hymns translated",
+      "Fourteen full-color medieval illuminated manuscript plates with captions",
+      "Historical and liturgical notes, chant glossary and five reference indices"
+    ],
+    "contents": [
+      {
+        "part": "Part I. Introduction and Generational Primer",
+        "items": [
+          "Editors’ Introduction: History and Theology of Roman Plainchant",
+          "How to Read and Sing Gregorian Chant: Staves, Clefs, Neumes, Modes and Latin Pronunciation"
+        ]
+      },
+      {
+        "part": "Part II. The Core Sung Liturgy",
+        "items": [
+          "Rites of Aspersion (Asperges me and Vidi aquam)",
+          "Seven Vatican Kyriale Masses (I, IV, VIII De Angelis, IX Cum jubilo, XI Orbis factor, XVII, XVIII) and Credo I & III",
+          "Missa pro defunctis: Complete Requiem Mass and Burial Chants",
+          "The Eight Psalm Tones, Tonus Peregrinus and the Magnificat"
+        ]
+      },
+      {
+        "part": "Part III. Seasons, Sequences and Latin Hymns",
+        "items": [
+          "The Four Seasonal Marian Antiphons (Simple and Solemn Tones)",
+          "The Five Sequences of the Roman Missal",
+          "Core Feast Propers Through the Liturgical Year",
+          "Twenty-One Classic Latin Hymns, Eucharistic Chants and Canticles with Facing English Translations"
+        ]
+      },
+      {
+        "part": "Part IV. Full-Color Museum Plates and Apparatus",
+        "items": [
+          "Fourteen Full-Color Medieval Manuscript Plates with Archival Captions",
+          "Explanatory Historical and Liturgical Notes",
+          "Glossary of Chant Terms and Five Reference Indices"
+        ]
+      }
+    ],
+    "coverCredit": "Front after Initial C: Monks Singing, Italian Noted Breviary (c. 1420), J. Paul Getty Museum, Ms. 24."
+  },
+  {
+    "slug": "music-byzantine-and-orthodox-chant",
+    "title": "The Orthodox Chant Treasury",
+    "subtitle": "Byzantine Eight-Tone Chant, Slavic Liturgy, Hymns of the Eastern Church, and a Complete Guide to Singing",
+    "author": "The Eastern Orthodox Tradition",
+    "format": "Paperback",
+    "listed": "2026-12-14",
+    "cover": "music-byzantine-and-orthodox-chant",
+    "collection": {
+      "slug": "lerins-sacred-music",
+      "no": 2,
+      "part": "eastern-chant"
+    },
+    "lead": [
+      "Byzantine Eight-Tone chant, Slavic liturgical music and the great hymns of the Eastern Church gathered in one illustrated volume with a self-contained singing primer, fourteen full-color museum plates and patristic notes."
+    ],
+    "description": [
+      "If an Eastern Orthodox family, parish or choir could keep only one book of sacred music to preserve the liturgical song of the Christian East and hand it down to the next generation, this volume is built to be that book. From the monasteries of Mount Athos and the churches of Greece to the cathedrals of Kiev and Moscow, Orthodox worship is sung from beginning to end. Yet readers and singers in English rarely find the Byzantine Eight-Tone system, the Slavic choral inheritance and the great patristic hymnographers gathered together in a single illustrated and self-teaching volume.",
+      "The book opens with a complete, self-contained primer on Orthodox sacred music. Drawing on Chrysanthos of Madytos and classic Byzantine and Slavic authorities, it explains the Eight Tones (<i>Octoechos</i>) in their authentic and plagal forms, the role of the vocal drone (<i>ison</i>), the interval signs and martyria of Chrysanthine Byzantine neume notation, and the structure of the Slavic <i>Obikhod</i> and Znamenny chant traditions. Western staff transcriptions marked with <i>ison</i> lines allow any singer to learn and sing the melodies immediately, while authentic Byzantine neume examples preserve the classical Greek notation for study.",
+      "At the heart of the volume stand the unchanging chants of the Divine Liturgy of St. John Chrysostom, Great Vespers and Matins, including the Antiphons, <i>Only-Begotten Son</i>, the Trisagion, the Cherubic Hymn, <i>It is Truly Meet</i>, <i>O Gladsome Light</i>, the Great Doxology, <i>Let My Prayer Arise</i> and the Paschal hymn <i>Christ is Risen</i>, drawn from the 1905 Constantinople <i>Anastasimatarion</i>, the 1910 Kiev-Pechersk <i>Obikhod</i> and classic settings by Bortniansky and Tchaikovsky alongside Isabel Hapgood's historic English liturgical texts. A full anthology of Eastern Christian hymnography follows in the classic verse translations of John Mason Neale and John Brownlie, including St. John of Damascus's Paschal Canon, St. Romanos the Melodist's Nativity Kontakion, St. Andrew of Crete's Great Canon and the Akathist Hymn.",
+      "Fourteen full-color plates of historic Byzantine icons, mosaics, frescoes and musical manuscripts from Sinai, Hagia Sophia, Daphni, Chora, Mount Athos and medieval Rus illuminate the pages with archival captions. Explanatory historical, patristic and liturgical notes, a glossary of Byzantine and Slavic musical terms, and complete indices finish the volume. This book is No. 2 of Lérins Sacred Music."
+    ],
+    "points": [
+      "Self-contained primer on the Byzantine Eight Tones, neumes and ison drone",
+      "Divine Liturgy, Vespers and Matins chants in staff and Byzantine notation",
+      "Classic Slavic Obikhod and four-part choral liturgical settings included",
+      "Great hymns and canons of the Eastern Church in classic English verse",
+      "Fourteen full-color Byzantine icons, frescoes and chant manuscript plates",
+      "Historical, patristic and liturgical notes, glossary and reference indices"
+    ],
+    "contents": [
+      {
+        "part": "Part I. Introduction and Generational Primer",
+        "items": [
+          "Editors’ Introduction: The Sung Worship of the Christian East",
+          "How to Read and Sing Orthodox Chant: The Eight Tones (Octoechos), Ison Drone, Byzantine Neumes and Slavic Obikhod"
+        ]
+      },
+      {
+        "part": "Part II. The Core Sung Liturgy",
+        "items": [
+          "The Divine Liturgy of St. John Chrysostom (Byzantine Staff Transcriptions with Ison and Classic Slavic Four-Part Settings)",
+          "Great Vespers and Matins Chants (O Gladsome Light, Great Doxology, Lord I Call, Let My Prayer Arise)",
+          "Paschal and Festal Chants (Christ is Risen, The Angel Cried, Trisagion and Cherubic Hymns)"
+        ]
+      },
+      {
+        "part": "Part III. Hymns and Canons of the Eastern Church",
+        "items": [
+          "St. John of Damascus’s Paschal Canon and Hymns of the Eight Tones",
+          "St. Romanos the Melodist, St. Andrew of Crete and the Akathist Hymn",
+          "Classic English Translations by John Mason Neale, John Brownlie and Isabel Hapgood"
+        ]
+      },
+      {
+        "part": "Part IV. Full-Color Museum Plates and Apparatus",
+        "items": [
+          "Fourteen Full-Color Byzantine Icons, Mosaics, Frescoes and Chant Manuscript Plates",
+          "Historical, Patristic and Liturgical Notes",
+          "Glossary of Byzantine and Slavic Musical Terms and Reference Indices"
+        ]
+      }
+    ],
+    "coverCredit": "Front after King David Playing the Harp with Melodia, Paris Psalter (c. 960), Bibliothèque nationale de France, MS gr. 139, fol. 1v."
+  },
+  {
+    "slug": "music-anglican-plainsong-and-hymns",
+    "title": "The Anglican Chant and Hymnal Treasury",
+    "subtitle": "Merbecke's 1550 Plainsong, Pointed Psalter, English Hymnal Classics, and a Complete Guide to Singing",
+    "author": "The Anglican Tradition",
+    "format": "Paperback",
+    "listed": "2026-12-14",
+    "cover": "music-anglican-plainsong-and-hymns",
+    "collection": {
+      "slug": "lerins-sacred-music",
+      "no": 3,
+      "part": "anglican-song"
+    },
+    "lead": [
+      "John Merbecke’s 1550 plainsong, fifty-eight four-part Anglican chants, the pointed Coverdale Psalter and core hymns of the English Church in one annotated volume with a singing primer and fifteen full-color plates."
+    ],
+    "description": [
+      "If an Anglican family, parish or choir could keep only one book of sacred music to preserve the English liturgical singing tradition and hand it down to the next generation, this volume is built to be that book. From John Merbecke's plainsong adaptation of the first English Prayer Book in 1550 through Thomas Tallis, Henry Purcell and the cathedral Psalter to the revival of Sarum plainsong and the landmark 1906 <i>English Hymnal</i>, English sacred music binds ancient plainchant, Tudor polyphony and congregational hymnody into one continuous stream.",
+      "The volume begins with a self-contained primer written so that a family, parish or choir with no formal training can learn and teach the tradition from the ground up. It explains four-line English plainsong notation, the pointing of Miles Coverdale's Psalter for speech-rhythm chanting, the structure of single and double four-part Anglican chants, and the singing of Matins, Evensong and Holy Communion. Part Two presents John Merbecke's complete <i>Booke of Common Praier Noted</i> (1550) newly engraved in crimson-stave plainsong alongside Tallis's Festal Preces and Responses, the Litany and core Tudor motets.",
+      "Part Three pairs fifty-eight newly engraved four-part Anglican chants by Tallis, Purcell, Croft, Attwood, Wesley, Goss, Turle and Stanford with the Coverdale Psalter and historic pointing from the <i>Cathedral Psalter</i> and Briggs and Frere's <i>Manual of Plainsong</i>. Part Four gathers the great hymns of the English Church from <i>The Hymnal Noted</i> (1851), <i>Hymns Ancient and Modern</i> (1889 and 1904) and <i>The English Hymnal</i> (1906) in newly engraved four-part scores and Sarum plainsong settings arranged across the Church year.",
+      "Fifteen full-color historical plates from English medieval illuminated psalters, Tudor Prayer Book woodcuts, Gothic cathedrals and Victorian stained glass accompany the music with archival captions. Explanatory historical and liturgical notes, a musical glossary and complete indices close the volume. This book is No. 3 of Lérins Sacred Music."
+    ],
+    "points": [
+      "Self-contained primer on English plainsong, pointing and Anglican chant",
+      "Merbecke's 1550 Booke of Common Praier Noted engraved in four-line chant",
+      "Fifty-eight engraved four-part Anglican chants and pointed Psalter guide",
+      "Core hymns from the 1906 English Hymnal and Hymns Ancient and Modern",
+      "Fifteen full-color English medieval psalter, cathedral and art plates",
+      "Historical and liturgical notes, musical glossary and reference indices"
+    ],
+    "contents": [
+      {
+        "part": "Part I. Introduction and Generational Primer",
+        "items": [
+          "Editors’ Introduction: From Sarum Plainsong to the English Hymnal",
+          "How to Read and Sing English Plainsong, Pointed Psalms and Four-Part Anglican Chant"
+        ]
+      },
+      {
+        "part": "Part II. The Core Sung Liturgy",
+        "items": [
+          "John Merbecke’s Booke of Common Praier Noted (1550) in Crimson-Stave Four-Line Plainsong",
+          "Thomas Tallis’s Festal Preces and Responses, the Litany and Tudor Polyphonic Classics"
+        ]
+      },
+      {
+        "part": "Part III. Anglican Chant and the Pointed Psalter",
+        "items": [
+          "Fifty-Eight Newly Engraved Four-Part Single and Double Anglican Chants",
+          "The Coverdale Psalter Pointed for Plainsong and Anglican Chant"
+        ]
+      },
+      {
+        "part": "Part IV. The Great Hymns of the English Tradition",
+        "items": [
+          "Sarum Plainsong Office Hymns from The Hymnal Noted (1851)",
+          "Core Four-Part Hymns from Hymns Ancient and Modern (1889, 1904) and The English Hymnal (1906)"
+        ]
+      },
+      {
+        "part": "Part V. Full-Color Museum Plates and Apparatus",
+        "items": [
+          "Fifteen Full-Color English Medieval Psalter, Cathedral and Stained-Glass Plates",
+          "Historical and Liturgical Notes, Musical Glossary and Reference Indices"
+        ]
+      }
+    ],
+    "coverCredit": "Front after J. M. W. Turner, South View of Salisbury Cathedral from the Cloisters (1802), Victoria and Albert Museum."
+  },
+  {
+    "slug": "music-reformed-metrical-psalter",
+    "title": "The Reformed Metrical Psalter Treasury",
+    "subtitle": "The Complete 1650 Scottish Psalter, Genevan Psalms, Four-Part Tunes, and a Complete Guide to Psalm Singing",
+    "author": "The Reformed Tradition",
+    "format": "Paperback",
+    "listed": "2026-12-14",
+    "cover": "music-reformed-metrical-psalter",
+    "collection": {
+      "slug": "lerins-sacred-music",
+      "no": 4,
+      "part": "reformed-psalmody"
+    },
+    "lead": [
+      "All one hundred and fifty Psalms of the 1650 Scottish Metrical Psalter alongside sixty engraved four-part historic tunes, John Calvin’s 1543 Preface on music, Genevan Psalms, fourteen period plates and a complete singing primer."
+    ],
+    "description": [
+      "If a Reformed or Presbyterian family or congregation could keep only one book of sacred music to preserve the historic practice of metrical psalmody and hand it down to the next generation, this volume is built to be that book. From John Calvin's Geneva and the Scottish Reformation to the Westminster Assembly and early New England, Reformed worship placed the entire Psalter in meter on the lips of ordinary men, women and children. Most printings today offer bare text with no music, no history and no instruction on how to sing the Psalms in four-part harmony.",
+      "This treasury opens with a complete, self-contained primer on metrical psalm singing. Alongside John Calvin's complete 1543 Preface to the Genevan Psalter on music in public worship, it teaches Common Meter, Long Meter, Short Meter and the historic Genevan meters, explains how to match any Psalm to any tune of its meter, and shows families and precentors how to pitch and lead unaccompanied four-part singing. The volume then prints all one hundred and fifty Psalms of the 1650 Scottish Metrical Psalter whole, with traditional second versions, meter headings and recommended tune pairings.",
+      "Alongside Scotland's Psalter stand landmark Psalms and melodies from the 1562 Genevan Psalter of Clément Marot, Theodore Beza and Louis Bourgeois, together with a historical selection from the 1640 <i>Bay Psalm Book</i>. A full tune treasury prints sixty newly engraved four-part psalm tunes drawn from the 1635 Scottish Psalter, Thomas Ravenscroft's 1621 <i>Whole Booke of Psalmes</i>, the 1562 Genevan melodies and the 1899 Scottish and Irish <i>Psalter in Metre</i>, including <i>Old 100th</i>, <i>Dundee</i>, <i>French</i>, <i>York</i>, <i>Martyrs</i>, <i>St. Anne</i>, <i>Martyrdom</i>, <i>Kilmarnock</i>, <i>Duke Street</i>, <i>Crimond</i> and <i>Old 124th</i>.",
+      "Fourteen full-color period plates from medieval psalters, Reformation woodcuts, historic title pages and paintings of Geneva, Edinburgh and the Scottish Kirk illuminate the volume with archival captions. Historical, textual and theological annotations, a glossary of psalmody terms and complete indices of meters, tunes, first lines and Scripture finish the book. This book is No. 4 of Lérins Sacred Music."
+    ],
+    "points": [
+      "Self-contained primer on psalm meters, tune pairing and four-part singing",
+      "Complete 1650 Scottish Metrical Psalter with all 150 Psalms printed whole",
+      "Sixty newly engraved four-part Scottish, English and Genevan psalm tunes",
+      "John Calvin's 1543 Preface on sacred music, Genevan Psalms and Bay Psalm",
+      "Fourteen full-color Reformation woodcuts, King David and Kirk art plates",
+      "Historical, textual and theological notes, glossary and reference indices"
+    ],
+    "contents": [
+      {
+        "part": "Part I. Introduction and Generational Primer",
+        "items": [
+          "Editors’ Introduction: Reformed Worship and the Singing of the Psalms",
+          "John Calvin’s 1543 Preface to the Genevan Psalter (Epistle to the Reader)",
+          "How to Read and Sing Metrical Psalms: Meters, Tune Pairing and Unaccompanied Four-Part Singing"
+        ]
+      },
+      {
+        "part": "Part II. The Complete 1650 Scottish Metrical Psalter",
+        "items": [
+          "Psalms 1 to 150 Printed Whole with Traditional Second Versions, Meter Headings and Tune Pairings"
+        ]
+      },
+      {
+        "part": "Part III. The Genevan Psalter and the Bay Psalm Book",
+        "items": [
+          "Landmark Psalms and Melodies of the 1562 Genevan Psalter (Marot, Beza and Bourgeois)",
+          "Historical Selection from the 1640 Bay Psalm Book"
+        ]
+      },
+      {
+        "part": "Part IV. Treasury of Sixty Engraved Four-Part Psalm Tunes",
+        "items": [
+          "Common Meter, Long Meter, Short Meter and Genevan Four-Part Tunes from 1562 to 1899"
+        ]
+      },
+      {
+        "part": "Part V. Full-Color Museum Plates and Apparatus",
+        "items": [
+          "Fourteen Full-Color Medieval Psalter, Reformation Woodcut and Scottish Kirk Plates",
+          "Historical, Textual and Theological Notes, Glossary and Reference Indices"
+        ]
+      }
+    ],
+    "coverCredit": "Front after Gerard van Honthorst, King David Playing the Harp (1622), Centraal Museum, Utrecht."
+  },
+  {
+    "slug": "music-lutheran-chorale-treasury",
+    "title": "The Lutheran Chorale Treasury",
+    "subtitle": "Luther's Hymns, Bach Four-Part Chorales, the Sung Liturgy, and a Complete Guide to the Singing Church",
+    "author": "The Lutheran Tradition",
+    "format": "Paperback",
+    "listed": "2026-12-14",
+    "cover": "music-lutheran-chorale-treasury",
+    "collection": {
+      "slug": "lerins-sacred-music",
+      "no": 5,
+      "part": "lutheran-chorale"
+    },
+    "lead": [
+      "Martin Luther’s complete thirty-six hymns and music prefaces, over eighty four-part J. S. Bach chorale harmonizations, the sung Common Service, fourteen Cranach and Dürer period plates and a complete singing primer."
+    ],
+    "description": [
+      "If a Lutheran family, parish or choir could keep only one book of sacred music to preserve the heritage of the Singing Church and hand it down to the next generation, this volume is built to be that book. Martin Luther placed music next to theology itself, and from his 1524 Wittenberg hymnals through Paul Gerhardt, Philipp Nicolai and Johann Crüger to the four-part chorale harmonizations of Johann Sebastian Bach, the Lutheran chorale became one of the supreme monuments of Christian sacred art.",
+      "The edition opens with a self-contained generational primer on reading and singing the Lutheran chorale and the historic Divine Service. Alongside Martin Luther's own prefaces of 1524, 1538 (<i>Encomion Musices</i>), 1542 and 1545 on the office of music in the Church, it explains German bar form, rhythmic Reformation melodies, four-part choral harmony and the chanting of the liturgy. Part Two prints the complete sung ordinary of the historic 1917 <i>Common Service Book</i>, including the Kyrie, Gloria in Excelsis, Sanctus, Agnus Dei, Nunc Dimittis, Magnificat and Litany.",
+      "Part Three gathers all thirty-six hymns written by Martin Luther with their German incipits, classic English translations and historical notes. Part Four presents a full Church-year treasury of over eighty foundational Lutheran chorales by Luther, Gerhardt, Nicolai, Crüger, Decius, Franck, Rinkart and Weisse in newly engraved four-part harmonizations by Johann Sebastian Bach, accompanied by the classic English verse translations of Catherine Winkworth (<i>Lyra Germanica</i> and <i>The Chorale Book for England</i>) and the historic 1912 and 1917 Lutheran hymnals, from <i>Nun komm, der Heiden Heiland</i> and <i>Vom Himmel hoch</i> through <i>O Haupt voll Blut und Wunden</i>, <i>Christ lag in Todesbanden</i>, <i>Wachet auf</i> and <i>Ein feste Burg</i>.",
+      "Fourteen full-color period museum plates by Lucas Cranach the Elder, Albrecht Dürer, Michael Praetorius and the 1545 <i>Babstsches Gesangbuch</i> illuminate the seasons of the Church year with archival captions. Historical, liturgical and musical annotations, a glossary and complete indices close the volume. This book is No. 5 of Lérins Sacred Music."
+    ],
+    "points": [
+      "Self-contained primer on the Lutheran chorale, bar form and sung liturgy",
+      "Martin Luther's complete 36 hymns with German incipits and music prefaces",
+      "Over eighty four-part J. S. Bach chorale harmonizations across the year",
+      "The sung liturgy of the historic Lutheran Common Service newly engraved",
+      "Fourteen full-color Cranach, Dürer and Reformation period museum plates",
+      "Historical, liturgical and musical notes, glossary and reference indices"
+    ],
+    "contents": [
+      {
+        "part": "Part I. Introduction, Prefaces and Generational Primer",
+        "items": [
+          "Editors’ Introduction: The Singing Church from Wittenberg to Leipzig",
+          "Martin Luther’s Prefaces on Sacred Music (1524, 1538, 1542 and 1545)",
+          "How to Read and Sing the Lutheran Chorale: Bar Form, Four-Part Harmony and Liturgical Chant"
+        ]
+      },
+      {
+        "part": "Part II. The Sung Liturgy of the Common Service",
+        "items": [
+          "Kyrie, Gloria in Excelsis, Sanctus, Agnus Dei, Nunc Dimittis, Magnificat and Litany"
+        ]
+      },
+      {
+        "part": "Part III. The Complete Thirty-Six Hymns of Martin Luther",
+        "items": [
+          "All Thirty-Six Hymns with Original German Incipits, Classic English Translations and Notes"
+        ]
+      },
+      {
+        "part": "Part IV. The Four-Part Chorale Treasury Across the Church Year",
+        "items": [
+          "Over Eighty Foundational Chorales in Four-Part J. S. Bach Harmonizations (Advent through Trinity, Sacraments, Daily Life and Reformation)"
+        ]
+      },
+      {
+        "part": "Part V. Full-Color Museum Plates and Apparatus",
+        "items": [
+          "Fourteen Full-Color Cranach, Dürer, Praetorius and 1545 Babstsches Gesangbuch Plates",
+          "Historical, Liturgical and Musical Notes, Glossary and Reference Indices"
+        ]
+      }
+    ],
+    "coverCredit": "Front after Elias Gottlob Haussmann, Portrait of Johann Sebastian Bach (1746), Stadtgeschichtliches Museum Leipzig."
   }
 ]
