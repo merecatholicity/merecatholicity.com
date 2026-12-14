@@ -12116,41 +12116,81 @@
       "note": "The Sibylline Oracles, Pseudo-Philo & Joseph and Aseneth"
     },
     "lead": [
-      "The Sibylline Oracles, which the Fathers quoted as prophecy, with Pseudo-Philo’s Biblical Antiquities, Joseph and Aseneth and the Letter of Aristeas, the last of four volumes of the Old Testament Pseudepigrapha."
+      "The Sibylline Oracles, quoted by the Fathers from Justin to Augustine, gathered with Pseudo-Philo’s Biblical Antiquities, Joseph and Aseneth and the Letter of Aristeas, in their historic English translations, with the Greek and English Sibylline acrostic, the Syriac correspondence of Moses of Ingila, a Patristic Appendix on the Sibyl and the Septuagint, and modern scholarship."
     ],
     "description": [
-      "The Sibylline Oracles are prophecies in Greek verse under the name of the Sibyl, the prophetess of the pagans, written by Jews and Christians from the second century before Christ to the seventh after. Justin, Clement of Alexandria, Lactantius and Augustine quoted them as prophecy, and the pagan Celsus charged the Christians with inserting verses of their own.",
-      "This volume gathers them, in Milton S. Terry’s blank verse, with other books kept beside the Bible: the Biblical Antiquities that pass under Philo’s name, a retelling of the Bible from Adam to the death of Saul, Joseph and Aseneth, the story of Joseph’s Egyptian wife, and the Letter of Aristeas, on the seventy-two elders who put the Law into Greek.",
-      "The texts are printed whole, in the translations of Terry, M. R. James, E. W. Brooks and H. T. Andrews, from editions of 1899 to 1918.",
+      "The Sibylline Oracles are prophecies in Greek hexameter verse under the name of the pagan Sibyl, written by Jewish and Christian authors from the second century before Christ to the seventh after, proclaiming one God, divine judgment and sacred history to the Greek world. This closing volume of the four-volume Old Testament Pseudepigrapha gathers all twelve surviving numbered books (I-VIII and XI-XIV) and the seven patristic fragments with three works that illuminate the meeting of Jewish revelation, Greek culture and Christian tradition, the Biblical Antiquities attributed to Philo, retelling Scripture from Adam to the death of Saul, Joseph and Aseneth, the story of Joseph’s Egyptian wife, and the Letter of Aristeas, the earliest account of the seventy-two elders who translated the Law of Moses into Greek at Alexandria.",
+      "All four works are printed whole in their historic English translations from editions of 1899 to 1918, Milton S. Terry’s blank verse for the Sibylline Oracles (with his book arguments, all seven fragments and the Anonymous Preface), M. R. James’s 1917 translation of Pseudo-Philo from the Old Latin, E. W. Brooks’s 1918 translation of Joseph and Aseneth with its textual appendix, and H. T. Andrews’s 1913 translation of the Letter of Aristeas. Chronological tables and notes clarify the Jewish and Christian layers of the Oracles and explain why the manuscript numbering moves from Book VIII to Book XI.",
+      "Ancient Christians drew deeply upon these writings in apologetics, worship and debates over Scripture. St. Justin Martyr, Athenagoras, St. Theophilus of Antioch, St. Clement of Alexandria and Lactantius quoted the Sibyl in defence of Christian faith, while Origen answered the pagan Celsus’s charge that Christians had altered the Oracles. The celebrated Book VIII Christological acrostic is printed in both its original Greek and English alongside the Oration attributed to Constantine and St. Augustine’s City of God XVIII.23, followed by the Dies Irae and an account of the Sibyl in Christian liturgy and art. For Joseph and Aseneth, the edition includes the sixth-century Syriac correspondence of Moses of Ingila on translating and interpreting an old Greek manuscript, and for Pseudo-Philo the medieval testimony of Peter Comestor.",
+      "Around the Letter of Aristeas, the appendix gathers a documentary history of the Greek Old Testament, setting Philo of Alexandria and Flavius Josephus beside St. Irenaeus, St. Clement of Alexandria, Eusebius, St. Cyril of Jerusalem and St. Epiphanius, and culminating in the differing judgments of St. Jerome (Prologue to the Pentateuch) and St. Augustine (City of God XVIII.42-43) on the Hebrew Scriptures and the Seventy. All primary witnesses are gathered in the appendix, The Testimony of the Ancient Church, accompanied by a patristic quotation concordance mapping Terry’s lines to the Greek and to each Father.",
+      "The editors’ introductions and notes draw upon and cite by author and page the published work of John J. Collins, Richard Bauckham, N. T. Wright and Jean Daniélou on the Sibylline Oracles, Hellenistic Judaism and early Christian reception, James H. Charlesworth, Daniel J. Harrington, Christoph Burchard and R. J. H. Shutt on Pseudo-Philo, Joseph and Aseneth and the Letter of Aristeas, and Stephen De Young on Eastern Christian reception. Where ancient witnesses and modern scholars differ on provenance, dating or interpretation, their differences stand side by side.",
       "This book is No. 4 of Lérins Hidden Books, Volume 4 of its part The Old Testament Pseudepigrapha."
     ],
     "points": [
-      "A new introduction to the Sibyl and the books beside her",
-      "Notes on the Fathers who quoted the Sibyl and on the history behind each book",
-      "Notes on when each book of the Oracles was written",
-      "Notes drawing on modern scholarship, cited by name and page",
-      "A list of works cited, a glossary and an index"
+      "New introductions to all four works, their layers and Christian reception",
+      "A Patristic Appendix on the Sibyl, the Septuagint and Eastern reception",
+      "The Greek and English Sibylline acrostic with Constantine and Augustine",
+      "Sixth-century Syriac letters of Moses of Ingila on Joseph and Aseneth",
+      "Modern scholarship cited by author and page across all four works",
+      "Chronological tables, patristic concordance, works cited, glossary and index"
     ],
     "contents": [
       {
+        "part": "Front matter",
         "items": [
           "Introduction",
           "A Note on the Texts"
         ]
       },
       {
+        "part": "The Sibylline Oracles",
         "items": [
-          "The Sibylline Oracles (Milton S. Terry, 1899)",
+          "The Sibylline Oracles, Books I-VIII and XI-XIV, with Fragments I-VII and the Anonymous Preface (Milton S. Terry, 1899)"
+        ]
+      },
+      {
+        "part": "Biblical Rewriting, Romance and the Septuagint",
+        "items": [
           "The Biblical Antiquities of Philo (Pseudo-Philo) (M. R. James, 1917)",
           "Joseph and Aseneth (E. W. Brooks, 1918)",
           "The Letter of Aristeas (H. T. Andrews, 1913)"
         ]
       },
       {
+        "part": "Appendix",
         "items": [
+          "The Testimony of the Ancient Church: The Sibyl, the Wisdom of the Greeks, and the Translation of the Scriptures"
+        ]
+      },
+      {
+        "part": "Reference material",
+        "items": [
+          "Chronological Table of the Sibylline Books, Patristic Quotation Concordance and Comparative Septuagint Table",
           "Works Cited",
           "Glossary",
           "Index"
+        ]
+      }
+    ],
+    "authorities": [
+      {
+        "field": "Sibylline Oracles and Hellenistic Judaism",
+        "scholars": [
+          "John J. Collins",
+          "Richard Bauckham",
+          "N. T. Wright",
+          "Jean Daniélou",
+          "R. H. Charles"
+        ]
+      },
+      {
+        "field": "Pseudo-Philo, Joseph and Aseneth and the Letter of Aristeas",
+        "scholars": [
+          "James H. Charlesworth",
+          "Daniel J. Harrington",
+          "Christoph Burchard",
+          "R. J. H. Shutt",
+          "Stephen De Young"
         ]
       }
     ]
