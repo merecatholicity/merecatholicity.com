@@ -1,0 +1,6 @@
+# Workers static assets read this file (it is not served). The recommendation shelves the
+# press dropped (owner, 2026-12-13) send an old link home rather than to a 404.
+/bibles/ / 301
+/summa/ / 301
+/orthodoxy/ / 301
+/rosary/ / 301

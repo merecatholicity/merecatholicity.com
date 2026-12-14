@@ -690,7 +690,7 @@ const recCard = (shelf: Recommendations, r: Recommended, tag: string, eager: boo
     <span class="rec-aff" aria-hidden="true">Affiliate link</span></p>
 </li>`;
 
-/** A recommendation shelf (Bibles, Catechisms): other publishers' books, the thanks first, then
+/** A recommendation shelf (Catechisms): other publishers' books, the thanks first, then
  *  the cards. */
 function recsPage(b: Recommendations, cat: Catalogue): TemplateResult {
   return html`
