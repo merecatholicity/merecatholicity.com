@@ -16,7 +16,7 @@
     "One of its monks, Vincent, wrote a short book in 434 for telling the faith of the Church from the novelties pressed on it. He gave a plain rule for knowing true doctrine from heresy: hold to what has been believed everywhere, always, and by all. That rule is the basis of the Mere Catholicity Project, and it is why this house takes its name from the island where he wrote it.",
     "Lérins Press is the publishing arm of merecatholicity.com, a research library, web application and online community given to the common faith of the first millennium: the Scriptures, the Creed, and the seven councils the whole Church received before the great schisms. The press exists to serve that work. It gives the texts the library keeps free a durable printed form, and it brings annotated editions of out-of-print and hard-to-find works to readers on every side of the divisions the project seeks to bridge.",
     "The books are retypeset from public-domain sources and carefully annotated, set for reading rather than display, and given professional covers. They are priced to be affordable, and every copy sold supports the free library and the community built around it. Many of the works read online at merecatholicity.com link here for their print and Kindle editions.",
-    "The catalogue runs from the Apostolic Fathers and the great monastic rules through Newman’s Anglican and Catholic years, the great books from Homer to Faulkner, the schoolbooks of the old Republic, and the documents of the American founding and its wars, each printed whole, in the words its first readers had."
+    "The catalogue runs from the Apostolic Fathers and the great monastic rules through Newman’s Anglican and Catholic years, the great books from Homer to Faulkner, the schoolbooks of the old Republic, and the documents of the American founding and its wars, each printed whole."
   ],
   "social": [],
   "featured": [
@@ -37,11 +37,9 @@
     "slug": "miscellaneous",
     "name": "Lérins Originals",
     "short": "Originals",
-    "tagline": "The press’s own books",
+    "tagline": "Standalone books",
     "accent": "#8b1a1a",
-    "about": [
-      "Books from Lérins Press that stand in none of its collections."
-    ],
+    "about": [],
     "parts": []
   },
   "recommended": [],
@@ -58,7 +56,7 @@
       "accent": "#7a1f2b",
       "about": [
         "John Henry Newman (1801 to 1890) lived forty-four years in the Church of England and forty-five in the Catholic Church, and wrote through both. At Oxford he led the movement that called the Church of England back to the Fathers. Reading them, he came to believe that their Church was the Church of Rome, and in 1845 he was received into it. He died a cardinal, and was canonized in 2019.",
-        "He argued with Vincent of Lérins all his life: how the faith held everywhere, always and by all can grow without becoming something else. Lérins Newman prints his works in three parts, the Anglican years, the Catholic years, and the essays, sketches and verse he gathered late in life, numbered in that order, so each book shows where it stands in one life."
+        "He argued with Vincent of Lérins all his life: how the faith held everywhere, always and by all can grow without becoming something else. Lérins Newman prints his works in three parts, the Anglican years, the Catholic years, and the essays, sketches and verse he gathered late in life, numbered in that order."
       ],
       "parts": [
         {
@@ -94,8 +92,7 @@
       "tagline": "The great books of the devotional life",
       "accent": "#8a3b5c",
       "about": [
-        "The books Christians have prayed with for sixteen centuries: Augustine's Confessions, written as one long prayer, the English mystics, the Imitation of Christ, Teresa of Ávila and John of the Cross, Francis de Sales and Brother Lawrence, William Law, Thérèse of Lisieux and A. W. Tozer.",
-        "Lérins Devotions prints them to be read slowly and kept close."
+        "The books Christians have prayed with for sixteen centuries: Augustine's Confessions, written as one long prayer, the English mystics, the Imitation of Christ, Teresa of Ávila and John of the Cross, Francis de Sales and Brother Lawrence, William Law, Thérèse of Lisieux and A. W. Tozer."
       ],
       "parts": []
     },
@@ -103,11 +100,11 @@
       "slug": "lerins-reformation",
       "name": "Lérins Reformation",
       "short": "Reformation",
-      "tagline": "The Reformers, the Puritans and their heirs, in their own words",
+      "tagline": "The Reformers, the Puritans and their heirs",
       "accent": "#3d5229",
       "about": [
-        "The Reformation and its heirs in their own voice: The Reformed Catholic Reader, Calvin and the teachers of Mercersburg on the Church and the sacraments, then Luther and Calvin’s Institutes, the English Puritans, Sibbes, Baxter, Owen, Watson and Bunyan, and Spurgeon, who read them all his life.",
-        "Each claimed the old paths, the Scriptures and the Fathers. Lérins Reformation prints them whole, in their own words, so the reader may judge."
+        "The collection includes The Reformed Catholic Reader, Calvin and the teachers of Mercersburg on the Church and the sacraments, then Luther and Calvin’s Institutes, the English Puritans (Sibbes, Baxter, Owen, Watson and Bunyan), and Spurgeon, who read them all his life.",
+        "Each claimed the old paths, the Scriptures and the Fathers. Lérins Reformation prints them whole."
       ],
       "parts": [
         {
@@ -140,10 +137,10 @@
       "slug": "lerins-america",
       "name": "Lérins America",
       "short": "America",
-      "tagline": "From Jamestown to the Moon, in their own words",
+      "tagline": "From Jamestown to the Moon",
       "accent": "#2b3f63",
       "about": [
-        "America, told by the people who lived it: settlers and revival preachers, Patriots and Loyalists, framers and frontiersmen, Union and Confederate, and the old books the founders read."
+        "Settlers, revival preachers, Patriots, Loyalists, framers, frontiersmen, and Union and Confederate writers record American history. A final part prints the old books the founders read."
       ],
       "parts": [
         {
@@ -189,17 +186,17 @@
         {
           "slug": "union",
           "name": "The Union in Their Own Words",
-          "tagline": "The war as the North argued it, fought it and remembered it"
+          "tagline": "Northern state papers, debates, dispatches, sermons, diaries and memoirs"
         },
         {
           "slug": "confederacy",
           "name": "The Confederacy in Their Own Words",
-          "tagline": "The war as the South argued it, fought it and remembered it"
+          "tagline": "Confederate state papers, speeches, dispatches, letters, sermons and postwar reflections"
         },
         {
           "slug": "civil-war-companions",
           "name": "Civil War Reader Companions",
-          "tagline": "Beside the Union and the Confederacy"
+          "tagline": "Secret orders, the assassination, the postwar South and Confederate faith"
         },
         {
           "slug": "destiny",
@@ -211,7 +208,7 @@
           "name": "Philosophers of Freedom",
           "tagline": "The Principles of Nature and Eternal Reason",
           "about": [
-            "In 1775 John Adams called the revolution's principles “the principles of Aristotle and Plato, of Livy and Cicero, and Sydney, Harrington, and Lock”, and Jefferson named such authors “the elementary books of public right”. Here are those books and the ones their authors stood on."
+            "In 1775 John Adams called the revolution's principles “the principles of Aristotle and Plato, of Livy and Cicero, and Sydney, Harrington, and Lock”, and Jefferson named such authors “the elementary books of public right”. Here are those books and the sources their authors drew on."
           ]
         }
       ]
@@ -257,7 +254,7 @@
       "accent": "#2a5d6b",
       "about": [
         "George MacDonald (1824 to 1905), a Scottish Congregational minister who left the pulpit for the pen, wrote fairy tales and fantasies, novels of Scottish life, poems and three series of Unspoken Sermons. C. S. Lewis named him his master, and G. K. Chesterton counted him among the great writers of his age.",
-        "Lérins MacDonald prints his chief books in five volumes: Phantastes · Lilith, the three series of Unspoken Sermons, At the Back of the North Wind · Dealings with the Fairies, The Princess and the Goblin · The Princess and Curdie, and The Wise Woman · The Day Boy and the Night Girl · The Carasoyn, so that it holds all of his fairy tales."
+        "Lérins MacDonald prints his chief books in five volumes. They are Phantastes · Lilith, the three series of Unspoken Sermons, At the Back of the North Wind · Dealings with the Fairies, The Princess and the Goblin · The Princess and Curdie, and The Wise Woman · The Day Boy and the Night Girl · The Carasoyn."
       ],
       "parts": []
     },
@@ -268,8 +265,8 @@
       "tagline": "The great books, from Homer to Faulkner",
       "accent": "#8b4a32",
       "about": [
-        "The great books, from Homer and Plato to Hemingway and Faulkner: the epics and the plays, the philosophers, and the novels every list of the greatest books names.",
-        "Lérins Classics prints each whole, in its own words or in a translation of standing, with a new introduction and notes for the reader of today."
+        "The collection covers epics, plays, philosophy and novels from antiquity to the twentieth century.",
+        "Lérins Classics prints each book whole, in the original English or in a translation of standing, with a new introduction and notes."
       ],
       "parts": [
         {
@@ -301,12 +298,10 @@
       "tagline": "Deuterocanonical, non-canonical and apocryphal books",
       "accent": "#2e2650",
       "about": [
-        "At the head of the shelf stand the books of the King James Apocrypha, set between the Testaments in 1611. Among them are Tobit, Judith, Wisdom, Sirach, Baruch and the Maccabees, received as Scripture by Catholic and Orthodox Christians.",
-        "Beside the books of the Bible the ancient world kept others: books under the names of Enoch and the patriarchs, gospels and acts of the apostles outside the New Testament, the legends of Adam and of the Queen of Sheba, and the books of the Jewish mystics. Some stand in an ancient Church’s Bible to this day. Some are quoted in the New Testament and by the Fathers. Others were condemned. Their old name, apocrypha, means hidden.",
-        "These writings have too often been surrounded by sensational claims of forbidden knowledge, suppressed scriptures and secrets withheld by the Church. They deserve better. Their true history is often more remarkable than the legends that have grown up around them. Nor should their study be the exclusive province of specialists or the preserve of expensive academic editions.",
-        "Lérins Hidden Books proceeds from the conviction that the Christian faith has nothing to fear from honest inquiry. It distinguishes the books received as Holy Scripture from those the Churches have read, disputed or rejected. It acknowledges uncertain authorship and disputed dates, considers the Jewish writings in their own religious tradition, and takes seriously both the testimony of the Fathers and the discoveries of modern scholarship.",
-        "The collection prints each book whole as far as it survives. Where a teaching is known only from the Fathers who answered it, the collection prints the chapters in which they record it. At the head of the shelf, the King James Apocrypha stands preserved in its historic text. Across Nos. 1 to 12, the historic public-domain translations (1840–1928) are carefully revised into clear, dignified contemporary English checked against the ancient witnesses and modern manuscript discoveries, with substantive departures and original renderings documented in the notes alongside new introductions, patristic testimony and cited modern scholarship.",
-        "The purpose is neither to diminish the authority of Scripture nor to discourage curiosity about the literature that surrounds it, but to give these writings a responsible home within Christian publishing: accessible to the ordinary reader, faithful to the historic Christian tradition, and accountable to the evidence."
+        "The books of the King James Apocrypha were set between the Testaments in 1611. Among them are Tobit, Judith, Wisdom, Sirach, Baruch and the Maccabees, received as Scripture by Catholic and Orthodox Christians.",
+        "The other volumes print books under the names of Enoch and the patriarchs, gospels and acts of the apostles outside the New Testament, the legends of Adam and of the Queen of Sheba, and the books of the Jewish mystics. Some remain in an ancient Church’s Bible. Some are quoted in the New Testament and by the Fathers. Others were condemned. Their old name, apocrypha, means hidden.",
+        "It distinguishes the books received as Holy Scripture from those the Churches have read, disputed or rejected.",
+        "The collection prints each book whole as far as it survives. Where a teaching is known only from the Fathers who answered it, the collection prints the chapters in which they record it. Across Nos. 1 to 12, public-domain translations from 1840 to 1928 are revised into contemporary English and checked against the ancient witnesses and modern manuscript discoveries. Notes document substantive departures and original renderings, alongside new introductions, patristic testimony and cited modern scholarship."
       ],
       "parts": [
         {
@@ -343,10 +338,10 @@
       "tagline": "The historic chant, psalmody and hymnody of the Church",
       "accent": "#a32b24",
       "about": [
-        "From the earliest centuries the Church has sung the faith before it argued it. St. Augustine wrote that singing belongs to one who loves, and each historic branch of Christendom shaped a distinct musical inheritance to carry the Psalms, the liturgy and the great hymns from one generation to the next.",
-        "Lérins Sacred Music gathers that inheritance in five heirloom volumes, one for each of the great historic traditions of liturgical song. Roman Catholic Gregorian chant stands beside Eastern Orthodox Byzantine and Slavic chant, English plainsong and Anglican hymnody, Reformed and Scottish metrical psalmody, and the Lutheran chorale and sung liturgy.",
-        "Every volume is conceived as the single book a family, parish or choir could keep and hand down so that a tradition of worship is never lost. Each opens with a self-contained primer teaching how to read and sing its music from first principles, followed by newly engraved musical scores, the complete historic texts and classic translations, period artwork drawn from manuscripts, icons and engravings of the era, and scholarly historical and liturgical notes.",
-        "Each tradition is presented whole and on its own terms, with its own texts, notation, rubrics and history. Together the five volumes preserve the voice of historic Christian worship for readers, singers and congregations today."
+        "St. Augustine wrote that singing belongs to one who loves, and each historic branch of Christendom shaped a distinct musical inheritance to carry the Psalms, the liturgy and the great hymns from one generation to the next.",
+        "Lérins Sacred Music prints five volumes, one for each tradition of liturgical song. They cover Roman Catholic Gregorian chant, Eastern Orthodox Byzantine and Slavic chant, English plainsong and Anglican hymnody, Reformed and Scottish metrical psalmody, and the Lutheran chorale and sung liturgy.",
+        "Each volume opens with a primer on reading and singing its music, followed by newly engraved scores, complete texts and translations, artwork from manuscripts, icons and engravings, and historical and liturgical notes.",
+        "Each volume prints one tradition’s texts, notation, rubrics and history."
       ],
       "parts": [
         {
@@ -383,8 +378,8 @@
       "tagline": "Historic catechisms, confessions and prayer books of the Christian traditions",
       "accent": "#6e4b1f",
       "about": [
-        "Before the divisions of the modern world, each great Christian tradition set down the faith it received in a book meant to be learned by heart, taught in the parish, and handed from parents to children: the Catechism of the Council of Trent, St. Philaret’s Longer Catechism of the Eastern Orthodox Church, the Lutheran Book of Concord, the Westminster Standards, the Three Forms of Unity, and the 1928 Book of Common Prayer.",
-        "Lérins Press publishes these monumental works in its own illustrated editions, set from their authentic historic texts and accompanied by period artwork drawn from the art, iconography, woodcuts and architecture of each tradition’s own world. Each work stands intact in its original form, with light historical notes marking where conservative confessional churches still faithful to the standard have adopted a settled textual amendment."
+        "This collection prints the Catechism of the Council of Trent, St. Philaret’s Longer Catechism of the Eastern Orthodox Church, the Lutheran Book of Concord, the Westminster Standards, the Three Forms of Unity, and the 1928 Book of Common Prayer.",
+        "Lérins Press publishes these works in illustrated editions, with art, iconography, woodcuts and architecture from each tradition. Each work is printed in its original form, with brief notes on later church revisions."
       ],
       "parts": []
     }
