@@ -217,6 +217,18 @@ export function validateCatalogue(cat: Catalogue): void {
       throw new Error(`${t.slug}: an Amazon link and "released" go together`);
     if (t.released !== undefined && !ISO_DATE_RE.test(t.released))
       throw new Error(`${t.slug}: released date "${t.released}" must be YYYY-MM-DD`);
+    if (t.backCover !== undefined && (typeof t.backCover !== "string" || !SLUG_RE.test(t.backCover)))
+      throw new Error(`${t.slug}: backCover "${t.backCover}" must be lowercase kebab-case`);
+    if (t.gallery !== undefined) {
+      if (!Array.isArray(t.gallery) || !t.gallery.length)
+        throw new Error(`${t.slug}: gallery must be a non-empty list`);
+      for (const g of t.gallery) {
+        if (!isSingleLine(g?.src) || g.src !== g.src.trim() || !g.src.startsWith("aplus/") || g.src.includes("..") || g.src.includes("\\"))
+          throw new Error(`${t.slug}: gallery item src "${g?.src}" must be a relative path under aplus/`);
+        if (!isSingleLine(g?.alt))
+          throw new Error(`${t.slug}: gallery item "${g.src}" needs a single-line alt`);
+      }
+    }
     if (t.authorities !== undefined) {
       if (!Array.isArray(t.authorities) || !t.authorities.length)
         throw new Error(`${t.slug}: authorities must be a non-empty list`);

@@ -7,6 +7,8 @@
 #   make cover SRC=<front image> NAME=<slug>
 #                 a title's cover files from its front: WebP at 1000, 480 and 360 wide and a 48-wide wash (the
 #                 page and the shelf) and an 800-wide .jpg (feeds, link previews)
+#   make backcover SRC=<back image> NAME=<slug>-back
+#                 a title's back cover files: WebP at 1000, 480 and 360 wide and an 800-wide .jpg
 #   make placeholders  draw a "Cover coming soon" front for each collection whose books have no
 #                 cover yet (scripts/placeholders.ts), in the same three files
 #   make brand    cut the shield out of the logo and make the icons and the preview image
@@ -19,7 +21,7 @@
 PORT ?= 8090
 export PORT
 
-.PHONY: run build check release cover placeholders brand deploy dry-run clean
+.PHONY: run build check release cover backcover placeholders brand deploy dry-run clean
 
 node_modules/.package-lock.json: package.json package-lock.json
 	npm ci --no-audit --no-fund
@@ -51,6 +53,13 @@ cover:
 	magick "$(SRC)" -strip -resize 480x -quality 78 -define webp:method=6 content/covers/$(NAME)-480.webp
 	magick "$(SRC)" -strip -resize 360x -quality 76 -define webp:method=6 content/covers/$(NAME)-360.webp
 	magick "$(SRC)" -strip -resize 48x -quality 60 -define webp:method=6 content/covers/$(NAME)-wash.webp
+	magick "$(SRC)" -strip -resize 800x -quality 85 content/covers/$(NAME).jpg
+
+backcover:
+	@test -n "$(SRC)" -a -n "$(NAME)" || { echo "usage: make backcover SRC=<back image> NAME=<slug>-back"; exit 1; }
+	magick "$(SRC)" -strip -resize 1000x -quality 80 -define webp:method=6 content/covers/$(NAME).webp
+	magick "$(SRC)" -strip -resize 480x -quality 78 -define webp:method=6 content/covers/$(NAME)-480.webp
+	magick "$(SRC)" -strip -resize 360x -quality 76 -define webp:method=6 content/covers/$(NAME)-360.webp
 	magick "$(SRC)" -strip -resize 800x -quality 85 content/covers/$(NAME).jpg
 
 placeholders: node_modules/.package-lock.json

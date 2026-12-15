@@ -47,6 +47,31 @@ function jpegSize(buf: Buffer): [number, number] {
   throw new Error("no JPEG frame header");
 }
 
+/** A WebP's width and height from its RIFF VP8X, VP8, or VP8L chunk. */
+function webpSize(buf: Buffer): [number, number] {
+  if (buf.length < 26 || buf.toString("ascii", 0, 4) !== "RIFF" || buf.toString("ascii", 8, 12) !== "WEBP")
+    throw new Error("not a WebP file");
+  for (let i = 12; i + 8 <= buf.length; ) {
+    const tag = buf.toString("ascii", i, i + 4);
+    const size = buf.readUInt32LE(i + 4);
+    const p = i + 8;
+    if (tag === "VP8X" && p + 10 <= buf.length) {
+      const w = 1 + (buf[p + 4] | (buf[p + 5] << 8) | (buf[p + 6] << 16));
+      const h = 1 + (buf[p + 7] | (buf[p + 8] << 8) | (buf[p + 9] << 16));
+      return [w, h];
+    }
+    if (tag === "VP8 " && p + 10 <= buf.length && buf[p + 3] === 0x9d && buf[p + 4] === 0x01 && buf[p + 5] === 0x2a) {
+      return [buf.readUInt16LE(p + 6) & 0x3fff, buf.readUInt16LE(p + 8) & 0x3fff];
+    }
+    if (tag === "VP8L" && p + 5 <= buf.length && buf[p] === 0x2f) {
+      const bits = buf.readUInt32LE(p + 1);
+      return [(bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1];
+    }
+    i = p + size + (size & 1);
+  }
+  throw new Error("no WebP dimension chunk");
+}
+
 // Every cover in its five files (make cover), and its size scaled to the 1000-wide WebP the
 // page names, so each <img> holds exactly its own place while it waits to load.
 for (const t of titles) {
@@ -56,11 +81,32 @@ for (const t of titles) {
   }
   const [w, h] = jpegSize(readFileSync(join(ROOT, "content/covers", `${t.cover}.jpg`)));
   t.coverSize = [1000, Math.round(h * 1000 / w)];
+
+  if (t.backCover) {
+    for (const f of [`${t.backCover}.webp`, `${t.backCover}-480.webp`, `${t.backCover}-360.webp`, `${t.backCover}.jpg`]) {
+      try { statSync(join(ROOT, "content/covers", f)); }
+      catch { throw new Error(`${t.slug}: missing content/covers/${f} (make backcover)`); }
+    }
+    const [bw, bh] = jpegSize(readFileSync(join(ROOT, "content/covers", `${t.backCover}.jpg`)));
+    t.backCoverSize = [1000, Math.round(bh * 1000 / bw)];
+  }
+
+  if (t.gallery) {
+    for (const g of t.gallery) {
+      const file = join(ROOT, "content", g.src);
+      try { statSync(file); }
+      catch { throw new Error(`${t.slug}: missing content/${g.src}`); }
+      const buf = readFileSync(file);
+      const [gw, gh] = buf.toString("ascii", 0, 4) === "RIFF" ? webpSize(buf) : jpegSize(buf);
+      g.width = gw;
+      g.height = gh;
+    }
+  }
 }
 
 // The recommendation shelves' covers, the same way (no wash: they are on no carousel). A shelf's
 // address is /<slug>/, so it may not take a word the site's own pages use.
-const TAKEN = new Set(["about", "contact", "privacy", "terms", "collections", "titles", "covers", "assets", "fonts"]);
+const TAKEN = new Set(["about", "contact", "privacy", "terms", "collections", "titles", "covers", "aplus", "assets", "fonts"]);
 for (const shelf of press.recommended) {
   if (TAKEN.has(shelf.slug)) throw new Error(`recommended/${shelf.slug}: the site's own address`);
   for (const r of shelf.items) {
@@ -133,6 +179,10 @@ const css = transformSync(read("src/press.css").replaceAll("/assets/fonts/cinzel
   { loader: "css", minify: true }).code.trim();
 
 cpSync(join(ROOT, "content/covers"), join(DIST, "covers"), { recursive: true });
+try {
+  if (statSync(join(ROOT, "content/aplus")).isDirectory())
+    cpSync(join(ROOT, "content/aplus"), join(DIST, "aplus"), { recursive: true });
+} catch (e) { if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e; }
 cpSync(join(ROOT, "static"), DIST, { recursive: true });
 
 // Each title's link-preview card (scripts/cards.ts), named by its hash: a crawler caches a
