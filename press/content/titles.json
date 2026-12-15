@@ -11659,11 +11659,12 @@
       "The complete King James Apocrypha in the order of 1611, with the restored 1611 translators’ apparatus and preface, a Patristic Appendix, the recovered seventy verses of 2 Esdras, and modern scholarship cited by author and page."
     ],
     "description": [
-      "The fourteen books the King James Bible of 1611 printed between the Old Testament and the New are given here whole, in the Authorized Version. In their 1611 order, they are the First and Second Books of Esdras, Tobit, Judith, the Rest of Esther, the Wisdom of Solomon, Ecclesiasticus or the Wisdom of Jesus the Son of Sirach, Baruch with the Epistle of Jeremy, the Song of the Three Holy Children, the History of Susanna, Bel and the Dragon, the Prayer of Manasses, and the First and Second Books of the Maccabees. Most of them are Holy Scripture to the Catholic Church and to the Orthodox Churches, with 1 Esdras and the Prayer of Manasses kept in Orthodox Bibles and 2 Esdras and the Prayer of Manasses printed in the appendix of the Clementine Vulgate. The Church of England reads them “for example of life and instruction of manners” under Article VI, Martin Luther set them between the Testaments as good and profitable to read, and the Westminster Confession set them apart from the canon. The wider Eastern biblical writings beyond the King James Apocrypha (3 and 4 Maccabees, Psalm 151, 2 Baruch and the Syriac psalms) appear in No. 2, The Book of Jubilees.",
+      "The fourteen books the King James Bible of 1611 printed between the Old Testament and the New are given here whole, in the Authorized Version. In their 1611 order, they are the First and Second Books of Esdras, Tobit, Judith, the Rest of Esther, the Wisdom of Solomon, Ecclesiasticus or the Wisdom of Jesus the Son of Sirach, Baruch with the Epistle of Jeremy, the Song of the Three Holy Children, the History of Susanna, Bel and the Dragon, the Prayer of Manasses, and the First and Second Books of the Maccabees. Most of them are Holy Scripture to the Catholic Church and to the Orthodox Churches, with 1 Esdras and the Prayer of Manasses kept in Orthodox Bibles and 2 Esdras and the Prayer of Manasses printed in the appendix of the Clementine Vulgate. The Church of England reads them “for example of life and instruction of manners” under Article VI, Martin Luther set them between the Testaments as good and profitable to read, and the Westminster Confession set them apart from the canon. The wider Eastern biblical writings beyond the King James Apocrypha, 3 and 4 Maccabees, Psalm 151, 2 Baruch and the Syriac psalms, stand in No. 2 of the collection, The Book of Jubilees.",
       "The complete standard 1769 King James text preserves the translators’ italics and brackets while restoring the original 1611 chapter summaries, all 295 original translators’ marginal notes (alternative readings and Greek and Latin renderings, clearly set apart from the editors’ notes), the Epistle Dedicatory to King James, The Translators to the Reader in full, and the fifteen historical rules of translation, alongside a historical account of the Second Cambridge Company and Samuel Ward’s surviving notebook (MS Ward B, covering 1 Esdras, Wisdom 3-4 and Judith 2:26). A clearly marked textual supplement adds the recovered seventy verses of the Second Book of Esdras (7:36-105) in the 1895 Revised Version, with a verse-numbering guide.",
       "Per-book patristic testimony is joined by an appendix, The Testimony of the Ancient Church. It includes St. Jerome’s prefaces, St. Augustine’s canonical discussions, the correspondence of Origen and Julius Africanus on Susanna, Hippolytus, St. Cyprian, St. Athanasius’s Festal Letter XXXIX, St. Cyril of Jerusalem, Rufinus, the Apostolic Constitutions, the Councils of Hippo and Carthage, St. Gregory Nazianzen, St. Ambrose and St. John Chrysostom.",
-      "The introductions and provenance-labeled annotations draw upon and cite by author and page the published work of Bruce M. Metzger and Stephen De Young on the Apocrypha and the historic canons, N. T. Wright, Richard Bauckham and Jean Daniélou on Second Temple Judaism, covenant, resurrection and early Christian reception, and John J. Collins, James C. VanderKam, James L. Kugel, Loren T. Stuckenbruck, George W. E. Nickelsburg and James H. Charlesworth on textual history, the Dead Sea Scrolls and early Jewish interpretation. Comparative canonical tables, an Esdras and Septuagint concordance, chronology, a Hasmonean genealogy, maps, and indices of New Testament parallels and patristic citations complete the volume.",
-      "A modern textual apparatus supplements the original marginal notes of 1611 with alternative renderings from the ancient languages, significant manuscript variants, and readings brought to light by subsequent discoveries and textual scholarship. The King James text itself remains unchanged."
+      "The introductions and provenance-labeled annotations draw upon and cite by author and page the published work of Bruce M. Metzger, John J. Collins, James H. Charlesworth and R. H. Charles on the Apocrypha, text and canon, Richard Bauckham and N. T. Wright on Second Temple Judaism and biblical context, and James C. VanderKam, James L. Kugel and Loren T. Stuckenbruck on the Dead Sea Scrolls and early Jewish interpretation. Comparative canonical tables, an Esdras and Septuagint concordance, chronology, a Hasmonean genealogy, maps, and indices of New Testament parallels and patristic citations complete the volume.",
+      "A modern textual apparatus supplements the original marginal notes of 1611 with alternative renderings from the ancient languages, significant manuscript variants, and readings brought to light by subsequent discoveries and textual scholarship. The King James text itself remains unchanged.",
+      "Part of Lérins Hidden Books."
     ],
     "points": [
       "New introductions to all fourteen books and their place across Church Bibles",
@@ -11725,30 +11726,27 @@
     ],
     "authorities": [
       {
-        "field": "Apocrypha and biblical canon",
+        "field": "Apocrypha, Text and Canon",
         "scholars": [
           "Bruce M. Metzger",
-          "Stephen De Young",
-          "John J. Collins"
+          "John J. Collins",
+          "James H. Charlesworth",
+          "R. H. Charles"
         ]
       },
       {
-        "field": "Second Temple Judaism and New Testament context",
+        "field": "Second Temple Judaism and Biblical Context",
         "scholars": [
-          "N. T. Wright",
           "Richard Bauckham",
-          "Jean Daniélou"
+          "N. T. Wright"
         ]
       },
       {
-        "field": "Textual history, Dead Sea Scrolls and early interpretation",
+        "field": "Dead Sea Scrolls and Early Jewish Interpretation",
         "scholars": [
           "James C. VanderKam",
           "James L. Kugel",
-          "Loren T. Stuckenbruck",
-          "George W. E. Nickelsburg",
-          "James H. Charlesworth",
-          "R. H. Charles"
+          "Loren T. Stuckenbruck"
         ]
       }
     ]
@@ -11780,7 +11778,7 @@
       "Enoch, the seventh from Adam, walked with God, and God took him (Genesis 5). Around that brief notice grew three distinct books preserved across different centuries, languages and traditions. The first, kept whole in Ge’ez by the Ethiopian and Eritrean Orthodox Churches and attested in Aramaic among the Dead Sea Scrolls, tells of the Watchers who came down to the daughters of men, the giants who filled the earth with violence, Enoch’s journeys through the heavens, the Son of Man and the judgment to come. The second, preserved in Old Church Slavonic, takes Enoch through the heavens, recounts the mysteries of creation and sends him back to instruct his sons. The third belongs to the Hebrew literature of the Jewish mystics, where Enoch is identified with Metatron, the exalted angel of the divine presence.",
       "The three are presented as separate compositions on the foundation of their historic English translations: 1 Enoch whole (chapters I–CVIII) from R. H. Charles’s translation of 1912, 2 Enoch from W. R. Morfill’s translation of 1896 edited by Charles (the longer recension, chapters I–LXVIII, with the 357 textual notes giving the shorter recension’s variant readings kept beside it), and 3 Enoch whole (chapters I–XLVIII and Odeberg’s additions) from Hugo Odeberg’s translation of 1928. Each translation is revised into contemporary English on a formal-equivalence standard and checked against the surviving Ge’ez, Greek, Aramaic Dead Sea Scrolls, Slavonic and Hebrew witnesses. Where modern manuscript discoveries (including the Aramaic fragments of 1 Enoch and the Book of Giants) or ancient-language evidence warrant a substantive change, the editors document both the updated reading and the original translator’s rendering in the notes, while preserving historical prefaces and patristic excerpts verbatim.",
       "Few writings outside most Christian canons are closer to the world of the New Testament. The Epistle of Jude quotes the prophecy of 1 Enoch, and ancient Christians judged the work differently: Tertullian defended its authority, while St. Augustine acknowledged Jude’s quotation yet declined to receive the surviving apocryphal books into the canon. In the Ethiopian and Eritrean Orthodox Tewahedo Churches, 1 Enoch remains Holy Scripture.",
-      "The editors’ annotations draw upon and cite by author and page the published work of George W. E. Nickelsburg, James C. VanderKam, Loren T. Stuckenbruck and Matthew Black on 1 Enoch, the Watchers and the Dead Sea Scrolls, Andrei A. Orlov and Gershom Scholem on 2 Enoch, 3 Enoch and Jewish mysticism, Richard Bauckham and N. T. Wright on Jude and the Jewish world of the New Testament, and Stephen De Young on the reception of extra-biblical literature in historic Christianity. William Blake’s drawings for the Book of Enoch, made in the closing years of his life, accompany the passages that inspired them.",
+      "The editors’ annotations draw upon and cite by author and page the published work of George W. E. Nickelsburg, James C. VanderKam, Loren T. Stuckenbruck, Matthew Black and R. H. Charles on 1 Enoch, the Watchers and the Dead Sea Scrolls, Andrei A. Orlov, Gabriele Boccaccini and Gershom Scholem on 2 Enoch, 3 Enoch and Jewish mysticism, and Richard Bauckham, James H. Charlesworth, John J. Collins and James L. Kugel on apocalyptic literature, Qumran and the New Testament. William Blake’s drawings for the Book of Enoch, made in the closing years of his life, accompany the passages that inspired them.",
       "This book is No. 1 of Lérins Hidden Books, Volume 1 of its part The Old Testament Pseudepigrapha."
     ],
     "points": [
@@ -11834,7 +11832,7 @@
         ]
       },
       {
-        "field": "2 Enoch, 3 Enoch and Jewish mysticism",
+        "field": "2 Enoch, 3 Enoch and Jewish Mysticism",
         "scholars": [
           "Andrei A. Orlov",
           "Gabriele Boccaccini",
@@ -11842,20 +11840,12 @@
         ]
       },
       {
-        "field": "Second Temple Judaism and the New Testament",
+        "field": "Apocalyptic Literature, Qumran and the New Testament",
         "scholars": [
           "Richard Bauckham",
-          "N. T. Wright",
           "James H. Charlesworth",
           "John J. Collins",
           "James L. Kugel"
-        ]
-      },
-      {
-        "field": "Christian and Ethiopian reception",
-        "scholars": [
-          "Stephen De Young",
-          "David Allan Hubbard"
         ]
       }
     ]
@@ -11888,7 +11878,7 @@
       "This volume gathers Jubilees with six ancient Jewish writings preserved in the wider Bibles and manuscript traditions of the Christian East and among the Dead Sea Scrolls. 2 Baruch, set amid the fall of Jerusalem, reflects on divine judgment, the suffering of the righteous, resurrection and the age to come, and survives whole in the sixth- or seventh-century Syriac Codex Ambrosianus, with its closing Epistle of Baruch included in many Syriac biblical manuscripts. 3 Maccabees recounts the deliverance of the Jews of Egypt from persecution and appears in the Greek Orthodox and Armenian Bibles (and in the Russian Synodal Bible marked non-canonical). 4 Maccabees examines godly reason and the fidelity of the Maccabean martyrs and is printed in an appendix to the Greek Bible. Psalm 151 follows the Psalter in the Septuagint and in the Bibles of the Orthodox, Armenian, Coptic and Ethiopian Churches, set beside five additional Syriac psalms preserved in manuscripts including the Book of Discipline of the tenth-century East Syriac bishop Elijah of al-Anbar. Last comes the Damascus Document, the covenant rule of an ancient Jewish community first found in two medieval Cairo Genizah copies and later attested among the Dead Sea Scrolls, which names the Book of Jubilees.",
       "All seven works are printed whole from historic English translations of 1844 to 1917. The edition uses R. H. Charles’s 1902 translation of Jubilees as reissued in 1917 (with G. H. Box’s footnotes preserved verbatim beside the editors’ notes), Charles’s translations of 2 Baruch and the Cairo Genizah texts of the Damascus Document, C. W. Emmet’s 3 Maccabees, R. B. Townshend’s 4 Maccabees, Sir Lancelot C. L. Brenton’s Greek Psalm 151, and William Wright’s 1887 translation of the five Syriac psalms with his introductory remarks. Each translation is revised into contemporary English on a formal-equivalence standard and checked against the Ge’ez, Hebrew, Latin, Greek and Syriac witnesses. Where the Dead Sea Scrolls (including the Hebrew fragments of Jubilees, the Great Psalms Scroll behind Greek Psalm 151 and Syriac Psalms 154 and 155, and the Qumran fragments of the Damascus Document) or ancient-language evidence warrant a substantive change, the editors document both the updated reading and the original translator’s rendering in the notes, while leaving historical notes and the Patristic Appendix unrevised.",
       "Ancient Christians knew and used several of these writings while distinguishing historical use and manuscript preservation from canonical authority. St. Jerome consulted the Little Genesis in his Letter 78 to Fabiola, St. Epiphanius of Salamis drew upon it in the Panarion, and Didymus of Alexandria cited its traditions on Cain and Abel. St. Irenaeus preserved traditions of Papias parallel to the visions of 2 Baruch. Eusebius and St. Jerome knew 4 Maccabees under the title On the Supremacy of Reason, while Origen, St. Ambrose, St. Gregory Nazianzen and St. John Chrysostom drew upon the Maccabean martyrs in their writings and preaching. Primary witnesses from the Fathers, the ancient canons and Eastern Christian transmission are gathered in the appendix, The Testimony of the Ancient Church. Readers seeking the wider Old Testament books of the King James Apocrypha will find them in The Deuterocanonical Books.",
-      "The editors’ introductions and notes draw upon and cite by author and page the published work of James C. VanderKam, James L. Kugel and Loren T. Stuckenbruck on Jubilees, its manuscripts, sacred calendars and interpretation of Genesis and Exodus, John J. Collins and James H. Charlesworth on Jewish apocalyptic literature and the Dead Sea Scrolls, N. T. Wright, Richard Bauckham and Scott W. Hahn on covenant, resurrection and the Jewish world of the New Testament, and Bruce M. Metzger, Stephen De Young and David Allan Hubbard on the wider biblical canons and Eastern Christian reception.",
+      "The editors’ introductions and notes draw upon and cite by author and page the published work of James C. VanderKam, James L. Kugel and Loren T. Stuckenbruck on Jubilees, its Qumran manuscripts and ancient biblical interpretation, John J. Collins, James H. Charlesworth and R. H. Charles on apocalypticism, the Dead Sea Scrolls and the Pseudepigrapha, and Bruce M. Metzger, Richard Bauckham and N. T. Wright on the wider biblical canons and Second Temple context.",
       "This book is No. 2 of Lérins Hidden Books, Volume 2 of its part The Old Testament Pseudepigrapha."
     ],
     "points": [
@@ -11941,12 +11931,11 @@
     ],
     "authorities": [
       {
-        "field": "Jubilees, Qumran and biblical interpretation",
+        "field": "Jubilees, Qumran and Ancient Biblical Interpretation",
         "scholars": [
           "James C. VanderKam",
           "James L. Kugel",
-          "Loren T. Stuckenbruck",
-          "George W. E. Nickelsburg"
+          "Loren T. Stuckenbruck"
         ]
       },
       {
@@ -11958,19 +11947,11 @@
         ]
       },
       {
-        "field": "Covenant, resurrection and the New Testament world",
-        "scholars": [
-          "N. T. Wright",
-          "Richard Bauckham",
-          "Scott W. Hahn"
-        ]
-      },
-      {
-        "field": "Wider biblical canons and Eastern Christian reception",
+        "field": "Wider Biblical Canons and Second Temple Context",
         "scholars": [
           "Bruce M. Metzger",
-          "Stephen De Young",
-          "David Allan Hubbard"
+          "Richard Bauckham",
+          "N. T. Wright"
         ]
       }
     ]
@@ -11996,19 +11977,19 @@
       "note": "The Testaments of the Twelve Patriarchs & Psalms of Solomon"
     },
     "lead": [
-      "The farewell words of the twelve sons of Jacob are gathered with the Testaments of Abraham, Isaac, Jacob, Job, Moses and Solomon, the Apocalypse of Abraham, 3 Baruch, the Story of Ahikar and the Psalms of Solomon. The historic translations are revised into contemporary English and checked against the Greek, Latin, Aramaic, Hebrew, Coptic, Slavonic and Syriac witnesses, with The Lost Assumption of Moses supplement, a Patristic Appendix, and annotations from modern scholarship."
+      "The farewell words of the twelve sons of Jacob, gathered with the Testaments of Abraham, Isaac, Jacob, Job, Moses and Solomon, the Apocalypse of Abraham, 3 Baruch, the Story of Ahikar and the Psalms of Solomon, in carefully revised historic translations rendered into clear, dignified contemporary English and checked against the Greek, Latin, Aramaic, Hebrew, Coptic, Slavonic and Syriac witnesses, with The Lost Assumption of Moses supplement, a Patristic Appendix, and annotations drawing on modern scholarship."
     ],
     "description": [
-      "Before he died Jacob blessed his twelve sons (Genesis 49). The Testaments of the Twelve Patriarchs give each son last words of his own, Reuben on lust, Simeon on envy, Joseph on chastity and brotherly love, each telling his life and warning his children, while Levi and Judah foretell the priest and the king to come. Around that farewell tradition this volume gathers the other ancient testaments of the fathers of Israel, the Testament of Abraham in both its longer and shorter Greek versions, the Coptic Testaments of Isaac and Jacob, the Testament of Job, the Assumption of Moses, and the Testament of Solomon, in which Solomon binds the demons with a ring to build the Temple. Also included are the Apocalypse of Abraham (preserved in Old Church Slavonic), 3 Baruch (a journey through the heavens), the Story of Ahikar (the wise counsellor named in Tobit), and the Psalms of Solomon, whose closing hymns look for a righteous Davidic Messiah.",
-      "All ten works are printed whole on the foundation of their historic English translations from editions of 1891 to 1927, by R. H. Charles, G. H. Box, S. Gaselee, Kaufmann Kohler, F. C. Conybeare, J. I. Landsman, H. Maldwyn Hughes, J. Rendel Harris, Agnes Smith Lewis, H. E. Ryle and M. R. James. Each translation is revised into contemporary English on a formal-equivalence standard and checked against the surviving Greek, Latin, Aramaic, Hebrew, Coptic, Slavonic and Syriac witnesses, including Qumran Aramaic Levi fragments and critical Greek and Aramaic witnesses unavailable to the older editors. Where ancient-language evidence or manuscript discoveries warrant a substantive change, the editors document both the updated reading and the original translator’s rendering in the notes, while preserving historical introductory notes and patristic testimonies. They also distinguish the older translators’ conclusions from modern provenance research on Jewish traditions and Christian composition or editing in the surviving texts.",
+      "Before he died Jacob blessed his twelve sons (Genesis 49). The Testaments of the Twelve Patriarchs give each son last words of his own, Reuben on lust, Simeon on envy, Joseph on chastity and brotherly love, each telling his life and warning his children, while Levi and Judah foretell the priest and the king to come. Around that farewell tradition this volume gathers the other ancient testaments of the fathers of Israel, the Testament of Abraham in both its longer and shorter Greek versions, the Coptic Testaments of Isaac and Jacob, the Testament of Job, the Assumption of Moses, and the Testament of Solomon, in which Solomon binds the demons with a ring to build the Temple. With them stand the Apocalypse of Abraham, preserved in Old Church Slavonic, 3 Baruch, a journey through the heavens, the Story of Ahikar, the wise counsellor named in the Book of Tobit, and the Psalms of Solomon, whose closing hymns look for a righteous Davidic Messiah.",
+      "All ten works are printed whole on the foundation of their historic English translations from editions of 1891 to 1927, by R. H. Charles, G. H. Box, S. Gaselee, Kaufmann Kohler, F. C. Conybeare, J. I. Landsman, H. Maldwyn Hughes, J. Rendel Harris, Agnes Smith Lewis, H. E. Ryle and M. R. James. Each primary text is carefully revised into clear, dignified contemporary English on a formal-equivalence standard and checked directly against the surviving Greek, Latin, Aramaic, Hebrew, Coptic, Slavonic and Syriac witnesses—including Qumran Aramaic Levi fragments and critical Greek and Aramaic witnesses unavailable to the older editors. Where ancient-language evidence or manuscript discoveries warrant a substantive change, the editors document both the updated reading and the original translator’s rendering in the notes, while preserving historical introductory notes, patristic testimonies and the editors’ distinction between the older translators’ conclusions and modern provenance research on how ancient Jewish traditions and later Christian composition or editing stand together in the surviving texts.",
       "Because the surviving Latin text of the Assumption of Moses lacks the dispute between Michael the archangel and the devil over the body of Moses known to the Epistle of Jude, this edition adds a separate textual supplement, The Lost Assumption of Moses, gathering the fragments and testimonies preserved by Clement of Alexandria, Origen, Didymus the Blind, Gelasius of Cyzicus and other ancient Christian writers, alongside the scholarly disagreement over whether the surviving Testament and the lost Assumption were originally one work or two.",
       "The traditions gathered here were known, discussed and copied across the ancient and medieval Christian world. Origen discusses the Testaments of the Twelve Patriarchs in his Homilies on Joshua, St. Jerome refers to an apocryphal book of the patriarchs, and the thirteenth-century chronicler Matthew Paris records how Robert Grosseteste, Bishop of Lincoln, translated the Testaments from Greek into Latin. Clement of Alexandria knew the ancient wisdom attributed to Ahikar, the Testaments of Abraham, Isaac and Jacob were preserved in the Christian traditions of Egypt around the commemoration of 28 Mesore, the Gelasian Decree listed the Testament of Job, the fourth-century pilgrim Egeria recorded the Good Friday display of the ring believed to have belonged to Solomon in Jerusalem, and the Psalms of Solomon appear in the fifth-century table of contents of Codex Alexandrinus. Primary witnesses from the Fathers, ancient biblical manuscripts and Eastern Christian transmission are gathered in the appendix, The Testimony of the Ancient Church, noting plainly wherever an ancient identification remains uncertain.",
-      "The editors’ introductions and notes draw upon and cite by author and page the published work of Richard Bauckham and James H. Charlesworth on the provenance, genre and reception of the Old Testament Pseudepigrapha, N. T. Wright and Scott W. Hahn on covenant, Israel’s restoration and the Davidic Messiah of the Psalms of Solomon, Andrei A. Orlov and Gershom Scholem on the Apocalypse of Abraham, 3 Baruch and Slavonic transmission, James L. Kugel, James C. VanderKam and George W. E. Nickelsburg on the patriarchal traditions and the Aramaic Levi fragments from Qumran, and Jean Daniélou and Stephen De Young on early Jewish-Christian theology and reception.",
+      "The editors’ introductions and notes draw upon and cite by author and page the published work of Richard Bauckham, James H. Charlesworth and R. H. Charles on the provenance, genre and textual traditions of the Old Testament Pseudepigrapha, James L. Kugel and James C. VanderKam on patriarchal traditions and Qumran parallels including the Aramaic Levi fragments, Andrei A. Orlov and Gershom Scholem on the Apocalypse of Abraham, 3 Baruch and Slavonic mysticism, and N. T. Wright and Jean Daniélou on messianism and early Jewish-Christian reception. Where scholars differ on date, provenance or interpretation, their differences stand side by side.",
       "This book is No. 3 of Lérins Hidden Books, Volume 3 of its part The Old Testament Pseudepigrapha."
     ],
     "points": [
       "New introductions to all ten works, their texts and Christian reception",
-      "Historic translations revised into contemporary English",
+      "Historic translations revised into dignified contemporary English",
       "The Lost Assumption of Moses, gathering the patristic fragments behind Jude 9",
       "A Patristic Appendix on the Fathers, Coptic and Eastern Christian witnesses",
       "Notes on ancient witnesses, original renderings, origins and messianic hope",
@@ -12060,7 +12041,7 @@
     ],
     "authorities": [
       {
-        "field": "Provenance, genre and Old Testament Pseudepigrapha",
+        "field": "Provenance, Genre and Old Testament Pseudepigrapha",
         "scholars": [
           "Richard Bauckham",
           "James H. Charlesworth",
@@ -12068,27 +12049,24 @@
         ]
       },
       {
-        "field": "Patriarchal traditions and Qumran parallels",
+        "field": "Patriarchal Traditions and Qumran Parallels",
         "scholars": [
           "James L. Kugel",
-          "James C. VanderKam",
-          "George W. E. Nickelsburg"
+          "James C. VanderKam"
         ]
       },
       {
-        "field": "Messianism, covenant and early Christian reception",
-        "scholars": [
-          "N. T. Wright",
-          "Scott W. Hahn",
-          "Jean Daniélou",
-          "Stephen De Young"
-        ]
-      },
-      {
-        "field": "Slavonic apocalypses and mystical traditions",
+        "field": "Slavonic Apocalypses and Early Mysticism",
         "scholars": [
           "Andrei A. Orlov",
           "Gershom Scholem"
+        ]
+      },
+      {
+        "field": "Messianism and Early Jewish-Christian Reception",
+        "scholars": [
+          "N. T. Wright",
+          "Jean Daniélou"
         ]
       }
     ]
@@ -12121,7 +12099,7 @@
       "All four works are printed whole in English translations of 1899 to 1918, revised into contemporary English under a formal-equivalence standard and checked against the ancient Greek, Latin and Syriac witnesses. The edition uses Milton S. Terry’s blank verse for the Sibylline Oracles (with his book arguments, all seven fragments and the Anonymous Preface), M. R. James’s 1917 translation of Pseudo-Philo from the Old Latin, E. W. Brooks’s 1918 translation of Joseph and Aseneth with its textual appendix, and H. T. Andrews’s 1913 translation of the Letter of Aristeas. Substantive translation and textual departures are documented beside the original translators’ renderings in the notes, while chronological tables clarify the Jewish and Christian layers of the Oracles and explain why the manuscript numbering moves from Book VIII to Book XI.",
       "Ancient Christians drew deeply upon these writings in apologetics, worship and debates over Scripture. St. Justin Martyr, Athenagoras, St. Theophilus of Antioch, St. Clement of Alexandria and Lactantius quoted the Sibyl in defence of Christian faith, while Origen answered the pagan Celsus’s charge that Christians had altered the Oracles. The celebrated Book VIII Christological acrostic is printed in both its original Greek and English alongside the Oration attributed to Constantine and St. Augustine’s City of God XVIII.23, followed by the Dies Irae and an account of the Sibyl in Christian liturgy and art. For Joseph and Aseneth, the edition includes the sixth-century Syriac correspondence of Moses of Ingila on translating and interpreting an old Greek manuscript, and for Pseudo-Philo the medieval testimony of Peter Comestor.",
       "Around the Letter of Aristeas, the appendix gathers a documentary history of the Greek Old Testament, setting Philo of Alexandria and Flavius Josephus beside St. Irenaeus, St. Clement of Alexandria, Eusebius, St. Cyril of Jerusalem and St. Epiphanius, and culminating in the differing judgments of St. Jerome (Prologue to the Pentateuch) and St. Augustine (City of God XVIII.42-43) on the Hebrew Scriptures and the Seventy. All primary witnesses are gathered in the appendix, The Testimony of the Ancient Church, accompanied by a patristic quotation concordance mapping Terry’s lines to the Greek and to each Father.",
-      "The editors’ introductions and notes draw upon and cite by author and page the published work of John J. Collins, Richard Bauckham, N. T. Wright and Jean Daniélou on the Sibylline Oracles, Hellenistic Judaism and early Christian reception, James H. Charlesworth, Daniel J. Harrington, Christoph Burchard and R. J. H. Shutt on Pseudo-Philo, Joseph and Aseneth and the Letter of Aristeas, and Stephen De Young on Eastern Christian reception.",
+      "The editors’ introductions and notes draw upon and cite by author and page the published work of John J. Collins, Richard Bauckham and Jean Daniélou on the Sibylline Oracles, Hellenistic Judaism and early Christian reception, and James H. Charlesworth, Daniel J. Harrington, Christoph Burchard and R. J. H. Shutt on Pseudo-Philo, Joseph and Aseneth and the Letter of Aristeas.",
       "This book is No. 4 of Lérins Hidden Books, Volume 4 of its part The Old Testament Pseudepigrapha."
     ],
     "points": [
@@ -12174,13 +12152,11 @@
     ],
     "authorities": [
       {
-        "field": "Sibylline Oracles and Hellenistic Judaism",
+        "field": "Sibylline Oracles and Early Christian Reception",
         "scholars": [
           "John J. Collins",
           "Richard Bauckham",
-          "N. T. Wright",
-          "Jean Daniélou",
-          "R. H. Charles"
+          "Jean Daniélou"
         ]
       },
       {
@@ -12189,8 +12165,7 @@
           "James H. Charlesworth",
           "Daniel J. Harrington",
           "Christoph Burchard",
-          "R. J. H. Shutt",
-          "Stephen De Young"
+          "R. J. H. Shutt"
         ]
       }
     ]
@@ -12223,7 +12198,7 @@
       "The Gospel of Nicodemus, or Acts of Pilate, tells of Christ’s trial and of his descent into hell to free Adam and the righteous, the Harrowing of Hell of medieval art and drama. With it appear the Gospel of Peter, which Bishop Serapion of Antioch withdrew from use at Rhossus about the year 200, the legends of Pilate, the Questions of Bartholomew, the Coptic Book of the Resurrection, the narratives of the passing of Mary behind the traditions of the Dormition and the Assumption, and the gospels lost but for quotations and papyri, among them the Gospel according to the Hebrews and the sayings of Jesus found at Oxyrhynchus.",
       "St. Irenaeus and Origen knew stories of the childhood of Christ, St. Serapion of Antioch wrote concerning the Gospel of Peter, and St. Jerome and Clement of Alexandria preserved passages from gospels otherwise lost. Also included are the Fathers on the fourfold Gospel and the descent of Christ among the dead, differing patristic views on Mary and the brethren of Jesus, the three sermons of St. John of Damascus on the Dormition printed whole, and the catalogue of the Gelasian Decree. These sources show how ancient Christians received, interpreted, preserved and set aside the writings in this book.",
       "This is the Iconography Edition. Giotto’s fourteen frescoes in the Arena Chapel at Padua, painted between 1303 and 1305, tell the story of Joachim and Anne and the girlhood of Mary scene by scene as these gospels tell it, and they are printed beside the passages they paint. Each work is printed whole as far as it survives, in the classic translations of M. R. James, Alexander Walker and E. A. Wallis Budge from editions of 1870 to 1924, revised into contemporary English under a formal-equivalence standard and checked against the ancient Greek, Latin, Coptic and Arabic witnesses, including the Bodmer and Oxyrhynchus papyri. Substantive translation and textual departures are documented beside the original translators’ renderings in the notes.",
-      "The introduction and annotations draw upon modern scholarship cited by author and page, including Simon Gathercole on the apostolic proclamation and the Gospel of Peter, Bruce M. Metzger on the canon and early versions of the New Testament, N. T. Wright on the historical Jesus and the resurrection, Richard Bauckham on Christ’s descent to Hades, Jean Daniélou on Jewish-Christian gospel traditions, and Stephen De Young on the Protevangelium and ecclesiastical reception. Where ancient witnesses or modern scholars differ, those differences are stated plainly.",
+      "The introduction and annotations draw upon modern scholarship cited by author and page, including Simon Gathercole on the apostolic proclamation and the Gospel of Peter, Bruce M. Metzger on the canon and early versions of the New Testament, N. T. Wright on the historical Jesus and the resurrection, Richard Bauckham on Christ’s descent to Hades, and Jean Daniélou on Jewish-Christian gospel traditions. Where ancient witnesses or modern scholars differ, those differences are stated plainly.",
       "This book is No. 5 of Lérins Hidden Books, Volume 1 of its part The New Testament Apocrypha."
     ],
     "points": [
@@ -12310,24 +12285,18 @@
     ],
     "authorities": [
       {
-        "field": "Gospels, Canon and Early Versions",
+        "field": "Noncanonical Gospels, Canon and Early Versions",
         "scholars": [
           "Simon Gathercole",
           "Bruce M. Metzger"
         ]
       },
       {
-        "field": "Historical Jesus, Resurrection and Descent to Hades",
+        "field": "Historical Jesus, Resurrection and Early Christian Traditions",
         "scholars": [
           "N. T. Wright",
-          "Richard Bauckham"
-        ]
-      },
-      {
-        "field": "Early Christian Traditions and Reception",
-        "scholars": [
-          "Jean Daniélou",
-          "Stephen De Young"
+          "Richard Bauckham",
+          "Jean Daniélou"
         ]
       }
     ]
@@ -12360,7 +12329,7 @@
       "The ancient Church knew these books and distinguished the apostolic traditions they kept from the books themselves. Tertullian tells of the presbyter who wrote under Paul’s name and was removed from his office, yet St. Ambrose praises Thecla and St. Methodius gives her a full discourse in his Banquet of the Ten Virgins. St. Ambrose recounts Peter’s meeting with Christ outside Rome, and St. Ephrem the Syrian sings of Thomas in India and his relics at Edessa. The Second Council of Nicaea examined and condemned the Acts of John, and St. Photius later recorded his reading of all five Acts in Codex 114 of his Bibliotheca.",
       "Also included is the Acts of Xanthippe and Polyxena, a Christian romance of two sisters in Spain whose adventures bring them among Paul, Andrew and the other apostles. The later acts of Philip, Barnabas, Matthew, Bartholomew and the rest follow in Volume 3, The Apocryphal Apocalypses.",
       "Each work is printed whole as far as it survives, in the classic translations of M. R. James and W. A. Craigie from editions of 1896 to 1924, revised into contemporary English under a formal-equivalence standard and checked against the ancient Greek, Latin, Syriac and Coptic witnesses, including the Hamburg Papyrus, the Bodmer papyrus of Third Corinthians, and early Syriac manuscripts. Substantive translation and textual departures are documented beside the original translators’ renderings in the notes.",
-      "The introduction and annotations draw upon modern scholarship cited by author and page, including Hans-Josef Klauck on the five great Acts and Xanthippe and Polyxena, Bruce M. Metzger on the New Testament canon, early versions and the Third Epistle to the Corinthians, Jean Daniélou on early Syrian asceticism and sacramental symbolism, John Behr on early Christian theology of the body and martyrdom, N. T. Wright on resurrection in the Acts of Thomas, and Stephen De Young on the apostolic mission and Orthodox reception. Where ancient witnesses or modern scholars differ, those differences are stated plainly.",
+      "The introduction and annotations draw upon modern scholarship cited by author and page, including Hans-Josef Klauck on the five great Acts and Xanthippe and Polyxena, Bruce M. Metzger on the New Testament canon, early versions and the Third Epistle to the Corinthians, and Jean Daniélou on early Syrian asceticism and sacramental symbolism. Where ancient witnesses or modern scholars differ, those differences are stated plainly.",
       "This book is No. 6 of Lérins Hidden Books, Volume 2 of its part The New Testament Apocrypha."
     ],
     "points": [
@@ -12423,24 +12392,16 @@
     ],
     "authorities": [
       {
-        "field": "Apocryphal Acts, Canon and Versions",
+        "field": "Apocryphal Acts, Canon and Early Versions",
         "scholars": [
           "Hans-Josef Klauck",
           "Bruce M. Metzger"
         ]
       },
       {
-        "field": "Early Christian Theology, Asceticism and Resurrection",
+        "field": "Early Syrian Traditions and Reception",
         "scholars": [
-          "Jean Daniélou",
-          "John Behr",
-          "N. T. Wright"
-        ]
-      },
-      {
-        "field": "Apostolic Mission and Ecclesiastical Reception",
-        "scholars": [
-          "Stephen De Young"
+          "Jean Daniélou"
         ]
       }
     ]
@@ -12474,7 +12435,7 @@
       "After them come the later acts of the apostles, Peter and Paul at Rome, Philip, Barnabas, Andrew among the man-eaters, and the martyrdoms of Matthew and Bartholomew. Then follow the Epistle of the Apostles, Laodiceans, the letters of Paul and Seneca, the Letter of Lentulus, and the Odes of Solomon, early religious hymns whose Syriac text was rediscovered in 1909.",
       "Alongside the complete surviving Muratorian Fragment, Origen discusses the martyrdom of Isaiah, Macarius Magnes answers objections drawn from the Apocalypse of Peter, St. Jerome records the circulation of the letters of Paul and Seneca, and Lactantius quotes the nineteenth Ode of Solomon in his account of the Virgin Birth. With them are Sozomen, St. Augustine, St. Clement of Alexandria, Eusebius, the Council of Ephesus and the Gelasian Decree.",
       "Each work is printed whole as far as it survives, in the translations of M. R. James, R. H. Charles, J. Rendel Harris, Alexander Walker, Andrew Rutherfurd and W. A. Craigie (1870 to 1924), revised by the Editors of Lérins Press into contemporary English on a formal-equivalence standard and checked against the surviving Greek, Latin, Geʽez, Syriac and Coptic witnesses, including later manuscript discoveries such as Papyrus Bodmer XI for Ode 11 of Solomon. Every substantive translational or textual departure is documented in the notes beside the original translator’s wording, while the ancient Church testimonies in Part VI remain unrevised.",
-      "The introduction and annotations draw upon modern scholarship cited by author and page, including Richard Bauckham on the Apocalypse of Peter, the Ascension of Isaiah and tours of hell, James H. Charlesworth on the Odes of Solomon and Papyrus Bodmer XI, John J. Collins and R. H. Charles on apocalyptic eschatology, Bruce M. Metzger on canon formation and apocryphal letters, Hans-Josef Klauck on the later acts, Jean Daniélou and Andrei A. Orlov on early Christian cosmology, Sebastian Brock on comparative Syriac hymnography, N. T. Wright on bodily resurrection, Loren T. Stuckenbruck on angelic veneration, and Stephen De Young on ecclesiastical reception. Where ancient witnesses or modern scholars differ, those differences are stated plainly.",
+      "The introduction and annotations draw upon modern scholarship cited by author and page, including Richard Bauckham on the Apocalypse of Peter, the Ascension of Isaiah and tours of hell, James H. Charlesworth on the Odes of Solomon and Papyrus Bodmer XI, John J. Collins and R. H. Charles on apocalyptic eschatology, Bruce M. Metzger on canon formation and apocryphal letters, Hans-Josef Klauck on the later acts, Jean Daniélou on early Christian cosmology, Sebastian Brock on comparative Syriac hymnography, N. T. Wright on bodily resurrection, and Loren T. Stuckenbruck on angelic veneration. Where ancient witnesses or modern scholars differ, those differences are stated plainly.",
       "This book is No. 7 of Lérins Hidden Books, Volume 3 of its part The New Testament Apocrypha."
     ],
     "points": [
@@ -12566,17 +12527,13 @@
     ],
     "authorities": [
       {
-        "field": "Apocalypses, Eschatology and Heavenly Ascent",
+        "field": "Apocalypses, Eschatology and Angelology",
         "scholars": [
           "Richard Bauckham",
           "John J. Collins",
           "R. H. Charles",
-          "N. T. Wright",
-          "Andrei A. Orlov",
           "Loren T. Stuckenbruck",
-          "George W. E. Nickelsburg",
-          "James C. VanderKam",
-          "Gershom Scholem"
+          "N. T. Wright"
         ]
       },
       {
@@ -12587,12 +12544,11 @@
         ]
       },
       {
-        "field": "Canon, Later Acts and Early Christian Reception",
+        "field": "Canon, Later Acts and Early Christian Cosmology",
         "scholars": [
           "Bruce M. Metzger",
           "Hans-Josef Klauck",
-          "Jean Daniélou",
-          "Stephen De Young"
+          "Jean Daniélou"
         ]
       }
     ]
@@ -12617,7 +12573,7 @@
       "Genesis says little of Adam and Eve after they left the garden. These books tell the stories that grew up around them. They tell of the first night outside Eden and the cave where the two lived, Satan coming to them as an angel of light, the death of Abel, Seth’s journey to Paradise for the oil of mercy, and Adam’s body carried in the ark and buried at last at Golgotha, where the cross would stand.",
       "The Conflict of Adam and Eve with Satan, an Ethiopic work of the Eastern Christian tradition, is printed in all four of its books on the basis of S. C. Malan’s translation of 1882. Its first two books are the First and Second Books of Adam and Eve of popular reprints. The Book of the Cave of Treasures, a Syriac history from the Creation through the coming of Christ, follows in Sir E. A. Wallis Budge’s 1927 translation, and the older traditions of the Life of Adam and Eve appear last in their Latin, Greek and Slavonic forms as L. S. A. Wells rendered them in 1913. There Satan tells why he fell. He would not bow before Adam, made in the image of God. These classic translations are revised by the Editors of Lérins Press into contemporary English on a formal-equivalence standard and checked against the Geʽez, Syriac, Latin, Greek and Slavonic witnesses. Substantive translation and textual departures are documented in the notes beside the original translators’ wording, while the ancient Church witnesses in Part IV remain unrevised.",
       "St. Irenaeus defends the salvation of Adam, Tertullian writes of his repentance, and St. Ephrem the Syrian sings of Paradise in two hymns translated by Henry Burgess. Aphrahat tells of the reign of death and its overthrow by Christ, and St. John of Damascus writes of Paradise and the Fall. St. John Chrysostom and Sts. Paula and Eustochium recount the tradition of Adam’s burial at Golgotha, while St. Jerome records his reasons for setting it aside. Also included are later Eastern Christian witnesses in George Syncellus and selected passages from Solomon of Basra’s Book of the Bee.",
-      "The introduction and annotations draw upon modern scholarship cited by author and page, including Gary A. Anderson on Adam and Eve in Jewish and Christian imagination, Sebastian Brock on St. Ephrem and the Syriac theology of Paradise, John Behr on Irenaeus and the restoration of humanity, James L. Kugel on ancient Jewish expansions of Genesis, James H. Charlesworth on the textual traditions of the Life of Adam and Eve, Andrei A. Orlov on Slavonic Adamic lore and Satanael, David Allan Hubbard on Ethiopian transmission, Jean Daniélou on early Genesis exegesis, N. T. Wright and Scott W. Hahn on Adam, covenant and resurrection, and Stephen De Young on Paradise and the Cross. Where ancient witnesses or modern scholars differ, those differences are stated plainly.",
+      "The introduction and annotations draw upon modern scholarship cited by author and page, including Gary A. Anderson on Adam and Eve in Jewish and Christian imagination, Sebastian Brock on St. Ephrem and the Syriac theology of Paradise, John Behr on Irenaeus and the restoration of humanity, Jean Daniélou on early Genesis exegesis, James L. Kugel on ancient Jewish expansions of Genesis, James H. Charlesworth on the textual traditions of the Life of Adam and Eve, Andrei A. Orlov on Slavonic Adamic lore and Satanael, David Allan Hubbard on Ethiopian transmission, and Richard Bauckham on ancient Jewish and Christian Adam traditions. Where ancient witnesses or modern scholars differ, those differences are stated plainly.",
       "This book is No. 8 of Lérins Hidden Books."
     ],
     "points": [
@@ -12689,24 +12645,13 @@
         ]
       },
       {
-        "field": "Ancient Jewish Expansions, Demonology and Slavonic Traditions",
+        "field": "Ancient Jewish, Slavonic and Eastern Adam Traditions",
         "scholars": [
           "James L. Kugel",
           "James H. Charlesworth",
           "Andrei A. Orlov",
-          "Gabriele Boccaccini",
-          "James C. VanderKam",
-          "George W. E. Nickelsburg"
-        ]
-      },
-      {
-        "field": "Biblical Theology, Covenant and Eastern Transmission",
-        "scholars": [
           "David Allan Hubbard",
-          "Richard Bauckham",
-          "N. T. Wright",
-          "Scott W. Hahn",
-          "Stephen De Young"
+          "Richard Bauckham"
         ]
       }
     ]
@@ -12732,7 +12677,7 @@
       "In 1625 a Hebrew book called Sefer ha-Yashar, the Book of the Upright, was printed at Venice. It tells the history of the world from Adam to the days of the judges, with legends that Genesis does not tell, among them Cain slain by Lamech, Abraham cast into the furnace of Nimrod, the wars of the sons of Jacob and the death of Esau. Many of its stories preserve older traditions found in the writings of the Jewish rabbis.",
       "The rabbis of the Babylonian Talmud debated the identity of the Book of Jasher, Josephus wrote of ancient records kept in the Temple, Theodoret of Cyrus considered its place among the sources of biblical history, and St. Augustine wrote concerning the books named in Scripture but not received into its canon. St. Jerome records the Jewish tradition of Abraham’s deliverance from the furnace centuries before the surviving Sefer ha-Yashar was printed, set here beside selected passages from Pirkei de-Rabbi Eliezer.",
       "In 1840 Mordecai M. Noah and A. S. Gould published an English translation at New York, attributed to Moses Samuel of Liverpool, and it was reprinted at Salt Lake City in 1887. This edition preserves the 1840 prefaces verbatim while revising Samuel’s translation into contemporary English on a formal-equivalence standard, checked against the Hebrew Sefer ha-Yashar. Substantive translation and textual departures are documented in the notes beside Samuel’s wording. It distinguishes the seven different books and editions that have borne the name of Jasher.",
-      "The introduction and annotations draw upon modern scholarship cited by author and page, including the Jewish scholar James L. Kugel on the ancient interpretive traditions behind Genesis through Deuteronomy, James H. Charlesworth on earlier Jewish narrative expansions, Gary A. Anderson on rabbinic and Christian Genesis traditions, James C. VanderKam on parallels with the Book of Jubilees, Jean Daniélou on early reception of Jewish midrash, Scott W. Hahn on the patriarchal covenants, and N. T. Wright on Israel’s storytelling. Where ancient witnesses or modern scholars differ, those differences are stated plainly.",
+      "The introduction and annotations draw upon modern scholarship cited by author and page, including the Jewish scholar James L. Kugel on the ancient interpretive traditions behind Genesis through Deuteronomy, James C. VanderKam on parallels with the Book of Jubilees, James H. Charlesworth on earlier Jewish narrative expansions, and Gary A. Anderson on rabbinic and Christian Genesis traditions. Where ancient witnesses or modern scholars differ, those differences are stated plainly.",
       "This book is No. 9 of Lérins Hidden Books."
     ],
     "points": [
@@ -12787,20 +12732,12 @@
     ],
     "authorities": [
       {
-        "field": "Ancient Jewish Biblical Interpretation and Expansions",
+        "field": "Ancient Jewish Biblical Interpretation and Narrative Expansions",
         "scholars": [
           "James L. Kugel",
+          "James C. VanderKam",
           "James H. Charlesworth",
-          "Gary A. Anderson",
-          "James C. VanderKam"
-        ]
-      },
-      {
-        "field": "Covenant, Midrashic Reception and Israel’s Story",
-        "scholars": [
-          "Jean Daniélou",
-          "Scott W. Hahn",
-          "N. T. Wright"
+          "Gary A. Anderson"
         ]
       }
     ]
@@ -12826,7 +12763,7 @@
       "Compiled in the fourteenth century from older matter, the book became the charter of Ethiopia’s Solomonic kings. Its story brings together the history of the patriarchs, the wisdom of Solomon, the glory of Zion, the prophecies concerning Christ and the traditions of the Christian kings of Ethiopia and Rome. It is honoured in the Ethiopian Orthodox Church and holds a sacred place in Rastafari.",
       "The ancient witnesses are given in Part II. Josephus tells of the Queen of Egypt and Ethiopia who came to Solomon, and St. John Chrysostom considers her journey in the light of the Gospel. St. Athanasius preserves the emperor’s letter concerning Frumentius, the first bishop of Aksum, and Socrates Scholasticus, Sozomen and Theodoret recount the coming of Christianity to Ethiopia alongside the authentic records of Nicaea and St. Helena’s finding of the True Cross. Cosmas Indicopleustes and Procopius bear contemporary witness to King Kaleb and sixth-century Aksum, joined by selected readings from the Ethiopian Church’s own book of saints, including the commemoration of Abba Salama.",
       "This edition presents the whole book, all 117 chapters and the colophon, in Sir E. A. Wallis Budge’s translation from the Ethiopic first published in 1922, carefully revised into clear contemporary English and checked against the critical Geʽez text, with substantive departures documented beside Budge’s original wording in the notes. Budge’s 1922 preface, historical introduction and explanatory notes remain intact, kept apart from the editors’ apparatus.",
-      "The introduction and annotations draw upon modern scholarship cited by author and page, including David Allan Hubbard on the biblical, rabbinic, apocryphal and patristic literary sources of the Kebra Nagast, Bruce M. Metzger on the Ethiopic biblical tradition and Aksumite origins, Sebastian Brock on Syriac symbolism of the Tabernacle and Ark, James C. VanderKam and George W. E. Nickelsburg on the books Ethiopia preserved, Scott W. Hahn on the Davidic covenant, and Jean Daniélou on early Christian typology. Where ancient witnesses or modern scholars differ, those differences are stated plainly.",
+      "The introduction and annotations draw upon modern scholarship cited by author and page, including David Allan Hubbard on the biblical, rabbinic, apocryphal and patristic literary sources of the Kebra Nagast, Bruce M. Metzger on the Ethiopic biblical tradition and Aksumite origins, James C. VanderKam and George W. E. Nickelsburg on the books Ethiopia preserved, and Sebastian Brock on Syriac symbolism of the Tabernacle and Ark. Where ancient witnesses or modern scholars differ, those differences are stated plainly.",
       "This book is No. 10 of Lérins Hidden Books."
     ],
     "points": [
@@ -12887,11 +12824,9 @@
         ]
       },
       {
-        "field": "Syriac Symbolism, Covenant and Typology",
+        "field": "Comparative Syriac Symbolism",
         "scholars": [
-          "Sebastian Brock",
-          "Scott W. Hahn",
-          "Jean Daniélou"
+          "Sebastian Brock"
         ]
       }
     ]
@@ -12918,7 +12853,7 @@
       "The ancient Jewish and Christian witnesses are gathered in Part III. Mishnah Hagigah 2.1, Babylonian Talmud Hagigah 11b to 14b with the account of the four who entered Pardes, Sanhedrin 65b and Genesis Rabbah 1.1 illuminate the early rabbinic setting of creation and heavenly mysteries. With them are St. Jerome on the twenty-two Hebrew letters, St. Augustine on sacred numbers in Scripture, St. John of Damascus on the Hebrew alphabet and biblical canon, and Pseudo-Dionysius the Areopagite’s Mystical Theology and selections from On the Divine Names as comparative Christian apophatic theology.",
       "Part IV prints writings by Christian readers of Kabbalah, kept separate from the Jewish primary texts. New formal-equivalence translations from the Latin present Giovanni Pico della Mirandola’s Kabbalistic Conclusions of 1486, selections from Johann Reuchlin’s De Verbo Mirifico and De Arte Cabalistica, and passages from Christian Knorr von Rosenroth’s Kabbala Denudata and Adumbratio Kabbalae Christianae, the seventeenth-century Latin work through which these Zohar tracts reached English readers.",
       "The Sefer Yetzirah is presented whole in Isidor Kalisch’s 1877 translation revised into contemporary English and checked against the Hebrew, with his preface, explanatory notes and glossary restored verbatim. The three Zohar tracts appear whole in S. L. MacGregor Mathers’s 1887 translation revised against both the underlying Zoharic Aramaic and Knorr von Rosenroth’s seventeenth-century Latin, disentangling the Aramaic text from later Christian-Hebraist and nineteenth-century occult terminology while keeping Mathers’s introduction and tables cleanly labelled as his historical frame. Substantive departures are documented beside the historical renderings in the notes, where the original Jewish texts are distinguished throughout from Rosenroth’s Latin, Mathers’s English and modern scholarship.",
-      "The introduction and annotations draw upon modern scholarship cited by author and page, including the Jewish historian Gershom Scholem and the Jewish scholar Rabbi Aryeh Kaplan on the Sefer Yetzirah, the Zohar and the history of Jewish mysticism, Andrei A. Orlov and Gabriele Boccaccini on Merkabah, Metatron and Hekhalot antecedents, Loren T. Stuckenbruck on Jewish monotheism and angel veneration, James H. Charlesworth on ancient pseudepigraphal ascent traditions, Jean Daniélou on early Christian symbolic theology, and Stephen De Young on Second Temple traditions of the divine Name and Glory. Where ancient witnesses or modern scholars differ, those differences are stated plainly.",
+      "The introduction and annotations draw upon modern scholarship cited by author and page, including the Jewish historian Gershom Scholem and the Jewish scholar Rabbi Aryeh Kaplan on the Sefer Yetzirah, the Zohar and the history of Jewish mysticism, Andrei A. Orlov on Merkabah, Metatron and Hekhalot antecedents, Loren T. Stuckenbruck on Jewish monotheism and angel veneration, James H. Charlesworth on ancient pseudepigraphal ascent traditions, and Jean Daniélou on early Christian symbolic theology. Where ancient witnesses or modern scholars differ, those differences are stated plainly.",
       "This book is No. 11 of Lérins Hidden Books."
     ],
     "points": [
@@ -12991,19 +12926,17 @@
         ]
       },
       {
-        "field": "Merkabah, Metatron, Hekhalot and Early Jewish Antecedents",
+        "field": "Merkabah, Metatron and Ancient Jewish Antecedents",
         "scholars": [
           "Andrei A. Orlov",
-          "Gabriele Boccaccini",
           "Loren T. Stuckenbruck",
           "James H. Charlesworth"
         ]
       },
       {
-        "field": "Early Christian Symbolic Theology and Second Temple Background",
+        "field": "Early Christian Symbolic Theology",
         "scholars": [
-          "Jean Daniélou",
-          "Stephen De Young"
+          "Jean Daniélou"
         ]
       }
     ]
@@ -13029,7 +12962,7 @@
       "St. Irenaeus, bishop of Lyons, set out their systems about the year 180 in the first book of Against Heresies, often in their own terms, and answered them across Books II to V from the apostolic rule of faith and the fourfold Gospel. Tertullian devoted an entire treatise to the Valentinians, joined here by selected passages from On the Flesh of Christ and Prescription Against Heretics alongside Pseudo-Tertullian’s Against All Heresies. The Refutation of All Heresies, written at Rome some decades later and traditionally ascribed to Hippolytus, survived in a Mount Athos manuscript discovered in 1841, brought to Paris in 1842 and first published in 1851, quoting the Naassene Sermon, Justin’s Book of Baruch and Simon’s Great Announcement at length.",
       "Clement of Alexandria quotes Valentinus, Basilides and his son Isidore by name in the Stromata and preserves working notes on the Valentinian Theodotus. Origen, in his Commentary on John, records and answers numerous passages from the commentary of the Valentinian Heracleon, and in Against Celsus describes the heavenly rulers and cosmological diagram of the Ophites. St. Epiphanius, bishop of Salamis, preserves Ptolemy’s Letter to Flora, an anonymous Valentinian doctrinal letter, fragments of the Gospel of Eve and testimony concerning the Sethians and Archontics, joined here by St. Justin Martyr, Hegemonius on Basilides, Eusebius’s extracts from Agrippa Castor and Hegesippus, and M. R. James’s fragments of lost Gnostic books.",
       "This edition brings the patristic testimony together as a documentary record of the controversy itself, distinguishing throughout between direct quotation, reported teaching, patristic response and the independently surviving writings discovered at Nag Hammadi in 1945 and in Codex Tchacos. The historic Ante-Nicene translations and M. R. James’s of 1924 are carefully revised into consistent formal-equivalence English checked against the Greek and Latin texts—matching the register of our newly translated Greek selections from Clement, Origen and St. Epiphanius—with substantive departures documented beside the historical renderings in the notes, and without ever substituting Nag Hammadi Coptic translations for the patristic witnesses. An Index of Gnostic Teachers, Fragments and Testimonia allows the reader to trace every teacher’s surviving words across the ancient Church’s witnesses.",
-      "The introduction and annotations draw upon a specialist scholarly library cited by author and page, including Bentley Layton and David Brakke, Marvin W. Meyer, M. David Litwa, Frank Williams, Elaine H. Pagels, Karen L. King, Tuomas Rasimus, Christoph Markschies, Erin Evans and Robert Pierce Casey alongside John Behr on St. Irenaeus, Simon Gathercole, Bruce M. Metzger, Jean Daniélou, Hans-Josef Klauck, N. T. Wright, Stephen De Young, James H. Charlesworth, George W. E. Nickelsburg, Andrei A. Orlov, Gabriele Boccaccini and Gershom Scholem. Where ancient witnesses or modern scholars differ, those differences are stated plainly.",
+      "The introduction and annotations draw upon a specialist scholarly library cited by author and page, including Bentley Layton and David Brakke, Marvin W. Meyer, M. David Litwa, Frank Williams, Elaine H. Pagels, Karen L. King, Tuomas Rasimus, Christoph Markschies, Erin Evans and Robert Pierce Casey on Gnostic sources, Nag Hammadi and specialist commentary alongside John Behr on St. Irenaeus, Simon Gathercole, Bruce M. Metzger and Jean Daniélou on the canon and early Christian theology. Where ancient witnesses or modern scholars differ, those differences are stated plainly.",
       "This book is No. 12 of Lérins Hidden Books."
     ],
     "points": [
@@ -13143,20 +13076,7 @@
           "John Behr",
           "Simon Gathercole",
           "Bruce M. Metzger",
-          "Jean Daniélou",
-          "Hans-Josef Klauck",
-          "N. T. Wright",
-          "Stephen De Young"
-        ]
-      },
-      {
-        "field": "Jewish Apocalyptic, Merkabah and Second Temple Background",
-        "scholars": [
-          "James H. Charlesworth",
-          "George W. E. Nickelsburg",
-          "Andrei A. Orlov",
-          "Gabriele Boccaccini",
-          "Gershom Scholem"
+          "Jean Daniélou"
         ]
       }
     ]
