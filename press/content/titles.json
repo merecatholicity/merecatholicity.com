@@ -258,7 +258,9 @@
         "src": "aplus/newman-tracts-times/02-spread-02.webp",
         "alt": "Interior sample spread showing annotated text and page layout"
       }
-    ]
+    ],
+    "released": "2026-12-16",
+    "hardcover": "https://www.amazon.com/dp/B0HWDT2RVD"
   },
   {
     "slug": "newman-tracts-times-2",
@@ -307,7 +309,9 @@
         "src": "aplus/newman-tracts-times-2/02-spread-02.webp",
         "alt": "Interior sample spread showing annotated text and page layout"
       }
-    ]
+    ],
+    "released": "2026-12-16",
+    "hardcover": "https://www.amazon.com/dp/B0HWF2QS2B"
   },
   {
     "slug": "newman-parochial1",
