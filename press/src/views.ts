@@ -837,22 +837,40 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
       <a href=${backTo(t, shelf, cat)}>Back to ${shelfName(shelf, cat)}</a>
     </nav>
     <article class="book">
-      <div class="book-cover"><button type="button" class="cover-zoom"
+      <div class="book-cover">${t.backCover ? html`<div class="cover-stage">
+        <div class="cover-track" tabindex="0" role="region" aria-label="Book covers">
+          <button type="button" class="cover-zoom cover-slide"
+            data-cover-panel="front"
+            data-zoom-src="/covers/${t.cover}.webp"
+            data-zoom-alt="Front cover of ${t.title}"
+            data-zoom-caption="Front cover"
+            aria-label="Zoom front cover of ${t.title}">${cover(t, "(max-width: 720px) 70vw, 340px", true)}</button>
+          <button type="button" class="cover-zoom cover-slide cover-zoom-back"
+            data-cover-panel="back"
+            data-zoom-src="/covers/${t.backCover}.webp"
+            data-zoom-alt="Back cover of ${t.title}"
+            data-zoom-caption="Back cover"
+            aria-label="Zoom back cover of ${t.title}">${coverPicture(t.backCover, `Back cover of ${t.title}`,
+              t.backCoverSize ?? t.coverSize, "(max-width: 720px) 70vw, 340px", false, false)}</button>
+        </div>
+        <button type="button" class="cover-arrow cover-prev" data-cover-step="-1" aria-label="Previous cover" disabled>‹</button>
+        <button type="button" class="cover-arrow cover-next" data-cover-step="1" aria-label="Next cover">›</button>
+      </div>
+      <div class="cover-switcher" role="group" aria-label="Cover views">
+        <div class="cover-pills">
+          <button type="button" class="cover-pill" data-cover-side="front" aria-pressed="true"><span class="cover-dot" aria-hidden="true"></span><span>Front</span></button>
+          <button type="button" class="cover-pill" data-cover-side="back" aria-pressed="false"><span class="cover-dot" aria-hidden="true"></span><span>Back</span></button>
+        </div>
+        <span class="cover-count" aria-live="polite">1 / 2</span>
+        <button type="button" class="cover-zoom-btn" data-cover-zoom="active" aria-label="Zoom active cover">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/><path d="M11 8v6M8 11h6"/></svg>
+          <span>Zoom</span>
+        </button>
+      </div>` : html`<button type="button" class="cover-zoom"
         data-zoom-src="/covers/${t.cover}.webp"
         data-zoom-alt="Front cover of ${t.title}"
         data-zoom-caption="Front cover"
-        aria-label="Zoom front cover of ${t.title}">${cover(t, "(max-width: 720px) 70vw, 340px", true)}</button>${t.backCover ? html`<button
-        type="button" class="cover-zoom cover-zoom-back" hidden
-        data-zoom-src="/covers/${t.backCover}.webp"
-        data-zoom-alt="Back cover of ${t.title}"
-        data-zoom-caption="Back cover"
-        aria-label="Zoom back cover of ${t.title}">${coverPicture(t.backCover, `Back cover of ${t.title}`,
-          t.backCoverSize ?? t.coverSize, "(max-width: 720px) 70vw, 340px", false, false)}</button>
-        <div class="cover-switcher" role="group" aria-label="Cover views">
-          <button type="button" data-cover-side="front" aria-pressed="true">Front</button>
-          <button type="button" data-cover-side="back" aria-pressed="false">Back</button>
-          <button type="button" data-cover-zoom="active">Zoom</button>
-        </div>` : html`<p class="cover-hint">Click cover to zoom</p>`}${t.coverCredit ? html`
+        aria-label="Zoom front cover of ${t.title}">${cover(t, "(max-width: 720px) 70vw, 340px", true)}</button><p class="cover-hint">Click cover to zoom</p>`}${t.coverCredit ? html`
         <p class="cover-credit">Front after <a href=${t.coverCredit.source} rel="noopener" target="_blank">a photograph</a>
           by ${t.coverCredit.by}, <a href=${t.coverCredit.licenceUrl} rel="license noopener" target="_blank">${
           t.coverCredit.licence}</a>, adapted.</p>` : nothing}${partWords(partOf(t, cat))}</div>

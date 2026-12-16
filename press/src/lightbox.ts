@@ -1,44 +1,216 @@
-// Front/back cover switcher and click/tap-to-zoom lightbox for title covers and publisher plates.
-// Delegated on document once from src/app.ts so it works across initial SSR paint and every Lit hop.
+// Front/back cover pager (swipeable scroll-snap track, zero autoscroll) and full-screen
+// FLIP-morph lightbox modeled on adamschaefers.com/src/zoom.ts.
 import { fitCover } from "./cover.ts";
 
 interface ZoomItem {
   src: string;
   alt: string;
   caption: string;
+  pillLabel: string;
+  trigger: HTMLElement;
+  thumbImg: HTMLImageElement | null;
+  coverSide?: "front" | "back";
 }
 
 interface DialogParts {
   dialog: HTMLDialogElement;
-  stage: HTMLElement;
+  frame: HTMLElement;
   img: HTMLImageElement;
+  closeBtn: HTMLButtonElement;
   prev: HTMLButtonElement;
   next: HTMLButtonElement;
+  footPrev: HTMLButtonElement;
+  footNext: HTMLButtonElement;
   caption: HTMLElement;
+  pills: HTMLElement;
   counter: HTMLElement;
 }
 
-const ZOOM_SCALE = 1.75;
+interface DragState {
+  id: number;
+  x: number;
+  y: number;
+  t: number;
+  axis: "x" | "y" | null;
+  moved: boolean;
+}
+
+const EASE = "cubic-bezier(.2, .9, .25, 1)";
+const MORPH_MS = 380;
+const FADE_MS = 220;
+const boundTracks = new WeakSet<Element>();
+
 let bound = false;
 let parts: DialogParts | undefined;
 let items: ZoomItem[] = [];
 let index = 0;
 let opener: HTMLElement | null = null;
+let keyboard = false;
+let openToken = 0;
+let activeAnim: Animation | null = null;
+const activePointers = new Set<number>();
+let drag: DragState | null = null;
+let justDragged = false;
 
-function unzoom(): void {
+const reducedMotion = (): boolean =>
+  typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function coverIndexOf(track: HTMLElement): number {
+  const w = track.clientWidth || 1;
+  return Math.max(0, Math.min(1, Math.round(track.scrollLeft / w)));
+}
+
+function syncCoverUI(coverBox: HTMLElement, activeIdx: number): void {
+  const clamped = Math.max(0, Math.min(1, activeIdx));
+  const side = clamped === 1 ? "back" : "front";
+  coverBox.dataset.activeSide = side;
+  for (const b of coverBox.querySelectorAll<HTMLElement>("[data-cover-side]")) {
+    b.setAttribute("aria-pressed", String(b.dataset.coverSide === side));
+  }
+  const count = coverBox.querySelector<HTMLElement>(".cover-count");
+  if (count) count.textContent = `${clamped + 1} / 2`;
+  const prevBtn = coverBox.querySelector<HTMLButtonElement>(".cover-prev");
+  const nextBtn = coverBox.querySelector<HTMLButtonElement>(".cover-next");
+  if (prevBtn) prevBtn.disabled = clamped === 0;
+  if (nextBtn) nextBtn.disabled = clamped === 1;
+  fitCover();
+}
+
+function goToCoverSlide(coverBox: HTMLElement, nextIdx: number, instant = false): void {
+  const clamped = Math.max(0, Math.min(1, nextIdx));
+  const track = coverBox.querySelector<HTMLElement>(".cover-track");
+  syncCoverUI(coverBox, clamped);
+  if (!track) return;
+  const w = track.clientWidth || 1;
+  if (instant || reducedMotion()) {
+    track.style.scrollBehavior = "auto";
+    track.scrollLeft = clamped * w;
+    track.style.scrollBehavior = "";
+  } else {
+    track.scrollTo({ left: clamped * w, behavior: "smooth" });
+  }
+}
+
+/** Bind swipeable Front/Back cover tracks inside `root` (once per track element). */
+export function bindCoverPager(root: ParentNode = document): void {
+  for (const track of root.querySelectorAll<HTMLElement>(".cover-track")) {
+    if (boundTracks.has(track)) continue;
+    boundTracks.add(track);
+
+    const coverBox = track.closest<HTMLElement>(".book-cover");
+    const slides = [...track.querySelectorAll<HTMLElement>(".cover-slide")];
+    if (!coverBox || slides.length < 2) continue;
+
+    syncCoverUI(coverBox, coverIndexOf(track));
+
+    let quiet: ReturnType<typeof setTimeout> | undefined;
+    const syncNow = () => syncCoverUI(coverBox, coverIndexOf(track));
+
+    if (typeof IntersectionObserver === "function") {
+      const seen = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const idx = slides.indexOf(entry.target as HTMLElement);
+          if (idx >= 0) syncCoverUI(coverBox, idx);
+        }
+      }, { root: track, threshold: 0.6 });
+      for (const s of slides) seen.observe(s);
+    }
+
+    track.addEventListener("scroll", () => {
+      clearTimeout(quiet);
+      quiet = setTimeout(syncNow, 80);
+    }, { passive: true });
+    track.addEventListener("scrollend", syncNow);
+
+    track.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        goToCoverSlide(coverBox, coverIndexOf(track) - 1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        goToCoverSlide(coverBox, coverIndexOf(track) + 1);
+      }
+    });
+
+    // Desktop mouse drag (matches carousel.ts, without autoscroll).
+    track.addEventListener("dragstart", e => e.preventDefault());
+    let trackDrag: { x: number; left: number; t: number; moved: boolean } | undefined;
+
+    track.addEventListener("pointerdown", e => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      trackDrag = { x: e.clientX, left: track.scrollLeft, t: e.timeStamp, moved: false };
+    });
+
+    track.addEventListener("pointermove", e => {
+      if (!trackDrag) return;
+      const dx = e.clientX - trackDrag.x;
+      if (!trackDrag.moved && Math.abs(dx) < 6) return;
+      if (!trackDrag.moved) {
+        trackDrag.moved = true;
+        try { track.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+        track.classList.add("is-dragging");
+      }
+      track.scrollLeft = trackDrag.left - dx;
+    });
+
+    const releaseTrack = (e: PointerEvent) => {
+      if (!trackDrag) return;
+      const d = trackDrag;
+      trackDrag = undefined;
+      if (!d.moved) return;
+      const dx = e.clientX - d.x;
+      const w = track.clientWidth || 1;
+      const from = Math.round(d.left / w);
+      const far = Math.abs(dx) > w / 5 || (Math.abs(dx) > 35 && e.timeStamp - d.t < 300);
+      const target = Math.max(0, Math.min(1, far ? from + (dx < 0 ? 1 : -1) : from));
+      goToCoverSlide(coverBox, target);
+      setTimeout(() => {
+        track.classList.remove("is-dragging");
+        syncCoverUI(coverBox, target);
+      }, reducedMotion() ? 0 : 350);
+      const swallow = (ev: Event) => { ev.preventDefault(); ev.stopPropagation(); };
+      track.addEventListener("click", swallow, { capture: true, once: true });
+      setTimeout(() => track.removeEventListener("click", swallow, { capture: true }), 0);
+    };
+
+    track.addEventListener("pointerup", releaseTrack);
+    track.addEventListener("pointercancel", releaseTrack);
+  }
+}
+
+function renderPills(): void {
   if (!parts) return;
-  parts.img.classList.remove("is-zoomed");
-  parts.stage.classList.remove("is-zoomed");
-  parts.img.style.width = "";
-  parts.img.style.height = "";
-  parts.stage.scrollTo(0, 0);
+  const solo = items.length <= 1;
+  parts.pills.hidden = solo;
+  if (solo) {
+    parts.pills.replaceChildren();
+    return;
+  }
+  const buttons = items.map((item, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "lb-pill";
+    b.dataset.lbIndex = String(i);
+    b.textContent = item.pillLabel;
+    b.setAttribute("aria-label", item.caption || `Image ${item.pillLabel}`);
+    b.setAttribute("aria-current", i === index ? "true" : "false");
+    return b;
+  });
+  parts.pills.replaceChildren(...buttons);
+}
+
+function updatePillsActive(): void {
+  if (!parts) return;
+  for (const pill of parts.pills.querySelectorAll<HTMLElement>("[data-lb-index]")) {
+    pill.setAttribute("aria-current", String(Number(pill.dataset.lbIndex) === index));
+  }
 }
 
 function showAt(nextIndex: number): void {
   if (!parts || !items.length) return;
   index = ((nextIndex % items.length) + items.length) % items.length;
   const item = items[index]!;
-  unzoom();
   parts.img.src = item.src;
   parts.img.alt = item.alt;
   parts.caption.textContent = item.caption;
@@ -46,78 +218,302 @@ function showAt(nextIndex: number): void {
   const solo = items.length <= 1;
   parts.prev.hidden = solo;
   parts.next.hidden = solo;
+  parts.footPrev.hidden = solo;
+  parts.footNext.hidden = solo;
+  updatePillsActive();
 }
 
-function close(): void {
-  if (!parts?.dialog.open) return;
-  unzoom();
-  parts.dialog.close();
+function isRectVisible(rect: DOMRect): boolean {
+  return rect.width > 0 && rect.height > 0
+    && rect.bottom > 0 && rect.top < innerHeight
+    && rect.right > 0 && rect.left < innerWidth;
 }
 
-function toggleZoom(e: MouseEvent): void {
+function morph(
+  big: HTMLImageElement,
+  small: HTMLImageElement,
+  reverse: boolean,
+  from = "none",
+): Animation | null {
+  big.style.transform = "";
+  const a = small.getBoundingClientRect();
+  const b = big.getBoundingClientRect();
+  if (a.width <= 0 || a.height <= 0 || b.width <= 0 || b.height <= 0) return null;
+  if (reverse && !isRectVisible(a)) return null;
+
+  const style = getComputedStyle(small);
+  const pos = style.objectPosition.split(" ").map(v => parseFloat(v) / 100);
+  const px = Number.isFinite(pos[0]) ? pos[0]! : 0.5;
+  const py = Number.isFinite(pos[1]) ? pos[1]! : 0.5;
+  const wide = b.width / b.height > a.width / a.height;
+  const w = wide ? b.height * a.width / a.height : b.width;
+  const h = wide ? b.height : b.width * a.height / a.width;
+  const left = (b.width - w) * px;
+  const top = (b.height - h) * py;
+  const right = b.width - w - left;
+  const bottom = b.height - h - top;
+  const s = a.width / w;
+  const rawRadius = parseFloat(style.borderTopLeftRadius) || 0;
+  const radius = style.borderTopLeftRadius.endsWith("%") ? rawRadius / 100 * w : rawRadius / s;
+  const dx = a.left + a.width / 2 - (b.left + b.width / 2) - s * (left + w / 2 - b.width / 2);
+  const dy = a.top + a.height / 2 - (b.top + b.height / 2) - s * (top + h / 2 - b.height / 2);
+
+  const frames: Keyframe[] = [
+    { transform: `translate(${dx}px, ${dy}px) scale(${s})`, clipPath: `inset(${top}px ${right}px ${bottom}px ${left}px round ${radius}px)` },
+    { transform: from, clipPath: "inset(-120px -120px -120px -120px round 0px)" },
+  ];
+  if (reverse) frames.reverse();
+  return big.animate(frames, { duration: reducedMotion() ? 0 : MORPH_MS, easing: EASE });
+}
+
+function animateStep(offsetX: number): void {
   if (!parts) return;
-  const { img, stage } = parts;
-  if (img.classList.contains("is-zoomed")) {
-    unzoom();
+  activeAnim?.cancel();
+  activeAnim = parts.img.animate(
+    [{ opacity: 0.45, transform: `translateX(${offsetX}px)` }, { opacity: 1, transform: "none" }],
+    { duration: reducedMotion() ? 0 : 200, easing: EASE },
+  );
+}
+
+function goToIndex(nextIndex: number, slideDir = 0): void {
+  if (!items.length || !parts) return;
+  const resolved = ((nextIndex % items.length) + items.length) % items.length;
+  if (resolved === index) return;
+  parts.img.style.transform = "";
+  showAt(resolved);
+  animateStep(slideDir);
+}
+
+function stepBy(delta: number, swipeDx?: number): void {
+  if (items.length <= 1) return;
+  const offsetX = swipeDx !== undefined ? (swipeDx < 0 ? 48 : -48) : (delta > 0 ? 28 : -28);
+  goToIndex(index + delta, offsetX);
+}
+
+function finishClose(): void {
+  if (!parts) return;
+  activeAnim = null;
+  parts.img.style.transform = "";
+  parts.img.style.opacity = "";
+  parts.dialog.style.removeProperty("--drag");
+  parts.dialog.classList.remove("is-closing");
+  if (parts.dialog.open) parts.dialog.close();
+}
+
+function close(fromTransform?: string, immediate = false): void {
+  if (!parts?.dialog.open) return;
+  activePointers.clear();
+  drag = null;
+  justDragged = false;
+
+  if (immediate) {
+    activeAnim?.cancel();
+    finishClose();
     return;
   }
-  const rect = img.getBoundingClientRect();
-  if (rect.width <= 0 || rect.height <= 0) return;
-  const relX = e.clientX ? Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width)) : 0.5;
-  const relY = e.clientY ? Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height)) : 0.5;
-  img.style.width = `${Math.round(rect.width * ZOOM_SCALE)}px`;
-  img.style.height = `${Math.round(rect.height * ZOOM_SCALE)}px`;
-  img.classList.add("is-zoomed");
-  stage.classList.add("is-zoomed");
-  stage.scrollLeft = Math.max(0, relX * stage.scrollWidth - stage.clientWidth / 2);
-  stage.scrollTop = Math.max(0, relY * stage.scrollHeight - stage.clientHeight / 2);
+
+  if (parts.dialog.classList.contains("is-closing")) return;
+  parts.dialog.classList.add("is-closing");
+  activeAnim?.cancel();
+  activeAnim = null;
+
+  // Sync the on-page cover pager if the viewer paged between Front and Back inside the lightbox.
+  const current = items[index];
+  if (current?.coverSide) {
+    const coverBox = current.trigger.closest<HTMLElement>(".book-cover");
+    if (coverBox?.isConnected) {
+      goToCoverSlide(coverBox, current.coverSide === "back" ? 1 : 0, true);
+    }
+  }
+
+  const small = current?.thumbImg?.isConnected ? current.thumbImg : null;
+  let anim = small ? morph(parts.img, small, true, fromTransform || "none") : null;
+  if (!anim) {
+    const start = fromTransform || "none";
+    const endTransform = start === "none" ? "scale(0.92)" : `${start} scale(0.92)`;
+    anim = parts.img.animate(
+      [{ opacity: 1, transform: start }, { opacity: 0, transform: endTransform }],
+      { duration: reducedMotion() ? 0 : FADE_MS, easing: EASE, fill: "forwards" },
+    );
+  }
+  activeAnim = anim;
+  let done = false;
+  const settle = () => {
+    if (done) return;
+    done = true;
+    finishClose();
+  };
+  anim.onfinish = settle;
+  anim.oncancel = settle;
+}
+
+function springBack(): void {
+  if (!parts) return;
+  const from = parts.img.style.transform || "none";
+  parts.img.style.transform = "";
+  parts.dialog.style.removeProperty("--drag");
+  activeAnim?.cancel();
+  activeAnim = parts.img.animate(
+    [{ transform: from }, { transform: "none" }],
+    { duration: reducedMotion() ? 0 : 250, easing: EASE },
+  );
 }
 
 function ensureDialog(): DialogParts {
   if (parts) return parts;
   const dialog = document.createElement("dialog");
   dialog.className = "press-lightbox";
+  dialog.tabIndex = -1;
   dialog.setAttribute("aria-label", "Image viewer");
-  dialog.innerHTML = `<div class="lb-bar"><button type="button" class="lb-close" data-lb-close aria-label="Close">×</button></div>
-<div class="lb-body">
-  <button type="button" class="lb-nav lb-prev" data-lb-step="-1" aria-label="Previous image">←</button>
-  <div class="lb-stage"><img class="lb-img" alt="" decoding="async"></div>
-  <button type="button" class="lb-nav lb-next" data-lb-step="1" aria-label="Next image">→</button>
-</div>
-<div class="lb-foot"><p class="lb-caption"></p><p class="lb-counter" aria-live="polite"></p></div>`;
+  dialog.innerHTML = `<button type="button" class="lb-close" data-lb-close aria-label="Close">×</button>
+<button type="button" class="lb-nav lb-prev" data-lb-step="-1" aria-label="Previous image">‹</button>
+<div class="lb-frame"><img class="lb-img" alt="" decoding="async"></div>
+<button type="button" class="lb-nav lb-next" data-lb-step="1" aria-label="Next image">›</button>
+<div class="lb-foot">
+  <button type="button" class="lb-foot-step" data-lb-step="-1" aria-label="Previous image">‹</button>
+  <p class="lb-caption"></p>
+  <div class="lb-pills" role="group" aria-label="Images"></div>
+  <p class="lb-counter" aria-live="polite"></p>
+  <button type="button" class="lb-foot-step" data-lb-step="1" aria-label="Next image">›</button>
+</div>`;
   document.body.append(dialog);
 
-  const stage = dialog.querySelector<HTMLElement>(".lb-stage")!;
+  const frame = dialog.querySelector<HTMLElement>(".lb-frame")!;
   const img = dialog.querySelector<HTMLImageElement>(".lb-img")!;
+  const closeBtn = dialog.querySelector<HTMLButtonElement>(".lb-close")!;
   const prev = dialog.querySelector<HTMLButtonElement>(".lb-prev")!;
   const next = dialog.querySelector<HTMLButtonElement>(".lb-next")!;
+  const footSteps = dialog.querySelectorAll<HTMLButtonElement>(".lb-foot-step");
+  const footPrev = footSteps[0]!;
+  const footNext = footSteps[1]!;
   const caption = dialog.querySelector<HTMLElement>(".lb-caption")!;
+  const pills = dialog.querySelector<HTMLElement>(".lb-pills")!;
   const counter = dialog.querySelector<HTMLElement>(".lb-counter")!;
 
   dialog.addEventListener("close", () => {
     document.documentElement.classList.remove("press-lightbox-open");
-    unzoom();
-    if (opener?.isConnected) opener.focus({ preventScroll: true });
+    dialog.classList.remove("is-closing");
+    dialog.style.removeProperty("--drag");
+    img.style.transform = "";
+    img.style.opacity = "";
+    activePointers.clear();
+    drag = null;
+    const targetOpener = opener;
+    const shouldFocus = keyboard;
     opener = null;
+    keyboard = false;
+    if (targetOpener?.isConnected) {
+      if (shouldFocus) {
+        targetOpener.focus({ preventScroll: true });
+      } else {
+        if (document.activeElement === targetOpener) targetOpener.blur();
+        queueMicrotask(() => {
+          if (document.activeElement === targetOpener) targetOpener.blur();
+        });
+      }
+    }
   });
 
+  dialog.addEventListener("cancel", e => {
+    e.preventDefault();
+    keyboard = true;
+    close();
+  });
+
+  dialog.addEventListener("pointerdown", e => {
+    if (dialog.classList.contains("is-closing")) return;
+    activePointers.add(e.pointerId);
+    // Multi-touch pinch-zoom: cancel any single-finger drag and let native pinch-zoom work.
+    if (activePointers.size > 1) {
+      if (drag?.moved) springBack();
+      drag = null;
+      return;
+    }
+    if (!e.isPrimary || (e.pointerType === "mouse" && e.button !== 0)) return;
+    const target = e.target as Element | null;
+    if (target?.closest("button")) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, axis: null, moved: false };
+  });
+
+  dialog.addEventListener("pointermove", e => {
+    if (!drag || e.pointerId !== drag.id || activePointers.size > 1) return;
+    const dx = e.clientX - drag.x;
+    const dy = e.clientY - drag.y;
+    if (!drag.axis) {
+      if (Math.hypot(dx, dy) <= 10) return;
+      drag.axis = Math.abs(dx) > Math.abs(dy) && items.length > 1 ? "x" : "y";
+      drag.moved = true;
+      try { dialog.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+    }
+    if (drag.axis === "x") {
+      img.style.transform = `translateX(${dx}px)`;
+    } else {
+      const far = Math.min(Math.hypot(dx, dy) / 300, 1);
+      img.style.transform = `translate(${dx}px, ${dy}px) scale(${1 - far * 0.25})`;
+      dialog.style.setProperty("--drag", String(far));
+    }
+  });
+
+  const releasePointer = (e: PointerEvent) => {
+    activePointers.delete(e.pointerId);
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag;
+    drag = null;
+    if (!d.moved) return;
+
+    justDragged = true;
+    setTimeout(() => { justDragged = false; }, 0);
+
+    const dx = e.clientX - d.x;
+    const dy = e.clientY - d.y;
+    const dt = Math.max(1, e.timeStamp - d.t);
+
+    if (d.axis === "x") {
+      const dist = Math.abs(dx);
+      const fast = dist > 20 && dist / dt > 0.45;
+      if (e.type === "pointerup" && (dist > 60 || fast)) {
+        stepBy(dx < 0 ? 1 : -1, dx);
+      } else {
+        springBack();
+      }
+    } else {
+      const far = Math.hypot(dx, dy);
+      const from = img.style.transform;
+      if (e.type === "pointerup" && (far > 90 || (far > 20 && far / dt > 0.5))) {
+        close(from);
+      } else {
+        springBack();
+      }
+    }
+  };
+
+  dialog.addEventListener("pointerup", releasePointer);
+  dialog.addEventListener("pointercancel", releasePointer);
+
   dialog.addEventListener("click", e => {
+    if (justDragged) {
+      justDragged = false;
+      return;
+    }
     const target = e.target as Element | null;
     if (!target) return;
     if (target.closest("[data-lb-close]")) {
+      if (e.detail === 0) keyboard = true;
       close();
       return;
     }
     const stepBtn = target.closest<HTMLElement>("[data-lb-step]");
     if (stepBtn) {
-      showAt(index + Number(stepBtn.dataset.lbStep || 0));
+      stepBy(Number(stepBtn.dataset.lbStep || 0));
       return;
     }
-    if (target === img) {
-      toggleZoom(e);
+    const pillBtn = target.closest<HTMLElement>("[data-lb-index]");
+    if (pillBtn) {
+      goToIndex(Number(pillBtn.dataset.lbIndex || 0));
       return;
     }
-    if (target === dialog || (target === stage && !img.classList.contains("is-zoomed"))) {
+    if (!target.closest("button")) {
+      if (e.detail === 0) keyboard = true;
       close();
     }
   });
@@ -125,77 +521,120 @@ function ensureDialog(): DialogParts {
   dialog.addEventListener("keydown", e => {
     if (e.key === "ArrowLeft" && items.length > 1) {
       e.preventDefault();
-      showAt(index - 1);
+      stepBy(-1);
     } else if (e.key === "ArrowRight" && items.length > 1) {
       e.preventDefault();
-      showAt(index + 1);
+      stepBy(1);
     } else if (e.key === "Escape") {
       e.preventDefault();
+      keyboard = true;
       close();
     }
   });
 
-  parts = { dialog, stage, img, prev, next, caption, counter };
+  parts = { dialog, frame, img, closeBtn, prev, next, footPrev, footNext, caption, pills, counter };
   return parts;
 }
 
-function openFrom(trigger: HTMLElement, focusTarget: HTMLElement): void {
+function runOpenAnimation(token: number, small: HTMLImageElement | null): void {
+  if (!parts || token !== openToken || !parts.dialog.open || parts.dialog.classList.contains("is-closing")) return;
+  parts.img.style.opacity = "";
+  activeAnim?.cancel();
+  const anim = small ? morph(parts.img, small, false) : null;
+  activeAnim = anim ?? parts.img.animate(
+    [{ opacity: 0, transform: "scale(0.94)" }, { opacity: 1, transform: "none" }],
+    { duration: reducedMotion() ? 0 : FADE_MS, easing: EASE },
+  );
+}
+
+function openFrom(trigger: HTMLElement, focusTarget: HTMLElement, fromKeyboard: boolean): void {
   if (typeof HTMLDialogElement !== "function" || !("showModal" in HTMLDialogElement.prototype)) return;
   const scope = trigger.closest(".book") ?? document;
   const nodes = [...scope.querySelectorAll<HTMLElement>("[data-zoom-src]")];
   const collected: ZoomItem[] = [];
   let start = 0;
+  let plateNo = 0;
+
   for (const el of nodes) {
     const src = el.dataset.zoomSrc;
     if (!src) continue;
     if (el === trigger) start = collected.length;
+    const caption = el.dataset.zoomCaption ?? "";
+    const coverSide = el.dataset.coverPanel === "front" ? "front"
+      : el.dataset.coverPanel === "back" ? "back"
+      : undefined;
+    let pillLabel: string;
+    if (coverSide === "front" || caption === "Front cover") pillLabel = "Front";
+    else if (coverSide === "back" || caption === "Back cover") pillLabel = "Back";
+    else {
+      plateNo += 1;
+      pillLabel = String(plateNo);
+    }
     collected.push({
       src,
       alt: el.dataset.zoomAlt ?? "",
-      caption: el.dataset.zoomCaption ?? "",
+      caption,
+      pillLabel,
+      trigger: el,
+      thumbImg: el.querySelector<HTMLImageElement>("img"),
+      coverSide,
     });
   }
   if (!collected.length) return;
+
   items = collected;
   opener = focusTarget;
+  keyboard = fromKeyboard;
+  const token = ++openToken;
+
   const p = ensureDialog();
+  activeAnim?.cancel();
+  activeAnim = null;
+  activePointers.clear();
+  drag = null;
+  justDragged = false;
+  p.dialog.classList.remove("is-closing");
+  p.dialog.style.removeProperty("--drag");
+  p.img.style.transform = "";
   document.documentElement.classList.add("press-lightbox-open");
+
+  index = start;
+  renderPills();
   showAt(start);
   if (!p.dialog.open) p.dialog.showModal();
-  p.dialog.querySelector<HTMLElement>("[data-lb-close]")?.focus({ preventScroll: true });
-}
 
-function switchSide(btn: HTMLElement): void {
-  const coverBox = btn.closest(".book-cover");
-  if (!coverBox) return;
-  const side = btn.dataset.coverSide;
-  if (side !== "front" && side !== "back") return;
-  const frontBtn = coverBox.querySelector<HTMLElement>(".cover-zoom:not(.cover-zoom-back)");
-  const backBtn = coverBox.querySelector<HTMLElement>(".cover-zoom-back");
-  if (!frontBtn || !backBtn) return;
-  frontBtn.hidden = side === "back";
-  backBtn.hidden = side !== "back";
-  for (const b of coverBox.querySelectorAll<HTMLElement>("[data-cover-side]")) {
-    b.setAttribute("aria-pressed", String(b.dataset.coverSide === side));
+  if (fromKeyboard) p.closeBtn.focus({ preventScroll: true });
+  else p.dialog.focus({ preventScroll: true });
+
+  const small = items[start]?.thumbImg ?? null;
+  if (p.img.complete && p.img.naturalWidth > 0) {
+    runOpenAnimation(token, small);
+  } else {
+    p.img.style.opacity = "0";
+    let settled = false;
+    const onReady = () => {
+      if (settled) return;
+      settled = true;
+      runOpenAnimation(token, small);
+    };
+    p.img.addEventListener("load", onReady, { once: true });
+    p.img.addEventListener("error", onReady, { once: true });
+    setTimeout(onReady, 220);
   }
-  fitCover();
 }
 
 /** Reset any active cover view back to Front and close the lightbox on route navigation. */
 export function resetCoverView(): void {
-  close();
+  close(undefined, true);
   for (const coverBox of document.querySelectorAll<HTMLElement>(".book-cover")) {
-    const frontBtn = coverBox.querySelector<HTMLElement>(".cover-zoom:not(.cover-zoom-back)");
-    const backBtn = coverBox.querySelector<HTMLElement>(".cover-zoom-back");
-    if (frontBtn) frontBtn.hidden = false;
-    if (backBtn) backBtn.hidden = true;
-    for (const b of coverBox.querySelectorAll<HTMLElement>("[data-cover-side]")) {
-      b.setAttribute("aria-pressed", String(b.dataset.coverSide === "front"));
+    if (coverBox.querySelector(".cover-track")) {
+      goToCoverSlide(coverBox, 0, true);
     }
   }
 }
 
 export function bindLightbox(): void {
+  bindCoverPager(document);
   if (bound) return;
   bound = true;
 
@@ -207,24 +646,42 @@ export function bindLightbox(): void {
     const sideBtn = target.closest<HTMLElement>("[data-cover-side]");
     if (sideBtn) {
       e.preventDefault();
-      switchSide(sideBtn);
+      const coverBox = sideBtn.closest<HTMLElement>(".book-cover");
+      const side = sideBtn.dataset.coverSide;
+      if (coverBox && (side === "front" || side === "back")) {
+        goToCoverSlide(coverBox, side === "back" ? 1 : 0);
+      }
+      return;
+    }
+
+    const stepBtn = target.closest<HTMLElement>("[data-cover-step]");
+    if (stepBtn) {
+      e.preventDefault();
+      const coverBox = stepBtn.closest<HTMLElement>(".book-cover");
+      const track = coverBox?.querySelector<HTMLElement>(".cover-track");
+      if (coverBox && track) {
+        goToCoverSlide(coverBox, coverIndexOf(track) + Number(stepBtn.dataset.coverStep || 0));
+      }
       return;
     }
 
     const activeZoomBtn = target.closest<HTMLElement>('[data-cover-zoom="active"]');
     if (activeZoomBtn) {
       e.preventDefault();
-      const coverBox = activeZoomBtn.closest(".book-cover");
-      const activeCover = coverBox?.querySelector<HTMLElement>(".cover-zoom:not([hidden])[data-zoom-src]")
+      const coverBox = activeZoomBtn.closest<HTMLElement>(".book-cover");
+      const track = coverBox?.querySelector<HTMLElement>(".cover-track");
+      const activeIdx = track ? coverIndexOf(track) : 0;
+      const panel = activeIdx === 1 ? "back" : "front";
+      const activeCover = coverBox?.querySelector<HTMLElement>(`[data-cover-panel="${panel}"][data-zoom-src]`)
         ?? coverBox?.querySelector<HTMLElement>("[data-zoom-src]");
-      if (activeCover) openFrom(activeCover, activeZoomBtn);
+      if (activeCover) openFrom(activeCover, activeZoomBtn, e.detail === 0);
       return;
     }
 
     const zoomBtn = target.closest<HTMLElement>("[data-zoom-src]");
     if (zoomBtn) {
       e.preventDefault();
-      openFrom(zoomBtn, zoomBtn);
+      openFrom(zoomBtn, zoomBtn, e.detail === 0);
     }
   });
 }

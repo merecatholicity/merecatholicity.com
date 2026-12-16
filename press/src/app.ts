@@ -13,7 +13,7 @@ import { bindArt } from "./art.ts";
 import { bindCorner, bindTheme } from "./theme.ts";
 import { bindAnchors, measureStick } from "./anchors.ts";
 import { bindCover, fitCover } from "./cover.ts";
-import { bindLightbox, resetCoverView } from "./lightbox.ts";
+import { bindLightbox, bindCoverPager, resetCoverView } from "./lightbox.ts";
 import { bindSchedule } from "./schedule.ts";
 import { bindSearch } from "./searchbox.ts";
 import { SHELF_BATCH, headIndex, headTags, metaOf, nav, page, routeOf, shelfOrder } from "./views.ts";
@@ -75,6 +75,7 @@ if (cat && root) {
 
   const watch = () => {
     bindCarousel(root);
+    bindCoverPager(root);
     bindTheme(root, routeOf(path, cat));
     measureStick();
     fitCover();
