@@ -24,6 +24,11 @@ interface DialogParts {
   caption: HTMLElement;
   pills: HTMLElement;
   counter: HTMLElement;
+  zoomRail: HTMLElement;
+  zoomTrack: HTMLElement;
+  zoomInBtn: HTMLButtonElement;
+  zoomOutBtn: HTMLButtonElement;
+  zoomReadout: HTMLButtonElement;
 }
 
 interface DragState {
@@ -31,13 +36,18 @@ interface DragState {
   x: number;
   y: number;
   t: number;
-  axis: "x" | "y" | null;
+  axis: "x" | "y" | "pan" | null;
+  panStartX: number;
+  panStartY: number;
   moved: boolean;
 }
 
 const EASE = "cubic-bezier(.2, .9, .25, 1)";
 const MORPH_MS = 380;
 const FADE_MS = 220;
+const MIN_ZOOM = 1;
+const MAX_ZOOM = 4;
+const CLICK_ZOOM = 2.4;
 const boundTracks = new WeakSet<Element>();
 
 let bound = false;
@@ -51,9 +61,110 @@ let activeAnim: Animation | null = null;
 const activePointers = new Set<number>();
 let drag: DragState | null = null;
 let justDragged = false;
+let zoom = MIN_ZOOM;
+let panX = 0;
+let panY = 0;
+let railDragging = false;
+let wheelPulseTimer: ReturnType<typeof setTimeout> | undefined;
 
 const reducedMotion = (): boolean =>
   typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const isFinePointer = (): boolean =>
+  typeof matchMedia === "function" && matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+function clampPan(): void {
+  if (!parts || zoom <= MIN_ZOOM) {
+    panX = 0;
+    panY = 0;
+    return;
+  }
+  const baseW = parts.img.offsetWidth || 1;
+  const baseH = parts.img.offsetHeight || 1;
+  const scaledW = baseW * zoom;
+  const scaledH = baseH * zoom;
+  const maxX = Math.max(0, (scaledW - Math.min(innerWidth - 144, baseW)) / 2);
+  const maxY = Math.max(0, (scaledH - Math.min(innerHeight - 144, baseH)) / 2);
+  panX = Math.max(-maxX, Math.min(maxX, panX));
+  panY = Math.max(-maxY, Math.min(maxY, panY));
+}
+
+function zoomTransformString(): string {
+  return zoom > MIN_ZOOM
+    ? `translate(${panX.toFixed(1)}px, ${panY.toFixed(1)}px) scale(${zoom.toFixed(4)})`
+    : "";
+}
+
+function syncZoomUI(): void {
+  if (!parts) return;
+  const pct = (zoom - MIN_ZOOM) / (MAX_ZOOM - MIN_ZOOM);
+  const pctInt = Math.round(zoom * 100);
+  parts.img.style.transform = zoomTransformString();
+  parts.dialog.classList.toggle("is-zoomed", zoom > MIN_ZOOM);
+  parts.zoomTrack.style.setProperty("--zoom-pct", `${(pct * 100).toFixed(2)}%`);
+  parts.zoomTrack.setAttribute("aria-valuenow", String(pctInt));
+  parts.zoomTrack.setAttribute("aria-valuetext", `${pctInt}%`);
+  parts.zoomReadout.textContent = `${pctInt}%`;
+  parts.zoomOutBtn.disabled = zoom <= MIN_ZOOM + 0.001;
+  parts.zoomInBtn.disabled = zoom >= MAX_ZOOM - 0.001;
+}
+
+function resetZoom(): void {
+  zoom = MIN_ZOOM;
+  panX = 0;
+  panY = 0;
+  if (parts) {
+    parts.dialog.classList.remove("is-panning");
+    syncZoomUI();
+  }
+}
+
+function setZoom(nextZoom: number, clientX?: number, clientY?: number): void {
+  if (!parts) return;
+  activeAnim?.cancel();
+  activeAnim = null;
+  const z = nextZoom <= MIN_ZOOM + 0.03 ? MIN_ZOOM : Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, nextZoom));
+  if (z === MIN_ZOOM) {
+    zoom = MIN_ZOOM;
+    panX = 0;
+    panY = 0;
+    syncZoomUI();
+    return;
+  }
+  const ratio = z / zoom;
+  if (clientX !== undefined && clientY !== undefined) {
+    const fr = parts.frame.getBoundingClientRect();
+    const cx = fr.left + fr.width / 2;
+    const cy = fr.top + fr.height / 2;
+    const ox = clientX - cx;
+    const oy = clientY - cy;
+    panX = ox - (ox - panX) * ratio;
+    panY = oy - (oy - panY) * ratio;
+  } else {
+    panX *= ratio;
+    panY *= ratio;
+  }
+  zoom = z;
+  clampPan();
+  syncZoomUI();
+}
+
+function pulseZoomRail(): void {
+  if (!parts) return;
+  parts.zoomRail.classList.add("is-scrolling");
+  clearTimeout(wheelPulseTimer);
+  wheelPulseTimer = setTimeout(() => {
+    parts?.zoomRail.classList.remove("is-scrolling");
+  }, 360);
+}
+
+function setZoomFromRailY(clientY: number): void {
+  if (!parts) return;
+  const r = parts.zoomTrack.getBoundingClientRect();
+  if (r.height <= 0) return;
+  const frac = Math.max(0, Math.min(1, 1 - (clientY - r.top) / r.height));
+  setZoom(MIN_ZOOM + frac * (MAX_ZOOM - MIN_ZOOM));
+}
 
 function coverIndexOf(track: HTMLElement): number {
   const w = track.clientWidth || 1;
@@ -209,6 +320,7 @@ function updatePillsActive(): void {
 
 function showAt(nextIndex: number): void {
   if (!parts || !items.length) return;
+  resetZoom();
   index = ((nextIndex % items.length) + items.length) % items.length;
   const item = items[index]!;
   parts.img.src = item.src;
@@ -216,6 +328,7 @@ function showAt(nextIndex: number): void {
   parts.caption.textContent = item.caption;
   parts.counter.textContent = `${index + 1} / ${items.length}`;
   const solo = items.length <= 1;
+  parts.dialog.classList.toggle("is-solo", solo);
   parts.prev.hidden = solo;
   parts.next.hidden = solo;
   parts.footPrev.hidden = solo;
@@ -293,10 +406,15 @@ function stepBy(delta: number, swipeDx?: number): void {
 function finishClose(): void {
   if (!parts) return;
   activeAnim = null;
+  zoom = MIN_ZOOM;
+  panX = 0;
+  panY = 0;
+  railDragging = false;
   parts.img.style.transform = "";
   parts.img.style.opacity = "";
   parts.dialog.style.removeProperty("--drag");
-  parts.dialog.classList.remove("is-closing");
+  parts.dialog.classList.remove("is-closing", "is-zoomed", "is-panning");
+  parts.zoomRail.classList.remove("is-scrolling");
   if (parts.dialog.open) parts.dialog.close();
 }
 
@@ -305,6 +423,8 @@ function close(fromTransform?: string, immediate = false): void {
   activePointers.clear();
   drag = null;
   justDragged = false;
+  railDragging = false;
+  const startTransform = fromTransform ?? (zoom > MIN_ZOOM ? zoomTransformString() : undefined);
 
   if (immediate) {
     activeAnim?.cancel();
@@ -327,9 +447,9 @@ function close(fromTransform?: string, immediate = false): void {
   }
 
   const small = current?.thumbImg?.isConnected ? current.thumbImg : null;
-  let anim = small ? morph(parts.img, small, true, fromTransform || "none") : null;
+  let anim = small ? morph(parts.img, small, true, startTransform || "none") : null;
   if (!anim) {
-    const start = fromTransform || "none";
+    const start = startTransform || "none";
     const endTransform = start === "none" ? "scale(0.92)" : `${start} scale(0.92)`;
     anim = parts.img.animate(
       [{ opacity: 1, transform: start }, { opacity: 0, transform: endTransform }],
@@ -369,6 +489,23 @@ function ensureDialog(): DialogParts {
 <button type="button" class="lb-nav lb-prev" data-lb-step="-1" aria-label="Previous image">‹</button>
 <div class="lb-frame"><img class="lb-img" alt="" decoding="async"></div>
 <button type="button" class="lb-nav lb-next" data-lb-step="1" aria-label="Next image">›</button>
+<div class="lb-zoom-rail" aria-label="Zoom controls">
+  <div class="lb-zoom-hint" aria-hidden="true" title="Scroll mouse wheel to zoom">
+    <svg class="lb-mouse-ico" viewBox="0 0 24 34" width="22" height="31" fill="none" stroke="currentColor" stroke-width="1.7">
+      <rect x="2" y="2" width="20" height="30" rx="10"/>
+      <line class="lb-mouse-wheel" x1="12" y1="7.5" x2="12" y2="14.5" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+    <span class="lb-zoom-hint-text">Scroll</span>
+  </div>
+  <button type="button" class="lb-zoom-btn" data-lb-zoom="in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+  <div class="lb-zoom-track" role="slider" tabindex="0" aria-label="Zoom level" aria-orientation="vertical" aria-valuemin="100" aria-valuemax="400" aria-valuenow="100" aria-valuetext="100%">
+    <div class="lb-zoom-ticks" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="lb-zoom-fill"></div>
+    <div class="lb-zoom-thumb"></div>
+  </div>
+  <button type="button" class="lb-zoom-btn" data-lb-zoom="out" aria-label="Zoom out" title="Zoom out (−)">−</button>
+  <button type="button" class="lb-zoom-readout" data-lb-zoom="reset" aria-label="Reset zoom to 100%" title="Click to reset zoom">100%</button>
+</div>
 <div class="lb-foot">
   <button type="button" class="lb-foot-step" data-lb-step="-1" aria-label="Previous image">‹</button>
   <p class="lb-caption"></p>
@@ -389,11 +526,21 @@ function ensureDialog(): DialogParts {
   const caption = dialog.querySelector<HTMLElement>(".lb-caption")!;
   const pills = dialog.querySelector<HTMLElement>(".lb-pills")!;
   const counter = dialog.querySelector<HTMLElement>(".lb-counter")!;
+  const zoomRail = dialog.querySelector<HTMLElement>(".lb-zoom-rail")!;
+  const zoomTrack = dialog.querySelector<HTMLElement>(".lb-zoom-track")!;
+  const zoomInBtn = dialog.querySelector<HTMLButtonElement>('[data-lb-zoom="in"]')!;
+  const zoomOutBtn = dialog.querySelector<HTMLButtonElement>('[data-lb-zoom="out"]')!;
+  const zoomReadout = dialog.querySelector<HTMLButtonElement>('[data-lb-zoom="reset"]')!;
 
   dialog.addEventListener("close", () => {
     document.documentElement.classList.remove("press-lightbox-open");
-    dialog.classList.remove("is-closing");
+    dialog.classList.remove("is-closing", "is-zoomed", "is-panning");
+    zoomRail.classList.remove("is-scrolling");
     dialog.style.removeProperty("--drag");
+    zoom = MIN_ZOOM;
+    panX = 0;
+    panY = 0;
+    railDragging = false;
     img.style.transform = "";
     img.style.opacity = "";
     activePointers.clear();
@@ -420,25 +567,98 @@ function ensureDialog(): DialogParts {
     close();
   });
 
+  // Desktop mouse-wheel zoom (anchored at cursor; never alters mobile touch pinch-zoom).
+  dialog.addEventListener("wheel", e => {
+    if (!dialog.open || dialog.classList.contains("is-closing")) return;
+    e.preventDefault();
+    const scale = e.deltaMode === 1 ? 24 : e.deltaMode === 2 ? 240 : 1;
+    const dy = e.deltaY * scale;
+    if (!dy) return;
+    const factor = Math.exp(-dy * 0.0024);
+    setZoom(zoom * factor, e.clientX, e.clientY);
+    pulseZoomRail();
+  }, { passive: false });
+
+  // Interactive drag/click scrubbing on the right-side vertical zoom rail.
+  zoomTrack.addEventListener("pointerdown", e => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    railDragging = true;
+    try { zoomTrack.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+    setZoomFromRailY(e.clientY);
+  });
+  zoomTrack.addEventListener("pointermove", e => {
+    if (!railDragging) return;
+    e.preventDefault();
+    e.stopPropagation();
+    setZoomFromRailY(e.clientY);
+  });
+  const endRailDrag = (e: PointerEvent) => {
+    if (!railDragging) return;
+    e.stopPropagation();
+    railDragging = false;
+    justDragged = true;
+    setTimeout(() => { justDragged = false; }, 0);
+  };
+  zoomTrack.addEventListener("pointerup", endRailDrag);
+  zoomTrack.addEventListener("pointercancel", endRailDrag);
+  zoomTrack.addEventListener("keydown", e => {
+    if (e.key === "ArrowUp" || e.key === "ArrowRight") {
+      e.preventDefault();
+      setZoom(zoom + 0.35);
+    } else if (e.key === "ArrowDown" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      setZoom(zoom - 0.35);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      resetZoom();
+    } else if (e.key === "End") {
+      e.preventDefault();
+      setZoom(MAX_ZOOM);
+    }
+  });
+
   dialog.addEventListener("pointerdown", e => {
     if (dialog.classList.contains("is-closing")) return;
     activePointers.add(e.pointerId);
     // Multi-touch pinch-zoom: cancel any single-finger drag and let native pinch-zoom work.
     if (activePointers.size > 1) {
-      if (drag?.moved) springBack();
+      if (drag?.moved && drag.axis !== "pan") springBack();
       drag = null;
       return;
     }
     if (!e.isPrimary || (e.pointerType === "mouse" && e.button !== 0)) return;
     const target = e.target as Element | null;
-    if (target?.closest("button")) return;
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, axis: null, moved: false };
+    if (target?.closest("button, .lb-zoom-rail, .lb-foot")) return;
+    // Desktop mouse pan when zoomed in: drag the zoomed image directly without closing/swiping.
+    if (e.pointerType === "mouse" && zoom > MIN_ZOOM) {
+      if (!target?.closest(".lb-img")) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, axis: "pan", panStartX: panX, panStartY: panY, moved: false };
+      return;
+    }
+    // Desktop mouse at 1x: don't hijack click-to-zoom with vertical pull-to-close drag.
+    if (e.pointerType === "mouse" && isFinePointer()) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, axis: null, panStartX: 0, panStartY: 0, moved: false };
   });
 
   dialog.addEventListener("pointermove", e => {
     if (!drag || e.pointerId !== drag.id || activePointers.size > 1) return;
     const dx = e.clientX - drag.x;
     const dy = e.clientY - drag.y;
+    if (drag.axis === "pan") {
+      if (!drag.moved && Math.hypot(dx, dy) <= 4) return;
+      if (!drag.moved) {
+        drag.moved = true;
+        dialog.classList.add("is-panning");
+        try { dialog.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+      }
+      panX = drag.panStartX + dx;
+      panY = drag.panStartY + dy;
+      clampPan();
+      syncZoomUI();
+      return;
+    }
     if (!drag.axis) {
       if (Math.hypot(dx, dy) <= 10) return;
       drag.axis = Math.abs(dx) > Math.abs(dy) && items.length > 1 ? "x" : "y";
@@ -459,10 +679,13 @@ function ensureDialog(): DialogParts {
     if (!drag || e.pointerId !== drag.id) return;
     const d = drag;
     drag = null;
+    dialog.classList.remove("is-panning");
     if (!d.moved) return;
 
     justDragged = true;
     setTimeout(() => { justDragged = false; }, 0);
+
+    if (d.axis === "pan") return;
 
     const dx = e.clientX - d.x;
     const dy = e.clientY - d.y;
@@ -490,6 +713,15 @@ function ensureDialog(): DialogParts {
   dialog.addEventListener("pointerup", releasePointer);
   dialog.addEventListener("pointercancel", releasePointer);
 
+  // Desktop double-click on image toggles 1x <-> 2.4x cleanly anchored at the cursor.
+  img.addEventListener("dblclick", e => {
+    if (!isFinePointer()) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (zoom > MIN_ZOOM) resetZoom();
+    else setZoom(CLICK_ZOOM, e.clientX, e.clientY);
+  });
+
   dialog.addEventListener("click", e => {
     if (justDragged) {
       justDragged = false;
@@ -502,6 +734,15 @@ function ensureDialog(): DialogParts {
       close();
       return;
     }
+    const zoomBtn = target.closest<HTMLElement>("[data-lb-zoom]");
+    if (zoomBtn) {
+      const act = zoomBtn.dataset.lbZoom;
+      if (act === "in") setZoom(zoom * 1.35);
+      else if (act === "out") setZoom(zoom / 1.35);
+      else if (act === "reset") resetZoom();
+      return;
+    }
+    if (target.closest(".lb-zoom-rail, .lb-foot")) return;
     const stepBtn = target.closest<HTMLElement>("[data-lb-step]");
     if (stepBtn) {
       stepBy(Number(stepBtn.dataset.lbStep || 0));
@@ -510,6 +751,12 @@ function ensureDialog(): DialogParts {
     const pillBtn = target.closest<HTMLElement>("[data-lb-index]");
     if (pillBtn) {
       goToIndex(Number(pillBtn.dataset.lbIndex || 0));
+      return;
+    }
+    // On desktop fine pointer: clicking the image at 1x zooms in (never closes accidentally while
+    // inspecting); clicking while zoomed stays open (use backdrop, x, or Esc to close).
+    if (isFinePointer() && target.closest(".lb-img")) {
+      if (zoom <= MIN_ZOOM) setZoom(CLICK_ZOOM, e.clientX, e.clientY);
       return;
     }
     if (!target.closest("button")) {
@@ -525,6 +772,17 @@ function ensureDialog(): DialogParts {
     } else if (e.key === "ArrowRight" && items.length > 1) {
       e.preventDefault();
       stepBy(1);
+    } else if (e.key === "+" || e.key === "=") {
+      e.preventDefault();
+      setZoom(zoom * 1.3);
+      pulseZoomRail();
+    } else if (e.key === "-" || e.key === "_") {
+      e.preventDefault();
+      setZoom(zoom / 1.3);
+      pulseZoomRail();
+    } else if (e.key === "0") {
+      e.preventDefault();
+      resetZoom();
     } else if (e.key === "Escape") {
       e.preventDefault();
       keyboard = true;
@@ -532,7 +790,16 @@ function ensureDialog(): DialogParts {
     }
   });
 
-  parts = { dialog, frame, img, closeBtn, prev, next, footPrev, footNext, caption, pills, counter };
+  window.addEventListener("resize", () => {
+    if (dialog.open && zoom > MIN_ZOOM) {
+      clampPan();
+      syncZoomUI();
+    }
+  });
+
+  parts = { dialog, frame, img, closeBtn, prev, next, footPrev, footNext, caption, pills, counter,
+    zoomRail, zoomTrack, zoomInBtn, zoomOutBtn, zoomReadout };
+  syncZoomUI();
   return parts;
 }
 
