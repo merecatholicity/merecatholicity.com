@@ -126,7 +126,9 @@ export const bookCount = (slots: Slot[]) => new Set(slots.map(s => s.t)).size;
 export function shelfOrder(route: Route, cat: Catalogue): Slot[] {
   if (route.kind === "collection") return inCollection(route.collection, cat);
   if (route.kind !== "home") return [];
-  return shelves(cat).flatMap(c => inCollection(c, cat));
+  // The Featured view (owner, 2026-12-16): only the titles press.json's `home` names, each shelf in turn.
+  const pick = cat.press.home ? new Set(cat.press.home) : undefined;
+  return shelves(cat).flatMap(c => inCollection(c, cat).filter(s => !pick || pick.has(s.t.slug)));
 }
 
 /** A collection's word in its addresses: its slug less "lerins-" (/collections/america/). */
@@ -167,9 +169,11 @@ export function headIndex(route: Route, cat: Catalogue, id: string): number {
   const order = shelfOrder(route, cat);
   // The recommendation shelves stand after every book, so their heads need the whole shelf drawn.
   if (route.kind === "home" && (id === "recommended" || cat.press.recommended.some(r => recId(r) === id))) return Math.max(0, order.length - 1);
+  // The Featured view draws a shelf's picks as one run, without its parts' heads.
+  const parts = !(route.kind === "home" && cat.press.home);
   return order.findIndex(s =>
     (route.kind === "home" && collectionId(s.c) === id)
-    || (s.part !== undefined && s.c.parts.some(p => p.slug === s.part) && partId(s.c, s.part) === id));
+    || (parts && s.part !== undefined && s.c.parts.some(p => p.slug === s.part) && partId(s.c, s.part) === id));
 }
 
 /** The client's own navigation, which app.ts installs: the collection menu calls it, so a pick
@@ -444,7 +448,8 @@ const firstBuy = (t: Title) =>
  *  page's largest paint on a desktop, and a phone's row of two first of all (`high`: on a shelf
  *  of few books, the Originals, a cover is the phone's largest paint too); everywhere else, the home page's shelves included (they
  *  begin below the first screen), a cover waits for the reader to near it. */
-const card = ({ t, c }: Slot, eager: boolean, high = false) => html`<li class="card">
+/** `featured`: a card on the Featured view (owner, 2026-12-16) shows "Available now" only, never "Coming soon". */
+const card = ({ t, c }: Slot, eager: boolean, high = false, featured = false) => html`<li class="card">
   <a class="card-link" href="/titles/${t.slug}/">
     ${cover(t, "(max-width: 600px) 45vw, 230px", eager, high)}
     ${t.collection?.slug === c.slug && t.collection.no !== undefined ? html`<span class="card-no">No. ${t.collection.no}</span>` : nothing}
@@ -452,7 +457,8 @@ const card = ({ t, c }: Slot, eager: boolean, high = false) => html`<li class="c
     ${t.subtitle ? html`<span class="card-sub">${t.subtitle}</span>` : nothing}
     ${t.author ? html`<span class="card-author">${t.author}</span>` : nothing}
   </a>
-  <p class="card-buy">${saleLink(t) ? avail() : soon(true)}</p>
+  ${saleLink(t) ? html`<p class="card-buy">${avail()}</p>`
+    : featured ? nothing : html`<p class="card-buy">${soon(true)}</p>`}
 </li>`;
 
 type Placed = Slot & { i: number };
@@ -476,23 +482,31 @@ const partHead = (c: Collection, p: Part, top: boolean) => html`<div class="head
  *  to so far (`shown` of the page's order), and nothing of a part not yet reached. On the home
  *  page it carries the collection's name, a link to its own page; on that page the head is
  *  the page's own. */
-function collectionShelf(c: Collection, cat: Catalogue, placed: Placed[], named: boolean) {
+function collectionShelf(c: Collection, cat: Catalogue, placed: Placed[], named: boolean, homeOrder?: Slot[]) {
   const name = shelfName(c, cat);
   const mine = placed.filter(s => s.c === c);
   if (!mine.length) return nothing;
+  // On the Featured view, once a shelf's picks are all drawn, a door to the rest of it on its own page.
+  const total = homeOrder ? bookCount(inCollection(c, cat)) : 0;
+  const rest = homeOrder && mine.length === homeOrder.filter(s => s.c === c).length && total > bookCount(mine)
+    ? html`<p class="shelf-all"><a href=${pathOf({ kind: "collection", collection: c })}>See all ${total} ${
+      total === 1 ? "title" : "titles"} in the ${name}</a></p>` : nothing;
   const run = (cards: Placed[]) =>
-    html`<ul class="shelf">${cards.map(s => card(s, !named && s.i < 4, !named && s.i < 2))}</ul>`;
+    html`<ul class="shelf">${cards.map(s => card(s, !named && s.i < 4, !named && s.i < 2, !!homeOrder && !!cat.press.home))}</ul>`;
   const renderParts = () => {
+    // `whole`: how many books the part holds in all. The two-column grid below is for parts of one
+    // book in all (Sacred Music's traditions), never for a big part the Featured view shows one of.
+    const all = inCollection(c, cat);
     const groups = c.parts
-      .map(p => ({ p, cards: mine.filter(s => s.part === p.slug) }))
+      .map(p => ({ p, cards: mine.filter(s => s.part === p.slug), whole: all.filter(s => s.part === p.slug).length }))
       .filter(g => g.cards.length > 0);
     // Group runs of 2+ consecutive single-book parts (e.g. Lérins Sacred Music's five traditions)
     // into a two-column category grid on desktop so each tradition does not take a whole vertical row.
     const out: TemplateResult[] = [];
     for (let i = 0; i < groups.length;) {
-      if (groups[i].cards.length === 1) {
+      if (groups[i].whole === 1) {
         let j = i;
-        while (j < groups.length && groups[j].cards.length === 1) j++;
+        while (j < groups.length && groups[j].whole === 1) j++;
         if (j - i >= 2) {
           out.push(html`<div class="parts-grid">${groups.slice(i, j).map(g =>
             html`<div class="part-col">${partHead(c, g.p, !named)}${run(g.cards)}</div>`)}</div>`);
@@ -509,7 +523,9 @@ function collectionShelf(c: Collection, cat: Catalogue, placed: Placed[], named:
     ${named ? html`<div class="head-line head-line-c"><h3 class="collection-head" id=${collectionId(c)}>
       <a href=${pathOf({ kind: "collection", collection: c })}>${name}</a></h3>${anchor(collectionId(c), name)}</div>
       <p class="collection-tag">${c.tagline}</p>` : nothing}
-    ${c.parts.length ? renderParts() : run(mine)}
+    ${homeOrder && cat.press.home ? run(mine.filter((s, i) => mine.findIndex(x => x.t === s.t) === i))
+      : c.parts.length ? renderParts() : run(mine)}
+    ${rest}
   </section>`;
 }
 
@@ -522,14 +538,14 @@ const searchButton = (cls: string) => html`<button class=${cls} type="button" da
   stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><span
   class="search-btn-text">Search</span><kbd aria-hidden="true">/</kbd></button>`;
 
-/** The catalogue's filter: All, then each shelf, and the search at its end. Links, so every view has its own address;
+/** The catalogue's filter: Featured (the home page's picks), then each shelf, and the search at its end. Links, so every view has its own address;
  *  chips where there is room, a menu on a phone, where a dozen chips would stack. */
 function filter(cat: Catalogue, current?: Collection | Recommendations): TemplateResult {
   const all = "/#books";
   const go = (e: Event) => nav.go((e.target as HTMLSelectElement).value);
   return html`<nav class="filter" aria-label="Collections">
     <ul class="chips">
-      <li><a href=${all} aria-current=${current ? nothing : "page"}>All</a></li>
+      <li><a href=${all} aria-current=${current ? nothing : "page"}>Featured</a></li>
       ${shelves(cat).map(c => html`<li><a href=${pathOf({ kind: "collection", collection: c })}
         aria-current=${c === current ? "page" : nothing}>${c.short}</a></li>`)}
       ${cat.press.recommended.map(r => html`<li><a href="/${r.slug}/"
@@ -538,7 +554,7 @@ function filter(cat: Catalogue, current?: Collection | Recommendations): Templat
     </ul>
     <label class="filter-menu"><span>Show</span>
       <select @change=${go}>
-        <option value=${all} ?selected=${!current}>All books</option>
+        <option value=${all} ?selected=${!current}>Featured</option>
         ${shelves(cat).map(c => html`<option value=${pathOf({ kind: "collection", collection: c })}
           ?selected=${c === current}>${shelfName(c, cat)}</option>`)}
         ${cat.press.recommended.map(r => html`<option value="/${r.slug}/" ?selected=${r === current}>${r.name}</option>`)}
@@ -614,7 +630,7 @@ function home(cat: Catalogue, shown: number): TemplateResult {
     ${signup()}
     <h2 class="rule-head rule-head-books" id="books"><span>The books of Lérins Press</span></h2>
     ${filter(cat)}
-    ${shelves(cat).map(c => collectionShelf(c, cat, placed, true))}
+    ${shelves(cat).map(c => collectionShelf(c, cat, placed, true, order))}
     ${more(shown, order)}
     ${shown >= order.length ? recommendedShelves(cat) : nothing}`;
 }
