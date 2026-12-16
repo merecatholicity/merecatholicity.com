@@ -186,6 +186,12 @@ function validateSchedule(schedule: Schedule, bySlug: Map<string, Title>): void 
   }
 }
 
+/** Lérins Newman never rides the home page's carousel: its shelf is the first thing after it, so a
+ *  Newman slide would show the same books twice (owner, 2026-12-16). Every other title on sale does. */
+export function isNewman(t: Title): boolean {
+  return t.collection?.slug === "lerins-newman";
+}
+
 /** Validate the full Lérins Press catalogue: slugs, featured, collections, sets, links, and schedule. */
 export function validateCatalogue(cat: Catalogue): void {
   const bySlug = new Map<string, Title>();
@@ -200,6 +206,8 @@ export function validateCatalogue(cat: Catalogue): void {
     if (!bySlug.has(slug)) throw new Error(`featured: unknown title slug "${slug}"`);
     if (featuredSeen.has(slug)) throw new Error(`featured: duplicate title slug "${slug}"`);
     featuredSeen.add(slug);
+    if (isNewman(bySlug.get(slug)!))
+      throw new Error(`featured: "${slug}" is a Newman title; Lérins Newman never rides the home carousel (its shelf follows it)`);
   }
 
   validateCollections(cat);
@@ -263,7 +271,7 @@ export function applyRelease(cat: Catalogue, opts: ReleaseOpts): Title {
   if (opts.paper !== undefined) t.amazon = normalizeAmazonUrl(opts.paper);
   if (opts.kindle !== undefined) t.kindle = normalizeAmazonUrl(opts.kindle);
 
-  if (opts.feature !== false) {
+  if (opts.feature !== false && !isNewman(t)) {
     cat.press.featured = [t.slug, ...cat.press.featured.filter(s => s !== t.slug)];
   }
 
