@@ -112,3 +112,13 @@ test('the build refuses a zoomable picture without its -hd.webp, and a spread un
   assert.ok(/const SPREAD_HD_MIN = 4000;/.test(build) && /-spread-\/\.test\(g\.src\) && webpSize/.test(build), 'spreads big enough for 400%');
   assert.ok(/if \(noZoom\.length\) \{\s*throw new Error/.test(build), 'and it fails, naming the fix');
 });
+
+// The pager (syncCoverUI) writes the count, dots and label by hand, so the cover carousel must be
+// a fresh DOM for each book: keyed by slug, or a hop reuses the last book's carousel, its count
+// lies ("1 / 4" on Enoch's seven images) and a hop to a book of another count throws mid-render,
+// the address changing and the page not (2026-12-16, the Hidden Books set panel).
+test('the book cover carousel is keyed by the book, never reused across a hop', () => {
+  assert.match(views, /import \{ keyed \} from "lit\/directives\/keyed\.js";/);
+  assert.ok(views.includes('<div class="book-cover">${keyed(t.slug, slides.length > 1'));
+  assert.ok(lb.includes('count.textContent ='), 'the pager still writes the count by hand');
+});
