@@ -254,7 +254,7 @@ function makeValidCatalogue(): Catalogue {
       privacy: ['Privacy'],
       terms: ['Terms'],
       social: [],
-      featured: ['v1'],
+      featured: [],
       originals: { slug: 'miscellaneous', name: 'Originals', short: 'Originals', tagline: '', accent: '', about: [], parts: [] },
       recommended: [],
       affiliate: { tag: 'tag-20', thanks: [] },
@@ -427,6 +427,15 @@ test('validateCatalogue rejects unlinked multi-volume books, bad set metadata, a
   }
 });
 
+test('Lérins Newman never rides the home carousel: release skips it, validation refuses it', () => {
+  const c = makeValidCatalogue(); // its shelf is Lérins Newman
+  c.press.featured = [];
+  applyRelease(c, { slug: 'v1', hardcover: 'B0HVGNHTX1', date: '2026-12-16' });
+  assert.deepEqual(c.press.featured, []);
+  c.press.featured = ['v1'];
+  assert.throws(() => validateCatalogue(c), /Newman title/);
+});
+
 test('normalizeAmazonUrl and applyRelease synchronize titles, featured, schedule, and set UI', () => {
   assert.equal(normalizeAmazonUrl(' B0HVGNHTXN '), 'https://www.amazon.com/dp/B0HVGNHTXN');
   assert.equal(normalizeAmazonUrl('https://www.amazon.com/dp/B0HVGNHTXN'), 'https://www.amazon.com/dp/B0HVGNHTXN');
@@ -434,13 +443,13 @@ test('normalizeAmazonUrl and applyRelease synchronize titles, featured, schedule
   assert.throws(() => normalizeAmazonUrl('https://www.amazon.com/gp/product/B0HVGNHTXN'), /invalid Amazon ASIN/);
 
   const c = makeValidCatalogue();
-  c.press.featured = ['v2', 'v1'];
+  c.press.featured = [];
 
-  // Release Volume 1 hardcover
+  // Release Volume 1 hardcover (a Newman title: it stays off the carousel)
   applyRelease(c, { slug: 'v1', hardcover: 'B0HVGNHTX1', date: '2026-12-11' });
   assert.equal(c.titles[0]!.hardcover, 'https://www.amazon.com/dp/B0HVGNHTX1');
   assert.equal(c.titles[0]!.released, '2026-12-11');
-  assert.deepEqual(c.press.featured, ['v1', 'v2']);
+  assert.deepEqual(c.press.featured, []);
   assert.equal(c.schedule!.weeks[0]!.hardcover[0]!.out, true);
   assert.equal(c.schedule!.revised, '2026-12-11');
 
