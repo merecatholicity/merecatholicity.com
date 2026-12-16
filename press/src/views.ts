@@ -900,7 +900,9 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
         ${t.gallery?.length ? html`<section class="book-gallery" aria-labelledby="gallery-head">
           <h2 id="gallery-head">From the publisher</h2>
           <div class="book-gallery-grid">${t.gallery.map(g => html`<button type="button" class="gallery-item"
-            data-zoom-src="/${g.src}" data-zoom-hd=${g.hd ? `/${g.hd}` : nothing} data-zoom-alt=${g.alt} data-zoom-caption=${g.alt}><img
+            data-zoom-src="/${g.src}" data-zoom-hd=${g.hd ? `/${g.hd}` : nothing} data-zoom-alt=${g.alt} data-zoom-caption=${g.alt}
+            data-zoom-head=${g.caption?.headline ?? nothing} data-zoom-dek=${g.caption?.headline2 ?? nothing}
+            data-zoom-body=${g.caption?.body ?? nothing}><img
             src="/${g.src}" alt=${g.alt} width=${g.width ?? nothing} height=${g.height ?? nothing}
             loading="lazy" decoding="async"></button>`)}</div>
         </section>` : nothing}

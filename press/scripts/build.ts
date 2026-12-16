@@ -163,7 +163,9 @@ if (!jsName || js.outputFiles.length !== 2) throw new Error(`expected the entry 
 // names it by a placeholder the build fills. A name with a character the cut lacks is refused.
 const FONTS = join(ROOT, "node_modules/@fontsource/cinzel");
 const fontChars = new Set(read("content/fonts/cinzel-chars.txt"));
-for (const name of [press.name, press.originals.name, ...press.recommended.map(r => r.name), ...press.collections.map(c => `${c.name} Collection`)])
+// A plate's caption headline is set in it too (the image viewer, src/lightbox.ts).
+const plateHeads = titles.flatMap(t => (t.gallery ?? []).flatMap(g => g.caption ? [g.caption.headline] : []));
+for (const name of [press.name, press.originals.name, ...press.recommended.map(r => r.name), ...press.collections.map(c => `${c.name} Collection`), ...plateHeads])
   for (const ch of name)
     if (!fontChars.has(ch)) throw new Error(`"${name}": "${ch}" is not in content/fonts/cinzel-chars.txt (run scripts/subset-cinzel.sh)`);
 const font = readFileSync(join(ROOT, "content/fonts/cinzel-500-subset.woff2"));

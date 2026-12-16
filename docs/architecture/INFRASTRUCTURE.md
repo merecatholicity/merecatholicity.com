@@ -111,6 +111,7 @@ on page one.)
 - **A title is on sale when ANY format is, not only its paperback** — `log/2026-11.md`
 - **A short shelf is drawn whole, and a collection names its next releases** — `log/2026-12.md`
 - **The press's image viewer: its page buttons answer, and zoom is sharp** — `log/2026-12.md`
+- **The press's image viewer shows each A+ plate's words with it** — `log/2026-12.md`
 
 ### Build system
 

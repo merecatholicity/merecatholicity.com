@@ -227,6 +227,9 @@ export function validateCatalogue(cat: Catalogue): void {
           throw new Error(`${t.slug}: gallery item src "${g?.src}" must be a relative path under aplus/`);
         if (!isSingleLine(g?.alt))
           throw new Error(`${t.slug}: gallery item "${g.src}" needs a single-line alt`);
+        if (g.caption !== undefined && (!isSingleLine(g.caption?.headline) || !isSingleLine(g.caption.body)
+          || (g.caption.headline2 !== undefined && !isSingleLine(g.caption.headline2))))
+          throw new Error(`${t.slug}: gallery item "${g.src}" caption needs a single-line headline and body (headline2 optional)`);
       }
     }
     if (t.authorities !== undefined) {
