@@ -93,3 +93,11 @@ test('a new opening stops every animation on the image, unhooked, so a running c
   const open = lb.slice(lb.indexOf('function openFrom'));
   assert.ok(/const p = ensureDialog\(\);\s*stopImgAnimations\(\);/.test(open), 'and so does every open');
 });
+
+test('the picture is no will-change layer: a zoom draws it afresh instead of stretching the 100% raster', () => {
+  const css = readFileSync(join(root, 'src', 'press.css'), 'utf8');
+  const rules = css.match(/[^{}]*\.lb-img[^{}]*\{[^}]*\}/g) || [];
+  assert.ok(rules.length > 0, 'the picture has its rules');
+  for (const r of rules) assert.ok(!/will-change:\s*transform/.test(r), `no will-change on the picture: ${r.trim().slice(0, 80)}`);
+  assert.ok(!/will-change/.test(lb), 'nor set from the script');
+});
