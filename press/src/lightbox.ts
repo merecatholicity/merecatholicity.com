@@ -15,6 +15,8 @@ interface ZoomItem {
   trigger: HTMLElement;
   thumbImg: HTMLImageElement | null;
   coverSide?: "front" | "back";
+  /** Its place in the cover carousel, which follows the viewer back when it closes. */
+  slide?: { box: HTMLElement; index: number };
 }
 
 interface DialogParts {
@@ -178,30 +180,37 @@ function setZoomFromRailY(clientY: number): void {
   setZoom(MIN_ZOOM + frac * (MAX_ZOOM - MIN_ZOOM));
 }
 
+// The cover carousel (views.ts titlePage): the front, the back, then each spread and plate
+// (owner, 2026-12-16: "it should still scroll and cycle through the images").
+const slidesOf = (track: Element | null | undefined): HTMLElement[] =>
+  track ? [...track.querySelectorAll<HTMLElement>(":scope > .cover-slide")] : [];
+
 function coverIndexOf(track: HTMLElement): number {
   const w = track.clientWidth || 1;
-  return Math.max(0, Math.min(1, Math.round(track.scrollLeft / w)));
+  const last = Math.max(0, slidesOf(track).length - 1);
+  return Math.max(0, Math.min(last, Math.round(track.scrollLeft / w)));
 }
 
 function syncCoverUI(coverBox: HTMLElement, activeIdx: number): void {
-  const clamped = Math.max(0, Math.min(1, activeIdx));
-  const side = clamped === 1 ? "back" : "front";
-  coverBox.dataset.activeSide = side;
-  for (const b of coverBox.querySelectorAll<HTMLElement>("[data-cover-side]")) {
-    b.setAttribute("aria-pressed", String(b.dataset.coverSide === side));
+  const slides = slidesOf(coverBox.querySelector(".cover-track"));
+  const n = Math.max(1, slides.length);
+  const clamped = Math.max(0, Math.min(n - 1, activeIdx));
+  const slide = slides[clamped];
+  coverBox.dataset.activeSide = slide?.dataset.coverPanel ?? "front";
+  for (const b of coverBox.querySelectorAll<HTMLElement>("[data-cover-go]")) {
+    b.setAttribute("aria-pressed", String(Number(b.dataset.coverGo) === clamped));
   }
   const count = coverBox.querySelector<HTMLElement>(".cover-count");
-  if (count) count.textContent = `${clamped + 1} / 2`;
-  const prevBtn = coverBox.querySelector<HTMLButtonElement>(".cover-prev");
-  const nextBtn = coverBox.querySelector<HTMLButtonElement>(".cover-next");
-  if (prevBtn) prevBtn.disabled = clamped === 0;
-  if (nextBtn) nextBtn.disabled = clamped === 1;
+  if (count) count.textContent = `${clamped + 1} / ${n}`;
+  const label = coverBox.querySelector<HTMLElement>(".cover-label");
+  if (label) label.textContent = slide?.dataset.coverLabel ?? "";
   fitCover();
 }
 
 function goToCoverSlide(coverBox: HTMLElement, nextIdx: number, instant = false): void {
-  const clamped = Math.max(0, Math.min(1, nextIdx));
   const track = coverBox.querySelector<HTMLElement>(".cover-track");
+  const n = slidesOf(track).length;
+  const clamped = Math.max(0, Math.min(Math.max(0, n - 1), nextIdx));
   syncCoverUI(coverBox, clamped);
   if (!track) return;
   const w = track.clientWidth || 1;
@@ -214,6 +223,14 @@ function goToCoverSlide(coverBox: HTMLElement, nextIdx: number, instant = false)
   }
 }
 
+/** The arrows cycle: past the last picture comes the front again, before the front the last. */
+function stepCover(coverBox: HTMLElement, delta: number): void {
+  const track = coverBox.querySelector<HTMLElement>(".cover-track");
+  const n = slidesOf(track).length;
+  if (!track || n < 2) return;
+  goToCoverSlide(coverBox, (((coverIndexOf(track) + delta) % n) + n) % n);
+}
+
 /** Bind swipeable Front/Back cover tracks inside `root` (once per track element). */
 export function bindCoverPager(root: ParentNode = document): void {
   for (const track of root.querySelectorAll<HTMLElement>(".cover-track")) {
@@ -221,7 +238,7 @@ export function bindCoverPager(root: ParentNode = document): void {
     boundTracks.add(track);
 
     const coverBox = track.closest<HTMLElement>(".book-cover");
-    const slides = [...track.querySelectorAll<HTMLElement>(".cover-slide")];
+    const slides = slidesOf(track);
     if (!coverBox || slides.length < 2) continue;
 
     syncCoverUI(coverBox, coverIndexOf(track));
@@ -249,10 +266,10 @@ export function bindCoverPager(root: ParentNode = document): void {
     track.addEventListener("keydown", e => {
       if (e.key === "ArrowLeft") {
         e.preventDefault();
-        goToCoverSlide(coverBox, coverIndexOf(track) - 1);
+        stepCover(coverBox, -1);
       } else if (e.key === "ArrowRight") {
         e.preventDefault();
-        goToCoverSlide(coverBox, coverIndexOf(track) + 1);
+        stepCover(coverBox, 1);
       }
     });
 
@@ -286,7 +303,7 @@ export function bindCoverPager(root: ParentNode = document): void {
       const w = track.clientWidth || 1;
       const from = Math.round(d.left / w);
       const far = Math.abs(dx) > w / 5 || (Math.abs(dx) > 35 && e.timeStamp - d.t < 300);
-      const target = Math.max(0, Math.min(1, far ? from + (dx < 0 ? 1 : -1) : from));
+      const target = Math.max(0, Math.min(slides.length - 1, far ? from + (dx < 0 ? 1 : -1) : from));
       goToCoverSlide(coverBox, target);
       setTimeout(() => {
         track.classList.remove("is-dragging");
@@ -526,14 +543,9 @@ function close(fromTransform?: string, immediate = false): void {
   activeAnim?.cancel();
   activeAnim = null;
 
-  // Sync the on-page cover pager if the viewer paged between Front and Back inside the lightbox.
+  // The cover carousel follows the viewer: it shows the picture the reader closed on.
   const current = items[index];
-  if (current?.coverSide) {
-    const coverBox = current.trigger.closest<HTMLElement>(".book-cover");
-    if (coverBox?.isConnected) {
-      goToCoverSlide(coverBox, current.coverSide === "back" ? 1 : 0, true);
-    }
-  }
+  if (current?.slide?.box.isConnected) goToCoverSlide(current.slide.box, current.slide.index, true);
 
   const small = current?.thumbImg?.isConnected ? current.thumbImg : null;
   let anim = small ? morph(parts.img, small, true, startTransform || "none") : null;
@@ -925,10 +937,26 @@ function openFrom(trigger: HTMLElement, focusTarget: HTMLElement, fromKeyboard: 
   let start = 0;
   let plateNo = 0;
 
+  // The carousel and the "From the publisher" grid show the same pictures: each is one item, the
+  // carousel's (so closing returns the carousel to it), opened from whichever was pressed.
+  const at = new Map<string, number>();
   for (const el of nodes) {
     const src = el.dataset.zoomSrc;
     if (!src) continue;
+    const seen = at.get(src);
+    if (seen !== undefined) {
+      if (el === trigger) {
+        start = seen;
+        collected[seen]!.trigger = el;
+        collected[seen]!.thumbImg = el.querySelector<HTMLImageElement>("img");
+      }
+      continue;
+    }
+    at.set(src, collected.length);
     if (el === trigger) start = collected.length;
+    const track = el.closest<HTMLElement>(".cover-track");
+    const box = track?.closest<HTMLElement>(".book-cover");
+    const slideIdx = track ? slidesOf(track).indexOf(el) : -1;
     const caption = el.dataset.zoomCaption ?? "";
     const head = el.dataset.zoomHead;
     const body = el.dataset.zoomBody;
@@ -952,6 +980,7 @@ function openFrom(trigger: HTMLElement, focusTarget: HTMLElement, fromKeyboard: 
       trigger: el,
       thumbImg: el.querySelector<HTMLImageElement>("img"),
       coverSide,
+      slide: box && slideIdx >= 0 ? { box, index: slideIdx } : undefined,
     });
   }
   if (!collected.length) return;
@@ -1016,13 +1045,23 @@ export function bindLightbox(): void {
     const target = e.target as Element | null;
     if (!target) return;
 
-    const sideBtn = target.closest<HTMLElement>("[data-cover-side]");
-    if (sideBtn) {
+    const goBtn = target.closest<HTMLElement>("[data-cover-go]");
+    if (goBtn) {
       e.preventDefault();
-      const coverBox = sideBtn.closest<HTMLElement>(".book-cover");
-      const side = sideBtn.dataset.coverSide;
-      if (coverBox && (side === "front" || side === "back")) {
-        goToCoverSlide(coverBox, side === "back" ? 1 : 0);
+      const coverBox = goBtn.closest<HTMLElement>(".book-cover");
+      if (coverBox) goToCoverSlide(coverBox, Number(goBtn.dataset.coverGo || 0));
+      return;
+    }
+
+    // "Look inside": the viewer, open on the book's first spread.
+    const lookBtn = target.closest<HTMLElement>("[data-cover-look]");
+    if (lookBtn) {
+      e.preventDefault();
+      const coverBox = lookBtn.closest<HTMLElement>(".book-cover");
+      const slide = slidesOf(coverBox?.querySelector(".cover-track"))[Number(lookBtn.dataset.coverLook || 0)];
+      if (coverBox && slide) {
+        goToCoverSlide(coverBox, Number(lookBtn.dataset.coverLook || 0), true);
+        openFrom(slide, lookBtn, e.detail === 0);
       }
       return;
     }
@@ -1031,10 +1070,7 @@ export function bindLightbox(): void {
     if (stepBtn) {
       e.preventDefault();
       const coverBox = stepBtn.closest<HTMLElement>(".book-cover");
-      const track = coverBox?.querySelector<HTMLElement>(".cover-track");
-      if (coverBox && track) {
-        goToCoverSlide(coverBox, coverIndexOf(track) + Number(stepBtn.dataset.coverStep || 0));
-      }
+      if (coverBox) stepCover(coverBox, Number(stepBtn.dataset.coverStep || 0));
       return;
     }
 
@@ -1043,9 +1079,7 @@ export function bindLightbox(): void {
       e.preventDefault();
       const coverBox = activeZoomBtn.closest<HTMLElement>(".book-cover");
       const track = coverBox?.querySelector<HTMLElement>(".cover-track");
-      const activeIdx = track ? coverIndexOf(track) : 0;
-      const panel = activeIdx === 1 ? "back" : "front";
-      const activeCover = coverBox?.querySelector<HTMLElement>(`[data-cover-panel="${panel}"][data-zoom-src]`)
+      const activeCover = (track ? slidesOf(track)[coverIndexOf(track)] : undefined)
         ?? coverBox?.querySelector<HTMLElement>("[data-zoom-src]");
       if (activeCover) openFrom(activeCover, activeZoomBtn, e.detail === 0);
       return;

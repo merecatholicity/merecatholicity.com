@@ -674,6 +674,59 @@ main > .filter:first-child { margin-top: 18px; }
   margin: 10px 0 0; font: 0.76rem/1.4 var(--font-sans); letter-spacing: 0.04em;
   color: var(--faint); text-align: center;
 }
+/* The carousel's other pictures (owner, 2026-12-16): a spread or an A+ plate, landscape, set in the
+   middle of the cover's own height so the column never jumps as the reader pages through. */
+.cover-plate { display: flex; align-items: center; justify-content: center; }
+.cover-plate img {
+  display: block; max-width: 100%; max-height: 100%; width: auto; height: auto;
+  border-radius: 3px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+}
+/* Many pictures: a dot each, the one shown a gold bar, and its name under them. */
+.cover-dots {
+  display: inline-flex; align-items: center; gap: 0; padding: 3px 6px;
+  border: 1px solid var(--rule); border-radius: 999px; background: rgba(25, 28, 32, 0.72);
+}
+.cover-dotbtn {
+  display: grid; place-items: center; width: 20px; height: 30px; padding: 0; border: 0;
+  background: none; color: var(--muted); cursor: pointer; touch-action: manipulation;
+}
+.cover-dotbtn::before {
+  content: ""; width: 7px; height: 7px; border-radius: 999px; border: 1.5px solid currentColor;
+  transition: width 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+.cover-dotbtn:hover { color: var(--ink); }
+.cover-dotbtn[aria-pressed="true"] { color: var(--gold); }
+.cover-dotbtn[aria-pressed="true"]::before { width: 16px; background: currentColor; }
+.cover-label {
+  margin: 8px 0 0; font: 0.76rem/1.4 var(--font-sans); letter-spacing: 0.04em; color: var(--faint);
+  text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* "Look inside" (owner, 2026-12-16, after Amazon's): a sash across the cover's corner, in the press's
+   crimson edged with gold, its ends folded behind. It opens the viewer on the first spread, and
+   stands aside while the carousel shows a page or a plate, being already inside. */
+.look-inside-wrap {
+  position: absolute; top: -7px; right: -7px; z-index: 2; width: 112px; height: 112px;
+  overflow: hidden; pointer-events: none; transition: opacity 0.2s ease, visibility 0.2s;
+}
+.look-inside-wrap::before, .look-inside-wrap::after {
+  content: ""; position: absolute; z-index: -1; border: 4px solid #5a0f0f;
+  border-top-color: transparent; border-right-color: transparent;
+}
+.look-inside-wrap::before { top: 0; left: 0; }
+.look-inside-wrap::after { bottom: 0; right: 0; }
+.look-inside {
+  position: absolute; top: 25px; left: -17px; width: 168px; padding: 6px 0 5px; pointer-events: auto;
+  transform: rotate(45deg); border: 0; border-top: 1px solid #cba36a; border-bottom: 1px solid #cba36a;
+  background: linear-gradient(180deg, #a52121, #8b1a1a); color: #f9f3e6;
+  font: 600 0.7rem/1.2 var(--font-caps); letter-spacing: 0.14em; text-transform: uppercase; text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45); cursor: pointer; touch-action: manipulation;
+}
+.look-inside:hover { background: linear-gradient(180deg, #b52626, #9a1d1d); }
+.look-inside:focus-visible { outline: 2px solid #f9f3e6; outline-offset: -4px; }
+.book-cover:is([data-active-side="spread"], [data-active-side="plate"]) .look-inside-wrap { opacity: 0; visibility: hidden; }
+@media (max-width: 720px) {
+  .look-inside-wrap { transform: scale(0.84); transform-origin: top right; }
+}
 /* A picture's credit where its licence asks for one (Title.coverCredit). */
 .cover-credit { margin: 10px 0 0; font: 0.78rem/1.45 var(--font-sans); color: var(--faint); text-align: center; }
 .cover-credit a { color: var(--faint); }

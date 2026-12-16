@@ -46,7 +46,7 @@ test('the build names every -hd.webp that exists, and the page hands it to the v
   assert.ok(/t\.coverHd = existsSync\(join\(ROOT, "content\/covers", `\$\{t\.cover\}-hd\.webp`\)\) \|\| undefined;/.test(build));
   assert.ok(/t\.backCoverHd = existsSync\(join\(ROOT, "content\/covers", `\$\{t\.backCover\}-hd\.webp`\)\) \|\| undefined;/.test(build));
   assert.ok(/if \(hd !== g\.src && existsSync\(join\(ROOT, "content", hd\)\)\) g\.hd = hd;/.test(build));
-  assert.equal((views.match(/data-zoom-hd=\$\{/g) || []).length, 4, 'front (twice: with and without a back), back, and each plate');
+  assert.equal((views.match(/data-zoom-hd=\$\{/g) || []).length, 5, 'front (twice: in the carousel and alone), back, and each plate (in the carousel and the grid)');
 });
 
 /* An A+ plate's words ride with it (owner, 2026-12-16: "they have descriptions that go along with

@@ -536,7 +536,7 @@ test('backCover switcher, cover zoom button, and publisher gallery validate and 
   c.titles[0]!.backCoverSize = [1000, 1500];
   c.titles[0]!.gallery = [
     { src: 'aplus/v1/01-hero.webp', alt: 'Hero edition showcase', width: 1464, height: 600 },
-    { src: 'aplus/v1/02-spread.webp', alt: 'Interior spread', width: 1464, height: 600 },
+    { src: 'aplus/v1/02-spread-01.webp', alt: 'Interior spread', width: 1464, height: 600 },
   ];
   c.titles[0]!.authorities = [{ field: 'Theology', scholars: ['John Henry Newman'] }];
   validateCatalogue(c);
@@ -544,18 +544,32 @@ test('backCover switcher, cover zoom button, and publisher gallery validate and 
   const richHtml = flat(page({ kind: 'title', title: c.titles[0]! }, c)).replace(/\s+/g, ' ');
   assert.ok(!richHtml.includes('cover-hint'));
   assert.ok(richHtml.includes('<div class="cover-stage">'));
-  assert.match(richHtml, /<div class="cover-track" tabindex="?0"? role="region" aria-label="Book covers">/);
-  assert.match(richHtml, /<button type="button" class="cover-zoom cover-slide" data-cover-panel="front" data-zoom-src="\/covers\/v1\.webp"/);
-  assert.match(richHtml, /<button type="button" class="cover-zoom cover-slide cover-zoom-back" data-cover-panel="back" data-zoom-src="\/covers\/v1-back\.webp"/);
+  assert.match(richHtml, /<div class="cover-track" tabindex="?0"? role="region" aria-label="Book images">/);
+  assert.match(richHtml, /<button type="button" class="cover-zoom cover-slide" data-cover-panel="front" data-cover-label="Front cover" data-zoom-src="\/covers\/v1\.webp"/);
+  assert.match(richHtml, /<button type="button" class="cover-zoom cover-slide cover-zoom-back" data-cover-panel="back" data-cover-label="Back cover" data-zoom-src="\/covers\/v1-back\.webp"/);
+  // the carousel holds every picture, the back's then each plate's (owner, 2026-12-16)
+  assert.match(richHtml, /<button type="button" class="cover-zoom cover-slide cover-plate" data-cover-panel="?plate"? data-cover-label="?From the publisher"? data-zoom-src="\/aplus\/v1\/01-hero\.webp"/);
+  assert.match(richHtml, /<button type="button" class="cover-zoom cover-slide cover-plate" data-cover-panel="?spread"? data-cover-label="?Inside the book"? data-zoom-src="\/aplus\/v1\/02-spread-01\.webp"/);
+  assert.match(richHtml, /<button type="button" class="look-inside" data-cover-look="?3"? aria-label="?Look inside[^>]*>Look inside<\/button>/, 'the ribbon opens the first spread, slide 3');
   assert.match(richHtml, /\/covers\/v1-back-360\.webp 360w, \/covers\/v1-back-480\.webp 480w, \/covers\/v1-back\.webp 1000w/);
   assert.match(richHtml, /<img src="\/covers\/v1-back\.jpg" width="?1000"? height="?1500"?[^>]*loading="?lazy"?/);
-  assert.ok(richHtml.includes('<button type="button" class="cover-arrow cover-prev" data-cover-step="-1" aria-label="Previous cover" disabled>‹</button>'));
-  assert.ok(richHtml.includes('<button type="button" class="cover-arrow cover-next" data-cover-step="1" aria-label="Next cover">›</button>'));
-  assert.ok(richHtml.includes('<div class="cover-switcher" role="group" aria-label="Cover views">'));
-  assert.match(richHtml, /<button type="button" class="cover-pill" data-cover-side="front" aria-pressed="true"><span class="cover-dot" aria-hidden="true"><\/span><span>Front<\/span><\/button>/);
-  assert.match(richHtml, /<button type="button" class="cover-pill" data-cover-side="back" aria-pressed="false"><span class="cover-dot" aria-hidden="true"><\/span><span>Back<\/span><\/button>/);
-  assert.ok(richHtml.includes('<span class="cover-count" aria-live="polite">1 / 2</span>'));
-  assert.match(richHtml, /<button type="button" class="cover-zoom-btn" data-cover-zoom="active" aria-label="Zoom active cover">/);
+  assert.ok(richHtml.includes('<button type="button" class="cover-arrow cover-prev" data-cover-step="-1" aria-label="Previous image">‹</button>'), 'the arrows cycle: none is disabled');
+  assert.ok(richHtml.includes('<button type="button" class="cover-arrow cover-next" data-cover-step="1" aria-label="Next image">›</button>'));
+  assert.ok(richHtml.includes('<div class="cover-switcher" role="group" aria-label="Book images">'));
+  assert.match(richHtml, /<div class="cover-dots">(?:<button type="button" class="cover-dotbtn" data-cover-go="?\d"? aria-label="?[^"]+"? aria-pressed="?(?:true|false)"?><\/button>\s*){4}<\/div>/, 'a dot for each of the four pictures');
+  assert.ok(richHtml.includes('<span class="cover-count" aria-live="polite">1 / 4</span>'));
+  assert.ok(richHtml.includes('<p class="cover-label" aria-hidden="true">Front cover</p>'));
+  assert.match(richHtml, /<button type="button" class="cover-zoom-btn" data-cover-zoom="active" aria-label="Zoom the image shown">/);
+
+  // A front and a back alone keep their two pills, and with no spread there is nothing to look inside.
+  const pair = makeValidCatalogue();
+  pair.titles[0]!.backCover = 'v1-back';
+  pair.titles[0]!.backCoverSize = [1000, 1500];
+  const pairHtml = flat(page({ kind: 'title', title: pair.titles[0]! }, pair)).replace(/\s+/g, ' ');
+  assert.match(pairHtml, /<button type="button" class="cover-pill" data-cover-go="0" aria-pressed="true"><span class="cover-dot" aria-hidden="true"><\/span><span>Front<\/span><\/button>/);
+  assert.match(pairHtml, /<button type="button" class="cover-pill" data-cover-go="1" aria-pressed="false"><span class="cover-dot" aria-hidden="true"><\/span><span>Back<\/span><\/button>/);
+  assert.ok(pairHtml.includes('<span class="cover-count" aria-live="polite">1 / 2</span>'));
+  assert.ok(!pairHtml.includes('class="cover-dots"') && !pairHtml.includes('class="cover-label"') && !pairHtml.includes('look-inside'));
 
   const descIdx = richHtml.indexOf('<div class="book-desc">');
   const galIdx = richHtml.indexOf('<section class="book-gallery" aria-labelledby="gallery-head">');
