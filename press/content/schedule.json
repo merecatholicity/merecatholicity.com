@@ -109,7 +109,8 @@
    ],
    "paper": [
     {
-     "slug": "deuterocanonical-books"
+     "slug": "deuterocanonical-books",
+     "out": true
     },
     {
      "slug": "books-of-enoch"
