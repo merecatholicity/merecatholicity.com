@@ -6,7 +6,13 @@
  * before them, so every one of those presses did nothing; and the viewer scaled the page's
  * screen-sized image, so at 200-400% the type went soft. The build now names each image's
  * `-hd.webp` (tools/press_site.py --hd in the private press writes them) and the viewer swaps it in
- * on the first zoom, its laid-out size pinned so the larger file never grows the box. */
+ * on the first zoom, its laid-out size pinned so the larger file never grows the box.
+ *
+ * And (owner, 2026-12-16) the viewer sometimes opened dark, a page press only flashing the image:
+ * a close that could not fly back to its thumbnail (scrolled off screen) faded with `fill:
+ * forwards`, opacity 0, and nothing cancelled it, so it outranked every later open. Every close
+ * now cancels all the image's animations, and every open does too, their handlers unhooked first
+ * (a close cancelled by a quick reopen fires its oncancel a frame later). */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -78,4 +84,12 @@ test('a caption headline is held to the cut Cinzel, and a caption to single line
   assert.ok(/const plateHeads = titles\.flatMap\(t => \(t\.gallery \?\? \[\]\)\.flatMap\(g => g\.caption \? \[g\.caption\.headline\] : \[\]\)\);/.test(build));
   assert.ok(/\.\.\.plateHeads\]\)/.test(build), 'checked with the names');
   assert.ok(validate.includes('caption needs a single-line headline and body'));
+});
+
+test('a new opening stops every animation on the image, unhooked, so a running close cannot shut it', () => {
+  const stop = lb.slice(lb.indexOf('function stopImgAnimations'), lb.indexOf('function finishClose'));
+  assert.ok(/img\.getAnimations\(\)/.test(stop), 'every animation on the image, not only the last one kept');
+  assert.ok(/a\.onfinish = null;\s*a\.oncancel = null;\s*a\.cancel\(\);/.test(stop), 'unhooked, then cancelled');
+  const open = lb.slice(lb.indexOf('function openFrom'));
+  assert.ok(/const p = ensureDialog\(\);\s*stopImgAnimations\(\);/.test(open), 'and so does every open');
 });
