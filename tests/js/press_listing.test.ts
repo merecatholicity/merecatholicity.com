@@ -465,12 +465,24 @@ test('normalizeAmazonUrl and applyRelease synchronize titles, featured, schedule
   const c = makeValidCatalogue();
   c.press.featured = [];
 
+  // Built but not yet out: a grey "✓ Prepared" (owner, 2026-12-16); out and prepared together is refused
+  c.schedule!.weeks[0]!.hardcover[0]!.prepared = true;
+  validateCatalogue(c);
+  const prepHtml = flat(page({ kind: 'schedule' }, c)).replace(/\s+/g, ' ');
+  assert.match(prepHtml, /<li class="?sched-prepared"?><a href="\/titles\/v1\/">Work, Volume I<\/a> <span class="sched-prep">✓ Prepared<\/span><\/li>/);
+  {
+    const both = structuredClone(c);
+    both.schedule!.weeks[0]!.hardcover[0]!.out = true;
+    assert.throws(() => validateCatalogue(both), /both out and prepared/);
+  }
+
   // Release Volume 1 hardcover (a Newman title: it stays off the carousel)
   applyRelease(c, { slug: 'v1', hardcover: 'B0HVGNHTX1', date: '2026-12-11' });
   assert.equal(c.titles[0]!.hardcover, 'https://www.amazon.com/dp/B0HVGNHTX1');
   assert.equal(c.titles[0]!.released, '2026-12-11');
   assert.deepEqual(c.press.featured, []);
   assert.equal(c.schedule!.weeks[0]!.hardcover[0]!.out, true);
+  assert.equal(c.schedule!.weeks[0]!.hardcover[0]!.prepared, undefined);
   assert.equal(c.schedule!.revised, '2026-12-11');
 
   // Schedule page marks Volume 1 Released

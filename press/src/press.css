@@ -1062,6 +1062,8 @@ main > .filter:first-child { margin-top: 18px; }
 .sched-list a:hover, .sched-list a:focus-visible { color: var(--accent-2); text-decoration-color: currentColor; }
 .sched-vol { color: var(--muted-c); }
 .sched-done { white-space: nowrap; color: var(--gold); font-size: .85rem; }
+/* Built and ready to upload, not yet out (schedule.json `prepared`): the same tick in grey. */
+.sched-prep { white-space: nowrap; color: var(--muted-c); font-size: .85rem; }
 .sched-none { margin: 0; color: var(--muted-c); font-size: .95rem; }
 /* Where the plan loosens (schedule.json fuzzyFrom): a heavy dashed rule and a word to the reader. */
 .sched-fuzzy { margin: 36px 0 8px; }
