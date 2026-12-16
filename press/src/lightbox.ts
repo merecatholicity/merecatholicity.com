@@ -8,6 +8,9 @@ interface ZoomItem {
   hd?: string;
   alt: string;
   caption: string;
+  /** An A+ plate's words (titles.json `caption`), shown with the picture: under it, or beside it
+   *  on a wide screen, never over it (owner, 2026-12-16). */
+  text?: { head: string; dek: string; body: string };
   pillLabel: string;
   trigger: HTMLElement;
   thumbImg: HTMLImageElement | null;
@@ -24,6 +27,10 @@ interface DialogParts {
   footPrev: HTMLButtonElement;
   footNext: HTMLButtonElement;
   caption: HTMLElement;
+  text: HTMLElement;
+  textHead: HTMLElement;
+  textDek: HTMLElement;
+  textBody: HTMLElement;
   pills: HTMLElement;
   counter: HTMLElement;
   zoomRail: HTMLElement;
@@ -136,9 +143,11 @@ function setZoom(nextZoom: number, clientX?: number, clientY?: number): void {
   }
   const ratio = z / zoom;
   if (clientX !== undefined && clientY !== undefined) {
-    const fr = parts.frame.getBoundingClientRect();
-    const cx = fr.left + fr.width / 2;
-    const cy = fr.top + fr.height / 2;
+    // The image's own centre (its box less the pan), not the frame's: the frame also holds a
+    // plate's words, so its centre is not the picture's.
+    const ir = parts.img.getBoundingClientRect();
+    const cx = ir.left + ir.width / 2 - panX;
+    const cy = ir.top + ir.height / 2 - panY;
     const ox = clientX - cx;
     const oy = clientY - cy;
     panX = ox - (ox - panX) * ratio;
@@ -307,7 +316,7 @@ function renderPills(): void {
     b.className = "lb-pill";
     b.dataset.lbIndex = String(i);
     b.textContent = item.pillLabel;
-    b.setAttribute("aria-label", item.caption || `Image ${item.pillLabel}`);
+    b.setAttribute("aria-label", item.text?.head || item.caption || `Image ${item.pillLabel}`);
     b.setAttribute("aria-current", i === index ? "true" : "false");
     return b;
   });
@@ -357,6 +366,17 @@ function showAt(nextIndex: number): void {
   parts.img.src = item.src;
   parts.img.alt = item.alt;
   parts.caption.textContent = item.caption;
+  const text = item.text;
+  parts.dialog.classList.toggle("has-text", !!text);
+  parts.text.hidden = !text;
+  parts.textHead.textContent = text?.head ?? "";
+  parts.textDek.textContent = text?.dek ?? "";
+  parts.textDek.hidden = !text?.dek;
+  parts.textBody.textContent = text?.body ?? "";
+  parts.text.scrollTop = 0;
+  requestAnimationFrame(fitText);
+  if (text) parts.img.setAttribute("aria-describedby", "lb-text");
+  else parts.img.removeAttribute("aria-describedby");
   parts.counter.textContent = `${index + 1} / ${items.length}`;
   const solo = items.length <= 1;
   parts.dialog.classList.toggle("is-solo", solo);
@@ -365,6 +385,21 @@ function showAt(nextIndex: number): void {
   parts.footPrev.hidden = solo;
   parts.footNext.hidden = solo;
   updatePillsActive();
+}
+
+// The words' box leaves room for the foot (its real height: on a phone the pills may wrap) and
+// fades its last lines while more lie below.
+function syncMore(): void {
+  if (!parts) return;
+  const t = parts.text;
+  t.classList.toggle("is-more", !t.hidden && t.scrollTop + t.clientHeight < t.scrollHeight - 2);
+}
+
+function fitText(): void {
+  if (!parts) return;
+  const foot = parts.dialog.querySelector<HTMLElement>(".lb-foot");
+  if (foot) parts.dialog.style.setProperty("--lb-foot-h", `${foot.offsetHeight}px`);
+  syncMore();
 }
 
 function isRectVisible(rect: DOMRect): boolean {
@@ -417,6 +452,9 @@ function animateStep(offsetX: number): void {
     [{ opacity: 0.45, transform: `translateX(${offsetX}px)` }, { opacity: 1, transform: "none" }],
     { duration: reducedMotion() ? 0 : 200, easing: EASE },
   );
+  if (!parts.text.hidden && !reducedMotion()) {
+    parts.text.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: EASE });
+  }
 }
 
 function goToIndex(nextIndex: number, slideDir = 0): void {
@@ -436,6 +474,10 @@ function stepBy(delta: number, swipeDx?: number): void {
 
 function finishClose(): void {
   if (!parts) return;
+  // The fade-out close holds its last frame (fill: "forwards"): left on the image it kept the NEXT
+  // opening at opacity 0 once that opening's own animation ended (a spread opened after closing
+  // on a cover scrolled off screen showed nothing).
+  for (const a of parts.img.getAnimations()) a.cancel();
   activeAnim = null;
   zoom = MIN_ZOOM;
   panX = 0;
@@ -518,7 +560,9 @@ function ensureDialog(): DialogParts {
   dialog.setAttribute("aria-label", "Image viewer");
   dialog.innerHTML = `<button type="button" class="lb-close" data-lb-close aria-label="Close">×</button>
 <button type="button" class="lb-nav lb-prev" data-lb-step="-1" aria-label="Previous image">‹</button>
-<div class="lb-frame"><img class="lb-img" alt="" decoding="async"></div>
+<figure class="lb-frame"><img class="lb-img" alt="" decoding="async"><figcaption class="lb-text" id="lb-text" hidden>
+  <p class="lb-head"></p><p class="lb-dek"></p><p class="lb-body"></p>
+</figcaption></figure>
 <button type="button" class="lb-nav lb-next" data-lb-step="1" aria-label="Next image">›</button>
 <div class="lb-zoom-rail" aria-label="Zoom controls">
   <div class="lb-zoom-hint" aria-hidden="true" title="Scroll mouse wheel to zoom">
@@ -555,6 +599,10 @@ function ensureDialog(): DialogParts {
   const footPrev = footSteps[0]!;
   const footNext = footSteps[1]!;
   const caption = dialog.querySelector<HTMLElement>(".lb-caption")!;
+  const text = dialog.querySelector<HTMLElement>(".lb-text")!;
+  const textHead = text.querySelector<HTMLElement>(".lb-head")!;
+  const textDek = text.querySelector<HTMLElement>(".lb-dek")!;
+  const textBody = text.querySelector<HTMLElement>(".lb-body")!;
   const pills = dialog.querySelector<HTMLElement>(".lb-pills")!;
   const counter = dialog.querySelector<HTMLElement>(".lb-counter")!;
   const zoomRail = dialog.querySelector<HTMLElement>(".lb-zoom-rail")!;
@@ -601,6 +649,8 @@ function ensureDialog(): DialogParts {
   // Desktop mouse-wheel zoom (anchored at cursor; never alters mobile touch pinch-zoom).
   dialog.addEventListener("wheel", e => {
     if (!dialog.open || dialog.classList.contains("is-closing")) return;
+    // Over a plate's words the wheel scrolls them (when they overflow), never zooms.
+    if ((e.target as Element | null)?.closest(".lb-text") && zoom <= MIN_ZOOM) return;
     e.preventDefault();
     const scale = e.deltaMode === 1 ? 24 : e.deltaMode === 2 ? 240 : 1;
     const dy = e.deltaY * scale;
@@ -661,7 +711,8 @@ function ensureDialog(): DialogParts {
     }
     if (!e.isPrimary || (e.pointerType === "mouse" && e.button !== 0)) return;
     const target = e.target as Element | null;
-    if (target?.closest("button, .lb-zoom-rail, .lb-foot")) return;
+    // The words scroll natively under a finger: no swipe or pull starts there.
+    if (target?.closest("button, .lb-zoom-rail, .lb-foot, .lb-text")) return;
     // Desktop mouse pan when zoomed in: drag the zoomed image directly without closing/swiping.
     if (e.pointerType === "mouse" && zoom > MIN_ZOOM) {
       if (!target?.closest(".lb-img")) return;
@@ -785,7 +836,7 @@ function ensureDialog(): DialogParts {
       goToIndex(Number(pillBtn.dataset.lbIndex || 0));
       return;
     }
-    if (target.closest(".lb-zoom-rail, .lb-foot")) return;
+    if (target.closest(".lb-zoom-rail, .lb-foot, .lb-text")) return;
     // On desktop fine pointer: clicking the image at 1x zooms in (never closes accidentally while
     // inspecting); clicking while zoomed stays open (use backdrop, x, or Esc to close).
     if (isFinePointer() && target.closest(".lb-img")) {
@@ -823,14 +874,17 @@ function ensureDialog(): DialogParts {
     }
   });
 
+  text.addEventListener("scroll", syncMore, { passive: true });
+
   window.addEventListener("resize", () => {
+    if (dialog.open) fitText();
     if (dialog.open && zoom > MIN_ZOOM) {
       clampPan();
       syncZoomUI();
     }
   });
 
-  parts = { dialog, frame, img, closeBtn, prev, next, footPrev, footNext, caption, pills, counter,
+  parts = { dialog, frame, img, closeBtn, prev, next, footPrev, footNext, caption, text, textHead, textDek, textBody, pills, counter,
     zoomRail, zoomTrack, zoomInBtn, zoomOutBtn, zoomReadout };
   syncZoomUI();
   return parts;
@@ -860,6 +914,8 @@ function openFrom(trigger: HTMLElement, focusTarget: HTMLElement, fromKeyboard: 
     if (!src) continue;
     if (el === trigger) start = collected.length;
     const caption = el.dataset.zoomCaption ?? "";
+    const head = el.dataset.zoomHead;
+    const body = el.dataset.zoomBody;
     const coverSide = el.dataset.coverPanel === "front" ? "front"
       : el.dataset.coverPanel === "back" ? "back"
       : undefined;
@@ -875,6 +931,7 @@ function openFrom(trigger: HTMLElement, focusTarget: HTMLElement, fromKeyboard: 
       hd: el.dataset.zoomHd || undefined,
       alt: el.dataset.zoomAlt ?? "",
       caption,
+      text: head && body ? { head, dek: el.dataset.zoomDek ?? "", body } : undefined,
       pillLabel,
       trigger: el,
       thumbImg: el.querySelector<HTMLImageElement>("img"),

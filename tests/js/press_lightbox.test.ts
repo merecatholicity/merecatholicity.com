@@ -22,7 +22,7 @@ test('the page buttons are read before the rail-and-foot guard that would swallo
   const click = lb.slice(lb.indexOf('dialog.addEventListener("click"'));
   const step = click.indexOf('closest<HTMLElement>("[data-lb-step]")');
   const pill = click.indexOf('closest<HTMLElement>("[data-lb-index]")');
-  const guard = click.indexOf('closest(".lb-zoom-rail, .lb-foot")) return;');
+  const guard = click.indexOf('closest(".lb-zoom-rail, .lb-foot, .lb-text")) return;');
   assert.ok(step > 0 && pill > 0 && guard > 0, 'all three are in the click handler');
   assert.ok(step < guard && pill < guard, 'step and pill come first: they live inside .lb-foot');
 });
@@ -41,4 +41,41 @@ test('the build names every -hd.webp that exists, and the page hands it to the v
   assert.ok(/t\.backCoverHd = existsSync\(join\(ROOT, "content\/covers", `\$\{t\.backCover\}-hd\.webp`\)\) \|\| undefined;/.test(build));
   assert.ok(/if \(hd !== g\.src && existsSync\(join\(ROOT, "content", hd\)\)\) g\.hd = hd;/.test(build));
   assert.equal((views.match(/data-zoom-hd=\$\{/g) || []).length, 4, 'front (twice: with and without a back), back, and each plate');
+});
+
+/* An A+ plate's words ride with it (owner, 2026-12-16: "they have descriptions that go along with
+ * every picture"). What would break silently: the words covering the picture or the foot, a press
+ * or a finger on them closing the viewer or starting a swipe, the wheel over them zooming instead
+ * of scrolling, and a headline in a character the cut Cinzel lacks (it would fall back glyph by
+ * glyph). Geometry is the headless check's (webtest at 1280, 1440, 1920 and 390). */
+const css = readFileSync(join(root, 'src', 'press.css'), 'utf8');
+const validate = readFileSync(join(root, 'src', 'validate.ts'), 'utf8');
+
+test('a plate hands its caption to the viewer, which shows it as the figure\'s caption', () => {
+  assert.ok(/data-zoom-head=\$\{g\.caption\?\.headline \?\? nothing\}/.test(views));
+  assert.ok(/data-zoom-body=\$\{g\.caption\?\.body \?\? nothing\}/.test(views));
+  assert.ok(/text: head && body \? \{ head, dek: el\.dataset\.zoomDek \?\? "", body \} : undefined,/.test(lb));
+  assert.ok(lb.includes('<figure class="lb-frame">') && lb.includes('<figcaption class="lb-text" id="lb-text" hidden>'));
+  assert.ok(/if \(text\) parts\.img\.setAttribute\("aria-describedby", "lb-text"\);\s*else parts\.img\.removeAttribute\("aria-describedby"\);/.test(lb),
+    'the picture is described by its words, and only while it has some');
+  assert.ok(/parts\.dialog\.classList\.toggle\("has-text", !!text\);/.test(lb));
+});
+
+test('the words never start a swipe, a close or a zoom, and stand aside while zoomed', () => {
+  assert.ok(lb.includes('target?.closest("button, .lb-zoom-rail, .lb-foot, .lb-text")) return;'), 'no drag starts on them');
+  assert.ok(/closest\("\.lb-text"\) && zoom <= MIN_ZOOM\) return;\s*e\.preventDefault\(\);/.test(lb), 'the wheel scrolls them');
+  assert.ok(/\.press-lightbox\.is-zoomed \.lb-text,\s*\.press-lightbox\.is-closing \.lb-text \{ opacity: 0; pointer-events: none; \}/.test(css));
+  assert.ok(/\.lb-text \{[^}]*overflow-y: auto;[^}]*touch-action: pan-y;/.test(css), 'they scroll in their own box under a finger');
+  assert.ok(/padding: [^;]*calc\(var\(--lb-foot-h, 46px\) \+ \d+px\);/.test(css), 'they stop above the foot, at its real height');
+});
+
+test('a closed viewer leaves no animation on the image to hide the next one', () => {
+  const finish = lb.slice(lb.indexOf('function finishClose'), lb.indexOf('function close('));
+  assert.ok(finish.includes('for (const a of parts.img.getAnimations()) a.cancel();'));
+});
+
+test('a caption headline is held to the cut Cinzel, and a caption to single lines', () => {
+  assert.ok(/const plateHeads = titles\.flatMap\(t => \(t\.gallery \?\? \[\]\)\.flatMap\(g => g\.caption \? \[g\.caption\.headline\] : \[\]\)\);/.test(build));
+  assert.ok(/\.\.\.plateHeads\]\)/.test(build), 'checked with the names');
+  assert.ok(validate.includes('caption needs a single-line headline and body'));
 });

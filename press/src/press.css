@@ -1066,8 +1066,41 @@ html.press-lightbox-open { overflow: hidden; }
 .press-lightbox.is-closing::backdrop { opacity: 0; transition: opacity 0.28s ease; }
 .lb-frame {
   display: flex; align-items: center; justify-content: center;
-  width: 100%; height: 100%; min-width: 0; min-height: 0; touch-action: none;
+  width: 100%; height: 100%; min-width: 0; min-height: 0; margin: 0; touch-action: none;
 }
+/* An A+ plate's words (titles.json `caption`, owner 2026-12-16): the module's text as Amazon shows
+   it, set like a plate's caption in a book. Under the picture, the pair centred as one; beside it
+   on a wide desktop. They never cover the picture: a long text scrolls in its own box, and stands
+   aside while the reader zooms. */
+.lb-text {
+  flex: 0 1 auto; min-height: 0; box-sizing: border-box; width: min(100%, 40rem); margin: 0;
+  overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+  scrollbar-width: thin; scrollbar-color: var(--rule) transparent;
+  opacity: calc(1 - 1.6 * var(--drag, 0)); transition: opacity 0.2s ease;
+}
+.lb-text[hidden] { display: none; }
+/* more below: the last lines fade, so a cut line never reads as the end */
+.lb-text.is-more { mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent); }
+.lb-head {
+  margin: 0; font: 500 1.12rem/1.3 var(--font-caps); letter-spacing: 0.05em; color: var(--gold);
+  text-wrap: balance;
+}
+.lb-head::after {
+  content: ""; display: block; width: 36px; height: 1px; margin: 10px 0 0;
+  background: color-mix(in srgb, var(--gold) 60%, transparent);
+}
+.lb-dek { margin: 10px 0 0; font: italic 1rem/1.45 var(--font-serif); color: var(--ink-soft); text-wrap: pretty; }
+.lb-dek[hidden] { display: none; }
+.lb-body { margin: 8px 0 0; font: 0.95rem/1.62 var(--font-serif); color: var(--muted); text-wrap: pretty; }
+.press-lightbox.has-text .lb-frame {
+  flex-direction: column; gap: 22px; box-sizing: border-box;
+  padding: 56px clamp(16px, 4vw, 96px) calc(var(--lb-foot-h, 46px) + 34px);
+}
+.press-lightbox.has-text .lb-img { flex: none; max-height: min(60dvh, 100dvh - 360px); }
+.press-lightbox.has-text .lb-caption { display: none; }
+.press-lightbox.is-zoomed .lb-text,
+.press-lightbox.is-closing .lb-text { opacity: 0; pointer-events: none; }
 .lb-img {
   display: block; max-width: min(86vw, 1100px); max-height: 78dvh; width: auto; height: auto;
   object-fit: contain; border-radius: 4px; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
@@ -1096,8 +1129,9 @@ html.press-lightbox-open { overflow: hidden; }
   border-color: var(--gold); color: var(--gold); background: rgba(32, 36, 42, 0.94);
 }
 .lb-foot {
-  position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 3;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px;
+  /* centred by auto margins, not left: 50% + translate, which left it half the screen to wrap in */
+  position: fixed; left: 0; right: 0; width: fit-content; margin: 0 auto; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 3;
+  box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px;
   max-width: calc(100vw - 24px); padding: 7px 14px; border: 1px solid var(--rule); border-radius: 999px;
   background: rgba(19, 22, 26, 0.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
@@ -1200,11 +1234,36 @@ html.press-lightbox-open { overflow: hidden; }
   }
   .lb-zoom-readout:hover { border-color: var(--gold); color: var(--gold); }
 }
+/* A wide desktop sets the words beside the picture, in a column as tall as it may be, clear of the
+   arrows on the left and the zoom rail on the right. */
+@media (hover: hover) and (pointer: fine) and (min-width: 1400px) {
+  .press-lightbox.has-text { --lb-col: clamp(280px, 20vw, 360px); }
+  .press-lightbox.has-text .lb-frame { flex-direction: row; gap: 44px; padding: 48px 184px 80px 96px; }
+  .press-lightbox.has-text .lb-img {
+    max-width: min(1080px, 100vw - 324px - var(--lb-col)); max-height: min(78dvh, 100dvh - 150px);
+  }
+  .press-lightbox.has-text .lb-text { width: var(--lb-col); flex: none; max-height: min(78dvh, 100dvh - 150px); }
+  .lb-head { font-size: 1.2rem; }
+}
 @media (max-width: 600px) {
   .lb-img { max-height: 74dvh; }
+  .press-lightbox.has-text .lb-frame { justify-content: flex-start; gap: 16px; padding: 72px 14px calc(var(--lb-foot-h, 46px) + 26px); }
+  .press-lightbox.has-text .lb-img { max-width: calc(100vw - 28px); max-height: 46dvh; }
+  .lb-text { width: 100%; padding: 0 2px; }
+  .lb-head { font-size: 1.02rem; }
+  .lb-body { font-size: 0.98rem; }
   .lb-nav { display: none; }
-  .lb-foot { border-radius: 18px; padding: 7px 10px; gap: 6px 8px; }
-  .lb-caption { max-width: 100%; white-space: normal; text-align: center; }
+  /* ‹ and › flank the pills, which wrap between them; a cover's or a spread's one-line caption
+     rides above. The count is the pills' own news here: kept for a screen reader, not drawn. */
+  .lb-foot { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+    border-radius: 18px; padding: 7px 10px; gap: 6px 8px; }
+  .lb-caption { grid-row: 1; grid-column: 1 / -1; max-width: 100%; white-space: normal; text-align: center; }
+  .lb-foot-step[data-lb-step="-1"] { grid-row: 2; grid-column: 1; }
+  .lb-pills, .lb-counter { grid-row: 2; grid-column: 2; }
+  .lb-foot-step[data-lb-step="1"] { grid-row: 2; grid-column: 3; }
+  .press-lightbox.has-text .lb-foot > * { grid-row: 1; }
+  .press-lightbox:not(.is-solo) .lb-counter {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .lb-foot-step {
     display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0 0 2px;
     border: 1px solid var(--rule); border-radius: 999px; background: rgba(25, 28, 32, 0.85);

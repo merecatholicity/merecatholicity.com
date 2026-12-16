@@ -43,15 +43,30 @@
       },
       {
         "src": "aplus/newman-oxford-sermons/01-hero.webp",
-        "alt": "Front cover of Fifteen Sermons Preached before the University of Oxford by John Henry Newman"
+        "alt": "Front cover of Fifteen Sermons Preached before the University of Oxford by John Henry Newman",
+        "caption": {
+          "headline": "Fifteen Sermons Preached before the University of Oxford",
+          "headline2": "Faith and reason, conscience, and the development of doctrine",
+          "body": "Between 1826 and 1843 John Henry Newman preached fifteen sermons before the University of Oxford. The first was his first University Sermon, on Act Sunday 1826. The last, on the Purification of 1843, set out the theory of the development of doctrine that grew two years later into his Essay on the Development of Christian Doctrine. Between them stands his most sustained thought as an Anglican on faith and reason."
+        }
       },
       {
         "src": "aplus/newman-oxford-sermons/02-abraham-journey.webp",
-        "alt": "Lastman's painting of Abraham setting out for Canaan, with Newman's line on faith"
+        "alt": "Lastman's painting of Abraham setting out for Canaan, with Newman's line on faith",
+        "caption": {
+          "headline": "The Nature of Faith",
+          "headline2": "Faith and reason, natural and revealed religion",
+          "body": "The sermons take up conscience, natural and revealed religion, the usurpations of reason, the contest between faith and sight, and the place of antecedent probability in belief. In the eleventh, on the nature of faith in relation to reason, Newman holds that faith acts upon presumptions and ventures on the future when it cannot make sure of it. The twelfth names a right state of heart as the safeguard of faith against superstition."
+        }
       },
       {
         "src": "aplus/newman-oxford-sermons/03-oxford-university-park.webp",
-        "alt": "Watercolour of Oxford from University Park, with Newman's line on implicit reason"
+        "alt": "Watercolour of Oxford from University Park, with Newman's line on implicit reason",
+        "caption": {
+          "headline": "Implicit and Explicit Reason",
+          "headline2": "The third edition of 1872, with notes on what Newman takes for granted",
+          "body": "This edition prints the third edition of 1872, in which Newman added the sermon numbered third, dedicated the book to R. W. Church, wrote a Preface, and set his later judgments in bracketed notes at the foot of the page. It marks the page numbers of the Longmans uniform edition. It adds an introduction, more than 900 notes on the people, events and writings Newman takes for granted, set apart from his own, a glossary of some 300 names and terms, translations of the Latin and Greek, and an index of the Scripture cited."
+        }
       }
     ]
   },
@@ -99,15 +114,30 @@
       },
       {
         "src": "aplus/newman-miracles/01-hero.webp",
-        "alt": "Front cover of Two Essays on Biblical and on Ecclesiastical Miracles by John Henry Newman"
+        "alt": "Front cover of Two Essays on Biblical and on Ecclesiastical Miracles by John Henry Newman",
+        "caption": {
+          "headline": "Two Essays on Biblical and on Ecclesiastical Miracles",
+          "headline2": "The miracles of Scripture and the miracles of the early Church",
+          "body": "In 1826 John Henry Newman, a young Fellow of Oriel College, Oxford, set the miracles of Scripture apart from every other wonder reported in history. In 1842, at Littlemore, he wrote again, on the miracles told by the historians of the early Church, and held that no age of miracles ever came to an end. In 1870, a Roman Catholic for a quarter of a century, he set the two essays side by side."
+        }
       },
       {
         "src": "aplus/newman-miracles/02-miraculous-draught.webp",
-        "alt": "Raphael's Miraculous Draught of Fishes, with Newman's line on the Gospel witnesses"
+        "alt": "Raphael's Miraculous Draught of Fishes, with Newman's line on the Gospel witnesses",
+        "caption": {
+          "headline": "The Miracles of Scripture",
+          "headline2": "The essay of 1826 for the Encyclopaedia Metropolitana",
+          "body": "The first essay, written in 1826 for the Encyclopaedia Metropolitana, asks what a miracle is, how far it is credible as a divine interposition, by what criterion it is known, and on what direct evidence the Christian miracles rest. Newman sets them against the wonders reported of pagans, Jansenists and others, and weighs the witnesses who saw them, among them the fishermen of the lake of Galilee."
+        }
       },
       {
         "src": "aplus/newman-miracles/03-true-cross.webp",
-        "alt": "Piero della Francesca's fresco of the finding of the True Cross, with Newman's line on evidence"
+        "alt": "Piero della Francesca's fresco of the finding of the True Cross, with Newman's line on evidence",
+        "caption": {
+          "headline": "The Miracles of the Early Church",
+          "headline2": "Nine reported wonders weighed on their own evidence",
+          "body": "The second essay, written in 1842 as the preface to an Oxford translation of Fleury, tests nine reported miracles, among them the Thundering Legion, the Cross in the sky seen by Constantine, the finding of the Holy Cross and the African confessors. This edition prints the text of 1870 with Newman's Advertisement, bracketed remarks, Memorandum and Index, and adds an introduction, more than 1,100 notes, a glossary of some 500 names and terms, and translations of the Latin, Greek and French."
+        }
       }
     ]
   },
@@ -155,15 +185,30 @@
       },
       {
         "src": "aplus/newman-arians/01-hero.webp",
-        "alt": "Front cover of The Arians of the Fourth Century by John Henry Newman, Annotated Edition"
+        "alt": "Front cover of The Arians of the Fourth Century by John Henry Newman, Annotated Edition",
+        "caption": {
+          "headline": "The Arians of the Fourth Century",
+          "headline2": "From the schools of Antioch and Alexandria to the Council of Constantinople",
+          "body": "Asked to write a history of the councils of the Church, John Henry Newman, a young Fellow of Oriel College, Oxford, was carried back to the sources of the Arian heresy. His first book, written in 1832 and published in 1833, traces it from the schools of Antioch and Alexandria through the Council of Nicaea in 325 and the exiles of Athanasius to the Council of Constantinople in 381. He wrote it on the eve of the Oxford Movement."
+        }
       },
       {
         "src": "aplus/newman-arians/02-council-of-nicaea.webp",
-        "alt": "Fresco of the Council of Nicaea, with a line on the laity keeping the Nicene faith"
+        "alt": "Fresco of the Council of Nicaea, with a line on the laity keeping the Nicene faith",
+        "caption": {
+          "headline": "The Nicene Faith",
+          "headline2": "How the faithful held to the Creed of Nicaea",
+          "body": "Newman tells the history of the Council of Nicaea in 325 and of the long struggle that followed it under Constantius. In 1871, a Roman Catholic for a quarter of a century, he revised the book for its third edition. This edition prints that text with his footnotes and the remarks in brackets he added to them, his Chronological Table and his Appendix of seven Notes, among them his account of how the faithful held to the Nicene faith while many of their bishops gave way."
+        }
       },
       {
         "src": "aplus/newman-arians/03-council-of-constantinople.webp",
-        "alt": "Ninth-century miniature of the Council of Constantinople, with a line on the end of heresy"
+        "alt": "Ninth-century miniature of the Council of Constantinople, with a line on the end of heresy",
+        "caption": {
+          "headline": "Constantinople, 381",
+          "headline2": "The close of the history, with notes on the people, councils and creeds",
+          "body": "The history ends with the Council of Constantinople in 381, after which Arianism stood as a sect outside the Catholic Church. This edition marks the page numbers of the Longmans uniform edition, which Newman's own references cite, and sets his tables of the councils as tables. It adds an introduction, more than 1,900 notes on the people, councils, creeds and dates Newman takes for granted, set apart from his own, a glossary of some 600 names and terms, translations of the Latin, Greek and French, and an index of the Scripture cited."
+        }
       }
     ]
   },
@@ -829,15 +874,30 @@
       },
       {
         "src": "aplus/newman-development/01-hero.webp",
-        "alt": "Front cover of An Essay on the Development of Christian Doctrine, Cole's painting The Oxbow"
+        "alt": "Front cover of An Essay on the Development of Christian Doctrine, Cole's painting The Oxbow",
+        "caption": {
+          "headline": "An Essay on the Development of Christian Doctrine",
+          "headline2": "Seven notes of a true development",
+          "body": "In 1845, at Littlemore near Oxford, John Henry Newman took up a charge long made against Rome, that the teaching and worship of the Catholic Church of his day were not those of the first centuries. His Essay argues that a living idea grows and unfolds in the minds that hold it, and asks how a true development may be told from a corruption. He was received into the Catholic Church in October 1845, while the book was in the press. This edition prints the revised text of 1878."
+        }
       },
       {
         "src": "aplus/newman-development/02-jerome-study.webp",
-        "alt": "Antonello da Messina's painting of Saint Jerome reading in his study, a Father of the Church"
+        "alt": "Antonello da Messina's painting of Saint Jerome reading in his study, a Father of the Church",
+        "caption": {
+          "headline": "Deep in History",
+          "headline2": "The Church of the first six centuries",
+          "body": "Newman answers the charge from the history itself. He tests the Church of the first centuries, of the fourth century, and of the fifth and sixth against the Catholic Church of his own day, in its doctrine, its devotions and its government, drawing on the Fathers, the councils and the records of the heresies. The editors' notes explain the people, councils, heresies, writings and dates Newman takes for granted, and they are set apart from his own footnotes."
+        }
       },
       {
         "src": "aplus/newman-development/03-dance-music-of-time.webp",
-        "alt": "Poussin's allegory A Dance to the Music of Time, figures dancing in a ring to Time's lyre"
+        "alt": "Poussin's allegory A Dance to the Music of Time, figures dancing in a ring to Time's lyre",
+        "caption": {
+          "headline": "To Live Is to Change",
+          "headline2": "The development of ideas",
+          "body": "In his first chapter Newman describes how a living idea enters the mind, is tested by trial and by other opinions, and unfolds its aspects in the course of time. He then proposes seven notes of a genuine development: preservation of type, continuity of principles, power of assimilation, logical sequence, anticipation of its future, conservative action upon its past, and chronic vigour. The rest of the Essay applies them to history."
+        }
       }
     ]
   },
@@ -1086,15 +1146,30 @@
       },
       {
         "src": "aplus/newman-idea/01-hero.webp",
-        "alt": "The front cover of The Idea of a University by John Henry Newman, Annotated Edition"
+        "alt": "The front cover of The Idea of a University by John Henry Newman, Annotated Edition",
+        "caption": {
+          "headline": "The Idea of a University",
+          "headline2": "Newman's Discourses and Lectures, as he joined them in 1873",
+          "body": "In 1851 the Irish bishops asked John Henry Newman to found a Catholic university in Dublin and to be its rector. In May 1852, before the University had a house, a professor or a student, he read the first of his Discourses on university education to an audience in Dublin. In 1873 he joined the Discourses with the lectures and essays of his years in office as The Idea of a University. This edition prints the book in the text of the Longmans uniform edition of his works."
+        }
       },
       {
         "src": "aplus/newman-idea/02-school-of-athens.webp",
-        "alt": "Raphael's fresco The School of Athens, Plato and Aristotle among the philosophers of Greece"
+        "alt": "Raphael's fresco The School of Athens, Plato and Aristotle among the philosophers of Greece",
+        "caption": {
+          "headline": "Knowledge Its Own End",
+          "headline2": "The nine Discourses of University Teaching",
+          "body": "The nine Discourses of the first part, University Teaching, treat theology as a branch of knowledge, the bearing of the sciences on one another, knowledge as its own end, liberal education and the enlargement of mind, and the duties of the Church towards knowledge. Newman read the first of them in Dublin in May 1852. The ten Lectures and Essays of the second part, University Subjects, carry the same questions into letters and literature, elementary studies, preaching, and physical and medical science."
+        }
       },
       {
         "src": "aplus/newman-idea/03-oriel-college.webp",
-        "alt": "Engraving of the chapel and hall of Oriel College, Oxford, gowned men in the quadrangle"
+        "alt": "Engraving of the chapel and hall of Oriel College, Oxford, gowned men in the quadrangle",
+        "caption": {
+          "headline": "An Alma Mater",
+          "headline2": "Newman's text, with an introduction and notes",
+          "body": "This edition prints the book as Newman joined it in 1873, with both of his dedications, the Advertisement of 1858, his own footnotes and the edition's Index, and it marks the Longmans page numbers, which the Index cites. The introduction gives an account of Newman's life and the founding of the University. More than 1,400 notes explain the people, books, events and terms Newman takes for granted, set apart from his own, with a glossary and an index of the Scripture cited."
+        }
       }
     ]
   },
@@ -1254,15 +1329,30 @@
       },
       {
         "src": "aplus/newman-apologia/01-hero.webp",
-        "alt": "Front cover of Apologia Pro Vita Sua, a photograph of Newman standing in an old doorway"
+        "alt": "Front cover of Apologia Pro Vita Sua, a photograph of Newman standing in an old doorway",
+        "caption": {
+          "headline": "Apologia Pro Vita Sua",
+          "headline2": "Newman's answer to Charles Kingsley",
+          "body": "In January 1864 Charles Kingsley wrote in Macmillan's Magazine that truth for its own sake had never been a virtue with the Roman clergy, and he cited John Henry Newman in support. Newman answered with the history of his own religious opinions, from his evangelical boyhood through the Oxford Movement to his reception into the Catholic Church in 1845. This edition prints his revised text of 1865 with his own notes, the supplemental matter and Hilaire Belloc's foreword of 1928."
+        }
       },
       {
         "src": "aplus/newman-apologia/02-oxford-spires.webp",
-        "alt": "Painting of the spires and towers of Oxford across a meadow, the city Newman left in 1846"
+        "alt": "Painting of the spires and towers of Oxford across a meadow, the city Newman left in 1846",
+        "caption": {
+          "headline": "Leaving Oxford",
+          "headline2": "The Oxford Movement, 1833 to 1845",
+          "body": "Newman spent nearly thirty years at Oxford, as an undergraduate of Trinity, a Fellow of Oriel and the vicar of St Mary's, the University Church. The Apologia follows the Oxford Movement from Keble's Assize Sermon of 1833 through the Tracts for the Times and Tract 90 to his retirement at Littlemore, and it closes that history with his leaving Oxford in February 1846. The editors' notes explain the people, controversies, books and dates Newman takes for granted."
+        }
       },
       {
         "src": "aplus/newman-apologia/03-palermo.webp",
-        "alt": "Thomas Fearnley's 1833 view of Palermo and its mountains, where Newman waited to sail home"
+        "alt": "Thomas Fearnley's 1833 view of Palermo and its mountains, where Newman waited to sail home",
+        "caption": {
+          "headline": "Sicily, 1833",
+          "headline2": "The voyage before the Oxford Movement",
+          "body": "In December 1832 Newman sailed for the Mediterranean with Hurrell Froude and his father. Alone in Sicily the next spring, he fell ill of a fever at Leonforte and was laid up for nearly three weeks at Castro-Giovanni. Kept at Palermo for want of a vessel, he left at last in an orange boat bound for Marseilles, and on that voyage he wrote the lines “Lead, kindly light.” He was home in July 1833, days before Keble's Assize Sermon."
+        }
       }
     ]
   },
@@ -1335,15 +1425,30 @@
       },
       {
         "src": "aplus/newman-grammar/01-hero.webp",
-        "alt": "Front cover of An Essay in Aid of a Grammar of Assent, Courbet's Chateau de Chillon"
+        "alt": "Front cover of An Essay in Aid of a Grammar of Assent, Courbet's Chateau de Chillon",
+        "caption": {
+          "headline": "An Essay in Aid of a Grammar of Assent",
+          "headline2": "How the mind comes to believe",
+          "body": "In August 1866, on holiday at Glion above Lake Geneva, John Henry Newman found the key to a book he had tried for years to write. It appeared in March 1870 as An Essay in Aid of a Grammar of Assent, his study of how the mind comes to believe. This edition prints the Essay as Newman left it, in the text of the Longmans uniform edition, with his dedication, his own footnotes and the three Notes he added in later editions."
+        }
       },
       {
         "src": "aplus/newman-grammar/02-thomas-more.webp",
-        "alt": "Holbein's 1527 portrait of Sir Thomas More, who died for his faith in 1535"
+        "alt": "Holbein's 1527 portrait of Sir Thomas More, who died for his faith in 1535",
+        "caption": {
+          "headline": "Notional and Real Assent",
+          "headline2": "Assent and apprehension",
+          "body": "In the first part of the Essay, Assent and Apprehension, Newman distinguishes the apprehension of a proposition from assent to it, and notional assent, given to ideas and conclusions, from real assent, given to things brought home to the imagination. He applies the distinction to belief in one God, in the Holy Trinity and in dogmatic theology. The editors' notes explain the people, books, terms and dates Newman takes for granted."
+        }
       },
       {
         "src": "aplus/newman-grammar/03-philosopher-meditation.webp",
-        "alt": "Rembrandt's Philosopher in Meditation, an old man in thought by a window beside a winding stair"
+        "alt": "Rembrandt's Philosopher in Meditation, an old man in thought by a window beside a winding stair",
+        "caption": {
+          "headline": "The Illative Sense",
+          "headline2": "Assent and inference",
+          "body": "In the second part, Assent and Inference, Newman treats simple and complex assent, certitude, and formal, informal and natural inference. He gives the name Illative Sense to the mind's power of judging and concluding in concrete matters, and compares it with phronesis, the practical judgment that guides conduct. The Essay closes with a chapter on inference and assent in the matter of religion, natural and revealed."
+        }
       }
     ]
   },
@@ -1872,15 +1977,30 @@
       },
       {
         "src": "aplus/heretics-and-orthodoxy/01-hero.webp",
-        "alt": "Front cover of Heretics and Orthodoxy by G. K. Chesterton, Lérins Chesterton No. 1"
+        "alt": "Front cover of Heretics and Orthodoxy by G. K. Chesterton, Lérins Chesterton No. 1",
+        "caption": {
+          "headline": "Heretics · Orthodoxy",
+          "headline2": "G. K. Chesterton's two books of argument, whole in one volume",
+          "body": "In Heretics, published in 1905, G. K. Chesterton took the leading writers of his day one by one and asked what each of them believed. His critics answered that he had given no view of his own. Orthodoxy, published in 1908, was his reply, an account of how he had come to believe the Apostles' Creed. This volume prints both books whole, with an introduction on Chesterton, the two books and their texts, and more than 1,100 explanatory notes."
+        }
       },
       {
         "src": "aplus/heretics-and-orthodoxy/02-knight-death-devil.webp",
-        "alt": "Dürer's engraving of an armed knight riding on past Death and the Devil, for Heretics"
+        "alt": "Dürer's engraving of an armed knight riding on past Death and the Devil, for Heretics",
+        "caption": {
+          "headline": "Heretics, 1905",
+          "headline2": "What does a man believe about the universe?",
+          "body": "Chesterton's ground in Heretics was that a man's view of the universe is the most practical thing about him. He took the leading writers of his day one by one, among them Rudyard Kipling, Bernard Shaw, H. G. Wells and George Moore, and asked what each of them believed. The book is printed in the John Lane Company's twelfth edition of 1919, a reprint of the first. The notes explain the people, controversies, books and dates Chesterton takes for granted."
+        }
       },
       {
         "src": "aplus/heretics-and-orthodoxy/03-melencolia.webp",
-        "alt": "Dürer's engraving Melencolia I, a winged figure brooding among tools of measure and reason"
+        "alt": "Dürer's engraving Melencolia I, a winged figure brooding among tools of measure and reason",
+        "caption": {
+          "headline": "Orthodoxy, 1908",
+          "headline2": "How Chesterton came to believe the Apostles' Creed",
+          "body": "Orthodoxy was Chesterton's answer to the critics of Heretics. He tells how he came to the Christian creed through the madman who has lost everything except his reason, the ethics of fairyland and the paradoxes of Christianity. It is printed in an American printing dated 1908. The volume adds a glossary of some 600 names and terms, English translations of the Latin, French, Greek and other phrases, and an index of the Scripture cited."
+        }
       }
     ]
   },
@@ -2050,15 +2170,30 @@
       },
       {
         "src": "aplus/phantastes-and-lilith/01-hero.webp",
-        "alt": "Front cover of Phantastes and Lilith by George MacDonald, Lérins MacDonald No. 1"
+        "alt": "Front cover of Phantastes and Lilith by George MacDonald, Lérins MacDonald No. 1",
+        "caption": {
+          "headline": "Phantastes · Lilith",
+          "headline2": "George MacDonald's two romances of 1858 and 1895 in one volume",
+          "body": "George MacDonald wrote two romances for grown readers, one at each end of his working life. Phantastes, published in 1858, was his first book of prose. Lilith, published in 1895, was his last romance. This volume prints both whole, with an introduction on MacDonald, the reading behind the two books and the history of their text, and more than 600 explanatory notes set apart from MacDonald's own."
+        }
       },
       {
         "src": "aplus/phantastes-and-lilith/02-dark-thoughts.webp",
-        "alt": "Arthur Hughes's pastel of a man in a tower haunted by dark shapes, for Anodos and his Shadow"
+        "alt": "Arthur Hughes's pastel of a man in a tower haunted by dark shapes, for Anodos and his Shadow",
+        "caption": {
+          "headline": "Phantastes, 1858",
+          "headline2": "A Faerie Romance for Men and Women",
+          "body": "A young man called Anodos wakes to find his bedroom turning into a forest and walks into Fairy Land, where a shadow he lets loose follows him and withers what it falls on. This edition prints Phantastes in the text of 1905 edited by the author's son Greville MacDonald, with his preface. The notes explain the people, places, writings and allusions MacDonald takes for granted, and translate the words and phrases in other languages."
+        }
       },
       {
         "src": "aplus/phantastes-and-lilith/03-the-bookworm.webp",
-        "alt": "Spitzweg's painting of an old scholar on a ladder in a library, for Lilith's library"
+        "alt": "Spitzweg's painting of an old scholar on a ladder in a library, for Lilith's library",
+        "caption": {
+          "headline": "Lilith, 1895",
+          "headline2": "A Romance",
+          "body": "Mr. Vane follows the ghost of an old librarian through a mirror into a world that fills the same space as his own, where he meets Adam and Eve, the children called the Little Ones, and Lilith, Adam's first wife. This edition prints Lilith in the Chatto and Windus text, with its title-page motto and MacDonald's three footnotes. A glossary of some 500 names and terms and an index of the Scripture cited complete the volume."
+        }
       }
     ]
   },
@@ -2239,15 +2374,30 @@
       },
       {
         "src": "aplus/the-commonitory/01-hero.webp",
-        "alt": "The front cover of The Commonitory by St. Vincent of Lérins, Annotated Edition"
+        "alt": "The front cover of The Commonitory by St. Vincent of Lérins, Annotated Edition",
+        "caption": {
+          "headline": "The Commonitory",
+          "headline2": "Vincent of Lérins on Scripture, tradition and the Catholic faith",
+          "body": "In 434, about three years after the Council of Ephesus, Vincent, a monk of the island monastery of Lérins, wrote the Commonitory under the name Peregrinus. He asks how a Christian may tell the Catholic faith from heresy when every party appeals to Scripture, and he answers with the authority of Scripture and the tradition of the Catholic Church. He tests a doctrine by universality, antiquity and consent."
+        }
       },
       {
         "src": "aplus/the-commonitory/02-augustine-disputation.webp",
-        "alt": "Michael Pacher's painting of Saint Augustine, a bishop in red, disputing with the heretics"
+        "alt": "Michael Pacher's painting of Saint Augustine, a bishop in red, disputing with the heretics",
+        "caption": {
+          "headline": "Everywhere, Always, by All",
+          "headline2": "Universality, antiquity and consent",
+          "body": "Vincent tests a doctrine by universality, antiquity and consent, and draws his instances from the Donatist schism, the Arian crisis, the dispute over rebaptism, the trials of Origen and Tertullian, and the case of Nestorius. The greater part of his second book was lost, and the work closes with his recapitulation of both books, which tells of the Council of Ephesus and of Sixtus and Celestine, bishops of Rome."
+        }
       },
       {
         "src": "aplus/the-commonitory/03-isles-of-lerins.webp",
-        "alt": "Photochrom of the bay of Cannes, the islands of Lérins low on the horizon, where Vincent was a monk"
+        "alt": "Photochrom of the bay of Cannes, the islands of Lérins low on the horizon, where Vincent was a monk",
+        "caption": {
+          "headline": "Progress, Not Alteration",
+          "headline2": "Heurtley's translation, with an introduction and notes",
+          "body": "Vincent asks whether there shall be progress in the Church, and answers that there shall be, so long as it is growth in the same doctrine and not alteration. This edition prints the English translation of C. A. Heurtley in the Nicene and Post-Nicene Fathers (1894), with his introduction, notes and three appendices. More than 200 editors' notes, set apart from Heurtley's, explain people, councils, heresies and writings, with a glossary and an index."
+        }
       }
     ]
   },
@@ -3035,15 +3185,30 @@
       },
       {
         "src": "aplus/the-confessions-of-st-augustine/01-hero.webp",
-        "alt": "The front cover of The Confessions of St. Augustine, Annotated Edition"
+        "alt": "The front cover of The Confessions of St. Augustine, Annotated Edition",
+        "caption": {
+          "headline": "The Confessions of St. Augustine",
+          "headline2": "The whole work is spoken to God",
+          "body": "Augustine wrote the Confessions in thirteen books about 397 to 400, early in his time as bishop of Hippo in North Africa. The first nine books tell of his life from his infancy at Thagaste to his baptism by Ambrose at Easter 387 and the death of his mother, Monica, at Ostia. The tenth examines what he was as he wrote, and the last three expound the opening of Genesis, on time, on creation and on the making of the Church."
+        }
       },
       {
         "src": "aplus/the-confessions-of-st-augustine/02-garden-at-milan.webp",
-        "alt": "Fra Angelico's Conversion of Saint Augustine, weeping under a tree in the garden at Milan"
+        "alt": "Fra Angelico's Conversion of Saint Augustine, weeping under a tree in the garden at Milan",
+        "caption": {
+          "headline": "The Garden at Milan",
+          "headline2": "From Thagaste to Carthage, Rome and Milan",
+          "body": "The first nine books follow Augustine from his infancy at Thagaste, through his schooling and his years among the Manichees, his teaching of rhetoric at Carthage, Rome and Milan, to the garden of his lodging at Milan, where he heard a child's voice chanting \"Take up and read\" and opened the apostle. He was baptized by Ambrose at Easter 387. The eighth book tells of that garden, with his friend Alypius at his side."
+        }
       },
       {
         "src": "aplus/the-confessions-of-st-augustine/03-death-of-monica.webp",
-        "alt": "Benozzo Gozzoli's fresco of Monica dying at Ostia, Augustine and the brethren about her bed"
+        "alt": "Benozzo Gozzoli's fresco of Monica dying at Ostia, Augustine and the brethren about her bed",
+        "caption": {
+          "headline": "The Window at Ostia",
+          "headline2": "Pilkington's translation, with an introduction and notes",
+          "body": "This edition prints the English translation of J. G. Pilkington, first published at Edinburgh in 1876, in the text of the Nicene and Post-Nicene Fathers edited by Philip Schaff (1886), with Pilkington's preface, summaries, chapter headings and notes, and Augustine's later word on the book from his Retractations. More than 900 editors' notes explain people, places, books and words and give the places of Scripture, with a glossary and an index."
+        }
       }
     ]
   },
@@ -3143,15 +3308,30 @@
       },
       {
         "src": "aplus/the-imitation-of-christ/01-hero.webp",
-        "alt": "Front cover of The Imitation of Christ by Thomas à Kempis, Lérins Devotions No. 4"
+        "alt": "Front cover of The Imitation of Christ by Thomas à Kempis, Lérins Devotions No. 4",
+        "caption": {
+          "headline": "The Imitation of Christ",
+          "headline2": "Thomas à Kempis, in William Benham's translation of 1874",
+          "body": "The Imitation of Christ was written in Latin in the Low Countries early in the fifteenth century, among the Brothers of the Common Life and the canons regular of Windesheim, and it is ascribed to Thomas à Kempis, a canon of Mount St. Agnes near Zwolle. In four short books it counsels the reader on the spiritual life, the inner life and the consolation of the soul, and it ends with a book on the Sacrament of the Altar."
+        }
       },
       {
         "src": "aplus/the-imitation-of-christ/02-christ-carrying-the-cross.webp",
-        "alt": "Bosch's painting of Christ carrying the Cross through a crowd, for the chapter on the Cross"
+        "alt": "Bosch's painting of Christ carrying the Cross through a crowd, for the chapter on the Cross",
+        "caption": {
+          "headline": "The Royal Way of the Holy Cross",
+          "headline2": "Book II, Admonitions Concerning the Inner Life",
+          "body": "The second book turns from the outward life to the inner. Its last two chapters, on the fewness of those who love the Cross of Jesus and on the royal way of the Holy Cross, ask the disciple to follow Christ in suffering as well as in comfort. Much of the third book that follows is a dialogue between Christ and the disciple. This edition prints Benham's readings from the book for the Sundays and holy days of the Christian year."
+        }
       },
       {
         "src": "aplus/the-imitation-of-christ/03-kempis-title-page.webp",
-        "alt": "Engraved title page of 1647: Thomas à Kempis kneels, his heart pierced by a ray from Christ"
+        "alt": "Engraved title page of 1647: Thomas à Kempis kneels, his heart pierced by a ray from Christ",
+        "caption": {
+          "headline": "The Highest Wisdom",
+          "headline2": "Book I, Admonitions Profitable for the Spiritual Life",
+          "body": "The book opens with the imitation of Christ and the contempt of the world and all its vanities, and it sets a good life above deep words. This edition prints Benham's translation in the words of its first edition, with the page numbers of 1874 in the margin. More than 900 notes explain the people, places, words and allusions the text takes for granted. A glossary of some 300 names and terms, English translations of the Latin phrases and an index of the Scripture cited complete it."
+        }
       }
     ]
   },
@@ -12298,15 +12478,30 @@
       },
       {
         "src": "aplus/deuterocanonical-books/01-hero.webp",
-        "alt": "Front cover of The King James Apocrypha A KJV Study Edition with Rembrandt artwork"
+        "alt": "Front cover of The King James Apocrypha A KJV Study Edition with Rembrandt artwork",
+        "caption": {
+          "headline": "The King James Apocrypha",
+          "headline2": "The fourteen books between the Testaments in the 1611 King James Bible",
+          "body": "The King James Bible of 1611 placed fourteen books between the Testaments that most modern King James printings omit. This study edition prints the 1769 Oxford text in the 1611 order. Beside the text are the 1611 chapter summaries, more than 850 of the translators' marginal notes, running notes from the Church Fathers, a Patristic Appendix, and modern textual and historical scholarship."
+        }
       },
       {
         "src": "aplus/deuterocanonical-books/02-on-the-page.webp",
-        "alt": "Page 209, Wisdom 3:1, labeled: the King James text, a Church Fathers note, a modern scholars note"
+        "alt": "Page 209, Wisdom 3:1, labeled: the King James text, a Church Fathers note, a modern scholars note",
+        "caption": {
+          "headline": "The King James Text, the Church Fathers and Modern Scholarship",
+          "headline2": "1611 notes, the Church Fathers, and modern historical critical scholarship",
+          "body": "The page shown is Wisdom of Solomon 3, page 209. At the top is the King James text under its 1611 chapter summary. Below it, a note gives what St. Cyprian and St. John Chrysostom made of the passage, and the same note sets Metzger and Collins against N. T. Wright on whether the chapter looks to a resurrection. Across the book, 1,574 numbered notes give the Greek Septuagint, the Dead Sea Scrolls, and the Hebrew, Aramaic and Latin Vulgate readings, and mark where Catholic, Orthodox, Anglican, Lutheran and Reformed readings differ."
+        }
       },
       {
         "src": "aplus/deuterocanonical-books/03-esdras-map-spread.webp",
-        "alt": "Open pages 43 to 44 showing 1 Esdras with 1611 woodcut ornament beside Map I of the Near East"
+        "alt": "Open pages 43 to 44 showing 1 Esdras with 1611 woodcut ornament beside Map I of the Near East",
+        "caption": {
+          "headline": "Restored 1611 Preliminaries, Maps and Reference Tables",
+          "headline2": "The 1611 preliminaries, woodcut ornaments and two maps",
+          "body": "The volume restores the 1611 Epistle Dedicatory, The Translators to the Reader in full, the fifteen rules of translation, period woodcut ornaments, and an account of Samuel Ward's manuscript draft. A textual supplement adds the recovered seventy verses of 2 Esdras (7:36 to 105) in the 1895 Revised Version. Two historical maps, a comparative canonical table across six Christian traditions, chronology, Hasmonean genealogy, a glossary of 589 terms, and indices close the book."
+        }
       }
     ],
     "released": "2026-12-15",

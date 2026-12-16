@@ -134,8 +134,10 @@ export interface Title {
   /** Who the front's picture is after, when its licence asks for credit (CC BY): shown under the
    *  cover on the title's own page. `source` is the picture's page, `licenceUrl` its licence. */
   coverCredit?: { by: string; source: string; licence: string; licenceUrl: string };
-  /** A+ / interior showcase plates under content/aplus/<slug>/, shown below the description. */
-  gallery?: { src: string; alt: string; width?: number; height?: number; hd?: string }[];
+  /** A+ / interior showcase plates under content/aplus/<slug>/, shown below the description. An
+   *  A+ plate carries its module's words as `caption` (owner, 2026-12-16; written by library-private's
+   *  press_site.py --captions from the book's aplus.json): the image viewer shows them with it. */
+  gallery?: { src: string; alt: string; caption?: PlateCaption; width?: number; height?: number; hd?: string }[];
   /** The short blurb: the card and the head of the title's page. Empty until it is written: the
    *  page then shows the collection's own words. */
   lead: string[];
@@ -224,3 +226,11 @@ export type Route =
  *  the carousel's "Now available" and a shelf card's pill. */
 export const saleLink = (t: Pick<Title, "amazon" | "hardcover" | "kindle">): string | undefined =>
   t.amazon || t.hardcover || t.kindle || undefined;
+
+/** The words of an A+ plate: the module's headline (set in the wordmark's Cinzel, so the build holds
+ *  it to content/fonts/cinzel-chars.txt), its second headline, and its body. */
+export interface PlateCaption {
+  headline: string;
+  headline2?: string;
+  body: string;
+}

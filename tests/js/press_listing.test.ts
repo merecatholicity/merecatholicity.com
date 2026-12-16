@@ -562,7 +562,7 @@ test('backCover switcher, cover zoom button, and publisher gallery validate and 
   const authIdx = richHtml.indexOf('<details class="book-authorities">');
   assert.ok(descIdx > -1 && galIdx > descIdx && authIdx > galIdx, 'book-gallery must sit below book-desc and above book-authorities');
   assert.ok(richHtml.includes('<h2 id="gallery-head">From the publisher</h2>'));
-  assert.match(richHtml, /<button type="button" class="gallery-item" data-zoom-src="\/aplus\/v1\/01-hero\.webp" (?:data-zoom-hd=\S* )?data-zoom-alt="?Hero edition showcase"? data-zoom-caption="?Hero edition showcase"?><img src="\/aplus\/v1\/01-hero\.webp" alt="?Hero edition showcase"? width="?1464"? height="?600"? loading="lazy" decoding="async"><\/button>/);
+  assert.match(richHtml, /<button type="button" class="gallery-item" data-zoom-src="\/aplus\/v1\/01-hero\.webp" (?:data-zoom-hd=\S* )?data-zoom-alt="?Hero edition showcase"? data-zoom-caption="?Hero edition showcase"?(?: data-zoom-head=\S*)?(?: data-zoom-dek=\S*)?(?: data-zoom-body=\S*)?><img src="\/aplus\/v1\/01-hero\.webp" alt="?Hero edition showcase"? width="?1464"? height="?600"? loading="lazy" decoding="async"><\/button>/);
 
   // Validation rejections
   const badBack = makeValidCatalogue();
