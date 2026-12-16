@@ -124,18 +124,22 @@
    "week": "2026-12-21",
    "hardcover": [
     {
-     "slug": "newman-parochial1"
+     "slug": "newman-parochial1",
+     "prepared": true
     },
     {
-     "slug": "newman-parochial2"
+     "slug": "newman-parochial2",
+     "prepared": true
     }
    ],
    "paper": [
     {
-     "slug": "the-pilgrims-progress"
+     "slug": "the-pilgrims-progress",
+     "prepared": true
     },
     {
-     "slug": "meditations"
+     "slug": "meditations",
+     "prepared": true
     }
    ]
   },
@@ -143,18 +147,22 @@
    "week": "2026-12-28",
    "hardcover": [
     {
-     "slug": "newman-parochial3"
+     "slug": "newman-parochial3",
+     "prepared": true
     },
     {
-     "slug": "newman-parochial4"
+     "slug": "newman-parochial4",
+     "prepared": true
     }
    ],
    "paper": [
     {
-     "slug": "morning-and-evening"
+     "slug": "morning-and-evening",
+     "prepared": true
     },
     {
-     "slug": "the-apostolic-fathers"
+     "slug": "the-apostolic-fathers",
+     "prepared": true
     }
    ]
   },
@@ -162,15 +170,18 @@
    "week": "2027-01-04",
    "hardcover": [
     {
-     "slug": "newman-parochial5"
+     "slug": "newman-parochial5",
+     "prepared": true
     },
     {
-     "slug": "newman-parochial6"
+     "slug": "newman-parochial6",
+     "prepared": true
     }
    ],
    "paper": [
     {
-     "slug": "book-of-jubilees"
+     "slug": "book-of-jubilees",
+     "prepared": true
     },
     {
      "slug": "testaments-of-the-twelve-patriarchs"
@@ -181,10 +192,12 @@
    "week": "2027-01-11",
    "hardcover": [
     {
-     "slug": "newman-parochial7"
+     "slug": "newman-parochial7",
+     "prepared": true
     },
     {
-     "slug": "newman-parochial8"
+     "slug": "newman-parochial8",
+     "prepared": true
     }
    ],
    "paper": [
@@ -192,7 +205,8 @@
      "slug": "sibylline-oracles"
     },
     {
-     "slug": "the-practice-of-the-presence-of-god"
+     "slug": "the-practice-of-the-presence-of-god",
+     "prepared": true
     }
    ]
   },
@@ -203,15 +217,18 @@
      "slug": "newman-british-critic"
     },
     {
-     "slug": "newman-viamedia1"
+     "slug": "newman-viamedia1",
+     "prepared": true
     }
    ],
    "paper": [
     {
-     "slug": "on-the-incarnation-of-the-word"
+     "slug": "on-the-incarnation-of-the-word",
+     "prepared": true
     },
     {
-     "slug": "the-pursuit-of-god"
+     "slug": "the-pursuit-of-god",
+     "prepared": true
     }
    ]
   },
@@ -219,10 +236,12 @@
    "week": "2027-01-25",
    "hardcover": [
     {
-     "slug": "newman-justification"
+     "slug": "newman-justification",
+     "prepared": true
     },
     {
-     "slug": "newman-subjects"
+     "slug": "newman-subjects",
+     "prepared": true
     }
    ],
    "paper": [
@@ -238,10 +257,12 @@
    "week": "2027-02-01",
    "hardcover": [
     {
-     "slug": "newman-viamedia2"
+     "slug": "newman-viamedia2",
+     "prepared": true
     },
     {
-     "slug": "newman-loss-and-gain"
+     "slug": "newman-loss-and-gain",
+     "prepared": true
     }
    ],
    "paper": [
@@ -265,7 +286,8 @@
    ],
    "paper": [
     {
-     "slug": "introduction-to-the-devout-life"
+     "slug": "introduction-to-the-devout-life",
+     "prepared": true
     },
     {
      "slug": "the-great-gatsby"
@@ -559,7 +581,8 @@
    ],
    "paper": [
     {
-     "slug": "newman-apologia"
+     "slug": "newman-apologia",
+     "prepared": true
     },
     {
      "slug": "the-autobiography-of-benjamin-franklin"
@@ -665,10 +688,12 @@
    "week": "2027-07-05",
    "hardcover": [
     {
-     "slug": "books-of-enoch"
+     "slug": "books-of-enoch",
+     "prepared": true
     },
     {
-     "slug": "book-of-jubilees"
+     "slug": "book-of-jubilees",
+     "prepared": true
     }
    ],
    "paper": [
@@ -703,10 +728,12 @@
    "week": "2027-07-19",
    "hardcover": [
     {
-     "slug": "the-pilgrims-progress"
+     "slug": "the-pilgrims-progress",
+     "prepared": true
     },
     {
-     "slug": "the-practice-of-the-presence-of-god"
+     "slug": "the-practice-of-the-presence-of-god",
+     "prepared": true
     }
    ],
    "paper": [
@@ -722,10 +749,12 @@
    "week": "2027-07-26",
    "hardcover": [
     {
-     "slug": "on-the-incarnation-of-the-word"
+     "slug": "on-the-incarnation-of-the-word",
+     "prepared": true
     },
     {
-     "slug": "meditations"
+     "slug": "meditations",
+     "prepared": true
     }
    ],
    "paper": [
@@ -753,7 +782,8 @@
    ],
    "paper": [
     {
-     "slug": "newman-idea"
+     "slug": "newman-idea",
+     "prepared": true
     },
     {
      "slug": "newman-gerontius"
@@ -772,7 +802,8 @@
    ],
    "paper": [
     {
-     "slug": "newman-grammar"
+     "slug": "newman-grammar",
+     "prepared": true
     },
     {
      "slug": "paradise-lost"
@@ -824,7 +855,8 @@
      "slug": "the-confessions-of-st-augustine"
     },
     {
-     "slug": "the-imitation-of-christ"
+     "slug": "the-imitation-of-christ",
+     "prepared": true
     }
    ],
    "paper": [
@@ -840,7 +872,8 @@
    "week": "2027-09-06",
    "hardcover": [
     {
-     "slug": "the-pursuit-of-god"
+     "slug": "the-pursuit-of-god",
+     "prepared": true
     },
     {
      "slug": "the-princess-and-the-goblin-and-the-princess-and-curdie"
@@ -859,7 +892,8 @@
    "week": "2027-09-13",
    "hardcover": [
     {
-     "slug": "the-apostolic-fathers"
+     "slug": "the-apostolic-fathers",
+     "prepared": true
     },
     {
      "slug": "a-christmas-carol-the-chimes-the-cricket-on-the-hearth"
@@ -983,7 +1017,8 @@
    ],
    "paper": [
     {
-     "slug": "tremendous-trifles-and-all-things-considered"
+     "slug": "tremendous-trifles-and-all-things-considered",
+     "prepared": true
     },
     {
      "slug": "kebra-nagast"
@@ -994,7 +1029,8 @@
    "week": "2027-11-01",
    "hardcover": [
     {
-     "slug": "introduction-to-the-devout-life"
+     "slug": "introduction-to-the-devout-life",
+     "prepared": true
     },
     {
      "slug": "the-book-of-pastoral-rule"
@@ -1026,7 +1062,8 @@
      "slug": "northanger-abbey-persuasion"
     },
     {
-     "slug": "newman-development"
+     "slug": "newman-development",
+     "prepared": true
     }
    ]
   },
@@ -1064,7 +1101,8 @@
    ],
    "paper": [
     {
-     "slug": "newman-loss-and-gain"
+     "slug": "newman-loss-and-gain",
+     "prepared": true
     },
     {
      "slug": "crime-and-punishment"
@@ -1352,7 +1390,8 @@
      "slug": "my-life-on-the-plains"
     },
     {
-     "slug": "newman-parochial1"
+     "slug": "newman-parochial1",
+     "prepared": true
     }
    ]
   },
@@ -1368,10 +1407,12 @@
    ],
    "paper": [
     {
-     "slug": "newman-parochial2"
+     "slug": "newman-parochial2",
+     "prepared": true
     },
     {
-     "slug": "newman-parochial3"
+     "slug": "newman-parochial3",
+     "prepared": true
     }
    ]
   },
@@ -1387,10 +1428,12 @@
    ],
    "paper": [
     {
-     "slug": "newman-parochial4"
+     "slug": "newman-parochial4",
+     "prepared": true
     },
     {
-     "slug": "newman-parochial5"
+     "slug": "newman-parochial5",
+     "prepared": true
     }
    ]
   },
@@ -1408,10 +1451,12 @@
    ],
    "paper": [
     {
-     "slug": "newman-parochial6"
+     "slug": "newman-parochial6",
+     "prepared": true
     },
     {
-     "slug": "newman-parochial7"
+     "slug": "newman-parochial7",
+     "prepared": true
     }
    ]
   },
@@ -1427,7 +1472,8 @@
    ],
    "paper": [
     {
-     "slug": "newman-parochial8"
+     "slug": "newman-parochial8",
+     "prepared": true
     },
     {
      "slug": "philosophers-a-pattern-laid-up-in-heaven"
@@ -1498,7 +1544,8 @@
      "slug": "the-wise-woman-the-day-boy-and-the-night-girl-and-the-carasoyn"
     },
     {
-     "slug": "tremendous-trifles-and-all-things-considered"
+     "slug": "tremendous-trifles-and-all-things-considered",
+     "prepared": true
     }
    ],
    "paper": [
@@ -1628,7 +1675,8 @@
    "week": "2028-06-19",
    "hardcover": [
     {
-     "slug": "the-commonitory"
+     "slug": "the-commonitory",
+     "prepared": true
     }
    ],
    "paper": [
@@ -2028,7 +2076,8 @@
      "slug": "the-five-theological-orations"
     },
     {
-     "slug": "newman-justification"
+     "slug": "newman-justification",
+     "prepared": true
     }
    ]
   },
@@ -2037,10 +2086,12 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "newman-tracts-times"
+     "slug": "newman-tracts-times",
+     "prepared": true
     },
     {
-     "slug": "newman-tracts-times-2"
+     "slug": "newman-tracts-times-2",
+     "prepared": true
     }
    ]
   },
@@ -2121,10 +2172,12 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "newman-viamedia1"
+     "slug": "newman-viamedia1",
+     "prepared": true
     },
     {
-     "slug": "newman-subjects"
+     "slug": "newman-subjects",
+     "prepared": true
     }
    ]
   },
@@ -2145,7 +2198,8 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "newman-viamedia2"
+     "slug": "newman-viamedia2",
+     "prepared": true
     },
     {
      "slug": "newman-sermon-notes"
