@@ -1,5 +1,5 @@
 {
- "revised": "2026-12-15",
+ "revised": "2026-12-16",
  "weeks": [
   {
    "week": "2026-11-09",
@@ -101,10 +101,12 @@
    "week": "2026-12-14",
    "hardcover": [
     {
-     "slug": "newman-tracts-times"
+     "slug": "newman-tracts-times",
+     "out": true
     },
     {
-     "slug": "newman-tracts-times-2"
+     "slug": "newman-tracts-times-2",
+     "out": true
     }
    ],
    "paper": [
