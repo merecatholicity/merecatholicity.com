@@ -150,8 +150,9 @@ export interface Title {
   /** The table of contents, shown under the description: groups in the book's order, each with
    *  its part's heading where the book has one. No page numbers. */
   contents?: { part?: string; items: string[] }[];
-  /** Principal scholarly authorities cited in the edition, grouped by discipline. Shown in a
-   *  collapsible block between the description and the table of contents when present. */
+  /** Selected Works Cited in finished editions, grouped by section heading (populated from the
+   *  book's works-cited.md; entries may use <i>…</i> for italicized titles via `prose`). Shown in a
+   *  collapsible block between the gallery/description and the table of contents when present. */
   authorities?: { field: string; scholars: string[] }[];
   /** Its place in a collection: the collection's slug, its number there, and its part. A book
    *  with no number (Lérins Hidden Books' The Deuterocanonical Books, owner 2026-12-13: never

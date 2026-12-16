@@ -474,18 +474,27 @@ test('normalizeAmazonUrl and applyRelease synchronize titles, featured, schedule
     /split multi-volume title into separate volume listings with "set"/);
 });
 
-test('authorities field validates cleanly and renders collapsible scholarly library block', () => {
+test('authorities field validates cleanly and renders collapsible Selected Works Cited bibliography', () => {
   const c = makeValidCatalogue();
   c.titles[0]!.authorities = [
-    { field: 'Apocrypha and canon', scholars: ['Bruce M. Metzger', 'Stephen De Young'] },
-    { field: 'Second Temple Judaism', scholars: ['N. T. Wright', 'Richard Bauckham'] },
+    {
+      field: 'Primary, Patristic and Historical Editions',
+      scholars: ['R. H. Charles, ed. <i>The Apocrypha and Pseudepigrapha of the Old Testament</i>, Vol. I: <i>Apocrypha</i>. Oxford: Clarendon Press, 1913.'],
+    },
+    {
+      field: 'Modern Scholarship',
+      scholars: ['Bruce M. Metzger. <i>An Introduction to the Apocrypha</i>. New York: Oxford University Press, 1957.'],
+    },
   ];
   validateCatalogue(c);
 
   const htmlWith = flat(page({ kind: 'title', title: c.titles[0]! }, c)).replace(/\s+/g, ' ');
   assert.ok(htmlWith.includes('<details class="book-authorities">'));
-  assert.ok(htmlWith.includes('<summary>From the scholarly library</summary>'));
-  assert.ok(htmlWith.includes('<dt>Apocrypha and canon</dt><dd>Bruce M. Metzger, Stephen De Young</dd>'));
+  assert.ok(htmlWith.includes('<summary>Selected Works Cited</summary>'));
+  assert.ok(htmlWith.includes('<h3>Primary, Patristic and Historical Editions</h3>'));
+  assert.ok(htmlWith.includes('<li>R. H. Charles, ed. <i>The Apocrypha and Pseudepigrapha of the Old Testament</i>, Vol. I: <i>Apocrypha</i>. Oxford: Clarendon Press, 1913.</li>'));
+  assert.ok(htmlWith.includes('<h3>Modern Scholarship</h3>'));
+  assert.ok(htmlWith.includes('<li>Bruce M. Metzger. <i>An Introduction to the Apocrypha</i>. New York: Oxford University Press, 1957.</li>'));
   assert.ok(htmlWith.includes('Citation implies no endorsement or affiliation.'));
 
   const htmlWithout = flat(page({ kind: 'title', title: c.titles[1]! }, c)).replace(/\s+/g, ' ');
