@@ -511,3 +511,62 @@ test('title pages never display expected publication weeks or estimate disclaime
   const schedHtml = flat(page({ kind: 'schedule' }, c)).replace(/\s+/g, ' ');
   assert.ok(schedHtml.includes('Every date here is our best estimate.'));
 });
+
+test('backCover switcher, cover zoom button, and publisher gallery validate and render cleanly', () => {
+  const c = makeValidCatalogue();
+  // Without backCover or gallery: front cover still has zoom button + quiet hint
+  const plainHtml = flat(page({ kind: 'title', title: c.titles[0]! }, c)).replace(/\s+/g, ' ');
+  assert.match(plainHtml, /<button type="button" class="cover-zoom" data-zoom-src="\/covers\/v1\.webp"/);
+  assert.ok(plainHtml.includes('<p class="cover-hint">Click cover to zoom</p>'));
+  assert.ok(!plainHtml.includes('cover-switcher'));
+  assert.ok(!plainHtml.includes('cover-zoom-back'));
+  assert.ok(!plainHtml.includes('book-gallery'));
+
+  // With backCover, backCoverSize, gallery, and authorities
+  c.titles[0]!.backCover = 'v1-back';
+  c.titles[0]!.backCoverSize = [1000, 1500];
+  c.titles[0]!.gallery = [
+    { src: 'aplus/v1/01-hero.webp', alt: 'Hero edition showcase', width: 1464, height: 600 },
+    { src: 'aplus/v1/02-spread.webp', alt: 'Interior spread', width: 1464, height: 600 },
+  ];
+  c.titles[0]!.authorities = [{ field: 'Theology', scholars: ['John Henry Newman'] }];
+  validateCatalogue(c);
+
+  const richHtml = flat(page({ kind: 'title', title: c.titles[0]! }, c)).replace(/\s+/g, ' ');
+  assert.ok(!richHtml.includes('cover-hint'));
+  assert.match(richHtml, /<button type="button" class="cover-zoom cover-zoom-back" hidden data-zoom-src="\/covers\/v1-back\.webp"/);
+  assert.match(richHtml, /\/covers\/v1-back-360\.webp 360w, \/covers\/v1-back-480\.webp 480w, \/covers\/v1-back\.webp 1000w/);
+  assert.match(richHtml, /<img src="\/covers\/v1-back\.jpg" width="?1000"? height="?1500"?[^>]*loading="?lazy"?/);
+  assert.ok(richHtml.includes('<div class="cover-switcher" role="group" aria-label="Cover views">'));
+  assert.ok(richHtml.includes('<button type="button" data-cover-side="front" aria-pressed="true">Front</button>'));
+  assert.ok(richHtml.includes('<button type="button" data-cover-side="back" aria-pressed="false">Back</button>'));
+  assert.ok(richHtml.includes('<button type="button" data-cover-zoom="active">Zoom</button>'));
+
+  const descIdx = richHtml.indexOf('<div class="book-desc">');
+  const galIdx = richHtml.indexOf('<section class="book-gallery" aria-labelledby="gallery-head">');
+  const authIdx = richHtml.indexOf('<details class="book-authorities">');
+  assert.ok(descIdx > -1 && galIdx > descIdx && authIdx > galIdx, 'book-gallery must sit below book-desc and above book-authorities');
+  assert.ok(richHtml.includes('<h2 id="gallery-head">From the publisher</h2>'));
+  assert.match(richHtml, /<button type="button" class="gallery-item" data-zoom-src="\/aplus\/v1\/01-hero\.webp" data-zoom-alt="?Hero edition showcase"? data-zoom-caption="?Hero edition showcase"?><img src="\/aplus\/v1\/01-hero\.webp" alt="?Hero edition showcase"? width="?1464"? height="?600"? loading="lazy" decoding="async"><\/button>/);
+
+  // Validation rejections
+  const badBack = makeValidCatalogue();
+  badBack.titles[0]!.backCover = 'Bad_Cover';
+  assert.throws(() => validateCatalogue(badBack), /backCover "Bad_Cover" must be lowercase kebab-case/);
+
+  const emptyGallery = makeValidCatalogue();
+  emptyGallery.titles[0]!.gallery = [];
+  assert.throws(() => validateCatalogue(emptyGallery), /gallery must be a non-empty list/);
+
+  const badPrefix = makeValidCatalogue();
+  badPrefix.titles[0]!.gallery = [{ src: 'covers/v1.webp', alt: 'Wrong prefix' }];
+  assert.throws(() => validateCatalogue(badPrefix), /must be a relative path under aplus\//);
+
+  const badTraversal = makeValidCatalogue();
+  badTraversal.titles[0]!.gallery = [{ src: 'aplus/../secret.webp', alt: 'Traversal' }];
+  assert.throws(() => validateCatalogue(badTraversal), /must be a relative path under aplus\//);
+
+  const badAlt = makeValidCatalogue();
+  badAlt.titles[0]!.gallery = [{ src: 'aplus/v1/01-hero.webp', alt: '   ' }];
+  assert.throws(() => validateCatalogue(badAlt), /needs a single-line alt/);
+});

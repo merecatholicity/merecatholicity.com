@@ -129,9 +129,13 @@ export interface Title {
   kindle?: string;
   /** Basename under covers/: an .avif for the page and a .jpg for feeds and link previews. */
   cover: string;
+  /** Basename under covers/ for the trimmed back cover (e.g. "newman-oxford-sermons-back"). */
+  backCover?: string;
   /** Who the front's picture is after, when its licence asks for credit (CC BY): shown under the
    *  cover on the title's own page. `source` is the picture's page, `licenceUrl` its licence. */
   coverCredit?: { by: string; source: string; licence: string; licenceUrl: string };
+  /** A+ / interior showcase plates under content/aplus/<slug>/, shown below the description. */
+  gallery?: { src: string; alt: string; width?: number; height?: number }[];
   /** The short blurb: the card and the head of the title's page. Empty until it is written: the
    *  page then shows the collection's own words. */
   lead: string[];
@@ -165,6 +169,8 @@ export interface Title {
   /** The cover's size in pixels at 1000 wide, read from its .jpg by the build: never written in
    *  titles.json. Every cover is a 6x9 front, but their bleeds differ by a few pixels. */
   coverSize?: [number, number];
+  /** The back cover's size in pixels at 1000 wide, computed by scripts/build.ts: never written in titles.json. */
+  backCoverSize?: [number, number];
 }
 
 /** One title's slot in a week of the release schedule (content/schedule.json, written by the

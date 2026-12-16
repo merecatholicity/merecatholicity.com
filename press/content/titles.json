@@ -30,6 +30,21 @@
       "A glossary of some 300 names and terms",
       "English translations of the Latin and Greek phrases",
       "An index of the Scripture cited"
+    ],
+    "backCover": "newman-oxford-sermons-back",
+    "gallery": [
+      {
+        "src": "aplus/newman-oxford-sermons/01-hero.webp",
+        "alt": "Front cover of Fifteen Sermons Preached before the University of Oxford by John Henry Newman"
+      },
+      {
+        "src": "aplus/newman-oxford-sermons/02-abraham-journey.webp",
+        "alt": "Lastman's painting of Abraham setting out for Canaan, with Newman's line on faith"
+      },
+      {
+        "src": "aplus/newman-oxford-sermons/03-oxford-university-park.webp",
+        "alt": "Watercolour of Oxford from University Park, with Newman's line on implicit reason"
+      }
     ]
   },
   {
@@ -63,6 +78,21 @@
       "A glossary of some 500 names and terms",
       "English translations of the Latin, Greek and French phrases",
       "An index of the Scripture cited"
+    ],
+    "backCover": "newman-miracles-back",
+    "gallery": [
+      {
+        "src": "aplus/newman-miracles/01-hero.webp",
+        "alt": "Front cover of Two Essays on Biblical and on Ecclesiastical Miracles by John Henry Newman"
+      },
+      {
+        "src": "aplus/newman-miracles/02-miraculous-draught.webp",
+        "alt": "Raphael's Miraculous Draught of Fishes, with Newman's line on the Gospel witnesses"
+      },
+      {
+        "src": "aplus/newman-miracles/03-true-cross.webp",
+        "alt": "Piero della Francesca's fresco of the finding of the True Cross, with Newman's line on evidence"
+      }
     ]
   },
   {
@@ -96,6 +126,21 @@
       "A glossary of some 600 names and terms",
       "English translations of the Latin, Greek and French phrases",
       "An index of the Scripture cited"
+    ],
+    "backCover": "newman-arians-back",
+    "gallery": [
+      {
+        "src": "aplus/newman-arians/01-hero.webp",
+        "alt": "Front cover of The Arians of the Fourth Century by John Henry Newman, Annotated Edition"
+      },
+      {
+        "src": "aplus/newman-arians/02-council-of-nicaea.webp",
+        "alt": "Fresco of the Council of Nicaea, with a line on the laity keeping the Nicene faith"
+      },
+      {
+        "src": "aplus/newman-arians/03-council-of-constantinople.webp",
+        "alt": "Ninth-century miniature of the Council of Constantinople, with a line on the end of heresy"
+      }
     ]
   },
   {
@@ -604,7 +649,22 @@
       "An index of the Scripture cited"
     ],
     "hardcover": "https://www.amazon.com/dp/B0HTBGSPBF",
-    "released": "2026-11-30"
+    "released": "2026-11-30",
+    "backCover": "newman-development-back",
+    "gallery": [
+      {
+        "src": "aplus/newman-development/01-hero.webp",
+        "alt": "Front cover of An Essay on the Development of Christian Doctrine, Cole's painting The Oxbow"
+      },
+      {
+        "src": "aplus/newman-development/02-jerome-study.webp",
+        "alt": "Antonello da Messina's painting of Saint Jerome reading in his study, a Father of the Church"
+      },
+      {
+        "src": "aplus/newman-development/03-dance-music-of-time.webp",
+        "alt": "Poussin's allegory A Dance to the Music of Time, figures dancing in a ring to Time's lyre"
+      }
+    ]
   },
   {
     "slug": "newman-viamedia2",
@@ -816,7 +876,22 @@
       "An index of the Scripture cited"
     ],
     "hardcover": "https://www.amazon.com/dp/B0HVGNHTXN",
-    "released": "2026-12-09"
+    "released": "2026-12-09",
+    "backCover": "newman-idea-back",
+    "gallery": [
+      {
+        "src": "aplus/newman-idea/01-hero.webp",
+        "alt": "The front cover of The Idea of a University by John Henry Newman, Annotated Edition"
+      },
+      {
+        "src": "aplus/newman-idea/02-school-of-athens.webp",
+        "alt": "Raphael's fresco The School of Athens, Plato and Aristotle among the philosophers of Greece"
+      },
+      {
+        "src": "aplus/newman-idea/03-oriel-college.webp",
+        "alt": "Engraving of the chapel and hall of Oriel College, Oxford, gowned men in the quadrangle"
+      }
+    ]
   },
   {
     "slug": "newman-callista",
@@ -961,7 +1036,22 @@
       "An index of the Scripture cited"
     ],
     "hardcover": "https://www.amazon.com/dp/B0HTBLZPR8",
-    "released": "2026-11-30"
+    "released": "2026-11-30",
+    "backCover": "newman-apologia-back",
+    "gallery": [
+      {
+        "src": "aplus/newman-apologia/01-hero.webp",
+        "alt": "Front cover of Apologia Pro Vita Sua, a photograph of Newman standing in an old doorway"
+      },
+      {
+        "src": "aplus/newman-apologia/02-oxford-spires.webp",
+        "alt": "Painting of the spires and towers of Oxford across a meadow, the city Newman left in 1846"
+      },
+      {
+        "src": "aplus/newman-apologia/03-palermo.webp",
+        "alt": "Thomas Fearnley's 1833 view of Palermo and its mountains, where Newman waited to sail home"
+      }
+    ]
   },
   {
     "slug": "newman-gerontius",
@@ -1019,7 +1109,22 @@
       "An index of the Scripture cited"
     ],
     "hardcover": "https://www.amazon.com/dp/B0HVGYNV44",
-    "released": "2026-12-09"
+    "released": "2026-12-09",
+    "backCover": "newman-grammar-back",
+    "gallery": [
+      {
+        "src": "aplus/newman-grammar/01-hero.webp",
+        "alt": "Front cover of An Essay in Aid of a Grammar of Assent, Courbet's Chateau de Chillon"
+      },
+      {
+        "src": "aplus/newman-grammar/02-thomas-more.webp",
+        "alt": "Holbein's 1527 portrait of Sir Thomas More, who died for his faith in 1535"
+      },
+      {
+        "src": "aplus/newman-grammar/03-philosopher-meditation.webp",
+        "alt": "Rembrandt's Philosopher in Meditation, an old man in thought by a window beside a winding stair"
+      }
+    ]
   },
   {
     "slug": "newman-norfolk",
@@ -1533,6 +1638,21 @@
       "A glossary of some 600 names and terms",
       "English translations of the Latin, French, Greek and other phrases",
       "An index of the Scripture cited"
+    ],
+    "backCover": "heretics-and-orthodoxy-back",
+    "gallery": [
+      {
+        "src": "aplus/heretics-and-orthodoxy/01-hero.webp",
+        "alt": "Front cover of Heretics and Orthodoxy by G. K. Chesterton, Lérins Chesterton No. 1"
+      },
+      {
+        "src": "aplus/heretics-and-orthodoxy/02-knight-death-devil.webp",
+        "alt": "Dürer's engraving of an armed knight riding on past Death and the Devil, for Heretics"
+      },
+      {
+        "src": "aplus/heretics-and-orthodoxy/03-melencolia.webp",
+        "alt": "Dürer's engraving Melencolia I, a winged figure brooding among tools of measure and reason"
+      }
     ]
   },
   {
@@ -1677,6 +1797,21 @@
       "A glossary of some 500 names and terms",
       "English translations of the German, Latin, Greek and other phrases",
       "An index of the Scripture cited"
+    ],
+    "backCover": "phantastes-and-lilith-back",
+    "gallery": [
+      {
+        "src": "aplus/phantastes-and-lilith/01-hero.webp",
+        "alt": "Front cover of Phantastes and Lilith by George MacDonald, Lérins MacDonald No. 1"
+      },
+      {
+        "src": "aplus/phantastes-and-lilith/02-dark-thoughts.webp",
+        "alt": "Arthur Hughes's pastel of a man in a tower haunted by dark shapes, for Anodos and his Shadow"
+      },
+      {
+        "src": "aplus/phantastes-and-lilith/03-the-bookworm.webp",
+        "alt": "Spitzweg's painting of an old scholar on a ladder in a library, for Lilith's library"
+      }
     ]
   },
   {
@@ -1843,7 +1978,22 @@
     ],
     "amazon": "https://www.amazon.com/dp/B0HVHDJK9Z",
     "kindle": "https://www.amazon.com/dp/B0HVHRLPC4",
-    "released": "2026-12-09"
+    "released": "2026-12-09",
+    "backCover": "the-commonitory-back",
+    "gallery": [
+      {
+        "src": "aplus/the-commonitory/01-hero.webp",
+        "alt": "The front cover of The Commonitory by St. Vincent of Lérins, Annotated Edition"
+      },
+      {
+        "src": "aplus/the-commonitory/02-augustine-disputation.webp",
+        "alt": "Michael Pacher's painting of Saint Augustine, a bishop in red, disputing with the heretics"
+      },
+      {
+        "src": "aplus/the-commonitory/03-isles-of-lerins.webp",
+        "alt": "Photochrom of the bay of Cannes, the islands of Lérins low on the horizon, where Vincent was a monk"
+      }
+    ]
   },
   {
     "slug": "the-apostolic-fathers",
@@ -2605,7 +2755,22 @@
     ],
     "amazon": "https://www.amazon.com/dp/B0HTBFLM25",
     "kindle": "https://www.amazon.com/dp/B0H8P39YNV",
-    "released": "2026-11-30"
+    "released": "2026-11-30",
+    "backCover": "the-confessions-of-st-augustine-back",
+    "gallery": [
+      {
+        "src": "aplus/the-confessions-of-st-augustine/01-hero.webp",
+        "alt": "The front cover of The Confessions of St. Augustine, Annotated Edition"
+      },
+      {
+        "src": "aplus/the-confessions-of-st-augustine/02-garden-at-milan.webp",
+        "alt": "Fra Angelico's Conversion of Saint Augustine, weeping under a tree in the garden at Milan"
+      },
+      {
+        "src": "aplus/the-confessions-of-st-augustine/03-death-of-monica.webp",
+        "alt": "Benozzo Gozzoli's fresco of Monica dying at Ostia, Augustine and the brethren about her bed"
+      }
+    ]
   },
   {
     "slug": "the-cloud-of-unknowing",
@@ -2690,7 +2855,22 @@
     ],
     "amazon": "https://www.amazon.com/dp/B0HVHRWZCS",
     "kindle": "https://www.amazon.com/dp/B0HVFX6LGQ",
-    "released": "2026-12-09"
+    "released": "2026-12-09",
+    "backCover": "the-imitation-of-christ-back",
+    "gallery": [
+      {
+        "src": "aplus/the-imitation-of-christ/01-hero.webp",
+        "alt": "Front cover of The Imitation of Christ by Thomas à Kempis, Lérins Devotions No. 4"
+      },
+      {
+        "src": "aplus/the-imitation-of-christ/02-christ-carrying-the-cross.webp",
+        "alt": "Bosch's painting of Christ carrying the Cross through a crowd, for the chapter on the Cross"
+      },
+      {
+        "src": "aplus/the-imitation-of-christ/03-kempis-title-page.webp",
+        "alt": "Engraved title page of 1647: Thomas à Kempis kneels, his heart pierced by a ray from Christ"
+      }
+    ]
   },
   {
     "slug": "the-interior-castle",

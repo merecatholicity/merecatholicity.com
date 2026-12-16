@@ -389,16 +389,19 @@ const heroMark = () => html`<img class="hero-shield" src="/brand/shield-400.webp
  *  reader to scroll near it (native lazy loading), and its width and height hold its place.
  *  Only the picture that is the page's largest paint asks for high priority (`high`): the
  *  shelf's first row loads at once but waits its turn behind it. */
-const cover = (t: Pick<Title, "cover" | "title" | "coverSize">, sizes: string, eager = false, high = eager) => {
-  const [w, h] = t.coverSize ?? [1000, 1510];
+const coverPicture = (slug: string, alt: string, size: [number, number] | undefined, sizes: string, eager = false, high = eager) => {
+  const [w, h] = size ?? [1000, 1510];
   return html`<picture class="cover">
   <source type="image/webp" sizes=${sizes}
-    srcset="/covers/${t.cover}-360.webp 360w, /covers/${t.cover}-480.webp 480w, /covers/${t.cover}.webp 1000w">
-  <img src="/covers/${t.cover}.jpg" width=${w} height=${h} sizes=${sizes}
-    style="aspect-ratio: ${w} / ${h}" alt="Cover of ${t.title}"
+    srcset="/covers/${slug}-360.webp 360w, /covers/${slug}-480.webp 480w, /covers/${slug}.webp 1000w">
+  <img src="/covers/${slug}.jpg" width=${w} height=${h} sizes=${sizes}
+    style="aspect-ratio: ${w} / ${h}" alt=${alt}
     loading=${eager ? "eager" : "lazy"} fetchpriority=${high ? "high" : "auto"} decoding="async">
 </picture>`;
 };
+
+const cover = (t: Pick<Title, "cover" | "title" | "coverSize">, sizes: string, eager = false, high = eager) =>
+  coverPicture(t.cover, `Cover of ${t.title}`, t.coverSize, sizes, eager, high);
 
 /** A title not out yet: one pill in the charcoal theme's red, and no link. */
 const soon = (short = false) => html`<span class=${short ? "soon soon-small" : "soon"}>Coming soon</span>`;
@@ -834,7 +837,22 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
       <a href=${backTo(t, shelf, cat)}>Back to ${shelfName(shelf, cat)}</a>
     </nav>
     <article class="book">
-      <div class="book-cover">${cover(t, "(max-width: 720px) 70vw, 340px", true)}${t.coverCredit ? html`
+      <div class="book-cover"><button type="button" class="cover-zoom"
+        data-zoom-src="/covers/${t.cover}.webp"
+        data-zoom-alt="Front cover of ${t.title}"
+        data-zoom-caption="Front cover"
+        aria-label="Zoom front cover of ${t.title}">${cover(t, "(max-width: 720px) 70vw, 340px", true)}</button>${t.backCover ? html`<button
+        type="button" class="cover-zoom cover-zoom-back" hidden
+        data-zoom-src="/covers/${t.backCover}.webp"
+        data-zoom-alt="Back cover of ${t.title}"
+        data-zoom-caption="Back cover"
+        aria-label="Zoom back cover of ${t.title}">${coverPicture(t.backCover, `Back cover of ${t.title}`,
+          t.backCoverSize ?? t.coverSize, "(max-width: 720px) 70vw, 340px", false, false)}</button>
+        <div class="cover-switcher" role="group" aria-label="Cover views">
+          <button type="button" data-cover-side="front" aria-pressed="true">Front</button>
+          <button type="button" data-cover-side="back" aria-pressed="false">Back</button>
+          <button type="button" data-cover-zoom="active">Zoom</button>
+        </div>` : html`<p class="cover-hint">Click cover to zoom</p>`}${t.coverCredit ? html`
         <p class="cover-credit">Front after <a href=${t.coverCredit.source} rel="noopener" target="_blank">a photograph</a>
           by ${t.coverCredit.by}, <a href=${t.coverCredit.licenceUrl} rel="license noopener" target="_blank">${
           t.coverCredit.licence}</a>, adapted.</p>` : nothing}${partWords(partOf(t, cat))}</div>
@@ -858,6 +876,13 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
           : c ? html`<div class="book-desc">
             <p class="book-pending">This edition is in preparation. From the collection:</p>
             ${c.about.map(p => html`<p>${p}</p>`)}</div>` : nothing}
+        ${t.gallery?.length ? html`<section class="book-gallery" aria-labelledby="gallery-head">
+          <h2 id="gallery-head">From the publisher</h2>
+          <div class="book-gallery-grid">${t.gallery.map(g => html`<button type="button" class="gallery-item"
+            data-zoom-src="/${g.src}" data-zoom-alt=${g.alt} data-zoom-caption=${g.alt}><img
+            src="/${g.src}" alt=${g.alt} width=${g.width ?? nothing} height=${g.height ?? nothing}
+            loading="lazy" decoding="async"></button>`)}</div>
+        </section>` : nothing}
         ${t.authorities?.length ? html`<details class="book-authorities">
           <summary>From the scholarly library</summary>
           <dl class="book-authorities-list">${t.authorities.map(g => html`

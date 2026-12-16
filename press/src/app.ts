@@ -13,6 +13,7 @@ import { bindArt } from "./art.ts";
 import { bindCorner, bindTheme } from "./theme.ts";
 import { bindAnchors, measureStick } from "./anchors.ts";
 import { bindCover, fitCover } from "./cover.ts";
+import { bindLightbox, resetCoverView } from "./lightbox.ts";
 import { bindSchedule } from "./schedule.ts";
 import { bindSearch } from "./searchbox.ts";
 import { SHELF_BATCH, headIndex, headTags, metaOf, nav, page, routeOf, shelfOrder } from "./views.ts";
@@ -22,6 +23,7 @@ bindContact();
 bindSignup();
 bindAnchors();
 bindCover();
+bindLightbox();
 bindSchedule();
 const src = root?.dataset.catalogue;
 // The catalogue, fetched once: by the wait below, or sooner when a reader opens the search.
@@ -105,6 +107,7 @@ if (cat && root) {
 
   const show = (to: string, hop: boolean, hash = "") => {
     path = to;
+    resetCoverView();
     draw();
     head(routeOf(to, cat), hop && !hash);
     if (hash) reveal(hash);
