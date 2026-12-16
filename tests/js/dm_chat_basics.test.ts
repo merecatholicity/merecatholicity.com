@@ -41,10 +41,24 @@ test('the jump button: hung from the fixed composer, shown whenever the foot is 
   assert.ok(/jump = el\('button', 'dm-jump'\);[\s\S]*?form\.appendChild\(jump\);/.test(view), 'it rides the composer, and so the keyboard');
   assert.ok(/jump\.hidden = !away;/.test(view) && /jumpN\.hidden = !pending;/.test(view) && /jumpN\.textContent = pending > 99 \? '99\+' : String\(pending\);/.test(view));
   assert.ok(/jump\.addEventListener\('click', function \(\) \{ scrollToEnd\(true\); \}\);/.test(view), 'a tap rides down smoothly');
-  assert.ok(/window\.addEventListener\('scroll', function \(\) \{\s*if \(jumpRaf\) return;\s*jumpRaf = requestAnimationFrame\(function \(\) \{ jumpRaf = 0; updateJump\(\); \}\);\s*\}, \{ passive: true, signal: bootSig \} as any\);/.test(view),
+  assert.ok(/window\.addEventListener\('scroll', function \(\) \{\s*if \(jumpRaf\) return;\s*jumpRaf = requestAnimationFrame\(function \(\) \{\s*jumpRaf = 0;[\s\S]*?updateJump\(\);\s*\}\);\s*\}, \{ passive: true, signal: bootSig \} as any\);/.test(view),
     'one rAF-throttled scroll listener, dying with the boot');
   assert.ok(/\.dm-jump\{position:absolute;right:\.7rem;bottom:calc\(100% \+ \.6rem\)/.test(dmCss), 'the button sits above the composer');
   assert.ok(/\.dm-jump\[hidden\]\{display:none\}/.test(dmCss) && /\.dm-jump-n\[hidden\]\{display:none\}/.test(dmCss), 'hidden means hidden — both carry their own display');
+});
+
+test('a thread opened at its foot STAYS at its foot while pictures, videos and link cards load in (2026-12-15)', () => {
+  /* The landing scrolled once; media near the foot then grew the thread, and
+     the resize follow asked nearEnd() AFTER the growth: one picture (up to
+     60vh) read as "away" and the long chat opened short of its newest word. */
+  assert.ok(/function scrollToEnd\(smooth\?: boolean\) \{\s*if \(smooth && hasNewer\) \{ loadNewer\(true\); return; \}\s*if \(!hasNewer\) pinned = true;/.test(view),
+    'putting the reader at the live foot pins them there');
+  assert.ok(/var atEnd = pinned \|\| nearEnd\(\); place\(\); if \(atEnd\) scrollToEnd\(\);/.test(view),
+    'growth follows the pin, never a gap measured after the growth');
+  assert.ok(/var y = window\.scrollY;\s*if \(y < pinY - 2 \|\| !pinned\) pinned = nearEnd\(\);\s*pinY = y;/.test(view),
+    "only the reader's move UP lets go (growth below never moves the page up); down to the foot takes hold again");
+  assert.ok(/if \(top < under\) \{[^\n]*\n\s*pinned = nearEnd\(\);/.test(view),
+    'landing on the unread line is not a pin: growth must not drag the reader off it');
 });
 
 test('the unread line on open: above the first unread word the SERVER named, the count on the button, and WhatsApp\'s landing', () => {
