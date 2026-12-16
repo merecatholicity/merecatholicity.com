@@ -101,3 +101,14 @@ test('the picture is no will-change layer: a zoom draws it afresh instead of str
   for (const r of rules) assert.ok(!/will-change:\s*transform/.test(r), `no will-change on the picture: ${r.trim().slice(0, 80)}`);
   assert.ok(!/will-change/.test(lb), 'nor set from the script');
 });
+
+/* Every picture the viewer opens has its sharp rendering, or the build refuses (owner, 2026-12-16:
+ * "our skill just handles this, for all images in the click to zoom"). What would break silently:
+ * a front put on the site by hand, or by a tool that forgot, zooming from the 1000-px page image. */
+test('the build refuses a zoomable picture without its -hd.webp, and a spread under 4000 px', () => {
+  assert.ok(/if \(!t\.coverHd && !t\.cover\.startsWith\("soon-"\)\) noZoom\.push/.test(build), 'every real front');
+  assert.ok(/if \(!t\.backCoverHd\) noZoom\.push/.test(build), 'every back');
+  assert.ok(/if \(!g\.hd\) noZoom\.push/.test(build), 'every plate and spread');
+  assert.ok(/const SPREAD_HD_MIN = 4000;/.test(build) && /-spread-\/\.test\(g\.src\) && webpSize/.test(build), 'spreads big enough for 400%');
+  assert.ok(/if \(noZoom\.length\) \{\s*throw new Error/.test(build), 'and it fails, naming the fix');
+});

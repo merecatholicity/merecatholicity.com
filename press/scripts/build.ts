@@ -74,6 +74,8 @@ function webpSize(buf: Buffer): [number, number] {
 
 // Every cover in its five files (make cover), and its size scaled to the 1000-wide WebP the
 // page names, so each <img> holds exactly its own place while it waits to load.
+const noZoom: string[] = [];
+const SPREAD_HD_MIN = 4000;
 for (const t of titles) {
   for (const f of [`${t.cover}.webp`, `${t.cover}-480.webp`, `${t.cover}-360.webp`, `${t.cover}-wash.webp`, `${t.cover}.jpg`]) {
     try { statSync(join(ROOT, "content/covers", f)); }
@@ -81,8 +83,12 @@ for (const t of titles) {
   }
   const [w, h] = jpegSize(readFileSync(join(ROOT, "content/covers", `${t.cover}.jpg`)));
   t.coverSize = [1000, Math.round(h * 1000 / w)];
-  // The sharp renderings the viewer swaps in on zoom (optional: without one, zoom scales the page's image).
+  // The sharp renderings the viewer swaps in on zoom. REQUIRED for every picture the viewer opens
+  // (owner, 2026-12-16: "our skill just handles this, for all images in the click to zoom"):
+  // without one, a zoom scales the page's 1000-px image and the type goes soft. The private
+  // press's tools/press_site.py writes them with every image it puts here (and --hd BOOK).
   t.coverHd = existsSync(join(ROOT, "content/covers", `${t.cover}-hd.webp`)) || undefined;
+  if (!t.coverHd && !t.cover.startsWith("soon-")) noZoom.push(`${t.slug}: covers/${t.cover}-hd.webp`);
 
   if (t.backCover) {
     for (const f of [`${t.backCover}.webp`, `${t.backCover}-480.webp`, `${t.backCover}-360.webp`, `${t.backCover}.jpg`]) {
@@ -92,6 +98,7 @@ for (const t of titles) {
     const [bw, bh] = jpegSize(readFileSync(join(ROOT, "content/covers", `${t.backCover}.jpg`)));
     t.backCoverSize = [1000, Math.round(bh * 1000 / bw)];
     t.backCoverHd = existsSync(join(ROOT, "content/covers", `${t.backCover}-hd.webp`)) || undefined;
+    if (!t.backCoverHd) noZoom.push(`${t.slug}: covers/${t.backCover}-hd.webp`);
   }
 
   if (t.gallery) {
@@ -105,8 +112,17 @@ for (const t of titles) {
       g.height = gh;
       const hd = g.src.replace(/\.(webp|jpe?g|png)$/, "-hd.webp");
       if (hd !== g.src && existsSync(join(ROOT, "content", hd))) g.hd = hd;
+      if (!g.hd) noZoom.push(`${t.slug}: ${hd}`);
+      // an open book's pages at the viewer's 400% of its widest box (1080 px): HD_SPREAD_DPI 350
+      else if (/-spread-/.test(g.src) && webpSize(readFileSync(join(ROOT, "content", g.hd)))[0] < SPREAD_HD_MIN) {
+        noZoom.push(`${t.slug}: ${g.hd} is under ${SPREAD_HD_MIN} px wide`);
+      }
     }
   }
+}
+if (noZoom.length) {
+  throw new Error(`no sharp zoom rendering for ${noZoom.length} picture(s) the viewer opens (in the private press: ` +
+    `python3 -I tools/press_site.py --hd BOOK --site <worktree>):\n  ${noZoom.join("\n  ")}`);
 }
 
 // The recommendation shelves' covers, the same way (no wash: they are on no carousel). A shelf's
