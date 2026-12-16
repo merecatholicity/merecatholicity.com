@@ -1076,9 +1076,12 @@ function schedulePage(cat: Catalogue): TemplateResult {
       const t = bySlug.get(it.slug)!;
       // a set's volumes go on sale one by one, so a volume is out only when the schedule says so
       const out = it.out || (!it.volume && !!(fmt === "hardcover" ? t.hardcover : (t.amazon || t.kindle)));
-      return html`<li class=${out ? "sched-out" : nothing}><a href="/titles/${t.slug}/">${t.title}</a>${
+      // built and ready to upload, not yet out: a grey tick (owner, 2026-12-16)
+      const prepared = !out && !!it.prepared;
+      return html`<li class=${out ? "sched-out" : prepared ? "sched-prepared" : nothing}><a href="/titles/${t.slug}/">${t.title}</a>${
         it.volume ? html`<span class="sched-vol">, ${it.volume}</span>` : nothing}${
-        out ? html` <span class="sched-done">✓ Released</span>` : nothing}</li>`;
+        out ? html` <span class="sched-done">✓ Released</span>`
+          : prepared ? html` <span class="sched-prep">✓ Prepared</span>` : nothing}</li>`;
     })}</ul>` : html`<p class="sched-none">None this week</p>`;
   const months: ScheduleWeek[][] = [];
   for (const w of s.weeks) {

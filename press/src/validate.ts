@@ -165,9 +165,11 @@ function validateSchedule(schedule: Schedule, bySlug: Map<string, Title>): void 
     for (const it of items) {
       const t = bySlug.get(it.slug);
       if (!t) throw new Error(`schedule: ${week} names ${it.slug}, which is no title`);
-      const extra = Object.keys(it).filter(k => !["slug", "volume", "out"].includes(k));
+      const extra = Object.keys(it).filter(k => !["slug", "volume", "out", "prepared"].includes(k));
       if (extra.length)
-        throw new Error(`schedule: ${it.slug} carries ${extra.join(", ")}: only slug, volume and out are public`);
+        throw new Error(`schedule: ${it.slug} carries ${extra.join(", ")}: only slug, volume, out and prepared are public`);
+      if (it.prepared && it.out)
+        throw new Error(`schedule: ${it.slug} (${fmt}) is marked both out and prepared: out wins, drop prepared`);
       const laneLive = fmt === "hardcover" ? !!t.hardcover : !!(t.amazon || t.kindle);
       if (it.volume && (laneLive || it.out))
         throw new Error(`${it.slug} (${fmt}): split multi-volume title into separate volume listings with "set" before marking on sale`);
@@ -294,11 +296,12 @@ export function applyRelease(cat: Catalogue, opts: ReleaseOpts): Title {
 
   if (cat.schedule) {
     for (const w of cat.schedule.weeks) {
+      // out replaces the grey "Prepared" mark
       if (t.hardcover) {
-        for (const it of w.hardcover) if (it.slug === t.slug && !it.volume) it.out = true;
+        for (const it of w.hardcover) if (it.slug === t.slug && !it.volume) { it.out = true; delete it.prepared; }
       }
       if (t.amazon || t.kindle) {
-        for (const it of w.paper) if (it.slug === t.slug && !it.volume) it.out = true;
+        for (const it of w.paper) if (it.slug === t.slug && !it.volume) { it.out = true; delete it.prepared; }
       }
     }
     if (date > cat.schedule.revised) cat.schedule.revised = date;
