@@ -61,6 +61,7 @@ test('Originals with no book on it is no shelf: no chip, no head, no page', () =
 /** A template as its markup: the strings with each value set in its hole. */
 const flat = (v: unknown): string => v === nothing || v == null || v === false ? ''
   : Array.isArray(v) ? v.map(flat).join('')
+  : typeof v === 'object' && '_$litDirective$' in v && 'values' in v ? flat((v as { values: unknown[] }).values.at(-1))
   : typeof v === 'object' && 'strings' in v
     ? (v as TemplateResult).strings.reduce((out, str, i) => out + str + (i < (v as TemplateResult).values.length ? flat((v as TemplateResult).values[i]) : ''), '')
     : typeof v === 'function' ? '' : String(v);

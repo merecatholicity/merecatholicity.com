@@ -2,6 +2,7 @@
 // server (@lit-labs/ssr), and the browser renders the same templates when it navigates,
 // so the first paint and every later one come from one source.
 import { html, nothing, type TemplateResult } from "lit";
+import { keyed } from "lit/directives/keyed.js";
 import { saleLink, type Catalogue, type Collection, type Part, type Recommendations, type Recommended, type Route, type ScheduleItem, type ScheduleWeek, type Title } from "./types.ts";
 
 /** The shelf draws this many cards at first, and this many more each time the reader nears
@@ -859,13 +860,17 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
   const slides = ["Front cover", ...(t.backCover ? ["Back cover"] : []), ...plates.map(plateLabel)];
   const firstSpread = plates.findIndex(isSpread);
   const inside = firstSpread < 0 ? -1 : firstSpread + (t.backCover ? 2 : 1);
+  // The carousel is KEYED by the book (2026-12-16): its pager (lightbox.ts syncCoverUI) writes the
+  // count, the dots and the label by hand, so a hop that let Lit reuse the last book's carousel
+  // left Lit's markers gone: the count read "1 / 4" on a 7-image book, and a hop to a book with
+  // a different count threw mid-render, the address changed and the page did not.
   return html`
     <nav class="back" aria-label="Back">
       <a href="/#books">Back to All Books</a>
       <a href=${backTo(t, shelf, cat)}>Back to ${shelfName(shelf, cat)}</a>
     </nav>
     <article class="book">
-      <div class="book-cover">${slides.length > 1 ? html`<div class="cover-stage">
+      <div class="book-cover">${keyed(t.slug, slides.length > 1 ? html`<div class="cover-stage">
         <div class="cover-track" tabindex="0" role="region" aria-label="Book images">
           <button type="button" class="cover-zoom cover-slide"
             data-cover-panel="front"
@@ -916,7 +921,7 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
         data-zoom-hd=${t.coverHd ? `/covers/${t.cover}-hd.webp` : nothing}
         data-zoom-alt="Front cover of ${t.title}"
         data-zoom-caption="Front cover"
-        aria-label="Zoom front cover of ${t.title}">${cover(t, "(max-width: 720px) 70vw, 340px", true)}</button><p class="cover-hint">Click cover to zoom</p>`}${t.coverCredit ? html`
+        aria-label="Zoom front cover of ${t.title}">${cover(t, "(max-width: 720px) 70vw, 340px", true)}</button><p class="cover-hint">Click cover to zoom</p>`)}${t.coverCredit ? html`
         <p class="cover-credit">Front after <a href=${t.coverCredit.source} rel="noopener" target="_blank">a photograph</a>
           by ${t.coverCredit.by}, <a href=${t.coverCredit.licenceUrl} rel="license noopener" target="_blank">${
           t.coverCredit.licence}</a>, adapted.</p>` : nothing}${partWords(partOf(t, cat))}</div>
