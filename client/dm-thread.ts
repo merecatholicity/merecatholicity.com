@@ -632,8 +632,19 @@ export function installDmThread(B: Boot) {
            2026-09-11). The spacer stands behind the bar; its top is where the
            bubbles end. (spacer and form are the composer's, built below.) */
         function endGap() { return spacer.getBoundingClientRect().top - (form.getBoundingClientRect().top - 8); }
+        /* PINNED: the reader is at the foot and should stay there while the
+           thread grows under them (2026-12-15, the owner's report: a long chat
+           opened short of its newest word, desktop and phone). After landing,
+           pictures, videos and link cards near the foot load in and grow the
+           thread; asking nearEnd() AFTER that growth found one picture (up to
+           60vh) already "away", so nothing followed. The pin is set where we
+           put the reader at the foot and changed only by their own scrolling:
+           only a move UP lets go (growth below never moves the page up), and a
+           move down to the foot takes hold again. */
+        var pinned = false, pinY = 0;
         function scrollToEnd(smooth?: boolean) {
           if (smooth && hasNewer) { loadNewer(true); return; }
+          if (!hasNewer) pinned = true;
           var delta = endGap();
           if (delta <= 0) return;
           try { window.scrollBy({ top: delta, left: 0, behavior: (smooth ? 'smooth' : 'instant') as any }); } catch (e) { window.scrollBy(0, delta); }
@@ -757,7 +768,13 @@ export function installDmThread(B: Boot) {
         }
         window.addEventListener('scroll', function () {
           if (jumpRaf) return;
-          jumpRaf = requestAnimationFrame(function () { jumpRaf = 0; updateJump(); });
+          jumpRaf = requestAnimationFrame(function () {
+            jumpRaf = 0;
+            var y = window.scrollY;
+            if (y < pinY - 2 || !pinned) pinned = nearEnd();
+            pinY = y;
+            updateJump();
+          });
         }, { passive: true, signal: bootSig } as any);
         /* The other party's keystrokes, in the thread itself: a bubble of three
            dots at the foot while they type (kept in view when the foot is), and
@@ -1089,7 +1106,7 @@ export function installDmThread(B: Boot) {
         var placeT: any = 0;
         function replace() {
           clearTimeout(placeT);
-          placeT = setTimeout(function () { var atEnd = nearEnd(); place(); if (atEnd) scrollToEnd(); updateJump(); }, 0);
+          placeT = setTimeout(function () { var atEnd = pinned || nearEnd(); place(); if (atEnd) scrollToEnd(); updateJump(); }, 0);
         }
         if (window.ResizeObserver) {
           var ro = new ResizeObserver(replace);
@@ -1586,6 +1603,7 @@ export function installDmThread(B: Boot) {
           if (unreadLine) {
             var top = unreadLine.getBoundingClientRect().top, under = headEl.getBoundingClientRect().bottom + 6;
             if (top < under) { try { window.scrollBy({ top: top - under, left: 0, behavior: 'instant' as any }); } catch (e) { window.scrollBy(0, top - under); } }
+            pinned = nearEnd();   // landed on the unread line, not the foot: growth must not drag it away
           }
           updateJump();
         }
