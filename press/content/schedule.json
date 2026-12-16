@@ -1,5 +1,5 @@
 {
- "revised": "2026-12-14",
+ "revised": "2026-12-15",
  "weeks": [
   {
    "week": "2026-11-09",
@@ -109,10 +109,10 @@
    ],
    "paper": [
     {
-     "slug": "morning-and-evening"
+     "slug": "deuterocanonical-books"
     },
     {
-     "slug": "the-apostolic-fathers"
+     "slug": "books-of-enoch"
     }
    ]
   },
@@ -147,10 +147,10 @@
    ],
    "paper": [
     {
-     "slug": "deuterocanonical-books"
+     "slug": "morning-and-evening"
     },
     {
-     "slug": "books-of-enoch"
+     "slug": "the-apostolic-fathers"
     }
    ]
   },
