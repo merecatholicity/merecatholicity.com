@@ -902,11 +902,14 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
             loading="lazy" decoding="async"></button>`)}</div>
         </section>` : nothing}
         ${t.authorities?.length ? html`<details class="book-authorities">
-          <summary>From the scholarly library</summary>
-          <dl class="book-authorities-list">${t.authorities.map(g => html`
-            <div><dt>${g.field}</dt><dd>${g.scholars.join(", ")}</dd></div>`)}
-          </dl>
-          <p class="book-authorities-note">Published works cited in the introductions and notes. Citation implies no endorsement or affiliation.</p>
+          <summary>Selected Works Cited</summary>
+          <div class="book-authorities-list">${t.authorities.map(g => html`
+            <div class="book-authorities-group">
+              <h3>${g.field}</h3>
+              <ul>${g.scholars.map(w => html`<li>${prose(w)}</li>`)}</ul>
+            </div>`)}
+          </div>
+          <p class="book-authorities-note">Published editions and studies cited in the introductions and notes. Citation implies no endorsement or affiliation.</p>
         </details>` : nothing}
         ${t.contents?.length ? html`<section class="book-toc" aria-labelledby="toc-head">
           <h2 id="toc-head">Contents</h2>

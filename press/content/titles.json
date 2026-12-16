@@ -12236,27 +12236,49 @@
     ],
     "authorities": [
       {
-        "field": "Apocrypha, Text and Canon",
+        "field": "Primary, Patristic and Historical Editions",
         "scholars": [
-          "Bruce M. Metzger",
-          "John J. Collins",
-          "James H. Charlesworth",
-          "R. H. Charles"
+          "R. H. Charles. <i>A Critical History of the Doctrine of a Future Life in Israel, in Judaism, and in Christianity, or Hebrew, Jewish, and Christian Eschatology from Pre-Prophetic Times till the Close of the New Testament Canon (the First Jowett Lectures, Delivered in 1898-99)</i>. 2nd ed., revised and enlarged (Wipf and Stock reprint, Eugene, Oregon, 1999). London: Adam and Charles Black, 1913.",
+          "R. H. Charles, ed. <i>The Apocrypha and Pseudepigrapha of the Old Testament in English</i>, Vol. I: <i>Apocrypha</i>. Oxford: Clarendon Press, 1913.",
+          "Albert Pietersma and Benjamin G. Wright, eds. <i>A New English Translation of the Septuagint, and the Other Greek Translations Traditionally Included Under That Title</i>. First edition. New York and Oxford: Oxford University Press, 2007.",
+          "F. H. A. Scrivener, ed. <i>The Cambridge Paragraph Bible of the Authorized English Version</i>. Cambridge: Cambridge University Press, 1873.",
+          "F. H. A. Scrivener. <i>The Authorized Edition of the English Bible (1611): Its Subsequent Reprints and Modern Representatives</i>. Cambridge: Cambridge University Press, 1884.",
+          "Henry Barclay Swete, ed. <i>The Old Testament in Greek According to the Septuagint</i>, Vol. III: <i>Hosea to 4 Maccabees, Psalms of Solomon, Enoch, The Odes</i>. Cambridge: Cambridge University Press, 1905.",
+          "Joseph Ziegler, ed. <i>Susanna, Daniel, Bel et Draco</i> (Septuaginta XVI.2). Göttingen: Vandenhoeck & Ruprecht, 1954.",
+          "Joseph Ziegler, ed. <i>Sapientia Iesu Filii Sirach</i> (Septuaginta XII.2). Göttingen: Vandenhoeck & Ruprecht, 1965."
         ]
       },
       {
-        "field": "Second Temple Judaism and Biblical Context",
+        "field": "Modern Scholarship",
         "scholars": [
-          "Richard Bauckham",
-          "N. T. Wright"
-        ]
-      },
-      {
-        "field": "Dead Sea Scrolls and Early Jewish Interpretation",
-        "scholars": [
-          "James C. VanderKam",
-          "James L. Kugel",
-          "Loren T. Stuckenbruck"
+          "Richard Bauckham. <i>The Fate of the Dead: Studies on the Jewish and Christian Apocalypses</i>. First edition (SBL paperback reprint, Atlanta, 2008). Leiden: Brill, 1998.",
+          "Richard Bauckham. <i>The Jewish World around the New Testament</i>. Collected Essays I, WUNT 233 (Baker Academic paperback reprint, Grand Rapids, 2010). Tübingen: Mohr Siebeck, 2008.",
+          "Theodore A. Bergren. <i>Sixth Ezra: The Text and Origin</i>. First edition. New York and Oxford: Oxford University Press, 1998.",
+          "Michael F. Bird. <i>1 Esdras: Introduction and Commentary on the Greek Text in Codex Vaticanus</i>. First edition. Leiden and Boston: Brill, 2012.",
+          "James H. Charlesworth, ed. <i>The Old Testament Pseudepigrapha, Volume 1: Apocalyptic Literature and Testaments</i>. Vol. 1 of 2. Garden City, New York: Doubleday & Company, 1983.",
+          "James H. Charlesworth, ed. <i>The Old Testament Pseudepigrapha, Volume 2: Expansions of the \"Old Testament\" and Legends, Wisdom and Philosophical Literature, Prayers, Psalms, and Odes, Fragments of Lost Judeo-Hellenistic Works</i>. Vol. 2 of 2, First Edition. Garden City, New York: Doubleday & Company, 1985.",
+          "John J. Collins. <i>Seers, Sybils and Sages in Hellenistic-Roman Judaism</i>. Leiden, New York, Köln: Brill, 1997.",
+          "Jean Daniélou, trans. and ed. John A. Baker. <i>The Theology of Jewish Christianity</i>. First English edition: a revised and rearranged translation of the French edition of 1958 (Théologie du judéo-christianisme). London: Darton, Longman & Todd, 1964.",
+          "Stephen De Young. <i>Apocrypha: An Introduction to Extra-Biblical Literature</i>. Chesterton, Indiana: Ancient Faith Publishing, 2023.",
+          "Joseph A. Fitzmyer. <i>Tobit</i>. First edition. Berlin and New York: Walter de Gruyter, 2003.",
+          "Jonathan A. Goldstein. <i>I Maccabees: A New Translation with Introduction and Commentary</i>. First edition. Garden City, New York: Doubleday, 1976.",
+          "Jennie Grillo. <i>Daniel After Babylon: The Additions in the History of Interpretation</i>. First edition. Oxford and New York: Oxford University Press, 2024.",
+          "James L. Kugel. <i>Traditions of the Bible: A Guide to the Bible As It Was at the Start of the Common Era</i>. Revised edition of The Bible As It Was (1997), copyright 1997, 1998. Cambridge, Massachusetts, and London: Harvard University Press, 1998.",
+          "Bruce M. Metzger. <i>An Introduction to the Apocrypha</i>. Oxford University Press paperback printing of the 1957 first edition. New York: Oxford University Press, 1957.",
+          "Carey A. Moore. <i>Daniel, Esther, and Jeremiah: The Additions</i>. First edition. Garden City, New York: Doubleday, 1977.",
+          "Carey A. Moore. <i>Judith: A New Translation with Introduction and Commentary</i>. First edition. Garden City, New York: Doubleday, 1985.",
+          "Takamitsu Muraoka. <i>Wisdom of Ben Sira</i>. First edition. Leuven, Paris, and Bristol, CT: Peeters, 2023.",
+          "George W. E. Nickelsburg, ed. Klaus Baltzer. <i>1 Enoch 1: A Commentary on the Book of 1 Enoch, Chapters 1 to 36 and 81 to 108</i>. First edition. Minneapolis: Fortress Press, 2001.",
+          "Gerbern S. Oegema, ed. <i>The Oxford Handbook of the Apocrypha</i>. First edition. New York: Oxford University Press, 2021.",
+          "Daniel R. Schwartz. <i>2 Maccabees</i>. First edition. Berlin and New York: Walter de Gruyter, 2008.",
+          "Michael E. Stone. <i>Fourth Ezra: A Commentary on the Book of Fourth Ezra</i>. First edition. Minneapolis: Fortress Press, 1990.",
+          "Loren T. Stuckenbruck. <i>Angel Veneration and Christology: A Study in Early Judaism and in the Christology of the Apocalypse of John</i>. First edition (revised Princeton Theological Seminary dissertation, 1993). Tübingen: J. C. B. Mohr (Paul Siebeck), 1995.",
+          "Loren T. Stuckenbruck. <i>The Myth of Rebellious Angels: Studies in Second Temple Judaism and New Testament Texts</i>. First edition. Tübingen: Mohr Siebeck, 2014.",
+          "James C. VanderKam. <i>The Dead Sea Scrolls and the Bible</i>. First edition. Grand Rapids, Michigan, and Cambridge, U.K.: Wm. B. Eerdmans Publishing Co., 2012.",
+          "David Winston. <i>The Wisdom of Solomon: A New Translation with Introduction and Commentary</i>. First edition (later Anchor Bible printing). New York: Doubleday, 1979.",
+          "N. T. Wright. <i>The New Testament and the People of God (Christian Origins and the Question of God, Volume One)</i>. First edition (SPCK 1992). London: SPCK (Society for Promoting Christian Knowledge), 1992.",
+          "N. T. Wright. <i>The Resurrection of the Son of God (Christian Origins and the Question of God, Volume Three)</i>. First edition (SPCK 2003). London: SPCK (Society for Promoting Christian Knowledge), 2003.",
+          "N. T. Wright. <i>Paul and the Faithfulness of God (Christian Origins and the Question of God, Volume Four)</i>. First edition (SPCK 2013). London: SPCK (Society for Promoting Christian Knowledge), 2013."
         ]
       }
     ],
@@ -12356,35 +12378,6 @@
           "Index"
         ]
       }
-    ],
-    "authorities": [
-      {
-        "field": "1 Enoch, the Watchers and the Dead Sea Scrolls",
-        "scholars": [
-          "George W. E. Nickelsburg",
-          "James C. VanderKam",
-          "Loren T. Stuckenbruck",
-          "Matthew Black",
-          "R. H. Charles"
-        ]
-      },
-      {
-        "field": "2 Enoch, 3 Enoch and Jewish Mysticism",
-        "scholars": [
-          "Andrei A. Orlov",
-          "Gabriele Boccaccini",
-          "Gershom Scholem"
-        ]
-      },
-      {
-        "field": "Apocalyptic Literature, Qumran and the New Testament",
-        "scholars": [
-          "Richard Bauckham",
-          "James H. Charlesworth",
-          "John J. Collins",
-          "James L. Kugel"
-        ]
-      }
     ]
   },
   {
@@ -12463,32 +12456,6 @@
           "Works Cited",
           "Glossary",
           "Index"
-        ]
-      }
-    ],
-    "authorities": [
-      {
-        "field": "Jubilees, Qumran and Ancient Biblical Interpretation",
-        "scholars": [
-          "James C. VanderKam",
-          "James L. Kugel",
-          "Loren T. Stuckenbruck"
-        ]
-      },
-      {
-        "field": "Apocalypticism, the Dead Sea Scrolls and Pseudepigrapha",
-        "scholars": [
-          "John J. Collins",
-          "James H. Charlesworth",
-          "R. H. Charles"
-        ]
-      },
-      {
-        "field": "Wider Biblical Canons and Second Temple Context",
-        "scholars": [
-          "Bruce M. Metzger",
-          "Richard Bauckham",
-          "N. T. Wright"
         ]
       }
     ]
@@ -12575,37 +12542,6 @@
           "Index"
         ]
       }
-    ],
-    "authorities": [
-      {
-        "field": "Provenance, Genre and Old Testament Pseudepigrapha",
-        "scholars": [
-          "Richard Bauckham",
-          "James H. Charlesworth",
-          "R. H. Charles"
-        ]
-      },
-      {
-        "field": "Patriarchal Traditions and Qumran Parallels",
-        "scholars": [
-          "James L. Kugel",
-          "James C. VanderKam"
-        ]
-      },
-      {
-        "field": "Slavonic Apocalypses and Early Mysticism",
-        "scholars": [
-          "Andrei A. Orlov",
-          "Gershom Scholem"
-        ]
-      },
-      {
-        "field": "Messianism and Early Jewish-Christian Reception",
-        "scholars": [
-          "N. T. Wright",
-          "Jean Daniélou"
-        ]
-      }
     ]
   },
   {
@@ -12684,25 +12620,6 @@
           "Works Cited",
           "Glossary",
           "Index"
-        ]
-      }
-    ],
-    "authorities": [
-      {
-        "field": "Sibylline Oracles and Early Christian Reception",
-        "scholars": [
-          "John J. Collins",
-          "Richard Bauckham",
-          "Jean Daniélou"
-        ]
-      },
-      {
-        "field": "Pseudo-Philo, Joseph and Aseneth and the Letter of Aristeas",
-        "scholars": [
-          "James H. Charlesworth",
-          "Daniel J. Harrington",
-          "Christoph Burchard",
-          "R. J. H. Shutt"
         ]
       }
     ]
@@ -12819,23 +12736,6 @@
           "Index"
         ]
       }
-    ],
-    "authorities": [
-      {
-        "field": "Noncanonical Gospels, Canon and Early Versions",
-        "scholars": [
-          "Simon Gathercole",
-          "Bruce M. Metzger"
-        ]
-      },
-      {
-        "field": "Historical Jesus, Resurrection and Early Christian Traditions",
-        "scholars": [
-          "N. T. Wright",
-          "Richard Bauckham",
-          "Jean Daniélou"
-        ]
-      }
     ]
   },
   {
@@ -12924,21 +12824,6 @@
           "Works Cited",
           "Glossary",
           "Index"
-        ]
-      }
-    ],
-    "authorities": [
-      {
-        "field": "Apocryphal Acts, Canon and Early Versions",
-        "scholars": [
-          "Hans-Josef Klauck",
-          "Bruce M. Metzger"
-        ]
-      },
-      {
-        "field": "Early Syrian Traditions and Reception",
-        "scholars": [
-          "Jean Daniélou"
         ]
       }
     ]
@@ -13061,33 +12946,6 @@
           "Index"
         ]
       }
-    ],
-    "authorities": [
-      {
-        "field": "Apocalypses, Eschatology and Angelology",
-        "scholars": [
-          "Richard Bauckham",
-          "John J. Collins",
-          "R. H. Charles",
-          "Loren T. Stuckenbruck",
-          "N. T. Wright"
-        ]
-      },
-      {
-        "field": "The Odes of Solomon and Syriac Poetry",
-        "scholars": [
-          "James H. Charlesworth",
-          "Sebastian Brock"
-        ]
-      },
-      {
-        "field": "Canon, Later Acts and Early Christian Cosmology",
-        "scholars": [
-          "Bruce M. Metzger",
-          "Hans-Josef Klauck",
-          "Jean Daniélou"
-        ]
-      }
     ]
   },
   {
@@ -13170,27 +13028,6 @@
           "Index"
         ]
       }
-    ],
-    "authorities": [
-      {
-        "field": "Adam and Eve, Syriac Eden and Patristic Restoration",
-        "scholars": [
-          "Gary A. Anderson",
-          "Sebastian Brock",
-          "John Behr",
-          "Jean Daniélou"
-        ]
-      },
-      {
-        "field": "Ancient Jewish, Slavonic and Eastern Adam Traditions",
-        "scholars": [
-          "James L. Kugel",
-          "James H. Charlesworth",
-          "Andrei A. Orlov",
-          "David Allan Hubbard",
-          "Richard Bauckham"
-        ]
-      }
     ]
   },
   {
@@ -13266,17 +13103,6 @@
           "Index"
         ]
       }
-    ],
-    "authorities": [
-      {
-        "field": "Ancient Jewish Biblical Interpretation and Narrative Expansions",
-        "scholars": [
-          "James L. Kugel",
-          "James C. VanderKam",
-          "James H. Charlesworth",
-          "Gary A. Anderson"
-        ]
-      }
     ]
   },
   {
@@ -13347,23 +13173,6 @@
           "Works Cited",
           "Glossary",
           "Index"
-        ]
-      }
-    ],
-    "authorities": [
-      {
-        "field": "Kebra Nagast Sources and Ethiopic Tradition",
-        "scholars": [
-          "David Allan Hubbard",
-          "Bruce M. Metzger",
-          "James C. VanderKam",
-          "George W. E. Nickelsburg"
-        ]
-      },
-      {
-        "field": "Comparative Syriac Symbolism",
-        "scholars": [
-          "Sebastian Brock"
         ]
       }
     ]
@@ -13451,29 +13260,6 @@
           "Works Cited",
           "Glossary",
           "Index"
-        ]
-      }
-    ],
-    "authorities": [
-      {
-        "field": "Jewish Mysticism, the Sefer Yetzirah and the Zohar",
-        "scholars": [
-          "Gershom Scholem",
-          "Aryeh Kaplan"
-        ]
-      },
-      {
-        "field": "Merkabah, Metatron and Ancient Jewish Antecedents",
-        "scholars": [
-          "Andrei A. Orlov",
-          "Loren T. Stuckenbruck",
-          "James H. Charlesworth"
-        ]
-      },
-      {
-        "field": "Early Christian Symbolic Theology",
-        "scholars": [
-          "Jean Daniélou"
         ]
       }
     ]
@@ -13587,33 +13373,6 @@
           "Index of Gnostic Teachers, Fragments and Testimonia",
           "Index of Scripture",
           "General Index"
-        ]
-      }
-    ],
-    "authorities": [
-      {
-        "field": "Gnostic Sources, Nag Hammadi and Specialist Commentary",
-        "scholars": [
-          "Bentley Layton",
-          "David Brakke",
-          "Marvin W. Meyer",
-          "M. David Litwa",
-          "Frank Williams",
-          "Elaine H. Pagels",
-          "Karen L. King",
-          "Tuomas Rasimus",
-          "Christoph Markschies",
-          "Erin Evans",
-          "Robert Pierce Casey"
-        ]
-      },
-      {
-        "field": "St. Irenaeus, the Canon and Early Christian Theology",
-        "scholars": [
-          "John Behr",
-          "Simon Gathercole",
-          "Bruce M. Metzger",
-          "Jean Daniélou"
         ]
       }
     ]
