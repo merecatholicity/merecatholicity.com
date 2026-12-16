@@ -4,6 +4,8 @@ import { fitCover } from "./cover.ts";
 
 interface ZoomItem {
   src: string;
+  /** A sharper rendering (`-hd.webp`), swapped in once the reader zooms past 100%. */
+  hd?: string;
   alt: string;
   caption: string;
   pillLabel: string;
@@ -105,6 +107,7 @@ function syncZoomUI(): void {
   parts.zoomTrack.setAttribute("aria-valuenow", String(pctInt));
   parts.zoomTrack.setAttribute("aria-valuetext", `${pctInt}%`);
   parts.zoomReadout.textContent = `${pctInt}%`;
+  if (zoom > MIN_ZOOM) loadHd();
   parts.zoomOutBtn.disabled = zoom <= MIN_ZOOM + 0.001;
   parts.zoomInBtn.disabled = zoom >= MAX_ZOOM - 0.001;
 }
@@ -318,11 +321,39 @@ function updatePillsActive(): void {
   }
 }
 
+// The page's image is sized for the screen, so at 200-400% its type went soft (owner,
+// 2026-12-15). The first zoom fetches the item's sharper `-hd.webp` and swaps it in once it has
+// decoded, pinning the image's laid-out size first so the larger file never grows its box.
+let hdSeq = 0;
+function loadHd(): void {
+  if (!parts) return;
+  const item = items[index];
+  const img = parts.img;
+  if (!item?.hd || img.dataset.hd === item.hd) return;
+  img.dataset.hd = item.hd;
+  const seq = ++hdSeq;
+  const pre = new Image();
+  pre.decoding = "async";
+  pre.src = item.hd;
+  pre.decode().then(() => {
+    if (seq !== hdSeq || !parts || parts.img.dataset.hd !== item.hd) return;
+    if (img.offsetWidth && img.offsetHeight) {
+      img.style.width = `${img.offsetWidth}px`;
+      img.style.height = `${img.offsetHeight}px`;
+    }
+    img.src = item.hd!;
+  }, () => { /* the screen-sized image stays */ });
+}
+
 function showAt(nextIndex: number): void {
   if (!parts || !items.length) return;
   resetZoom();
   index = ((nextIndex % items.length) + items.length) % items.length;
   const item = items[index]!;
+  hdSeq += 1;
+  delete parts.img.dataset.hd;
+  parts.img.style.width = "";
+  parts.img.style.height = "";
   parts.img.src = item.src;
   parts.img.alt = item.alt;
   parts.caption.textContent = item.caption;
@@ -742,7 +773,8 @@ function ensureDialog(): DialogParts {
       else if (act === "reset") resetZoom();
       return;
     }
-    if (target.closest(".lb-zoom-rail, .lb-foot")) return;
+    // The page buttons (‹ › and the Front/Back/1-6 pills) live INSIDE .lb-foot: they are read
+    // before the rail-and-foot guard, which used to swallow every one of them (owner, 2026-12-15).
     const stepBtn = target.closest<HTMLElement>("[data-lb-step]");
     if (stepBtn) {
       stepBy(Number(stepBtn.dataset.lbStep || 0));
@@ -753,6 +785,7 @@ function ensureDialog(): DialogParts {
       goToIndex(Number(pillBtn.dataset.lbIndex || 0));
       return;
     }
+    if (target.closest(".lb-zoom-rail, .lb-foot")) return;
     // On desktop fine pointer: clicking the image at 1x zooms in (never closes accidentally while
     // inspecting); clicking while zoomed stays open (use backdrop, x, or Esc to close).
     if (isFinePointer() && target.closest(".lb-img")) {
@@ -839,6 +872,7 @@ function openFrom(trigger: HTMLElement, focusTarget: HTMLElement, fromKeyboard: 
     }
     collected.push({
       src,
+      hd: el.dataset.zoomHd || undefined,
       alt: el.dataset.zoomAlt ?? "",
       caption,
       pillLabel,

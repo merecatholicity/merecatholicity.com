@@ -842,12 +842,14 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
           <button type="button" class="cover-zoom cover-slide"
             data-cover-panel="front"
             data-zoom-src="/covers/${t.cover}.webp"
+            data-zoom-hd=${t.coverHd ? `/covers/${t.cover}-hd.webp` : nothing}
             data-zoom-alt="Front cover of ${t.title}"
             data-zoom-caption="Front cover"
             aria-label="Zoom front cover of ${t.title}">${cover(t, "(max-width: 720px) 70vw, 340px", true)}</button>
           <button type="button" class="cover-zoom cover-slide cover-zoom-back"
             data-cover-panel="back"
             data-zoom-src="/covers/${t.backCover}.webp"
+            data-zoom-hd=${t.backCoverHd ? `/covers/${t.backCover}-hd.webp` : nothing}
             data-zoom-alt="Back cover of ${t.title}"
             data-zoom-caption="Back cover"
             aria-label="Zoom back cover of ${t.title}">${coverPicture(t.backCover, `Back cover of ${t.title}`,
@@ -868,6 +870,7 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
         </button>
       </div>` : html`<button type="button" class="cover-zoom"
         data-zoom-src="/covers/${t.cover}.webp"
+        data-zoom-hd=${t.coverHd ? `/covers/${t.cover}-hd.webp` : nothing}
         data-zoom-alt="Front cover of ${t.title}"
         data-zoom-caption="Front cover"
         aria-label="Zoom front cover of ${t.title}">${cover(t, "(max-width: 720px) 70vw, 340px", true)}</button><p class="cover-hint">Click cover to zoom</p>`}${t.coverCredit ? html`
@@ -897,7 +900,7 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
         ${t.gallery?.length ? html`<section class="book-gallery" aria-labelledby="gallery-head">
           <h2 id="gallery-head">From the publisher</h2>
           <div class="book-gallery-grid">${t.gallery.map(g => html`<button type="button" class="gallery-item"
-            data-zoom-src="/${g.src}" data-zoom-alt=${g.alt} data-zoom-caption=${g.alt}><img
+            data-zoom-src="/${g.src}" data-zoom-hd=${g.hd ? `/${g.hd}` : nothing} data-zoom-alt=${g.alt} data-zoom-caption=${g.alt}><img
             src="/${g.src}" alt=${g.alt} width=${g.width ?? nothing} height=${g.height ?? nothing}
             loading="lazy" decoding="async"></button>`)}</div>
         </section>` : nothing}
