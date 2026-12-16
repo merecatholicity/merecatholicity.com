@@ -18,6 +18,7 @@ const isTemplate = (v: unknown): v is TemplateResult => typeof v === 'object' &&
 const flat = (v: unknown): string => v === nothing || v == null || v === false ? ''
   : Array.isArray(v) ? v.map(flat).join('')
   : typeof v === 'object' && '_$litDirective$' in v && 'values' in v ? flat((v as { values: unknown[] }).values.at(-1))
+  : typeof v === 'object' && '_$litDirective$' in v && 'values' in v ? flat((v as { values: unknown[] }).values.at(-1))
   : isTemplate(v) ? v.strings.reduce((out, s, i) => out + s + (i < v.values.length ? flat(v.values[i]) : ''), '')
   : typeof v === 'function' ? '' : String(v);
 
