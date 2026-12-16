@@ -483,7 +483,7 @@ main > .filter:first-child { margin-top: 18px; }
   display: inline-block; padding: 6px 14px; border: 1px solid var(--rule); border-radius: 999px;
   font: 0.85rem var(--font-sans); color: var(--muted); text-decoration: none; white-space: nowrap;
 }
-.chips a:hover { color: var(--ink); border-color: var(--muted-c); }
+.chips a:hover, .chips a[data-near] { color: var(--ink); border-color: var(--muted-c); }
 .chips a[aria-current="page"] { background: var(--gold); border-color: var(--gold); color: #1d160a; font-weight: 600; }
 .filter-menu { display: none; align-items: center; gap: 10px; font: 0.8rem var(--font-sans); color: var(--faint);
   letter-spacing: 0.08em; text-transform: uppercase; }
