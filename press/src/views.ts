@@ -825,50 +825,78 @@ function volumeSet(t: Title, vols: Title[]): TemplateResult | typeof nothing {
   </section>`;
 }
 
+/** An interior spread of the book, drawn from its pages (render_spreads.py names it "-spread-"). */
+type GalleryItem = NonNullable<Title["gallery"]>[number];
+const isSpread = (g: GalleryItem) => /-spread-/.test(g.src);
+/** A carousel picture's short name, under its dots: the A+ plate's own headline where it has one. */
+const plateLabel = (g: GalleryItem) => isSpread(g) ? "Inside the book" : g.caption?.headline ?? "From the publisher";
+
 function titlePage(t: Title, cat: Catalogue): TemplateResult {
   const c = collectionOf(t, cat);
   const vols = setOf(t, cat);
   // Two ways back, stacked: to the whole catalogue, and to the shelf this book stands on.
   const shelf = c ?? cat.press.originals;
   const ids = contentsIds(t);
+  // The cover's carousel holds every picture the page has (owner, 2026-12-16: "it is not obvious
+  // there are more than two images"): the front, the back, then each spread and A+ plate. A book
+  // with pages to show wears the "Look inside" ribbon, which opens the viewer on the first spread.
+  const plates = t.gallery ?? [];
+  const slides = ["Front cover", ...(t.backCover ? ["Back cover"] : []), ...plates.map(plateLabel)];
+  const firstSpread = plates.findIndex(isSpread);
+  const inside = firstSpread < 0 ? -1 : firstSpread + (t.backCover ? 2 : 1);
   return html`
     <nav class="back" aria-label="Back">
       <a href="/#books">Back to All Books</a>
       <a href=${backTo(t, shelf, cat)}>Back to ${shelfName(shelf, cat)}</a>
     </nav>
     <article class="book">
-      <div class="book-cover">${t.backCover ? html`<div class="cover-stage">
-        <div class="cover-track" tabindex="0" role="region" aria-label="Book covers">
+      <div class="book-cover">${slides.length > 1 ? html`<div class="cover-stage">
+        <div class="cover-track" tabindex="0" role="region" aria-label="Book images">
           <button type="button" class="cover-zoom cover-slide"
             data-cover-panel="front"
+            data-cover-label="Front cover"
             data-zoom-src="/covers/${t.cover}.webp"
             data-zoom-hd=${t.coverHd ? `/covers/${t.cover}-hd.webp` : nothing}
             data-zoom-alt="Front cover of ${t.title}"
             data-zoom-caption="Front cover"
-            aria-label="Zoom front cover of ${t.title}">${cover(t, "(max-width: 720px) 70vw, 340px", true)}</button>
+            aria-label="Zoom front cover of ${t.title}">${cover(t, "(max-width: 720px) 70vw, 340px", true)}</button>${t.backCover ? html`
           <button type="button" class="cover-zoom cover-slide cover-zoom-back"
             data-cover-panel="back"
+            data-cover-label="Back cover"
             data-zoom-src="/covers/${t.backCover}.webp"
             data-zoom-hd=${t.backCoverHd ? `/covers/${t.backCover}-hd.webp` : nothing}
             data-zoom-alt="Back cover of ${t.title}"
             data-zoom-caption="Back cover"
             aria-label="Zoom back cover of ${t.title}">${coverPicture(t.backCover, `Back cover of ${t.title}`,
-              t.backCoverSize ?? t.coverSize, "(max-width: 720px) 70vw, 340px", false, false)}</button>
-        </div>
-        <button type="button" class="cover-arrow cover-prev" data-cover-step="-1" aria-label="Previous cover" disabled>‹</button>
-        <button type="button" class="cover-arrow cover-next" data-cover-step="1" aria-label="Next cover">›</button>
+              t.backCoverSize ?? t.coverSize, "(max-width: 720px) 70vw, 340px", false, false)}</button>` : nothing}${
+          plates.map(g => html`
+          <button type="button" class="cover-zoom cover-slide cover-plate"
+            data-cover-panel=${isSpread(g) ? "spread" : "plate"}
+            data-cover-label=${plateLabel(g)}
+            data-zoom-src="/${g.src}" data-zoom-hd=${g.hd ? `/${g.hd}` : nothing} data-zoom-alt=${g.alt} data-zoom-caption=${g.alt}
+            data-zoom-head=${g.caption?.headline ?? nothing} data-zoom-dek=${g.caption?.headline2 ?? nothing}
+            data-zoom-body=${g.caption?.body ?? nothing}
+            aria-label="Zoom: ${g.alt}"><img src="/${g.src}" alt=${g.alt} width=${g.width ?? nothing} height=${g.height ?? nothing}
+            loading="lazy" decoding="async"></button>`)}
+        </div>${inside >= 0 ? html`
+        <span class="look-inside-wrap"><button type="button" class="look-inside" data-cover-look=${inside}
+          aria-label="Look inside ${t.title}">Look inside</button></span>` : nothing}
+        <button type="button" class="cover-arrow cover-prev" data-cover-step="-1" aria-label="Previous image">‹</button>
+        <button type="button" class="cover-arrow cover-next" data-cover-step="1" aria-label="Next image">›</button>
       </div>
-      <div class="cover-switcher" role="group" aria-label="Cover views">
+      <div class="cover-switcher" role="group" aria-label="Book images">${slides.length === 2 && t.backCover ? html`
         <div class="cover-pills">
-          <button type="button" class="cover-pill" data-cover-side="front" aria-pressed="true"><span class="cover-dot" aria-hidden="true"></span><span>Front</span></button>
-          <button type="button" class="cover-pill" data-cover-side="back" aria-pressed="false"><span class="cover-dot" aria-hidden="true"></span><span>Back</span></button>
-        </div>
-        <span class="cover-count" aria-live="polite">1 / 2</span>
-        <button type="button" class="cover-zoom-btn" data-cover-zoom="active" aria-label="Zoom active cover">
+          <button type="button" class="cover-pill" data-cover-go="0" aria-pressed="true"><span class="cover-dot" aria-hidden="true"></span><span>Front</span></button>
+          <button type="button" class="cover-pill" data-cover-go="1" aria-pressed="false"><span class="cover-dot" aria-hidden="true"></span><span>Back</span></button>
+        </div>` : html`
+        <div class="cover-dots">${slides.map((label, i) => html`<button type="button" class="cover-dotbtn" data-cover-go=${i}
+          aria-label=${label} aria-pressed=${i === 0 ? "true" : "false"}></button>`)}</div>`}
+        <span class="cover-count" aria-live="polite">1 / ${slides.length}</span>
+        <button type="button" class="cover-zoom-btn" data-cover-zoom="active" aria-label="Zoom the image shown">
           <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/><path d="M11 8v6M8 11h6"/></svg>
           <span>Zoom</span>
         </button>
-      </div>` : html`<button type="button" class="cover-zoom"
+      </div>${slides.length > 2 ? html`<p class="cover-label" aria-hidden="true">Front cover</p>` : nothing}` : html`<button type="button" class="cover-zoom"
         data-zoom-src="/covers/${t.cover}.webp"
         data-zoom-hd=${t.coverHd ? `/covers/${t.cover}-hd.webp` : nothing}
         data-zoom-alt="Front cover of ${t.title}"
