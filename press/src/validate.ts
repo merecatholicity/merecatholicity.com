@@ -289,6 +289,8 @@ export function applyRelease(cat: Catalogue, opts: ReleaseOpts): Title {
   if (opts.feature !== false && !isNewman(t)) {
     cat.press.featured = [t.slug, ...cat.press.featured.filter(s => s !== t.slug)];
   }
+  // A book that goes on sale joins the Featured view too (owner, 2026-12-16), Newman included.
+  if (opts.feature !== false && cat.press.home && !cat.press.home.includes(t.slug)) cat.press.home.push(t.slug);
 
   if (cat.schedule) {
     for (const w of cat.schedule.weeks) {
