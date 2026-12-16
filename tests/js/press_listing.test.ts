@@ -534,13 +534,19 @@ test('backCover switcher, cover zoom button, and publisher gallery validate and 
 
   const richHtml = flat(page({ kind: 'title', title: c.titles[0]! }, c)).replace(/\s+/g, ' ');
   assert.ok(!richHtml.includes('cover-hint'));
-  assert.match(richHtml, /<button type="button" class="cover-zoom cover-zoom-back" hidden data-zoom-src="\/covers\/v1-back\.webp"/);
+  assert.ok(richHtml.includes('<div class="cover-stage">'));
+  assert.match(richHtml, /<div class="cover-track" tabindex="?0"? role="region" aria-label="Book covers">/);
+  assert.match(richHtml, /<button type="button" class="cover-zoom cover-slide" data-cover-panel="front" data-zoom-src="\/covers\/v1\.webp"/);
+  assert.match(richHtml, /<button type="button" class="cover-zoom cover-slide cover-zoom-back" data-cover-panel="back" data-zoom-src="\/covers\/v1-back\.webp"/);
   assert.match(richHtml, /\/covers\/v1-back-360\.webp 360w, \/covers\/v1-back-480\.webp 480w, \/covers\/v1-back\.webp 1000w/);
   assert.match(richHtml, /<img src="\/covers\/v1-back\.jpg" width="?1000"? height="?1500"?[^>]*loading="?lazy"?/);
+  assert.ok(richHtml.includes('<button type="button" class="cover-arrow cover-prev" data-cover-step="-1" aria-label="Previous cover" disabled>‹</button>'));
+  assert.ok(richHtml.includes('<button type="button" class="cover-arrow cover-next" data-cover-step="1" aria-label="Next cover">›</button>'));
   assert.ok(richHtml.includes('<div class="cover-switcher" role="group" aria-label="Cover views">'));
-  assert.ok(richHtml.includes('<button type="button" data-cover-side="front" aria-pressed="true">Front</button>'));
-  assert.ok(richHtml.includes('<button type="button" data-cover-side="back" aria-pressed="false">Back</button>'));
-  assert.ok(richHtml.includes('<button type="button" data-cover-zoom="active">Zoom</button>'));
+  assert.match(richHtml, /<button type="button" class="cover-pill" data-cover-side="front" aria-pressed="true"><span class="cover-dot" aria-hidden="true"><\/span><span>Front<\/span><\/button>/);
+  assert.match(richHtml, /<button type="button" class="cover-pill" data-cover-side="back" aria-pressed="false"><span class="cover-dot" aria-hidden="true"><\/span><span>Back<\/span><\/button>/);
+  assert.ok(richHtml.includes('<span class="cover-count" aria-live="polite">1 / 2</span>'));
+  assert.match(richHtml, /<button type="button" class="cover-zoom-btn" data-cover-zoom="active" aria-label="Zoom active cover">/);
 
   const descIdx = richHtml.indexOf('<div class="book-desc">');
   const galIdx = richHtml.indexOf('<section class="book-gallery" aria-labelledby="gallery-head">');
