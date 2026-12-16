@@ -135,7 +135,7 @@ export interface Title {
    *  cover on the title's own page. `source` is the picture's page, `licenceUrl` its licence. */
   coverCredit?: { by: string; source: string; licence: string; licenceUrl: string };
   /** A+ / interior showcase plates under content/aplus/<slug>/, shown below the description. */
-  gallery?: { src: string; alt: string; width?: number; height?: number }[];
+  gallery?: { src: string; alt: string; width?: number; height?: number; hd?: string }[];
   /** The short blurb: the card and the head of the title's page. Empty until it is written: the
    *  page then shows the collection's own words. */
   lead: string[];
@@ -172,6 +172,11 @@ export interface Title {
   coverSize?: [number, number];
   /** The back cover's size in pixels at 1000 wide, computed by scripts/build.ts: never written in titles.json. */
   backCoverSize?: [number, number];
+  /** Set by scripts/build.ts when covers/<cover>-hd.webp (and <backCover>-hd.webp) exist: the
+   *  sharp renderings the image viewer swaps in once the reader zooms. Never written in titles.json;
+   *  a gallery plate's own `hd` (its `<stem>-hd.webp`) is found the same way. */
+  coverHd?: boolean;
+  backCoverHd?: boolean;
 }
 
 /** One title's slot in a week of the release schedule (content/schedule.json, written by the

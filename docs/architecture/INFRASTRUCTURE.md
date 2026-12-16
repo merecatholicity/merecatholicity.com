@@ -110,6 +110,7 @@ on page one.)
 - **Lérins Press: a part's words leave the shelf and stand under the cover of its titles (2026-11-28)** — `log/2026-11.md`
 - **A title is on sale when ANY format is, not only its paperback** — `log/2026-11.md`
 - **A short shelf is drawn whole, and a collection names its next releases** — `log/2026-12.md`
+- **The press's image viewer: its page buttons answer, and zoom is sharp** — `log/2026-12.md`
 
 ### Build system
 

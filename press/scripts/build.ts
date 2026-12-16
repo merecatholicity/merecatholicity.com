@@ -7,7 +7,7 @@
 // Deterministic: nothing here reads the clock. Dates come from content/titles.json, and
 // asset names carry content hashes, so a rebuild of the same sources gives the same bytes.
 import { createHash } from "node:crypto";
-import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build, transformSync } from "esbuild";
@@ -81,6 +81,8 @@ for (const t of titles) {
   }
   const [w, h] = jpegSize(readFileSync(join(ROOT, "content/covers", `${t.cover}.jpg`)));
   t.coverSize = [1000, Math.round(h * 1000 / w)];
+  // The sharp renderings the viewer swaps in on zoom (optional: without one, zoom scales the page's image).
+  t.coverHd = existsSync(join(ROOT, "content/covers", `${t.cover}-hd.webp`)) || undefined;
 
   if (t.backCover) {
     for (const f of [`${t.backCover}.webp`, `${t.backCover}-480.webp`, `${t.backCover}-360.webp`, `${t.backCover}.jpg`]) {
@@ -89,6 +91,7 @@ for (const t of titles) {
     }
     const [bw, bh] = jpegSize(readFileSync(join(ROOT, "content/covers", `${t.backCover}.jpg`)));
     t.backCoverSize = [1000, Math.round(bh * 1000 / bw)];
+    t.backCoverHd = existsSync(join(ROOT, "content/covers", `${t.backCover}-hd.webp`)) || undefined;
   }
 
   if (t.gallery) {
@@ -100,6 +103,8 @@ for (const t of titles) {
       const [gw, gh] = buf.toString("ascii", 0, 4) === "RIFF" ? webpSize(buf) : jpegSize(buf);
       g.width = gw;
       g.height = gh;
+      const hd = g.src.replace(/\.(webp|jpe?g|png)$/, "-hd.webp");
+      if (hd !== g.src && existsSync(join(ROOT, "content", hd))) g.hd = hd;
     }
   }
 }
