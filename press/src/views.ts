@@ -486,9 +486,10 @@ function collectionShelf(c: Collection, cat: Catalogue, placed: Placed[], named:
   const name = shelfName(c, cat);
   const mine = placed.filter(s => s.c === c);
   if (!mine.length) return nothing;
-  // On the Featured view, once a shelf's picks are all drawn, a door to the rest of it on its own page.
+  // On the Featured view, once a shelf's picks are all drawn, a door to its own page: every shelf has one, the
+  // divider between shelves, even where Featured shows it whole (owner, 2026-12-16).
   const total = homeOrder ? bookCount(inCollection(c, cat)) : 0;
-  const rest = homeOrder && mine.length === homeOrder.filter(s => s.c === c).length && total > bookCount(mine)
+  const rest = homeOrder && mine.length === homeOrder.filter(s => s.c === c).length
     ? html`<p class="shelf-all"><a href=${pathOf({ kind: "collection", collection: c })}>See all ${total} ${
       total === 1 ? "title" : "titles"} in the ${name}</a></p>` : nothing;
   const run = (cards: Placed[]) =>
