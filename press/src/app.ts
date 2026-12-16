@@ -11,6 +11,7 @@ import { bindSignup } from "./signup.ts";
 import { bindCarousel } from "./carousel.ts";
 import { bindArt } from "./art.ts";
 import { bindCorner, bindTheme } from "./theme.ts";
+import { bindChipSpy } from "./chipspy.ts";
 import { bindAnchors, measureStick } from "./anchors.ts";
 import { bindCover, fitCover } from "./cover.ts";
 import { bindLightbox, bindCoverPager, resetCoverView } from "./lightbox.ts";
@@ -77,6 +78,7 @@ if (cat && root) {
     bindCarousel(root);
     bindCoverPager(root);
     bindTheme(root, routeOf(path, cat));
+    bindChipSpy(root, routeOf(path, cat));
     measureStick();
     fitCover();
     bindSchedule(root);

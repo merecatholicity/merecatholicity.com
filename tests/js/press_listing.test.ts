@@ -436,6 +436,26 @@ test('Lérins Newman never rides the home carousel: release skips it, validation
   assert.throws(() => validateCatalogue(c), /Newman title/);
 });
 
+test('Featured (the home page) shows press.json home only, every shelf at least one, a See all door, no Coming soon', () => {
+  const c = makeValidCatalogue(); // v1 and v2 on one shelf, neither on sale
+  c.press.featured = [];
+  c.press.home = ['v1'];
+  validateCatalogue(c);
+  const html = flat(page({ kind: 'home' }, c)).replace(/\s+/g, ' ');
+  assert.match(html, /href="\/titles\/v1\/"/);
+  assert.doesNotMatch(html, /href="\/titles\/v2\/"/);
+  assert.match(html, /class="shelf-all"><a href="?\/collections\/newman\/"?>See all in the Lérins Newman Collection</);
+  assert.doesNotMatch(html, /Coming soon/);
+  assert.match(html, />Featured<\/a>/);
+  c.press.home = ['nope'];
+  assert.throws(() => validateCatalogue(c), /home: unknown title/);
+  c.press.home = [];
+  assert.throws(() => validateCatalogue(c), /every collection shows at least one/);
+  c.press.home = ['v1'];
+  applyRelease(c, { slug: 'v2', paper: 'B0HVGNHTX2', date: '2026-12-16' });
+  assert.deepEqual(c.press.home, ['v1', 'v2']);
+});
+
 test('normalizeAmazonUrl and applyRelease synchronize titles, featured, schedule, and set UI', () => {
   assert.equal(normalizeAmazonUrl(' B0HVGNHTXN '), 'https://www.amazon.com/dp/B0HVGNHTXN');
   assert.equal(normalizeAmazonUrl('https://www.amazon.com/dp/B0HVGNHTXN'), 'https://www.amazon.com/dp/B0HVGNHTXN');

@@ -210,6 +210,21 @@ export function validateCatalogue(cat: Catalogue): void {
       throw new Error(`featured: "${slug}" is a Newman title; Lérins Newman never rides the home carousel (its shelf follows it)`);
   }
 
+  if (cat.press.home) {
+    const homeSeen = new Set<string>();
+    for (const slug of cat.press.home) {
+      if (!bySlug.has(slug)) throw new Error(`home: unknown title slug "${slug}"`);
+      if (homeSeen.has(slug)) throw new Error(`home: duplicate title slug "${slug}"`);
+      homeSeen.add(slug);
+    }
+    // Every shelf shows on the Featured view (owner, 2026-12-16): at least one of its titles.
+    for (const c of cat.press.collections) {
+      const on = cat.titles.filter(t => t.collection?.slug === c.slug);
+      if (on.length && !on.some(t => homeSeen.has(t.slug)))
+        throw new Error(`home: no title of "${c.slug}"; every collection shows at least one on the Featured view`);
+    }
+  }
+
   validateCollections(cat);
   validateSets(cat.titles);
   validateUnlinkedVolumes(cat.titles);
@@ -274,6 +289,8 @@ export function applyRelease(cat: Catalogue, opts: ReleaseOpts): Title {
   if (opts.feature !== false && !isNewman(t)) {
     cat.press.featured = [t.slug, ...cat.press.featured.filter(s => s !== t.slug)];
   }
+  // A book that goes on sale joins the Featured view too (owner, 2026-12-16), Newman included.
+  if (opts.feature !== false && cat.press.home && !cat.press.home.includes(t.slug)) cat.press.home.push(t.slug);
 
   if (cat.schedule) {
     for (const w of cat.schedule.weeks) {
