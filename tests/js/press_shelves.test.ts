@@ -154,7 +154,7 @@ test('a title\'s Contents groups: an id in words, a second of one name numbered,
 test('a title page of a part with words draws them under its cover, with the part\'s name; others none', () => {
   const titleOf = (slug: string) => flat(page({ kind: 'title', title: cat.titles.find(t => t.slug === slug)! }, cat)).replace(/\s+/g, ' ');
   const s = titleOf('s1');
-  assert.match(s, /<div class="book-cover"> ?<picture class="cover">[^]*?<\/picture> ?<aside class="part-words" aria-label="About South"> ?<p class="part-words-name">South<\/p><p>First words.<\/p><p>Second words.<\/p><\/aside><\/div> ?<div class="book-text">/);
+  assert.match(s, /<div class="book-cover"> ?<button[^>]*class="cover-zoom"[^>]*><picture class="cover">[^]*?<\/picture><\/button>[^]*?<aside class="part-words" aria-label="About South"> ?<p class="part-words-name">South<\/p><p>First words.<\/p><p>Second words.<\/p><\/aside><\/div> ?<div class="book-text">/);
   assert.equal(count(s, 'First words.'), 1);
   // a part without words, and a book shelved in the worded part only by alsoIn, draw none
   for (const slug of ['n1', 'lodge-book', 'o1', 'orig']) assert.ok(!titleOf(slug).includes('part-words'), slug);
