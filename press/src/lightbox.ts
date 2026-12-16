@@ -472,6 +472,22 @@ function stepBy(delta: number, swipeDx?: number): void {
   goToIndex(index + delta, offsetX);
 }
 
+// A new opening stops every animation on the big image, its handlers first. A close still
+// running when the reader reopens would otherwise fire its oncancel a frame later (animation
+// events are queued) and shut the new view; and a fade's `fill: forwards` (opacity 0) left on
+// the image would keep it dark (owner, 2026-12-16: "the image does not load").
+function stopImgAnimations(): void {
+  if (!parts) return;
+  const img = parts.img;
+  const anims = typeof img.getAnimations === "function" ? img.getAnimations() : activeAnim ? [activeAnim] : [];
+  for (const a of anims) {
+    a.onfinish = null;
+    a.oncancel = null;
+    a.cancel();
+  }
+  activeAnim = null;
+}
+
 function finishClose(): void {
   if (!parts) return;
   // The fade-out close holds its last frame (fill: "forwards"): left on the image it kept the NEXT
@@ -946,8 +962,7 @@ function openFrom(trigger: HTMLElement, focusTarget: HTMLElement, fromKeyboard: 
   const token = ++openToken;
 
   const p = ensureDialog();
-  activeAnim?.cancel();
-  activeAnim = null;
+  stopImgAnimations();
   activePointers.clear();
   drag = null;
   justDragged = false;
