@@ -38,6 +38,7 @@
     "the-confessions-of-st-augustine",
     "the-brothers-karamazov",
     "the-pursuit-of-god",
+    "daily-readings-for-the-year-journaling-edition",
     "the-princess-and-the-goblin-and-the-princess-and-curdie",
     "the-apostolic-fathers",
     "a-christmas-carol-the-chimes-the-cricket-on-the-hearth",
@@ -217,12 +218,12 @@
       ],
       "parts": [
         {
-          "slug": "books",
-          "name": "Devotional books"
-        },
-        {
           "slug": "workbooks",
           "name": "Devotional workbooks"
+        },
+        {
+          "slug": "books",
+          "name": "Devotional books"
         }
       ]
     },
