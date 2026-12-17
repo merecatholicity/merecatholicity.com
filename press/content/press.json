@@ -215,7 +215,16 @@
       "about": [
         "The books Christians have prayed with for sixteen centuries: Augustine's Confessions, written as one long prayer, the English mystics, the Imitation of Christ, Teresa of Ávila and John of the Cross, Francis de Sales and Brother Lawrence, William Law, Thérèse of Lisieux, A. W. Tozer and Oswald Chambers."
       ],
-      "parts": []
+      "parts": [
+        {
+          "slug": "books",
+          "name": "Devotional books"
+        },
+        {
+          "slug": "journals",
+          "name": "Journals"
+        }
+      ]
     },
     {
       "slug": "lerins-reformation",
