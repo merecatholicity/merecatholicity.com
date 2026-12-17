@@ -3226,7 +3226,7 @@
     "collection": {
       "slug": "lerins-devotions",
       "no": 1,
-      "part": ""
+      "part": "books"
     },
     "lead": [
       "Augustine’s account of his life to the year of his conversion, told as a prayer addressed to God, written as bishop of Hippo in North Africa about 397–400."
@@ -3295,7 +3295,7 @@
     "collection": {
       "slug": "lerins-devotions",
       "no": 2,
-      "part": ""
+      "part": "books"
     },
     "lead": [
       "An anonymous English guide to contemplative prayer, written in the second half of the fourteenth century by a priest whose name is lost."
@@ -3323,7 +3323,7 @@
     "collection": {
       "slug": "lerins-devotions",
       "no": 3,
-      "part": ""
+      "part": "books"
     },
     "lead": [
       "The showings of Julian of Norwich, sixteen visions received in May 1373 and the long reflection on them that she wrote in the following decades in her anchorhold at Norwich."
@@ -3349,7 +3349,7 @@
     "collection": {
       "slug": "lerins-devotions",
       "no": 4,
-      "part": ""
+      "part": "books"
     },
     "lead": [
       "Four books of counsel on the inward life and the sacrament of the altar, written in Latin in the early fifteenth century by Thomas à Kempis, a canon regular at Mount St. Agnes near Zwolle."
@@ -3418,7 +3418,7 @@
     "collection": {
       "slug": "lerins-devotions",
       "no": 5,
-      "part": ""
+      "part": "books"
     },
     "lead": [
       "Teresa of Ávila’s account of the soul as a castle of seven mansions, through which it passes inward toward union with God, written for her Discalced Carmelite nuns in 1577."
@@ -3446,7 +3446,7 @@
     "collection": {
       "slug": "lerins-devotions",
       "no": 6,
-      "part": ""
+      "part": "books"
     },
     "lead": [
       "John of the Cross’s poem of eight stanzas on the soul’s going out by night to meet God, with his prose commentary on its purification, written in Spain in the 1580s."
@@ -3474,7 +3474,7 @@
     "collection": {
       "slug": "lerins-devotions",
       "no": 7,
-      "part": ""
+      "part": "books"
     },
     "lead": [
       "Francis de Sales’s guide to a devout life lived in the world, addressed to “Philothea,” first published at Lyon in 1609 by the bishop of Geneva."
@@ -3514,7 +3514,7 @@
     "collection": {
       "slug": "lerins-devotions",
       "no": 8,
-      "part": ""
+      "part": "books"
     },
     "lead": [
       "Two French writings on prayer in the round of daily work: the conversations, letters and maxims of Brother Lawrence, a Carmelite lay brother in Paris who died in 1691, and Abandonment to Divine Providence, from the teaching of the Jesuit Jean-Pierre de Caussade."
@@ -3555,7 +3555,7 @@
     "collection": {
       "slug": "lerins-devotions",
       "no": 9,
-      "part": ""
+      "part": "books"
     },
     "lead": [
       "William Law’s argument that the whole of a Christian’s life, and not only the hours of worship, is to be given to God, published in London in 1729."
@@ -3584,7 +3584,7 @@
     "collection": {
       "slug": "lerins-devotions",
       "no": 10,
-      "part": ""
+      "part": "books"
     },
     "lead": [
       "The autobiography of Thérèse of Lisieux, a Carmelite nun who died at twenty-four in 1897, written in three parts at her superiors’ request and published a year after her death."
@@ -3613,7 +3613,7 @@
     "collection": {
       "slug": "lerins-devotions",
       "no": 11,
-      "part": ""
+      "part": "books"
     },
     "lead": [
       "A. W. Tozer’s short book on seeking a personal knowledge of God beyond correct belief, written by a Chicago pastor of the Christian and Missionary Alliance and published in 1948."
@@ -3644,7 +3644,7 @@
     "collection": {
       "slug": "lerins-devotions",
       "no": 12,
-      "part": ""
+      "part": "books"
     },
     "lead": [
       "Oswald Chambers’s daily readings, compiled in 1927 by his widow Biddy from the talks he gave at the Bible Training College in London and to soldiers in Egypt in the First World War."
@@ -3660,6 +3660,33 @@
       "Notes on the Scripture he quotes and the versions he quotes it from",
       "Notes on the persons, places and terms of his talks",
       "A glossary of names and terms"
+    ]
+  },
+  {
+    "slug": "daily-readings-for-the-year-journaling-edition",
+    "title": "Daily Readings for the Year: Journaling Edition",
+    "author": "Oswald Chambers",
+    "format": "Paperback",
+    "listed": "2026-12-17",
+    "cover": "daily-readings-for-the-year-journaling-edition",
+    "collection": {
+      "slug": "lerins-devotions",
+      "part": "journals"
+    },
+    "lead": [
+      "Oswald Chambers’s daily readings of 1927, one day to a page, each reading followed by college-ruled lines to write on."
+    ],
+    "description": [
+      "This edition prints the complete devotional compiled in 1927 by Biddy Chambers from her husband’s talks, known in America as <i>My Utmost for His Highest</i>. Lérins Press is not affiliated with or endorsed by the Oswald Chambers Publications Association.",
+      "Every reading has a page to itself. At the head of the page stand the date, the title and the verse, and the whole reading follows in two columns. Under it a swelled rule opens the writing space, and lines ruled 9/32 of an inch apart, college ruled, run to the foot of the page. A day leaves from 16 to 23 lines for writing, most days 18 or 19. February 29th has its own page.",
+      "Each month opens with a full page of its own, with a picture of a British church, chapel or abbey and one sentence of Chambers from that month’s readings. The pictures are drawings, engravings and photographs made between 1803 and about 1920, and a photograph of Ely Cathedral faces the title page. The small cross at the head of each day was designed by John Leighton for a London book of 1868.",
+      "Oswald Chambers was principal of the Bible Training College at Clapham, in London, from 1911 until it closed in 1915. He then served the Y.M.C.A. as a chaplain at the camp of Zeitoun, near Cairo, where he died in November 1917. His wife took down his lectures and his evening talks to the soldiers in shorthand, and from her notes she made a reading for every day of the year.",
+      "The text is set from the nineteenth printing of the London edition (Oswald Chambers Publications Association and Marshall, Morgan and Scott, 1955), in its British spelling, with her Foreword and dedication. The book is 8.5 by 11 inches, on white paper, 396 pages."
+    ],
+    "points": [
+      "A new introduction on Oswald Chambers, his wife’s shorthand and the 1927 text",
+      "A note on each of the 13 pictures, its maker and the place it shows",
+      "Both of Mrs. Chambers’s indexes re-pointed to the pages of this journal"
     ]
   },
   {
