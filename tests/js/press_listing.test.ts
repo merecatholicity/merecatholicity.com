@@ -230,6 +230,21 @@ test('live Press catalogue validates, has all 5 cover files, and renders #comple
       assert.ok(h.includes(`${totalAvail} available now`), `${t.slug}: expected ${totalAvail} available now`);
     }
   }
+
+  // Every prepared or released single-volume title on the schedule must render the Look inside stripe.
+  const readySlugs = new Set<string>();
+  for (const w of schedule.weeks) {
+    for (const it of [...w.hardcover, ...w.paper]) {
+      if ((it.prepared || it.out) && !it.volume) readySlugs.add(it.slug);
+    }
+  }
+  const bySlug = new Map(titles.map(t => [t.slug, t]));
+  assert.ok(readySlugs.size >= 30, `expected at least 30 prepared/out titles, got ${readySlugs.size}`);
+  for (const slug of readySlugs) {
+    const t = bySlug.get(slug)!;
+    const h = flat(page({ kind: 'title', title: t }, liveCat)).replace(/\s+/g, ' ');
+    assert.ok(h.includes('class="look-inside"'), `${slug}: prepared/out title page is missing Look inside stripe`);
+  }
 });
 
 function makeValidCatalogue(): Catalogue {
@@ -291,6 +306,14 @@ function makeValidCatalogue(): Catalogue {
       }],
     },
   };
+}
+
+function withMedia(c: Catalogue): Catalogue {
+  for (const t of c.titles) {
+    t.backCover = `${t.slug}-back`;
+    t.gallery = [{ src: `aplus/${t.slug}/01-spread-01.webp`, alt: 'Interior spread' }];
+  }
+  return c;
 }
 
 test('validateCatalogue rejects unlinked multi-volume books, bad set metadata, and schedule drift', () => {
@@ -427,10 +450,24 @@ test('validateCatalogue rejects unlinked multi-volume books, bad set metadata, a
     c.schedule!.weeks[0]!.hardcover = [{ slug: 'v1', out: true }];
     assert.throws(() => validateCatalogue(c), /marked out without a hardcover Amazon link/);
   }
+
+  // Schedule prepared: true without backCover or without a -spread- gallery image
+  {
+    const c = structuredClone(valid);
+    c.schedule!.weeks[0]!.hardcover = [{ slug: 'v1', prepared: true }];
+    assert.throws(() => validateCatalogue(c), /marked prepared without a backCover/);
+    c.titles[0]!.backCover = 'v1-back';
+    assert.throws(() => validateCatalogue(c), /marked prepared without an interior spread/);
+    // A gallery with only non-spread filenames (no "-spread-") is also refused
+    c.titles[0]!.gallery = [{ src: 'aplus/v1/01-custom-page.webp', alt: 'Interior sample without spread marker' }];
+    assert.throws(() => validateCatalogue(c), /marked prepared without an interior spread/);
+    c.titles[0]!.gallery = [{ src: 'aplus/v1/01-spread-custom-page.webp', alt: 'Interior spread' }];
+    validateCatalogue(c);
+  }
 });
 
 test('Lérins Newman never rides the home carousel: release skips it, validation refuses it', () => {
-  const c = makeValidCatalogue(); // its shelf is Lérins Newman
+  const c = withMedia(makeValidCatalogue()); // its shelf is Lérins Newman
   c.press.featured = [];
   applyRelease(c, { slug: 'v1', hardcover: 'B0HVGNHTX1', date: '2026-12-16' });
   assert.deepEqual(c.press.featured, []);
@@ -439,7 +476,7 @@ test('Lérins Newman never rides the home carousel: release skips it, validation
 });
 
 test('Featured (the home page) shows press.json home only, every shelf at least one, a See all door, no Coming soon', () => {
-  const c = makeValidCatalogue(); // v1 and v2 on one shelf, neither on sale
+  const c = withMedia(makeValidCatalogue()); // v1 and v2 on one shelf, neither on sale
   c.press.featured = [];
   c.press.home = ['v1'];
   validateCatalogue(c);
@@ -464,7 +501,7 @@ test('normalizeAmazonUrl and applyRelease synchronize titles, featured, schedule
   assert.throws(() => normalizeAmazonUrl('not-an-asin'), /invalid Amazon ASIN/);
   assert.throws(() => normalizeAmazonUrl('https://www.amazon.com/gp/product/B0HVGNHTXN'), /invalid Amazon ASIN/);
 
-  const c = makeValidCatalogue();
+  const c = withMedia(makeValidCatalogue());
   c.press.featured = [];
 
   // Built but not yet out: a grey "✓ Prepared" (owner, 2026-12-16); out and prepared together is refused

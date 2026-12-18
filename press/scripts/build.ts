@@ -306,6 +306,23 @@ for (const t of titles) {
   }
 }
 
+// Every prepared or released single-volume title on the schedule must render the "Look inside" stripe.
+if (cat.schedule) {
+  const readySlugs = new Set<string>();
+  for (const w of cat.schedule.weeks) {
+    for (const it of [...w.hardcover, ...w.paper]) {
+      if ((it.prepared || it.out) && !it.volume) readySlugs.add(it.slug);
+    }
+  }
+  for (const slug of readySlugs) {
+    const t = titles.find(x => x.slug === slug);
+    if (!t) continue;
+    const html = readFileSync(join(DIST, pathOf({ kind: "title", title: t }), "index.html"), "utf8");
+    if (!html.includes('class="look-inside"'))
+      throw new Error(`${t.slug}: prepared or released title page is missing the "Look inside" stripe`);
+  }
+}
+
 // The sitemap: every page, with the date it last changed (a title's page changes when it goes
 // on sale).
 const changed = (t: Title) => t.released && t.released > t.listed ? t.released : t.listed;

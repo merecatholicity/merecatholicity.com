@@ -233,6 +233,10 @@ export type Route =
 export const saleLink = (t: Pick<Title, "amazon" | "hardcover" | "kindle">): string | undefined =>
   t.amazon || t.hardcover || t.kindle || undefined;
 
+/** An interior spread image under content/aplus/ (render_spreads.py always names it "-spread-"):
+ *  drives the "Look inside" ribbon, the "Inside the book" slide label, and the 4000 px HD zoom check. */
+export const isSpreadSrc = (src: string): boolean => /-spread-/.test(src);
+
 /** The words of an A+ plate: the module's headline (set in the wordmark's Cinzel, so the build holds
  *  it to content/fonts/cinzel-chars.txt), its second headline, and its body. */
 export interface PlateCaption {
