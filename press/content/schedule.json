@@ -727,12 +727,10 @@
    "week": "2027-07-19",
    "hardcover": [
     {
-     "slug": "calvin-institutes",
-     "volume": "Volume 1"
+     "slug": "calvin-institutes"
     },
     {
-     "slug": "calvin-institutes",
-     "volume": "Volume 2"
+     "slug": "calvin-institutes-2"
     }
    ],
    "paper": [
@@ -749,12 +747,10 @@
    "week": "2027-07-26",
    "hardcover": [
     {
-     "slug": "calvin-institutes",
-     "volume": "Volume 3"
+     "slug": "calvin-institutes-3"
     },
     {
-     "slug": "calvin-institutes",
-     "volume": "Volume 4"
+     "slug": "calvin-institutes-4"
     }
    ],
    "paper": [
@@ -2051,12 +2047,10 @@
    ],
    "paper": [
     {
-     "slug": "calvin-institutes",
-     "volume": "Volume 1"
+     "slug": "calvin-institutes"
     },
     {
-     "slug": "calvin-institutes",
-     "volume": "Volume 2"
+     "slug": "calvin-institutes-2"
     }
    ]
   },
@@ -2072,12 +2066,10 @@
    ],
    "paper": [
     {
-     "slug": "calvin-institutes",
-     "volume": "Volume 3"
+     "slug": "calvin-institutes-3"
     },
     {
-     "slug": "calvin-institutes",
-     "volume": "Volume 4"
+     "slug": "calvin-institutes-4"
     }
    ]
   },
