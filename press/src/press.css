@@ -73,15 +73,14 @@
 @property --stripe-2 { syntax: "<color>"; inherits: true; initial-value: #30353b; }
 @property --stripe-3 { syntax: "<color>"; inherits: true; initial-value: #30353b; }
 @property --sky { syntax: "<number>"; inherits: true; initial-value: 0; }
-@property --ca { syntax: "<number>"; inherits: true; initial-value: 0; }
-@property --cb { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --flag { syntax: "<number>"; inherits: true; initial-value: 0; }
 :root {
   --stripe-1: var(--rule); --stripe-2: var(--rule); --stripe-3: var(--rule);
-  --sky: 0; --ca: 0; --cb: 0;
+  --sky: 0; --flag: 0;
   --dot: polygon(50.0% 0.0%, 79.4% 9.5%, 97.6% 34.5%, 97.6% 65.5%, 79.4% 90.5%, 50.0% 100.0%, 20.6% 90.5%, 2.4% 65.5%, 2.4% 34.5%, 20.6% 9.5%);
   transition: --accent 1.8s ease, --accent-2 1.8s ease, --gold 1.8s ease,
     --ink-soft 1.8s ease, --muted-c 1.8s ease, --faint 1.8s ease, --soon 1.8s ease, --soon-on 1.8s ease,
-    --stripe-1 1.8s ease, --stripe-2 2.2s ease, --stripe-3 2.6s ease, --sky 2.4s ease, --ca 2.4s ease, --cb 2.4s ease;
+    --stripe-1 1.8s ease, --stripe-2 2.2s ease, --stripe-3 2.6s ease, --sky 2.4s ease, --flag 2.4s ease;
 }
 /* Lérins America: the colours of Frederic Edwin Church's Our Banner in the Sky (c. 1861), the
    ring's first painting: its coral stripes, its cream, its teal canton, its gold horizon. */
@@ -114,12 +113,9 @@
   --soon-on: #26100d;
   --dot: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
 }
-/* The classics theme: the colours of Francis Cugat's Celestial Eyes (1925), the painting on the
-   jacket of The Great Gatsby, which hangs in the top left: its night blue, its red lips, the gold
-   of its carnival lights. Worn by Lérins Classics and Originals, and by Chesterton and MacDonald,
-   which hang their author in the corner in the Eyes' place; its ornament is a round, the jewel of
-   the painting's lights. */
-:root[data-theme="classics"], :root[data-theme="chesterton"], :root[data-theme="macdonald"] {
+/* The classics theme: night blue, coral, and gold. Worn by Lérins Classics, Originals, Chesterton,
+   and MacDonald; its ornament is a round. */
+:root[data-theme="classics"] {
   --accent: #e07a68;
   --accent-2: #ec9a8a;
   --gold: #e2bb62;
@@ -131,7 +127,7 @@
   --dot: circle(50% at 50% 50%);
 }
 /* The sky behind the page: the painting's gold horizon low in the window and its teal high,
-   faint, fading in with the theme. */
+   faint, fading in with the America theme. */
 body::after {
   content: "";
   position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh;
@@ -141,81 +137,52 @@ body::after {
     radial-gradient(120% 55% at 50% 108%, rgba(229, 176, 74, 0.11), rgba(222, 120, 86, 0.06) 45%, transparent 72%),
     radial-gradient(90% 45% at 12% -8%, rgba(30, 78, 82, 0.22), transparent 70%);
 }
-/* The corners. Each themed shelf hangs one picture, unchanging, in the top left, its feather baked
-   into the file (whole at the corner, gone by the right and the foot), apart from the ring, which
-   turns in its own place at the right: Church's Our Banner in the Sky for Lérins America (and the
-   Schoolhouse), the source of its palette; the Reformation Wall at Geneva, as merecatholicity.com's
-   Free Churches page hangs it, for Lérins Reformation; Cugat's Celestial Eyes (1925), the Gatsby
-   jacket's painting, for the classics; the author on the portrait shelves (owner, 2026-11-26),
-   Newman in Millais's portrait of him as a cardinal (1881), Chesterton (E. H. Mills, 1909),
-   MacDonald (William Jeffrey, 1860s). Unthemed shelves and pages carry no corner (owner, 2026-12-18).
-   They hang on <html>'s own ::before and ::after, two slots, and nowhere else: Chrome counts no
-   background of <html> or <body> as a page's largest paint (LCP), and a corner hung on a layer of
-   its own, or on #app, was what Lighthouse timed the page by (mobile LCP 2.9 s, 2026-11-26;
-   America's sky on #app::before). Neighbours on the home page's run of themed shelves stand in
-   different slots (CORNER_SLOT, src/views.ts), so scrolling from one shelf to the next fades one
-   corner out by its slot's number (--ca, --cb) as the other fades in; src/theme.ts names each
-   slot's picture (data-a, data-b) and keeps it, so a picture can still fade out after its theme.
-   A file is fetched only once its slot names it, and that only after the load (bindCorner):
-   a corner is decoration, and the first paint's pictures have the network to themselves. */
-html::before, html::after {
+/* America's top-left flag: Church's Our Banner in the Sky, the sole left-corner accent on the
+   site (owner, 2026-12-18). Hangs on html::after (ignored by Chrome LCP), fetched only once
+   America/Schoolhouse is entered (data-sky, src/theme.ts), and fades smoothly on --flag. */
+html::after {
   content: "";
   position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh;
   z-index: -1; pointer-events: none;
-  background: left top / min(72vw, 420px) auto no-repeat;
+  background: left top / min(100vw, 900px) auto no-repeat;
+  filter: saturate(0.95) brightness(1.06);
+  opacity: calc(var(--flag) * var(--sky-op) * 1.8);
 }
-html::after { opacity: calc(var(--ca) * var(--sky-op) * var(--ka, 1)); }
-html::before { opacity: calc(var(--cb) * var(--sky-op) * var(--kb, 1)); }
 :root { --sky-op: 0.2; }
-:root[data-theme="america"], :root[data-theme="macdonald"] { --ca: 1; }
-:root:is([data-theme="newman"], [data-theme="reformation"], [data-theme="chesterton"],
-  [data-theme="classics"]) { --cb: 1; }
-:root[data-a="america"]::after {
-  background-image: url("/art/am-sky-m.webp"); background-size: min(100vw, 900px) auto;
-  filter: saturate(0.95) brightness(1.06);
-}
-:root[data-a="macdonald"]::after { background-image: url("/art/pt-macdonald-m.webp"); }
-/* Millais set Newman's head high in the canvas, where the masthead and the filter would hide it:
-   he hangs lower, his top edge feathered in his file like the others' right and foot. */
-:root[data-b="newman"]::before {
-  background-image: url("/art/pt-newman-m.webp");
-  background-position: left 0 top 13vh; background-position: left 0 top 13lvh;
-}
-:root[data-b="reformation"]::before {
-  background-image: url("/art/geneva-m.webp"); background-size: min(100vw, 760px) auto;
-  filter: saturate(0.95) brightness(1.06);
-}
-:root[data-b="chesterton"]::before { background-image: url("/art/pt-chesterton-m.webp"); }
-:root[data-b="classics"]::before { background-image: url("/art/cl-eyes-m.webp"); }
-:root[data-b="classics"] { --kb: 0.8; }
-/* America's corner (Our Banner in the Sky) four fifths brighter than the others (owner, 2026-12-10). */
-:root[data-a="america"] { --ka: 1.8; }
+:root[data-theme="america"][data-sky] { --flag: 1; }
+:root[data-sky]::after { background-image: url("/art/am-sky-m.webp"); }
 @media (min-width: 900px) {
   :root { --sky-op: 0.22; }
-  html::before, html::after { background-size: auto min(86vh, 960px); background-size: auto min(86lvh, 960px); }
-  :root[data-a="america"]::after { background-image: url("/art/am-sky-d.webp"); background-size: min(68vw, 1250px) auto; }
-  :root[data-a="macdonald"]::after { background-image: url("/art/pt-macdonald-d.webp"); }
-  :root[data-b="newman"]::before { background-image: url("/art/pt-newman-d.webp"); }
-  :root[data-b="reformation"]::before { background-image: url("/art/geneva-d.webp"); background-size: min(50vw, 760px) auto; }
-  :root[data-b="chesterton"]::before { background-image: url("/art/pt-chesterton-d.webp"); }
-  :root[data-b="classics"]::before { background-image: url("/art/cl-eyes-d.webp"); }
-  /* Mercersburg's chapel and the Wanderer are tall, and stand at the bottom right with the ring's
-     wide ones */
-  .art[data-name="rf-mercersburg"] { background-position: right bottom; background-size: auto 78vh; background-size: auto 78lvh; }
-  .art[data-name="cl-wanderer"] { background-position: right bottom; background-size: auto 82vh; background-size: auto 82lvh; }
+  html::after { background-size: min(68vw, 1250px) auto; }
+  :root[data-sky]::after { background-image: url("/art/am-sky-d.webp"); }
 }
-/* The ring's first painting on a themed shelf's own pages (src/art.ts names the ring). */
-:root[data-art="america"] body::before { background-image: url("/art/am-meetinghouse-m.webp"); }
+/* First-paint right-side painting on each shelf's own pages (src/art.ts STILLS). */
+:root[data-art="newman"] body::before { background-image: url("/art/pt-newman-m.webp"); }
+:root[data-art="fathers"] body::before { background-image: url("/art/augustine-m.webp"); }
+:root[data-art="devotions"] body::before { background-image: url("/art/cl-quiet-abode-m.webp"); }
 :root[data-art="reformation"] body::before { background-image: url("/art/stgiles-m.webp"); }
-:root:is([data-art="classics"], [data-art="chesterton"], [data-art="macdonald"]) body::before { background-image: url("/art/cl-athens-m.webp"); }
+:root[data-art="america"] body::before { background-image: url("/art/am-meetinghouse-m.webp"); }
+:root[data-art="chesterton"] body::before { background-image: url("/art/pt-chesterton-m.webp"); }
+:root[data-art="macdonald"] body::before { background-image: url("/art/pt-macdonald-m.webp"); }
+:root[data-art="classics"] body::before { background-image: url("/art/cl-athens-m.webp"); }
+:root[data-art="hidden"] body::before { background-image: url("/art/lexorandi-m.webp"); }
+:root[data-art="music"] body::before { background-image: url("/art/hagia-m.webp"); }
+:root[data-art="catechisms"] body::before { background-image: url("/art/community-m.webp"); }
 @media (min-width: 900px) {
+  :root[data-art="newman"] body::before { background-image: url("/art/pt-newman-d.webp"); }
+  :root[data-art="fathers"] body::before { background-image: url("/art/augustine-d.webp"); }
+  :root[data-art="devotions"] body::before { background-image: url("/art/cl-quiet-abode-d.webp"); }
+  :root[data-art="reformation"] body::before { background-image: url("/art/stgiles-d.webp"); }
   :root[data-art="america"] body::before { background-image: url("/art/am-meetinghouse-d.webp"); }
-  :root:is([data-art="classics"], [data-art="chesterton"], [data-art="macdonald"]) body::before {
-    background-image: url("/art/cl-athens-d.webp");
-    background-position: right bottom; background-size: min(58vw, 920px) auto;
-  }
-  :root[data-art="reformation"] body::before {
-    background-image: url("/art/stgiles-d.webp");
+  :root[data-art="chesterton"] body::before { background-image: url("/art/pt-chesterton-d.webp"); }
+  :root[data-art="macdonald"] body::before { background-image: url("/art/pt-macdonald-d.webp"); }
+  :root[data-art="classics"] body::before { background-image: url("/art/cl-athens-d.webp"); }
+  :root[data-art="hidden"] body::before { background-image: url("/art/lexorandi-d.webp"); }
+  :root[data-art="music"] body::before { background-image: url("/art/hagia-d.webp"); }
+  :root[data-art="catechisms"] body::before { background-image: url("/art/community-d.webp"); }
+  /* Wide first-paint stills sit at the bottom right; tall ones sit at right center. */
+  :root:is(:not([data-art]), [data-art="devotions"], [data-art="reformation"],
+    [data-art="classics"], [data-art="music"], [data-art="catechisms"]) body::before {
     background-position: right bottom; background-size: min(58vw, 920px) auto;
   }
 }
@@ -230,7 +197,7 @@ section.collection[data-theme="reformation"] .collection-head::before {
   background: var(--gold); clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
 }
 /* and the classics shelves' heads a round, the ornament of the theme */
-section.collection:is([data-theme="classics"], [data-theme="chesterton"], [data-theme="macdonald"]) .collection-head::before {
+section.collection[data-theme="classics"] .collection-head::before {
   content: ""; display: inline-block; width: 0.5em; height: 0.5em; margin: 0 0.44em 0.12em 0;
   background: var(--gold); border-radius: 50%;
 }
@@ -265,17 +232,16 @@ body::before, .art {
   height: 100lvh;
   z-index: -1;
   pointer-events: none;
-  background: url("/art/augustine-m.webp") center bottom / contain no-repeat;
+  background: url("/art/merecat-m.webp") center bottom / contain no-repeat;
   opacity: var(--art-op);
   filter: saturate(0.95) brightness(1.06);
   transition: opacity var(--art-fade) ease-in-out;
 }
-:root { --art-op: 0.17; --art-fade: 3s; }
-/* America and the Schoolhouse paint their ring four fifths brighter (owner, 2026-12-10). */
+:root { --art-op: 0.17; --art-fade: 1.6s; }
+/* America and the Schoolhouse paint their background four fifths brighter (owner, 2026-12-10). */
 :root[data-theme="america"] { --art-op: 0.306; }
-/* The ring (src/art.ts): every fourteen seconds the next painting fades in on one of two
-   layers over the other, each placed as the main site places it. Augustine, the first, is
-   body::before's, and it fades out at the first turn. */
+/* Dynamic crossfade layers (src/art.ts): each switch mounts a fresh .art layer at opacity 0,
+   fades it in over the outgoing layer, and removes the outgoing layer once faded out. */
 .art { opacity: 0; background-image: var(--art-m); }
 .art.on { opacity: var(--art-op); }
 body.art-turns::before { opacity: 0; }
@@ -283,7 +249,7 @@ body.art-turns::before { opacity: 0; }
   :root { --art-op: 0.18; }
   :root[data-theme="america"] { --art-op: 0.324; }
   body::before, .art {
-    background-image: url("/art/augustine-d.webp");
+    background-image: url("/art/merecat-d.webp");
     background-position: right center;
     background-size: auto 88vh;
     background-size: auto 88lvh;

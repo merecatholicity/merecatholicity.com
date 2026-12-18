@@ -13,31 +13,35 @@ ART = (PRESS / "src/art.ts").read_text(encoding="utf-8")
 
 
 class PressArt(unittest.TestCase):
-    def test_every_ring_has_both_files(self):
-        """Each ring a shelf may turn to (Lérins America's and Lérins Reformation's, 2026-11-26) is
-        held to the same rule, and its first painting is the stylesheet's."""
+    def test_every_still_has_both_files(self):
+        """Each shelf holds one curated still painting (no slideshows, owner 2026-12-18) with both
+        -d and -m WebP files drawn on body::before in press.css. America's am-sky is the sole
+        left-corner accent."""
         css = (PRESS / "src/press.css").read_text(encoding="utf-8")
-        for ring in ("AMERICA", "REFORMATION", "CLASSICS"):
-            block = re.search(rf"const {ring}[^=]*=\s*\[(.*?)\];", ART, re.S).group(1)
-            names = re.findall(r'\["([a-z-]+)",\s*(?:true|false)\]', block)
-            self.assertGreater(len(names), 1, ring)
-            for n in names:
-                for size in ("d", "m"):
-                    self.assertTrue((PRESS / f"static/art/{n}-{size}.webp").is_file(), f"{n}-{size}.webp")
-            self.assertIn(f"/art/{names[0]}-m.webp", css)
-            self.assertIn(f"/art/{names[0]}-d.webp", css)
-        # the corner paintings, outside the rings: America's sky, Geneva's Wall, Cugat's Eyes,
-        # and the three author portraits (unthemed shelves carry no corner, owner 2026-12-18)
-        for corner in ("am-sky", "geneva", "cl-eyes", "pt-newman", "pt-chesterton", "pt-macdonald"):
+        block = re.search(r"const STILLS[^=]*=\s*\{(.*?)\};", ART, re.S).group(1)
+        names = re.findall(r'\["([a-z-]+)",\s*(?:true|false)\]', block)
+        self.assertGreaterEqual(len(names), 10)
+        self.assertEqual(len(names), len(set(names)), "each shelf has its own distinct still")
+        for n in names:
             for size in ("d", "m"):
-                self.assertTrue((PRESS / f"static/art/{corner}-{size}.webp").is_file())
-                self.assertIn(f"/art/{corner}-{size}.webp", css)
-        self.assertNotIn("pt-christ", css)
-        self.assertNotIn('data-a="plain"', css)
+                self.assertTrue((PRESS / f"static/art/{n}-{size}.webp").is_file(), f"{n}-{size}.webp")
+                self.assertIn(f"/art/{n}-{size}.webp", css)
+        # America's flag is the sole left-corner image
         for size in ("d", "m"):
-            self.assertFalse((PRESS / f"static/art/pt-christ-{size}.webp").exists())
+            self.assertTrue((PRESS / f"static/art/am-sky-{size}.webp").is_file())
+            self.assertIn(f"/art/am-sky-{size}.webp", css)
+        expected = {f"{n}-{s}.webp" for n in (*names, "am-sky") for s in ("d", "m")}
+        actual = {p.name for p in (PRESS / "static/art").glob("*.webp")}
+        self.assertEqual(actual, expected, "unexpected or orphaned files in static/art/")
+        for dropped in ("pt-christ", "cl-eyes"):
+            self.assertNotIn(dropped, css)
+            for size in ("d", "m"):
+                self.assertFalse((PRESS / f"static/art/{dropped}-{size}.webp").exists())
+        self.assertNotIn("html::before", css)
+        self.assertNotIn("setTimeout(turn", ART)
         views = (PRESS / "src/views.ts").read_text(encoding="utf-8")
         theme = (PRESS / "src/theme.ts").read_text(encoding="utf-8")
+        self.assertNotIn("CORNER_SLOT", views)
         self.assertNotIn("pt-christ", views)
         self.assertNotIn('"plain"', theme)
 
@@ -58,16 +62,6 @@ class PressArt(unittest.TestCase):
                 continue
             self.assertGreater(chunks.get(b"ALPH", 0), 1000,
                                f"{p.name}: no feathered alpha (opaque, or its alpha dropped)")
-
-    def test_every_painting_has_both_files(self):
-        block = re.search(r"const PAINTINGS[^=]*=\s*\[(.*?)\];", ART, re.S).group(1)
-        names = re.findall(r'\["([a-z-]+)",\s*(?:true|false)\]', block)
-        self.assertGreater(len(names), 1)
-        self.assertEqual(names[0], "augustine", "Augustine leads: the stylesheet draws it first")
-        self.assertEqual(len(names), len(set(names)))
-        for n in names:
-            for size in ("d", "m"):
-                self.assertTrue((PRESS / f"static/art/{n}-{size}.webp").is_file(), f"{n}-{size}.webp")
 
 
 if __name__ == "__main__":

@@ -1,71 +1,88 @@
-// A shelf may dress the whole site in its own colours while the reader is on it (owner,
-// 2026-11-26: Lérins America "almost like an easter egg"). The theme follows the reader three
-// ways: on the shelf's own page, on any of its books' pages, and on the home page while the
-// shelf's run of covers holds the middle of the window. Leaving, by a hop or by scrolling on to
-// the next shelf, restores the press's own look. The stylesheet does the fading (each colour is a
-// registered custom property with a transition, press.css "Shelf themes"); this module only says
-// which theme is on, and turns the painting's ring with it (src/art.ts).
+// A shelf may dress the site in its own colour palette (America, Reformation, Classics) and set
+// the right-side background slideshow or still portrait (src/art.ts). Both follow the reader on
+// the shelf's page, on its books' pages, and on the home page while that shelf holds the middle
+// band of the window. America's top-left flag (Our Banner in the Sky, press.css) is the one left
+// corner accent, decoded once on demand so it never blocks first paint and fades cleanly on --flag.
 import type { Route } from "./types.ts";
-import { CORNER_ART, CORNER_SLOT, themeOf } from "./views.ts";
-import { setRing } from "./art.ts";
+import { artOf, themeOf } from "./views.ts";
+import { setArt } from "./art.ts";
 
 const root = document.documentElement;
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let current = root.dataset.theme;
+let currentTheme = root.dataset.theme;
+let currentArt = root.dataset.art;
+let skyLoaded = false;
 
-/** Hang a theme's corner picture in its slot (data-a, data-b; press.css "The corners"), where it
- *  stays after the theme, so it can still fade out as the next comes in. Unthemed shelves and
- *  pages carry no corner (owner, 2026-12-18). */
-function hang(name: string) {
-  const slot = CORNER_SLOT[name];
-  if (slot) root.dataset[slot] = name;
-}
-
-/** After the load: the page's corner (when on a themed shelf), fetched and decoded, then hung, so
- *  it fades in (press.css, --ca and --cb). It waits like the ring's later paintings: it is
- *  decoration, and the first paint's pictures (the shield, a cover, the ring's first painting)
- *  have the network to themselves. After this, a change of theme hangs its corner at once
- *  (setTheme). */
-export function bindCorner() {
-  const name = current;
-  if (!name || !CORNER_ART[name]) return;
+/** Decode America's top-left flag once, then mark data-sky so --flag fades it in smoothly. */
+function ensureSky() {
+  if (skyLoaded) return;
+  skyLoaded = true;
   const img = new Image();
-  img.src = `/art/${CORNER_ART[name]}-${matchMedia("(min-width: 900px)").matches ? "d" : "m"}.webp`;
-  img.decode().catch(() => undefined).then(() => { if (current === name) hang(name); });
+  img.src = `/art/am-sky-${matchMedia("(min-width: 900px)").matches ? "d" : "m"}.webp`;
+  img.decode().catch(() => undefined).then(() => { root.dataset.sky = ""; });
 }
 
-function setTheme(name?: string) {
-  if (name === current) return;
-  current = name;
-  if (name) root.dataset.theme = name;
-  else delete root.dataset.theme;
-  if (name) hang(name);
-  // With no motion the ring never turns, so the stylesheet's own painting is changed instead.
-  if (still) {
-    if (name) root.dataset.art = name;
-    else delete root.dataset.art;
+/** After load: if the page opened on America or Schoolhouse, decode and fade in the flag. */
+export function bindCorner() {
+  if (currentTheme === "america") ensureSky();
+}
+
+function applyLook(theme?: string, art?: string) {
+  if (theme !== currentTheme) {
+    currentTheme = theme;
+    if (theme) root.dataset.theme = theme;
+    else delete root.dataset.theme;
+    if (theme === "america") ensureSky();
   }
-  setRing(name);
+  if (art !== currentArt) {
+    currentArt = art;
+    // With reduced motion the ring never turns, so body::before changes directly via data-art.
+    if (still) {
+      if (art) root.dataset.art = art;
+      else delete root.dataset.art;
+    }
+    setArt(art);
+  }
 }
 
-/** The home page's themed shelves in the middle band of the window, newest sighting last. */
-const seen = new Map<Element, string>();
+/** Debounce scroll-driven shelf changes so fast wheeling skips intermediate shelves cleanly. */
+let settleTimer = 0;
+let firstShelf: Element | null = null;
+
+function scheduleLook(theme?: string, art?: string) {
+  clearTimeout(settleTimer);
+  settleTimer = window.setTimeout(() => applyLook(theme, art), 200);
+}
+
+/** The home page's shelves in the middle band of the window, newest sighting last. */
+const seen = new Map<Element, { theme?: string; art?: string }>();
 const band = new IntersectionObserver(entries => {
   for (const e of entries) {
-    const name = (e.target as HTMLElement).dataset.theme;
-    if (e.isIntersecting && name) seen.set(e.target, name);
-    else seen.delete(e.target);
+    const el = e.target as HTMLElement;
+    if (e.isIntersecting) seen.set(el, { theme: el.dataset.theme, art: el.dataset.art });
+    else seen.delete(el);
   }
-  setTheme([...seen.values()].pop());
+  if (seen.size) {
+    const active = [...seen.values()].pop()!;
+    scheduleLook(active.theme, active.art);
+  } else if (firstShelf && firstShelf.getBoundingClientRect().top > window.innerHeight * 0.55) {
+    // Scrolled back above the first shelf (hero / Featured carousel): return to press default.
+    scheduleLook(undefined, undefined);
+  }
+  // In the margin gap between two shelves, hold the current look so scrolling never flickers.
 }, { rootMargin: "-45% 0px -45% 0px" });
 
-/** After every draw: the page's own theme, or on a page of many shelves the one in view. */
+/** After every draw: the page's own theme and art, or on the home page whichever shelf is in view. */
 export function bindTheme(app: HTMLElement, route: Route) {
+  clearTimeout(settleTimer);
   band.disconnect();
   seen.clear();
-  const own = themeOf(route);
-  if (own || route.kind !== "home") return setTheme(own);
-  const shelves = app.querySelectorAll("section.collection[data-theme]");
-  if (!shelves.length) return setTheme(undefined);
+  if (route.kind !== "home") {
+    firstShelf = null;
+    return applyLook(themeOf(route), artOf(route));
+  }
+  const shelves = app.querySelectorAll("section.collection");
+  firstShelf = shelves[0] ?? null;
+  if (!shelves.length) return applyLook(undefined, undefined);
   shelves.forEach(s => band.observe(s));
 }
