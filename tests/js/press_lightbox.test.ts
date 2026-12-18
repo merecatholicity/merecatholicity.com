@@ -122,3 +122,19 @@ test('the book cover carousel is keyed by the book, never reused across a hop', 
   assert.ok(views.includes('<div class="book-cover">${keyed(t.slug, slides.length > 1'));
   assert.ok(lb.includes('count.textContent ='), 'the pager still writes the count by hand');
 });
+
+test('stepping between lightbox images decodes first and fades without horizontal jumps', () => {
+  const anim = lb.slice(lb.indexOf('function animateStep'), lb.indexOf('function goToIndex'));
+  assert.ok(!anim.includes('translateX'), 'no sideways translateX jump when stepping with arrows');
+  const go = lb.slice(lb.indexOf('function goToIndex'), lb.indexOf('function stepBy'));
+  assert.ok(go.includes('pre.decode()'), 'next image is decoded off-screen before swapping img.src');
+});
+
+test('mobile lightbox handles two-finger pinch-zoom, touch pan, and double-tap natively in JS', () => {
+  assert.ok(/\.lb-img \{[^}]*touch-action: none;/.test(css), 'lb-img yields multi-touch pointers instead of triggering broken viewport pinch-zoom');
+  assert.ok(!/\.lb-img \{[^}]*touch-action: pinch-zoom;/.test(css));
+  assert.ok(lb.includes('function beginPinch()'), 'two-finger pinch-zoom is anchored between fingertips');
+  assert.ok(lb.includes('activePointers.size === 2'), 'pinch activates on two touch pointers');
+  assert.ok(lb.includes('if (zoom > MIN_ZOOM)'), 'single-finger pan works for touch as well as mouse');
+  assert.ok(lb.includes('gesturestart'), 'iOS Safari legacy gesture events are prevented on the dialog');
+});
