@@ -1439,6 +1439,12 @@
       "A new introduction on the poems and the occasions behind them",
       "Notes on the names, places and allusions of the poems",
       "A glossary of names and terms"
+    ],
+    "alsoIn": [
+      {
+        "collection": "lerins-devotions",
+        "part": "misc"
+      }
     ]
   },
   {
@@ -1633,6 +1639,12 @@
       "A new introduction on the papers, their dates and Neville's arrangement",
       "Notes on the litanies, feasts, Latin texts and Oratory devotions",
       "A glossary of names and terms"
+    ],
+    "alsoIn": [
+      {
+        "collection": "lerins-devotions",
+        "part": "misc"
+      }
     ]
   },
   {
@@ -10499,7 +10511,7 @@
     "alsoIn": [
       {
         "collection": "lerins-devotions",
-        "part": "books"
+        "part": "misc"
       }
     ]
   },

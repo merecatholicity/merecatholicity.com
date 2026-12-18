@@ -225,6 +225,10 @@
         {
           "slug": "books",
           "name": "Devotional books"
+        },
+        {
+          "slug": "misc",
+          "name": "Misc"
         }
       ]
     },
