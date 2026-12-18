@@ -38,34 +38,73 @@ let shownName = painted[0];
 let activeEl: HTMLElement | null = null;
 let bound = false;
 let lap = 0;       // bumped on each switch so an older pending decode is dropped
+const liveByName = new Map<string, HTMLElement>();
+const retireTimers = new WeakMap<HTMLElement, number>();
+
+function cancelRetire(el: HTMLElement) {
+  const t = retireTimers.get(el);
+  if (t !== undefined) {
+    clearTimeout(t);
+    retireTimers.delete(el);
+  }
+  delete el.dataset.out;
+}
 
 /** Fade an outgoing layer smoothly to 0 without ever mutating its image, then remove it. */
 function retire(el: HTMLElement) {
   if (el.dataset.out) return;
   el.dataset.out = "1";
   el.classList.remove("on");
-  let gone = false;
-  const drop = () => { if (!gone) { gone = true; el.remove(); } };
+  const name = el.dataset.name ?? "";
+  const drop = () => {
+    if (!el.dataset.out) return;
+    retireTimers.delete(el);
+    if (liveByName.get(name) === el) liveByName.delete(name);
+    el.remove();
+  };
   el.addEventListener("transitionend", e => { if (e.propertyName === "opacity") drop(); }, { once: true });
-  window.setTimeout(drop, 2200);
+  retireTimers.set(el, window.setTimeout(drop, 2200));
 }
 
-/** Mount a fresh layer at opacity 0 so an in-flight fade-out is never overwritten or snapped. */
+/** Crossfade to `still` without stacking duplicate layers during up/down scrolling:
+ *  returning to the first-paint image fades body::before back in, and returning to a still-fading
+ *  painting reclaims its live layer instead of mounting a second copy on top of it. */
 function show([name, wide]: Still) {
-  const next = document.createElement("div");
-  next.className = "art";
-  next.setAttribute("aria-hidden", "true");
-  next.style.setProperty("--art-m", `url(/art/${name}-m.webp)`);
-  next.style.setProperty("--art-d", `url(/art/${name}-d.webp)`);
-  next.toggleAttribute("data-wide", wide);
-  next.dataset.name = name;
-  document.body.append(next);
+  if (name === painted[0]) {
+    activeEl = null;
+    shownName = name;
+    requestAnimationFrame(() => {
+      if (shownName !== name || activeEl !== null) return;
+      document.body.classList.remove("art-turns");
+      for (const el of document.querySelectorAll<HTMLElement>("body > .art")) retire(el);
+    });
+    return;
+  }
+  const existing = liveByName.get(name);
+  let next: HTMLElement;
+  if (existing && existing.isConnected) {
+    cancelRetire(existing);
+    next = existing;
+  } else {
+    next = document.createElement("div");
+    next.className = "art";
+    next.setAttribute("aria-hidden", "true");
+    next.style.setProperty("--art-m", `url(/art/${name}-m.webp)`);
+    next.style.setProperty("--art-d", `url(/art/${name}-d.webp)`);
+    next.toggleAttribute("data-wide", wide);
+    next.dataset.name = name;
+    document.body.append(next);
+    liveByName.set(name, next);
+    // Commit opacity: 0 before adding .on so every browser animates the crossfade.
+    void getComputedStyle(next).opacity;
+  }
   activeEl = next;
   shownName = name;
-  // Commit opacity: 0 on one frame before adding .on so every browser animates the crossfade.
-  void getComputedStyle(next).opacity;
   requestAnimationFrame(() => {
-    if (activeEl !== next) { next.remove(); return; }
+    if (activeEl !== next) {
+      if (!next.classList.contains("on")) retire(next);
+      return;
+    }
     next.classList.add("on");
     document.body.classList.add("art-turns");
     for (const el of document.querySelectorAll<HTMLElement>("body > .art")) {
@@ -80,6 +119,7 @@ export function setArt(key?: string) {
   target = next;
   const mine = ++lap;
   if (!bound || next[0] === shownName) return;
+  if (next[0] === painted[0]) { show(next); return; }
   ready(next[0]).then(() => {
     if (mine !== lap || next[0] === shownName) return;
     show(next);

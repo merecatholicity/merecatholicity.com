@@ -145,7 +145,6 @@ html::after {
   position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh;
   z-index: -1; pointer-events: none;
   background: left top / min(100vw, 900px) auto no-repeat;
-  filter: saturate(0.95) brightness(1.06);
   opacity: calc(var(--flag) * var(--sky-op) * 1.8);
 }
 :root { --sky-op: 0.2; }
@@ -230,7 +229,6 @@ body::before, .art {
   pointer-events: none;
   background: url("/art/merecat-m.webp") center bottom / contain no-repeat;
   opacity: var(--art-op);
-  filter: saturate(0.95) brightness(1.06);
   transition: opacity var(--art-fade) ease-in-out;
 }
 :root { --art-op: 0.17; --art-fade: 1.6s; }
@@ -319,9 +317,8 @@ p { overflow-wrap: break-word; }
 .card-link { display: flex; flex-direction: column; gap: 4px; color: var(--ink); text-decoration: none; }
 .card-link:hover { color: var(--ink); }
 /* Each cover's own aspect ratio rides its <img> (views.ts), so its place is held before it loads. */
-.cover img { width: 100%; border-radius: 3px; box-shadow: var(--shadow-2); background: var(--cream); transition: transform 0.15s ease; }
+.cover img { width: 100%; border-radius: 3px; box-shadow: var(--shadow-2); background: var(--cream); }
 .card-link .cover { margin-bottom: 10px; }
-.card-link:hover .cover img { transform: translateY(-3px); }
 .card-no { font: 600 0.72rem var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
 .card-title { font-size: 1.12rem; line-height: 1.3; }
 .card-sub { font-size: 0.9rem; line-height: 1.4; color: var(--muted-c); }
@@ -590,7 +587,6 @@ main > .filter:first-child { margin-top: 18px; }
 .cover-slide img { -webkit-user-drag: none; }
 .cover-track.is-dragging { scroll-snap-type: none; scroll-behavior: auto; }
 .cover-track.is-dragging, .cover-track.is-dragging .cover-zoom { cursor: grabbing; }
-.cover-zoom:hover .cover img { transform: translateY(-2px); }
 .cover-arrow {
   position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
   width: 38px; height: 38px; padding: 0 0 2px; border-radius: 999px;
@@ -781,10 +777,10 @@ main > .filter:first-child { margin-top: 18px; }
 .gallery-item {
   display: block; width: 100%; min-width: 0; padding: 0; border: 1px solid var(--rule);
   border-radius: 6px; overflow: hidden; background: var(--surface); cursor: zoom-in;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  transition: border-color 0.15s ease;
 }
 .gallery-item:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
-.gallery-item:hover { border-color: color-mix(in srgb, var(--gold) 65%, var(--rule)); transform: translateY(-1px); }
+.gallery-item:hover { border-color: color-mix(in srgb, var(--gold) 65%, var(--rule)); }
 .gallery-item img { width: 100%; height: auto; display: block; }
 @media (max-width: 560px) {
   .book-gallery-grid { grid-template-columns: 1fr; }
@@ -985,7 +981,7 @@ main > .filter:first-child { margin-top: 18px; }
   .card-buy .soon-small { flex: 1 1 auto; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cover img, .gallery-item { transition: none; }
+  .gallery-item { transition: none; }
   .featured-track, .cover-track { scroll-behavior: auto; }
   .featured.is-live .slide .cover img, .featured.is-live .slide-text > *, .featured.is-live .slide-wash {
     transition: none; transform: none; opacity: 1; }
