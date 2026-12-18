@@ -10315,13 +10315,13 @@
     ]
   },
   {
-    "slug": "merely-catholick",
-    "title": "Merely Catholick",
-    "subtitle": "A Catholic-Minded Puritan Reader",
+    "slug": "a-meer-christian",
+    "title": "A Meer Christian",
+    "subtitle": "A Puritan Reader on the One Church, the Creeds and the Lord’s Supper",
     "author": "Richard Baxter",
     "format": "Paperback",
     "listed": "2026-12-17",
-    "cover": "merely-catholick",
+    "cover": "a-meer-christian",
     "collection": {
       "slug": "lerins-reformation",
       "no": 7,
@@ -10343,14 +10343,14 @@
       "A glossary of names, terms and old words",
       "An index of the Scripture cited"
     ],
-    "backCover": "merely-catholick-back",
+    "backCover": "a-meer-christian-back",
     "gallery": [
       {
-        "src": "aplus/merely-catholick/01-spread-01.webp",
+        "src": "aplus/a-meer-christian/01-spread-01.webp",
         "alt": "Baxter's Profession of the Christian Religion, pages 178 and 179, on the ministry and the Lord's Supper, with his marginal Scripture references and the editors' notes giving each text in the King James Version"
       },
       {
-        "src": "aplus/merely-catholick/02-spread-02.webp",
+        "src": "aplus/a-meer-christian/02-spread-02.webp",
         "alt": "Matthew Henry's Communicant's Companion, pages 454 and 455, on the names of the Lord's Supper, communion with the universal Church and the Eucharist, with the editors' notes"
       }
     ]
