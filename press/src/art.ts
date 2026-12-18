@@ -19,9 +19,7 @@ const STILLS: Record<string, Still> = {
   chesterton: ["pt-chesterton", false],// Lérins Chesterton: E. H. Mills portrait
   macdonald: ["pt-macdonald", false],  // Lérins MacDonald: William Jeffrey portrait
   classics: ["cl-athens", true],       // Lérins Classics & Originals: Raphael's School of Athens
-  hidden: ["lexorandi", false],        // Lérins Hidden Books: illuminated Gospel manuscript leaf
-  music: ["hagia", true],              // Lérins Sacred Music: Hagia Sophia
-  catechisms: ["community", true],     // Catechisms: Leonardo's Last Supper
+  hidden: ["lexorandi", false],        // Hidden Books, Sacred Music, Catechisms: illuminated manuscript leaf
 };
 
 const desk = matchMedia("(min-width: 900px)");

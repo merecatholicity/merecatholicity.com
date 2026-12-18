@@ -166,8 +166,6 @@ html::after {
 :root[data-art="macdonald"] body::before { background-image: url("/art/pt-macdonald-m.webp"); }
 :root[data-art="classics"] body::before { background-image: url("/art/cl-athens-m.webp"); }
 :root[data-art="hidden"] body::before { background-image: url("/art/lexorandi-m.webp"); }
-:root[data-art="music"] body::before { background-image: url("/art/hagia-m.webp"); }
-:root[data-art="catechisms"] body::before { background-image: url("/art/community-m.webp"); }
 @media (min-width: 900px) {
   :root[data-art="newman"] body::before { background-image: url("/art/pt-newman-d.webp"); }
   :root[data-art="fathers"] body::before { background-image: url("/art/augustine-d.webp"); }
@@ -178,11 +176,9 @@ html::after {
   :root[data-art="macdonald"] body::before { background-image: url("/art/pt-macdonald-d.webp"); }
   :root[data-art="classics"] body::before { background-image: url("/art/cl-athens-d.webp"); }
   :root[data-art="hidden"] body::before { background-image: url("/art/lexorandi-d.webp"); }
-  :root[data-art="music"] body::before { background-image: url("/art/hagia-d.webp"); }
-  :root[data-art="catechisms"] body::before { background-image: url("/art/community-d.webp"); }
   /* Wide first-paint stills sit at the bottom right; tall ones sit at right center. */
   :root:is(:not([data-art]), [data-art="devotions"], [data-art="reformation"],
-    [data-art="classics"], [data-art="music"], [data-art="catechisms"]) body::before {
+    [data-art="classics"]) body::before {
     background-position: right bottom; background-size: min(58vw, 920px) auto;
   }
 }
