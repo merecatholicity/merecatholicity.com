@@ -141,23 +141,22 @@ body::after {
     radial-gradient(120% 55% at 50% 108%, rgba(229, 176, 74, 0.11), rgba(222, 120, 86, 0.06) 45%, transparent 72%),
     radial-gradient(90% 45% at 12% -8%, rgba(30, 78, 82, 0.22), transparent 70%);
 }
-/* The corners. Each theme hangs one picture, unchanging, in the top left, its feather baked into
-   the file (whole at the corner, gone by the right and the foot), apart from the ring, which turns
-   in its own place at the right: Church's Our Banner in the Sky for Lérins America (and the
+/* The corners. Each themed shelf hangs one picture, unchanging, in the top left, its feather baked
+   into the file (whole at the corner, gone by the right and the foot), apart from the ring, which
+   turns in its own place at the right: Church's Our Banner in the Sky for Lérins America (and the
    Schoolhouse), the source of its palette; the Reformation Wall at Geneva, as merecatholicity.com's
    Free Churches page hangs it, for Lérins Reformation; Cugat's Celestial Eyes (1925), the Gatsby
    jacket's painting, for the classics; the author on the portrait shelves (owner, 2026-11-26),
    Newman in Millais's portrait of him as a cardinal (1881), Chesterton (E. H. Mills, 1909),
-   MacDonald (William Jeffrey, 1860s); and the Deësis Christ of Hagia Sophia wherever no theme is
-   on: All, Fathers, Devotions, the pages of no shelf.
+   MacDonald (William Jeffrey, 1860s). Unthemed shelves and pages carry no corner (owner, 2026-12-18).
    They hang on <html>'s own ::before and ::after, two slots, and nowhere else: Chrome counts no
    background of <html> or <body> as a page's largest paint (LCP), and a corner hung on a layer of
-   its own, or on #app, was what Lighthouse timed the page by (the Christ as a layer: mobile LCP
-   2.9 s, 2026-11-26; America's sky on #app::before). Neighbours on the home page's run of shelves
-   stand in different slots (CORNER_SLOT, src/views.ts), so scrolling from one shelf to the next
-   fades one corner out by its slot's number (--ca, --cb) as the other fades in; src/theme.ts names
-   each slot's picture (data-a, data-b) and keeps it, so a picture can still fade out after its
-   theme. A file is fetched only once its slot names it, and that only after the load (bindCorner):
+   its own, or on #app, was what Lighthouse timed the page by (mobile LCP 2.9 s, 2026-11-26;
+   America's sky on #app::before). Neighbours on the home page's run of themed shelves stand in
+   different slots (CORNER_SLOT, src/views.ts), so scrolling from one shelf to the next fades one
+   corner out by its slot's number (--ca, --cb) as the other fades in; src/theme.ts names each
+   slot's picture (data-a, data-b) and keeps it, so a picture can still fade out after its theme.
+   A file is fetched only once its slot names it, and that only after the load (bindCorner):
    a corner is decoration, and the first paint's pictures have the network to themselves. */
 html::before, html::after {
   content: "";
@@ -168,11 +167,9 @@ html::before, html::after {
 html::after { opacity: calc(var(--ca) * var(--sky-op) * var(--ka, 1)); }
 html::before { opacity: calc(var(--cb) * var(--sky-op) * var(--kb, 1)); }
 :root { --sky-op: 0.2; }
-:root[data-a="plain"]:not([data-theme]), :root[data-theme="america"],
-:root[data-theme="macdonald"] { --ca: 1; }
+:root[data-theme="america"], :root[data-theme="macdonald"] { --ca: 1; }
 :root:is([data-theme="newman"], [data-theme="reformation"], [data-theme="chesterton"],
   [data-theme="classics"]) { --cb: 1; }
-:root[data-a="plain"]::after { background-image: url("/art/pt-christ-m.webp"); }
 :root[data-a="america"]::after {
   background-image: url("/art/am-sky-m.webp"); background-size: min(100vw, 900px) auto;
   filter: saturate(0.95) brightness(1.06);
@@ -196,7 +193,6 @@ html::before { opacity: calc(var(--cb) * var(--sky-op) * var(--kb, 1)); }
 @media (min-width: 900px) {
   :root { --sky-op: 0.22; }
   html::before, html::after { background-size: auto min(86vh, 960px); background-size: auto min(86lvh, 960px); }
-  :root[data-a="plain"]::after { background-image: url("/art/pt-christ-d.webp"); }
   :root[data-a="america"]::after { background-image: url("/art/am-sky-d.webp"); background-size: min(68vw, 1250px) auto; }
   :root[data-a="macdonald"]::after { background-image: url("/art/pt-macdonald-d.webp"); }
   :root[data-b="newman"]::before { background-image: url("/art/pt-newman-d.webp"); }

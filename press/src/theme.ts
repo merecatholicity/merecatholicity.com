@@ -14,23 +14,24 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let current = root.dataset.theme;
 
 /** Hang a theme's corner picture in its slot (data-a, data-b; press.css "The corners"), where it
- *  stays after the theme, so it can still fade out as the next comes in. No theme is "plain",
- *  the Deësis Christ's. */
+ *  stays after the theme, so it can still fade out as the next comes in. Unthemed shelves and
+ *  pages carry no corner (owner, 2026-12-18). */
 function hang(name: string) {
   const slot = CORNER_SLOT[name];
   if (slot) root.dataset[slot] = name;
 }
 
-/** After the load: the page's corner (its theme's, or the Deësis Christ with none), fetched and
- *  decoded, then hung, so it fades in (press.css, --ca and --cb). It waits like the ring's later
- *  paintings: it is decoration, and the first paint's pictures (the shield, a cover, the ring's
- *  first painting) have the network to themselves. After this, a change of theme hangs its
- *  corner at once (setTheme). */
+/** After the load: the page's corner (when on a themed shelf), fetched and decoded, then hung, so
+ *  it fades in (press.css, --ca and --cb). It waits like the ring's later paintings: it is
+ *  decoration, and the first paint's pictures (the shield, a cover, the ring's first painting)
+ *  have the network to themselves. After this, a change of theme hangs its corner at once
+ *  (setTheme). */
 export function bindCorner() {
-  const name = current ?? "plain";
+  const name = current;
+  if (!name || !CORNER_ART[name]) return;
   const img = new Image();
   img.src = `/art/${CORNER_ART[name]}-${matchMedia("(min-width: 900px)").matches ? "d" : "m"}.webp`;
-  img.decode().catch(() => undefined).then(() => { if ((current ?? "plain") === name) hang(name); });
+  img.decode().catch(() => undefined).then(() => { if (current === name) hang(name); });
 }
 
 function setTheme(name?: string) {
@@ -38,7 +39,7 @@ function setTheme(name?: string) {
   current = name;
   if (name) root.dataset.theme = name;
   else delete root.dataset.theme;
-  hang(name ?? "plain");
+  if (name) hang(name);
   // With no motion the ring never turns, so the stylesheet's own painting is changed instead.
   if (still) {
     if (name) root.dataset.art = name;

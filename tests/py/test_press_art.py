@@ -26,11 +26,20 @@ class PressArt(unittest.TestCase):
                     self.assertTrue((PRESS / f"static/art/{n}-{size}.webp").is_file(), f"{n}-{size}.webp")
             self.assertIn(f"/art/{names[0]}-m.webp", css)
             self.assertIn(f"/art/{names[0]}-d.webp", css)
-        # the corner paintings, outside the rings: America's sky, Geneva's Wall, Cugat's Eyes (2026-11-26)
-        for corner in ("am-sky", "geneva", "cl-eyes"):
+        # the corner paintings, outside the rings: America's sky, Geneva's Wall, Cugat's Eyes,
+        # and the three author portraits (unthemed shelves carry no corner, owner 2026-12-18)
+        for corner in ("am-sky", "geneva", "cl-eyes", "pt-newman", "pt-chesterton", "pt-macdonald"):
             for size in ("d", "m"):
                 self.assertTrue((PRESS / f"static/art/{corner}-{size}.webp").is_file())
                 self.assertIn(f"/art/{corner}-{size}.webp", css)
+        self.assertNotIn("pt-christ", css)
+        self.assertNotIn('data-a="plain"', css)
+        for size in ("d", "m"):
+            self.assertFalse((PRESS / f"static/art/pt-christ-{size}.webp").exists())
+        views = (PRESS / "src/views.ts").read_text(encoding="utf-8")
+        theme = (PRESS / "src/theme.ts").read_text(encoding="utf-8")
+        self.assertNotIn("pt-christ", views)
+        self.assertNotIn('"plain"', theme)
 
     def test_every_painting_keeps_its_feather(self):
         """The feather is baked into each painting's alpha, never a CSS mask (press.css), so a

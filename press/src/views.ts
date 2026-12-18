@@ -53,19 +53,18 @@ export const THEMED: Record<string, string> = {
 };
 
 /** Which of <html>'s two corner slots each theme's picture hangs in, "a" its ::after and "b" its
- *  ::before (press.css, "The corners"); "plain" is no theme's, the Deësis Christ. Neighbours on
- *  the home page's run of shelves (no theme, Newman, no theme, Reformation, America and the
- *  Schoolhouse, Chesterton, MacDonald, the classics) alternate, so one fades out as the next
- *  fades in. A new theme with a corner takes the slot its neighbours leave free. */
+ *  ::before (press.css, "The corners"). Unthemed shelves and pages carry no corner (owner,
+ *  2026-12-18). Neighbours on the home page's run of themed shelves alternate, so one fades out as
+ *  the next fades in. A new theme with a corner takes the slot its neighbours leave free. */
 export const CORNER_SLOT: Record<string, "a" | "b"> = {
-  plain: "a", america: "a", macdonald: "a",
+  america: "a", macdonald: "a",
   newman: "b", reformation: "b", chesterton: "b", classics: "b",
 };
 
 /** Each corner's picture, by its files' name under static/art/ (-m, and -d from 900px): what
  *  src/theme.ts fetches and decodes before it hangs it, the stylesheet naming the same files. */
 export const CORNER_ART: Record<string, string> = {
-  plain: "pt-christ", america: "am-sky", macdonald: "pt-macdonald",
+  america: "am-sky", macdonald: "pt-macdonald",
   newman: "pt-newman", reformation: "geneva", chesterton: "pt-chesterton", classics: "cl-eyes",
 };
 
