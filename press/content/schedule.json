@@ -1372,7 +1372,8 @@
    "week": "2028-03-06",
    "hardcover": [
     {
-     "slug": "the-wise-woman-the-day-boy-and-the-night-girl-and-the-carasoyn"
+     "slug": "the-wise-woman-the-day-boy-and-the-night-girl-and-the-carasoyn",
+     "prepared": true
     },
     {
      "slug": "tremendous-trifles-and-all-things-considered",
@@ -2130,7 +2131,8 @@
    ],
    "paper": [
     {
-     "slug": "the-wise-woman-the-day-boy-and-the-night-girl-and-the-carasoyn"
+     "slug": "the-wise-woman-the-day-boy-and-the-night-girl-and-the-carasoyn",
+     "prepared": true
     },
     {
      "slug": "newman-norfolk"
