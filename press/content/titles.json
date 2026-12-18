@@ -10313,35 +10313,6 @@
     ]
   },
   {
-    "slug": "luther-table-talk",
-    "title": "Table Talk",
-    "subtitle": "translated by William Hazlitt",
-    "author": "Martin Luther",
-    "format": "Paperback",
-    "listed": "2026-11-26",
-    "cover": "luther-table-talk",
-    "collection": {
-      "slug": "lerins-reformation",
-      "no": 5,
-      "part": "reformers"
-    },
-    "lead": [
-      "The sayings of Martin Luther at his own table in Wittenberg, written down by his students and guests from about 1531 to 1546, in William Hazlitt’s English of 1857."
-    ],
-    "description": [
-      "From about 1531 the students and guests at Martin Luther’s table in the Black Cloister at Wittenberg wrote down what he said, and he talked freely of everything, from Scripture and doctrine to the papacy, the princes, the devil, music and his own temptations. In 1566 Johannes Aurifaber arranged their notes by subject and published them as the <i>Tischreden</i>. Some sayings on the papacy, the Jews and others are harsh and printed as recorded.",
-      "This edition prints William Hazlitt’s <i>Table Talk</i> of 1857 whole, in Aurifaber’s order by subject, with its preliminary matter. Hazlitt revised Captain Henry Bell’s 1652 translation. Because the sayings were noted by others, sometimes years later, the notes give the history of the collections and what may be known of each saying’s source.",
-      "This book is No. 5 of Lérins Reformation."
-    ],
-    "points": [
-      "A new introduction on Luther’s household and the history of the text",
-      "Notes on the persons, places and controversies Luther names",
-      "Notes on the Scripture and Fathers he cites",
-      "A glossary of names and terms",
-      "An index of the Scripture cited"
-    ]
-  },
-  {
     "slug": "calvin-institutes",
     "title": "Institutes of the Christian Religion",
     "subtitle": "translated by Henry Beveridge",
