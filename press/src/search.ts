@@ -120,6 +120,12 @@ function index(cat: Catalogue, kit: Kit): Doc[] {
     if (t.author) fields.push(field("author", t.author));
     if (kicker) fields.push(field("series", `${kicker} ${c!.short}`));
     if (part) fields.push(field("part", part.name));
+    for (const a of t.alsoIn ?? []) {
+      const ac = cat.press.collections.find(x => x.slug === a.collection);
+      const ap = ac?.parts.find(p => p.slug === a.part);
+      if (ac && ac !== c) fields.push(field("series", `${ac.name} ${ac.short}`));
+      if (ap && ap !== part) fields.push(field("part", ap.name));
+    }
     if (t.set) fields.push(field("series", `${t.set.name} ${t.set.volume} ${t.set.note ?? ""}`));
     for (const g of t.contents ?? []) {
       if (g.part) fields.push(field("contents", g.part));
