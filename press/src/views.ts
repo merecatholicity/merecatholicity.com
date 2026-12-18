@@ -37,43 +37,46 @@ export const shelfName = (c: Collection, cat: Catalogue) =>
   c === cat.press.originals ? c.name : `${c.name} Collection`;
 
 /** The shelves that dress the site in their own colours while the reader is on them (src/theme.ts,
- *  press.css "Shelf themes"), by collection slug. Lérins Schoolhouse, the old American
- *  schoolbooks, wears America's (owner, 2026-11-26), so scrolling from one shelf to the next
- *  never leaves the theme. Lérins Reformation wears the colours of the Reformation Wall and the
- *  Reformed churches its books are drawn from (owner, 2026-11-26). */
+ *  press.css "Shelf themes"), by collection slug. Only three shelves carry a palette beyond the
+ *  press's charcoal: America (and Schoolhouse), Reformation, and Classics (shared with Chesterton,
+ *  MacDonald, and Originals). */
 export const THEMED: Record<string, string> = {
-  "lerins-america": "america", "lerins-schoolhouse": "america", "lerins-reformation": "reformation",
-  // the classics theme (owner, 2026-11-26): the great books, and Originals beside them (whose slug
-  // is the originals' own)
+  "lerins-america": "america", "lerins-schoolhouse": "america",
+  "lerins-reformation": "reformation",
   "lerins-classics": "classics", "miscellaneous": "classics",
-  // three shelves with their author's portrait in the top left (owner, 2026-11-26): Newman under
-  // the press's own ring and colours, Chesterton and MacDonald under the classics' (press.css,
-  // "The corners"; src/art.ts RINGS)
-  "lerins-newman": "newman", "lerins-chesterton": "chesterton", "lerins-macdonald": "macdonald",
+  "lerins-chesterton": "classics", "lerins-macdonald": "classics",
 };
 
-/** Which of <html>'s two corner slots each theme's picture hangs in, "a" its ::after and "b" its
- *  ::before (press.css, "The corners"). Unthemed shelves and pages carry no corner (owner,
- *  2026-12-18). Neighbours on the home page's run of themed shelves alternate, so one fades out as
- *  the next fades in. A new theme with a corner takes the slot its neighbours leave free. */
-export const CORNER_SLOT: Record<string, "a" | "b"> = {
-  america: "a", macdonald: "a",
-  newman: "b", reformation: "b", chesterton: "b", classics: "b",
+/** Each shelf's right-side background in src/art.ts (RINGS): single-author shelves hold a still
+ *  portrait, multi-author shelves turn a slideshow. */
+export const SHELF_ART: Record<string, string> = {
+  "lerins-newman": "newman",
+  "lerins-fathers": "fathers",
+  "lerins-devotions": "devotions",
+  "lerins-reformation": "reformation",
+  "lerins-america": "america", "lerins-schoolhouse": "america",
+  "lerins-chesterton": "chesterton",
+  "lerins-macdonald": "macdonald",
+  "lerins-classics": "classics", "miscellaneous": "classics",
+  "lerins-hidden-books": "hidden",
+  "lerins-sacred-music": "music",
+  "lerins-catechisms": "catechisms",
 };
 
-/** Each corner's picture, by its files' name under static/art/ (-m, and -d from 900px): what
- *  src/theme.ts fetches and decodes before it hangs it, the stylesheet naming the same files. */
-export const CORNER_ART: Record<string, string> = {
-  america: "am-sky", macdonald: "pt-macdonald",
-  newman: "pt-newman", reformation: "geneva", chesterton: "pt-chesterton", classics: "cl-eyes",
-};
-
-/** A page's own theme: a themed shelf's page, or a page of one of its books. The home page has
- *  none of its own: there the shelf in view decides (src/theme.ts). */
+/** A page's own colour theme: a themed shelf's page, or a page of one of its books. The home page
+ *  has none of its own: there the shelf in view decides (src/theme.ts). */
 export function themeOf(route: Route): string | undefined {
   if (route.kind === "collection") return THEMED[route.collection.slug];
   // a book with no collection stands on Originals
   if (route.kind === "title") return THEMED[route.title.collection?.slug ?? "miscellaneous"];
+  return undefined;
+}
+
+/** A page's own background ring or still portrait (src/art.ts). The home page starts on the
+ *  default press ring until the reader scrolls into a shelf. */
+export function artOf(route: Route): string | undefined {
+  if (route.kind === "collection") return SHELF_ART[route.collection.slug];
+  if (route.kind === "title") return SHELF_ART[route.title.collection?.slug ?? "miscellaneous"];
   return undefined;
 }
 
@@ -518,7 +521,7 @@ function collectionShelf(c: Collection, cat: Catalogue, placed: Placed[], named:
     }
     return out;
   };
-  return html`<section class="collection" aria-labelledby=${collectionId(c)} data-theme=${THEMED[c.slug] ?? nothing}>
+  return html`<section class="collection" aria-labelledby=${collectionId(c)} data-theme=${THEMED[c.slug] ?? nothing} data-art=${SHELF_ART[c.slug] ?? nothing}>
     ${named ? html`<div class="head-line head-line-c"><h3 class="collection-head" id=${collectionId(c)}>
       <a href=${pathOf({ kind: "collection", collection: c })}>${name}</a></h3>${anchor(collectionId(c), name)}</div>
       <p class="collection-tag">${c.tagline}</p>` : nothing}

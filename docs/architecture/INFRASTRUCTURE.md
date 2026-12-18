@@ -113,6 +113,7 @@ on page one.)
 - **The press's image viewer: its page buttons answer, and zoom is sharp** — `log/2026-12.md`
 - **The press's image viewer shows each A+ plate's words with it** — `log/2026-12.md`
 - **The press schedule marks a built book "✓ Prepared" (2026-12-16)** — `log/2026-12.md`
+- **Lérins Press settles on one still per shelf and drops left corners except America's flag (2026-12-18)** — `log/2026-12.md`
 
 ### Build system
 

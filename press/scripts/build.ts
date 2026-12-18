@@ -16,7 +16,7 @@ import { collectResultSync } from "@lit-labs/ssr/lib/render-result.js";
 import { saleLink, type Catalogue, type Press, type Route, type Schedule, type Title } from "../src/types.ts";
 import { validateCatalogue } from "../src/validate.ts";
 import { cardMaker } from "./cards.ts";
-import { headTags, jsonLd, metaOf, page, pathOf, shelves, themeOf } from "../src/views.ts";
+import { artOf, headTags, jsonLd, metaOf, page, pathOf, shelves, themeOf } from "../src/views.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -239,10 +239,11 @@ writeFileSync(join(DIST, dataName), data);
 function document(route: Route): string {
   const meta = metaOf(route, cat);
   const body = collectResultSync(render(page(route, cat)));
-  // a themed shelf's page is served in its colours and with its painting (src/theme.ts)
+  // a shelf's page is served in its colours (if themed) and with its lead painting (src/theme.ts)
   const theme = themeOf(route);
+  const art = artOf(route);
   return `<!doctype html>
-<html lang="en"${theme ? ` data-theme="${theme}" data-art="${theme}"` : ""}>
+<html lang="en"${theme ? ` data-theme="${theme}"` : ""}${art ? ` data-art="${art}"` : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
