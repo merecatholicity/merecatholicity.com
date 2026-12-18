@@ -1,7 +1,7 @@
 // Pure, zero-DOM validation and release synchronization for the Lérins Press catalogue.
 // Shared by scripts/build.ts, scripts/release.ts, and tests/js/press_listing.test.ts;
 // never imported by src/app.ts so the browser bundle carries zero validation overhead.
-import { saleLink, type Catalogue, type Collection, type Schedule, type ScheduleItem, type Title } from "./types.ts";
+import { isSpreadSrc, saleLink, type Catalogue, type Collection, type Schedule, type ScheduleItem, type Title } from "./types.ts";
 
 export const AMAZON_DP_RE = /^https:\/\/www\.amazon\.com\/dp\/[A-Z0-9]{10}$/;
 const ASIN_RE = /^[A-Z0-9]{10}$/;
@@ -175,6 +175,13 @@ function validateSchedule(schedule: Schedule, bySlug: Map<string, Title>): void 
         throw new Error(`${it.slug} (${fmt}): split multi-volume title into separate volume listings with "set" before marking on sale`);
       if (it.out && !laneLive)
         throw new Error(`schedule: ${it.slug} (${fmt}) is marked out without a ${fmt} Amazon link in titles.json`);
+      if ((it.prepared || it.out) && !it.volume) {
+        const state = it.out ? "out" : "prepared";
+        if (!t.backCover)
+          throw new Error(`schedule: ${it.slug} (${fmt}) is marked ${state} without a backCover in titles.json`);
+        if (!(t.gallery ?? []).some(g => isSpreadSrc(g.src)))
+          throw new Error(`schedule: ${it.slug} (${fmt}) is marked ${state} without an interior spread (-spread- in gallery) for the Look inside stripe`);
+      }
     }
   };
 

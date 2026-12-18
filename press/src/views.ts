@@ -3,7 +3,7 @@
 // so the first paint and every later one come from one source.
 import { html, nothing, type TemplateResult } from "lit";
 import { keyed } from "lit/directives/keyed.js";
-import { saleLink, type Catalogue, type Collection, type Part, type Recommendations, type Recommended, type Route, type ScheduleItem, type ScheduleWeek, type Title } from "./types.ts";
+import { isSpreadSrc, saleLink, type Catalogue, type Collection, type Part, type Recommendations, type Recommended, type Route, type ScheduleItem, type ScheduleWeek, type Title } from "./types.ts";
 
 /** The shelf draws this many cards at first, and this many more each time the reader nears
  *  its end (app.ts watches for that), so a long catalogue costs a phone only what it shows. */
@@ -842,7 +842,7 @@ function volumeSet(t: Title, vols: Title[]): TemplateResult | typeof nothing {
 
 /** An interior spread of the book, drawn from its pages (render_spreads.py names it "-spread-"). */
 type GalleryItem = NonNullable<Title["gallery"]>[number];
-const isSpread = (g: GalleryItem) => /-spread-/.test(g.src);
+const isSpread = (g: GalleryItem) => isSpreadSrc(g.src);
 /** A carousel picture's short name, under its dots: the A+ plate's own headline where it has one. */
 const plateLabel = (g: GalleryItem) => isSpread(g) ? "Inside the book" : g.caption?.headline ?? "From the publisher";
 
