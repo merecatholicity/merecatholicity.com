@@ -53,6 +53,15 @@ interface DragState {
   moved: boolean;
 }
 
+interface PinchState {
+  startDist: number;
+  startZoom: number;
+  cx: number;
+  cy: number;
+  u: number;
+  v: number;
+}
+
 const EASE = "cubic-bezier(.2, .9, .25, 1)";
 const MORPH_MS = 380;
 const FADE_MS = 220;
@@ -68,8 +77,11 @@ let index = 0;
 let opener: HTMLElement | null = null;
 let keyboard = false;
 let openToken = 0;
+let stepSeq = 0;
 let activeAnim: Animation | null = null;
-const activePointers = new Set<number>();
+const activePointers = new Map<number, { x: number; y: number }>();
+let pinch: PinchState | null = null;
+let lastTap: { t: number; x: number; y: number } | null = null;
 let drag: DragState | null = null;
 let justDragged = false;
 let zoom = MIN_ZOOM;
@@ -94,8 +106,9 @@ function clampPan(): void {
   const baseH = parts.img.offsetHeight || 1;
   const scaledW = baseW * zoom;
   const scaledH = baseH * zoom;
-  const maxX = Math.max(0, (scaledW - Math.min(innerWidth - 144, baseW)) / 2);
-  const maxY = Math.max(0, (scaledH - Math.min(innerHeight - 144, baseH)) / 2);
+  const pad = isFinePointer() ? 144 : 24;
+  const maxX = Math.max(0, (scaledW - Math.min(innerWidth - pad, baseW)) / 2);
+  const maxY = Math.max(0, (scaledH - Math.min(innerHeight - pad, baseH)) / 2);
   panX = Math.max(-maxX, Math.min(maxX, panX));
   panY = Math.max(-maxY, Math.min(maxY, panY));
 }
@@ -125,6 +138,7 @@ function resetZoom(): void {
   zoom = MIN_ZOOM;
   panX = 0;
   panY = 0;
+  pinch = null;
   if (parts) {
     parts.dialog.classList.remove("is-panning");
     syncZoomUI();
@@ -402,6 +416,19 @@ function showAt(nextIndex: number): void {
   parts.footPrev.hidden = solo;
   parts.footNext.hidden = solo;
   updatePillsActive();
+  prewarmAdjacent();
+}
+
+/** Quietly warm the previous and next images so stepping with arrows or swipes is immediate. */
+function prewarmAdjacent(): void {
+  if (items.length <= 1) return;
+  for (const d of [-1, 1]) {
+    const it = items[((index + d) % items.length + items.length) % items.length];
+    if (!it) continue;
+    const pre = new Image();
+    pre.decoding = "async";
+    pre.src = it.src;
+  }
 }
 
 // The words' box leaves room for the foot (its real height: on a phone the pills may wrap) and
@@ -462,31 +489,47 @@ function morph(
   return big.animate(frames, { duration: reducedMotion() ? 0 : MORPH_MS, easing: EASE });
 }
 
-function animateStep(offsetX: number): void {
-  if (!parts) return;
+function animateStep(): void {
+  if (!parts || reducedMotion()) return;
   activeAnim?.cancel();
   activeAnim = parts.img.animate(
-    [{ opacity: 0.45, transform: `translateX(${offsetX}px)` }, { opacity: 1, transform: "none" }],
-    { duration: reducedMotion() ? 0 : 200, easing: EASE },
+    [{ opacity: 0.35 }, { opacity: 1 }],
+    { duration: 160, easing: "ease-out" },
   );
-  if (!parts.text.hidden && !reducedMotion()) {
-    parts.text.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: EASE });
+  if (!parts.text.hidden) {
+    parts.text.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
   }
 }
 
-function goToIndex(nextIndex: number, slideDir = 0): void {
+function goToIndex(nextIndex: number): void {
   if (!items.length || !parts) return;
   const resolved = ((nextIndex % items.length) + items.length) % items.length;
   if (resolved === index) return;
-  parts.img.style.transform = "";
-  showAt(resolved);
-  animateStep(slideDir);
+  const seq = ++stepSeq;
+  const target = items[resolved]!;
+  // Update index and footer immediately so rapid arrow clicks advance smoothly.
+  index = resolved;
+  updatePillsActive();
+  parts.counter.textContent = `${index + 1} / ${items.length}`;
+  parts.caption.textContent = target.caption;
+  // Decode the incoming image off-screen before swapping img.src so the old image never jerks
+  // sideways or snaps dimensions mid-animation while the next picture decodes.
+  const pre = new Image();
+  pre.decoding = "async";
+  pre.src = target.src;
+  const commit = () => {
+    if (seq !== stepSeq || !parts?.dialog.open || parts.dialog.classList.contains("is-closing")) return;
+    parts.img.style.transform = "";
+    showAt(resolved);
+    animateStep();
+  };
+  if (pre.complete && pre.naturalWidth > 0) commit();
+  else pre.decode().then(commit, commit);
 }
 
-function stepBy(delta: number, swipeDx?: number): void {
+function stepBy(delta: number): void {
   if (items.length <= 1) return;
-  const offsetX = swipeDx !== undefined ? (swipeDx < 0 ? 48 : -48) : (delta > 0 ? 28 : -28);
-  goToIndex(index + delta, offsetX);
+  goToIndex(index + delta);
 }
 
 // A new opening stops every animation on the big image, its handlers first. A close still
@@ -526,7 +569,10 @@ function finishClose(): void {
 
 function close(fromTransform?: string, immediate = false): void {
   if (!parts?.dialog.open) return;
+  stepSeq += 1;
   activePointers.clear();
+  pinch = null;
+  lastTap = null;
   drag = null;
   justDragged = false;
   railDragging = false;
@@ -651,6 +697,8 @@ function ensureDialog(): DialogParts {
     img.style.transform = "";
     img.style.opacity = "";
     activePointers.clear();
+    pinch = null;
+    lastTap = null;
     drag = null;
     const targetOpener = opener;
     const shouldFocus = keyboard;
@@ -728,22 +776,55 @@ function ensureDialog(): DialogParts {
     }
   });
 
+  // Prevent iOS Safari legacy gesture events from scaling the dialog chrome instead of the image.
+  dialog.addEventListener("gesturestart", e => e.preventDefault());
+  dialog.addEventListener("gesturechange", e => e.preventDefault());
+
+  function beginPinch(): void {
+    if (activePointers.size !== 2) return;
+    const [p1, p2] = [...activePointers.values()];
+    const startDist = Math.hypot(p2!.x - p1!.x, p2!.y - p1!.y);
+    if (startDist < 4) return;
+    activeAnim?.cancel();
+    activeAnim = null;
+    const midX = (p1!.x + p2!.x) / 2;
+    const midY = (p1!.y + p2!.y) / 2;
+    const ir = img.getBoundingClientRect();
+    const cx = ir.left + ir.width / 2 - panX;
+    const cy = ir.top + ir.height / 2 - panY;
+    pinch = {
+      startDist,
+      startZoom: zoom,
+      cx,
+      cy,
+      u: (midX - cx - panX) / zoom,
+      v: (midY - cy - panY) / zoom,
+    };
+    dialog.classList.add("is-panning");
+  }
+
   dialog.addEventListener("pointerdown", e => {
     if (dialog.classList.contains("is-closing")) return;
-    activePointers.add(e.pointerId);
-    // Multi-touch pinch-zoom: cancel any single-finger drag and let native pinch-zoom work.
-    if (activePointers.size > 1) {
-      if (drag?.moved && drag.axis !== "pan") springBack();
+    const target = e.target as Element | null;
+    // The words scroll natively under a finger: no swipe, pull, or pinch starts on controls/text.
+    if (target?.closest("button, .lb-zoom-rail, .lb-foot, .lb-text")) return;
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    // Two-finger pinch-zoom anchored directly between the fingertips.
+    if (activePointers.size === 2) {
+      if (drag?.moved && drag.axis !== "pan") {
+        img.style.transform = "";
+        dialog.style.removeProperty("--drag");
+      }
       drag = null;
+      lastTap = null;
+      beginPinch();
       return;
     }
+    if (activePointers.size > 2) return;
     if (!e.isPrimary || (e.pointerType === "mouse" && e.button !== 0)) return;
-    const target = e.target as Element | null;
-    // The words scroll natively under a finger: no swipe or pull starts there.
-    if (target?.closest("button, .lb-zoom-rail, .lb-foot, .lb-text")) return;
-    // Desktop mouse pan when zoomed in: drag the zoomed image directly without closing/swiping.
-    if (e.pointerType === "mouse" && zoom > MIN_ZOOM) {
-      if (!target?.closest(".lb-img")) return;
+    // Pan when zoomed in (both desktop mouse and mobile touch).
+    if (zoom > MIN_ZOOM) {
+      if (e.pointerType === "mouse" && !target?.closest(".lb-img")) return;
       drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, axis: "pan", panStartX: panX, panStartY: panY, moved: false };
       return;
     }
@@ -753,6 +834,30 @@ function ensureDialog(): DialogParts {
   });
 
   dialog.addEventListener("pointermove", e => {
+    const pt = activePointers.get(e.pointerId);
+    if (pt) {
+      pt.x = e.clientX;
+      pt.y = e.clientY;
+    }
+    if (pinch && activePointers.size >= 2) {
+      const [p1, p2] = [...activePointers.values()];
+      const dist = Math.hypot(p2!.x - p1!.x, p2!.y - p1!.y);
+      const midX = (p1!.x + p2!.x) / 2;
+      const midY = (p1!.y + p2!.y) / 2;
+      const raw = pinch.startZoom * (dist / pinch.startDist);
+      const nextZoom = raw <= MIN_ZOOM + 0.02 ? MIN_ZOOM : Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, raw));
+      zoom = nextZoom;
+      if (zoom <= MIN_ZOOM) {
+        panX = 0;
+        panY = 0;
+      } else {
+        panX = midX - pinch.cx - pinch.u * zoom;
+        panY = midY - pinch.cy - pinch.v * zoom;
+        clampPan();
+      }
+      syncZoomUI();
+      return;
+    }
     if (!drag || e.pointerId !== drag.id || activePointers.size > 1) return;
     const dx = e.clientX - drag.x;
     const dy = e.clientY - drag.y;
@@ -786,11 +891,43 @@ function ensureDialog(): DialogParts {
 
   const releasePointer = (e: PointerEvent) => {
     activePointers.delete(e.pointerId);
+    if (pinch) {
+      if (activePointers.size < 2) {
+        pinch = null;
+        dialog.classList.remove("is-panning");
+        justDragged = true;
+        setTimeout(() => { justDragged = false; }, 120);
+        if (zoom <= MIN_ZOOM + 0.04) {
+          resetZoom();
+        } else if (activePointers.size === 1) {
+          // Seamless handoff from 2-finger pinch to 1-finger pan with the remaining finger.
+          const [[remId, remPt]] = [...activePointers.entries()];
+          drag = { id: remId, x: remPt.x, y: remPt.y, t: e.timeStamp, axis: "pan", panStartX: panX, panStartY: panY, moved: true };
+          dialog.classList.add("is-panning");
+        }
+      }
+      return;
+    }
     if (!drag || e.pointerId !== drag.id) return;
     const d = drag;
     drag = null;
     dialog.classList.remove("is-panning");
-    if (!d.moved) return;
+    if (!d.moved) {
+      // Touch double-tap on the image toggles 1x <-> 2.4x anchored at the tap point.
+      if (e.type === "pointerup" && e.pointerType !== "mouse" && (e.target as Element | null)?.closest(".lb-img")) {
+        const now = e.timeStamp;
+        if (lastTap && now - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 36) {
+          lastTap = null;
+          justDragged = true;
+          setTimeout(() => { justDragged = false; }, 120);
+          if (zoom > MIN_ZOOM) resetZoom();
+          else setZoom(CLICK_ZOOM, e.clientX, e.clientY);
+        } else {
+          lastTap = { t: now, x: e.clientX, y: e.clientY };
+        }
+      }
+      return;
+    }
 
     justDragged = true;
     setTimeout(() => { justDragged = false; }, 0);
@@ -805,7 +942,7 @@ function ensureDialog(): DialogParts {
       const dist = Math.abs(dx);
       const fast = dist > 20 && dist / dt > 0.45;
       if (e.type === "pointerup" && (dist > 60 || fast)) {
-        stepBy(dx < 0 ? 1 : -1, dx);
+        stepBy(dx < 0 ? 1 : -1);
       } else {
         springBack();
       }
@@ -865,10 +1002,10 @@ function ensureDialog(): DialogParts {
       return;
     }
     if (target.closest(".lb-zoom-rail, .lb-foot, .lb-text")) return;
-    // On desktop fine pointer: clicking the image at 1x zooms in (never closes accidentally while
-    // inspecting); clicking while zoomed stays open (use backdrop, x, or Esc to close).
-    if (isFinePointer() && target.closest(".lb-img")) {
-      if (zoom <= MIN_ZOOM) setZoom(CLICK_ZOOM, e.clientX, e.clientY);
+    // Clicking/tapping the image itself never closes the viewer (use backdrop, x, swipe down, or
+    // Esc). On desktop fine pointer at 1x, clicking zooms in; on mobile, double-tap or pinch zooms.
+    if (target.closest(".lb-img")) {
+      if (isFinePointer() && zoom <= MIN_ZOOM) setZoom(CLICK_ZOOM, e.clientX, e.clientY);
       return;
     }
     if (!target.closest("button")) {
@@ -992,7 +1129,10 @@ function openFrom(trigger: HTMLElement, focusTarget: HTMLElement, fromKeyboard: 
 
   const p = ensureDialog();
   stopImgAnimations();
+  stepSeq += 1;
   activePointers.clear();
+  pinch = null;
+  lastTap = null;
   drag = null;
   justDragged = false;
   p.dialog.classList.remove("is-closing");
