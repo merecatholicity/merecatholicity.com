@@ -10333,7 +10333,7 @@
     "cover": "calvin-institutes",
     "collection": {
       "slug": "lerins-reformation",
-      "no": 6,
+      "no": 5,
       "part": "reformers"
     },
     "lead": [
@@ -10342,7 +10342,7 @@
     "description": [
       "John Calvin published the first <i>Institutes of the Christian Religion</i> at Basel in 1536, a small book dedicated to King Francis I in defence of the persecuted Protestants of France. He enlarged it again and again, and the final Latin edition of 1559 arranged the whole into four books following the Apostles’ Creed: the knowledge of God the Creator, the knowledge of God the Redeemer in Christ, the way the grace of Christ is received through the Holy Spirit, and the outward means by which God draws believers into the society of Christ, namely the Church, its ministry, the sacraments, and civil government.",
       "This four-volume study edition prints Henry Beveridge’s translation of 1845 whole, one volume to each of Calvin’s four books, with the prefatory addresses and One Hundred Aphorisms in Volume 1. Explanatory notes locate the Church Fathers, ecumenical councils, and medieval schoolmen Calvin cites, verify his 1559 Latin vocabulary, quote key Scripture allusions inline, and cross-reference Calvin’s own treatises, letters, catechism, and liturgies alongside the Reformed confessions in <i>The Reformed Catholic Reader</i>, Nos. 1 to 3.",
-      "This four-volume set is No. 6 of Lérins Reformation."
+      "This four-volume set is No. 5 of Lérins Reformation."
     ],
     "points": [
       "A new introduction on the making and four-book order of the <i>Institutes</i>",
@@ -10362,7 +10362,7 @@
     "cover": "a-meer-christian",
     "collection": {
       "slug": "lerins-reformation",
-      "no": 7,
+      "no": 6,
       "part": "puritans"
     },
     "lead": [
@@ -10374,7 +10374,7 @@
       "Baxter's part prints <i>What History Is Credible, and What Not</i> (1680), the Creed, the Commandments, the Lord's Prayer and the Profession from <i>Universal Concord</i> (1660), the larger part of <i>Catholick Unity</i> (1660), and the order for the Lord's Supper he drew up for the Savoy Conference of 1661. John Owen's twenty-five <i>Sacramental Discourses</i>, spoken at the Lord's Supper of his London congregation between 1669 and 1682, follow with the preface of their first printing in 1760. Matthew Henry, Presbyterian minister at Chester, closes the book with the sermon <i>Christianity No Sect</i> (1699), <i>A Brief Enquiry into the True Nature of Schism</i> (1690) and three chapters of <i>The Communicant's Companion</i> (1704).",
       "The pieces printed before 1700 follow their early editions and keep their own spelling, with only the long s, u and v, i and j and the printer's contractions set as now printed. Owen follows the edition of William H. Goold (Edinburgh, 1851), with Goold's dates of delivery, and Henry's <i>Companion</i> his <i>Miscellaneous Works</i> (London, 1830). The margins give the page numbers of the edition each piece follows, except <i>What History Is Credible</i>, which stands on unnumbered pages. The writers' own margin notes, most of them references to Scripture, are printed as theirs, apart from the editors' notes.",
       "The Scripture notes give the King James words of the verses the writers cite, and cross-references join the six writers where they treat the same matter. The introduction tells the lives of the six and the events behind the pieces, among them the dispute over the altar in the 1630s, the Savoy Conference, the ejection of 1662 and the Toleration Act of 1689.",
-      "This book is No. 7 of Lérins Reformation."
+      "This book is No. 6 of Lérins Reformation."
     ],
     "points": [
       "A new introduction on the six writers, their times and the eleven pieces",
@@ -10395,7 +10395,7 @@
       },
       {
         "src": "aplus/a-meer-christian/01-hero.webp",
-        "alt": "Front cover of A Meer Christian, Lérins Reformation No. 7: de Witte's sermon in the Oude Kerk",
+        "alt": "Front cover of A Meer Christian, Lérins Reformation No. 6: de Witte's sermon in the Oude Kerk",
         "caption": {
           "headline": "A Meer Christian",
           "headline2": "A Puritan Reader on the One Church, the Creeds and the Lord's Supper",
@@ -10437,7 +10437,7 @@
     "cover": "grace-abounding-to-the-chief-of-sinners",
     "collection": {
       "slug": "lerins-reformation",
-      "no": 11,
+      "no": 7,
       "part": "puritans"
     },
     "lead": [
@@ -10445,8 +10445,8 @@
     ],
     "description": [
       "John Bunyan, a tinker’s son of Elstow near Bedford, joined the separatist congregation at Bedford in the early 1650s and began to preach. Arrested in November 1660 for preaching without a licence, he spent most of the years until 1672 in the county gaol, and there he wrote <i>Grace Abounding to the Chief of Sinners</i>, published in 1666. It tells his inward life from childhood to his imprisonment: the games of his youth, the poor women of Bedford he heard talking of the new birth, years of fear that he had sold Christ, when texts of Scripture seemed to fight over him, and rest at last in the righteousness of Christ. It closes with his call to the ministry and his arrest and trial.",
-      "Bunyan enlarged the book in later editions. This edition prints it whole in the text of the sixth edition of 1688, the last he saw, with his preface, and the note on the text marks what he added after the first. <i>The Pilgrim’s Progress</i>, No. 12, follows.",
-      "This book is No. 11 of Lérins Reformation."
+      "Bunyan enlarged the book in later editions. This edition prints it whole in the text of the sixth edition of 1688, the last he saw, with his preface, and the note on the text marks what he added after the first. <i>The Pilgrim’s Progress</i>, No. 8, follows.",
+      "This book is No. 7 of Lérins Reformation."
     ],
     "points": [
       "A new introduction on Bunyan’s life and the Bedford congregation",
@@ -10472,7 +10472,7 @@
     "cover": "the-pilgrims-progress",
     "collection": {
       "slug": "lerins-reformation",
-      "no": 12,
+      "no": 8,
       "part": "puritans"
     },
     "lead": [
@@ -10480,8 +10480,8 @@
     ],
     "description": [
       "John Bunyan wrote the first part of <i>The Pilgrim’s Progress</i> in Bedford gaol, the den of its first sentence, where “as I slept I dreamed a dream.” It was published in 1678 and enlarged in the editions that followed. It follows Christian from the City of Destruction, with his burden on his back, through the Slough of Despond and the Wicket Gate to the cross where the burden falls, then by the Hill Difficulty, Apollyon, Vanity Fair and Doubting Castle to the river and the Celestial City. The second part, of 1684, brings Christian’s wife Christiana, her sons and her neighbour Mercy along the same road under the guidance of Mr. Great-heart.",
-      "This edition prints both parts whole, the first in Bunyan’s enlarged text of 1679 and the second in its second edition of 1686, with his verse Apology and <i>The Author’s Way of Sending Forth His Second Part</i>. Plates from the watercolours William Blake painted for the first part in the last years of his life go with the text. <i>Grace Abounding</i>, No. 11, tells his own pilgrimage.",
-      "This book is No. 12 of Lérins Reformation."
+      "This edition prints both parts whole, the first in Bunyan’s enlarged text of 1679 and the second in its second edition of 1686, with his verse Apology and <i>The Author’s Way of Sending Forth His Second Part</i>. Plates from the watercolours William Blake painted for the first part in the last years of his life go with the text. <i>Grace Abounding</i>, No. 7, tells his own pilgrimage.",
+      "This book is No. 8 of Lérins Reformation."
     ],
     "points": [
       "Plates from William Blake’s watercolours for the book, in black and white",
@@ -10519,7 +10519,7 @@
     "cover": "morning-and-evening",
     "collection": {
       "slug": "lerins-reformation",
-      "no": 13,
+      "no": 9,
       "part": "heirs"
     },
     "lead": [
@@ -10530,7 +10530,7 @@
       "In December 1865 Charles Haddon Spurgeon, pastor of the Metropolitan Tabernacle in London, signed the preface to <i>Morning by Morning</i>, a reading for every morning of the year, each a page of meditation under a text of Scripture. He wrote it for the private devotions of believers and for the households that met for prayer at the start of the day. <i>Evening by Evening</i> followed in 1868 on the same plan, a reading for every evening, for which he chose unusual texts and neglected subjects.",
       "The readings follow the year. The first morning is on Joshua's \"fruit of the land of Canaan\", the last evening on \"The harvest is past\" (Jeremiah 8:20), with the Passion in the spring mornings, the harvest fields in the August evenings and Christmas in December. Many readings close with a line of prayer or a verse of a hymn. They draw on <i>The Pilgrim's Progress</i>, the Puritans and the hymns of Watts, Charles Wesley and Cowper, and they set out the doctrines of grace as the Particular Baptists held them.",
       "Each book keeps its preface, the hymns Spurgeon chose for family worship with their metres and tunes, and its Index of texts. The text follows two London printings by Passmore and Alabaster, Spurgeon's own publishers, and it marks their page numbers, which the Indexes cite. The editors' notes are printed as footnotes, apart from Spurgeon's text.",
-      "This book is No. 13 of Lérins Reformation."
+      "This book is No. 9 of Lérins Reformation."
     ],
     "points": [
       "A new introduction on Spurgeon's life and the making of the two books",
@@ -10566,7 +10566,7 @@
     "cover": "all-of-grace-around-the-wicket-gate",
     "collection": {
       "slug": "lerins-reformation",
-      "no": 14,
+      "no": 10,
       "part": "heirs"
     },
     "lead": [
@@ -10574,8 +10574,8 @@
     ],
     "description": [
       "In his last years at the Metropolitan Tabernacle C. H. Spurgeon wrote two short books for the person who wishes to be saved and does not know how. <i>All of Grace</i> (1886) explains in plain words that God justifies the ungodly, that salvation is by grace through faith, and what faith is, and it answers the seeker’s fears about repentance, weak faith, election and falling away. <i>Around the Wicket Gate</i> (1890) takes its title from the gate in <i>The Pilgrim’s Progress</i> and presses those who stand outside it, anxious but undecided, to look to Christ at once. Spurgeon died in 1892.",
-      "This edition prints both books whole, in the texts of their first editions. Bunyan’s <i>Pilgrim’s Progress</i> is No. 12.",
-      "This book is No. 14 of Lérins Reformation."
+      "This edition prints both books whole, in the texts of their first editions. Bunyan’s <i>Pilgrim’s Progress</i> is No. 8.",
+      "This book is No. 10 of Lérins Reformation."
     ],
     "points": [
       "A new introduction on the books and their place in Spurgeon’s work",
@@ -10601,7 +10601,7 @@
     "cover": "the-evangelical-catholic-reader-1",
     "collection": {
       "slug": "lerins-reformation",
-      "no": 15,
+      "no": 11,
       "part": "evangelical-catholic-reader"
     },
     "set": {
@@ -10617,7 +10617,7 @@
     "description": [
       "Martin Luther entered the house of the Augustinian Hermits at Erfurt in 1505, was ordained priest in 1507 and became a doctor of theology at Wittenberg in 1512. It opens on those years and the conflict that followed, told in his letters and his memories at table, his account of Worms and the Earnest Exhortation of 1522, where he asks that men “call themselves not Lutherans, but Christians.” The rest follows the order of his Small Catechism, baptism and confession, then the Mass and the Sacrament of the Altar, from his writings of 1519 through <i>The Babylonian Captivity of the Church</i> and the <i>Confession concerning Christ’s Supper</i> to the Marburg Colloquy and the <i>Brief Confession concerning the Holy Sacrament</i> of 1544.",
       "The texts come chiefly from the Philadelphia edition of the <i>Works of Martin Luther</i> (1915 to 1930) and the English editions of his letters, with some translated afresh by the Editors, among them his orders of baptism and of the Mass. Cross-references point to the second and third volumes, where the Augsburg Confession, the Council of Trent and Luther’s heirs take up the same words.",
-      "This book is No. 15 of Lérins Reformation."
+      "This book is No. 11 of Lérins Reformation."
     ],
     "contents": [
       {
@@ -10751,7 +10751,7 @@
     "cover": "the-evangelical-catholic-reader-2",
     "collection": {
       "slug": "lerins-reformation",
-      "no": 16,
+      "no": 12,
       "part": "evangelical-catholic-reader"
     },
     "set": {
@@ -10767,7 +10767,7 @@
     "description": [
       "In 1545 Luther wrote that after he came to a new understanding of the righteousness of God he read Augustine’s <i>On the Spirit and the Letter</i> and found Augustine taking it the same way. This volume sets the confessions of the Reformation and the decrees that answered them beside the passages of Augustine both sides cited. At its centre is the Augsburg Confession, written by Philip Melanchthon and read before Charles V on 25 June 1530, with the Roman Confutation, Melanchthon’s Apology, Luther’s Small Catechism, the Large Catechism on the sacraments and the Smalcald Articles.",
       "The volume opens with Augustine and with Leo X’s bull <i>Exsurge Domine</i> and Luther’s answers, and closes with the article on justification agreed at Regensburg in 1541 and the decrees and canons of the Council of Trent on original sin, justification, the sacraments, the Eucharist, penance and the sacrifice of the Mass. The Confession is printed whole in Charles Porterfield Krauth’s English as Philip Schaff gave it in 1877, the Apology, the Catechisms and the Smalcald Articles in the <i>Concordia Triglotta</i> of 1921, and Trent in J. Waterworth’s English of 1848.",
-      "This book is No. 16 of Lérins Reformation."
+      "This book is No. 12 of Lérins Reformation."
     ],
     "contents": [
       {
@@ -10874,7 +10874,7 @@
     "cover": "the-evangelical-catholic-reader-3",
     "collection": {
       "slug": "lerins-reformation",
-      "no": 17,
+      "no": 13,
       "part": "evangelical-catholic-reader"
     },
     "set": {
@@ -10890,7 +10890,7 @@
     "description": [
       "It opens with Luther’s letters of 1539 on the Brandenburg church order, where he allowed the cope and surplice, processions and the elevation of the sacrament, and turns to Sweden with Archbishop Laurentius Petri’s Church Ordinance of 1571. It also prints Martin Chemnitz’s <i>Examination of the Council of Trent</i>, the Formula of Concord’s article on the Lord’s Supper, the Catalogue of Testimonies of 1580 and Johann Gerhard’s <i>Catholic Confession</i> of 1634.",
       "The nineteenth and twentieth centuries follow, with Wilhelm Loehe’s <i>Three Books concerning the Church</i>, Charles Porterfield Krauth’s <i>The Conservative Reformation and Its Theology</i>, the Swedish rite of 1917, Nathan Söderblom’s <i>Christian Fellowship</i> and Yngve Brilioth’s <i>Eucharistic Faith and Practice, Evangelical and Catholic</i>. Luther’s letters are set in Margaret A. Currie’s English, the Formula and the Catalogue in the <i>Concordia Triglotta</i> of 1921, and the later writers in English editions of 1871 to 1930.",
-      "This book is No. 17 of Lérins Reformation."
+      "This book is No. 13 of Lérins Reformation."
     ],
     "contents": [
       {
@@ -10963,7 +10963,7 @@
     "cover": "the-anglo-catholic-reader-1",
     "collection": {
       "slug": "lerins-reformation",
-      "no": 18,
+      "no": 14,
       "part": "anglo-catholic-reader"
     },
     "set": {
@@ -10979,7 +10979,7 @@
     "description": [
       "It opens with the Venerable Bede on the mission, the synods of Whitby and Hatfield and St. Cuthbert, and Ælfric’s Easter sermon on the sacrifice of the altar. Thomas Cranmer, Archbishop of Canterbury from 1533 until he was burned at Oxford in 1556, follows in the order the record was made: the formularies of Henry VIII’s church, his preface to the Great Bible, the Litany, the Order of the Communion of 1548, the Book of Common Prayer of 1549 and the Ordinal of 1550, with Stephen Gardiner’s reading of the book and Cranmer’s answer.",
       "The last part turns to Elizabeth I: the Act of Uniformity and Prayer Book of 1559, the record of Matthew Parker’s consecration, John Jewel’s challenge and parts of his <i>Apology of the Church of England</i>, the Articles of Religion on the Church and the sacraments, and <i>A Testimony of Antiquity</i>, in which Parker’s circle printed Ælfric’s sermon in 1566. The texts come chiefly from editions of the nineteenth and early twentieth centuries, among them the Parker Society’s Cranmer and Jewel.",
-      "This book is No. 18 of Lérins Reformation."
+      "This book is No. 14 of Lérins Reformation."
     ],
     "contents": [
       {
@@ -11090,7 +11090,7 @@
     "cover": "the-anglo-catholic-reader-2",
     "collection": {
       "slug": "lerins-reformation",
-      "no": 19,
+      "no": 15,
       "part": "anglo-catholic-reader"
     },
     "set": {
@@ -11106,7 +11106,7 @@
     "description": [
       "Richard Hooker, Master of the Temple from 1585, published the first books of <i>Of the Laws of Ecclesiastical Polity</i> in 1593 and the fifth in 1597, and died in 1600. This volume opens with the fifth book’s chapters on the sacraments as instruments of participation in Christ, baptism, confirmation, the sacrament of the body and blood of Christ and the power of order. After Hooker follow Lancelot Andrewes, William Laud, John Bramhall, Jeremy Taylor, John Cosin and Herbert Thorndike. “The Eucharist ever was, and by us is considered, both as a Sacrament, and as a Sacrifice,” Andrewes wrote.",
       "Then come the Scottish Prayer Book of 1637 and Laud’s defence. The Nonjurors, who refused the oaths to William and Mary after 1688, follow with Thomas Ken, their Proposal of 1716 for communion with the Eastern patriarchs and their Communion Office of 1718. The volume closes with the Scottish Communion Office of 1764, Samuel Seabury’s office of 1786 and the prayer of consecration of the American Prayer Book of 1789. The texts come chiefly from the Library of Anglo-Catholic Theology and Keble’s edition of Hooker.",
-      "This book is No. 19 of Lérins Reformation."
+      "This book is No. 15 of Lérins Reformation."
     ],
     "contents": [
       {
@@ -11199,7 +11199,7 @@
     "cover": "the-anglo-catholic-reader-3",
     "collection": {
       "slug": "lerins-reformation",
-      "no": 20,
+      "no": 16,
       "part": "anglo-catholic-reader"
     },
     "set": {
@@ -11215,7 +11215,7 @@
     "description": [
       "On 14 July 1833 John Keble preached on <i>National Apostasy</i> in the University Church at Oxford, and that September John Henry Newman wrote the first of the <i>Tracts for the Times</i>. In 1834 Newman wrote that the English Church “has taken the Via Media, as it has been called.” In 1841 the heads of houses at Oxford censured Newman’s reading of the Thirty-Nine Articles in Tract 90, in 1843 Edward Bouverie Pusey was suspended from preaching in the University for a sermon on the Eucharist, and in 1845 Newman was received into the Roman Catholic Church. Pusey and Keble remained in the Church of England.",
       "This volume prints the Movement's writings from the editions of 1833 to 1914, every omission marked. It begins with Keble’s sermon, Newman’s first Tract and the Catenae Patrum, in which the Tracts gathered the English divines on the apostolical succession, baptismal regeneration and the rule of Vincent of Lérins. Pusey and Newman follow on baptism, with the Gorham judgment of 1850, and on the Eucharist, with Tract 90 and Keble. It closes with the Lambeth Quadrilateral of 1888, the Bishop of Lincoln’s case of 1890 and Bishop Charles Chapman Grafton on the Holy Communion.",
-      "This book is No. 20 of Lérins Reformation, Volume III of The Anglo-Catholic Reader."
+      "This book is No. 16 of Lérins Reformation, Volume III of The Anglo-Catholic Reader."
     ],
     "contents": [
       {
