@@ -5,6 +5,8 @@
 import type { Route } from "./types.ts";
 
 const seen = new Map<Element, string>();
+let observed = new WeakSet<Element>();
+let onHome = false;
 let chips: HTMLAnchorElement[] = [];
 
 function light() {
@@ -21,11 +23,30 @@ const band = new IntersectionObserver(entries => {
   light();
 }, { rootMargin: "-45% 0px -45% 0px" });
 
-/** After every draw: on the home page, watch each shelf; anywhere else, light nothing. */
+/** After every draw: on the home page, watch each shelf without resetting existing observations
+ *  when lazy-loading additional batches; anywhere else, light nothing. */
 export function bindChipSpy(app: HTMLElement, route: Route) {
-  band.disconnect();
-  seen.clear();
-  chips = route.kind === "home" ? [...app.querySelectorAll<HTMLAnchorElement>(".chips a")] : [];
-  light();
-  if (route.kind === "home") app.querySelectorAll("section.collection").forEach(s => band.observe(s));
+  if (route.kind !== "home") {
+    band.disconnect();
+    seen.clear();
+    observed = new WeakSet();
+    onHome = false;
+    chips = [];
+    light();
+    return;
+  }
+  chips = [...app.querySelectorAll<HTMLAnchorElement>(".chips a")];
+  if (!onHome) {
+    band.disconnect();
+    seen.clear();
+    observed = new WeakSet();
+    onHome = true;
+    light();
+  }
+  for (const s of app.querySelectorAll("section.collection")) {
+    if (!observed.has(s)) {
+      observed.add(s);
+      band.observe(s);
+    }
+  }
 }

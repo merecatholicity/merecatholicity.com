@@ -45,13 +45,16 @@ function applyLook(theme?: string, art?: string) {
   }
 }
 
-/** Debounce scroll-driven shelf changes so fast wheeling skips intermediate shelves cleanly. */
+/** Debounce scroll-driven shelf changes so up/down human scrolling skips transient boundary
+ *  crossings without ping-ponging background transitions. */
 let settleTimer = 0;
 let firstShelf: Element | null = null;
+let homeObserved = new WeakSet<Element>();
+let onHome = false;
 
 function scheduleLook(theme?: string, art?: string) {
   clearTimeout(settleTimer);
-  settleTimer = window.setTimeout(() => applyLook(theme, art), 200);
+  settleTimer = window.setTimeout(() => applyLook(theme, art), 350);
 }
 
 /** The home page's shelves in the middle band of the window, newest sighting last. */
@@ -72,17 +75,33 @@ const band = new IntersectionObserver(entries => {
   // In the margin gap between two shelves, hold the current look so scrolling never flickers.
 }, { rootMargin: "-45% 0px -45% 0px" });
 
-/** After every draw: the page's own theme and art, or on the home page whichever shelf is in view. */
+/** After every draw: the page's own theme and art, or on the home page whichever shelf is in view.
+ *  When lazy-loading additional batches on the home page, keep existing observations intact so
+ *  scrolling never triggers an observer reset flicker. */
 export function bindTheme(app: HTMLElement, route: Route) {
-  clearTimeout(settleTimer);
-  band.disconnect();
-  seen.clear();
   if (route.kind !== "home") {
+    clearTimeout(settleTimer);
+    band.disconnect();
+    seen.clear();
+    homeObserved = new WeakSet();
+    onHome = false;
     firstShelf = null;
     return applyLook(themeOf(route), artOf(route));
   }
   const shelves = app.querySelectorAll("section.collection");
   firstShelf = shelves[0] ?? null;
   if (!shelves.length) return applyLook(undefined, undefined);
-  shelves.forEach(s => band.observe(s));
+  if (!onHome) {
+    clearTimeout(settleTimer);
+    band.disconnect();
+    seen.clear();
+    homeObserved = new WeakSet();
+    onHome = true;
+  }
+  for (const s of shelves) {
+    if (!homeObserved.has(s)) {
+      homeObserved.add(s);
+      band.observe(s);
+    }
+  }
 }

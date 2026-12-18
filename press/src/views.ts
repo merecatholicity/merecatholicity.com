@@ -59,8 +59,8 @@ export const SHELF_ART: Record<string, string> = {
   "lerins-macdonald": "macdonald",
   "lerins-classics": "classics", "miscellaneous": "classics",
   "lerins-hidden-books": "hidden",
-  "lerins-sacred-music": "music",
-  "lerins-catechisms": "catechisms",
+  "lerins-sacred-music": "hidden",
+  "lerins-catechisms": "hidden",
 };
 
 /** A page's own colour theme: a themed shelf's page, or a page of one of its books. The home page
