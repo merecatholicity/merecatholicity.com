@@ -251,7 +251,8 @@
      "prepared": true
     },
     {
-     "slug": "the-brothers-karamazov"
+     "slug": "the-imitation-of-christ-journaling-edition",
+     "prepared": true
     }
    ]
   },
@@ -269,10 +270,10 @@
    ],
    "paper": [
     {
-     "slug": "the-princess-and-the-goblin-and-the-princess-and-curdie"
+     "slug": "the-brothers-karamazov"
     },
     {
-     "slug": "the-church-history-of-eusebius"
+     "slug": "the-princess-and-the-goblin-and-the-princess-and-curdie"
     }
    ]
   },
@@ -288,11 +289,10 @@
    ],
    "paper": [
     {
-     "slug": "the-story-of-a-soul"
+     "slug": "the-church-history-of-eusebius"
     },
     {
-     "slug": "introduction-to-the-devout-life",
-     "prepared": true
+     "slug": "the-story-of-a-soul"
     }
    ]
   },
@@ -308,10 +308,11 @@
    ],
    "paper": [
     {
-     "slug": "the-great-gatsby"
+     "slug": "introduction-to-the-devout-life",
+     "prepared": true
     },
     {
-     "slug": "pride-and-prejudice"
+     "slug": "the-great-gatsby"
     }
    ]
   },
@@ -327,10 +328,10 @@
    ],
    "paper": [
     {
-     "slug": "on-the-priesthood"
+     "slug": "pride-and-prejudice"
     },
     {
-     "slug": "the-first-and-second-apologies-of-st-justin-martyr"
+     "slug": "on-the-priesthood"
     }
    ]
   },
@@ -346,10 +347,10 @@
    ],
    "paper": [
     {
-     "slug": "mcguffeys-primer-first-and-second-readers"
+     "slug": "the-first-and-second-apologies-of-st-justin-martyr"
     },
     {
-     "slug": "mcguffeys-third-eclectic-reader"
+     "slug": "mcguffeys-primer-first-and-second-readers"
     }
    ]
   },
@@ -365,10 +366,10 @@
    ],
    "paper": [
     {
-     "slug": "mcguffeys-fourth-eclectic-reader"
+     "slug": "mcguffeys-third-eclectic-reader"
     },
     {
-     "slug": "mcguffeys-fifth-eclectic-reader"
+     "slug": "mcguffeys-fourth-eclectic-reader"
     }
    ]
   },
@@ -384,10 +385,10 @@
    ],
    "paper": [
     {
-     "slug": "mcguffeys-sixth-eclectic-reader"
+     "slug": "mcguffeys-fifth-eclectic-reader"
     },
     {
-     "slug": "the-elementary-spelling-book"
+     "slug": "mcguffeys-sixth-eclectic-reader"
     }
    ]
   },
@@ -403,10 +404,10 @@
    ],
    "paper": [
     {
-     "slug": "rays-new-primary-and-intellectual-arithmetic"
+     "slug": "the-elementary-spelling-book"
     },
     {
-     "slug": "rays-new-practical-arithmetic"
+     "slug": "rays-new-primary-and-intellectual-arithmetic"
     }
    ]
   },
@@ -422,10 +423,10 @@
    ],
    "paper": [
     {
-     "slug": "rays-new-higher-arithmetic"
+     "slug": "rays-new-practical-arithmetic"
     },
     {
-     "slug": "frankenstein"
+     "slug": "rays-new-higher-arithmetic"
     }
    ]
   },
@@ -441,10 +442,10 @@
    ],
    "paper": [
     {
-     "slug": "the-dark-night-of-the-soul"
+     "slug": "frankenstein"
     },
     {
-     "slug": "the-interior-castle"
+     "slug": "the-dark-night-of-the-soul"
     }
    ]
   },
@@ -460,10 +461,10 @@
    ],
    "paper": [
     {
-     "slug": "the-holy-rule-of-st-benedict"
+     "slug": "the-interior-castle"
     },
     {
-     "slug": "the-everlasting-man-and-the-thing"
+     "slug": "the-holy-rule-of-st-benedict"
     }
    ]
   },
@@ -479,10 +480,10 @@
    ],
    "paper": [
     {
-     "slug": "the-prince"
+     "slug": "the-everlasting-man-and-the-thing"
     },
     {
-     "slug": "all-quiet-on-the-western-front"
+     "slug": "the-prince"
     }
    ]
   },
@@ -498,12 +499,10 @@
    ],
    "paper": [
     {
-     "slug": "calvin-institutes",
-     "volume": "Volume 1"
+     "slug": "all-quiet-on-the-western-front"
     },
     {
-     "slug": "calvin-institutes",
-     "volume": "Volume 2"
+     "slug": "the-odyssey"
     }
    ]
   },
@@ -519,11 +518,11 @@
    ],
    "paper": [
     {
-     "slug": "the-divine-comedy",
+     "slug": "calvin-institutes",
      "volume": "Volume 1"
     },
     {
-     "slug": "the-divine-comedy",
+     "slug": "calvin-institutes",
      "volume": "Volume 2"
     }
    ]
@@ -541,10 +540,11 @@
    "paper": [
     {
      "slug": "the-divine-comedy",
-     "volume": "Volume 3"
+     "volume": "Volume 1"
     },
     {
-     "slug": "the-odyssey"
+     "slug": "the-divine-comedy",
+     "volume": "Volume 2"
     }
    ]
   },
@@ -562,11 +562,12 @@
    ],
    "paper": [
     {
-     "slug": "newman-apologia",
-     "prepared": true
+     "slug": "the-divine-comedy",
+     "volume": "Volume 3"
     },
     {
-     "slug": "the-autobiography-of-benjamin-franklin"
+     "slug": "newman-apologia",
+     "prepared": true
     }
    ]
   },
@@ -582,10 +583,10 @@
    ],
    "paper": [
     {
-     "slug": "the-founding-documents"
+     "slug": "the-autobiography-of-benjamin-franklin"
     },
     {
-     "slug": "common-sense-the-american-crisis"
+     "slug": "on-the-holy-spirit"
     }
    ]
   },
@@ -601,10 +602,10 @@
    ],
    "paper": [
     {
-     "slug": "patriot-pamphlets"
+     "slug": "the-founding-documents"
     },
     {
-     "slug": "loyalist-pamphlets"
+     "slug": "common-sense-the-american-crisis"
     }
    ]
   },
@@ -620,10 +621,10 @@
    ],
    "paper": [
     {
-     "slug": "patriot-pulpit"
+     "slug": "patriot-pamphlets"
     },
     {
-     "slug": "loyalist-pulpit"
+     "slug": "loyalist-pamphlets"
     }
    ]
   },
@@ -639,10 +640,10 @@
    ],
    "paper": [
     {
-     "slug": "patriot-soldiers"
+     "slug": "patriot-pulpit"
     },
     {
-     "slug": "loyalist-soldiers"
+     "slug": "loyalist-pulpit"
     }
    ]
   },
@@ -658,10 +659,10 @@
    ],
    "paper": [
     {
-     "slug": "the-federalist"
+     "slug": "patriot-soldiers"
     },
     {
-     "slug": "brutus-the-federal-farmer"
+     "slug": "loyalist-soldiers"
     }
    ]
   },
@@ -677,10 +678,10 @@
    ],
    "paper": [
     {
-     "slug": "on-the-holy-spirit"
+     "slug": "the-federalist"
     },
     {
-     "slug": "sense-and-sensibility"
+     "slug": "brutus-the-federal-farmer"
     }
    ]
   },
@@ -698,10 +699,10 @@
    ],
    "paper": [
     {
-     "slug": "wuthering-heights"
+     "slug": "sense-and-sensibility"
     },
     {
-     "slug": "merely-catholick"
+     "slug": "wuthering-heights"
     }
    ]
   },
@@ -719,10 +720,10 @@
    ],
    "paper": [
     {
-     "slug": "books-of-adam-and-eve"
+     "slug": "merely-catholick"
     },
     {
-     "slug": "the-paradise-of-the-holy-fathers"
+     "slug": "books-of-adam-and-eve"
     }
    ]
   },
@@ -740,11 +741,10 @@
    ],
    "paper": [
     {
-     "slug": "the-cloud-of-unknowing"
+     "slug": "the-paradise-of-the-holy-fathers"
     },
     {
-     "slug": "newman-idea",
-     "prepared": true
+     "slug": "the-cloud-of-unknowing"
     }
    ]
   },
@@ -760,11 +760,11 @@
    ],
    "paper": [
     {
-     "slug": "newman-gerontius"
+     "slug": "newman-idea",
+     "prepared": true
     },
     {
-     "slug": "newman-grammar",
-     "prepared": true
+     "slug": "newman-gerontius"
     }
    ]
   },
@@ -780,10 +780,11 @@
    ],
    "paper": [
     {
-     "slug": "paradise-lost"
+     "slug": "newman-grammar",
+     "prepared": true
     },
     {
-     "slug": "a-christmas-carol-the-chimes-the-cricket-on-the-hearth"
+     "slug": "paradise-lost"
     }
    ]
   },
@@ -799,10 +800,10 @@
    ],
    "paper": [
     {
-     "slug": "the-iliad"
+     "slug": "a-christmas-carol-the-chimes-the-cricket-on-the-hearth"
     },
     {
-     "slug": "book-of-jasher"
+     "slug": "the-iliad"
     }
    ]
   },
@@ -819,10 +820,10 @@
    ],
    "paper": [
     {
-     "slug": "hamlet-othello-king-lear-macbeth"
+     "slug": "book-of-jasher"
     },
     {
-     "slug": "romeo-and-juliet-julius-caesar-the-merchant-of-venice"
+     "slug": "hamlet-othello-king-lear-macbeth"
     }
    ]
   },
@@ -839,10 +840,10 @@
    ],
    "paper": [
     {
-     "slug": "a-midsummer-nights-dream-twelfth-night-much-ado-about-nothing-the-tempest"
+     "slug": "romeo-and-juliet-julius-caesar-the-merchant-of-venice"
     },
     {
-     "slug": "revelations-of-divine-love"
+     "slug": "a-midsummer-nights-dream-twelfth-night-much-ado-about-nothing-the-tempest"
     }
    ]
   },
@@ -858,10 +859,10 @@
    ],
    "paper": [
     {
-     "slug": "the-ninety-five-theses-the-bondage-of-the-will"
+     "slug": "revelations-of-divine-love"
     },
     {
-     "slug": "kabbalah"
+     "slug": "the-ninety-five-theses-the-bondage-of-the-will"
     }
    ]
   },
@@ -877,10 +878,10 @@
    ],
    "paper": [
     {
-     "slug": "generall-historie-of-virginia"
+     "slug": "kabbalah"
     },
     {
-     "slug": "of-plymouth-plantation"
+     "slug": "generall-historie-of-virginia"
     }
    ]
   },
@@ -896,10 +897,10 @@
    ],
    "paper": [
     {
-     "slug": "god-had-chosen-this-country"
+     "slug": "of-plymouth-plantation"
     },
     {
-     "slug": "newman-meditations"
+     "slug": "god-had-chosen-this-country"
     }
    ]
   },
@@ -915,10 +916,10 @@
    ],
    "paper": [
     {
-     "slug": "apocryphal-gospels"
+     "slug": "newman-meditations"
     },
     {
-     "slug": "apocryphal-acts"
+     "slug": "apocryphal-gospels"
     }
    ]
   },
@@ -934,10 +935,10 @@
    ],
    "paper": [
     {
-     "slug": "apocryphal-apocalypses"
+     "slug": "apocryphal-acts"
     },
     {
-     "slug": "jane-eyre"
+     "slug": "apocryphal-apocalypses"
     }
    ]
   },
@@ -953,12 +954,11 @@
    ],
    "paper": [
     {
-     "slug": "don-quixote",
-     "volume": "Volume 1"
+     "slug": "jane-eyre"
     },
     {
-     "slug": "don-quixote",
-     "volume": "Volume 2"
+     "slug": "tremendous-trifles-and-all-things-considered",
+     "prepared": true
     }
    ]
   },
@@ -975,11 +975,12 @@
    ],
    "paper": [
     {
-     "slug": "tremendous-trifles-and-all-things-considered",
-     "prepared": true
+     "slug": "don-quixote",
+     "volume": "Volume 1"
     },
     {
-     "slug": "kebra-nagast"
+     "slug": "don-quixote",
+     "volume": "Volume 2"
     }
    ]
   },
@@ -995,10 +996,10 @@
    ],
    "paper": [
     {
-     "slug": "gnostic-heresies"
+     "slug": "kebra-nagast"
     },
     {
-     "slug": "st-patrick-his-writings-and-muirchus-life"
+     "slug": "gnostic-heresies"
     }
    ]
   },
@@ -1016,10 +1017,10 @@
    ],
    "paper": [
     {
-     "slug": "northanger-abbey-persuasion"
+     "slug": "st-patrick-his-writings-and-muirchus-life"
     },
     {
-     "slug": "anna-karenina"
+     "slug": "northanger-abbey-persuasion"
     }
    ]
   },
@@ -1036,11 +1037,10 @@
    ],
    "paper": [
     {
-     "slug": "newman-development",
-     "prepared": true
+     "slug": "anna-karenina"
     },
     {
-     "slug": "newman-loss-and-gain",
+     "slug": "newman-development",
      "prepared": true
     }
    ]
@@ -1057,10 +1057,11 @@
    ],
    "paper": [
     {
-     "slug": "crime-and-punishment"
+     "slug": "newman-loss-and-gain",
+     "prepared": true
     },
     {
-     "slug": "emma"
+     "slug": "crime-and-punishment"
     }
    ]
   },
@@ -1076,10 +1077,10 @@
    ],
    "paper": [
     {
-     "slug": "journals-of-lewis-and-clark"
+     "slug": "emma"
     },
     {
-     "slug": "be-always-sure-youre-right"
+     "slug": "journals-of-lewis-and-clark"
     }
    ]
   },
@@ -1095,10 +1096,10 @@
    ],
    "paper": [
     {
-     "slug": "my-life-on-the-plains"
+     "slug": "be-always-sure-youre-right"
     },
     {
-     "slug": "let-us-cross-over-the-river"
+     "slug": "my-life-on-the-plains"
     }
    ]
   },
@@ -1114,10 +1115,10 @@
    ],
    "paper": [
     {
-     "slug": "union-generals"
+     "slug": "let-us-cross-over-the-river"
     },
     {
-     "slug": "confederate-generals"
+     "slug": "confederate-civilians"
     }
    ]
   },
@@ -1133,10 +1134,10 @@
    ],
    "paper": [
     {
-     "slug": "confederate-civilians"
+     "slug": "union-generals"
     },
     {
-     "slug": "all-of-grace-around-the-wicket-gate"
+     "slug": "confederate-generals"
     }
    ]
   },
@@ -1344,11 +1345,10 @@
    ],
    "paper": [
     {
-     "slug": "newman-parochial1",
-     "prepared": true
+     "slug": "all-of-grace-around-the-wicket-gate"
     },
     {
-     "slug": "newman-parochial2",
+     "slug": "newman-parochial1",
      "prepared": true
     }
    ]
@@ -1365,11 +1365,11 @@
    ],
    "paper": [
     {
-     "slug": "newman-parochial3",
+     "slug": "newman-parochial2",
      "prepared": true
     },
     {
-     "slug": "newman-parochial4",
+     "slug": "newman-parochial3",
      "prepared": true
     }
    ]
@@ -1386,11 +1386,11 @@
    ],
    "paper": [
     {
-     "slug": "newman-parochial5",
+     "slug": "newman-parochial4",
      "prepared": true
     },
     {
-     "slug": "newman-parochial6",
+     "slug": "newman-parochial5",
      "prepared": true
     }
    ]
@@ -1407,11 +1407,11 @@
    ],
    "paper": [
     {
-     "slug": "newman-parochial7",
+     "slug": "newman-parochial6",
      "prepared": true
     },
     {
-     "slug": "newman-parochial8",
+     "slug": "newman-parochial7",
      "prepared": true
     }
    ]
@@ -1429,10 +1429,11 @@
    ],
    "paper": [
     {
-     "slug": "great-expectations"
+     "slug": "newman-parochial8",
+     "prepared": true
     },
     {
-     "slug": "philosophers-a-pattern-laid-up-in-heaven"
+     "slug": "great-expectations"
     }
    ]
   },
@@ -1448,10 +1449,10 @@
    ],
    "paper": [
     {
-     "slug": "philosophers-law-is-the-master-whom-they-own"
+     "slug": "philosophers-a-pattern-laid-up-in-heaven"
     },
     {
-     "slug": "philosophers-an-appeal-to-heaven"
+     "slug": "philosophers-law-is-the-master-whom-they-own"
     }
    ]
   },
@@ -1467,10 +1468,10 @@
    ],
    "paper": [
     {
-     "slug": "philosophers-the-oracle-who-is-always-consulted"
+     "slug": "philosophers-an-appeal-to-heaven"
     },
     {
-     "slug": "philosophers-to-the-unknown-god"
+     "slug": "philosophers-the-oracle-who-is-always-consulted"
     }
    ]
   },
@@ -1486,10 +1487,10 @@
    ],
    "paper": [
     {
-     "slug": "philosophers-the-truth-shall-make-you-free"
+     "slug": "philosophers-to-the-unknown-god"
     },
     {
-     "slug": "philosophers-the-law-of-perfect-liberty"
+     "slug": "philosophers-the-truth-shall-make-you-free"
     }
    ]
   },
@@ -1505,10 +1506,10 @@
    ],
    "paper": [
     {
-     "slug": "philosophers-thy-kingdom-come"
+     "slug": "philosophers-the-law-of-perfect-liberty"
     },
     {
-     "slug": "philosophers-rebellion-to-tyrants-is-obedience-to-god"
+     "slug": "philosophers-thy-kingdom-come"
     }
    ]
   },
@@ -1525,10 +1526,10 @@
    ],
    "paper": [
     {
-     "slug": "philosophers-the-birthright-of-the-people"
+     "slug": "philosophers-rebellion-to-tyrants-is-obedience-to-god"
     },
     {
-     "slug": "philosophers-where-no-secrecy-is-necessary"
+     "slug": "philosophers-the-birthright-of-the-people"
     }
    ]
   },
@@ -1544,10 +1545,10 @@
    ],
    "paper": [
     {
-     "slug": "philosophers-a-day-an-hour-of-virtuous-liberty"
+     "slug": "philosophers-where-no-secrecy-is-necessary"
     },
     {
-     "slug": "philosophers-an-empire-of-laws-and-not-of-men"
+     "slug": "philosophers-a-day-an-hour-of-virtuous-liberty"
     }
    ]
   },
@@ -1563,10 +1564,10 @@
    ],
    "paper": [
     {
-     "slug": "philosophers-written-as-with-a-sunbeam"
+     "slug": "philosophers-an-empire-of-laws-and-not-of-men"
     },
     {
-     "slug": "philosophers-naturally-a-political-animal"
+     "slug": "philosophers-written-as-with-a-sunbeam"
     }
    ]
   },
@@ -1582,10 +1583,10 @@
    ],
    "paper": [
     {
-     "slug": "philosophers-the-property-of-a-people"
+     "slug": "philosophers-naturally-a-political-animal"
     },
     {
-     "slug": "philosophers-truly-men"
+     "slug": "philosophers-the-property-of-a-people"
     }
    ]
   },
@@ -1601,10 +1602,10 @@
    ],
    "paper": [
     {
-     "slug": "the-farewell-address"
+     "slug": "philosophers-truly-men"
     },
     {
-     "slug": "hamilton-and-jefferson-on-the-constitution"
+     "slug": "the-farewell-address"
     }
    ]
   },
@@ -1622,10 +1623,10 @@
    ],
    "paper": [
     {
-     "slug": "notes-on-the-state-of-virginia"
+     "slug": "hamilton-and-jefferson-on-the-constitution"
     },
     {
-     "slug": "state-ratification-debates"
+     "slug": "notes-on-the-state-of-virginia"
     }
    ]
   },
@@ -1641,10 +1642,10 @@
    ],
    "paper": [
     {
-     "slug": "westward-the-course-of-empire"
+     "slug": "state-ratification-debates"
     },
     {
-     "slug": "god-shall-enlarge-japheth"
+     "slug": "westward-the-course-of-empire"
     }
    ]
   },
@@ -1660,10 +1661,10 @@
    ],
    "paper": [
     {
-     "slug": "the-great-nation-of-futurity"
+     "slug": "god-shall-enlarge-japheth"
     },
     {
-     "slug": "the-march-of-the-flag"
+     "slug": "the-great-nation-of-futurity"
     }
    ]
   },
@@ -1679,10 +1680,10 @@
    ],
    "paper": [
     {
-     "slug": "democracy-in-america-1"
+     "slug": "the-march-of-the-flag"
     },
     {
-     "slug": "democracy-in-america-2"
+     "slug": "the-surprising-work-of-god"
     }
    ]
   },
@@ -1698,10 +1699,10 @@
    ],
    "paper": [
     {
-     "slug": "the-surprising-work-of-god"
+     "slug": "democracy-in-america-1"
     },
     {
-     "slug": "religious-affections"
+     "slug": "democracy-in-america-2"
     }
    ]
   },
@@ -1717,10 +1718,10 @@
    ],
    "paper": [
     {
-     "slug": "times-of-refreshing"
+     "slug": "religious-affections"
     },
     {
-     "slug": "freedom-of-the-will"
+     "slug": "times-of-refreshing"
     }
    ]
   },
@@ -1736,10 +1737,10 @@
    ],
    "paper": [
     {
-     "slug": "original-sin"
+     "slug": "freedom-of-the-will"
     },
     {
-     "slug": "the-life-of-david-brainerd"
+     "slug": "original-sin"
     }
    ]
   },
@@ -1755,10 +1756,10 @@
    ],
    "paper": [
     {
-     "slug": "notes-of-debates-in-the-federal-convention"
+     "slug": "the-life-of-david-brainerd"
     },
     {
-     "slug": "whitefield-journals-and-sermons"
+     "slug": "notes-of-debates-in-the-federal-convention"
     }
    ]
   },
@@ -1774,10 +1775,10 @@
    ],
    "paper": [
     {
-     "slug": "a-defence-of-the-constitutions"
+     "slug": "whitefield-journals-and-sermons"
     },
     {
-     "slug": "newman-callista"
+     "slug": "a-defence-of-the-constitutions"
     }
    ]
   },
@@ -1793,10 +1794,10 @@
    ],
    "paper": [
     {
-     "slug": "mansfield-park"
+     "slug": "newman-callista"
     },
     {
-     "slug": "the-conferences-of-john-cassian"
+     "slug": "mansfield-park"
     }
    ]
   },
@@ -1812,10 +1813,10 @@
    ],
    "paper": [
     {
-     "slug": "the-canterbury-tales"
+     "slug": "the-conferences-of-john-cassian"
     },
     {
-     "slug": "unspoken-sermons"
+     "slug": "the-canterbury-tales"
     }
    ]
   },
@@ -1831,10 +1832,10 @@
    ],
    "paper": [
     {
-     "slug": "the-city-of-god"
+     "slug": "unspoken-sermons"
     },
     {
-     "slug": "moby-dick"
+     "slug": "the-city-of-god"
     }
    ]
   },
@@ -1850,10 +1851,10 @@
    ],
    "paper": [
     {
-     "slug": "newman-historical2"
+     "slug": "moby-dick"
     },
     {
-     "slug": "newman-historical1"
+     "slug": "newman-historical2"
     }
    ]
   },
@@ -1869,10 +1870,10 @@
    ],
    "paper": [
     {
-     "slug": "newman-historical3"
+     "slug": "newman-historical1"
     },
     {
-     "slug": "whats-wrong-with-the-world-and-the-outline-of-sanity"
+     "slug": "newman-historical3"
     }
    ]
   },
@@ -1888,10 +1889,10 @@
    ],
    "paper": [
     {
-     "slug": "a-serious-call-to-a-devout-and-holy-life"
+     "slug": "whats-wrong-with-the-world-and-the-outline-of-sanity"
     },
     {
-     "slug": "grace-abounding-to-the-chief-of-sinners"
+     "slug": "a-serious-call-to-a-devout-and-holy-life"
     }
    ]
   },
@@ -1907,12 +1908,10 @@
    ],
    "paper": [
     {
-     "slug": "catena-aurea-on-st-matthew",
-     "volume": "Volume 1"
+     "slug": "grace-abounding-to-the-chief-of-sinners"
     },
     {
-     "slug": "catena-aurea-on-st-matthew",
-     "volume": "Volume 2"
+     "slug": "catena-aurea-on-st-luke"
     }
    ]
   },
@@ -1928,10 +1927,12 @@
    ],
    "paper": [
     {
-     "slug": "catena-aurea-on-st-luke"
+     "slug": "catena-aurea-on-st-matthew",
+     "volume": "Volume 1"
     },
     {
-     "slug": "catena-aurea-on-st-john"
+     "slug": "catena-aurea-on-st-matthew",
+     "volume": "Volume 2"
     }
    ]
   },
@@ -1947,10 +1948,10 @@
    ],
    "paper": [
     {
-     "slug": "catena-aurea-on-st-mark"
+     "slug": "catena-aurea-on-st-john"
     },
     {
-     "slug": "the-reformed-catholic-reader-1"
+     "slug": "catena-aurea-on-st-mark"
     }
    ]
   },
@@ -1966,10 +1967,10 @@
    ],
    "paper": [
     {
-     "slug": "the-reformed-catholic-reader-2"
+     "slug": "the-reformed-catholic-reader-1"
     },
     {
-     "slug": "the-reformed-catholic-reader-3"
+     "slug": "the-reformed-catholic-reader-2"
     }
    ]
   },
@@ -1985,10 +1986,10 @@
    ],
    "paper": [
     {
-     "slug": "the-evangelical-catholic-reader-1"
+     "slug": "the-reformed-catholic-reader-3"
     },
     {
-     "slug": "the-evangelical-catholic-reader-2"
+     "slug": "the-evangelical-catholic-reader-1"
     }
    ]
   },
@@ -2004,10 +2005,10 @@
    ],
    "paper": [
     {
-     "slug": "the-evangelical-catholic-reader-3"
+     "slug": "the-evangelical-catholic-reader-2"
     },
     {
-     "slug": "the-anglo-catholic-reader-1"
+     "slug": "the-evangelical-catholic-reader-3"
     }
    ]
   },
@@ -2023,10 +2024,10 @@
    ],
    "paper": [
     {
-     "slug": "the-anglo-catholic-reader-2"
+     "slug": "the-anglo-catholic-reader-1"
     },
     {
-     "slug": "the-anglo-catholic-reader-3"
+     "slug": "the-anglo-catholic-reader-2"
     }
    ]
   },
@@ -2042,10 +2043,10 @@
    ],
    "paper": [
     {
-     "slug": "newman-british-critic"
+     "slug": "the-anglo-catholic-reader-3"
     },
     {
-     "slug": "newman-athanasius1"
+     "slug": "newman-british-critic"
     }
    ]
   },
@@ -2061,10 +2062,10 @@
    ],
    "paper": [
     {
-     "slug": "newman-athanasius2"
+     "slug": "newman-athanasius1"
     },
     {
-     "slug": "newman-athanasius-tracts"
+     "slug": "newman-athanasius2"
     }
    ]
   },
@@ -2080,10 +2081,10 @@
    ],
    "paper": [
     {
-     "slug": "newman-essays2"
+     "slug": "newman-athanasius-tracts"
     },
     {
-     "slug": "newman-essays1"
+     "slug": "newman-essays2"
     }
    ]
   },
@@ -2099,10 +2100,10 @@
    ],
    "paper": [
     {
-     "slug": "the-republic"
+     "slug": "newman-essays1"
     },
     {
-     "slug": "walden-civil-disobedience"
+     "slug": "the-republic"
     }
    ]
   },
@@ -2118,10 +2119,10 @@
    ],
    "paper": [
     {
-     "slug": "a-farewell-to-arms"
+     "slug": "walden-civil-disobedience"
     },
     {
-     "slug": "the-scarlet-letter"
+     "slug": "a-farewell-to-arms"
     }
    ]
   },
@@ -2137,10 +2138,10 @@
    ],
    "paper": [
     {
-     "slug": "at-the-back-of-the-north-wind-and-dealings-with-the-fairies"
+     "slug": "the-scarlet-letter"
     },
     {
-     "slug": "the-wise-woman-the-day-boy-and-the-night-girl-and-the-carasoyn"
+     "slug": "at-the-back-of-the-north-wind-and-dealings-with-the-fairies"
     }
    ]
   },
@@ -2156,10 +2157,10 @@
    ],
    "paper": [
     {
-     "slug": "newman-norfolk"
+     "slug": "the-wise-woman-the-day-boy-and-the-night-girl-and-the-carasoyn"
     },
     {
-     "slug": "adventures-of-huckleberry-finn"
+     "slug": "newman-norfolk"
     }
    ]
   },
@@ -2175,10 +2176,10 @@
    ],
    "paper": [
     {
-     "slug": "the-picture-of-dorian-gray"
+     "slug": "adventures-of-huckleberry-finn"
     },
     {
-     "slug": "the-sun-also-rises"
+     "slug": "the-picture-of-dorian-gray"
     }
    ]
   },
@@ -2194,10 +2195,10 @@
    ],
    "paper": [
     {
-     "slug": "the-catechetical-lectures-of-st-cyril-of-jerusalem"
+     "slug": "the-sun-also-rises"
     },
     {
-     "slug": "the-five-theological-orations"
+     "slug": "the-catechetical-lectures-of-st-cyril-of-jerusalem"
     }
    ]
   },
@@ -2213,11 +2214,10 @@
    ],
    "paper": [
     {
-     "slug": "newman-justification",
-     "prepared": true
+     "slug": "the-five-theological-orations"
     },
     {
-     "slug": "newman-tracts-times",
+     "slug": "newman-justification",
      "prepared": true
     }
    ]
@@ -2234,11 +2234,12 @@
    ],
    "paper": [
     {
-     "slug": "newman-tracts-times-2",
+     "slug": "newman-tracts-times",
      "prepared": true
     },
     {
-     "slug": "newman-sayings"
+     "slug": "newman-tracts-times-2",
+     "prepared": true
     }
    ]
   },
@@ -2254,10 +2255,10 @@
    ],
    "paper": [
     {
-     "slug": "fifty-spiritual-homilies"
+     "slug": "newman-sayings"
     },
     {
-     "slug": "the-book-of-pastoral-rule"
+     "slug": "fifty-spiritual-homilies"
     }
    ]
   },
@@ -2273,10 +2274,10 @@
    ],
    "paper": [
     {
-     "slug": "the-dialogues-of-st-gregory-the-great"
+     "slug": "the-book-of-pastoral-rule"
     },
     {
-     "slug": "an-exact-exposition-of-the-orthodox-faith"
+     "slug": "the-dialogues-of-st-gregory-the-great"
     }
    ]
   },
@@ -2289,10 +2290,10 @@
    ],
    "paper": [
     {
-     "slug": "newman-consulting"
+     "slug": "an-exact-exposition-of-the-orthodox-faith"
     },
     {
-     "slug": "luther-table-talk"
+     "slug": "newman-consulting"
     }
    ]
   },
@@ -2301,10 +2302,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "gullivers-travels"
+     "slug": "luther-table-talk"
     },
     {
-     "slug": "strange-case-of-dr-jekyll-and-mr-hyde-the-merry-men"
+     "slug": "gullivers-travels"
     }
    ]
   },
@@ -2313,10 +2314,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "the-sound-and-the-fury"
+     "slug": "strange-case-of-dr-jekyll-and-mr-hyde-the-merry-men"
     },
     {
-     "slug": "newman-discourses"
+     "slug": "the-sound-and-the-fury"
     }
    ]
   },
@@ -2325,11 +2326,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "newman-anglicans1"
+     "slug": "newman-discourses"
     },
     {
-     "slug": "newman-viamedia1",
-     "prepared": true
+     "slug": "newman-anglicans1"
     }
    ]
   },
@@ -2338,11 +2338,12 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "newman-subjects",
+     "slug": "newman-viamedia1",
      "prepared": true
     },
     {
-     "slug": "newman-present-position"
+     "slug": "newman-subjects",
+     "prepared": true
     }
    ]
   },
@@ -2351,11 +2352,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "newman-occasions"
+     "slug": "newman-present-position"
     },
     {
-     "slug": "newman-viamedia2",
-     "prepared": true
+     "slug": "newman-occasions"
     }
    ]
   },
@@ -2364,10 +2364,11 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "newman-sermon-notes"
+     "slug": "newman-viamedia2",
+     "prepared": true
     },
     {
-     "slug": "newman-pusey"
+     "slug": "newman-sermon-notes"
     }
    ]
   },
@@ -2376,10 +2377,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "newman-faith-prejudice"
+     "slug": "newman-pusey"
     },
     {
-     "slug": "newman-arguments"
+     "slug": "newman-faith-prejudice"
     }
    ]
   },
@@ -2388,10 +2389,10 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "newman-prefaces"
+     "slug": "newman-arguments"
     },
     {
-     "slug": "newman-tracts-theological"
+     "slug": "newman-prefaces"
     }
    ]
   },
@@ -2400,10 +2401,13 @@
    "hardcover": [],
    "paper": [
     {
+     "slug": "newman-tracts-theological"
+    },
+    {
      "slug": "newman-addresses"
     }
    ]
   }
  ],
- "fuzzyFrom": "2028-10-09"
+ "fuzzyFrom": "2028-10-16"
 }
