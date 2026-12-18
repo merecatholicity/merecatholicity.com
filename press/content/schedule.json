@@ -274,7 +274,8 @@
      "slug": "the-brothers-karamazov"
     },
     {
-     "slug": "the-princess-and-the-goblin-and-the-princess-and-curdie"
+     "slug": "the-princess-and-the-goblin-and-the-princess-and-curdie",
+     "prepared": true
     }
    ]
   },
@@ -503,7 +504,7 @@
      "slug": "all-quiet-on-the-western-front"
     },
     {
-     "slug": "the-odyssey"
+     "slug": "the-divine-comedy"
     }
    ]
   },
@@ -535,36 +536,12 @@
      "slug": "book-of-common-prayer-1928"
     },
     {
-     "slug": "westminster-standards"
+     "slug": "book-of-concord"
     }
    ],
    "paper": [
     {
-     "slug": "the-divine-comedy",
-     "volume": "Volume 1"
-    },
-    {
-     "slug": "the-divine-comedy",
-     "volume": "Volume 2"
-    }
-   ]
-  },
-  {
-   "week": "2027-05-17",
-   "hardcover": [
-    {
-     "slug": "book-of-concord",
-     "volume": "Volume 1"
-    },
-    {
-     "slug": "book-of-concord",
-     "volume": "Volume 2"
-    }
-   ],
-   "paper": [
-    {
-     "slug": "the-divine-comedy",
-     "volume": "Volume 3"
+     "slug": "the-odyssey"
     },
     {
      "slug": "newman-apologia",
@@ -573,13 +550,13 @@
    ]
   },
   {
-   "week": "2027-05-24",
+   "week": "2027-05-17",
    "hardcover": [
     {
-     "slug": "three-forms-of-unity"
+     "slug": "westminster-standards"
     },
     {
-     "slug": "longer-catechism-philaret"
+     "slug": "three-forms-of-unity"
     }
    ],
    "paper": [
@@ -592,13 +569,13 @@
    ]
   },
   {
-   "week": "2027-05-31",
+   "week": "2027-05-24",
    "hardcover": [
     {
-     "slug": "music-gregorian-chant"
+     "slug": "longer-catechism-philaret"
     },
     {
-     "slug": "music-reformed-metrical-psalter"
+     "slug": "music-gregorian-chant"
     }
    ],
    "paper": [
@@ -611,13 +588,13 @@
    ]
   },
   {
-   "week": "2027-06-07",
+   "week": "2027-05-31",
    "hardcover": [
     {
-     "slug": "music-byzantine-and-orthodox-chant"
+     "slug": "music-reformed-metrical-psalter"
     },
     {
-     "slug": "music-anglican-plainsong-and-hymns"
+     "slug": "music-byzantine-and-orthodox-chant"
     }
    ],
    "paper": [
@@ -630,13 +607,13 @@
    ]
   },
   {
-   "week": "2027-06-14",
+   "week": "2027-06-07",
    "hardcover": [
     {
-     "slug": "music-lutheran-chorale-treasury"
+     "slug": "music-anglican-plainsong-and-hymns"
     },
     {
-     "slug": "the-founding-documents"
+     "slug": "music-lutheran-chorale-treasury"
     }
    ],
    "paper": [
@@ -649,13 +626,13 @@
    ]
   },
   {
-   "week": "2027-06-21",
+   "week": "2027-06-14",
    "hardcover": [
     {
-     "slug": "common-sense-the-american-crisis"
+     "slug": "the-founding-documents"
     },
     {
-     "slug": "the-autobiography-of-benjamin-franklin"
+     "slug": "common-sense-the-american-crisis"
     }
    ],
    "paper": [
@@ -664,6 +641,26 @@
     },
     {
      "slug": "loyalist-soldiers"
+    }
+   ]
+  },
+  {
+   "week": "2027-06-21",
+   "hardcover": [
+    {
+     "slug": "the-autobiography-of-benjamin-franklin"
+    },
+    {
+     "slug": "the-pilgrims-progress",
+     "prepared": true
+    }
+   ],
+   "paper": [
+    {
+     "slug": "the-federalist"
+    },
+    {
+     "slug": "brutus-the-federal-farmer"
     }
    ]
   },
@@ -679,27 +676,6 @@
    ],
    "paper": [
     {
-     "slug": "the-federalist"
-    },
-    {
-     "slug": "brutus-the-federal-farmer"
-    }
-   ]
-  },
-  {
-   "week": "2027-07-05",
-   "hardcover": [
-    {
-     "slug": "the-pilgrims-progress",
-     "prepared": true
-    },
-    {
-     "slug": "the-practice-of-the-presence-of-god",
-     "prepared": true
-    }
-   ],
-   "paper": [
-    {
      "slug": "sense-and-sensibility"
     },
     {
@@ -708,14 +684,14 @@
    ]
   },
   {
-   "week": "2027-07-12",
+   "week": "2027-07-05",
    "hardcover": [
     {
-     "slug": "on-the-incarnation-of-the-word",
+     "slug": "the-practice-of-the-presence-of-god",
      "prepared": true
     },
     {
-     "slug": "meditations",
+     "slug": "on-the-incarnation-of-the-word",
      "prepared": true
     }
    ],
@@ -730,13 +706,14 @@
    ]
   },
   {
-   "week": "2027-07-19",
+   "week": "2027-07-12",
    "hardcover": [
     {
-     "slug": "mcguffeys-fifth-eclectic-reader"
+     "slug": "meditations",
+     "prepared": true
     },
     {
-     "slug": "mcguffeys-sixth-eclectic-reader"
+     "slug": "mcguffeys-fifth-eclectic-reader"
     }
    ],
    "paper": [
@@ -749,13 +726,13 @@
    ]
   },
   {
-   "week": "2027-07-26",
+   "week": "2027-07-19",
    "hardcover": [
     {
-     "slug": "rays-new-primary-and-intellectual-arithmetic"
+     "slug": "mcguffeys-sixth-eclectic-reader"
     },
     {
-     "slug": "rays-new-practical-arithmetic"
+     "slug": "rays-new-primary-and-intellectual-arithmetic"
     }
    ],
    "paper": [
@@ -769,13 +746,13 @@
    ]
   },
   {
-   "week": "2027-08-02",
+   "week": "2027-07-26",
    "hardcover": [
     {
-     "slug": "rays-new-higher-arithmetic"
+     "slug": "rays-new-practical-arithmetic"
     },
     {
-     "slug": "the-elementary-spelling-book"
+     "slug": "rays-new-higher-arithmetic"
     }
    ],
    "paper": [
@@ -789,14 +766,13 @@
    ]
   },
   {
-   "week": "2027-08-09",
+   "week": "2027-08-02",
    "hardcover": [
     {
-     "slug": "the-confessions-of-st-augustine"
+     "slug": "the-elementary-spelling-book"
     },
     {
-     "slug": "the-imitation-of-christ",
-     "prepared": true
+     "slug": "the-confessions-of-st-augustine"
     }
    ],
    "paper": [
@@ -809,13 +785,14 @@
    ]
   },
   {
-   "week": "2027-08-16",
+   "week": "2027-08-09",
    "hardcover": [
     {
-     "slug": "the-princess-and-the-goblin-and-the-princess-and-curdie"
+     "slug": "the-imitation-of-christ",
+     "prepared": true
     },
     {
-     "slug": "the-apostolic-fathers",
+     "slug": "the-princess-and-the-goblin-and-the-princess-and-curdie",
      "prepared": true
     }
    ],
@@ -829,13 +806,14 @@
    ]
   },
   {
-   "week": "2027-08-23",
+   "week": "2027-08-16",
    "hardcover": [
     {
-     "slug": "a-christmas-carol-the-chimes-the-cricket-on-the-hearth"
+     "slug": "the-apostolic-fathers",
+     "prepared": true
     },
     {
-     "slug": "the-story-of-a-soul"
+     "slug": "a-christmas-carol-the-chimes-the-cricket-on-the-hearth"
     }
    ],
    "paper": [
@@ -848,13 +826,13 @@
    ]
   },
   {
-   "week": "2027-08-30",
+   "week": "2027-08-23",
    "hardcover": [
     {
-     "slug": "the-great-gatsby"
+     "slug": "the-story-of-a-soul"
     },
     {
-     "slug": "pride-and-prejudice"
+     "slug": "the-great-gatsby"
     }
    ],
    "paper": [
@@ -867,13 +845,13 @@
    ]
   },
   {
-   "week": "2027-09-06",
+   "week": "2027-08-30",
    "hardcover": [
     {
-     "slug": "frankenstein"
+     "slug": "pride-and-prejudice"
     },
     {
-     "slug": "the-holy-rule-of-st-benedict"
+     "slug": "frankenstein"
     }
    ],
    "paper": [
@@ -886,13 +864,13 @@
    ]
   },
   {
-   "week": "2027-09-13",
+   "week": "2027-09-06",
    "hardcover": [
     {
-     "slug": "the-dark-night-of-the-soul"
+     "slug": "the-holy-rule-of-st-benedict"
     },
     {
-     "slug": "the-interior-castle"
+     "slug": "the-dark-night-of-the-soul"
     }
    ],
    "paper": [
@@ -905,13 +883,13 @@
    ]
   },
   {
-   "week": "2027-09-20",
+   "week": "2027-09-13",
    "hardcover": [
     {
-     "slug": "the-prince"
+     "slug": "the-interior-castle"
     },
     {
-     "slug": "on-the-priesthood"
+     "slug": "the-prince"
     }
    ],
    "paper": [
@@ -924,13 +902,13 @@
    ]
   },
   {
-   "week": "2027-09-27",
+   "week": "2027-09-20",
    "hardcover": [
     {
-     "slug": "all-quiet-on-the-western-front"
+     "slug": "on-the-priesthood"
     },
     {
-     "slug": "the-first-and-second-apologies-of-st-justin-martyr"
+     "slug": "all-quiet-on-the-western-front"
     }
    ],
    "paper": [
@@ -943,14 +921,13 @@
    ]
   },
   {
-   "week": "2027-10-04",
+   "week": "2027-09-27",
    "hardcover": [
     {
-     "slug": "the-five-theological-orations"
+     "slug": "the-first-and-second-apologies-of-st-justin-martyr"
     },
     {
-     "slug": "introduction-to-the-devout-life",
-     "prepared": true
+     "slug": "the-five-theological-orations"
     }
    ],
    "paper": [
@@ -958,8 +935,28 @@
      "slug": "jane-eyre"
     },
     {
+     "slug": "don-quixote"
+    }
+   ]
+  },
+  {
+   "week": "2027-10-04",
+   "hardcover": [
+    {
+     "slug": "introduction-to-the-devout-life",
+     "prepared": true
+    },
+    {
+     "slug": "the-book-of-pastoral-rule"
+    }
+   ],
+   "paper": [
+    {
      "slug": "tremendous-trifles-and-all-things-considered",
      "prepared": true
+    },
+    {
+     "slug": "kebra-nagast"
     }
    ]
   },
@@ -967,50 +964,7 @@
    "week": "2027-10-11",
    "hardcover": [
     {
-     "slug": "the-book-of-pastoral-rule"
-    },
-    {
      "slug": "the-ninety-five-theses-the-bondage-of-the-will"
-    }
-   ],
-   "paper": [
-    {
-     "slug": "don-quixote",
-     "volume": "Volume 1"
-    },
-    {
-     "slug": "don-quixote",
-     "volume": "Volume 2"
-    }
-   ]
-  },
-  {
-   "week": "2027-10-18",
-   "hardcover": [
-    {
-     "slug": "the-divine-comedy",
-     "volume": "Volume 1: Inferno"
-    },
-    {
-     "slug": "the-divine-comedy",
-     "volume": "Volume 2: Purgatorio"
-    }
-   ],
-   "paper": [
-    {
-     "slug": "kebra-nagast"
-    },
-    {
-     "slug": "gnostic-heresies"
-    }
-   ]
-  },
-  {
-   "week": "2027-10-25",
-   "hardcover": [
-    {
-     "slug": "the-divine-comedy",
-     "volume": "Volume 3: Paradiso"
     },
     {
      "slug": "the-odyssey"
@@ -1018,15 +972,15 @@
    ],
    "paper": [
     {
-     "slug": "st-patrick-his-writings-and-muirchus-life"
+     "slug": "gnostic-heresies"
     },
     {
-     "slug": "northanger-abbey-persuasion"
+     "slug": "st-patrick-his-writings-and-muirchus-life"
     }
    ]
   },
   {
-   "week": "2027-11-01",
+   "week": "2027-10-18",
    "hardcover": [
     {
      "slug": "on-the-holy-spirit"
@@ -1037,16 +991,15 @@
    ],
    "paper": [
     {
-     "slug": "anna-karenina"
+     "slug": "northanger-abbey-persuasion"
     },
     {
-     "slug": "newman-development",
-     "prepared": true
+     "slug": "anna-karenina"
     }
    ]
   },
   {
-   "week": "2027-11-08",
+   "week": "2027-10-25",
    "hardcover": [
     {
      "slug": "sense-and-sensibility"
@@ -1057,16 +1010,17 @@
    ],
    "paper": [
     {
-     "slug": "newman-loss-and-gain",
+     "slug": "newman-development",
      "prepared": true
     },
     {
-     "slug": "crime-and-punishment"
+     "slug": "newman-loss-and-gain",
+     "prepared": true
     }
    ]
   },
   {
-   "week": "2027-11-15",
+   "week": "2027-11-01",
    "hardcover": [
     {
      "slug": "the-dialogues-of-st-gregory-the-great"
@@ -1077,15 +1031,15 @@
    ],
    "paper": [
     {
-     "slug": "emma"
+     "slug": "crime-and-punishment"
     },
     {
-     "slug": "journals-of-lewis-and-clark"
+     "slug": "emma"
     }
    ]
   },
   {
-   "week": "2027-11-22",
+   "week": "2027-11-08",
    "hardcover": [
     {
      "slug": "the-picture-of-dorian-gray"
@@ -1096,15 +1050,15 @@
    ],
    "paper": [
     {
-     "slug": "be-always-sure-youre-right"
+     "slug": "journals-of-lewis-and-clark"
     },
     {
-     "slug": "my-life-on-the-plains"
+     "slug": "be-always-sure-youre-right"
     }
    ]
   },
   {
-   "week": "2027-11-29",
+   "week": "2027-11-15",
    "hardcover": [
     {
      "slug": "walden-civil-disobedience"
@@ -1115,15 +1069,15 @@
    ],
    "paper": [
     {
-     "slug": "let-us-cross-over-the-river"
+     "slug": "my-life-on-the-plains"
     },
     {
-     "slug": "confederate-civilians"
+     "slug": "let-us-cross-over-the-river"
     }
    ]
   },
   {
-   "week": "2027-12-06",
+   "week": "2027-11-22",
    "hardcover": [
     {
      "slug": "the-cloud-of-unknowing"
@@ -1142,13 +1096,32 @@
    ]
   },
   {
-   "week": "2027-12-13",
+   "week": "2027-11-29",
    "hardcover": [
     {
      "slug": "the-republic"
     },
     {
      "slug": "the-farewell-address"
+    }
+   ],
+   "paper": [
+    {
+     "slug": "confederate-civilians"
+    },
+    {
+     "slug": "all-of-grace-around-the-wicket-gate"
+    }
+   ]
+  },
+  {
+   "week": "2027-12-06",
+   "hardcover": [
+    {
+     "slug": "hamilton-and-jefferson-on-the-constitution"
+    },
+    {
+     "slug": "notes-on-the-state-of-virginia"
     }
    ],
    "paper": [
@@ -1161,13 +1134,13 @@
    ]
   },
   {
-   "week": "2027-12-20",
+   "week": "2027-12-13",
    "hardcover": [
     {
-     "slug": "hamilton-and-jefferson-on-the-constitution"
+     "slug": "the-surprising-work-of-god"
     },
     {
-     "slug": "notes-on-the-state-of-virginia"
+     "slug": "religious-affections"
     }
    ],
    "paper": [
@@ -1180,13 +1153,13 @@
    ]
   },
   {
-   "week": "2027-12-27",
+   "week": "2027-12-20",
    "hardcover": [
     {
-     "slug": "the-surprising-work-of-god"
+     "slug": "adventures-of-huckleberry-finn"
     },
     {
-     "slug": "religious-affections"
+     "slug": "the-catechetical-lectures-of-st-cyril-of-jerusalem"
     }
    ],
    "paper": [
@@ -1199,13 +1172,13 @@
    ]
   },
   {
-   "week": "2028-01-03",
+   "week": "2027-12-27",
    "hardcover": [
     {
-     "slug": "adventures-of-huckleberry-finn"
+     "slug": "st-patrick-his-writings-and-muirchus-life"
     },
     {
-     "slug": "the-catechetical-lectures-of-st-cyril-of-jerusalem"
+     "slug": "hamlet-othello-king-lear-macbeth"
     }
    ],
    "paper": [
@@ -1218,13 +1191,13 @@
    ]
   },
   {
-   "week": "2028-01-10",
+   "week": "2028-01-03",
    "hardcover": [
     {
-     "slug": "st-patrick-his-writings-and-muirchus-life"
+     "slug": "romeo-and-juliet-julius-caesar-the-merchant-of-venice"
     },
     {
-     "slug": "hamlet-othello-king-lear-macbeth"
+     "slug": "a-midsummer-nights-dream-twelfth-night-much-ado-about-nothing-the-tempest"
     }
    ],
    "paper": [
@@ -1237,13 +1210,13 @@
    ]
   },
   {
-   "week": "2028-01-17",
+   "week": "2028-01-10",
    "hardcover": [
     {
-     "slug": "romeo-and-juliet-julius-caesar-the-merchant-of-venice"
+     "slug": "paradise-lost"
     },
     {
-     "slug": "a-midsummer-nights-dream-twelfth-night-much-ado-about-nothing-the-tempest"
+     "slug": "the-iliad"
     }
    ],
    "paper": [
@@ -1256,13 +1229,13 @@
    ]
   },
   {
-   "week": "2028-01-24",
+   "week": "2028-01-17",
    "hardcover": [
     {
-     "slug": "paradise-lost"
+     "slug": "freedom-of-the-will"
     },
     {
-     "slug": "the-iliad"
+     "slug": "original-sin"
     }
    ],
    "paper": [
@@ -1275,13 +1248,13 @@
    ]
   },
   {
-   "week": "2028-01-31",
+   "week": "2028-01-24",
    "hardcover": [
     {
-     "slug": "freedom-of-the-will"
+     "slug": "the-life-of-david-brainerd"
     },
     {
-     "slug": "original-sin"
+     "slug": "whitefield-journals-and-sermons"
     }
    ],
    "paper": [
@@ -1294,13 +1267,13 @@
    ]
   },
   {
-   "week": "2028-02-07",
+   "week": "2028-01-31",
    "hardcover": [
     {
-     "slug": "the-life-of-david-brainerd"
+     "slug": "a-defence-of-the-constitutions"
     },
     {
-     "slug": "whitefield-journals-and-sermons"
+     "slug": "revelations-of-divine-love"
     }
    ],
    "paper": [
@@ -1313,15 +1286,13 @@
    ]
   },
   {
-   "week": "2028-02-14",
+   "week": "2028-02-07",
    "hardcover": [
     {
-     "slug": "notes-of-debates-in-the-federal-convention",
-     "volume": "Volume 1"
+     "slug": "at-the-back-of-the-north-wind-and-dealings-with-the-fairies"
     },
     {
-     "slug": "notes-of-debates-in-the-federal-convention",
-     "volume": "Volume 2"
+     "slug": "the-sound-and-the-fury"
     }
    ],
    "paper": [
@@ -1334,48 +1305,7 @@
    ]
   },
   {
-   "week": "2028-02-21",
-   "hardcover": [
-    {
-     "slug": "a-defence-of-the-constitutions"
-    },
-    {
-     "slug": "revelations-of-divine-love"
-    }
-   ],
-   "paper": [
-    {
-     "slug": "all-of-grace-around-the-wicket-gate"
-    },
-    {
-     "slug": "newman-parochial1",
-     "prepared": true
-    }
-   ]
-  },
-  {
-   "week": "2028-02-28",
-   "hardcover": [
-    {
-     "slug": "at-the-back-of-the-north-wind-and-dealings-with-the-fairies"
-    },
-    {
-     "slug": "the-sound-and-the-fury"
-    }
-   ],
-   "paper": [
-    {
-     "slug": "newman-parochial2",
-     "prepared": true
-    },
-    {
-     "slug": "newman-parochial3",
-     "prepared": true
-    }
-   ]
-  },
-  {
-   "week": "2028-03-06",
+   "week": "2028-02-14",
    "hardcover": [
     {
      "slug": "gullivers-travels"
@@ -1386,17 +1316,17 @@
    ],
    "paper": [
     {
-     "slug": "newman-parochial4",
+     "slug": "newman-parochial1",
      "prepared": true
     },
     {
-     "slug": "newman-parochial5",
+     "slug": "newman-parochial2",
      "prepared": true
     }
    ]
   },
   {
-   "week": "2028-03-13",
+   "week": "2028-02-21",
    "hardcover": [
     {
      "slug": "the-wise-woman-the-day-boy-and-the-night-girl-and-the-carasoyn"
@@ -1408,17 +1338,17 @@
    ],
    "paper": [
     {
-     "slug": "newman-parochial6",
+     "slug": "newman-parochial3",
      "prepared": true
     },
     {
-     "slug": "newman-parochial7",
+     "slug": "newman-parochial4",
      "prepared": true
     }
    ]
   },
   {
-   "week": "2028-03-20",
+   "week": "2028-02-28",
    "hardcover": [
     {
      "slug": "northanger-abbey-persuasion"
@@ -1429,16 +1359,17 @@
    ],
    "paper": [
     {
-     "slug": "newman-parochial8",
+     "slug": "newman-parochial5",
      "prepared": true
     },
     {
-     "slug": "great-expectations"
+     "slug": "newman-parochial6",
+     "prepared": true
     }
    ]
   },
   {
-   "week": "2028-03-27",
+   "week": "2028-03-06",
    "hardcover": [
     {
      "slug": "mansfield-park"
@@ -1449,15 +1380,17 @@
    ],
    "paper": [
     {
-     "slug": "philosophers-a-pattern-laid-up-in-heaven"
+     "slug": "newman-parochial7",
+     "prepared": true
     },
     {
-     "slug": "philosophers-law-is-the-master-whom-they-own"
+     "slug": "newman-parochial8",
+     "prepared": true
     }
    ]
   },
   {
-   "week": "2028-04-03",
+   "week": "2028-03-13",
    "hardcover": [
     {
      "slug": "grace-abounding-to-the-chief-of-sinners"
@@ -1468,15 +1401,15 @@
    ],
    "paper": [
     {
-     "slug": "philosophers-an-appeal-to-heaven"
+     "slug": "great-expectations"
     },
     {
-     "slug": "philosophers-the-oracle-who-is-always-consulted"
+     "slug": "philosophers-a-pattern-laid-up-in-heaven"
     }
    ]
   },
   {
-   "week": "2028-04-10",
+   "week": "2028-03-20",
    "hardcover": [
     {
      "slug": "a-serious-call-to-a-devout-and-holy-life"
@@ -1487,15 +1420,15 @@
    ],
    "paper": [
     {
-     "slug": "philosophers-to-the-unknown-god"
+     "slug": "philosophers-law-is-the-master-whom-they-own"
     },
     {
-     "slug": "philosophers-the-truth-shall-make-you-free"
+     "slug": "philosophers-an-appeal-to-heaven"
     }
    ]
   },
   {
-   "week": "2028-04-17",
+   "week": "2028-03-27",
    "hardcover": [
     {
      "slug": "the-commonitory",
@@ -1507,15 +1440,15 @@
    ],
    "paper": [
     {
-     "slug": "philosophers-the-law-of-perfect-liberty"
+     "slug": "philosophers-the-oracle-who-is-always-consulted"
     },
     {
-     "slug": "philosophers-thy-kingdom-come"
+     "slug": "philosophers-to-the-unknown-god"
     }
    ]
   },
   {
-   "week": "2028-04-24",
+   "week": "2028-04-03",
    "hardcover": [
     {
      "slug": "of-plymouth-plantation"
@@ -1526,15 +1459,15 @@
    ],
    "paper": [
     {
-     "slug": "philosophers-rebellion-to-tyrants-is-obedience-to-god"
+     "slug": "philosophers-the-truth-shall-make-you-free"
     },
     {
-     "slug": "philosophers-the-birthright-of-the-people"
+     "slug": "philosophers-the-law-of-perfect-liberty"
     }
    ]
   },
   {
-   "week": "2028-05-01",
+   "week": "2028-04-10",
    "hardcover": [
     {
      "slug": "the-everlasting-man-and-the-thing"
@@ -1545,15 +1478,15 @@
    ],
    "paper": [
     {
-     "slug": "philosophers-where-no-secrecy-is-necessary"
+     "slug": "philosophers-thy-kingdom-come"
     },
     {
-     "slug": "philosophers-a-day-an-hour-of-virtuous-liberty"
+     "slug": "philosophers-rebellion-to-tyrants-is-obedience-to-god"
     }
    ]
   },
   {
-   "week": "2028-05-08",
+   "week": "2028-04-17",
    "hardcover": [
     {
      "slug": "journals-of-lewis-and-clark"
@@ -1564,58 +1497,18 @@
    ],
    "paper": [
     {
-     "slug": "philosophers-an-empire-of-laws-and-not-of-men"
+     "slug": "philosophers-the-birthright-of-the-people"
     },
     {
-     "slug": "philosophers-written-as-with-a-sunbeam"
+     "slug": "philosophers-where-no-secrecy-is-necessary"
     }
    ]
   },
   {
-   "week": "2028-05-15",
+   "week": "2028-04-24",
    "hardcover": [
     {
      "slug": "my-life-on-the-plains"
-    },
-    {
-     "slug": "catena-aurea-on-st-john"
-    }
-   ],
-   "paper": [
-    {
-     "slug": "philosophers-naturally-a-political-animal"
-    },
-    {
-     "slug": "philosophers-the-property-of-a-people"
-    }
-   ]
-  },
-  {
-   "week": "2028-05-22",
-   "hardcover": [
-    {
-     "slug": "catena-aurea-on-st-matthew",
-     "volume": "Volume 1"
-    },
-    {
-     "slug": "catena-aurea-on-st-matthew",
-     "volume": "Volume 2"
-    }
-   ],
-   "paper": [
-    {
-     "slug": "philosophers-truly-men"
-    },
-    {
-     "slug": "the-farewell-address"
-    }
-   ]
-  },
-  {
-   "week": "2028-05-29",
-   "hardcover": [
-    {
-     "slug": "catena-aurea-on-st-mark"
     },
     {
      "slug": "jane-eyre"
@@ -1623,15 +1516,15 @@
    ],
    "paper": [
     {
-     "slug": "hamilton-and-jefferson-on-the-constitution"
+     "slug": "philosophers-a-day-an-hour-of-virtuous-liberty"
     },
     {
-     "slug": "notes-on-the-state-of-virginia"
+     "slug": "philosophers-an-empire-of-laws-and-not-of-men"
     }
    ]
   },
   {
-   "week": "2028-06-05",
+   "week": "2028-05-01",
    "hardcover": [
     {
      "slug": "union-generals"
@@ -1642,15 +1535,15 @@
    ],
    "paper": [
     {
-     "slug": "state-ratification-debates"
+     "slug": "philosophers-written-as-with-a-sunbeam"
     },
     {
-     "slug": "westward-the-course-of-empire"
+     "slug": "philosophers-naturally-a-political-animal"
     }
    ]
   },
   {
-   "week": "2028-06-12",
+   "week": "2028-05-08",
    "hardcover": [
     {
      "slug": "confederate-civilians"
@@ -1661,15 +1554,15 @@
    ],
    "paper": [
     {
-     "slug": "god-shall-enlarge-japheth"
+     "slug": "philosophers-the-property-of-a-people"
     },
     {
-     "slug": "the-great-nation-of-futurity"
+     "slug": "philosophers-truly-men"
     }
    ]
   },
   {
-   "week": "2028-06-19",
+   "week": "2028-05-15",
    "hardcover": [
     {
      "slug": "union-state-papers"
@@ -1680,21 +1573,78 @@
    ],
    "paper": [
     {
-     "slug": "the-march-of-the-flag"
+     "slug": "the-farewell-address"
     },
     {
-     "slug": "the-surprising-work-of-god"
+     "slug": "hamilton-and-jefferson-on-the-constitution"
     }
    ]
   },
   {
-   "week": "2028-06-26",
+   "week": "2028-05-22",
    "hardcover": [
     {
      "slug": "union-wartime-diaries-and-letters"
     },
     {
      "slug": "confederate-wartime-diaries-and-letters"
+    }
+   ],
+   "paper": [
+    {
+     "slug": "notes-on-the-state-of-virginia"
+    },
+    {
+     "slug": "state-ratification-debates"
+    }
+   ]
+  },
+  {
+   "week": "2028-05-29",
+   "hardcover": [
+    {
+     "slug": "webster-seward"
+    },
+    {
+     "slug": "calhoun-stephens"
+    }
+   ],
+   "paper": [
+    {
+     "slug": "westward-the-course-of-empire"
+    },
+    {
+     "slug": "god-shall-enlarge-japheth"
+    }
+   ]
+  },
+  {
+   "week": "2028-06-05",
+   "hardcover": [
+    {
+     "slug": "women-of-the-union"
+    },
+    {
+     "slug": "women-of-the-confederacy"
+    }
+   ],
+   "paper": [
+    {
+     "slug": "the-great-nation-of-futurity"
+    },
+    {
+     "slug": "the-march-of-the-flag"
+    }
+   ]
+  },
+  {
+   "week": "2028-06-12",
+   "hardcover": [
+    {
+     "slug": "northern-religion-and-the-war"
+    },
+    {
+     "slug": "southern-religion-and-the-war"
     }
    ],
    "paper": [
@@ -1707,64 +1657,7 @@
    ]
   },
   {
-   "week": "2028-07-03",
-   "hardcover": [
-    {
-     "slug": "webster-seward"
-    },
-    {
-     "slug": "calhoun-stephens"
-    }
-   ],
-   "paper": [
-    {
-     "slug": "religious-affections"
-    },
-    {
-     "slug": "times-of-refreshing"
-    }
-   ]
-  },
-  {
-   "week": "2028-07-10",
-   "hardcover": [
-    {
-     "slug": "women-of-the-union"
-    },
-    {
-     "slug": "women-of-the-confederacy"
-    }
-   ],
-   "paper": [
-    {
-     "slug": "freedom-of-the-will"
-    },
-    {
-     "slug": "original-sin"
-    }
-   ]
-  },
-  {
-   "week": "2028-07-17",
-   "hardcover": [
-    {
-     "slug": "northern-religion-and-the-war"
-    },
-    {
-     "slug": "southern-religion-and-the-war"
-    }
-   ],
-   "paper": [
-    {
-     "slug": "the-life-of-david-brainerd"
-    },
-    {
-     "slug": "notes-of-debates-in-the-federal-convention"
-    }
-   ]
-  },
-  {
-   "week": "2028-07-24",
+   "week": "2028-06-19",
    "hardcover": [
     {
      "slug": "the-official-papers-of-abraham-lincoln"
@@ -1775,15 +1668,15 @@
    ],
    "paper": [
     {
-     "slug": "whitefield-journals-and-sermons"
+     "slug": "the-surprising-work-of-god"
     },
     {
-     "slug": "a-defence-of-the-constitutions"
+     "slug": "religious-affections"
     }
    ]
   },
   {
-   "week": "2028-07-31",
+   "week": "2028-06-26",
    "hardcover": [
     {
      "slug": "union-post-war-reflections"
@@ -1794,15 +1687,15 @@
    ],
    "paper": [
     {
-     "slug": "newman-callista"
+     "slug": "times-of-refreshing"
     },
     {
-     "slug": "mansfield-park"
+     "slug": "freedom-of-the-will"
     }
    ]
   },
   {
-   "week": "2028-08-07",
+   "week": "2028-07-03",
    "hardcover": [
     {
      "slug": "northern-debates-on-secession"
@@ -1813,15 +1706,15 @@
    ],
    "paper": [
     {
-     "slug": "the-conferences-of-john-cassian"
+     "slug": "original-sin"
     },
     {
-     "slug": "the-canterbury-tales"
+     "slug": "the-life-of-david-brainerd"
     }
    ]
   },
   {
-   "week": "2028-08-14",
+   "week": "2028-07-10",
    "hardcover": [
     {
      "slug": "lincoln-douglas-debates"
@@ -1832,15 +1725,15 @@
    ],
    "paper": [
     {
-     "slug": "unspoken-sermons"
+     "slug": "notes-of-debates-in-the-federal-convention"
     },
     {
-     "slug": "the-city-of-god"
+     "slug": "whitefield-journals-and-sermons"
     }
    ]
   },
   {
-   "week": "2028-08-21",
+   "week": "2028-07-17",
    "hardcover": [
     {
      "slug": "the-conferences-of-john-cassian"
@@ -1851,15 +1744,15 @@
    ],
    "paper": [
     {
-     "slug": "moby-dick"
+     "slug": "a-defence-of-the-constitutions"
     },
     {
-     "slug": "newman-historical2"
+     "slug": "newman-callista"
     }
    ]
   },
   {
-   "week": "2028-08-28",
+   "week": "2028-07-24",
    "hardcover": [
     {
      "slug": "the-evangelical-catholic-reader-1"
@@ -1870,15 +1763,15 @@
    ],
    "paper": [
     {
-     "slug": "newman-historical1"
+     "slug": "mansfield-park"
     },
     {
-     "slug": "newman-historical3"
+     "slug": "the-conferences-of-john-cassian"
     }
    ]
   },
   {
-   "week": "2028-09-04",
+   "week": "2028-07-31",
    "hardcover": [
     {
      "slug": "the-evangelical-catholic-reader-3"
@@ -1889,15 +1782,15 @@
    ],
    "paper": [
     {
-     "slug": "whats-wrong-with-the-world-and-the-outline-of-sanity"
+     "slug": "the-canterbury-tales"
     },
     {
-     "slug": "a-serious-call-to-a-devout-and-holy-life"
+     "slug": "unspoken-sermons"
     }
    ]
   },
   {
-   "week": "2028-09-11",
+   "week": "2028-08-07",
    "hardcover": [
     {
      "slug": "great-expectations"
@@ -1908,15 +1801,15 @@
    ],
    "paper": [
     {
-     "slug": "grace-abounding-to-the-chief-of-sinners"
+     "slug": "the-city-of-god"
     },
     {
-     "slug": "catena-aurea-on-st-luke"
+     "slug": "moby-dick"
     }
    ]
   },
   {
-   "week": "2028-09-18",
+   "week": "2028-08-14",
    "hardcover": [
     {
      "slug": "the-anglo-catholic-reader-2"
@@ -1927,23 +1820,78 @@
    ],
    "paper": [
     {
-     "slug": "catena-aurea-on-st-matthew",
-     "volume": "Volume 1"
+     "slug": "newman-historical2"
     },
     {
-     "slug": "catena-aurea-on-st-matthew",
-     "volume": "Volume 2"
+     "slug": "newman-historical1"
     }
    ]
   },
   {
-   "week": "2028-09-25",
+   "week": "2028-08-21",
    "hardcover": [
     {
      "slug": "patriot-pamphlets"
     },
     {
      "slug": "loyalist-pamphlets"
+    }
+   ],
+   "paper": [
+    {
+     "slug": "newman-historical3"
+    },
+    {
+     "slug": "whats-wrong-with-the-world-and-the-outline-of-sanity"
+    }
+   ]
+  },
+  {
+   "week": "2028-08-28",
+   "hardcover": [
+    {
+     "slug": "patriot-pulpit"
+    },
+    {
+     "slug": "loyalist-pulpit"
+    }
+   ],
+   "paper": [
+    {
+     "slug": "a-serious-call-to-a-devout-and-holy-life"
+    },
+    {
+     "slug": "grace-abounding-to-the-chief-of-sinners"
+    }
+   ]
+  },
+  {
+   "week": "2028-09-04",
+   "hardcover": [
+    {
+     "slug": "patriot-soldiers"
+    },
+    {
+     "slug": "loyalist-soldiers"
+    }
+   ],
+   "paper": [
+    {
+     "slug": "catena-aurea-on-st-matthew"
+    },
+    {
+     "slug": "catena-aurea-on-st-luke"
+    }
+   ]
+  },
+  {
+   "week": "2028-09-11",
+   "hardcover": [
+    {
+     "slug": "philosophers-a-pattern-laid-up-in-heaven"
+    },
+    {
+     "slug": "philosophers-law-is-the-master-whom-they-own"
     }
    ],
    "paper": [
@@ -1956,13 +1904,13 @@
    ]
   },
   {
-   "week": "2028-10-02",
+   "week": "2028-09-18",
    "hardcover": [
     {
-     "slug": "patriot-pulpit"
+     "slug": "philosophers-an-appeal-to-heaven"
     },
     {
-     "slug": "loyalist-pulpit"
+     "slug": "philosophers-the-oracle-who-is-always-consulted"
     }
    ],
    "paper": [
@@ -1975,13 +1923,13 @@
    ]
   },
   {
-   "week": "2028-10-09",
+   "week": "2028-09-25",
    "hardcover": [
     {
-     "slug": "patriot-soldiers"
+     "slug": "philosophers-to-the-unknown-god"
     },
     {
-     "slug": "loyalist-soldiers"
+     "slug": "philosophers-the-truth-shall-make-you-free"
     }
    ],
    "paper": [
@@ -1994,13 +1942,13 @@
    ]
   },
   {
-   "week": "2028-10-16",
+   "week": "2028-10-02",
    "hardcover": [
     {
-     "slug": "philosophers-a-pattern-laid-up-in-heaven"
+     "slug": "philosophers-the-law-of-perfect-liberty"
     },
     {
-     "slug": "philosophers-law-is-the-master-whom-they-own"
+     "slug": "philosophers-thy-kingdom-come"
     }
    ],
    "paper": [
@@ -2013,13 +1961,13 @@
    ]
   },
   {
-   "week": "2028-10-23",
+   "week": "2028-10-09",
    "hardcover": [
     {
-     "slug": "philosophers-an-appeal-to-heaven"
+     "slug": "philosophers-rebellion-to-tyrants-is-obedience-to-god"
     },
     {
-     "slug": "philosophers-the-oracle-who-is-always-consulted"
+     "slug": "philosophers-the-birthright-of-the-people"
     }
    ],
    "paper": [
@@ -2032,13 +1980,13 @@
    ]
   },
   {
-   "week": "2028-10-30",
+   "week": "2028-10-16",
    "hardcover": [
     {
-     "slug": "philosophers-to-the-unknown-god"
+     "slug": "philosophers-where-no-secrecy-is-necessary"
     },
     {
-     "slug": "philosophers-the-truth-shall-make-you-free"
+     "slug": "philosophers-a-day-an-hour-of-virtuous-liberty"
     }
    ],
    "paper": [
@@ -2051,13 +1999,13 @@
    ]
   },
   {
-   "week": "2028-11-06",
+   "week": "2028-10-23",
    "hardcover": [
     {
-     "slug": "philosophers-the-law-of-perfect-liberty"
+     "slug": "philosophers-an-empire-of-laws-and-not-of-men"
     },
     {
-     "slug": "philosophers-thy-kingdom-come"
+     "slug": "philosophers-written-as-with-a-sunbeam"
     }
    ],
    "paper": [
@@ -2070,13 +2018,13 @@
    ]
   },
   {
-   "week": "2028-11-13",
+   "week": "2028-10-30",
    "hardcover": [
     {
-     "slug": "philosophers-rebellion-to-tyrants-is-obedience-to-god"
+     "slug": "philosophers-naturally-a-political-animal"
     },
     {
-     "slug": "philosophers-the-birthright-of-the-people"
+     "slug": "philosophers-the-property-of-a-people"
     }
    ],
    "paper": [
@@ -2089,13 +2037,13 @@
    ]
   },
   {
-   "week": "2028-11-20",
+   "week": "2028-11-06",
    "hardcover": [
     {
-     "slug": "philosophers-where-no-secrecy-is-necessary"
+     "slug": "philosophers-truly-men"
     },
     {
-     "slug": "philosophers-a-day-an-hour-of-virtuous-liberty"
+     "slug": "the-reformed-catholic-reader-1"
     }
    ],
    "paper": [
@@ -2108,13 +2056,13 @@
    ]
   },
   {
-   "week": "2028-11-27",
+   "week": "2028-11-13",
    "hardcover": [
     {
-     "slug": "philosophers-an-empire-of-laws-and-not-of-men"
+     "slug": "the-reformed-catholic-reader-2"
     },
     {
-     "slug": "philosophers-written-as-with-a-sunbeam"
+     "slug": "the-reformed-catholic-reader-3"
     }
    ],
    "paper": [
@@ -2127,13 +2075,13 @@
    ]
   },
   {
-   "week": "2028-12-04",
+   "week": "2028-11-20",
    "hardcover": [
     {
-     "slug": "philosophers-naturally-a-political-animal"
+     "slug": "let-us-cross-over-the-river"
     },
     {
-     "slug": "philosophers-the-property-of-a-people"
+     "slug": "old-times-there-are-not-forgotten-1"
     }
    ],
    "paper": [
@@ -2146,13 +2094,13 @@
    ]
   },
   {
-   "week": "2028-12-11",
+   "week": "2028-11-27",
    "hardcover": [
     {
-     "slug": "philosophers-truly-men"
+     "slug": "old-times-there-are-not-forgotten-2"
     },
     {
-     "slug": "the-reformed-catholic-reader-1"
+     "slug": "state-ratification-debates"
     }
    ],
    "paper": [
@@ -2165,13 +2113,13 @@
    ]
   },
   {
-   "week": "2028-12-18",
+   "week": "2028-12-04",
    "hardcover": [
     {
-     "slug": "the-reformed-catholic-reader-2"
+     "slug": "westward-the-course-of-empire"
     },
     {
-     "slug": "the-reformed-catholic-reader-3"
+     "slug": "god-shall-enlarge-japheth"
     }
    ],
    "paper": [
@@ -2184,13 +2132,13 @@
    ]
   },
   {
-   "week": "2028-12-25",
+   "week": "2028-12-11",
    "hardcover": [
     {
-     "slug": "let-us-cross-over-the-river"
+     "slug": "the-great-nation-of-futurity"
     },
     {
-     "slug": "old-times-there-are-not-forgotten-1"
+     "slug": "the-march-of-the-flag"
     }
    ],
    "paper": [
@@ -2203,13 +2151,10 @@
    ]
   },
   {
-   "week": "2029-01-01",
+   "week": "2028-12-18",
    "hardcover": [
     {
-     "slug": "old-times-there-are-not-forgotten-2"
-    },
-    {
-     "slug": "state-ratification-debates"
+     "slug": "times-of-refreshing"
     }
    ],
    "paper": [
@@ -2223,15 +2168,8 @@
    ]
   },
   {
-   "week": "2029-01-08",
-   "hardcover": [
-    {
-     "slug": "westward-the-course-of-empire"
-    },
-    {
-     "slug": "god-shall-enlarge-japheth"
-    }
-   ],
+   "week": "2028-12-25",
+   "hardcover": [],
    "paper": [
     {
      "slug": "newman-tracts-times",
@@ -2244,15 +2182,8 @@
    ]
   },
   {
-   "week": "2029-01-15",
-   "hardcover": [
-    {
-     "slug": "the-great-nation-of-futurity"
-    },
-    {
-     "slug": "the-march-of-the-flag"
-    }
-   ],
+   "week": "2029-01-01",
+   "hardcover": [],
    "paper": [
     {
      "slug": "newman-sayings"
@@ -2263,12 +2194,8 @@
    ]
   },
   {
-   "week": "2029-01-22",
-   "hardcover": [
-    {
-     "slug": "times-of-refreshing"
-    }
-   ],
+   "week": "2029-01-08",
+   "hardcover": [],
    "paper": [
     {
      "slug": "the-book-of-pastoral-rule"
@@ -2279,7 +2206,7 @@
    ]
   },
   {
-   "week": "2029-01-29",
+   "week": "2029-01-15",
    "hardcover": [],
    "paper": [
     {
@@ -2291,7 +2218,7 @@
    ]
   },
   {
-   "week": "2029-02-05",
+   "week": "2029-01-22",
    "hardcover": [],
    "paper": [
     {
@@ -2303,7 +2230,7 @@
    ]
   },
   {
-   "week": "2029-02-12",
+   "week": "2029-01-29",
    "hardcover": [],
    "paper": [
     {
@@ -2315,7 +2242,7 @@
    ]
   },
   {
-   "week": "2029-02-19",
+   "week": "2029-02-05",
    "hardcover": [],
    "paper": [
     {
@@ -2327,7 +2254,7 @@
    ]
   },
   {
-   "week": "2029-02-26",
+   "week": "2029-02-12",
    "hardcover": [],
    "paper": [
     {
@@ -2341,7 +2268,7 @@
    ]
   },
   {
-   "week": "2029-03-05",
+   "week": "2029-02-19",
    "hardcover": [],
    "paper": [
     {
@@ -2353,7 +2280,7 @@
    ]
   },
   {
-   "week": "2029-03-12",
+   "week": "2029-02-26",
    "hardcover": [],
    "paper": [
     {
@@ -2366,7 +2293,7 @@
    ]
   },
   {
-   "week": "2029-03-19",
+   "week": "2029-03-05",
    "hardcover": [],
    "paper": [
     {
@@ -2378,7 +2305,7 @@
    ]
   },
   {
-   "week": "2029-03-26",
+   "week": "2029-03-12",
    "hardcover": [],
    "paper": [
     {
@@ -2390,7 +2317,7 @@
    ]
   },
   {
-   "week": "2029-04-02",
+   "week": "2029-03-19",
    "hardcover": [],
    "paper": [
     {
@@ -2402,5 +2329,5 @@
    ]
   }
  ],
- "fuzzyFrom": "2028-10-16"
+ "fuzzyFrom": "2028-10-02"
 }
