@@ -944,7 +944,7 @@ main > .filter:first-child { margin-top: 18px; }
 
 /* The colophon: every page ends on the mark, like the last leaf of a book. */
 .colophon {
-  width: 100%; border-top: 1px solid var(--rule); padding: 36px var(--page-pad) 48px;
+  width: 100%; padding: 36px var(--page-pad) 48px;
   display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
 }
 .colophon .mark { height: 64px; }
