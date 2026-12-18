@@ -220,15 +220,19 @@
       "parts": [
         {
           "slug": "workbooks",
-          "name": "Devotional workbooks"
+          "name": "Daily readings and workbooks"
         },
         {
-          "slug": "books",
-          "name": "Devotional books"
+          "slug": "early",
+          "name": "The undivided Church and medieval classics"
         },
         {
-          "slug": "misc",
-          "name": "Misc"
+          "slug": "protestant",
+          "name": "Anglican and Protestant devotions"
+        },
+        {
+          "slug": "catholic",
+          "name": "Catholic devotions"
         }
       ]
     },

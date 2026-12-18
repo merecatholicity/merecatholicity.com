@@ -1443,7 +1443,7 @@
     "alsoIn": [
       {
         "collection": "lerins-devotions",
-        "part": "misc"
+        "part": "catholic"
       }
     ]
   },
@@ -1643,7 +1643,7 @@
     "alsoIn": [
       {
         "collection": "lerins-devotions",
-        "part": "misc"
+        "part": "catholic"
       }
     ]
   },
@@ -2301,6 +2301,12 @@
       "Notes on the writers and debates on judgement and the atonement",
       "A glossary of names and terms",
       "An index of the Scripture cited"
+    ],
+    "alsoIn": [
+      {
+        "collection": "lerins-devotions",
+        "part": "protestant"
+      }
     ]
   },
   {
@@ -2729,6 +2735,12 @@
       "Explanatory notes on the monastic life of Egypt and Syria",
       "A glossary of names and terms",
       "An index of the Scripture cited"
+    ],
+    "alsoIn": [
+      {
+        "collection": "lerins-devotions",
+        "part": "early"
+      }
     ]
   },
   {
@@ -2757,6 +2769,12 @@
       "Explanatory notes on the monks, bishops, places and controversies",
       "A glossary of names and terms",
       "An index of the Scripture cited"
+    ],
+    "alsoIn": [
+      {
+        "collection": "lerins-devotions",
+        "part": "early"
+      }
     ]
   },
   {
@@ -2959,6 +2977,12 @@
       "Explanatory notes on the monks, places and heresies the conferences name",
       "A glossary of names and terms",
       "An index of the Scripture cited"
+    ],
+    "alsoIn": [
+      {
+        "collection": "lerins-devotions",
+        "part": "early"
+      }
     ]
   },
   {
@@ -3015,6 +3039,12 @@
       "Explanatory notes on the persons, places, offices and customs they name",
       "A glossary of names and terms",
       "An index of the Scripture cited"
+    ],
+    "alsoIn": [
+      {
+        "collection": "lerins-devotions",
+        "part": "early"
+      }
     ]
   },
   {
@@ -3321,7 +3351,7 @@
     "collection": {
       "slug": "lerins-devotions",
       "no": 1,
-      "part": "books"
+      "part": "early"
     },
     "lead": [
       "Augustine’s account of his life to the year of his conversion, told as a prayer addressed to God, written as bishop of Hippo in North Africa about 397–400."
@@ -3390,7 +3420,7 @@
     "collection": {
       "slug": "lerins-devotions",
       "no": 2,
-      "part": "books"
+      "part": "early"
     },
     "lead": [
       "An anonymous English guide to contemplative prayer, written in the second half of the fourteenth century by a priest whose name is lost."
@@ -3418,7 +3448,7 @@
     "collection": {
       "slug": "lerins-devotions",
       "no": 3,
-      "part": "books"
+      "part": "early"
     },
     "lead": [
       "The showings of Julian of Norwich, sixteen visions received in May 1373 and the long reflection on them that she wrote in the following decades in her anchorhold at Norwich."
@@ -3444,7 +3474,7 @@
     "collection": {
       "slug": "lerins-devotions",
       "no": 4,
-      "part": "books"
+      "part": "early"
     },
     "lead": [
       "Four books of counsel on the inward life and the sacrament of the altar, written in Latin in the early fifteenth century by Thomas à Kempis, a canon regular at Mount St. Agnes near Zwolle."
@@ -3513,7 +3543,7 @@
     "collection": {
       "slug": "lerins-devotions",
       "no": 5,
-      "part": "books"
+      "part": "catholic"
     },
     "lead": [
       "Teresa of Ávila’s account of the soul as a castle of seven mansions, through which it passes inward toward union with God, written for her Discalced Carmelite nuns in 1577."
@@ -3541,7 +3571,7 @@
     "collection": {
       "slug": "lerins-devotions",
       "no": 6,
-      "part": "books"
+      "part": "catholic"
     },
     "lead": [
       "John of the Cross’s poem of eight stanzas on the soul’s going out by night to meet God, with his prose commentary on its purification, written in Spain in the 1580s."
@@ -3569,7 +3599,7 @@
     "collection": {
       "slug": "lerins-devotions",
       "no": 7,
-      "part": "books"
+      "part": "catholic"
     },
     "lead": [
       "Francis de Sales’s guide to a devout life lived in the world, addressed to “Philothea,” first published at Lyon in 1609 by the bishop of Geneva."
@@ -3609,7 +3639,7 @@
     "collection": {
       "slug": "lerins-devotions",
       "no": 8,
-      "part": "books"
+      "part": "catholic"
     },
     "lead": [
       "Two French writings on prayer in the round of daily work: the conversations, letters and maxims of Brother Lawrence, a Carmelite lay brother in Paris who died in 1691, and Abandonment to Divine Providence, from the teaching of the Jesuit Jean-Pierre de Caussade."
@@ -3650,7 +3680,7 @@
     "collection": {
       "slug": "lerins-devotions",
       "no": 9,
-      "part": "books"
+      "part": "protestant"
     },
     "lead": [
       "William Law’s argument that the whole of a Christian’s life, and not only the hours of worship, is to be given to God, published in London in 1729."
@@ -3679,7 +3709,7 @@
     "collection": {
       "slug": "lerins-devotions",
       "no": 10,
-      "part": "books"
+      "part": "catholic"
     },
     "lead": [
       "The autobiography of Thérèse of Lisieux, a Carmelite nun who died at twenty-four in 1897, written in three parts at her superiors’ request and published a year after her death."
@@ -3896,6 +3926,12 @@
       "Notes on his terms for the understanding, the will and the affections",
       "A glossary of names and terms",
       "An index of the Scripture cited"
+    ],
+    "alsoIn": [
+      {
+        "collection": "lerins-devotions",
+        "part": "protestant"
+      }
     ]
   },
   {
@@ -3925,6 +3961,12 @@
       "Notes on the society that sent him and the dispute that cost him his degree",
       "A glossary of names and old words",
       "An index of the Scripture cited"
+    ],
+    "alsoIn": [
+      {
+        "collection": "lerins-devotions",
+        "part": "protestant"
+      }
     ]
   },
   {
@@ -10396,6 +10438,12 @@
           "body": "Where Matthew Henry writes in The Communicant's Companion that at the Lord's Supper Christians have communion with the universal church, the editors' note sets beside him James Ussher's words on the Catholick Church as one entire body, from his sermon of 1624 before King James in Part One. The introduction tells the lives of the six writers and the events behind the pieces, among them the Savoy Conference of 1661, the ejection of 1662 and the Toleration Act of 1689."
         }
       }
+    ],
+    "alsoIn": [
+      {
+        "collection": "lerins-devotions",
+        "part": "protestant"
+      }
     ]
   },
   {
@@ -10424,6 +10472,12 @@
       "Notes on the Scripture that fills the book and the words of his English",
       "A glossary of names and terms",
       "An index of the Scripture cited"
+    ],
+    "alsoIn": [
+      {
+        "collection": "lerins-devotions",
+        "part": "protestant"
+      }
     ]
   },
   {
@@ -10464,6 +10518,12 @@
       {
         "src": "aplus/the-pilgrims-progress/02-spread-02.webp",
         "alt": "Interior sample spread showing annotated text and page layout"
+      }
+    ],
+    "alsoIn": [
+      {
+        "collection": "lerins-devotions",
+        "part": "protestant"
       }
     ]
   },
@@ -10511,7 +10571,7 @@
     "alsoIn": [
       {
         "collection": "lerins-devotions",
-        "part": "misc"
+        "part": "workbooks"
       }
     ]
   },
@@ -10541,6 +10601,12 @@
       "Notes on the persons and events he names",
       "A glossary of names and terms",
       "An index of the Scripture cited"
+    ],
+    "alsoIn": [
+      {
+        "collection": "lerins-devotions",
+        "part": "protestant"
+      }
     ]
   },
   {
