@@ -3217,6 +3217,51 @@
     ]
   },
   {
+    "slug": "the-imitation-of-christ-journaling-edition",
+    "title": "The Imitation of Christ: Daily Readings for the Year",
+    "subtitle": "Journaling Edition",
+    "author": "Thomas à Kempis",
+    "format": "Paperback",
+    "listed": "2026-12-17",
+    "cover": "the-imitation-of-christ-journaling-edition",
+    "collection": {
+      "slug": "lerins-devotions",
+      "part": "workbooks"
+    },
+    "lead": [
+      "The four books of Thomas à Kempis in William Benham’s translation of 1874, a reading for every day of the year, each followed by college-ruled lines to write on."
+    ],
+    "description": [
+      "This edition divides the <i>Imitation of Christ</i> into a reading for every day of the year, from January 1 to December 31, in the order of its four books. Each day page gives the date, the book, chapter and paragraphs of the reading, and the reading itself in two columns, with Benham’s Scripture references and the editors’ notes beneath it. College-ruled lines, 9/32 of an inch apart, fill the rest of the page, and a long reading has a second page ruled to the foot.",
+      "Each month opens with a full page of its own, with an engraving or woodcut of the Low Countries or the Rhineland, made between about 1475 and 1509, and one sentence from that month’s readings. The engravers include Israhel van Meckenem of Bocholt, the Master I.A.M. of Zwolle, Martin Schongauer and Lucas van Leyden. A plain Latin cross stands at the head of each day.",
+      "The book was written in Latin early in the fifteenth century among the Brothers of the Common Life and the canons regular of Windesheim, and it is ascribed to Thomas à Kempis, a canon of Mount St. Agnes near Zwolle. Its first two books are admonitions on the spiritual life and the inner life, much of the third is a dialogue between Christ and the disciple, and the fourth is on the Sacrament of the Altar.",
+      "The text is William Benham’s translation as first published in London in 1874, in its own spelling, with his Scripture references. His table of readings for the Sundays and holy days of the Christian Year stands at the back. The book is 8.5 by 11 inches, on cream paper, 427 pages."
+    ],
+    "points": [
+      "An introduction on Thomas à Kempis, the Imitation and Benham’s translation",
+      "Over 700 notes on persons, places, words and Scripture, under each day’s reading",
+      "A glossary of more than 250 names and terms",
+      "Benham’s readings for the church year, each dated to its day in this journal",
+      "A table of the moveable feasts from 2027 to 2056",
+      "A note on each of the 13 pictures, its maker and where it is kept"
+    ],
+    "backCover": "the-imitation-of-christ-journaling-edition-back",
+    "gallery": [
+      {
+        "src": "aplus/the-imitation-of-christ-journaling-edition/01-spread-01.webp",
+        "alt": "The first two days of January, each reading with its notes above college-ruled lines"
+      },
+      {
+        "src": "aplus/the-imitation-of-christ-journaling-edition/02-spread-02.webp",
+        "alt": "A long reading given a second page, ruled to the foot"
+      },
+      {
+        "src": "aplus/the-imitation-of-christ-journaling-edition/03-spread-03.webp",
+        "alt": "The last day of August facing the September opener, Schongauer's St. John on Patmos"
+      }
+    ]
+  },
+  {
     "slug": "the-confessions-of-st-augustine",
     "title": "The Confessions of St. Augustine",
     "author": "St. Augustine",
