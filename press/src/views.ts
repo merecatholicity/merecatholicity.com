@@ -118,7 +118,9 @@ const inCollection = (c: Collection, cat: Catalogue): Slot[] => cat.titles
   .flatMap(t => placesOf(t, cat).filter(s => s.c === c))
   .sort((a, b) => c === cat.press.originals
     ? b.t.listed.localeCompare(a.t.listed)
-    : partRank(a) - partRank(b) || (a.t.collection?.no ?? 0) - (b.t.collection?.no ?? 0));
+    : partRank(a) - partRank(b)
+      || (a.t.collection?.slug === c.slug ? 0 : 1) - (b.t.collection?.slug === c.slug ? 0 : 1)
+      || (a.t.collection?.no ?? 0) - (b.t.collection?.no ?? 0));
 
 /** How many books a run of slots holds: a book in two of its parts counts once. */
 export const bookCount = (slots: Slot[]) => new Set(slots.map(s => s.t)).size;
@@ -129,9 +131,11 @@ export const bookCount = (slots: Slot[]) => new Set(slots.map(s => s.t)).size;
 export function shelfOrder(route: Route, cat: Catalogue): Slot[] {
   if (route.kind === "collection") return inCollection(route.collection, cat);
   if (route.kind !== "home") return [];
-  // The Featured view (owner, 2026-12-16): only the titles press.json's `home` names, each shelf in turn.
+  // The Featured view (owner, 2026-12-16): only the titles press.json's `home` names, each shelf in turn,
+  // each book once on its own shelf (cross-collection `alsoIn` stands on the borrowed shelf's own page).
   const pick = cat.press.home ? new Set(cat.press.home) : undefined;
-  return shelves(cat).flatMap(c => inCollection(c, cat).filter(s => !pick || pick.has(s.t.slug)));
+  return shelves(cat).flatMap(c => inCollection(c, cat).filter(s =>
+    !pick || (pick.has(s.t.slug) && (s.t.collection?.slug === c.slug || (!s.t.collection && c === cat.press.originals)))));
 }
 
 /** A collection's word in its addresses: its slug less "lerins-" (/collections/america/). */

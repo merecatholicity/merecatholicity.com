@@ -190,3 +190,15 @@ test('an unnumbered book heads its shelf and carries no number anywhere', () => 
   assert.match(flat(page({ kind: 'collection', collection: hidden }, c2)).replace(/\s+/g, ' '),
     /deutero\/"> ?<picture[^]*?<\/picture> ?<span class="card-title">deutero</);
 });
+
+test('cross-collection alsoIn sorts after own titles on the borrowed shelf and never duplicates on Featured home', () => {
+  const borrowed = book('borrowed', { slug: 'lerins-civil', no: 2, part: 'north' }, [{ collection: 'lerins-other', part: 'one' }]);
+  const ownHigh = book('own-high', { slug: 'lerins-other', no: 9, part: 'one' });
+  const c2: Catalogue = {
+    ...cat,
+    press: { ...cat.press, home: ['borrowed', 'own-high'] },
+    titles: [borrowed, ownHigh],
+  };
+  assert.deepEqual(shelfOrder({ kind: 'collection', collection: other }, c2).map(s => s.t.slug), ['own-high', 'borrowed']);
+  assert.deepEqual(shelfOrder({ kind: 'home' }, c2).map(s => `${s.c.slug}:${s.t.slug}`), ['lerins-civil:borrowed', 'lerins-other:own-high']);
+});
