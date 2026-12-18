@@ -2295,22 +2295,34 @@
       "George MacDonald’s three series of Unspoken Sermons, published in 1867, 1885 and 1889, complete in one volume."
     ],
     "description": [
-      "George MacDonald, who gave up his one pastorate, at Arundel, in 1853, wrote these sermons for the page rather than the pulpit. The first series was published in 1867, the second in 1885 and the third in 1889. Each sermon takes a verse, most often a saying of Jesus, and presses on it. <i>The Consuming Fire</i> reads Hebrews 12:29 as the love of God that will burn away all that is not good in those it loves, and opens with the sentence “Nothing is inexorable but love.” <i>The Last Farthing</i> reads the debtor’s prison as a punishment that purifies and has an end. <i>Justice</i>, the longest of all, asks why God is bound to punish sin, and answers that God’s justice is set on making the sinner right.",
-      "This edition prints all three series, from <i>The Child in the Midst</i> to <i>The Inheritance</i>, with MacDonald’s dedications to his wife.",
+      "George MacDonald wrote the thirty-six <i>Unspoken Sermons</i> for the page, not the pulpit, after he gave up his one pastorate, at Arundel in Sussex, in 1853. He published them in three series, in 1867, 1885 and 1889, and this edition prints all three in one volume. Each takes a text, most often a saying of Jesus, and reasons from its words, at times from the Greek of the New Testament.",
+      "The book opens on the child whom Jesus set in the midst of his disciples. <i>The Consuming Fire</i> reads the consuming fire of Hebrews 12:29 as the love of God, which burns against all that is impure in those it loves until they are pure. <i>Abba, Father!</i> weighs the Greek word the King James renders adoption. <i>Justice</i>, the longest of the thirty-six, asks what the justice of God is, denies that any suffering can satisfy it, and near its end sets out a creed of MacDonald’s own. The last sermon, <i>The Inheritance</i>, holds that the inheritance of the saints in light is the light itself, God himself.",
+      "Each series keeps its own title and dedication, with MacDonald’s own notes. This edition keeps his British spelling and sets his Greek in Greek letters. The editors’ notes are kept apart from MacDonald’s. In print they are set at the foot of the page, and they quote Scripture in the King James Version, beside the Revised Version where MacDonald quotes it.",
       "This book is No. 2 of Lérins MacDonald, George MacDonald in five volumes from Lérins Press."
     ],
     "subtitle": "First, Second and Third Series",
     "points": [
-      "A new introduction on MacDonald and the sermons",
-      "Explanatory notes on the Scripture and the Greek words MacDonald weighs",
-      "Notes on the writers and debates on judgement and the atonement",
-      "A glossary of names and terms",
+      "A new introduction to MacDonald’s life and the making of the three series",
+      "More than 1,600 notes tracing his Scripture, persons, writings and terms",
+      "A glossary of some 350 names and terms",
+      "English translations of the Greek, Latin, Italian and other phrases",
       "An index of the Scripture cited"
     ],
     "alsoIn": [
       {
         "collection": "lerins-devotions",
         "part": "protestant"
+      }
+    ],
+    "backCover": "unspoken-sermons-back",
+    "gallery": [
+      {
+        "src": "aplus/unspoken-sermons/01-spread-prayer-cana.webp",
+        "alt": "Pages 182 and 183 of Man's Difficulty Concerning Prayer, on the water made wine at Cana, with notes on Newman, John 3 and the Catena Aurea"
+      },
+      {
+        "src": "aplus/unspoken-sermons/02-spread-creation-in-christ.webp",
+        "alt": "Pages 314 and 315 of The Creation in Christ, on the reading of John 1:3 and 4, with notes on Origen, Augustine and Chrysostom"
       }
     ]
   },
