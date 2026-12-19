@@ -11716,15 +11716,28 @@
       "The first three books of McGuffey’s Eclectic Readers, for the youngest pupils, from the alphabet to their first stories and poems, bound in one volume."
     ],
     "description": [
-      "William Holmes McGuffey, a frontier schoolteacher who became professor of ancient languages at Miami University in Ohio, compiled a series of school readers for the Cincinnati publishers Truman and Smith, the first of them in 1836. Revised by the publishers, last in 1879, the Eclectic Readers were used in American schools for half a century. The <i>Primer</i> begins with the letters and short words built from them, each lesson headed by a picture and its new words. The <i>First Reader</i> carries the child through short lessons in print and in script, with slate exercises in writing. The <i>Second Reader</i> brings longer lessons, stories of children, animals and the farm, short poems, and questions on what has been read.",
-      "This edition binds the three books whole in one volume, in the Revised Edition of 1879, printed by Van Antwerp, Bragg and Company of Cincinnati. That revision was made by the publisher’s editors after McGuffey’s death in 1873, and the books carry his name as the series always did.",
+      "This edition prints McGuffey's Eclectic Primer, First Reader and Second Reader whole in one volume, in the order a child read them. William Holmes McGuffey, a professor at Miami University in Oxford, Ohio, compiled the first Eclectic Readers for the Cincinnati publishers Truman and Smith, the First and Second Readers in 1836. The publishers revised the series several times. The Revised Edition of 1879 was prepared after his death in 1873 by the editors of Van Antwerp, Bragg and Co. of Cincinnati and carried his name. The Primer followed in 1881, prepared by the same publishers to come before the First Reader. The readers sold an estimated 120 million copies between 1836 and 1960.",
+      "The <i>Primer</i> begins with the alphabet and words of two or three letters, about six new words to a lesson, each listed at the head of the lesson and marked for its sounds, then the reading, one sentence to a line. It closes with slate exercises and a script alphabet. The <i>First Reader</i> opens with Suggestions to Teachers, which set out the Phonic Method, the Word Method and the two combined, and carries the child through its lessons with slate work in script, closing with a Phonic Chart of the sounds. The <i>Second Reader</i> opens, after its Preface, with a drill in articulation and a page on punctuation. Its lessons bring longer stories and poems signed by Alice Cary, George Cooper, Emily Huntington Miller, Marian Douglas, Mary Mapes Dodge and Alfred Tennyson, whose song from <i>The Princess</i> closes the Reader. Among its unsigned verses are lines by Isaac Watts, Jane Taylor, Sabine Baring-Gould, Lucy Larcom and Theodore Tilton, whom the notes name.",
+      "It follows the American Book Company's later printings of the Revised Edition, whose copyright notices run to 1909 for the Primer and 1920 for the two Readers. The marks of pronunciation stand in the word lists where the printings set them, but for a few too faint to read. The wood engravings of the lessons and the six tables of sounds are reproduced from the page. Most of the lines the books engraved in script are set in italic type.",
+      "The introduction, To the Teacher, gives McGuffey's life and the making of the three books, their method as the prefaces set it out, and how a lesson runs at the table.",
       "This book is No. 2 of Lérins Schoolhouse."
     ],
     "points": [
-      "A new introduction for the teacher at home on the series and its use",
-      "A guide to the marks of pronunciation the readers use",
-      "A glossary of old words and things",
-      "Notes on the pictures and lessons"
+      "A new introduction for the teacher on the three books and their method",
+      "A guide to the marks of pronunciation the three books use",
+      "Notes on old customs, money and the writers, more than 200 in all",
+      "A glossary of some 150 old words and names"
+    ],
+    "backCover": "mcguffeys-primer-first-and-second-readers-back",
+    "gallery": [
+      {
+        "src": "aplus/mcguffeys-primer-first-and-second-readers/01-spread-01.webp",
+        "alt": "The end of the Primer's teaching notes and the 1879 Preface to the First Reader, facing the Alphabet, with the Editors' footnotes"
+      },
+      {
+        "src": "aplus/mcguffeys-primer-first-and-second-readers/02-spread-02.webp",
+        "alt": "Second Reader Lessons XVI and XVII, A Kind Brother with its engraving and the poem My Good-for-nothing, with the Editors' footnotes"
+      }
     ]
   },
   {
