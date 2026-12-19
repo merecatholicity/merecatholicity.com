@@ -10494,7 +10494,7 @@
     "cover": "the-ninety-five-theses-the-bondage-of-the-will",
     "collection": {
       "slug": "lerins-reformation",
-      "no": 4,
+      "no": 4.1,
       "part": "reformers"
     },
     "lead": [
@@ -10503,15 +10503,58 @@
     "description": [
       "On 31 October 1517 Martin Luther, a friar teaching Scripture at Wittenberg, sent the Archbishop of Mainz his theses for a disputation on indulgences. Written in Latin for scholars, they were printed and read across Germany within weeks. In 1524 Erasmus of Rotterdam argued from Scripture and the Fathers that the will has some power to turn toward grace. Luther answered in December 1525 with <i>The Bondage of the Will</i>, holding that the fallen will can do nothing toward its own salvation. In 1537 he wrote that of all his books he would keep only it and the Catechism.",
       "This edition binds the two works whole in the order Luther wrote them: <i>The Ninety-Five Theses</i> in the English of the Philadelphia edition of Luther’s Works (1915), and <i>The Bondage of the Will</i> in Henry Cole’s translation of 1823 as revised by Henry Atherton in 1931, with Atherton’s preface.",
-      "This book is No. 4 of Lérins Reformation."
+      "This book is No. 4.1 of Lérins Reformation, the companion to No. 4.2, <i>The Freedom of a Christian · Commentary on Galatians</i>."
     ],
     "points": [
       "A new introduction on the indulgence controversy and the debate with Erasmus",
-      "Notes on the persons, places and controversies Luther names",
-      "Notes on the Scripture, Fathers and schoolmen he cites",
-      "A glossary of names and terms",
-      "An index of the Scripture cited"
-    ]
+      "Notes on the Fathers, schoolmen, and Latin and German terms Luther engages",
+      "Cross-references to <i>The Evangelical Catholic Reader</i>, Volumes I to III",
+      "A Doctrinal Index, Index of the Fathers Cited, and Scripture Index",
+      "A glossary of names and Reformation terms"
+    ],
+    "set": {
+      "slug": "martin-luther",
+      "name": "Martin Luther",
+      "no": 1,
+      "volume": "No. 4.1",
+      "note": "The Ninety-Five Theses · The Bondage of the Will"
+    }
+  },
+  {
+    "slug": "the-freedom-of-a-christian-commentary-on-galatians",
+    "title": "The Freedom of a Christian · Commentary on Galatians",
+    "author": "Martin Luther",
+    "format": "Hardcover",
+    "listed": "2026-12-19",
+    "cover": "the-freedom-of-a-christian-commentary-on-galatians",
+    "collection": {
+      "slug": "lerins-reformation",
+      "no": 4.2,
+      "part": "reformers"
+    },
+    "lead": [
+      "Luther’s 1520 treatise on Christian liberty, sent with his Open Letter to Pope Leo X, bound together with his unabridged 1535 Commentary on St. Paul’s Epistle to the Galatians."
+    ],
+    "description": [
+      "In November 1520, under papal bull of excommunication, Martin Luther sent Pope Leo X his <i>Open Letter</i> together with <i>The Freedom of a Christian</i>, arguing that faith unites the believer to Christ and makes him both servant of all and free from the law's condemnation. Fifteen years later his Wittenberg lectures of 1531 appeared in print as his great commentary on St. Paul's Epistle to the Galatians, setting forth the distinction between active and passive righteousness that became the doctrinal center of the Lutheran Reformation.",
+      "This Lérins Press edition binds both works whole in chronological order without abridgment: the <i>Open Letter to Pope Leo X</i> and <i>Concerning Christian Liberty</i> in R. S. Grignon's English translation from Wace and Buchheim's <i>Luther's Primary Works</i> (London, 1896), and the unabridged 1575 English translation of the <i>Commentary on St. Paul's Epistle to the Galatians</i> as revised by Erasmus Middleton (London: Mathews and Leigh, 1810), including Bishop Edwin Sandys's prefatory address, the Elizabethan address to afflicted consciences, the Fifty Inconveniences, Luther's Preface, the Argument, and Chapters I to VI.",
+      "This volume is No. 4.2 of Lérins Reformation, the companion to No. 4.1, <i>The Ninety-Five Theses · The Bondage of the Will</i>."
+    ],
+    "points": [
+      "A new introduction on Luther's 1520 liberty treatise and 1535 Galatians",
+      "Notes on the Fathers, schoolmen, and Latin and German terms Luther engages",
+      "Cross-references to <i>The Evangelical Catholic Reader</i>, Volumes I to III",
+      "A Doctrinal Index, Index of the Fathers Cited, and Scripture Index",
+      "A glossary of names and Reformation terms"
+    ],
+    "subtitle": "Martin Luther on Christian Liberty and St. Paul's Epistle to the Galatians",
+    "set": {
+      "slug": "martin-luther",
+      "name": "Martin Luther",
+      "no": 2,
+      "volume": "No. 4.2",
+      "note": "The Freedom of a Christian · Commentary on Galatians"
+    }
   },
   {
     "slug": "calvin-institutes",
