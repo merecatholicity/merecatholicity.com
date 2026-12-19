@@ -2622,16 +2622,45 @@
       "Two defences of the Christians addressed to the Roman authorities by Justin, a philosopher who became a Christian, taught at Rome and died there as a martyr, written in the middle of the second century."
     ],
     "description": [
-      "Justin, born at Flavia Neapolis in Samaria, came to the faith after trying the schools of the philosophers, taught at Rome and was put to death there about 165. His <i>First Apology</i>, written about 155, is addressed to the emperor Antoninus Pius and his sons, and his <i>Second Apology</i>, to the Roman senate, was prompted by the execution of Ptolemaeus and two others for confessing that they were Christians. Justin asks that Christians be judged by what they do, not condemned for the name. He argues from the fulfilment of the Hebrew prophets in Christ, and he teaches that “there seem to be seeds of truth among all men.” The closing chapters of the <i>First Apology</i> describe baptism, the Eucharist and the Sunday assembly of the church at Rome.",
-      "This edition prints both Apologies in the translation of Marcus Dods, first published in the <i>Ante-Nicene Christian Library</i> and reprinted in the <i>Ante-Nicene Fathers</i> in 1885, with the rescript of Hadrian that closes the <i>First Apology</i>. The translator’s notes are kept, with those of the American edition.",
-      "This book is No. 3 of Lérins Fathers."
+      "Around 155, Justin taught in Rome wearing the philosopher’s cloak. Born a Gentile at Flavia Neapolis in Samaria, he addressed his <i>First Apology</i> to Emperor Antoninus Pius, his adopted sons Marcus Aurelius and Lucius Verus, the Roman Senate and the Roman people. He asks that Christians be tried for crimes rather than punished for the bare name, and answers charges of atheism and immorality. He argues from Old Testament prophecy fulfilled in Christ and defends moral choice against Stoic fate. The treatise closes with an account of Christian baptism and Sunday Eucharistic worship.",
+      "The urban prefect Quintus Lollius Urbicus executed Ptolemaeus, Lucius and a third Christian for confessing the name. Those deaths prompted the shorter <i>Second Apology</i>, where Justin explains why Christians neither seek death nor fear it and answers charges tied to pagan myths and demons. He also sets out his teaching on the <i>spermatikos logos</i>, the seminal Word in whom Socrates, Heraclitus and others shared in part before Christ appeared as the whole Word.",
+      "This edition prints both Apologies whole, with the three imperial letters attributed to Hadrian, Antoninus and Marcus Aurelius appended to the First Apology. The text follows the English translation of Marcus Dods in the first volume of <i>The Ante-Nicene Fathers</i>. Alexander Roberts and James Donaldson edited that series, and A. Cleveland Coxe revised it with notes (Buffalo, The Christian Literature Publishing Co., 1885). The translator’s notes and Coxe’s bracketed editorial notes stay with the text, set apart from the editors’ notes below them.",
+      "The introduction covers Justin’s life in Samaria and Rome, the Roman legal policy and trials behind the Apologies, his use of the Septuagint and the history of the text. It also surveys how later Christian traditions read his passages on the Trinity, baptism and the Eucharist. The editors’ notes quote Scripture inline from the King James Version and the Douay-Rheims for deuterocanonical books. Where Justin’s argument turns on a Greek Old Testament reading, they quote Sir Lancelot Brenton’s English Septuagint. A Works Cited list closes the book.",
+      "No. 3 of Lérins Fathers, from Lérins Press."
     ],
     "points": [
-      "A new introduction on Justin and the two Apologies",
-      "Explanatory notes on the emperors, magistrates and philosophers he names",
-      "Notes on the prophets he cites and the heretics he names",
-      "A glossary of names and terms",
-      "An index of the Scripture cited"
+      "A new introduction on Justin, his Apologies and their reception",
+      "More than 350 notes on emperors, Greek terms and Scripture quoted inline",
+      "A glossary of some 200 names and terms",
+      "English translations of the Greek, Latin and Hebrew phrases",
+      "An index of the Scripture cited",
+      "A doctrinal index by topic across both Apologies"
+    ],
+    "backCover": "the-first-and-second-apologies-of-st-justin-martyr-back",
+    "gallery": [
+      {
+        "src": "aplus/the-first-and-second-apologies-of-st-justin-martyr/01-spread-01.webp",
+        "alt": "Two facing interior pages from the First Apology (chapters 42 and 43 on prophecy, fate, and free choice) with edition and editors' notes"
+      },
+      {
+        "src": "aplus/the-first-and-second-apologies-of-st-justin-martyr/02-spread-02.webp",
+        "alt": "Two facing interior pages from the Second Apology (chapter 2 on the trial of Ptolemaeus before Urbicus) with edition and editors' notes"
+      }
+    ],
+    "authorities": [
+      {
+        "field": "Works Cited",
+        "scholars": [
+          "Timothy D. Barnes. <i>Constantine and Eusebius</i>. Cambridge, MA: Harvard University Press, 1981.",
+          "John Behr. <i>Irenaeus of Lyons: Identifying Christianity</i>. First edition. Oxford: Oxford University Press, 2013.",
+          "James H. Charlesworth, ed. <i>The Old Testament Pseudepigrapha, Volume 1: Apocalyptic Literature and Testaments</i>. Vol. 1 of 2. Garden City, New York: Doubleday and Company, 1983.",
+          "Jean Daniélou, trans. and ed. John A. Baker. <i>The Theology of Jewish Christianity</i>. First English edition: a revised and rearranged translation of the French edition of 1958 (Théologie du judéo-christianisme). London: Darton, Longman and Todd, 1964.",
+          "Hans-Josef Klauck, trans. Brian McNeil. <i>The Apocryphal Acts of the Apostles: An Introduction</i>. English translation, revised and expanded from the German. Waco, Texas: Baylor University Press, 2008.",
+          "James L. Kugel. <i>Traditions of the Bible: A Guide to the Bible As It Was at the Start of the Common Era</i>. Revised edition of <i>The Bible As It Was</i> (1997). Cambridge, Massachusetts, and London: Harvard University Press, 1998.",
+          "Bruce M. Metzger. <i>The Canon of the New Testament: Its Origin, Development, and Significance</i>. First edition. Oxford: Clarendon Press (Oxford University Press), 1987.",
+          "N. T. Wright. <i>The New Testament and the People of God (Christian Origins and the Question of God, Volume One)</i>. First edition. London: SPCK (Society for Promoting Christian Knowledge), 1992."
+        ]
+      }
     ]
   },
   {
