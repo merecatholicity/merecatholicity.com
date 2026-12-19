@@ -482,7 +482,8 @@
    ],
    "paper": [
     {
-     "slug": "the-everlasting-man-and-the-thing"
+     "slug": "the-everlasting-man-and-the-thing",
+     "prepared": true
     },
     {
      "slug": "the-prince"
@@ -504,7 +505,8 @@
      "slug": "all-quiet-on-the-western-front"
     },
     {
-     "slug": "the-reformed-catholic-reader-1"
+     "slug": "the-reformed-catholic-reader-1",
+     "prepared": true
     }
    ]
   },
@@ -711,7 +713,7 @@
      "prepared": true
     },
     {
-     "slug": "mcguffeys-fifth-eclectic-reader"
+     "slug": "calvin-institutes"
     }
    ],
    "paper": [
@@ -727,10 +729,10 @@
    "week": "2027-07-19",
    "hardcover": [
     {
-     "slug": "calvin-institutes"
+     "slug": "calvin-institutes-2"
     },
     {
-     "slug": "calvin-institutes-2"
+     "slug": "calvin-institutes-3"
     }
    ],
    "paper": [
@@ -747,10 +749,10 @@
    "week": "2027-07-26",
    "hardcover": [
     {
-     "slug": "calvin-institutes-3"
+     "slug": "calvin-institutes-4"
     },
     {
-     "slug": "calvin-institutes-4"
+     "slug": "mcguffeys-fifth-eclectic-reader"
     }
    ],
    "paper": [
@@ -1314,7 +1316,8 @@
    ],
    "paper": [
     {
-     "slug": "all-of-grace-around-the-wicket-gate"
+     "slug": "all-of-grace-around-the-wicket-gate",
+     "prepared": true
     },
     {
      "slug": "newman-parochial1",
@@ -1326,7 +1329,8 @@
    "week": "2028-02-21",
    "hardcover": [
     {
-     "slug": "at-the-back-of-the-north-wind-and-dealings-with-the-fairies"
+     "slug": "at-the-back-of-the-north-wind-and-dealings-with-the-fairies",
+     "prepared": true
     },
     {
      "slug": "the-sound-and-the-fury"
@@ -1414,7 +1418,8 @@
      "slug": "mansfield-park"
     },
     {
-     "slug": "grace-abounding-to-the-chief-of-sinners"
+     "slug": "grace-abounding-to-the-chief-of-sinners",
+     "prepared": true
     }
    ],
    "paper": [
@@ -1430,7 +1435,8 @@
    "week": "2028-03-27",
    "hardcover": [
     {
-     "slug": "whats-wrong-with-the-world-and-the-outline-of-sanity"
+     "slug": "whats-wrong-with-the-world-and-the-outline-of-sanity",
+     "prepared": true
     },
     {
      "slug": "a-serious-call-to-a-devout-and-holy-life"
@@ -1449,7 +1455,8 @@
    "week": "2028-04-03",
    "hardcover": [
     {
-     "slug": "all-of-grace-around-the-wicket-gate"
+     "slug": "all-of-grace-around-the-wicket-gate",
+     "prepared": true
     },
     {
      "slug": "the-commonitory",
@@ -1491,7 +1498,8 @@
      "slug": "god-had-chosen-this-country"
     },
     {
-     "slug": "the-everlasting-man-and-the-thing"
+     "slug": "the-everlasting-man-and-the-thing",
+     "prepared": true
     }
    ],
    "paper": [
@@ -1754,7 +1762,8 @@
    "week": "2028-07-24",
    "hardcover": [
     {
-     "slug": "unspoken-sermons"
+     "slug": "unspoken-sermons",
+     "prepared": true
     },
     {
      "slug": "the-conferences-of-john-cassian"
@@ -1800,7 +1809,8 @@
    ],
    "paper": [
     {
-     "slug": "unspoken-sermons"
+     "slug": "unspoken-sermons",
+     "prepared": true
     },
     {
      "slug": "the-city-of-god"
@@ -1857,7 +1867,8 @@
    ],
    "paper": [
     {
-     "slug": "whats-wrong-with-the-world-and-the-outline-of-sanity"
+     "slug": "whats-wrong-with-the-world-and-the-outline-of-sanity",
+     "prepared": true
     },
     {
      "slug": "a-serious-call-to-a-devout-and-holy-life"
@@ -1876,7 +1887,8 @@
    ],
    "paper": [
     {
-     "slug": "grace-abounding-to-the-chief-of-sinners"
+     "slug": "grace-abounding-to-the-chief-of-sinners",
+     "prepared": true
     },
     {
      "slug": "catena-aurea-on-st-matthew"
@@ -2031,7 +2043,7 @@
      "slug": "newman-essays1"
     },
     {
-     "slug": "the-republic"
+     "slug": "calvin-institutes"
     }
    ]
   },
@@ -2047,10 +2059,10 @@
    ],
    "paper": [
     {
-     "slug": "calvin-institutes"
+     "slug": "calvin-institutes-2"
     },
     {
-     "slug": "calvin-institutes-2"
+     "slug": "calvin-institutes-3"
     }
    ]
   },
@@ -2066,10 +2078,10 @@
    ],
    "paper": [
     {
-     "slug": "calvin-institutes-3"
+     "slug": "calvin-institutes-4"
     },
     {
-     "slug": "calvin-institutes-4"
+     "slug": "the-republic"
     }
    ]
   },
@@ -2077,7 +2089,8 @@
    "week": "2028-11-20",
    "hardcover": [
     {
-     "slug": "the-reformed-catholic-reader-1"
+     "slug": "the-reformed-catholic-reader-1",
+     "prepared": true
     },
     {
      "slug": "the-reformed-catholic-reader-2"
@@ -2107,7 +2120,8 @@
      "slug": "the-scarlet-letter"
     },
     {
-     "slug": "at-the-back-of-the-north-wind-and-dealings-with-the-fairies"
+     "slug": "at-the-back-of-the-north-wind-and-dealings-with-the-fairies",
+     "prepared": true
     }
    ]
   },
