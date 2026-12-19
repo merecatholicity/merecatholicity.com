@@ -15360,7 +15360,7 @@
       "The classic 1928 American Book of Common Prayer complete with Daily Offices, Holy Communion, Offices of Instruction, the Psalter, Ordinal and Thirty-Nine Articles, illustrated with historic English cathedral and liturgical art."
     ],
     "description": [
-      "The 1928 <i>Book of Common Prayer</i> is the classic American heir to Thomas Cranmer’s prayer books of 1549 and 1662, keeping the cadence of King James English and the ordered rhythm of daily prayer, the Christian Year and the sacraments. Long the standard of the Episcopal Church and still treasured by traditional Anglicans and Anglo-Catholics, it unites worship, Scripture and catechesis in one book.",
+      "The 1928 <i>Book of Common Prayer</i> is the classic American heir to Thomas Cranmer’s prayer book of 1549 and the English book of 1662, keeping the cadence of King James English and the ordered rhythm of daily prayer, the Christian Year and the sacraments. Long the standard of the Episcopal Church and still treasured by traditional Anglicans and Anglo-Catholics, it unites worship, Scripture and catechesis in one book.",
       "This edition prints the complete official 1928 text. It contains the Preface and Calendar, Daily Morning and Evening Prayer, the Litany, Holy Communion with its manual acts, all 100 Propers, the Offices of Instruction and Catechism, the sacramental and pastoral offices, the Psalter of 150 Psalms, the Ordinal, Family Prayer, and the Thirty-Nine Articles.",
       "English cathedral paintings, Tudor and Caroline engravings, Pre-Raphaelite stained glass and medieval Psalter illuminations accompany the text throughout, opening with John Constable’s 1823 painting of Salisbury Cathedral. Light historical notes trace the American book’s continuity with 1662 and the Scottish and Nonjuring tradition.",
       "This book is No. 6 of the Lérins Press Catechisms collection."
@@ -15404,6 +15404,85 @@
           "The Psalter, or Psalms of David (Psalms 1–150)",
           "The Ordinal, Consecration of a Church, Institution of Ministers, and Family Prayer",
           "Articles of Religion (Articles I–XXXIX)"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "book-of-common-prayer-1662",
+    "title": "The 1662 Book of Common Prayer",
+    "subtitle": "According to the Use of the Church of England",
+    "author": "The Church of England",
+    "format": "Hardcover",
+    "listed": "2026-12-19",
+    "cover": "book-of-common-prayer-1662",
+    "collection": {
+      "slug": "lerins-catechisms",
+      "no": 7,
+      "part": ""
+    },
+    "lead": [
+      "The Prayer Book of the Church of England as it was settled in 1662, with John Sturt’s engravings from the Oxford Prayer Book of 1706."
+    ],
+    "description": [
+      "The Act of Uniformity ordered this book into every parish church in England from St. Bartholomew’s Day, 24 August 1662. Parliament had forbidden Archbishop Cranmer’s services in 1645. The bishops who came back with Charles II revised them, added the General Thanksgiving, a baptism for adults and prayers for use at sea, and took the Epistles and Gospels from the King James Bible. The <i>Book of Common Prayer</i> of 1662 is still an authorized book of the Church of England, and evensong is sung from it in English cathedrals.",
+      "The text follows the edition John Baskerville printed for the University of Cambridge in 1762, checked against the manuscript that Parliament attached to the Act. It prays for King Charles, Queen Catherine and James Duke of York, as the first printing did. The Calendar and its lessons, the Catechism, the 150 Psalms in Coverdale’s English, the Ordinal and the Articles are here, with the three State services that Queen Victoria withdrew in 1859.",
+      "Bernard Lens drew and John Sturt engraved the plates sold with the Oxford Prayer Book of 1706, from Christ’s entry into Jerusalem for Advent to King David for the Psalter. They stand beside the days they were made for. Portraits and prints of the Restoration Church open the main divisions.",
+      "This book is No. 7 of the Lérins Press Catechisms collection."
+    ],
+    "points": [
+      "Engravings by John Sturt after Bernard Lens, from the Prayer Book of 1706",
+      "The 1662 text whole, with Psalter, Ordinal and Thirty-Nine Articles",
+      "Set from John Baskerville’s Cambridge printing of 1762",
+      "Every Collect, Epistle and Gospel of the Christian year in the King James text",
+      "The services of 1662 for 5 November, 30 January and 29 May",
+      "An introduction on the Restoration book, and light historical notes"
+    ],
+    "contents": [
+      {
+        "part": "The Calendar and daily prayer",
+        "items": [
+          "Introduction",
+          "The Preface, Concerning the Service of the Church, and Of Ceremonies",
+          "The Calendar, with the Table of Lessons",
+          "The Order for Morning Prayer and the Order for Evening Prayer",
+          "The Creed of Saint Athanasius",
+          "The Litany, and Prayers and Thanksgivings upon several Occasions"
+        ]
+      },
+      {
+        "part": "The Christian year and the Holy Communion",
+        "items": [
+          "The Collects, Epistles, and Gospels",
+          "The Order for the Administration of the Lord’s Supper, or Holy Communion"
+        ]
+      },
+      {
+        "part": "The offices of the parish",
+        "items": [
+          "Publick Baptism, Private Baptism, and Baptism of such as are of Riper Years",
+          "A Catechism, and the Order of Confirmation",
+          "The Solemnization of Matrimony",
+          "The Visitation and the Communion of the Sick",
+          "The Burial of the Dead",
+          "The Churching of Women",
+          "A Commination"
+        ]
+      },
+      {
+        "part": "The Psalter, the sea, and the Ordinal",
+        "items": [
+          "The Psalter, or Psalms of David",
+          "Forms of Prayer to be used at Sea",
+          "The Making, Ordaining, and Consecrating of Bishops, Priests, and Deacons"
+        ]
+      },
+      {
+        "part": "The Articles and the State services",
+        "items": [
+          "Articles of Religion",
+          "A Table of Kindred and Affinity",
+          "Forms of Prayer for the Fifth of November, the Thirtieth of January, and the Twenty-ninth of May"
         ]
       }
     ]
