@@ -11708,15 +11708,29 @@
       "The third of McGuffey’s Eclectic Readers, for pupils who can read short stories alone, with definitions and questions to every lesson."
     ],
     "description": [
-      "William Holmes McGuffey, a frontier schoolteacher who became professor of ancient languages at Miami University in Ohio, compiled a series of school readers for the Cincinnati publishers Truman and Smith, the first of them in 1836. Revised by the publishers, last in 1879, the Eclectic Readers were used in American schools for half a century. The <i>Third Reader</i> is a book of longer lessons in prose and verse, stories of children at home, at school and in the fields, of animals, honesty, kindness and courage, with poems for reading aloud and memorizing. Each lesson is headed by its hard words, divided and marked for pronunciation, and many are followed by definitions and questions for the teacher, with exercises in articulation and punctuation.",
-      "This edition prints the <i>Third Reader</i> whole, in the Revised Edition of 1879, printed by Van Antwerp, Bragg and Company of Cincinnati. That revision was made by the publisher’s editors after McGuffey’s death in 1873, and the book carries his name as the series always did.",
+      "The <i>Third Reader</i> is the third book of the McGuffey Readers, seventy-nine lessons of stories, poems, fables and dialogues, with pieces on the beaver, bats, Indian corn and mountains. After a short Preface comes the Introductory Matter. Articulation gives tables of the elementary sounds, each with its mark and a word that has it, and exercises in articulation. Emphasis and Punctuation follow. In Lessons I to XXXIX, all but one, a list of words, divided into syllables and marked for their sounds, stands above the reading. In most lessons from XL, definitions follow the reading, each word set under the number of its paragraph, for the child to give in words of his own. Among the signed pieces are poems by William Wordsworth, John G. Whittier, Jane Taylor and Celia Thaxter.",
+      "William Holmes McGuffey compiled the first four Eclectic Readers for the Cincinnati publishers Truman and Smith, the First and Second in 1836 and the Third and Fourth in 1837. The series was revised several times. The Revised Edition of 1879, published by Van Antwerp, Bragg and Co. of Cincinnati, was prepared by the firm's editors after his death in 1873 and carried his name. The readers sold an estimated 120 million copies between 1836 and 1960.",
+      "This edition prints the <i>Third Reader</i> whole, in the text of the Revised Edition of 1879, from an American Book Company printing. The marks of pronunciation stand in the word lists, the definitions and the tables as printed. The edition's wood engravings are reproduced from the printed page, each where the page had it. The pieces the edition engraved in script are set in type.",
+      "The introduction, To the Teacher, sets out the method of the Preface and how a lesson runs. The Pronunciation Key says where the book's sounds differ from most American speech today, as in the a of last and ask.",
+      "The lessons also carry pieces signed by Emily S. Oakey, A. L. O. E. (Charlotte Maria Tucker), John Aikin, Marian Douglas, Eliza Lee Cabot Follen, F. C. Woodworth, J. G. Adams, George Washington Langford, Joy Allison and Mrs. M. O. Johnson, and a hymn by Matilda Betham-Edwards that the book prints unsigned.",
       "This book is No. 3 of Lérins Schoolhouse."
     ],
     "points": [
-      "A new introduction for the teacher at home on the series and its use",
-      "A guide to the marks of pronunciation the readers use",
-      "A glossary of old words and things",
-      "Notes on each selection naming its author and its source"
+      "A new introduction for the teacher on McGuffey's method and how a lesson runs",
+      "A guide to the marks of pronunciation the book uses",
+      "Notes on old words, measures and writers, more than 200 in all",
+      "A glossary of some 200 entries on the lessons' hard words and writers"
+    ],
+    "backCover": "mcguffeys-third-eclectic-reader-back",
+    "gallery": [
+      {
+        "src": "aplus/mcguffeys-third-eclectic-reader/01-spread-01.webp",
+        "alt": "Pages 4 and 5, the tables of diphthongs, subvocals, aspirates and substitutes and the first exercises in articulation, with footnotes"
+      },
+      {
+        "src": "aplus/mcguffeys-third-eclectic-reader/02-spread-02.webp",
+        "alt": "Pages 52 and 53, the lessons The Soldier and The Echo with their spelling words, and footnotes"
+      }
     ]
   },
   {
