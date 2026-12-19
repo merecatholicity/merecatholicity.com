@@ -11931,15 +11931,28 @@
       "The first two books of Ray’s New Series, for the youngest pupils, from counting to mental arithmetic with fractions and measures, bound in one volume."
     ],
     "description": [
-      "Joseph Ray, a physician turned teacher, taught mathematics at Woodward College in Cincinnati from 1834 and that year published his <i>Eclectic Arithmetic</i> with Truman and Smith, the firm that published McGuffey’s Readers. After his death in 1855 his publishers revised the series and issued it as Ray’s New Series in 1877 and 1880. The <i>New Primary Arithmetic</i> teaches the youngest pupils to count, to read and write numbers and to add, subtract, multiply and divide, by lessons built on pictures and objects. The <i>New Intellectual Arithmetic</i> carries them into mental arithmetic, problems worked in the head and explained aloud, through fractions and the measures of money, length, weight and time, before the pupil writes figures on a slate.",
-      "This edition binds the two books in one volume from the 1877 texts published by Van Antwerp, Bragg and Company of Cincinnati.",
+      "This book prints two of Joseph Ray's arithmetics in the order a child used them. <i>Ray's New Primary Arithmetic for Young Learners</i> teaches the youngest pupils to count with objects, to read and write numbers to 100, and to add, subtract, multiply and divide. Most of its lessons on the four rules set a table and then problems about cents, apples, books and rabbits, the first worked out as a model answer, and each rule has its reviews in bare numbers. Tables of money, weights, measures and time close its eighty-nine lessons.",
+      "<i>Ray's New Intellectual Arithmetic</i> is mental arithmetic, problems worked in the head without slate or pencil and explained aloud. Its lessons run from the four rules through fractions, ratio and percentage. Percentage is applied to profit and loss, commission, insurance, interest and discount. Each new kind of problem is given its printed Solution, a plain statement of the steps that lead to the answer.",
+      "Joseph Ray taught at Woodward High School in Cincinnati from 1831, was its professor of mathematics and then its principal, and published his first arithmetic in 1834. After his death in 1855 his publishers kept his books in print and revised them, and in 1877 Van Antwerp, Bragg and Co. of Cincinnati issued the New Primary and the New Intellectual in Ray's New Series. This edition prints both works whole from later printings of that edition, each with its Preface and its directions to teachers, and keeps their page numbers in the margin so a lesson can be found in an old copy. The woodcuts of the Primary and the counting balls of the Intellectual are reproduced from the printed page.",
       "This book is No. 7 of Lérins Schoolhouse."
     ],
     "points": [
-      "A new introduction for the teacher at home on the series and its lessons",
-      "An answer key to the exercises, each answer computed and checked",
-      "A table of the old measures beside their present values",
-      "Notes on nineteenth-century business practices"
+      "A new introduction for the teacher on Ray's method and how a lesson runs",
+      "Answer keys to the problems of both works, by lesson and number",
+      "A table of the pecks, rods, scruples and shillings in present terms",
+      "More than 200 notes on old measures, money, customs and turns of speech",
+      "A glossary of the old and hard words in both books"
+    ],
+    "backCover": "rays-new-primary-and-intellectual-arithmetic-back",
+    "gallery": [
+      {
+        "src": "aplus/rays-new-primary-and-intellectual-arithmetic/01-spread-01.webp",
+        "alt": "Pages 68 and 69 of Ray's New Primary Arithmetic, with the tables of square measure, apothecaries weight and cubic measure, their exercises, and notes on rods, bricks, carpet and lumber"
+      },
+      {
+        "src": "aplus/rays-new-primary-and-intellectual-arithmetic/02-spread-02.webp",
+        "alt": "Pages 142 and 143, Lessons LIV and LV of Ray's New Intellectual Arithmetic, with problems in money and fractions and notes on candles, barrels and the horse sold for $99"
+      }
     ]
   },
   {
