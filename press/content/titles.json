@@ -11813,15 +11813,29 @@
       "The fourth of McGuffey’s Eclectic Readers, a graded anthology of prose and verse for reading aloud, with notes on its authors."
     ],
     "description": [
-      "William Holmes McGuffey, a frontier schoolteacher who became professor of ancient languages at Miami University in Ohio, compiled a series of school readers for the Cincinnati publishers Truman and Smith, the first of them in 1836. Revised by the publishers, last in 1879, the Eclectic Readers were used in American schools for half a century. The <i>Fourth Reader</i> is the first of the series built as an anthology, its lessons drawn from English and American writers of prose and verse and from Scripture, with short notes on the authors and on the persons and places their pieces name. Each lesson carries its words to be defined and pronounced and its questions for the teacher, with exercises in reading aloud with expression.",
-      "This edition prints the <i>Fourth Reader</i> whole, in the Revised Edition of 1879, printed by Van Antwerp, Bragg and Company of Cincinnati. That revision was made by the publisher’s editors after McGuffey’s death in 1873, and the book carries his name as the series always did.",
+      "The <i>Fourth Reader</i> of the McGuffey Readers holds ninety selections in prose and poetry. They are stories, poems and dialogues, lessons on the lion, the eagle and the horse, passages from <i>Robinson Crusoe</i> and from Thomas Hughes's story of Rugby School, and passages of the Sermon on the Mount. Before them the Introductory Matter teaches the marks of punctuation, articulation, with its tables of the elementary sounds and its drills headed Errors to be Corrected, and accent and inflection. Most selections are followed by their definitions, the words parted into syllables and marked for their sounds. About half close with exercises, questions on the reading, and seven have notes. Many open with a short notice of the writer. Among the writers are Henry Wadsworth Longfellow, Nathaniel Hawthorne, Louisa May Alcott and John Greenleaf Whittier.",
+      "William Holmes McGuffey compiled the first four Eclectic Readers for the Cincinnati publishers Truman and Smith, the First and Second in 1836 and the Third and Fourth in 1837. The Revised Edition of 1879, published by Van Antwerp, Bragg and Co. of Cincinnati, was prepared for the firm after his death in 1873 and carried his name. Thomas W. Harvey and Edwin C. Hewett had its Fourth Reader in their charge, and the firm's editor shaped their manuscripts. The readers sold an estimated 120 million copies between 1836 and 1960.",
+      "This edition prints the <i>Fourth Reader</i> whole, in the text of the Revised Edition of 1879, from a later printing whose copyright notices run to 1920. The marks of pronunciation stand in the definitions and the tables as printed, and one set of the slanting examples of the lesson on inflection is reproduced from the printed page.",
+      "The introduction, To the Teacher, shows how a selection can be taken in four steps. The Pronunciation Key says where the book's sounds differ from most American speech today, as in the a of pass and the wh of when.",
+      "With writings by Thomas Hood, Thomas Bailey Aldrich, Bayard Taylor, John Lothrop Motley, John Keble, Celia Thaxter, Lucy Larcom, Mary Howitt, Samuel Woodworth, H. G. Adams, Hannah Flagg Gould, John Townsend Trowbridge, Mary Russell Mitford, Frank R. Stockton, Sara J. Lippincott (Grace Greenwood), Susan Fenimore Cooper, Susanna Moodie, William W. Story, Thomas Buchanan Read, James T. Fields, Christopher Pearse Cranch, S. M. B. Piatt, Emma C. Embury, Charles Dibdin and Ethel Lynn Beers. Selection LXXXIV, \"The Seasons,\" closes with Charles T. Brooks's translation of a poem by Ludwig Hölty. Other pieces are signed John Todd, Charlotte Elizabeth, T. H. Palmer, Henry K. Oliver, Marian Douglas, Abbott, Bingley, Hall, S. H. Hammond, W. Fergusson, Dr. Walsh, Sarah Roberts, Mrs. M. B. Johnson and Mrs. M. O. Johnson. Pieces printed unsigned are by Ann Taylor, William Brighty Rands, Felicia Hemans, Anna Laetitia Barbauld, Maria Edgeworth and Marie Ravenel de la Coste, and lines are adapted from Robert Burns and Isaac Watts. The drills of the Introductory Matter quote lines of Shakespeare and Thomas Campbell.",
       "This book is No. 4 of Lérins Schoolhouse."
     ],
     "points": [
-      "A new introduction for the teacher at home on the series and its use",
-      "A guide to the marks of pronunciation the readers use",
-      "A glossary of old words and things",
-      "Notes on each selection naming its author and its source"
+      "A new introduction for the teacher on the method and how a lesson runs",
+      "A key to the book's marks of pronunciation, with today's sounds compared",
+      "Notes on the writers, their sources and old words, more than 450 in all",
+      "A glossary of some 400 old and hard words, places and persons"
+    ],
+    "backCover": "mcguffeys-fourth-eclectic-reader-back",
+    "gallery": [
+      {
+        "src": "aplus/mcguffeys-fourth-eclectic-reader/01-spread-01.webp",
+        "alt": "Pages 74 and 75 of McGuffey's Fourth Eclectic Reader, Lesson XXXV, How Margery Wondered, with footnotes on the Highland plaid, the cedar and the bluebird"
+      },
+      {
+        "src": "aplus/mcguffeys-fourth-eclectic-reader/02-spread-02.webp",
+        "alt": "Pages 108 and 109, the end of a Robinson Crusoe lesson with its definitions and exercises, and Lesson LIV, Robinson Crusoe's Dress, with footnotes on old words and the equator"
+      }
     ]
   },
   {
