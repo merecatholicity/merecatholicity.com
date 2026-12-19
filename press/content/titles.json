@@ -11862,15 +11862,29 @@
       "The fifth of McGuffey’s Eclectic Readers, an anthology of English and American prose and verse for older pupils, opening with the principles of elocution."
     ],
     "description": [
-      "William Holmes McGuffey, a frontier schoolteacher who became professor of ancient languages at Miami University in Ohio, compiled a series of school readers for the Cincinnati publishers Truman and Smith, the first of them in 1836. Revised by the publishers, last in 1879, the Eclectic Readers were used in American schools for half a century. The <i>Fifth Reader</i> opens with the principles of elocution, articulation, inflection, accent and emphasis, the voice and gesture, each with exercises. Then follows an anthology of prose and verse by English and American writers, with passages of Scripture, each piece introduced by a note on its author and followed by definitions and notes on its allusions.",
-      "This edition prints the <i>Fifth Reader</i> whole, in the Revised Edition of 1879, printed by Van Antwerp, Bragg and Company of Cincinnati. That revision was made by the publisher’s editors after McGuffey’s death in 1873, and the book carries his name as the series always did.",
+      "This is the whole <i>Fifth Reader</i> of the McGuffey Readers, in the text of the Revised Edition of 1879. After the publishers' Preface comes an Introduction on reading aloud. Its seven sections take up the study of a lesson, articulation with its tables of sounds, inflection, accent, emphasis, the voice and the pauses of verse. Five Exercises follow, among them Hamlet on the skull of Yorick and a battle from Scott's <i>Marmion</i>. Then come 117 lessons in prose and verse. They include \"The Village Blacksmith,\" \"The Cataract of Lodore,\" \"Burial of Sir John Moore,\" Squeers's school from <i>Nicholas Nickleby</i>, Charles Lamb's \"Dissertation on Roast Pig\" and passages of the Psalms.",
+      "William Holmes McGuffey compiled the first four Eclectic Readers for the Cincinnati publishers Truman and Smith in 1836 and 1837. His younger brother, Alexander Hamilton McGuffey, compiled the <i>Rhetorical Guide</i> of 1844, whose material became the Fifth Reader. The Revised Edition of 1879 was prepared by the publishers' editors after William Holmes McGuffey's death in 1873 and carried his name.",
+      "The text follows a later printing whose copyright notices run to 1920. The marks of sound and of inflection in the Introduction and the Exercises stand as printed. The fifteen engravings of the edition are reproduced from the printed page, each in its place.",
+      "The introduction, To the Teacher, gives the lives of the two McGuffeys and shows how a lesson can be taken at home, studied first and then read aloud. The Pronunciation Key gives each mark of the tables with the Reader's word and others a child knows. It also lists the sounds of 1879 that most Americans now say differently, as the a of pass and the wh of when.",
+      "Among the poets of Britain and Ireland are Robert Southey, Oliver Goldsmith, William Cowper, Walter Scott, Thomas Campbell, Thomas Moore, Charles Kingsley, John Keble, Leigh Hunt, Thomas Hood, Felicia Hemans, Jean Ingelow, Adelaide Anne Procter, Caroline Norton, Caroline Bowles Southey, Eliza Cook, William Allingham, William Collins, James Thomson, Sir Henry Wotton, Charles Wolfe, James Montgomery, William Dimond, George Linnaeus Banks and James Sheridan Knowles. The American poets include James Russell Lowell, Bret Harte, Celia Thaxter, Sarah Josepha Hale, Richard Henry Stoddard, John Godfrey Saxe, Elizabeth Akers Allen, Margaret E. Sangster, John James Piatt, Sarah M. B. Piatt, Fitz-James O'Brien, Thomas Buchanan Read, Benjamin Franklin Taylor, Francis Miles Finch, Nathaniel Graham Shepherd, Charles G. Eastman, Samuel Griswold Goodrich, Eliza Lee Follen, George P. Morris, Charles Sprague, Charles T. Brooks and George Arnold. Among the writers of prose are Charles Lamb, Henry David Thoreau, James Fenimore Cooper, William Makepeace Thackeray, Samuel Johnson, John James Audubon, Maria Edgeworth, Harriet Martineau, Jane Taylor, Douglas Jerrold, John Wilson, Arthur Helps, William Black, Charles Dudley Warner, Donald Grant Mitchell, Timothy S. Arthur, Charles Frederick Briggs, Joseph Tinker Buckingham, Elihu Burritt, Louis Legrand Noble, William Post Hawes, Daniel Pierce Thompson, George Bancroft, William Ellery Channing, William Wirt, Thomas S. Grimké, John Todd, Mason L. Weems and John Russell. Speeches are by Daniel Webster, Charles Phillips and the Comte de Mirabeau, and a tale by Nikolai Karamzin.",
       "This book is No. 5 of Lérins Schoolhouse."
     ],
     "points": [
-      "A new introduction for the teacher at home on the series and its use",
-      "A guide to the marks of pronunciation the readers use",
-      "A glossary of old words and things",
-      "Notes on each selection naming its author and its source"
+      "A new introduction for the teacher on reading aloud and how a lesson runs",
+      "A key to the 1879 marks of sound, with the sounds now said differently",
+      "Notes on the writers, old words, money and places, more than 900 in all",
+      "A glossary of some 700 persons, places and old words"
+    ],
+    "backCover": "mcguffeys-fifth-eclectic-reader-back",
+    "gallery": [
+      {
+        "src": "aplus/mcguffeys-fifth-eclectic-reader/01-spread-01.webp",
+        "alt": "Pages 32 and 33, The Good Reader, Frederick the Great hears a petition read, with notes on Prussian schooling and the elementary sounds"
+      },
+      {
+        "src": "aplus/mcguffeys-fifth-eclectic-reader/02-spread-02.webp",
+        "alt": "Pages 146 and 147, John Adams on the Declaration of Independence from Webster's speech, with notes on Lexington, Concord and Bunker Hill"
+      }
     ]
   },
   {
