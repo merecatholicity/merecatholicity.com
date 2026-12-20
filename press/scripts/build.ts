@@ -276,7 +276,7 @@ function document(route: Route): string {
 <title>${esc(meta.title)}</title>
 <link rel="canonical" href="${abs(meta.path)}">
 <meta name="theme-color" content="${look.themeColor}">
-${headTags(meta, cat).map(([a, k, v]) => `<meta ${a}="${k}" content="${esc(v)}">`).join("\n")}
+${look.head ? `<script>${look.head}</script>\n` : ""}${headTags(meta, cat).map(([a, k, v]) => `<meta ${a}="${k}" content="${esc(v)}">`).join("\n")}
 <script type="application/ld+json">${JSON.stringify(jsonLd(route, cat)).replace(/</g, "\\u003c")}</script>
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">

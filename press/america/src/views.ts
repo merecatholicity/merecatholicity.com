@@ -30,55 +30,13 @@ export function setOf(t: Title, cat: Catalogue): Title[] {
   return vols.length > 1 ? vols : [];
 }
 
-/** What a shelf is called wherever the site speaks of it: a collection is always "Lérins
- *  Newman Collection", never bare "Lérins Newman" (that is the series line printed on its
- *  books, "Lérins Newman · No. 31"). The books in no collection are Originals. */
-export const shelfName = (c: Collection, cat: Catalogue) =>
-  c === cat.press.originals ? c.name : `${c.name} Collection`;
+/** What a shelf is called wherever the site speaks of it: its own name, "America" or "Schoolhouse". */
+export const shelfName = (c: Collection, _cat: Catalogue) => c.name;
 
-/** The shelves that dress the site in their own colours while the reader is on them (src/theme.ts,
- *  press.css "Shelf themes"), by collection slug. Only three shelves carry a palette beyond the
- *  press's charcoal: America (and Schoolhouse), Reformation, and Classics (shared with Chesterton,
- *  MacDonald, and Originals). */
-export const THEMED: Record<string, string> = {
-  "lerins-america": "america", "lerins-schoolhouse": "america",
-  "lerins-reformation": "reformation",
-  "lerins-classics": "classics", "miscellaneous": "classics",
-  "lerins-chesterton": "classics", "lerins-macdonald": "classics",
-};
-
-/** Each shelf's right-side background in src/art.ts (RINGS): single-author shelves hold a still
- *  portrait, multi-author shelves turn a slideshow. */
-export const SHELF_ART: Record<string, string> = {
-  "lerins-newman": "newman",
-  "lerins-fathers": "fathers",
-  "lerins-devotions": "devotions",
-  "lerins-reformation": "reformation",
-  "lerins-america": "america", "lerins-schoolhouse": "america",
-  "lerins-chesterton": "chesterton",
-  "lerins-macdonald": "macdonald",
-  "lerins-classics": "classics", "miscellaneous": "classics",
-  "lerins-hidden-books": "hidden",
-  "lerins-sacred-music": "hidden",
-  "lerins-catechisms": "hidden",
-};
-
-/** A page's own colour theme: a themed shelf's page, or a page of one of its books. The home page
- *  has none of its own: there the shelf in view decides (src/theme.ts). */
-export function themeOf(route: Route): string | undefined {
-  if (route.kind === "collection") return THEMED[route.collection.slug];
-  // a book with no collection stands on Originals
-  if (route.kind === "title") return THEMED[route.title.collection?.slug ?? "miscellaneous"];
-  return undefined;
-}
-
-/** A page's own background ring or still portrait (src/art.ts). The home page starts on the
- *  default press ring until the reader scrolls into a shelf. */
-export function artOf(route: Route): string | undefined {
-  if (route.kind === "collection") return SHELF_ART[route.collection.slug];
-  if (route.kind === "title") return SHELF_ART[route.title.collection?.slug ?? "miscellaneous"];
-  return undefined;
-}
+/** The build asks both sites for a page's colour theme and painting (scripts/build.ts); here a shelf
+ *  has neither, since the reader's own choice of dark or light dresses the whole site (src/mode.ts). */
+export const themeOf = (_route: Route): string | undefined => undefined;
+export const artOf = (_route: Route): string | undefined => undefined;
 
 /** Every shelf of the catalogue, in order: each collection, then Originals last, but only while a
  *  book stands on it (a title in no collection). An empty Originals is no shelf at all: no chip,
@@ -239,7 +197,7 @@ export interface Meta {
 /** The lockup preview (make brand), and each title's card, which the build makes from its
  *  cover (scripts/cards.ts). The cover itself is the fallback: portrait, so a large card crops it. */
 const OG_IMAGE: Image = { src: "/american/brand/og.jpg", width: 1200, height: 630,
-  alt: "The Lérins Press shield, the name, and Vincent's rule" };
+  alt: "American Paperbacks, over a torn flag made of red dawn clouds and stars" };
 const cardImage = (t: Title, press: string): Image => t.card
   ? { src: t.card, width: 1200, height: 630, alt: `The cover of ${t.title} beside its title, from ${press}` }
   : { src: `/covers/${t.cover}.jpg`, width: 800, height: 1199, alt: `Cover of ${t.title}` };
@@ -343,7 +301,7 @@ export function jsonLd(route: Route, cat: Catalogue): object {
   const abs = (p: string) => new URL(p, press.url + "/").href;
   const org = {
     "@type": "Organization", "@id": abs("/#press"), name: press.name, url: abs("/"),
-    logo: abs("/american/brand/shield-400.webp"), slogan: press.motto.latin,
+    logo: abs("/american/brand/eagle-480.webp"), slogan: press.tagline,
     parentOrganization: { "@type": "Organization", name: press.parent.name, url: press.parent.url },
     sameAs: [press.parent.url, ...press.social.map(s => s.url)],
   };
@@ -384,16 +342,14 @@ export function jsonLd(route: Route, cat: Catalogue): object {
   };
 }
 
-/** The press's mark: the shield from the owner's logo (content/brand, `make brand`). */
-const SHIELD_W = 288;
-const SHIELD_H = 469;
+/** The house's mark: a gilt spread eagle (static/american/brand). The light look draws the name alone. */
+const EAGLE_W = 2457;
+const EAGLE_H = 1664;
 const mark = (cls: string) => html`<img class=${cls}
-  src="/american/brand/shield-144.webp" width=${SHIELD_W} height=${SHIELD_H} alt="">`;
-/** The home page's large shield, at the width it is drawn (150 to 210 px tall, press.css). */
-const heroMark = () => html`<img class="hero-shield" src="/american/brand/shield-400.webp" fetchpriority="high"
-  srcset="/american/brand/shield-280.webp 172w, /american/brand/shield-400.webp 246w"
-  sizes="(max-width: 625px) 92px, (max-width: 875px) 15vw, 129px"
-  width=${SHIELD_W} height=${SHIELD_H} alt="">`;
+  src="/american/brand/eagle-96.webp" width=${EAGLE_W} height=${EAGLE_H} alt="" loading="lazy">`;
+const heroMark = () => html`<img class="hero-eagle" src="/american/brand/eagle-480.webp"
+  srcset="/american/brand/eagle-240.webp 240w, /american/brand/eagle-480.webp 480w" sizes="(max-width: 1353px) 17vw, 230px"
+  width=${EAGLE_W} height=${EAGLE_H} alt="" loading="lazy">`;
 
 /** A cover in WebP at three widths (360 for a card on a phone, 480 for a card, 1000 for a
  *  book's page: `make cover`), the browser choosing by `sizes`; the .jpg is the fallback. Below the first row it waits for the
@@ -497,7 +453,7 @@ function collectionShelf(c: Collection, cat: Catalogue, placed: Placed[], named:
   // On the Featured view, once a shelf's picks are all drawn, a door to its own page: every shelf has one, the
   // divider between shelves, even where Featured shows it whole (owner, 2026-12-16).
   const rest = homeOrder && mine.length === homeOrder.filter(s => s.c === c).length
-    ? html`<p class="shelf-all"><a href=${pathOf({ kind: "collection", collection: c })}>See all in the ${name}</a></p>` : nothing;
+    ? html`<p class="shelf-all"><a href=${pathOf({ kind: "collection", collection: c })}>See all of ${name}</a></p>` : nothing;
   const run = (cards: Placed[]) =>
     html`<ul class="shelf">${cards.map(s => card(s, !named && s.i < 4, !named && s.i < 2, !!homeOrder && !!cat.press.home))}</ul>`;
   const renderParts = () => {
@@ -526,7 +482,7 @@ function collectionShelf(c: Collection, cat: Catalogue, placed: Placed[], named:
     }
     return out;
   };
-  return html`<section class="collection" aria-labelledby=${collectionId(c)} data-theme=${THEMED[c.slug] ?? nothing} data-art=${SHELF_ART[c.slug] ?? nothing}>
+  return html`<section class="collection" aria-labelledby=${collectionId(c)}>
     ${named ? html`<div class="head-line head-line-c"><h3 class="collection-head" id=${collectionId(c)}>
       <a href=${pathOf({ kind: "collection", collection: c })}>${name}</a></h3>${anchor(collectionId(c), name)}</div>
       <p class="collection-tag">${c.tagline}</p>` : nothing}
@@ -544,6 +500,13 @@ const searchButton = (cls: string) => html`<button class=${cls} type="button" da
   aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
   stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><span
   class="search-btn-text">Search</span><kbd aria-hidden="true">/</kbd></button>`;
+
+/** The switch between the dark look and the light one (src/mode.ts presses it): a sun while the page is
+ *  dark, a moon while it is light, by the stylesheet alone, so no draw ever resets it. */
+const modeButton = () => html`<button class="mode-btn" type="button" data-mode-switch aria-label="Switch between dark and light"
+  ><svg class="mode-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path
+  d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg><svg
+  class="mode-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z"/></svg></button>`;
 
 /** The catalogue's filter: Featured (the home page's picks), then each shelf, and the search at its end. Links, so every view has its own address;
  *  chips where there is room, a menu on a phone, where a dozen chips would stack. The masthead
@@ -629,14 +592,11 @@ function home(cat: Catalogue, shown: number): TemplateResult {
     <section class="hero">
       ${heroMark()}
       <h1 class="wordmark" tabindex="-1">${press.name}</h1>
-      <p class="ornament" aria-hidden="true"><span></span></p>
-      <p class="motto-latin" lang="la">${press.motto.latin}</p>
-      <p class="motto-english">${press.motto.english}</p>
-      <p class="motto-source">${press.motto.source}</p>
+      <p class="hero-tag">${press.tagline}</p>
     </section>
     ${featured(cat)}
     ${signup()}
-    <h2 class="rule-head rule-head-books" id="books"><span>The books of ${cat.press.name}</span></h2>
+    <h2 class="rule-head rule-head-books" id="books"><span>The books</span></h2>
     ${filter(cat)}
     ${shelves(cat).map(c => collectionShelf(c, cat, placed, true, order))}
     ${more(shown, order)}
@@ -667,10 +627,8 @@ function collectionPage(c: Collection, cat: Catalogue, shown: number): TemplateR
   return html`
     ${filter(cat, c)}
     <header class="collection-intro">
-      <p class="collection-kicker">${c === cat.press.originals ? cat.press.name : `A collection of ${cat.press.name}`} · ${
-        books} ${books === 1 ? "title" : "titles"}</p>
-      <h1 tabindex="-1">${c === cat.press.originals ? html`<span>${c.name}</span>`
-        : html`<span>${c.name}</span> <span>Collection</span>`}</h1>
+      <p class="collection-kicker">${books} ${books === 1 ? "title" : "titles"}</p>
+      <h1 tabindex="-1">${c.name}</h1>
       <p class="collection-tagline">${c.tagline}</p>
       <p class="ornament" aria-hidden="true"><span></span></p>
       ${c.about.map(p => html`<p>${p}</p>`)}
@@ -990,8 +948,9 @@ function about(cat: Catalogue): TemplateResult {
   const { press } = cat;
   return html`
     <article class="prose">
-      <h1 tabindex="-1">About the press</h1>
+      <h1 tabindex="-1">About ${press.name}</h1>
       ${press.about.map(p => html`<p>${siteLinked(p)}</p>`)}
+      <blockquote class="motto"><p>${press.motto.english}</p><cite>${press.motto.source}</cite></blockquote>
       <p class="about-close"><a href="/#books">See the books of ${press.name}</a></p>
     </article>`;
 }
@@ -1046,7 +1005,7 @@ const signup = (away = false) => html`<section class="signup" aria-labelledby="s
       </div>
       <label class="signup-consent">
         <input type="checkbox" name="consent" value="yes" required>
-        <span>Email me about new books and news from Lérins Press. Unsubscribe anytime.
+        <span>Email me about new books and news from American Paperbacks. Unsubscribe anytime.
           <a href="/privacy/">Privacy</a></span>
       </label>
       <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -1163,6 +1122,7 @@ export function page(route: Route, cat: Catalogue, shown = SHELF_BATCH): Templat
       </a>
       <nav class="nav" aria-label="Site">${links()}
         ${searchButton("search-btn search-btn-top")}
+        ${modeButton()}
       </nav>
     </header>
     <main id="main">${body}</main>

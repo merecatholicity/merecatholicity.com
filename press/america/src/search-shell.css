@@ -17,7 +17,7 @@
 :root:has(.search[open]) { overflow: hidden; }
 .search-panel {
   display: flex; flex-direction: column; max-height: min(80vh, 760px); overflow: hidden;
-  background: rgba(25, 28, 32, 0.97); border: 1px solid var(--rule); border-radius: 16px;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 4px;
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
 }
 .search[open] .search-panel { animation: search-in 0.16s ease-out; }

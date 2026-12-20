@@ -9,8 +9,7 @@ import type { Catalogue, Route } from "../../src/types.ts";
 import { bindContact } from "./contact.ts";
 import { bindSignup } from "./signup.ts";
 import { bindCarousel } from "./carousel.ts";
-import { bindArt } from "./art.ts";
-import { bindCorner, bindTheme } from "./theme.ts";
+import { bindMode } from "./mode.ts";
 import { bindChipSpy } from "./chipspy.ts";
 import { bindAnchors, measureStick } from "./anchors.ts";
 import { bindCover, fitCover } from "./cover.ts";
@@ -26,6 +25,7 @@ bindAnchors();
 bindCover();
 bindLightbox();
 bindSchedule();
+bindMode();
 const src = root?.dataset.catalogue;
 // The catalogue, fetched once: by the wait below, or sooner when a reader opens the search.
 let catalogue: Promise<Catalogue | null> | undefined;
@@ -49,8 +49,6 @@ if (!deep) {
   await new Promise<void>(r => "requestIdleCallback" in window
     ? requestIdleCallback(() => r(), { timeout: 1500 }) : setTimeout(r, 100));
 }
-bindArt();
-bindCorner();
 const cat = await load();
 
 if (cat && root) {
@@ -77,7 +75,6 @@ if (cat && root) {
   const watch = () => {
     bindCarousel(root);
     bindCoverPager(root);
-    bindTheme(root, routeOf(path, cat));
     bindChipSpy(root, routeOf(path, cat));
     measureStick();
     fitCover();

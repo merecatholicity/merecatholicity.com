@@ -36,7 +36,17 @@ test('each names its own pictures, and every one American Paperbacks names is th
   for (const f of code('src')) assert.doesNotMatch(read(f), /\/american\//, f);
   const own = join(press, 'america/static');
   for (const f of code('america'))
-    for (const m of read(f).matchAll(/\/american\/(?:art|brand)\/[a-z0-9-]+\.(?:webp|jpg)/g)) assert.ok(existsSync(join(own, m[0])), `${f}: ${m[0]}`);
-  for (const m of /STILLS[^{]*\{([\s\S]*?)\n\};/.exec(read('america/src/art.ts'))![1].matchAll(/\["([a-z-]+)"/g))
-    for (const end of ['d', 'm']) assert.ok(existsSync(join(own, `american/art/${m[1]}-${end}.webp`)), m[1]);
+    for (const m of read(f).matchAll(/\/american\/(?:art|brand)\/[a-z0-9-]+\.(?:webp|jpg|svg)/g)) assert.ok(existsSync(join(own, m[0])), `${f}: ${m[0]}`);
+});
+
+test('the light look is chosen before the first paint, and both looks name every colour', () => {
+  const css = read('america/src/site.css');
+  const vars = (sel: string) => new Set([...css.slice(css.indexOf(sel)).split('}')[0].matchAll(/(--[a-z0-9-]+):/g)].map(m => m[1]));
+  const dark = vars(':root, .press-lightbox {'), light = vars(':root[data-mode="light"] {');
+  // a colour the light look forgets would keep the dark one's: pale words on white. The soon pill has no
+  // ground of its own and the walnut is the dark look's alone.
+  assert.deepEqual([...dark].filter(v => !light.has(v)), ['--soon', '--wood']);
+  assert.match(read('america/src/look.ts'), /head: `try\{if\(localStorage/);
+  assert.match(read('scripts/build.ts'), /<meta name="theme-color"[^\n]*\n\$\{look\.head \?/);
+  assert.equal(/head:/.test(read('src/look.ts').split('export const look')[1]), false, 'the press has one look');
 });

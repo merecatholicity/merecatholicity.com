@@ -11,7 +11,9 @@ export interface Face {
   /** The characters a cut face holds: a name set in it with another is refused. */
   chars?: string;
 }
-export interface Look { css: string; themeColor: string; faces: Face[] }
+export interface Look { css: string; themeColor: string; faces: Face[];
+  /** A line of script the head runs before the first paint (American Paperbacks' dark or light). */
+  head?: string }
 
 export const look: Look = {
   css: "src/press.css",

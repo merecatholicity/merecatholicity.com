@@ -1,181 +1,76 @@
-/* Lérins Press. The palette is merecatholicity.com's dark (charcoal) theme, its default
-   look, copied from styles/main.css there: the press is a separate site, so it keeps its
-   own copy rather than importing the main stylesheet. */
-/* Cinzel (SIL OFL 1.1, @fontsource/cinzel): the Trajan capitals of the logo's wordmark,
-   used for the press's name and the shelves' and nothing else. The build rewrites this URL to the
-   face cut to those names' characters, under its hash (scripts/build.ts, content/fonts). */
-@font-face {
-  font-family: "Cinzel";
-  font-weight: 500;
-  font-display: swap;
-  src: url("/assets/fonts/cinzel-latin-500-normal.woff2") format("woff2");
-}
+/* American Paperbacks. One page, two looks (owner, 2026-12-20): the dark one, "Banner in the sky",
+   is the default, and the light one, "Pamphleteer", is the switch after Search (src/mode.ts sets
+   <html data-mode="light">). Every colour is a variable named here, twice; what each look draws of its
+   own stands at the foot of this file ("The two looks"). */
+/* Libre Caslon Text (SIL OFL 1.1): Caslon's letter, in which John Dunlap set the first printing of
+   the Declaration. Both looks read in it. */
+@font-face { font-family: "Caslon"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("/assets/fonts/caslon-400.woff2") format("woff2"); }
+@font-face { font-family: "Caslon"; font-weight: 400; font-style: italic; font-display: swap;
+  src: url("/assets/fonts/caslon-400-italic.woff2") format("woff2"); }
 
-:root {
+:root, .press-lightbox {
   color-scheme: dark;
-  --bg: #0f1113;
-  --surface: #191c20;
-  --cream: #20242a;
-  --cream-2: #262b32;
-  --ink: #e6e8ea;
-  --ink-soft: #d3d6d9;
-  --muted: #c6cace;
-  --muted-c: #a1a7ae;
-  --faint: #9aa1a9;
-  --rule: #30353b;
-  --accent: #ef6b6b;
-  --accent-2: #f2827c;
-  --gold: #cba36a;
-  /* The buy buttons take the site's dark-theme green (its --grade-y) and gold (its
-     --brown), never the red accent: red reads as danger on a button. The hardcover's is a
-     cloth-binding blue between them, as light as the green and the gold on the charcoal. */
-  --buy: #6cc47a;
-  --buy-on: #0e2414;
-  --hard: #82aee0;
-  --hard-on: #0c1a2b;
-  --kindle: #cba36a;
-  --kindle-on: #2b1f0b;
-  /* "Coming soon": the charcoal theme's red fill (--accent-fill and --accent-on there). It is
-     a pill, not a button: there is nothing to press yet. */
-  --soon: #ef6b6b;
-  --soon-on: #2a1113;
-  --font-serif: Georgia, 'Palatino Linotype', Palatino, 'URW Palladio L', serif;
-  --font-caps: "Cinzel", "Trajan Pro", Georgia, serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --radius: 8px;
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.5);
-  --page-pad: clamp(16px, 4vw, 32px);
-  --measure: 1080px;
+  --bg: #0b1221;
+  --surface: #131d31;
+  --cream: #1b2740;
+  --cream-2: #24324f;
+  --ink: #f5eddf;
+  --ink-soft: #ded6c8;
+  --muted: #c8c4bd;
+  --muted-c: #a9b0bd;
+  --faint: #98a1b2;
+  --rule: #2c3954;
+  --accent: #ec8f70;
+  --accent-2: #f5ae95;
+  --gold: #d8b061;
+  --gold-on: #1d1505;
+  --buy: #d8b061;
+  --buy-on: #1d1505;
+  --hard: #a8382c;
+  --hard-on: #fff4e6;
+  --kindle: #2f4b7c;
+  --kindle-on: #f3f1ea;
+  --soon: transparent;
+  --soon-on: #c8c4bd;
+  --shade: #000;
+  --wood: linear-gradient(#6d4a31, #4f3221 35%, #38220f);
 }
-
-/* Shelf themes (owner, 2026-11-26). A shelf may dress the whole site in its own colours while the
-   reader is on it: src/theme.ts sets <html data-theme> on its page, its books' pages, and the home
-   page while its covers hold the middle of the window, and src/art.ts turns the painting to the
-   shelf's own ring. The background never changes, and nor do the borders (--rule): a fading border
-   on every chip of the filter read as a flash of light round them all (owner, 2026-11-26). Every colour below is a registered property, so
-   it fades rather than jumps, and the fade is undone the same way when the reader moves on. */
-@property --accent { syntax: "<color>"; inherits: true; initial-value: #ef6b6b; }
-@property --accent-2 { syntax: "<color>"; inherits: true; initial-value: #f2827c; }
-@property --gold { syntax: "<color>"; inherits: true; initial-value: #cba36a; }
-@property --ink-soft { syntax: "<color>"; inherits: true; initial-value: #d3d6d9; }
-@property --muted-c { syntax: "<color>"; inherits: true; initial-value: #a1a7ae; }
-@property --faint { syntax: "<color>"; inherits: true; initial-value: #9aa1a9; }
-@property --soon { syntax: "<color>"; inherits: true; initial-value: #ef6b6b; }
-@property --soon-on { syntax: "<color>"; inherits: true; initial-value: #2a1113; }
-@property --stripe-1 { syntax: "<color>"; inherits: true; initial-value: #30353b; }
-@property --stripe-2 { syntax: "<color>"; inherits: true; initial-value: #30353b; }
-@property --stripe-3 { syntax: "<color>"; inherits: true; initial-value: #30353b; }
-@property --sky { syntax: "<number>"; inherits: true; initial-value: 0; }
-@property --flag { syntax: "<number>"; inherits: true; initial-value: 0; }
+:root[data-mode="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --cream: #f1f0ee;
+  --cream-2: #e4e2df;
+  --ink: #0c0c0c;
+  --ink-soft: #262626;
+  --muted: #3a3a3a;
+  --muted-c: #505050;
+  --faint: #5e5e5e;
+  --rule: #c9c7c3;
+  --accent: #8f0d12;
+  --accent-2: #b3151b;
+  --gold: #8f0d12;
+  --gold-on: #ffffff;
+  --buy: #8f0d12;
+  --buy-on: #ffffff;
+  --hard: #0c0c0c;
+  --hard-on: #ffffff;
+  --kindle: #ffffff;
+  --kindle-on: #0c0c0c;
+  --soon-on: #3a3a3a;
+  --shade: #33302b;
+}
 :root {
-  --stripe-1: var(--rule); --stripe-2: var(--rule); --stripe-3: var(--rule);
-  --sky: 0; --flag: 0;
-  --dot: polygon(50.0% 0.0%, 79.4% 9.5%, 97.6% 34.5%, 97.6% 65.5%, 79.4% 90.5%, 50.0% 100.0%, 20.6% 90.5%, 2.4% 65.5%, 2.4% 34.5%, 20.6% 9.5%);
-  transition: --accent 1.8s ease, --accent-2 1.8s ease, --gold 1.8s ease,
-    --ink-soft 1.8s ease, --muted-c 1.8s ease, --faint 1.8s ease, --soon 1.8s ease, --soon-on 1.8s ease,
-    --stripe-1 1.8s ease, --stripe-2 2.2s ease, --stripe-3 2.6s ease, --sky 2.4s ease, --flag 2.4s ease;
-}
-/* Lérins America: the colours of Frederic Edwin Church's Our Banner in the Sky (c. 1861), the
-   ring's first painting: its coral stripes, its cream, its teal canton, its gold horizon. */
-:root[data-theme="america"] {
-  --accent: #e8835f;
-  --accent-2: #f2a27f;
-  --gold: #e9b65a;
-  --ink-soft: #efdccb;
-  --muted-c: #a9bfbd;
-  --faint: #a6b3b1;
-  --soon: #de7856;
-  --soon-on: #2a120b;
-  --stripe-1: #3f8f93;
-  --stripe-2: #efdccb;
-  --stripe-3: #de7856;
-  --sky: 1;
-  --dot: polygon(50.0% 0.0%, 61.8% 33.8%, 97.6% 34.5%, 69.0% 56.2%, 79.4% 90.5%, 50.0% 70.0%, 20.6% 90.5%, 31.0% 56.2%, 2.4% 34.5%, 38.2% 33.8%);
-}
-/* Lérins Reformation: the colours of its churches. The slate of St Giles' and Geneva's stone, the
-   red sandstone of Heidelberg's Church of the Holy Spirit, and the crimson and gold of the
-   Reformed Catholic Reader's fronts; its ornament is their diamond. */
-:root[data-theme="reformation"] {
-  --accent: #d98c7a;
-  --accent-2: #e9a796;
-  --gold: #cdb27c;
-  --ink-soft: #e4dccd;
-  --muted-c: #a9b2bc;
-  --faint: #a0a8b1;
-  --soon: #c8685c;
-  --soon-on: #26100d;
-  --dot: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
-}
-/* The classics theme: night blue, coral, and gold. Worn by Lérins Classics, Originals, Chesterton,
-   and MacDonald; its ornament is a round. */
-:root[data-theme="classics"] {
-  --accent: #e07a68;
-  --accent-2: #ec9a8a;
-  --gold: #e2bb62;
-  --ink-soft: #dde2e9;
-  --muted-c: #a5b4c6;
-  --faint: #9eacbd;
-  --soon: #d4604f;
-  --soon-on: #2a0f0c;
+  --font-serif: "Caslon", "Big Caslon", Georgia, 'Palatino Linotype', serif;
+  --font-caps: var(--font-serif);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --radius: 3px;
+  --shadow-1: 0 1px 2px color-mix(in srgb, var(--shade) 40%, transparent);
+  --shadow-2: 0 6px 16px color-mix(in srgb, var(--shade) 45%, transparent);
+  --page-pad: clamp(16px, 4vw, 32px);
+  --measure: 1160px;
   --dot: circle(50% at 50% 50%);
-}
-/* The sky behind the page: the painting's gold horizon low in the window and its teal high,
-   faint, fading in with the America theme. */
-body::after {
-  content: "";
-  position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh;
-  z-index: -1; pointer-events: none;
-  opacity: var(--sky);
-  background:
-    radial-gradient(120% 55% at 50% 108%, rgba(229, 176, 74, 0.11), rgba(222, 120, 86, 0.06) 45%, transparent 72%),
-    radial-gradient(90% 45% at 12% -8%, rgba(30, 78, 82, 0.22), transparent 70%);
-}
-/* America's top-left flag: Church's Our Banner in the Sky, the sole left-corner accent on the
-   site (owner, 2026-12-18). Hangs on html::after (ignored by Chrome LCP), fetched only once
-   America/Schoolhouse is entered (data-sky, src/theme.ts), and fades smoothly on --flag. */
-html::after {
-  content: "";
-  position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh;
-  z-index: -1; pointer-events: none;
-  background: left top / min(100vw, 900px) auto no-repeat;
-  opacity: calc(var(--flag) * var(--sky-op) * 1.8);
-}
-:root { --sky-op: 0.2; }
-:root[data-theme="america"][data-sky] { --flag: 1; }
-:root[data-sky]::after { background-image: url("/american/art/am-sky-m.webp"); }
-@media (min-width: 900px) {
-  :root { --sky-op: 0.22; }
-  html::after { background-size: min(68vw, 1250px) auto; }
-  :root[data-sky]::after { background-image: url("/american/art/am-sky-d.webp"); }
-}
-/* First-paint right-side painting on each shelf's own pages (src/art.ts STILLS). */
-:root[data-art="america"] body::before { background-image: url("/american/art/am-meetinghouse-m.webp"); }
-@media (min-width: 900px) {
-  :root[data-art="america"] body::before { background-image: url("/american/art/am-meetinghouse-d.webp"); }
-  /* Wide first-paint stills sit at the bottom right; tall ones sit at right center. */
-  :root:is(:not([data-art]), [data-art="devotions"], [data-art="reformation"],
-    [data-art="classics"]) body::before {
-    background-position: right bottom; background-size: min(58vw, 920px) auto;
-  }
-}
-/* The shelf's own head on the home page carries a star, always: the hint of what lies there. */
-section.collection[data-theme="america"] .collection-head::before {
-  content: ""; display: inline-block; width: 0.62em; height: 0.62em; margin: 0 0.4em 0.08em 0;
-  background: var(--gold); clip-path: polygon(50.0% 0.0%, 61.8% 33.8%, 97.6% 34.5%, 69.0% 56.2%, 79.4% 90.5%, 50.0% 70.0%, 20.6% 90.5%, 31.0% 56.2%, 2.4% 34.5%, 38.2% 33.8%);
-}
-/* and Lérins Reformation's head a diamond, the ornament of its fronts */
-section.collection[data-theme="reformation"] .collection-head::before {
-  content: ""; display: inline-block; width: 0.56em; height: 0.56em; margin: 0 0.42em 0.1em 0;
-  background: var(--gold); clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
-}
-/* and the classics shelves' heads a round, the ornament of the theme */
-section.collection[data-theme="classics"] .collection-head::before {
-  content: ""; display: inline-block; width: 0.5em; height: 0.5em; margin: 0 0.44em 0.12em 0;
-  background: var(--gold); border-radius: 50%;
-}
-@media (prefers-reduced-motion: reduce) {
-  :root { transition: none; }
 }
 
 * { box-sizing: border-box; }
@@ -186,49 +81,6 @@ body {
   color: var(--ink);
   font: 18px/1.65 var(--font-serif);
   overflow-x: clip;
-}
-/* The painting behind every page: merecatholicity.com's own Home art (Augustine), set
-   by the rules that site proved (styles/main.css, "Sacred-art theme accents"). The base
-   colour sits on <html> so the transparent <body> shows a fixed layer behind the
-   content. The feather is baked into the image, never a CSS mask, so it is the same
-   at every window size: on a phone the whole painting is contained at the bottom; from
-   900px it stands in the right margin at 88vh. */
-body::before, .art {
-  content: "";
-  position: fixed;
-  /* Sized to the LARGE viewport (lvh), not inset: 0. A phone's address bar shows and
-     hides as the page scrolls, and a layer pinned to all four edges resized with it,
-     so the contained painting rescaled and jumped under the reader's thumb. 100lvh
-     is the height with the bars hidden and never changes while scrolling. */
-  top: 0; left: 0; right: 0;
-  height: 100vh;
-  height: 100lvh;
-  z-index: -1;
-  pointer-events: none;
-  background: url("/american/art/merecat-m.webp") center bottom / contain no-repeat;
-  opacity: var(--art-op);
-  transition: opacity var(--art-fade) ease-in-out;
-}
-:root { --art-op: 0.17; --art-fade: 1.6s; }
-/* America and the Schoolhouse paint their background four fifths brighter (owner, 2026-12-10). */
-:root[data-theme="america"] { --art-op: 0.306; }
-/* Dynamic crossfade layers (src/art.ts): each switch mounts a fresh .art layer at opacity 0,
-   fades it in over the outgoing layer, and removes the outgoing layer once faded out. */
-.art { opacity: 0; background-image: var(--art-m); }
-.art.on { opacity: var(--art-op); }
-body.art-turns::before { opacity: 0; }
-@media (min-width: 900px) {
-  :root { --art-op: 0.18; }
-  :root[data-theme="america"] { --art-op: 0.324; }
-  body::before, .art {
-    background-image: url("/american/art/merecat-d.webp");
-    background-position: right center;
-    background-size: auto 88vh;
-    background-size: auto 88lvh;
-  }
-  .art { background-image: var(--art-d); }
-  /* a wide painting stands whole at the bottom right, as on merecatholicity.com */
-  .art[data-wide] { background-position: right bottom; background-size: min(58vw, 920px) auto; }
 }
 #app { min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1; width: 100%; max-width: var(--measure); margin: 0 auto; padding: 0 var(--page-pad) 64px; }
@@ -266,23 +118,19 @@ p { overflow-wrap: break-word; }
 
 /* The hero is the logo's lockup set live: shield, name, the ruled dot, Vincent's rule. */
 .hero { text-align: center; padding: 48px 0 44px; display: flex; flex-direction: column; align-items: center; }
-.hero-shield { width: auto; height: clamp(150px, 24vw, 210px); filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55)); }
 .wordmark {
   margin: 22px 0 0; font: 500 clamp(1.9rem, 6.2vw, 3rem)/1.1 var(--font-caps);
-  letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold);
+   color: var(--gold);
 }
 .ornament { display: flex; align-items: center; gap: 12px; width: min(300px, 70%); margin: 16px 0 18px; }
 .ornament::before, .ornament::after { content: ""; flex: 1; border-top: 1px solid var(--gold); opacity: 0.7; }
 .ornament span { width: 5px; height: 5px; background: var(--gold); clip-path: var(--dot);
   transition: width 1.8s ease, height 1.8s ease, clip-path 1.8s ease; }
 :root[data-theme] .ornament span { width: 13px; height: 13px; }
-.motto-latin { margin: 0; font-size: clamp(1.05rem, 2.6vw, 1.35rem); font-style: italic; color: var(--gold); line-height: 1.4; }
-.motto-english { margin: 8px 0 0; font-size: clamp(0.95rem, 2vw, 1.05rem); color: var(--ink-soft); }
-.motto-source { margin: 6px 0 0; font: 0.8rem var(--font-sans); color: var(--faint); letter-spacing: 0.04em; }
 
 .rule-head {
   display: flex; align-items: center; gap: 16px; margin: 8px 0 32px;
-  font-weight: normal; font-size: 1.1rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted-c);
+  font-weight: normal; font-size: 1.1rem;  color: var(--muted-c);
 }
 .rule-head::before, .rule-head::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
 
@@ -297,10 +145,10 @@ p { overflow-wrap: break-word; }
 /* Each cover's own aspect ratio rides its <img> (views.ts), so its place is held before it loads. */
 .cover img { width: 100%; border-radius: 3px; box-shadow: var(--shadow-2); background: var(--cream); }
 .card-link .cover { margin-bottom: 10px; }
-.card-no { font: 600 0.72rem var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.card-no { font: 600 0.72rem var(--font-sans);  color: var(--gold); }
 .card-title { font-size: 1.12rem; line-height: 1.3; }
 .card-sub { font-size: 0.9rem; line-height: 1.4; color: var(--muted-c); }
-.card-author { font: 0.8rem var(--font-sans); color: var(--faint); letter-spacing: 0.05em; text-transform: uppercase; margin-top: 2px; }
+.card-author { font: 0.8rem var(--font-sans); color: var(--faint);  margin-top: 2px; }
 
 /* Buttons: the paperback green, the hardcover blue and the Kindle gold. */
 .btn {
@@ -330,13 +178,13 @@ p { overflow-wrap: break-word; }
   display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto;
   scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain;
   scrollbar-width: none; border-radius: 14px; position: relative;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); outline-offset: 4px;
+  box-shadow: 0 24px 60px color-mix(in srgb, var(--shade) 55%, transparent); outline-offset: 4px;
 }
 .featured-track::-webkit-scrollbar { display: none; }
 .slide {
   scroll-snap-align: start; scroll-snap-stop: always; position: relative; overflow: hidden; min-width: 0;
   display: grid; grid-template-columns: minmax(180px, 300px) 1fr; gap: clamp(24px, 5vw, 56px); align-items: center;
-  padding: clamp(28px, 5vw, 56px); background: rgba(25, 28, 32, 0.5); isolation: isolate;
+  padding: clamp(28px, 5vw, 56px); background: color-mix(in srgb, var(--surface) 50%, transparent); isolation: isolate;
   /* A held finger swipes: no iOS link preview, no Android image menu, no text selection to
      take the gesture over. */
   -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
@@ -351,16 +199,16 @@ p { overflow-wrap: break-word; }
 .slide-wash { position: absolute; inset: -40px; z-index: -1; opacity: 0.7; }
 .slide-wash img { width: 100%; height: 100%; object-fit: cover; filter: blur(42px) saturate(1.3) brightness(0.55); transform: scale(1.15); }
 .slide-wash::after { content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgba(15, 17, 19, 0.15), rgba(15, 17, 19, 0.72) 55%); }
+  background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 15%, transparent), color-mix(in srgb, var(--bg) 72%, transparent) 55%); }
 .slide-cover { display: block; }
-.slide-cover .cover img { box-shadow: 0 22px 50px rgba(0, 0, 0, 0.7); }
+.slide-cover .cover img { box-shadow: 0 22px 50px color-mix(in srgb, var(--shade) 70%, transparent); }
 .slide-text { min-width: 0; }
-.slide-kicker { margin: 0 0 12px; font: 600 0.78rem/1.4 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.slide-kicker { margin: 0 0 12px; font: 600 0.78rem/1.4 var(--font-sans);  color: var(--gold); }
 .slide-title { margin: 0; font-weight: normal; font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.12; }
 .slide-title a { color: var(--ink); text-decoration: none; }
 .slide-title a:hover { color: var(--gold); }
 .slide-sub { margin: 10px 0 0; font-style: italic; font-size: 1.1rem; line-height: 1.4; color: var(--ink-soft); }
-.slide-author { margin: 12px 0 0; font: 0.82rem var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-c); }
+.slide-author { margin: 12px 0 0; font: 0.82rem var(--font-sans);  color: var(--muted-c); }
 .slide-lead { margin: 18px 0 0; max-width: 58ch; color: var(--ink-soft); font-size: 1.05rem;
   display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 .slide-actions { margin: 24px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
@@ -408,7 +256,7 @@ p { overflow-wrap: break-word; }
   position: sticky; top: 10px; z-index: 1; margin: 0 0 8px;
   padding: 10px 12px; border: 1px solid var(--rule); border-radius: 16px;
   background: var(--surface);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--shade) 45%, transparent);
   transform: translateZ(0);
 }
 main > .filter:first-child { margin-top: 18px; }
@@ -418,9 +266,9 @@ main > .filter:first-child { margin-top: 18px; }
   font: 0.85rem var(--font-sans); color: var(--muted); text-decoration: none; white-space: nowrap;
 }
 .chips a:hover, .chips a[data-near] { color: var(--ink); border-color: var(--muted-c); }
-.chips a[aria-current="page"] { background: var(--gold); border-color: var(--gold); color: #1d160a; font-weight: 600; }
+.chips a[aria-current="page"] { background: var(--gold); border-color: var(--gold); color: var(--gold-on); font-weight: 600; }
 .filter-menu { display: none; align-items: center; gap: 10px; font: 0.8rem var(--font-sans); color: var(--faint);
-  letter-spacing: 0.08em; text-transform: uppercase; }
+   }
 .filter-menu select {
   flex: 1; min-width: 0; padding: 9px 12px; border: 1px solid var(--rule); border-radius: var(--radius);
   background: var(--surface); color: var(--ink); font: 16px var(--font-sans); letter-spacing: 0; text-transform: none;
@@ -442,11 +290,10 @@ main > .filter:first-child { margin-top: 18px; }
 .collection-intro h1 span { display: block; }
 .collection-intro .ornament { margin: 18px auto 20px; }
 .collection-intro > p:not(.ornament):not(.collection-kicker):not(.collection-tagline) { color: var(--ink-soft); text-align: left; }
-.collection-kicker { margin: 0; font: 600 0.75rem var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
+.collection-kicker { margin: 0; font: 600 0.75rem var(--font-sans);  color: var(--faint); }
 .collection-tagline { margin: 10px 0 0; font-style: italic; font-size: 1.15rem; color: var(--muted); }
 .part-head {
-  margin: 40px 0 24px; font: 600 0.8rem var(--font-sans); letter-spacing: 0.16em;
-  text-transform: uppercase; color: var(--gold);
+  margin: 40px 0 24px; font: 600 0.8rem var(--font-sans);  color: var(--gold);
 }
 /* A part's own line, where press.json gives one (Part.tagline): small and italic under the part's
    name. Its words (Part.about) stand on its titles' pages, under the cover (.part-words), never
@@ -501,7 +348,7 @@ main > .filter:first-child { margin-top: 18px; }
 }
 .anchor svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .anchor:hover, .anchor:focus-visible, .anchor[data-copied] { color: var(--gold); opacity: 1; }
-.anchor:active { background: rgba(203, 163, 106, 0.14); }
+.anchor:active { background: color-mix(in srgb, var(--gold) 14%, transparent); }
 @media (hover: none) { .anchor { opacity: 0.8; } }
 /* What a press did, said once at the foot of the window and read out politely. */
 .anchor-note {
@@ -519,15 +366,15 @@ main > .filter:first-child { margin-top: 18px; }
 /* The Featured view's door to a shelf's own page, after its picks (owner, 2026-12-16). */
 .shelf-all { margin: 32px 0 36px; text-align: center; }
 .shelf-all a { display: inline-flex; align-items: center; gap: 0.4em; padding: 10px 22px; border-radius: 999px;
-  border: 1px solid var(--gold); background: var(--gold); color: #1d160a; font: 600 0.95rem/1.2 var(--font-sans); text-decoration: none; }
+  border: 1px solid var(--gold); background: var(--gold); color: var(--gold-on); font: 600 0.95rem/1.2 var(--font-sans); text-decoration: none; }
 .shelf-all a::after { content: "→"; }
-.shelf-all a:hover { filter: brightness(1.08); color: #1d160a; }
+.shelf-all a:hover { filter: brightness(1.08); color: var(--gold-on); }
 
 /* A title's page. */
 /* Two ways back, each its own button: a finger must never hit one meaning the other. */
 .back { margin: 28px 0 12px; font: 0.9rem var(--font-sans); display: flex; flex-wrap: wrap; gap: 10px; }
 .back a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--rule);
-  border-radius: 999px; background: rgba(25, 28, 32, 0.6); text-decoration: none; }
+  border-radius: 999px; background: color-mix(in srgb, var(--surface) 60%, transparent); text-decoration: none; }
 .back a { color: var(--muted); text-decoration: none; }
 .back a::before { content: "←"; margin-right: 0.45em; }
 .back a:hover { color: var(--ink); }
@@ -539,14 +386,13 @@ main > .filter:first-child { margin-top: 18px; }
 /* A part's words, shared by its every title (Part.about; owner, 2026-11-28): under the cover, a
    quiet block quote a little smaller than the text, the part's name in small capitals above. */
 .part-words {
-  margin: 26px 0 0; padding: 2px 0 2px 18px; border-left: 2px solid rgba(203, 163, 106, 0.45);
+  margin: 26px 0 0; padding: 2px 0 2px 18px; border-left: 2px solid color-mix(in srgb, var(--gold) 45%, transparent);
   font-size: 0.95rem; line-height: 1.6; color: var(--muted); overflow-wrap: break-word;
 }
 .part-words p { margin: 0; }
 .part-words p + p { margin-top: 10px; }
 .part-words .part-words-name {
-  margin: 0 0 8px; font: 600 0.7rem/1.5 var(--font-sans); letter-spacing: 0.14em;
-  text-transform: uppercase; color: var(--faint);
+  margin: 0 0 8px; font: 600 0.7rem/1.5 var(--font-sans);  color: var(--faint);
 }
 /* A cover wrapped as a zoom trigger, with an optional swipeable Front/Back pager beneath it. */
 .cover-stage { position: relative; }
@@ -569,28 +415,28 @@ main > .filter:first-child { margin-top: 18px; }
 .cover-arrow {
   position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
   width: 38px; height: 38px; padding: 0 0 2px; border-radius: 999px;
-  border: 1px solid rgba(242, 236, 224, 0.24);
-  background: rgba(15, 17, 19, 0.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
   color: var(--ink); font: 1.45rem/1 var(--font-serif); cursor: pointer;
   display: grid; place-items: center; touch-action: manipulation;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--shade) 45%, transparent);
   transition: border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
 }
 .cover-prev { left: -16px; }
 .cover-next { right: -16px; }
-.cover-arrow:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); background: rgba(25, 28, 32, 0.92); }
+.cover-arrow:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); background: color-mix(in srgb, var(--surface) 92%, transparent); }
 .cover-arrow:disabled { opacity: 0.28; cursor: default; }
 .cover-switcher {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 12px;
 }
 .cover-pills {
   display: inline-flex; align-items: center; gap: 4px; padding: 3px;
-  border: 1px solid var(--rule); border-radius: 999px; background: rgba(25, 28, 32, 0.72);
+  border: 1px solid var(--rule); border-radius: 999px; background: color-mix(in srgb, var(--surface) 72%, transparent);
 }
 .cover-pill, .cover-zoom-btn {
   display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 5px 12px;
   border: 1px solid transparent; border-radius: 999px; background: transparent;
-  color: var(--muted); font: 600 0.73rem/1 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted); font: 600 0.73rem/1 var(--font-sans); 
   cursor: pointer; transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 .cover-dot { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid currentColor; flex: none; }
@@ -605,7 +451,7 @@ main > .filter:first-child { margin-top: 18px; }
   letter-spacing: 0.04em;
 }
 .cover-zoom-btn {
-  border-color: var(--rule); background: rgba(25, 28, 32, 0.72); color: var(--muted-c);
+  border-color: var(--rule); background: color-mix(in srgb, var(--surface) 72%, transparent); color: var(--muted-c);
 }
 .cover-zoom-btn svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .cover-zoom-btn:hover { color: var(--ink); border-color: var(--muted-c); }
@@ -618,12 +464,12 @@ main > .filter:first-child { margin-top: 18px; }
 .cover-plate { display: flex; align-items: center; justify-content: center; }
 .cover-plate img {
   display: block; max-width: 100%; max-height: 100%; width: auto; height: auto;
-  border-radius: 3px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  border-radius: 3px; box-shadow: 0 10px 28px color-mix(in srgb, var(--shade) 50%, transparent);
 }
 /* Many pictures: a dot each, the one shown a gold bar, and its name under them. */
 .cover-dots {
   display: inline-flex; align-items: center; gap: 0; padding: 3px 6px;
-  border: 1px solid var(--rule); border-radius: 999px; background: rgba(25, 28, 32, 0.72);
+  border: 1px solid var(--rule); border-radius: 999px; background: color-mix(in srgb, var(--surface) 72%, transparent);
 }
 .cover-dotbtn {
   display: grid; place-items: center; width: 20px; height: 30px; padding: 0; border: 0;
@@ -657,8 +503,8 @@ main > .filter:first-child { margin-top: 18px; }
   position: absolute; top: 25px; left: -17px; width: 168px; padding: 6px 0 5px; pointer-events: auto;
   transform: rotate(45deg); border: 0; border-top: 1px solid #cba36a; border-bottom: 1px solid #cba36a;
   background: linear-gradient(180deg, #a52121, #8b1a1a); color: #f9f3e6;
-  font: 600 0.7rem/1.2 var(--font-caps); letter-spacing: 0.14em; text-transform: uppercase; text-align: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45); cursor: pointer; touch-action: manipulation;
+  font: 600 0.7rem/1.2 var(--font-caps);  text-align: center;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--shade) 45%, transparent); cursor: pointer; touch-action: manipulation;
 }
 .look-inside:hover { background: linear-gradient(180deg, #b52626, #9a1d1d); }
 .look-inside:focus-visible { outline: 2px solid #f9f3e6; outline-offset: -4px; }
@@ -670,7 +516,7 @@ main > .filter:first-child { margin-top: 18px; }
 .cover-credit { margin: 10px 0 0; font: 0.78rem/1.45 var(--font-sans); color: var(--faint); text-align: center; }
 .cover-credit a { color: var(--faint); }
 .cover-credit a:hover { color: var(--ink); }
-.book-series { margin: 0 0 10px; font: 600 0.78rem/1.5 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.book-series { margin: 0 0 10px; font: 600 0.78rem/1.5 var(--font-sans);  color: var(--gold); }
 .book-series a { color: var(--gold); text-decoration: none; }
 .book-series a:hover { color: var(--ink); }
 .book-series span { color: var(--faint); font-weight: normal; }
@@ -679,12 +525,12 @@ main > .filter:first-child { margin-top: 18px; }
 .book-pending { font-style: italic; color: var(--faint); }
 .book h1 { margin: 0; font-weight: normal; font-size: clamp(1.9rem, 4.5vw, 2.7rem); line-height: 1.15; }
 .book-sub { margin: 10px 0 0; font-size: 1.2rem; line-height: 1.4; color: var(--ink-soft); font-style: italic; }
-.book-by { margin: 14px 0 0; font: 0.85rem var(--font-sans); color: var(--faint); letter-spacing: 0.05em; text-transform: uppercase; }
+.book-by { margin: 14px 0 0; font: 0.85rem var(--font-sans); color: var(--faint);  }
 .book-lead { margin-top: 24px; font-size: 1.15rem; color: var(--ink); }
 .book-lead p { margin: 0 0 12px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 32px; }
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -12px 0 28px; font: 0.85rem var(--font-sans); }
-.share-label { color: var(--faint); margin-right: 4px; letter-spacing: 0.05em; text-transform: uppercase; font-size: 0.75rem; }
+.share-label { color: var(--faint); margin-right: 4px;  font-size: 0.75rem; }
 .share a, .share button {
   color: var(--ink-soft); background: none; border: 1px solid var(--rule); border-radius: 999px;
   padding: 5px 12px; font: inherit; text-decoration: none; cursor: pointer;
@@ -696,23 +542,23 @@ main > .filter:first-child { margin-top: 18px; }
 .book-set {
   margin: 0 0 28px; padding: 18px 20px 20px;
   border: 1px solid color-mix(in srgb, var(--gold) 34%, var(--rule)); border-radius: var(--radius);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 6%, var(--surface)), rgba(25, 28, 32, 0.78));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 6%, var(--surface)), color-mix(in srgb, var(--surface) 78%, transparent));
   box-shadow: var(--shadow-1);
 }
 .book-set-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin: 0 0 14px; }
-.book-set-title { margin: 0; font: 600 0.76rem/1.4 var(--font-sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--gold); }
+.book-set-title { margin: 0; font: 600 0.76rem/1.4 var(--font-sans);  color: var(--gold); }
 .book-set-status { margin: 0; font: 0.8rem/1.4 var(--font-sans); color: var(--faint); }
 .book-set-avail, .book-set-live { color: var(--buy); font-weight: 600; }
 .book-set-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .book-set-item {
   display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: center; height: 100%;
   padding: 10px 12px; border: 1px solid var(--rule); border-radius: 6px;
-  background: rgba(15, 17, 19, 0.45); color: var(--ink); text-decoration: none;
+  background: color-mix(in srgb, var(--bg) 45%, transparent); color: var(--ink); text-decoration: none;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 .book-set-item:hover, .book-set-item:focus-visible {
   border-color: color-mix(in srgb, var(--gold) 65%, var(--rule));
-  background: rgba(32, 36, 42, 0.75); color: var(--ink);
+  background: color-mix(in srgb, var(--cream) 75%, transparent); color: var(--ink);
 }
 .book-set-item:hover .cover img { transform: translateY(-2px); }
 .book-set-item[aria-current="page"] {
@@ -722,7 +568,7 @@ main > .filter:first-child { margin-top: 18px; }
 .book-set-item .cover { display: block; width: 100%; }
 .book-set-item .cover img { border-radius: 2px; box-shadow: var(--shadow-1); }
 .book-set-meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.book-set-vol { font: 600 0.7rem/1.3 var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+.book-set-vol { font: 600 0.7rem/1.3 var(--font-sans);  color: var(--gold); }
 .book-set-tag { color: var(--ink-soft); font-weight: 500; letter-spacing: 0.04em; }
 .book-set-name {
   font: 0.9rem/1.32 var(--font-serif); color: var(--ink-soft);
@@ -749,7 +595,7 @@ main > .filter:first-child { margin-top: 18px; }
 /* From the publisher: A+ / interior showcase plates under the description (views.ts titlePage). */
 .book-gallery { border-top: 1px solid var(--rule); padding-top: 24px; margin-top: 24px; }
 .book-gallery h2 {
-  font: 0.75rem var(--font-sans); letter-spacing: 0.05em; text-transform: uppercase;
+  font: 0.75rem var(--font-sans); 
   color: var(--faint); margin: 0 0 16px;
 }
 .book-gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -766,7 +612,7 @@ main > .filter:first-child { margin-top: 18px; }
 }
 .book-authorities { border-top: 1px solid var(--rule); padding-top: 20px; margin-top: 16px; color: var(--muted); }
 .book-authorities > summary {
-  cursor: pointer; font: 0.75rem var(--font-sans); letter-spacing: 0.05em; text-transform: uppercase;
+  cursor: pointer; font: 0.75rem var(--font-sans); 
   color: var(--faint); list-style: none; display: inline-flex; align-items: center; gap: 8px;
 }
 .book-authorities > summary::-webkit-details-marker { display: none; }
@@ -786,7 +632,7 @@ main > .filter:first-child { margin-top: 18px; }
 .book-authorities-note { font: 0.82rem/1.45 var(--font-sans); color: var(--faint); margin: 14px 0 0; }
 .book-toc { border-top: 1px solid var(--rule); padding-top: 24px; margin-top: 8px; color: var(--muted); }
 .book-toc h2 {
-  font: 0.75rem var(--font-sans); letter-spacing: 0.05em; text-transform: uppercase;
+  font: 0.75rem var(--font-sans); 
   color: var(--faint); margin: 0 0 16px;
 }
 .book-toc h3 { font-weight: normal; font-style: italic; font-size: 1rem; color: var(--ink-soft); margin: 20px 0 6px; }
@@ -800,7 +646,7 @@ main > .filter:first-child { margin-top: 18px; }
   border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); border-radius: 12px;
   background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--gold) 12%, var(--surface)), var(--surface));
   box-shadow: var(--shadow-2); }
-.rec-heart { margin: 0; font-size: 1.7rem; line-height: 1; color: #e0566b; }
+.rec-heart { margin: 0; font-size: 1.7rem; line-height: 1; color: var(--accent); }
 .rec-thanks-head { margin: 4px 0 10px; font: 2.3rem/1.2 "Pinyon Script", var(--font-serif); color: var(--gold); }
 .rec-thanks p:not(.rec-heart):not(.rec-thanks-head) { margin: 0 0 12px; color: var(--ink-soft); }
 .rec-thanks strong { font-weight: 700; color: var(--ink); }
@@ -815,7 +661,7 @@ main > .filter:first-child { margin-top: 18px; }
 .rec-buy .btn { align-self: stretch; }
 .rec-buy .rec-aff { align-self: center; font-size: 0.7rem; }
 .btn-small { padding: 7px 12px; font-size: 0.82rem; }
-.rec-aff { font: 0.78rem var(--font-sans); letter-spacing: 0.05em; text-transform: uppercase; color: var(--faint); }
+.rec-aff { font: 0.78rem var(--font-sans);  color: var(--faint); }
 
 /* Plain pages. */
 .prose { max-width: 680px; margin: 48px auto 0; }
@@ -896,7 +742,7 @@ main > .filter:first-child { margin-top: 18px; }
     display: none; position: fixed; right: 24px; bottom: 24px; z-index: 50; margin: 0;
     width: 400px; max-width: calc(100vw - 48px); max-height: calc(100vh - 48px); overflow: auto;
     padding: 18px 22px 16px; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface);
-    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 18px 48px color-mix(in srgb, var(--shade) 55%, transparent);
   }
   .signup.is-open { display: block; animation: signup-rise 0.45s ease; }
   .signup .rule-head { margin: 0 28px 0 0; font-size: 1.05rem; }
@@ -932,7 +778,7 @@ main > .filter:first-child { margin-top: 18px; }
 @media (max-width: 720px) {
   .slide { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 22px; padding: 28px 20px 30px; }
   .slide-cover { width: 56%; max-width: 230px; }
-  .slide-wash::after { background: linear-gradient(180deg, rgba(15, 17, 19, 0.15), rgba(15, 17, 19, 0.75) 50%); }
+  .slide-wash::after { background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 15%, transparent), color-mix(in srgb, var(--bg) 75%, transparent) 50%); }
   .slide-lead { -webkit-line-clamp: 4; margin-left: auto; margin-right: auto; }
   .slide-actions { justify-content: center; }
   .book { grid-template-columns: 1fr; gap: 28px; }
@@ -956,7 +802,7 @@ main > .filter:first-child { margin-top: 18px; }
   .masthead { padding-top: 14px; padding-bottom: 14px; }
   .mark { height: 46px; }
   /* A long head ("Lérins Newman Collection") keeps one line and its rules on a phone. */
-  .rule-head { font-size: 0.95rem; letter-spacing: 0.1em; gap: 12px; text-align: center; }
+  .rule-head { gap: 12px; text-align: center; }
   .shelf { gap: 32px 16px; }
   .card-buy .soon-small { flex: 1 1 auto; justify-content: center; }
 }
@@ -985,9 +831,8 @@ main > .filter:first-child { margin-top: 18px; }
 .sched-week.now { border: 1px solid var(--gold); border-radius: 8px; opacity: 1; }
 .sched-date { font-size: 1rem; font-weight: normal; margin: 0; color: var(--ink); }
 .sched-week.now .sched-date::after { content: "This week"; display: block; margin-top: 4px; color: var(--gold);
-  font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
-.sched-lane h4 { margin: 0 0 4px; font-size: .75rem; font-weight: normal; letter-spacing: .08em;
-  text-transform: uppercase; color: var(--muted-c); }
+  font-size: .8rem;  }
+.sched-lane h4 { margin: 0 0 4px; font-size: .75rem; font-weight: normal;  color: var(--muted-c); }
 .sched-list { list-style: none; margin: 0; padding: 0; }
 .sched-list li { margin: 0 0 6px; color: var(--ink-soft); overflow-wrap: anywhere; }
 /* every title is a link to its listing, and looks it: a quiet underline at rest (owner, 2026-12-09) */
@@ -1039,7 +884,7 @@ main > .filter:first-child { margin-top: 18px; }
   .search-btn-bar .search-btn-text, .search-btn-top .search-btn-text, .search-btn kbd { display: none; }
   .masthead { position: relative; }
   .masthead:has(.search-btn-top) .brand { margin-right: 52px; }
-  .search-btn-top { position: absolute; top: 25px; right: var(--page-pad); background: rgba(25, 28, 32, 0.6); }
+  .search-btn-top { position: absolute; top: 25px; right: var(--page-pad); background: color-mix(in srgb, var(--surface) 60%, transparent); }
 }
 @media (max-width: 480px) { .search-btn-top { top: 16px; } }
 
@@ -1106,7 +951,7 @@ html.press-lightbox-open { overflow: hidden; }
    Animations, composited without it; a zoomed or panned picture is drawn afresh at its scale. */
 .lb-close, .lb-nav {
   position: fixed; z-index: 3; padding: 0; border: 1px solid rgba(242, 236, 224, 0.24); border-radius: 999px;
-  background: rgba(25, 28, 32, 0.86); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--surface) 86%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   color: var(--ink); cursor: pointer; display: grid; place-items: center; touch-action: manipulation;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
   transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
@@ -1123,14 +968,14 @@ html.press-lightbox-open { overflow: hidden; }
 .lb-next { right: 20px; }
 .lb-nav[hidden] { display: none; }
 .lb-close:hover, .lb-nav:hover, .lb-foot-step:hover {
-  border-color: var(--gold); color: var(--gold); background: rgba(32, 36, 42, 0.94);
+  border-color: var(--gold); color: var(--gold); background: color-mix(in srgb, var(--cream) 94%, transparent);
 }
 .lb-foot {
   /* centred by auto margins, not left: 50% + translate, which left it half the screen to wrap in */
   position: fixed; left: 0; right: 0; width: fit-content; margin: 0 auto; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 3;
   box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px;
   max-width: calc(100vw - 24px); padding: 7px 14px; border: 1px solid var(--rule); border-radius: 999px;
-  background: rgba(19, 22, 26, 0.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
   font: 0.82rem/1.3 var(--font-sans); color: var(--muted); touch-action: none;
 }
@@ -1139,7 +984,7 @@ html.press-lightbox-open { overflow: hidden; }
 .lb-pills[hidden] { display: none; }
 .lb-pill {
   min-height: 28px; min-width: 28px; padding: 3px 10px; border: 1px solid var(--rule); border-radius: 999px;
-  background: rgba(25, 28, 32, 0.72); color: var(--muted); font: 600 0.72rem/1 var(--font-sans);
+  background: color-mix(in srgb, var(--surface) 72%, transparent); color: var(--muted); font: 600 0.72rem/1 var(--font-sans);
   letter-spacing: 0.04em; cursor: pointer; touch-action: manipulation;
   transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 }
@@ -1160,7 +1005,7 @@ html.press-lightbox-open { overflow: hidden; }
     position: fixed; right: 86px; top: 50%; transform: translateY(-50%); z-index: 3;
     display: flex; flex-direction: column; align-items: center; gap: 10px;
     padding: 12px 9px; border: 1px solid rgba(242, 236, 224, 0.2); border-radius: 999px;
-    background: rgba(19, 22, 26, 0.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--surface) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55); color: var(--muted);
     user-select: none; touch-action: none;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -1180,12 +1025,12 @@ html.press-lightbox-open { overflow: hidden; }
   .lb-mouse-wheel { stroke: var(--gold); transition: transform 0.18s ease; }
   .lb-zoom-rail.is-scrolling .lb-mouse-wheel { transform: translateY(2px); }
   .lb-zoom-hint-text {
-    font: 600 0.62rem/1 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase;
+    font: 600 0.62rem/1 var(--font-sans); 
     color: var(--gold);
   }
   .lb-zoom-btn {
     width: 30px; height: 30px; padding: 0; border: 1px solid var(--rule); border-radius: 999px;
-    background: rgba(25, 28, 32, 0.82); color: var(--ink); font: 500 1.1rem/1 var(--font-sans);
+    background: color-mix(in srgb, var(--surface) 82%, transparent); color: var(--ink); font: 500 1.1rem/1 var(--font-sans);
     display: grid; place-items: center; cursor: pointer;
     transition: border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
   }
@@ -1263,8 +1108,187 @@ html.press-lightbox-open { overflow: hidden; }
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .lb-foot-step {
     display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0 0 2px;
-    border: 1px solid var(--rule); border-radius: 999px; background: rgba(25, 28, 32, 0.85);
+    border: 1px solid var(--rule); border-radius: 999px; background: color-mix(in srgb, var(--surface) 85%, transparent);
     color: var(--ink); font: 1.15rem/1 var(--font-serif); cursor: pointer; touch-action: manipulation;
   }
   .lb-foot-step[hidden] { display: none; }
+}
+
+/* ---------------------------------------------------------------------------------------------
+   The two looks. What follows is laid over the plain page above: first what both share, then the
+   dark look's painting, gilt and walnut, then the light look's ink and red.
+   --------------------------------------------------------------------------------------------- */
+body { font-size: 17px; line-height: 1.7; }
+.card-title, .slide-title, .book h1 { letter-spacing: -0.005em; }
+.btn, .soon, .avail, .search-btn, .shelf-all a, .back a { border-radius: 3px; }
+.btn { font-weight: 600; }
+.soon { border: 1px solid color-mix(in srgb, currentColor 45%, transparent); background: none; }
+.soon-small { padding: 3px 10px; font-size: 0.8rem; font-weight: 400; }
+.avail { border-color: var(--buy); background: var(--buy); color: var(--buy-on); }
+.btn-quiet, .btn-quiet:hover { border-color: var(--muted-c); }
+.btn-kindle, .btn-kindle:hover { border-color: color-mix(in srgb, var(--kindle-on) 55%, transparent); }
+
+/* The masthead: the name, the doors, the search and the switch. */
+.masthead { background: none; border-bottom: 1px solid var(--rule); padding-block: 14px; }
+.mark { height: 44px; width: auto; }
+.brand-name { font: 400 1.35rem/1.1 var(--font-serif); color: var(--ink); letter-spacing: 0; }
+.nav { align-items: center; gap: 6px 24px; font-size: 1rem; }
+.nav a { font-family: var(--font-serif); color: var(--ink); }
+.mode-btn {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; margin: 0 -8px 0 -14px; padding: 0;
+  border: 0; border-radius: 3px; background: none; color: inherit; cursor: pointer; touch-action: manipulation;
+}
+.mode-btn:hover { color: var(--gold); }
+.mode-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mode-moon, [data-mode="light"] .mode-sun { display: none; }
+[data-mode="light"] .mode-moon { display: block; }
+
+/* Home opens on the hero, the width of the window, and the hero carries the name: the masthead lies
+   over it and leaves its own name out. */
+#app:has(.hero) .masthead { position: absolute; left: 0; right: 0; z-index: 3; border: 0; }
+#app:has(.hero) .brand { display: none; }
+#app:has(.hero) .nav { margin-left: auto; }
+.hero { margin-inline: calc(50% - 50vw); padding: 0 var(--page-pad); position: relative; isolation: isolate; }
+.hero-eagle { width: clamp(150px, 17vw, 230px); height: auto; }
+.wordmark { margin: 0; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.hero-tag { margin: 0; }
+
+.rule-head { margin: 56px 0 22px; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; color: var(--ink); }
+.rule-head::before, .rule-head::after { content: none; }
+.signup .rule-head { font-size: 1.3rem; }
+
+/* The shelves: every cover stands on one line, whatever its shape, so a row has one floor. */
+.shelf { gap: 44px 0; margin-inline: -14px; }
+.card { max-width: none; gap: 10px; }
+.card-link, .card-buy { padding-inline: 14px; }
+.card-link .cover { position: relative; display: flex; align-items: flex-end; aspect-ratio: 1000 / 1510; margin: 0 -14px 24px; padding-inline: 14px; }
+.card-link .cover img { border-radius: 1px; }
+.card-title { font-size: 1.08rem; }
+.card-sub { font-size: 0.86rem; }
+.card-no, .card-author { font: 0.84rem/1.4 var(--font-sans); }
+.card-no { color: var(--gold); }
+.collection-head, .collection-intro h1 { font-weight: 400; letter-spacing: 0; color: var(--ink); }
+.collection-head { font-size: clamp(1.5rem, 3vw, 2rem); }
+.collection-head a { color: inherit; }
+.collection-intro h1 { font-size: clamp(2rem, 6vw, 3.2rem); }
+.collection-tag { margin-bottom: 22px; }
+.part-head { font: 400 1.35rem/1.25 var(--font-serif); color: var(--ink); }
+.ornament { display: none; }
+
+/* The filter: words, the one in force underlined. */
+.filter { border-radius: 0; border-width: 1px 0; box-shadow: none; top: 0; background: var(--bg); }
+.chips { gap: 4px 26px; align-items: center; }
+.chips a { padding: 8px 0 5px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; font: 1rem var(--font-serif); color: var(--muted); }
+.chips a:hover, .chips a[data-near] { border-color: var(--rule); }
+.chips a[aria-current="page"] { background: none; color: var(--ink); border-color: var(--gold); font-weight: 400; }
+.search-btn-chip { border-color: transparent; }
+
+/* The carousel: the book stands at the left, its words beside it. */
+.featured { margin: 0; }
+.featured-track { border-radius: 0; box-shadow: none; }
+.slide { align-items: end; padding: 28px clamp(16px, 5vw, 64px) 0; background: none; gap: clamp(24px, 6vw, 80px); }
+.slide-wash { display: none; }
+.slide-cover .cover img { border-radius: 1px; }
+.slide-text { align-self: center; padding-bottom: 24px; }
+.slide-kicker { font: 0.95rem/1.4 var(--font-sans); }
+.slide-title { font-size: clamp(1.8rem, 4.4vw, 3.1rem); }
+.slide-author { font-size: 0.95rem; }
+.slide-more::after { content: none; }
+.featured.is-live .slide .cover img { transform: none; }
+
+.motto { margin: 36px 0 0; padding: 0 0 0 22px; border-left: 3px solid var(--gold); }
+.motto p { margin: 0; font-size: 1.25rem; line-height: 1.5; color: var(--ink); }
+.motto cite { display: block; margin-top: 8px; font: 0.9rem/1.5 var(--font-sans); color: var(--faint); }
+
+.colophon .mark { height: 56px; }
+.colophon-name { font: 400 1.15rem var(--font-serif); color: var(--ink); letter-spacing: 0; }
+
+/* Dark: Banner in the sky. The painting is the masthead, gilt is the eagle's and the buttons' alone,
+   and the books stand on walnut. */
+:root:not([data-mode="light"]) .hero {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  min-height: clamp(440px, 46vw, 720px); padding-top: 72px;
+  background: url("/american/art/sky-1600.webp") center 38% / cover;
+}
+@media (min-width: 1400px), (min-width: 800px) and (min-resolution: 1.5dppx) {
+  :root:not([data-mode="light"]) .hero { background-image: url("/american/art/sky-2400.webp"); }
+}
+/* the dusk behind the name, so it reads over the stripes, and the hills going down into the page */
+:root:not([data-mode="light"]) .hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(60% 46% at 50% 54%, rgba(16, 12, 20, 0.72), rgba(16, 12, 20, 0.34) 60%, transparent),
+    linear-gradient(rgba(11, 18, 33, 0.62), transparent 24%, transparent 72%, var(--bg)); }
+:root:not([data-mode="light"]) .hero-eagle { filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.6)); }
+:root:not([data-mode="light"]) .wordmark { margin-top: 10px; font-size: clamp(1.9rem, 6.3vw, 5.4rem); line-height: 1.05;
+  text-transform: uppercase; color: #fff6e6; text-shadow: 0 2px 3px rgba(0, 0, 0, 0.55), 0 4px 26px rgba(0, 0, 0, 0.6); }
+:root:not([data-mode="light"]) .hero-tag { margin-top: 12px; font-size: clamp(1.1rem, 2.1vw, 1.6rem); color: #fbeedb; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85); }
+:root:not([data-mode="light"]) #app:has(.hero) .nav a { text-shadow: 0 1px 5px rgba(0, 0, 0, 0.8); }
+:root:not([data-mode="light"]) .search-btn-top { border-color: var(--gold); background: var(--gold); color: var(--gold-on); padding: 6px 14px 6px 10px; font: 1rem var(--font-serif); }
+:root:not([data-mode="light"]) .search-btn-top svg { color: inherit; }
+:root:not([data-mode="light"]) .search-btn-top kbd { color: inherit; background: none; border-color: color-mix(in srgb, var(--gold-on) 45%, transparent); }
+:root:not([data-mode="light"]) .rule-head:not(.signup .rule-head) { justify-content: center; }
+:root:not([data-mode="light"]) .featured-track { border-bottom: 20px solid; border-image: var(--wood) 20; }
+:root:not([data-mode="light"]) .card-link .cover::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12px; height: 12px;
+  background: var(--wood); box-shadow: 0 8px 14px rgba(0, 0, 0, 0.5); }
+:root:not([data-mode="light"]) .card-link .cover img { box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6); }
+
+/* Light: Pamphleteer. Wood type across the page, Franklin's snake of 1754 under it, black ink on
+   white, and one red for the books to stand on. */
+[data-mode="light"] .hero { display: flex; flex-direction: column; align-items: center; padding-top: 76px; }
+[data-mode="light"] .hero-eagle { display: none; }
+[data-mode="light"] .wordmark, [data-mode="light"] .brand-name, [data-mode="light"] .colophon-name {
+  color: transparent; overflow: hidden; white-space: nowrap; font-size: 0; aspect-ratio: 4858 / 481; background: #0c0c0c;
+  -webkit-mask: url("/american/brand/wordmark.svg") left center / 100% 100% no-repeat;
+  mask: url("/american/brand/wordmark.svg") left center / 100% 100% no-repeat;
+}
+[data-mode="light"] .wordmark { width: min(100%, 1240px); }
+[data-mode="light"] .brand-name { width: clamp(190px, 24vw, 300px); }
+[data-mode="light"] .colophon-name { width: 240px; }
+[data-mode="light"] :is(.brand, .colophon) .mark { display: none; }
+[data-mode="light"] .brand-tag { margin-top: 5px; font: 0.9rem/1.3 var(--font-serif); color: var(--ink); }
+[data-mode="light"] .hero-tag { margin-top: 14px; font-size: clamp(1.25rem, 2.7vw, 2.1rem); line-height: 1.2; color: #0c0c0c; }
+[data-mode="light"] .hero::after { content: ""; width: min(100%, 1240px); aspect-ratio: 3002 / 175; margin-top: 18px;
+  background: url("/american/brand/snake.svg") center / 100% 100% no-repeat; }
+[data-mode="light"] .masthead { border-bottom: 3px solid #0c0c0c; }
+[data-mode="light"] .nav a { font: 1rem var(--font-sans); }
+[data-mode="light"] .nav a[aria-current="page"] { font-weight: 700; border-color: transparent; }
+[data-mode="light"] .search-btn-top { border: 0; padding: 4px 0; color: var(--ink); font-size: 1rem; }
+[data-mode="light"] .search-btn-top kbd { display: none; }
+[data-mode="light"] .search-btn svg { color: currentColor; }
+[data-mode="light"] .filter { border-width: 3px 0 1px; border-color: #0c0c0c var(--rule) var(--rule); padding-inline: 0; }
+[data-mode="light"] .chips { justify-content: flex-start; }
+[data-mode="light"] .chips a { font: 1rem var(--font-sans); }
+[data-mode="light"] .chips a[aria-current="page"] { font-weight: 700; border-color: #0c0c0c; }
+[data-mode="light"] .head-line-c { justify-content: flex-start; }
+[data-mode="light"] .head-line-c::before { content: none; }
+[data-mode="light"] .collection-tag { text-align: left; }
+[data-mode="light"] .shelf-all { text-align: left; }
+[data-mode="light"] .shelf-all a { background: #0c0c0c; border-color: #0c0c0c; }
+[data-mode="light"] .featured-track { background: #8f0d12; }
+[data-mode="light"] .slide { --ink: #fff; --ink-soft: #fff; --muted-c: #f6dcd9; --gold: #fff; --buy: #fff; --buy-on: #0c0c0c; --soon-on: #fff; --accent: #fff;
+  padding-block: clamp(24px, 4vw, 48px); align-items: center; }
+[data-mode="light"] .slide-text { padding: 0; }
+[data-mode="light"] .slide-title a:hover { text-decoration: underline; color: #fff; }
+[data-mode="light"] .slide-cover .cover img { box-shadow: 0 4px 14px rgba(40, 0, 0, 0.5); }
+[data-mode="light"] .card-link .cover { margin-bottom: 8px; padding-block: 18px; aspect-ratio: auto; background: #8f0d12; }
+[data-mode="light"] .card-link .cover img { box-shadow: 0 2px 8px rgba(40, 0, 0, 0.45); }
+[data-mode="light"] .card-no { color: var(--faint); }
+[data-mode="light"] :is(.btn-kindle, .btn-kindle:hover) { border-color: #0c0c0c; }
+
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .nav { gap: 4px 16px; }
+  .masthead .search-btn-top { position: static; }
+  .masthead:has(.search-btn-top) .brand { margin-right: 0; }
+  #app:has(.hero) .nav { margin: 0 auto; }
+  :root:not([data-mode="light"]) .hero { min-height: 118vw; padding-top: 96px; background-image: url("/american/art/sky-tall.webp"); background-position: center; }
+  :root:not([data-mode="light"]) .wordmark { font-size: 12.4vw; }
+  :root:not([data-mode="light"]) .search-btn-top { padding: 0; }
+  .slide { align-items: start; }
+  /* on a phone the words stand under the book, so the board is the cover's own */
+  :root:not([data-mode="light"]) .featured-track { border: 0; }
+  :root:not([data-mode="light"]) .slide { padding-inline: 0; }
+  :root:not([data-mode="light"]) .slide-cover { width: 100%; max-width: none; display: flex; justify-content: center; border-bottom: 14px solid; border-image: var(--wood) 14; }
+  :root:not([data-mode="light"]) .slide-cover .cover { width: 56%; max-width: 230px; }
+  :root:not([data-mode="light"]) .slide-text { padding-inline: var(--page-pad); }
+  .shelf { gap: 32px 0; }
 }
