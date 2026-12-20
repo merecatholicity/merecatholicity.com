@@ -106,27 +106,40 @@ function fileFor(el: HTMLElement, src: string): string {
     return slow || needed <= Number(el.dataset.filmW) / 2 ? src.replace(/\.mp4$/, "-sm.mp4") : src;
 }
 
-/** The film is over: the drawing is ink from now on, and its film goes once the ink has painted (no blink). */
+/** The film is over: the drawing is ink from now on. The film holds its last frame until the ink, the same
+ *  picture, is decoded and painted under it, then fades out over it and goes: removed any sooner, the strip
+ *  under the books showed a blank flash while its ink mask was still decoding (owner, 2026-12-20: "no
+ *  flash"). An ink still that will not load leaves the film on its last frame, which is the ink too. */
 function finish(el: HTMLElement, c: Cut) {
     const src = el.dataset.film;
-    if (src) inked.add(src);
     c.done = true;
     near.unobserve(el);
     inView.unobserve(el);
-    if (src) inkNow(el, src);
-    c.on = false;
-    // The other drawings of this film, on this page and not yet started, are ink from now too.
-    if (src) for (const other of document.querySelectorAll<HTMLElement>(FILMS)) {
-        const o = cuts.get(other);
-        if (other !== el && other.dataset.film === src && !o?.video) {
-            cuts.set(other, { done: true, on: false, seen: false });
-            inkNow(other, src);
+    if (!src) return;
+    const pic = new Image();
+    pic.src = ink(src);
+    pic.decode().then(() => {
+        inked.add(src);
+        inkNow(el, src);
+        // The other drawings of this film, on this page and not yet started, are ink from now too.
+        for (const other of document.querySelectorAll<HTMLElement>(FILMS)) {
+            const o = cuts.get(other);
+            if (other !== el && other.dataset.film === src && !o?.video) {
+                cuts.set(other, { done: true, on: false, seen: false });
+                inkNow(other, src);
+            }
         }
-    }
-    requestAnimationFrame(() => {
-        c.video?.remove();
-        c.video = undefined;
-    });
+        // Two frames: the ink is painted under the film before the film starts to fade.
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            const video = c.video;
+            if (!video) return;
+            c.on = false;
+            video.classList.remove("on");
+            const gone = () => { video.remove(); if (c.video === video) c.video = undefined; };
+            video.addEventListener("transitionend", gone, { once: true });
+            setTimeout(gone, 600);                              // no transition (reduced motion, a hidden tab)
+        }));
+    }, () => {});
 }
 
 /** Make the drawing's film, beside it, and put it to the view's observer. */
@@ -135,7 +148,7 @@ function make(el: HTMLElement, c: Cut | undefined) {
     if (!c || c.done || c.video) return;
     const src = el.dataset.film;
     if (!src) return;
-    new Image().src = ink(src);                                 // the ink, here when the film ends
+    new Image().src = ink(src);                                 // the ink, fetched now, here when the film ends
     const video = document.createElement("video");
     video.className = "cut-film";
     video.muted = true;

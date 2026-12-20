@@ -662,7 +662,7 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
             data-zoom-hd=${t.coverHd ? `/covers/${t.cover}-hd.webp` : nothing}
             data-zoom-alt="Front cover of ${t.title}"
             data-zoom-caption="Front cover"
-            aria-label="Zoom front cover of ${t.title}">${cover(t, "(max-width: 720px) 70vw, 340px", true)}</button>${t.backCover ? html`
+            aria-label="Zoom front cover of ${t.title}">${cover(t, "(max-width: 720px) min(70vw, 260px), 340px", true)}</button>${t.backCover ? html`
           <button type="button" class="cover-zoom cover-slide cover-zoom-back"
             data-cover-panel="back"
             data-cover-label="Back cover"
@@ -671,7 +671,7 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
             data-zoom-alt="Back cover of ${t.title}"
             data-zoom-caption="Back cover"
             aria-label="Zoom back cover of ${t.title}">${coverPicture(t.backCover, `Back cover of ${t.title}`,
-              t.backCoverSize ?? t.coverSize, "(max-width: 720px) 70vw, 340px", false, false)}</button>` : nothing}${
+              t.backCoverSize ?? t.coverSize, "(max-width: 720px) min(70vw, 260px), 340px", false, false)}</button>` : nothing}${
           plates.map(g => html`
           <button type="button" class="cover-zoom cover-slide cover-plate"
             data-cover-panel=${isSpread(g) ? "spread" : "plate"}
@@ -704,7 +704,7 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
         data-zoom-hd=${t.coverHd ? `/covers/${t.cover}-hd.webp` : nothing}
         data-zoom-alt="Front cover of ${t.title}"
         data-zoom-caption="Front cover"
-        aria-label="Zoom front cover of ${t.title}">${cover(t, "(max-width: 720px) 70vw, 340px", true)}</button><p class="cover-hint">Click cover to zoom</p>`)}${t.coverCredit ? html`
+        aria-label="Zoom front cover of ${t.title}">${cover(t, "(max-width: 720px) min(70vw, 260px), 340px", true)}</button><p class="cover-hint">Click cover to zoom</p>`)}${t.coverCredit ? html`
         <p class="cover-credit">Front after <a href=${t.coverCredit.source} rel="noopener" target="_blank">a photograph</a>
           by ${t.coverCredit.by}, <a href=${t.coverCredit.licenceUrl} rel="license noopener" target="_blank">${
           t.coverCredit.licence}</a>, adapted.</p>` : nothing}${partWords(partOf(t, cat))}</div>

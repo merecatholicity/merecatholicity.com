@@ -398,7 +398,7 @@ p { overflow-wrap: break-word; }
   border: 1px solid var(--rule); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 72%, transparent);
 }
 .cover-dotbtn {
-  display: grid; place-items: center; width: 20px; height: 30px; padding: 0; border: 0;
+  display: grid; place-items: center; width: 24px; height: 32px; padding: 0; border: 0;
   background: none; color: var(--muted); cursor: pointer; touch-action: manipulation;
 }
 .cover-dotbtn::before {
