@@ -2,9 +2,7 @@
 # named by a hash of its own bytes (scripts/build.ts), so a changed file is a new URL.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
-# The home page's film: its folder is versioned (hero-v1), so a new cut is a new folder, and every
+# The home page's film: its folder is versioned (hero-v2), so a new cut is a new folder, and every
 # file in a folder is kept for ever.
 /american/video/*
   Cache-Control: public, max-age=31536000, immutable
-/american/video/*.m3u8
-  Content-Type: application/vnd.apple.mpegurl

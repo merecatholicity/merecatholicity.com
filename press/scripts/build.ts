@@ -186,11 +186,8 @@ for (const f of js.outputFiles) {
     writeFileSync(join(DIST, jsName), f.text);
   } else writeFileSync(f.path, f.text);
 }
-// The search must stay out of the first load: only the entry may be fetched by every page. The film's
-// player, hls.js, is a chunk of its own too (america/src/hero.ts imports it only when the film starts): three
-// files on American Paperbacks, the entry, the search and hls.js; the Lérins site has no film: two.
-const want = VIEW === "america" ? 3 : 2;
-if (!jsName || js.outputFiles.length !== want) throw new Error(`expected ${want} files (the entry, the search chunk${want === 3 ? " and the hls.js chunk" : ""}), got ${js.outputFiles.map(f => f.path).join(", ")}`);
+// The search must stay out of the first load: only the entry may be fetched by every page.
+if (!jsName || js.outputFiles.length !== 2) throw new Error(`expected the entry and the search chunk, got ${js.outputFiles.map(f => f.path).join(", ")}`);
 
 // The site's faces (its look.ts), each named by its hash like everything under assets/
 // (static/_headers makes those immutable). The stylesheet names one by a placeholder the build

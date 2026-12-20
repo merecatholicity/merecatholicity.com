@@ -527,8 +527,10 @@ function home(cat: Catalogue, shown: number): TemplateResult {
     <section class="hero">
       <div class="hero-art">
         <div class="hero-frame" aria-hidden="true">
-          <div class="hero-still"></div>
-          <video class="hero-video" data-hls="/american/video/hero-v1/master.m3u8" muted playsinline preload="none"
+          <img class="hero-still" src="/american/brand/hero-pencil-960.webp" width="1920" height="568" alt=""
+            srcset="/american/brand/hero-pencil-480.webp 480w, /american/brand/hero-pencil-960.webp 960w, /american/brand/hero-pencil-1920.webp 1920w"
+            sizes="(min-width: 1304px) 1240px, calc(100vw - 2 * clamp(16px, 4vw, 32px))" fetchpriority="high" decoding="async">
+          <video class="hero-video" data-film-base="/american/video/hero-v2/" muted playsinline preload="none"
             disablepictureinpicture disableremoteplayback></video>
         </div>
         <h1 class="hero-name" tabindex="-1">${press.name}</h1>

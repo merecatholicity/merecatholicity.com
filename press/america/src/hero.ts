@@ -3,29 +3,24 @@
 // frame, an alpha mask of the words) is what paints first, and what stays for anyone who should not get
 // motion, or whose connection is too slow for it.
 //
-// The film streams as HLS (static/american/video/hero-v1/: master.m3u8 and four sizes, 142p to 568p, each
-// in five 2 second segments that start on a key frame):
-// - Safari, and every browser on an iPhone or iPad, plays the playlist itself (given the one size's own
-//   playlist, chosen below);
-// - elsewhere hls.js (its light build, a chunk of its own, fetched only now) plays it through Media
-//   Source Extensions;
-// either way the size is chosen once, from the screen and the connection: never larger than the picture
-// needs, a step down on a phone, and never one the link cannot carry (the browser's own estimate of it, at
-// half, against what each size really averages). hls.js may then step DOWN if the link fails it, never up
-// (a film that changed size midway would show it). The first frame needs only the first 2 second segment,
-// fetched in parallel with the hls.js file itself.
+// The film is four plain MP4 files (static/american/video/hero-v2/: 142p, 284p, 426p and 568p, each the
+// whole five seconds, its index at the front so it plays as it arrives). The size is chosen once, from the
+// screen and the connection: never larger than the picture needs, a step down on a phone, and never one the
+// link cannot carry (the browser's own estimate of it, at half, against what each size really averages).
+// It was HLS played by hls.js until 2026-12-20: for five seconds chosen once, a player of 370 KB fetched
+// before the first frame was most of the page's weight and the whole of its slowest paint.
 //
 // The still stays, and no video is fetched at all, when: the visitor asks for reduced motion or less data
 // (Save-Data), the connection reports itself 2G or slower than half a megabit, or it takes a round trip
 // over a second and a half. If the film is going to play but the connection proves too slow after all (no
 // frame within 8 seconds, or the picture stalling for good), it is dropped for the rest of the visit: the
-// video goes, hls.js is destroyed and the element emptied, leaving the still.
+// video goes and the element is emptied, leaving the still.
 //
 // The film starts at once when the home view is drawn (src/app.ts has waited for the load and an idle
 // moment before it hydrates), pauses when off screen or in a hidden tab, and goes on when it is seen again.
 // It ends on its last frame, the bold drawing, and is never played again. The site is a single page app,
 // and the film must not restart each time the visitor comes back to the home page: leaving home PARKS the
-// player (the same <video>, its hls.js and its buffer, paused in a hidden holder outside the drawn page),
+// player (the same <video> and its buffer, paused in a hidden holder outside the drawn page),
 // and the home view drawn again takes it back in place of its fresh placeholder, resuming from the frame it
 // stopped at, with no new request, no re-fade and no new listeners. A parked player is let go after ten
 // minutes, when reduced motion is switched on, or on a fatal error (then it is the still).
@@ -33,7 +28,6 @@
 // The wrapper (.hero-art) carries every state as data-film for the stylesheet to read: "waiting" (the view's
 // own, until the player is here), "loading", "playing", "ended", "still". Nothing else in hero.ts writes the
 // page: Lit draws the view, and its video element may change its classes here alone.
-import type Hls from 'hls.js';
 import { StallWatch } from './stall.ts';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -49,12 +43,11 @@ type Film = 'waiting' | 'loading' | 'playing' | 'ended' | 'still';
 interface Connection { saveData?: boolean; effectiveType?: string; downlink?: number; rtt?: number }
 const connection = (): Connection | undefined => (navigator as Navigator & { connection?: Connection }).connection;
 
-/** The ladder (static/american/video/hero-v1/master.m3u8), by height, its width at that height (the film is
-    1920 x 568), and what each size averages in kilobits a second (the master playlist's AVERAGE-BANDWIDTH), to
-    choose before the playlist has been fetched. */
+/** The sizes (static/american/video/hero-v2/<height>p.mp4), by height, the width at that height (the film is
+    1920 x 568), and what each averages in kilobits a second (its bytes over its five seconds). */
 const HEIGHTS = [142, 284, 426, 568];
 const WIDTHS = [480, 960, 1440, 1920];
-const AVERAGE_KBPS = [146, 371, 729, 1188];
+const AVERAGE_KBPS = [111, 370, 772, 1268];
 const START_WITHIN_MS = 8_000;      // no frame by then: the connection is too slow
 const STALLS_ALLOWED = 2;           // lasting stalls (src/stall.ts) beyond this: too slow
 
@@ -90,20 +83,11 @@ function wanted(video: HTMLVideoElement): number {
     return Math.min(want, cap, carry);
 }
 
-/** Fetch what the first frame needs, at once and beside the hls.js file (all the names are the ladder's),
-    so by the time hls.js asks for them they are in the browser's cache. */
-function warm(url: string, height: number) {
-    const sized = url.replace(/master\.m3u8$/, `${height}p/`);
-    for (const u of [url, `${sized}index.m3u8`, `${sized}init.mp4`, `${sized}seg-0.m4s`]) {
-        fetch(u).then(r => r.arrayBuffer()).catch(() => {});
-    }
-}
-
 /** The wrapper the element's every state is put on. */
 const wrapperOf = (video: HTMLVideoElement) => video.closest<HTMLElement>('.hero-art');
 
 interface Active {
-    video: HTMLVideoElement; art: HTMLElement; hls?: Hls; timer?: number; watch: StallWatch; stop: () => void;
+    video: HTMLVideoElement; art: HTMLElement; timer?: number; watch: StallWatch; stop: () => void;
     /** The film's state (data-film on the wrapper). */
     film: Film;
     /** The film is over: it holds its last frame and is never played again. */
@@ -121,23 +105,13 @@ let abandoned = false;
 const PARK_MS = 10 * 60 * 1000;
 let holderEl: HTMLElement | undefined;
 const holder = () => holderEl ??= Object.assign(document.body.appendChild(document.createElement('div')), { id: 'hero-park', hidden: true });
-let hlsjs: Promise<typeof Hls | null> | undefined;
-
-/** hls.js, in its light build: esbuild gives a dynamic import a chunk of its own, so no page fetches it
-    before the film needs it, and no tag in the page names it. hls.js keeps the types of its whole class at
-    the package's root (its "light" export names no declaration file), so the import says its own. */
-const load = () => hlsjs ??= (import(/* hls.js's light build: the class below, its own file */
-    'hls.js/light' as string) as Promise<{ default: typeof Hls }>).then(
-    module => (module.default.isSupported() ? module.default : null),
-    () => null);
-
 /** Put the film's state on its wrapper: the one thing the CSS (site.css) reads. */
 function setFilm(a: Active, film: Film) {
     a.film = film;
     a.art.setAttribute('data-film', film);
 }
 
-/** Leave the still: the video goes, hls.js is destroyed and the element emptied. */
+/** Leave the still: the video goes and the element is emptied. */
 function giveUp(a: Active, why = '', permanent = false) {
     if (active !== a) return;
     if (permanent) abandoned = true;
@@ -147,8 +121,6 @@ function giveUp(a: Active, why = '', permanent = false) {
     a.watch.stop();
     a.video.classList.remove('on');
     a.video.pause();
-    a.hls?.destroy();
-    a.hls = undefined;
     a.video.removeAttribute('src');
     a.video.load();
     setFilm(a, 'still');
@@ -156,8 +128,6 @@ function giveUp(a: Active, why = '', permanent = false) {
     if (a.parked) a.video.remove();
     active = null;
 }
-
-const fullyBuffered = (v: HTMLVideoElement) => v.buffered.length > 0 && v.buffered.end(v.buffered.length - 1) >= (v.duration || Infinity) - 0.2;
 
 /** The visitor is leaving the home page: take the player out of the page, paused, before the page is
     redrawn (call it ahead of the new view). The same element goes to a hidden holder in one task, so
@@ -169,7 +139,6 @@ export function parkHero(root: ParentNode) {
     a.watch.stop();
     a.video.pause();
     holder().append(a.video);
-    if (a.hls && !fullyBuffered(a.video)) a.hls.stopLoad();     // a film still arriving waits, too
     a.parkTimer = window.setTimeout(() => giveUp(a, 'parked for ten minutes'), PARK_MS);
     say('parked at', a.video.currentTime.toFixed(2));
 }
@@ -182,7 +151,6 @@ function unpark(a: Active, slot: HTMLVideoElement, art: HTMLElement) {
     a.art = art;
     slot.replaceWith(a.video);                                  // one task: not removed, not reset
     setFilm(a, a.film);
-    if (a.hls && !fullyBuffered(a.video)) a.hls.startLoad(a.video.currentTime);
     if (!a.started) a.begin?.();
     else if (!a.ended) a.resume();
     say('resumed at', a.video.currentTime.toFixed(2));
@@ -196,7 +164,7 @@ export function heroFilm(root: ParentNode) {
 }
 
 function settle(root: ParentNode) {
-    const video = root.querySelector<HTMLVideoElement>('video.hero-video[data-hls]');
+    const video = root.querySelector<HTMLVideoElement>('video.hero-video[data-film-base]');
     if (!video) {
         if (active && !active.parked && !active.video.isConnected) giveUp(active, 'removed from the page');
         return;
@@ -248,7 +216,7 @@ function settle(root: ParentNode) {
             const first = a.film !== 'playing';
             setFilm(a, 'playing');
             video.classList.add('on');
-            if (first) say('playing', video.videoWidth + 'x' + video.videoHeight, 'via', a.hls ? 'hls.js' : 'native HLS');
+            if (first) say('playing', video.videoWidth + 'x' + video.videoHeight, video.currentSrc);
         });
         // Once, it holds its last frame (the bold drawing) and is never played again.
         on(video, 'ended', () => {
@@ -259,49 +227,12 @@ function settle(root: ParentNode) {
             say('ended');
         });
         on(video, 'waiting', () => { if (a.film === 'playing') { say('waiting at', video.currentTime.toFixed(2)); a.watch.waiting(); } });
-        const url = video.dataset.hls!;
-        // What the first frame needs is fetched now, beside the hls.js file, not one after the other.
-        warm(url, HEIGHTS[wanted(video)]);
-        // The size is chosen once, from the screen and the link, so the native player is given that
-        // size's own playlist, not the master.
-        const playNative = () => {
-            video.src = url.replace(/master\.m3u8$/, `${HEIGHTS[wanted(video)]}p/index.m3u8`);
-            say('native HLS,', video.src);
-            video.play().catch(() => {});
-        };
-        const native = video.canPlayType('application/vnd.apple.mpegurl') !== '';
-        // Safari, and every browser on an iPhone or iPad (all Apple's engine), play HLS themselves.
-        // Chrome now does too, but it starts at the smallest size and picks no better, so hls.js plays it there.
-        if (native && /Apple/.test(navigator.vendor)) return playNative();
-        const HlsJs = await load();
-        if (active !== a || !video.isConnected) return giveUp(a);
-        if (!HlsJs) { say('hls.js unavailable', native ? '(native HLS instead)' : ''); return native ? playNative() : giveUp(a, 'no hls.js and no native HLS', true); }
-        const hls = new HlsJs({
-            autoStartLoad: false,
-            enableWorker: false,                        // fragmented MP4 needs no transmuxing: no worker, no blob: worker
-            // A first guess from the browser's own estimate of the link, when it has one.
-            abrEwmaDefaultEstimate: (connection()?.downlink || 5) * 1_000_000 * 0.8,
-            maxBufferLength: 12,                        // the whole film (5 s) is fetched at once
-            backBufferLength: Infinity,                 // it stays buffered: a return to home fetches nothing
-        });
-        a.hls = hls;
-        hls.on(HlsJs.Events.ERROR, (_, error) => { say('hls error', error.type, error.details, error.fatal ? '(fatal)' : ''); if (error.fatal) giveUp(a, `hls ${error.details}`, true); });
-        hls.once(HlsJs.Events.MEDIA_ATTACHED, () => hls.loadSource(url));
-        hls.once(HlsJs.Events.MANIFEST_PARSED, () => {
-            // The size chosen from the screen and the link, in the playlist's own figures: the largest
-            // that is no taller than the picture needs and averages less than the link can carry.
-            const target = HEIGHTS[wanted(video)], kbps = usableKbps();
-            let level = 0;
-            hls.levels.forEach((l, i) => { if (l.height <= target && (l.averageBitrate || l.bitrate) / 1000 <= kbps) level = i; });
-            say('level', hls.levels[level]?.height + 'p of', hls.levels.map(l => l.height + 'p').join(', '), 'for a', video.clientWidth + 'x' + video.clientHeight, 'box on about', Math.round(kbps * 2 / 100) / 10, 'Mbps');
-            // It starts there and may only step DOWN if the link fails it: a film that moved up midway
-            // would show a change of quality.
-            hls.startLevel = level;
-            hls.autoLevelCapping = level;
-            hls.startLoad(0);
-            if (!a.ended) video.play().catch(() => {});
-        });
-        hls.attachMedia(video);
+        // The size is chosen once, from the screen and the link, and that one file is played.
+        video.preload = 'auto';
+        video.src = `${video.dataset.filmBase}${HEIGHTS[wanted(video)]}p.mp4`;
+        say('size', video.src, 'for a', video.clientWidth + 'x' + video.clientHeight, 'box on about', Math.round(usableKbps() * 2 / 100) / 10, 'Mbps');
+        on(video, 'error', () => giveUp(a, 'the file would not play', true));
+        if (!a.ended) video.play().catch(() => {});
     };
     a.begin = () => void start();
 
@@ -314,7 +245,7 @@ function settle(root: ParentNode) {
     let visible = true;
     const sync = () => {
         if (a.ended) return;
-        if (!video.src && !a.hls) return;
+        if (!video.src) return;
         if (visible && !document.hidden && !still.matches) video.play().catch(() => {});
         else video.pause();
     };

@@ -1073,11 +1073,10 @@ body { font-size: 17px; line-height: 1.7; }
 .hero-frame { grid-area: 1 / 1; position: relative; aspect-ratio: 1920 / 568; }
 /* The still is the film's first frame, the pencil draft (owner, 2026-12-20: "use the pencil image we had as
    the fallback incase the video never plays"): it paints first and stays wherever the film does not play. */
-.hero-still {
-  position: absolute; inset: 0; background: var(--ink);
-  -webkit-mask: url("/american/brand/hero-pencil.webp") center / 100% 100% no-repeat;
-  mask: url("/american/brand/hero-pencil.webp") center / 100% 100% no-repeat;
-}
+.hero-still { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The still is black pencil on clear ground, an image so it is the first thing painted; in the dark look
+   it turns light, as the film does. */
+:root[data-mode="dark"] .hero-still { filter: invert(1); }
 .hero-art[data-film="playing"] .hero-still, .hero-art[data-film="ended"] .hero-still { display: none; }
 .hero-video {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; mix-blend-mode: multiply;

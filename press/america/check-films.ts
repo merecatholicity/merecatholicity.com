@@ -33,7 +33,7 @@ if (!read("404.html").includes(at("kite", 640))) miss('dist-america/404.html has
 
 // The hero is its own film (src/hero.ts): a drawing in it would be a second, playing over the first.
 for (const hero of page.match(/<div class="hero[\s\S]*?<\/section>/g) ?? [])
-  if (hero.includes("data-film")) miss("dist-america/index.html has a film in the hero");
+  if (/data-film="[^"]*\.mp4"/.test(hero)) miss("dist-america/index.html has a film in the hero");
 
 // The player rides the page's entry (america/src/cutfilm.ts, a static import of app.ts): its classes alone
 // name it ("cut-film"), with the small size and the ink the film ends on.
