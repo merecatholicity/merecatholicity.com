@@ -37,6 +37,9 @@ const connection = (): Connection | undefined => (navigator as Navigator & { con
 
 const cuts = new WeakMap<HTMLElement, Cut>();
 /** The drawings that have inked this page load, by their data-film: they are ink wherever they are drawn. */
+/** The drawings with a film: an element whose data-film names one. (The hero's .hero-art keeps its film's
+ *  state in a data-film of its own, a word, never a file: src/hero.ts.) */
+const FILMS = '[data-film$=".mp4"]';
 const inked = new Set<string>();
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 /** The films' small size: the slow links and the small drawings. */
@@ -96,7 +99,7 @@ function finish(el: HTMLElement, c: Cut) {
     if (src) inkNow(el, src);
     c.on = false;
     // The other drawings of this film, on this page and not yet started, are ink from now too.
-    if (src) for (const other of document.querySelectorAll<HTMLElement>("[data-film]")) {
+    if (src) for (const other of document.querySelectorAll<HTMLElement>(FILMS)) {
         const o = cuts.get(other);
         if (other !== el && other.dataset.film === src && !o?.video) {
             cuts.set(other, { done: true, on: false, seen: false });
@@ -152,7 +155,7 @@ function make(el: HTMLElement, c: Cut | undefined) {
 
 /** Every film now in the page, by its drawing. */
 const each = (fn: (el: HTMLElement, c: Cut) => void) => {
-    for (const el of document.querySelectorAll<HTMLElement>("[data-film]")) {
+    for (const el of document.querySelectorAll<HTMLElement>(FILMS)) {
         const c = cuts.get(el);
         if (c) fn(el, c);
     }
@@ -181,8 +184,8 @@ export function cutFilms(root: HTMLElement): void {
     if (still.matches || connection()?.saveData) return;
     near.disconnect();
     inView.disconnect();
-    const here = new Set(root.querySelectorAll<HTMLElement>("[data-film]"));
-    for (const el of document.querySelectorAll<HTMLElement>("[data-film]")) {
+    const here = new Set(root.querySelectorAll<HTMLElement>(FILMS));
+    for (const el of document.querySelectorAll<HTMLElement>(FILMS)) {
         if (here.has(el)) continue;
         cuts.get(el)?.video?.pause();                           // drawn over: its film waits with it
     }
