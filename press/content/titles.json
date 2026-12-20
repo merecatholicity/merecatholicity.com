@@ -11813,6 +11813,33 @@
       {
         "src": "aplus/mcguffeys-primer-first-and-second-readers/02-spread-02.webp",
         "alt": "Second Reader Lessons XVI and XVII, A Kind Brother with its engraving and the poem My Good-for-nothing, with the Editors' footnotes"
+      },
+      {
+        "src": "aplus/mcguffeys-primer-first-and-second-readers/01-hero.webp",
+        "alt": "Front cover of McGuffey's Eclectic Primer, First and Second Readers, Revised Edition",
+        "caption": {
+          "headline": "McGuffey's Eclectic Primer, First and Second Readers",
+          "headline2": "Three books of the Revised Edition in the order a child read them",
+          "body": "The Primer begins with the alphabet and words of two or three letters. The First Reader carries the child on through short lessons with slate work, and the Second Reader brings longer stories and poems by Alice Cary, Mary Mapes Dodge and Alfred Tennyson, among others. This annotated edition prints all three whole on pages of 8.5 by 11 inches, with the wood engravings of the lessons and an introduction for the teacher."
+        }
+      },
+      {
+        "src": "aplus/mcguffeys-primer-first-and-second-readers/02-last-lesson.webp",
+        "alt": "Wood engraving of a teacher at her desk and four small children standing with their books",
+        "caption": {
+          "headline": "A Picture With the Lesson",
+          "headline2": "168 wood engravings of children, animals, farm and school",
+          "body": "The First Reader's Preface says its pictures were designed and engraved for the lessons in which they occur, and many serve for talk before the reading begins. This edition reproduces them from the printed page, each where the lesson has it. The notes, more than 200, explain old customs and money and name the writers of verses the books print unsigned."
+        }
+      },
+      {
+        "src": "aplus/mcguffeys-primer-first-and-second-readers/03-words-and-lesson.webp",
+        "alt": "Cuts of the page: marked words and sentences from the Primer, a marked word list, Second Reader",
+        "caption": {
+          "headline": "Word Lists Marked for Their Sounds",
+          "headline2": "One key of marks for all three books",
+          "body": "A Primer lesson gives its words at the head of the page, then a picture and the reading, set in large type. The Second Reader divides its longer words into syllables and marks the accent. The editors' Pronunciation Key explains each mark with the book's own words, and the First Reader's Suggestions to Teachers set out the Phonic Method, the Word Method and the two combined."
+        }
       }
     ]
   },
