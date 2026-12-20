@@ -3,7 +3,7 @@
 //   - which slide is in view (an IntersectionObserver on the row), marked `is-active`, which
 //     the stylesheet uses to bring its words in, and the dots follow
 //   - the arrows and dots, which scroll the row to a slide
-//   - a slow turn, every SEVEN seconds, paused while the reader hovers, focuses or touches
+//   - a slow turn, the first THREE seconds after the page is ready, then every SEVEN, paused while the reader hovers, focuses or touches
 //     it, while the tab is hidden, and never at all under prefers-reduced-motion; any hand on
 //     it (a touch, a trackpad's swipe, a mouse drag) starts the wait again
 //   - a mouse drags the row like a finger (a finger needs nothing: the row is native), and a
@@ -19,6 +19,8 @@
 // a hop away removes it, and its timer and observer stop with it.
 
 const TURN = 7000;
+/** The first turn comes sooner: a whole TURN on a page just opened read as a carousel that did not move. */
+const FIRST_TURN = 3000;
 const bound = new WeakSet<Element>();
 
 export function bindCarousel(root: ParentNode) {
@@ -175,14 +177,16 @@ export function bindCarousel(root: ParentNode) {
   track.addEventListener("pointerup", release);
   track.addEventListener("pointercancel", release);
 
-  let timer: ReturnType<typeof setInterval> | undefined;
-  function restart() {
-    clearInterval(timer);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  // A hand on the row waits a whole TURN again; only the page's first turn is FIRST_TURN away.
+  function restart(wait = TURN) {
+    clearTimeout(timer);
     if (still || n < 2) return;
-    timer = setInterval(() => {
-      if (!track!.isConnected) { clearInterval(timer); seen.disconnect(); return; }
+    timer = setTimeout(function turn() {
+      if (!track!.isConnected) { seen.disconnect(); return; }
       if (!held && !document.hidden) step(1);
-    }, TURN);
+      timer = setTimeout(turn, TURN);
+    }, wait);
   }
-  restart();
+  restart(FIRST_TURN);
 }
