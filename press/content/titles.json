@@ -3945,7 +3945,21 @@
       },
       {
         "src": "aplus/daily-readings-for-the-year-journaling-edition/01-desk-snapshot.webp",
-        "alt": "The Journaling Edition lying on a wooden desk by a window, beside a fountain pen, reading glasses and a cup of coffee"
+        "alt": "The Journaling Edition on a wooden desk by a window, beside a fountain pen, glasses and coffee",
+        "caption": {
+          "headline": "Daily Readings for the Year: Journaling Edition",
+          "headline2": "Oswald Chambers, in the London text of 1927",
+          "body": "Every day of the year has a page to itself. The date, the title and the verse stand at the head, the whole reading follows in two columns, and college-ruled lines run below it to the foot of the page. Biddy Chambers made the 366 readings from her shorthand notes of her husband's talks. The book is 8.5 by 11 inches, with an introduction, Mrs. Chambers's two indexes and an index of the Scripture cited."
+        }
+      },
+      {
+        "src": "aplus/daily-readings-for-the-year-journaling-edition/02-durham-in-winter.webp",
+        "alt": "Photograph of about 1857: Durham Cathedral above the River Wear, with snow on the banks and roofs",
+        "caption": {
+          "headline": "A Picture and a Sentence for Each Month",
+          "headline2": "British churches, chapels and abbeys, 1803 to about 1920",
+          "body": "Each month opens on a full page of its own, with a drawing, engraving or photograph of a British church, chapel or abbey and one sentence of Chambers from that month's readings. January has Durham Cathedral in the snow, photographed by Henry Holden about 1857. July has the chapel of King's College in Aberdeen, the city where Chambers was born. A note at the back tells of each picture, its maker and the place it shows."
+        }
       }
     ]
   },
