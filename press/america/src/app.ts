@@ -16,6 +16,7 @@ import { bindCover, fitCover } from "./cover.ts";
 import { bindLightbox, bindCoverPager, resetCoverView } from "./lightbox.ts";
 import { bindSchedule } from "./schedule.ts";
 import { bindSearch } from "./searchbox.ts";
+import { heroFilm, parkHero } from "./hero.ts";
 import { FIRST_SECTIONS, headTags, metaOf, nav, page, routeOf, sections, sectionsThrough } from "./views.ts";
 
 const root = document.getElementById("app");
@@ -76,6 +77,7 @@ if (cat && root) {
     measureStick();
     fitCover();
     bindSchedule(root);
+    heroFilm(root);
     more.disconnect();
     const marker = root.querySelector("main > .more");
     if (marker) more.observe(marker);
@@ -102,6 +104,8 @@ if (cat && root) {
   const show = (to: string, hop: boolean, hash = "") => {
     path = to;
     resetCoverView();
+    // leaving home takes the film out of the page first, paused (src/hero.ts); coming back, watch() puts it back
+    if (routeOf(to, cat).kind !== "home") parkHero(root);
     draw();
     head(routeOf(to, cat), hop && !hash);
     if (hash) reveal(hash);

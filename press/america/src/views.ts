@@ -525,9 +525,15 @@ function home(cat: Catalogue, shown: number): TemplateResult {
   const all = sections(cat);
   return html`
     <section class="hero">
-      <h1 class="wordmark" tabindex="-1">${press.name}</h1>
-      <p class="hero-tag">${press.tagline}</p>
-      <div class="frieze" aria-hidden="true"></div>
+      <div class="hero-art">
+        <div class="hero-frame" aria-hidden="true">
+          <div class="hero-still"></div>
+          <video class="hero-video" data-hls="/american/video/hero-v1/master.m3u8" muted playsinline preload="none"
+            disablepictureinpicture disableremoteplayback></video>
+        </div>
+        <h1 class="hero-name" tabindex="-1">${press.name}</h1>
+        <p class="hero-tag">${press.tagline}</p>
+      </div>
     </section>
     ${featured(cat)}
     ${menu(cat)}
