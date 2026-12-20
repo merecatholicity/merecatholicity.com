@@ -3380,6 +3380,7 @@
     "subtitle": "Journaling Edition",
     "author": "Thomas à Kempis",
     "format": "Paperback",
+    "workbook": true,
     "listed": "2026-12-17",
     "cover": "the-imitation-of-christ-journaling-edition",
     "collection": {
@@ -3838,6 +3839,7 @@
     "subtitle": "Journaling Edition, with the Scriptures and the Devotional Classics Tozer Read",
     "author": "A. W. Tozer",
     "format": "Paperback",
+    "workbook": true,
     "listed": "2026-11-14",
     "cover": "the-pursuit-of-god-journaling-edition",
     "collection": {
@@ -3907,6 +3909,7 @@
     "title": "Daily Readings for the Year: Journaling Edition",
     "author": "Oswald Chambers",
     "format": "Paperback",
+    "workbook": true,
     "listed": "2026-12-17",
     "cover": "daily-readings-for-the-year-journaling-edition",
     "collection": {

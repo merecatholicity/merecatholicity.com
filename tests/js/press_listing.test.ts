@@ -49,6 +49,18 @@ test('the title page draws the points as a list above the paragraphs, in the des
   assert.ok(!noPoints.includes('book-points'));
 });
 
+test('a workbook\'s paperback button says Buy Workbook, on its own page and in the carousel (owner, 2026-12-20)', () => {
+  const amazon = 'https://www.amazon.com/dp/B0HWZFWM5B';
+  const draw = (t: Title, kind: 'title' | 'home') => flat(page(kind === 'title' ? { kind, title: t } : { kind },
+    { ...cat, titles: [t], press: { ...cat.press, featured: [t.slug] } })).replace(/\s+/g, ' ');
+  for (const kind of ['title', 'home'] as const) {
+    const w = draw({ ...book, amazon, workbook: true }, kind);
+    assert.ok(w.includes('Buy Workbook') && !w.includes('Paperback on Amazon'), kind);
+    const p = draw({ ...book, amazon }, kind);
+    assert.ok(p.includes('Paperback on Amazon') && !p.includes('Buy Workbook'), kind);
+  }
+});
+
 test('the structured data carries the description without its tags', () => {
   const d = JSON.stringify(jsonLd({ kind: 'title', title: book }, cat));
   assert.ok(d.includes('In Heretics he took on his day.'));
