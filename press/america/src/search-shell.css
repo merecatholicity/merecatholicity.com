@@ -1,0 +1,50 @@
+/* The search's dialog (src/searchbox.ts): a panel high on a desktop's screen, the whole screen on a
+   phone. The page's script carries these (scripts/build.ts minifies them into it) and puts them in
+   at the first press; the rows' own come with the search (src/search.css). */
+.search-esc {
+  font: 0.72rem/1.4 var(--font-sans); color: var(--faint); border: 1px solid var(--rule); border-radius: 5px;
+  padding: 0 6px; background: var(--surface);
+}
+.search-keys { display: none; }
+.sr-empty { margin: 0; padding: 30px 16px 12px; text-align: center; color: var(--ink-soft); }
+.sr-empty p { margin: 0; }
+.sr-empty .sr-empty-hint { margin-top: 6px; font-size: 0.9rem; color: var(--faint); }
+.search {
+  width: min(680px, calc(100vw - 32px)); max-width: none; max-height: none; margin: 9vh auto auto;
+  padding: 0; border: 0; background: transparent; color: var(--ink); overflow: visible;
+}
+.search::backdrop { background: rgba(6, 7, 8, 0.62); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+:root:has(.search[open]) { overflow: hidden; }
+.search-panel {
+  display: flex; flex-direction: column; max-height: min(80vh, 760px); overflow: hidden;
+  background: rgba(25, 28, 32, 0.97); border: 1px solid var(--rule); border-radius: 16px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+}
+.search[open] .search-panel { animation: search-in 0.16s ease-out; }
+@keyframes search-in { from { opacity: 0; transform: translateY(-8px) scale(0.99); } }
+.search-bar { display: flex; align-items: center; gap: 12px; padding: 12px 14px 12px 18px; border-bottom: 1px solid var(--rule); }
+.search-bar svg { flex: none; color: var(--gold); }
+.search-bar input {
+  flex: 1; min-width: 0; margin: 0; padding: 8px 0; border: 0; outline: 0; background: transparent;
+  color: var(--ink); font: 1.2rem var(--font-serif); -webkit-appearance: none; appearance: none;
+}
+.search-bar input::placeholder { color: var(--faint); }
+.search-bar input::-webkit-search-cancel-button { display: none; }
+.search-close { flex: none; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.search-close:hover .search-esc { color: var(--ink); border-color: var(--muted-c); }
+/* "Cancel" names the button everywhere; a desktop shows the key instead and keeps the word for a screen reader */
+.search-cancel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.search-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 6px 8px 10px; }
+
+@media (max-width: 720px) {
+  .search { width: 100vw; height: 100dvh; margin: 0; }
+  .search-panel { height: 100%; max-height: none; border: 0; border-radius: 0; background: var(--bg); box-shadow: none; }
+  .search[open] .search-panel { animation: search-up 0.2s ease-out; }
+  .search-bar { padding: max(8px, env(safe-area-inset-top)) var(--page-pad) 8px; gap: 10px; }
+  .search-bar input { font-size: 1.1rem; }
+  .search-esc { display: none; }
+  .search-cancel { position: static; width: auto; height: auto; overflow: visible; clip-path: none; display: inline-block; padding: 10px 2px 10px 8px; font: 1rem var(--font-sans); color: var(--gold); }
+  .search-body { padding: 4px 6px calc(16px + env(safe-area-inset-bottom)); }
+}
+@keyframes search-up { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { .search[open] .search-panel { animation: none; } }

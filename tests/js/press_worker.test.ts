@@ -39,9 +39,9 @@ test('a redirect never shows the folder, and www goes to the bare domain', async
   assert.deepEqual([www.status, www.headers.get('Location')], [301, 'https://americanpaperbacks.com/about/?a=1']);
 });
 
-test('the shared folders skip the worker, the same ones the mount shares', () => {
+test('the folders that skip the worker are the ones the mount knows', () => {
   const skipped = [...readFileSync(join(press, 'wrangler.jsonc'), 'utf8').matchAll(/"!\/([a-z]+)\/\*"/g)].map(m => m[1]);
-  const shared = /SHARED = new Set\(\[([^\]]*)\]/.exec(readFileSync(join(press, 'scripts/mount.ts'), 'utf8'))![1];
+  const shared = [...readFileSync(join(press, 'scripts/mount.ts'), 'utf8').matchAll(/(?:SHARED|PRESS_ONLY) = new Set\(\[([^\]]*)\]/g)].map(m => m[1]).join();
   assert.deepEqual(skipped.sort(), [...shared.matchAll(/"([a-z]+)"/g)].map(m => m[1]).sort());
 });
 

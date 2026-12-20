@@ -1,7 +1,7 @@
 // One worker, two domains (2026-12-20): the host a reader typed picks the storefront. The press's
-// own host gets dist/ as it always did; americanpaperbacks.com gets the view scripts/mount.ts put
-// under dist/_america/ (src/cut.ts), at its own root. The pictures, the scripts and the cards are
-// shared and named alike in both, and never reach this code (wrangler.jsonc, run_worker_first).
+// own host gets dist/ as it always did; americanpaperbacks.com gets the site scripts/mount.ts put
+// under dist/_america/, at its own root. The pictures, the scripts and the cards stand under names
+// that hold one file for both hosts, and never reach this code (wrangler.jsonc, run_worker_first).
 // The default export is the only one: the runtime refuses a worker that exports a plain value.
 
 import { MOUNT } from "./cut.ts";

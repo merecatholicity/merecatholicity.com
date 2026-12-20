@@ -3,8 +3,8 @@
 // robots.txt.
 //
 //   node scripts/build.ts            (PRESS_URL=... to build for another origin)
-//   node scripts/build.ts america    the storefront content/views/america.json cuts from the
-//                                    same catalogue (src/cut.ts), into dist-america/
+//   node scripts/build.ts america    American Paperbacks, into dist-america/: the same books
+//                                    (src/cut.ts), drawn wholly by its own folder, america/
 //
 // Deterministic: nothing here reads the clock. Dates come from content/titles.json, and
 // asset names carry content hashes, so a rebuild of the same sources gives the same bytes.
@@ -16,16 +16,25 @@ import { build, transformSync } from "esbuild";
 import { render } from "@lit-labs/ssr";
 import { collectResultSync } from "@lit-labs/ssr/lib/render-result.js";
 import { saleLink, type Catalogue, type Press, type Route, type Schedule, type Title } from "../src/types.ts";
-import { cutCatalogue, type View } from "../src/cut.ts";
+import { cutCatalogue, type Site } from "../src/cut.ts";
+import type { Look } from "../src/look.ts";
 import { validateCatalogue } from "../src/validate.ts";
-import { cardMaker } from "./cards.ts";
-import { artOf, headTags, jsonLd, metaOf, page, pathOf, shelves, themeOf } from "../src/views.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const VIEW = process.argv[2];
+if (VIEW && VIEW !== "america") throw new Error(`no site "${VIEW}"`);
 const OUT = VIEW ? `dist-${VIEW}` : "dist";
 const DIST = join(ROOT, OUT);
 const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
+
+// Where this site's look lives. The two share nothing here but the shape of it: a change to one
+// site's pages, styles, scripts or pictures cannot reach the other (tests/js/press_split.test.ts).
+const OWN = VIEW ? { src: `${VIEW}/src`, cards: `${VIEW}/cards.ts`, static: `${VIEW}/static` }
+  : { src: "src", cards: "scripts/cards.ts", static: "static" };
+const { artOf, headTags, jsonLd, metaOf, page, pathOf, shelves, themeOf } =
+  await import(join(ROOT, OWN.src, "views.ts")) as typeof import("../src/views.ts");
+const { look } = await import(join(ROOT, OWN.src, "look.ts")) as { look: Look };
+const { cardMaker } = await import(join(ROOT, OWN.cards)) as typeof import("./cards.ts");
 
 const whole: Catalogue = { press: JSON.parse(read("content/press.json")) as Press,
   titles: (JSON.parse(read("content/titles.json")) as Title[]).slice().sort((a, b) => b.listed.localeCompare(a.listed)) };
@@ -36,7 +45,7 @@ try { statSync(join(ROOT, "content/schedule.json")); whole.schedule = JSON.parse
 catch (e) { if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e; }
 validateCatalogue(whole);
 // A view is cut from the catalogue once the whole of it holds, and is held to the same rules.
-const cat = VIEW ? cutCatalogue(whole, JSON.parse(read(`content/views/${VIEW}.json`)) as View) : whole;
+const cat = VIEW ? cutCatalogue(whole, JSON.parse(read(`${VIEW}/site.json`)) as Site) : whole;
 if (VIEW) validateCatalogue(cat);
 const { press, titles } = cat;
 if (process.env.PRESS_URL) press.url = process.env.PRESS_URL.replace(/\/$/, "");
@@ -158,14 +167,14 @@ const abs = (p: string) => new URL(p, press.url + "/").href;
 // The client bundle, and the search cut from it as a chunk of its own (src/searchbox.ts imports it
 // only when a reader reaches for it). esbuild names both by their bytes, like everything under assets/.
 const js = await build({
-  entryPoints: [join(ROOT, "src/app.ts")], bundle: true, format: "esm", minify: true, splitting: true,
+  entryPoints: [join(ROOT, OWN.src, "app.ts")], bundle: true, format: "esm", minify: true, splitting: true,
   outdir: join(DIST, "assets"), entryNames: "app-[hash]", chunkNames: "chunk-[hash]",
   target: "es2022", write: false, legalComments: "none", logLevel: "warning",
   // the search's styles ride in the scripts, never in a page: the dialog's in the entry (src/searchbox.ts
   // puts them in at the first press), the rows' in the search's chunk (src/search.ts)
   define: {
-    SEARCH_SHELL_CSS: JSON.stringify(transformSync(read("src/search-shell.css"), { loader: "css", minify: true }).code.trim()),
-    SEARCH_CSS: JSON.stringify(transformSync(read("src/search.css"), { loader: "css", minify: true }).code.trim()),
+    SEARCH_SHELL_CSS: JSON.stringify(transformSync(read(`${OWN.src}/search-shell.css`), { loader: "css", minify: true }).code.trim()),
+    SEARCH_CSS: JSON.stringify(transformSync(read(`${OWN.src}/search.css`), { loader: "css", minify: true }).code.trim()),
   },
 });
 // The entry keeps the build's own name (press.yml's read-back looks for app-<hex>.js): nothing
@@ -180,36 +189,34 @@ for (const f of js.outputFiles) {
 // The search must stay out of the first load: only the entry may be fetched by every page.
 if (!jsName || js.outputFiles.length !== 2) throw new Error(`expected the entry and the search chunk, got ${js.outputFiles.map(f => f.path).join(", ")}`);
 
-// The wordmark's face, cut to the characters the press's and the shelves' names use
-// (content/fonts, scripts/subset-cinzel.sh: 6.8 KB, against the whole Latin face's 15), named by
-// its hash like everything under assets/ (static/_headers makes those immutable). The stylesheet
-// names it by a placeholder the build fills. A name with a character the cut lacks is refused.
-const FONTS = join(ROOT, "node_modules/@fontsource/cinzel");
-const fontChars = new Set(read("content/fonts/cinzel-chars.txt"));
+// The site's faces (its look.ts), each named by its hash like everything under assets/
+// (static/_headers makes those immutable). The stylesheet names one by a placeholder the build
+// fills. A name set in a cut face with a character the cut lacks is refused.
 // A plate's caption headline is set in it too (the image viewer, src/lightbox.ts).
 const plateHeads = titles.flatMap(t => (t.gallery ?? []).flatMap(g => g.caption ? [g.caption.headline] : []));
-for (const name of [press.name, press.originals.name, ...press.recommended.map(r => r.name), ...press.collections.map(c => `${c.name} Collection`), ...plateHeads])
-  for (const ch of name)
-    if (!fontChars.has(ch)) throw new Error(`"${name}": "${ch}" is not in content/fonts/cinzel-chars.txt (run scripts/subset-cinzel.sh)`);
-const font = readFileSync(join(ROOT, "content/fonts/cinzel-500-subset.woff2"));
-const fontName = `assets/cinzel-500-${hash(font)}.woff2`;
-writeFileSync(join(DIST, fontName), font);
-cpSync(join(FONTS, "LICENSE"), join(DIST, "assets/cinzel-OFL.txt"));
-// The recommendation shelves' thanks heading's script (Pinyon Script, SIL OFL): its Latin cut alone, named by
-// its hash, and fetched only by a page that sets it.
-const script = readFileSync(join(ROOT, "node_modules/@fontsource/pinyon-script/files/pinyon-script-latin-400-normal.woff2"));
-const scriptName = `assets/pinyon-script-400-${hash(script)}.woff2`;
-writeFileSync(join(DIST, scriptName), script);
-cpSync(join(ROOT, "node_modules/@fontsource/pinyon-script/LICENSE"), join(DIST, "assets/pinyon-script-OFL.txt"));
+let preloads = "", sheet = read(look.css);
+for (const f of look.faces) {
+  if (f.chars) {
+    const has = new Set(read(f.chars));
+    for (const name of [press.name, press.originals.name, ...press.recommended.map(r => r.name), ...press.collections.map(c => `${c.name} Collection`), ...plateHeads])
+      for (const ch of name)
+        if (!has.has(ch)) throw new Error(`"${name}": "${ch}" is not in ${f.chars} (run scripts/subset-cinzel.sh)`);
+  }
+  const bytes = readFileSync(join(ROOT, f.from));
+  const name = `assets/${f.as}-${hash(bytes)}.woff2`;
+  writeFileSync(join(DIST, name), bytes);
+  cpSync(join(ROOT, f.licence), join(DIST, "assets", f.licenceAs));
+  if (!sheet.includes(f.css)) throw new Error(`${look.css}: no call for ${f.css}`);
+  sheet = sheet.replaceAll(f.css, `/${name}`);
+  if (f.preload) preloads += `<link rel="preload" href="/${name}" as="font" type="font/woff2" crossorigin>\n`;
+}
 
 // The stylesheet is small, so it rides in each page's head, minified: a separate file would
 // hold the first paint back for a round trip (Lighthouse's render-blocking request).
-const css = transformSync(read("src/press.css").replaceAll("/assets/fonts/cinzel-latin-500-normal.woff2", `/${fontName}`)
-  .replaceAll("/assets/fonts/pinyon-script-latin-400-normal.woff2", `/${scriptName}`),
-  { loader: "css", minify: true }).code.trim();
+const css = transformSync(sheet, { loader: "css", minify: true }).code.trim();
 
 if (VIEW) {
-  // A view carries its own titles' pictures and no one else's, and none of the press's old addresses.
+  // It carries its own titles' pictures and no one else's.
   const files = new Set<string>();
   for (const t of titles) {
     for (const name of [t.cover, t.backCover]) for (const end of [".webp", "-480.webp", "-360.webp", "-wash.webp", "-hd.webp", ".jpg"])
@@ -217,7 +224,7 @@ if (VIEW) {
     for (const g of t.gallery ?? []) { files.add(g.src); if (g.hd) files.add(g.hd); }
   }
   for (const f of files) cpSync(join(ROOT, "content", f), join(DIST, f));
-  cpSync(join(ROOT, "static"), DIST, { recursive: true, filter: f => !f.endsWith("_redirects") });
+  cpSync(join(ROOT, OWN.static), DIST, { recursive: true });
 } else {
   cpSync(join(ROOT, "content/covers"), join(DIST, "covers"), { recursive: true });
   try {
@@ -236,7 +243,7 @@ mkdirSync(join(DIST, "cards"));
 const card = cardMaker(ROOT, press);
 const CACHE = join(ROOT, ".cache/cards");
 mkdirSync(CACHE, { recursive: true });
-const cardsSource = readFileSync(join(ROOT, "scripts/cards.ts"));
+const cardsSource = readFileSync(join(ROOT, OWN.cards));
 for (const t of titles) {
   const coverJpg = readFileSync(join(ROOT, "content/covers", `${t.cover}.jpg`));
   const key = hash(Buffer.concat([cardsSource, coverJpg, Buffer.from(JSON.stringify(
@@ -268,13 +275,12 @@ function document(route: Route): string {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(meta.title)}</title>
 <link rel="canonical" href="${abs(meta.path)}">
-<meta name="theme-color" content="#0f1113">
+<meta name="theme-color" content="${look.themeColor}">
 ${headTags(meta, cat).map(([a, k, v]) => `<meta ${a}="${k}" content="${esc(v)}">`).join("\n")}
 <script type="application/ld+json">${JSON.stringify(jsonLd(route, cat)).replace(/</g, "\\u003c")}</script>
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/${fontName}" as="font" type="font/woff2" crossorigin>
-<link rel="alternate" type="application/rss+xml" title="${esc(press.name)}" href="/rss.xml">
+${preloads}<link rel="alternate" type="application/rss+xml" title="${esc(press.name)}" href="/rss.xml">
 <style>${css}</style>
 <script type="module" src="/${jsName}"></script>
 </head>

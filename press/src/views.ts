@@ -546,8 +546,7 @@ const searchButton = (cls: string) => html`<button class=${cls} type="button" da
   class="search-btn-text">Search</span><kbd aria-hidden="true">/</kbd></button>`;
 
 /** The catalogue's filter: Featured (the home page's picks), then each shelf, and the search at its end. Links, so every view has its own address;
- *  chips where there is room, a menu on a phone, where a dozen chips would stack. With a short menu
- *  (press.shortMenu) the masthead keeps its search on every page too (owner, 2026-12-20). */
+ *  chips where there is room, a menu on a phone, where a dozen chips would stack. */
 function filter(cat: Catalogue, current?: Collection | Recommendations): TemplateResult {
   const all = "/#books";
   const go = (e: Event) => nav.go((e.target as HTMLSelectElement).value);
@@ -1147,21 +1146,19 @@ export function page(route: Route, cat: Catalogue, shown = SHELF_BATCH): Templat
     : missing();
   const here = (...k: Route["kind"][]) => k.includes(route.kind) ? "page" : nothing;
   // The site's doors, one list: the masthead's menu draws the main ones, and the colophon draws
-  // those and the rest (the legal pages and the feeds), so the two never differ where they meet. A
-  // short menu (press.shortMenu) draws the first three in both, and the search in both.
+  // those and the rest (the legal pages and the feeds), so the two never differ where they meet.
   const links = (all = false) => html`
     <a href="/" aria-current=${here("home", "collection", "recs", "rec")}>Books</a>
     <a href="/about/" aria-current=${here("about")}>About</a>
     <a href="/contact/" aria-current=${here("contact")}>Contact</a>
-    ${all && !press.shortMenu ? html`
+    ${all ? html`
       <a href="/schedule/" aria-current=${here("schedule")}>Release schedule</a>
       <a href="/privacy/" aria-current=${here("privacy")}>Privacy</a>
       <a href="/terms/" aria-current=${here("terms")}>Terms</a>
       ${press.social.map(s => html`<a href=${s.url} rel="me noopener">${s.name}</a>`)}
       <a href="/rss.xml">RSS</a>
       <a href="/sitemap.xml">Sitemap</a>` : nothing}
-    ${press.shortMenu ? nothing
-      : html`<a href=${press.parent.url} rel="noopener">${press.parent.url.replace(/^https:\/\//, "")}</a>`}`;
+    <a href=${press.parent.url} rel="noopener">${press.parent.url.replace(/^https:\/\//, "")}</a>`;
   return html`
     <a class="skip" href="#main">Skip to content</a>
     <header class="masthead">
@@ -1172,7 +1169,7 @@ export function page(route: Route, cat: Catalogue, shown = SHELF_BATCH): Templat
           <span class="brand-tag">${press.tagline}</span>
         </span>
       </a>
-      <nav class=${press.shortMenu ? "nav nav-short" : "nav"} aria-label="Site">${links()}
+      <nav class="nav" aria-label="Site">${links()}
         ${searchButton("search-btn search-btn-top")}
       </nav>
     </header>
@@ -1181,7 +1178,6 @@ export function page(route: Route, cat: Catalogue, shown = SHELF_BATCH): Templat
     <footer class="colophon">
       ${mark("mark")}
       <p class="colophon-name">${press.name}</p>
-      <nav class="colophon-links" aria-label="Footer">${links(true)}${
-        press.shortMenu ? html`<button type="button" class="colophon-search" data-search>Search</button>` : nothing}</nav>
+      <nav class="colophon-links" aria-label="Footer">${links(true)}</nav>
     </footer>`;
 }

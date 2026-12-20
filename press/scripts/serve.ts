@@ -1,12 +1,12 @@
 // Serve the built sites the way a static host would, on 127.0.0.1 only, and rebuild on a save.
 //
-//   node scripts/serve.ts           every site: the press at PORT (8090), the America view at PORT + 100
+//   node scripts/serve.ts           every site: the press at PORT (8090), American Paperbacks at PORT + 100
 //   node scripts/serve.ts america   that view alone (`press`: the press alone)
 //
 // Here the PORT picks the storefront, as the domain does on the live site (src/worker.ts).
 // A path without a file serves its index.html, a page path without its trailing slash
-// redirects to it, and anything else gets 404.html with a 404. A save under src/,
-// content/ or static/ reruns the build; reload the page to see it.
+// redirects to it, and anything else gets 404.html with a 404. A save reruns
+// the build of the site it belongs to (OWN, below); reload the page to see it.
 import { spawn } from "node:child_process";
 import { createReadStream, existsSync, statSync, watch } from "node:fs";
 import { createServer } from "node:http";
@@ -68,17 +68,19 @@ for (const site of SITES) createServer((req, res) => {
   console.error(`${site.name}: port ${site.port} is in use, so this site is not served (PORT=... moves both)`);
 }).listen(site.port, "127.0.0.1", () => console.log(`${site.name} at http://localhost:${site.port}/`));
 
-let timer: NodeJS.Timeout | undefined;
-let running = false;
-const rebuild = () => {
-  if (running) { timer = setTimeout(rebuild, 200); return; }
-  running = true;
-  let left = SITES.length;
-  for (const site of SITES) spawn(process.execPath, [join(ROOT, "scripts/build.ts"), ...site.view], { stdio: "inherit" })
-    .on("exit", () => { running = --left > 0; });
-};
-for (const dir of ["src", "content", "static"]) {
-  watch(join(ROOT, dir), { recursive: true }, () => {
+/** What each site is drawn from: the books are both's, and everything else its own (america/ is
+ *  American Paperbacks' whole look), so a save rebuilds only the site it can change. */
+const OWN: Record<string, string[]> = { press: ["content", "src", "static"], america: ["content", "america"] };
+for (const site of SITES) {
+  let timer: NodeJS.Timeout | undefined;
+  let running = false;
+  const rebuild = () => {
+    if (running) { timer = setTimeout(rebuild, 200); return; }
+    running = true;
+    spawn(process.execPath, [join(ROOT, "scripts/build.ts"), ...site.view], { stdio: "inherit" })
+      .on("exit", () => { running = false; });
+  };
+  for (const dir of OWN[site.name]) watch(join(ROOT, dir), { recursive: true }, () => {
     clearTimeout(timer);
     timer = setTimeout(rebuild, 150);
   });

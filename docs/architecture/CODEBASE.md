@@ -72,10 +72,13 @@ once, with one page, cover and number (`src/types.ts`; the build refuses an `als
 no such part). Every shelf head, part head and Contents group carries an id (`c-<slug>`,
 `<collection>-<part>`, `contents-<words>`) and a copy-link control (`src/anchors.ts`); a deep link to a part the lazy shelf has not drawn yet is
 drawn through by `app.ts` (`headIndex`) and lands below the sticky filter. Shipped by
-`.github/workflows/press.yml`. `src/cut.ts` cuts a second storefront from the same catalogue by the
-collections `content/views/america.json` names (America and Schoolhouse): `node scripts/build.ts america`
+`.github/workflows/press.yml`. American Paperbacks
+(`americanpaperbacks.com`) is the second site, drawn wholly from `press/america/`: its own templates, styles,
+scripts, pictures and words (`america/site.json`). Only the books are shared, `content/titles.json` with its covers
+and look-inside pictures, and `src/cut.ts` keeps the America and Schoolhouse ones. `node scripts/build.ts america`
 writes `dist-america/`, which `make -C press america` serves at `http://localhost:8190/`. `scripts/mount.ts` puts it
-under `dist/_america/`, and `src/worker.ts`, the worker's one script, serves it to the host `americanpaperbacks.com`.
+under `dist/_america/`, and `src/worker.ts` serves it by the host. A fix to the machinery both were copied from (the
+search, the viewer, the carousel) is made in each. `tests/js/press_split.test.ts` holds the two apart.
 
 **`pagejs/` (2026-09-18)** is the third source tree beside `app/` and `client/`:
 the seven scripts a page loads directly rather than through a bundle — `nav.ts`
