@@ -9,12 +9,12 @@ import { isSpreadSrc, saleLink, type Catalogue, type Collection, type Part, type
 export const collectionOf = (t: Title, cat: Catalogue): Collection | undefined =>
   t.collection && cat.press.collections.find(c => c.slug === t.collection!.slug);
 
-/** A collection's series line for a title in it: "Lérins Newman · No. 31", or the name alone
+/** A collection's series line for a title in it: "America, No. 31", or the name alone
  *  for an unnumbered book. */
 export function seriesLine(t: Title, cat: Catalogue): string | undefined {
   const c = collectionOf(t, cat);
   if (!c) return undefined;
-  return t.collection!.no === undefined ? c.name : `${c.name} · No. ${t.collection!.no}`;
+  return t.collection!.no === undefined ? c.name : `${c.name}, No. ${t.collection!.no}`;
 }
 
 /** Every volume of the multi-volume set `t` belongs to, in volume order (empty for standalone books). */
@@ -448,8 +448,8 @@ function featured(cat: Catalogue): TemplateResult {
           <a class="slide-cover" href=${href} tabindex="-1" aria-hidden="true">
             ${cover(t, "(max-width: 720px) 46vw, 300px", i === 0)}</a>
           <div class="slide-text">
-            <p class="slide-kicker">${[c ? seriesLine(t, cat) : "", saleLink(t) ? "Now available" : c ? "" : cat.press.name]
-              .filter(Boolean).join(" · ")}</p>
+            <p class="slide-kicker">${[c ? seriesLine(t, cat) : "", saleLink(t) ? "now available" : c ? "" : cat.press.name]
+              .filter(Boolean).join(", ")}</p>
             <h3 class="slide-title"><a href=${href}>${t.title}</a></h3>
             ${t.subtitle ? html`<p class="slide-sub">${t.subtitle}</p>` : nothing}
             ${t.author ? html`<p class="slide-author">${t.author}</p>` : nothing}
@@ -528,10 +528,10 @@ function volumeSet(t: Title, vols: Title[]): TemplateResult | typeof nothing {
   const outCount = vols.filter(v => !!saleLink(v)).length;
   return html`<section class="book-set" aria-labelledby="complete-set">
     <div class="book-set-head">
-      <h2 class="book-set-title" id="complete-set">Complete ${vols.length}-Volume Set · ${t.set!.name}</h2>
+      <h2 class="book-set-title" id="complete-set">${t.set!.name}, all ${vols.length} volumes</h2>
       <p class="book-set-status">${outCount === vols.length
         ? html`<span class="book-set-avail">All ${vols.length} volumes available</span>`
-        : outCount > 0 ? html`${t.set!.volume} of ${vols.length} · <span class="book-set-avail">${outCount} available now</span>`
+        : outCount > 0 ? html`${t.set!.volume} of ${vols.length}, <span class="book-set-avail">${outCount} available now</span>`
         : `${t.set!.volume} of ${vols.length}`}</p>
     </div>
     <ol class=${many ? "book-set-list book-set-many" : "book-set-list"}>
@@ -545,7 +545,7 @@ function volumeSet(t: Title, vols: Title[]): TemplateResult | typeof nothing {
             ${cover(v, many ? "64px" : "56px", false, false)}
             <span class="book-set-meta">
               <span class="book-set-vol">${volWord}${here
-                ? html` <span class="book-set-tag">· This volume</span>`
+                ? html` <span class="book-set-tag">This volume</span>`
                 : onSale ? html` <span class="book-set-live">· Available</span>` : nothing}</span>
               <span class="book-set-name">${label}</span>
             </span>
@@ -642,9 +642,9 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
           t.coverCredit.licence}</a>, adapted.</p>` : nothing}${partWords(partOf(t, cat))}</div>
       <div class="book-text">
         ${c ? html`<p class="book-series"><a href="/#${at?.id ?? "books"}">${seriesLine(t, cat)}</a>${
-          partName(t, cat) ? html`<span> · ${partName(t, cat)}</span>` : nothing}${
-          vols.length > 1 ? html`<span> · <a class="book-series-set" href="#complete-set">${t.set!.volume} of ${vols.length}</a></span>` : nothing}</p>`
-          : vols.length > 1 ? html`<p class="book-series"><a class="book-series-set" href="#complete-set">${t.set!.name} · ${t.set!.volume} of ${vols.length}</a></p>` : nothing}
+          partName(t, cat) ? html`<span>${partName(t, cat)}</span>` : nothing}${
+          vols.length > 1 ? html`<span><a class="book-series-set" href="#complete-set">${t.set!.volume} of ${vols.length}</a></span>` : nothing}</p>`
+          : vols.length > 1 ? html`<p class="book-series"><a class="book-series-set" href="#complete-set">${t.set!.name}, ${t.set!.volume} of ${vols.length}</a></p>` : nothing}
         <h1 tabindex="-1">${t.title}</h1>
         ${t.subtitle ? html`<p class="book-sub">${t.subtitle}</p>` : nothing}
         ${t.author ? html`<p class="book-by">${t.author}</p>` : nothing}
@@ -733,7 +733,7 @@ const contact = () => html`<article class="prose contact">
 
 /** The mailing list: new books and the press's news by email. On a phone it stands in the home
  *  page between the featured reads and the shelves (`away` pages leave it out); on a desktop it
- *  is a small panel floating at the corner of every page, opened a moment after arrival and
+ *  is a small panel floating at the corner of every page, opened once the reader is among the books and
  *  closed with its × until the next page load (src/signup.ts). Both forms post
  *  to merecatholicity.com's contact worker, which keeps an address with the wording it agreed
  *  to, deletes one on request, and answers nothing about the list (src/contact.ts binds them,
@@ -745,7 +745,6 @@ const signup = (away = false) => html`<section class="signup" aria-labelledby="s
   <h2 class="rule-head" id="signup-head"><span>New books by email</span></h2>
   <div class="signup-card">
     <form id="press-list" class="signup-form" action="https://contact-api.merecatholicity.com/subscribe" method="POST">
-      <p class="signup-lead">Hear when a new book is out.</p>
       <div class="signup-row">
         <label class="sr" for="signup-email">Email address</label>
         <input id="signup-email" type="email" name="email" required maxlength="254" autocomplete="email"

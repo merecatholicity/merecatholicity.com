@@ -21,8 +21,8 @@
   --muted-c: #a9b0bd;
   --faint: #98a1b2;
   --rule: #2c3954;
-  --accent: #ec8f70;
-  --accent-2: #f5ae95;
+  --accent: #d8b061;
+  --accent-2: #ecd09a;
   --gold: #d8b061;
   --gold-on: #1d1505;
   --buy: #d8b061;
@@ -64,7 +64,7 @@
 :root {
   --font-serif: "Caslon", "Big Caslon", Georgia, 'Palatino Linotype', serif;
   --font-caps: var(--font-serif);
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: var(--font-serif);
   --radius: 3px;
   --shadow-1: 0 1px 2px color-mix(in srgb, var(--shade) 40%, transparent);
   --shadow-2: 0 6px 16px color-mix(in srgb, var(--shade) 45%, transparent);
@@ -80,6 +80,7 @@ body {
   background: transparent;
   color: var(--ink);
   font: 18px/1.65 var(--font-serif);
+  font-synthesis: none; /* Caslon is cut in one weight: size and ink carry the rank, never a smeared bold */
   overflow-x: clip;
 }
 #app { min-height: 100vh; display: flex; flex-direction: column; }
@@ -99,19 +100,13 @@ p { overflow-wrap: break-word; }
   width: 100%; max-width: var(--measure); margin: 0 auto;
   padding: 20px var(--page-pad);
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;
-  background: linear-gradient(90deg, var(--stripe-1) 0 33.4%, var(--stripe-2) 33.4% 66.7%, var(--stripe-3) 66.7%)
-    left bottom / 100% 1px no-repeat;
-  transition: background-size 1.8s ease;
 }
-/* The three-colour stripe is Lérins America's alone (and the Schoolhouse's, which wears it):
-   every other theme keeps the plain rule (owner, 2026-12-10). */
-:root[data-theme="america"] .masthead { background-size: 100% 3px; }
 .brand { display: flex; align-items: center; gap: 14px; color: var(--ink); text-decoration: none; min-width: 0; }
 .brand:hover { color: var(--ink); }
 .mark { width: auto; height: 52px; flex: none; }
 .brand-text { display: flex; flex-direction: column; min-width: 0; }
-.brand-name { font: 500 1.3rem/1.15 var(--font-caps); letter-spacing: 0.08em; color: var(--gold); }
-.brand-tag { font: 0.8rem/1.3 var(--font-sans); color: var(--faint); letter-spacing: 0.02em; }
+.brand-name { font: 500 1.3rem/1.15 var(--font-caps); color: var(--gold); }
+.brand-tag { font: 0.8rem/1.3 var(--font-sans); color: var(--faint); }
 .nav { display: flex; flex-wrap: wrap; gap: 6px 20px; font: 0.95rem var(--font-sans); }
 .nav a { color: var(--muted); text-decoration: none; padding: 4px 0; border-bottom: 1px solid transparent; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
@@ -122,11 +117,6 @@ p { overflow-wrap: break-word; }
   margin: 22px 0 0; font: 500 clamp(1.9rem, 6.2vw, 3rem)/1.1 var(--font-caps);
    color: var(--gold);
 }
-.ornament { display: flex; align-items: center; gap: 12px; width: min(300px, 70%); margin: 16px 0 18px; }
-.ornament::before, .ornament::after { content: ""; flex: 1; border-top: 1px solid var(--gold); opacity: 0.7; }
-.ornament span { width: 5px; height: 5px; background: var(--gold); clip-path: var(--dot);
-  transition: width 1.8s ease, height 1.8s ease, clip-path 1.8s ease; }
-:root[data-theme] .ornament span { width: 13px; height: 13px; }
 
 .rule-head {
   display: flex; align-items: center; gap: 16px; margin: 8px 0 32px;
@@ -153,7 +143,7 @@ p { overflow-wrap: break-word; }
 /* Buttons: the paperback green, the hardcover blue and the Kindle gold. */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; text-align: center;
-  padding: 10px 18px; border-radius: 999px; border: 1px solid transparent;
+  padding: 10px 18px; border-radius: var(--radius); border: 1px solid transparent;
   font: 600 0.95rem/1.2 var(--font-sans); text-decoration: none;
 }
 .btn:hover { filter: brightness(1.08); }
@@ -162,9 +152,9 @@ p { overflow-wrap: break-word; }
 .btn-kindle, .btn-kindle:hover { background: var(--kindle); border-color: var(--kindle); color: var(--kindle-on); }
 .card-buy { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .soon {
-  display: inline-flex; align-items: center; padding: 10px 18px; border-radius: 999px;
+  display: inline-flex; align-items: center; padding: 10px 18px; border-radius: var(--radius);
   background: var(--soon); color: var(--soon-on); font: 600 0.95rem/1.2 var(--font-sans);
-  letter-spacing: 0.02em; cursor: default; user-select: none;
+  cursor: default; user-select: none;
 }
 .soon-small { padding: 7px 14px; font-size: 0.85rem; }
 .avail { background: var(--buy); color: var(--buy-on); }
@@ -231,7 +221,7 @@ p { overflow-wrap: break-word; }
 .featured.is-live .slide-wash { opacity: 0; transition: opacity 1.2s ease; }
 .featured.is-live .slide.is-active .slide-wash { opacity: 0.7; }
 
-.featured-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 18px; }
+.featured-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 16px 0; }
 .featured-step {
   width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--rule); background: var(--surface);
   color: var(--ink); font: 1.5rem/1 var(--font-serif); cursor: pointer; display: grid; place-items: center; padding: 0 0 3px;
@@ -240,9 +230,8 @@ p { overflow-wrap: break-word; }
 /* Each dot is a 24px target (WCAG 2.5.8) drawn as a small pill inside it. */
 .featured-dots { display: flex; }
 .featured-dot { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer;
-  display: grid; place-items: center; transition: width 0.3s ease; }
-.featured-dot::before { content: ""; width: 9px; height: 9px; border-radius: 999px; background: var(--rule);
-  transition: width 0.3s ease, background 0.3s ease; }
+  display: grid; place-items: center; }
+.featured-dot::before { content: ""; width: 9px; height: 9px; border-radius: 999px; background: var(--rule); }
 .featured-dot[aria-current] { width: 34px; }
 .featured-dot[aria-current]::before { width: 26px; background: var(--gold); }
 
@@ -259,7 +248,7 @@ p { overflow-wrap: break-word; }
 }
 .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .chips a {
-  display: inline-block; padding: 6px 14px; border: 1px solid var(--rule); border-radius: 999px;
+  display: inline-block; padding: 6px 14px; border: 1px solid var(--rule); border-radius: var(--radius);
   font: 0.85rem var(--font-sans); color: var(--muted); text-decoration: none; white-space: nowrap;
 }
 .chips a:hover { color: var(--ink); border-color: var(--muted-c); }
@@ -273,7 +262,7 @@ p { overflow-wrap: break-word; }
 
 /* A collection's run of the shelf: its name (a link to its page), its tagline, a head per part. */
 .collection { margin-top: 56px; }
-.collection-head { margin: 0; text-align: center; font: 500 clamp(1.3rem, 3.4vw, 1.7rem)/1.2 var(--font-caps); letter-spacing: 0.08em; }
+.collection-head { margin: 0; text-align: center; font: 500 clamp(1.3rem, 3.4vw, 1.7rem)/1.2 var(--font-caps); }
 .collection-tag { margin: 6px 0 8px; text-align: center; font-style: italic; color: var(--muted-c); }
 .part-head {
   margin: 40px 0 24px; font: 600 0.8rem var(--font-sans);  color: var(--gold);
@@ -307,7 +296,7 @@ p { overflow-wrap: break-word; }
 /* What a press did, said once at the foot of the window and read out politely. */
 .anchor-note {
   position: fixed; left: 50%; bottom: 24px; z-index: 60; max-width: calc(100vw - 32px); margin: 0;
-  padding: 10px 18px; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface);
+  padding: 10px 18px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface);
   color: var(--ink); font: 16px/1.3 var(--font-sans); box-shadow: var(--shadow-2);
   opacity: 0; pointer-events: none; transform: translate(-50%, 12px);
   transition: opacity 0.2s ease, transform 0.2s ease;
@@ -318,7 +307,7 @@ p { overflow-wrap: break-word; }
 /* Two ways back, each its own button: a finger must never hit one meaning the other. */
 .back { margin: 28px 0 12px; font: 0.9rem var(--font-sans); display: flex; flex-wrap: wrap; gap: 10px; }
 .back a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--rule);
-  border-radius: 999px; background: color-mix(in srgb, var(--surface) 60%, transparent); text-decoration: none; }
+  border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 60%, transparent); text-decoration: none; }
 .back a { color: var(--muted); text-decoration: none; }
 .back a::before { content: "←"; margin-right: 0.45em; }
 .back a:hover { color: var(--ink); }
@@ -375,11 +364,11 @@ p { overflow-wrap: break-word; }
 }
 .cover-pills {
   display: inline-flex; align-items: center; gap: 4px; padding: 3px;
-  border: 1px solid var(--rule); border-radius: 999px; background: color-mix(in srgb, var(--surface) 72%, transparent);
+  border: 1px solid var(--rule); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 72%, transparent);
 }
 .cover-pill, .cover-zoom-btn {
   display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 5px 12px;
-  border: 1px solid transparent; border-radius: 999px; background: transparent;
+  border: 1px solid transparent; border-radius: var(--radius); background: transparent;
   color: var(--muted); font: 600 0.73rem/1 var(--font-sans); 
   cursor: pointer; transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
@@ -392,7 +381,7 @@ p { overflow-wrap: break-word; }
 .cover-pill[aria-pressed="true"] .cover-dot { background: currentColor; }
 .cover-count {
   font: 600 0.73rem/1 var(--font-sans); color: var(--faint); font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
+ 
 }
 .cover-zoom-btn {
   border-color: var(--rule); background: color-mix(in srgb, var(--surface) 72%, transparent); color: var(--muted-c);
@@ -400,7 +389,7 @@ p { overflow-wrap: break-word; }
 .cover-zoom-btn svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .cover-zoom-btn:hover { color: var(--ink); border-color: var(--muted-c); }
 .cover-hint {
-  margin: 10px 0 0; font: 0.76rem/1.4 var(--font-sans); letter-spacing: 0.04em;
+  margin: 10px 0 0; font: 0.76rem/1.4 var(--font-sans);
   color: var(--faint); text-align: center;
 }
 /* The carousel's other pictures (owner, 2026-12-16): a spread or an A+ plate, landscape, set in the
@@ -413,7 +402,7 @@ p { overflow-wrap: break-word; }
 /* Many pictures: a dot each, the one shown a gold bar, and its name under them. */
 .cover-dots {
   display: inline-flex; align-items: center; gap: 0; padding: 3px 6px;
-  border: 1px solid var(--rule); border-radius: 999px; background: color-mix(in srgb, var(--surface) 72%, transparent);
+  border: 1px solid var(--rule); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 72%, transparent);
 }
 .cover-dotbtn {
   display: grid; place-items: center; width: 20px; height: 30px; padding: 0; border: 0;
@@ -427,7 +416,7 @@ p { overflow-wrap: break-word; }
 .cover-dotbtn[aria-pressed="true"] { color: var(--gold); }
 .cover-dotbtn[aria-pressed="true"]::before { width: 16px; background: currentColor; }
 .cover-label {
-  margin: 8px 0 0; font: 0.76rem/1.4 var(--font-sans); letter-spacing: 0.04em; color: var(--faint);
+  margin: 8px 0 0; font: 0.76rem/1.4 var(--font-sans); color: var(--faint);
   text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 /* "Look inside" (owner, 2026-12-16, after Amazon's): a sash across the cover's corner, in the press's
@@ -476,7 +465,7 @@ p { overflow-wrap: break-word; }
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -12px 0 28px; font: 0.85rem var(--font-sans); }
 .share-label { color: var(--faint); margin-right: 4px;  font-size: 0.75rem; }
 .share a, .share button {
-  color: var(--ink-soft); background: none; border: 1px solid var(--rule); border-radius: 999px;
+  color: var(--ink-soft); background: none; border: 1px solid var(--rule); border-radius: var(--radius);
   padding: 5px 12px; font: inherit; text-decoration: none; cursor: pointer;
 }
 .share a:hover, .share button:hover { color: var(--ink); border-color: var(--muted-c); }
@@ -513,7 +502,7 @@ p { overflow-wrap: break-word; }
 .book-set-item .cover img { border-radius: 2px; box-shadow: var(--shadow-1); }
 .book-set-meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .book-set-vol { font: 600 0.7rem/1.3 var(--font-sans);  color: var(--gold); }
-.book-set-tag { color: var(--ink-soft); font-weight: 500; letter-spacing: 0.04em; }
+.book-set-tag { color: var(--ink-soft); font-weight: 500; }
 .book-set-name {
   font: 0.9rem/1.32 var(--font-serif); color: var(--ink-soft);
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
@@ -522,7 +511,7 @@ p { overflow-wrap: break-word; }
 .book-set-list.book-set-many { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
 .book-set-many .book-set-item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 10px 8px; }
 .book-set-many .book-set-item .cover { width: 58px; }
-.book-set-many .book-set-vol { font-size: 0.66rem; letter-spacing: 0.07em; }
+.book-set-many .book-set-vol { font-size: 0.66rem; }
 .book-set-many .book-set-tag, .book-set-many .book-set-live { display: block; margin-top: 1px; }
 .book-set-many .book-set-name { font-size: 0.78rem; line-height: 1.25; }
 @media (max-width: 560px) {
@@ -617,9 +606,8 @@ p { overflow-wrap: break-word; }
   margin-top: 20px; padding: 26px 28px 18px; border: 1px solid var(--rule); border-radius: var(--radius);
   background: var(--surface);
 }
-.signup-form { display: flex; flex-direction: column; gap: 14px; }
-.signup-lead { margin: 0; color: var(--ink-soft); text-align: center; }
-.signup-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.signup-form { display: flex; flex-direction: column; gap: 12px; }
+.signup-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .signup-row input {
   flex: 1 1 240px; min-width: 0; max-width: 400px; padding: 10px 12px; border: 1px solid var(--rule);
   border-radius: var(--radius); background: var(--bg); color: var(--ink); font: 16px/1.5 var(--font-serif);
@@ -628,18 +616,17 @@ p { overflow-wrap: break-word; }
 .signup-row .btn { flex: 0 0 auto; cursor: pointer; }
 .signup-row .btn:disabled { opacity: 0.6; cursor: progress; }
 .signup-consent {
-  display: flex; gap: 10px; align-items: flex-start; max-width: 520px; margin: 0 auto;
-  font: 0.85rem/1.55 var(--font-sans); color: var(--muted-c); cursor: pointer;
+  display: flex; gap: 10px; align-items: flex-start; margin: 0;
+  font: 0.9rem/1.5 var(--font-sans); color: var(--muted-c); cursor: pointer;
 }
 .signup-consent input { flex: 0 0 auto; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--gold); }
 .signup-consent a, .signup-leave summary { color: var(--muted); }
 .signup-consent a:hover, .signup-leave summary:hover { color: var(--gold); }
-.signup .contact-ts { display: flex; justify-content: center; }
+.signup .contact-ts { display: flex; }
 .signup .contact-ts:empty { display: none; }
-.signup .contact-status { text-align: center; }
-.signup-leave { margin-top: 14px; border-top: 1px solid var(--rule); padding-top: 10px; text-align: center; }
+.signup-leave { margin: 8px 0 0 28px; }
 .signup-leave summary {
-  display: inline-flex; align-items: center; min-height: 24px; font: 0.85rem var(--font-sans);
+  display: inline-flex; align-items: center; min-height: 24px; font: 0.9rem var(--font-sans);
   text-decoration: underline; cursor: pointer; list-style: none;
 }
 .signup-leave summary::-webkit-details-marker { display: none; }
@@ -660,14 +647,13 @@ p { overflow-wrap: break-word; }
 @media (min-width: 721px) {
   .signup {
     display: none; position: fixed; right: 24px; bottom: 24px; z-index: 50; margin: 0;
-    width: 400px; max-width: calc(100vw - 48px); max-height: calc(100vh - 48px); overflow: auto;
-    padding: 18px 22px 16px; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface);
+    width: 360px; max-width: calc(100vw - 48px); max-height: calc(100vh - 48px); overflow: auto;
+    padding: 20px 20px 16px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface);
     box-shadow: 0 18px 48px color-mix(in srgb, var(--shade) 55%, transparent);
   }
   .signup.is-open { display: block; animation: signup-rise 0.45s ease; }
   .signup .rule-head { margin: 0 28px 0 0; font-size: 1.05rem; }
   .signup-card { margin-top: 12px; padding: 0; border: 0; background: none; }
-  .signup-lead { font-size: 0.95rem; }
   .signup-row input { flex-basis: 160px; }
   .signup-close {
     display: grid; place-items: center; position: absolute; top: 10px; right: 10px; width: 32px; height: 32px;
@@ -689,7 +675,7 @@ p { overflow-wrap: break-word; }
   display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
 }
 .colophon .mark { height: 64px; }
-.colophon-name { margin: 6px 0 0; font: 500 0.95rem var(--font-caps); letter-spacing: 0.1em; color: var(--gold); }
+.colophon-name { margin: 6px 0 0; font: 500 0.95rem var(--font-caps); color: var(--gold); }
 .colophon-links { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font: 0.85rem var(--font-sans); }
 .colophon-links a, .colophon-search { display: inline-flex; align-items: center; min-height: 24px; color: var(--faint); text-decoration: none; }
 .colophon-search { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
@@ -782,7 +768,7 @@ p { overflow-wrap: break-word; }
 .nav { align-items: center; }
 .search-btn {
   display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 5px 7px 5px 12px;
-  border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--muted);
+  border: 1px solid var(--rule); border-radius: var(--radius); background: transparent; color: var(--muted);
   font: 0.85rem var(--font-sans); cursor: pointer; white-space: nowrap; transition: color 0.15s ease, border-color 0.15s ease;
 }
 .search-btn:hover { color: var(--ink); border-color: var(--muted-c); }
@@ -842,7 +828,7 @@ html.press-lightbox-open { overflow: hidden; }
 .lb-text.is-more { mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent); }
 .lb-head {
-  margin: 0; font: 500 1.12rem/1.3 var(--font-caps); letter-spacing: 0.05em; color: var(--gold);
+  margin: 0; font: 500 1.12rem/1.3 var(--font-caps); color: var(--gold);
   text-wrap: balance;
 }
 .lb-head::after {
@@ -894,7 +880,7 @@ html.press-lightbox-open { overflow: hidden; }
   /* centred by auto margins, not left: 50% + translate, which left it half the screen to wrap in */
   position: fixed; left: 0; right: 0; width: fit-content; margin: 0 auto; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 3;
   box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px;
-  max-width: calc(100vw - 24px); padding: 7px 14px; border: 1px solid var(--rule); border-radius: 999px;
+  max-width: calc(100vw - 24px); padding: 7px 14px; border: 1px solid var(--rule); border-radius: var(--radius);
   background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
   font: 0.82rem/1.3 var(--font-sans); color: var(--muted); touch-action: none;
@@ -903,9 +889,9 @@ html.press-lightbox-open { overflow: hidden; }
 .lb-pills { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; }
 .lb-pills[hidden] { display: none; }
 .lb-pill {
-  min-height: 28px; min-width: 28px; padding: 3px 10px; border: 1px solid var(--rule); border-radius: 999px;
+  min-height: 28px; min-width: 28px; padding: 3px 10px; border: 1px solid var(--rule); border-radius: var(--radius);
   background: color-mix(in srgb, var(--surface) 72%, transparent); color: var(--muted); font: 600 0.72rem/1 var(--font-sans);
-  letter-spacing: 0.04em; cursor: pointer; touch-action: manipulation;
+  cursor: pointer; touch-action: manipulation;
   transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 }
 .lb-pill:hover { color: var(--ink); border-color: var(--muted-c); }
@@ -985,7 +971,7 @@ html.press-lightbox-open { overflow: hidden; }
   .lb-zoom-track:hover .lb-zoom-thumb,
   .lb-zoom-rail.is-scrolling .lb-zoom-thumb { transform: translate(-50%, 50%) scale(1.12); }
   .lb-zoom-readout {
-    min-width: 44px; padding: 4px 6px; border: 1px solid transparent; border-radius: 999px;
+    min-width: 44px; padding: 4px 6px; border: 1px solid transparent; border-radius: var(--radius);
     background: transparent; color: var(--ink-soft);
     font: 600 0.7rem/1 var(--font-sans); font-variant-numeric: tabular-nums;
     cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
@@ -1040,16 +1026,24 @@ html.press-lightbox-open { overflow: hidden; }
    --------------------------------------------------------------------------------------------- */
 body { font-size: 17px; line-height: 1.7; }
 .card-title, .slide-title, .book h1 { letter-spacing: -0.005em; }
-.btn, .soon, .avail, .search-btn, .back a { border-radius: 3px; }
+.btn, .avail, .search-btn { border-radius: var(--radius); }
+.back { gap: 0 28px; font-size: 1rem; }
+.back a { padding: 0; border: 0; background: none; }
+.share { gap: 0 20px; font-size: 0.95rem; }
+.share a, .share button { padding: 8px 0; border: 0; border-radius: 0; text-decoration: underline; text-decoration-color: var(--rule); }
+.share-label { margin: 0; font-size: inherit; }
+.book-series { display: flex; flex-wrap: wrap; gap: 0 16px; font: 1rem/1.5 var(--font-serif); }
+.book-sub { font-style: normal; }
+.book-by, .cover-hint { font-size: 0.95rem; }
 .btn { font-weight: 600; }
-.soon { border: 1px solid color-mix(in srgb, currentColor 45%, transparent); background: none; }
+.soon:not(.avail) { padding: 0; font: 1rem/1.4 var(--font-serif); }
 .soon-small { padding: 3px 10px; font-size: 0.8rem; font-weight: 400; }
 .avail { border-color: var(--buy); background: var(--buy); color: var(--buy-on); }
 .btn-send, .btn-send:hover { border-color: var(--buy); background: var(--buy); color: var(--buy-on); }
 .btn-kindle, .btn-kindle:hover { border-color: color-mix(in srgb, var(--kindle-on) 55%, transparent); }
 
 /* The masthead: the name, the doors, the search and the switch. */
-.masthead { background: none; border-bottom: 1px solid var(--rule); padding-block: 14px; }
+.masthead { width: calc(100% - 2 * var(--page-pad)); max-width: calc(var(--measure) - 2 * var(--page-pad)); border-bottom: 1px solid var(--rule); padding: 16px 0; }
 .mark { height: 44px; width: auto; }
 .brand-name { font: 400 1.35rem/1.1 var(--font-serif); color: var(--ink); letter-spacing: 0; }
 .nav { align-items: center; gap: 6px 24px; font-size: 1rem; }
@@ -1078,23 +1072,28 @@ body { font-size: 17px; line-height: 1.7; }
 .signup .rule-head { font-size: 1.3rem; }
 
 /* The shelves: every cover stands on one line, whatever its shape, so a row has one floor. */
-.shelf { gap: 44px 0; margin-inline: -14px; }
+.shelf { gap: 44px 0; margin-inline: -14px; overflow-x: clip; }
 .card { max-width: none; gap: 10px; }
 .card-link, .card-buy { padding-inline: 14px; }
 .card-link .cover { position: relative; display: flex; align-items: flex-end; aspect-ratio: 1000 / 1510; margin: 0 -14px 24px; padding-inline: 14px; }
 .card-link .cover img { border-radius: 1px; }
+/* The row's last shelf board (or red band) runs on to the page's edge, where .shelf cuts it, so three books
+   stand on a whole shelf. It is drawn inside the last book's link, so it takes no press. */
+.card-link .cover::after { pointer-events: none; }
 .card-title { font-size: 1.08rem; }
 .card-sub { font-size: 0.86rem; }
 .card-no, .card-author { font: 0.84rem/1.4 var(--font-sans); }
-.card-no { color: var(--gold); }
-.collection-head { font-weight: 400; letter-spacing: 0; color: var(--ink); }
+.card-no { color: var(--faint); }
+.head-line-c { justify-content: flex-start; }
+.head-line-c::before { content: none; }
+.collection-head, .collection-tag { text-align: left; }
+.collection-head { font-weight: 400; color: var(--ink); }
 .collection-head { font-size: clamp(1.5rem, 3vw, 2rem); }
 .part-head { font: 400 1.35rem/1.25 var(--font-serif); color: var(--ink); }
-.ornament { display: none; }
 
 /* The filter: words, the one in force underlined. */
-.filter { border-radius: 0; border-width: 1px 0; box-shadow: none; top: 0; background: var(--bg); }
-.chips { gap: 0 20px; align-items: center; }
+.filter { padding-inline: 0; border-radius: 0; border-width: 1px 0; box-shadow: none; top: 0; background: var(--bg); }
+.chips { gap: 0 20px; align-items: center; justify-content: flex-start; }
 .search-btn-chip { padding: 6px 4px; }
 .search-btn-chip :is(.search-btn-text, kbd) { display: none; }
 .chips a { padding: 7px 0 4px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; font: 0.95rem var(--font-serif); color: var(--muted); }
@@ -1109,11 +1108,17 @@ body { font-size: 17px; line-height: 1.7; }
 .slide-wash { display: none; }
 .slide-cover .cover img { border-radius: 1px; }
 .slide-text { align-self: center; padding-bottom: 24px; }
-.slide-kicker { font: 0.95rem/1.4 var(--font-sans); }
+.slide-kicker { font: 1rem/1.4 var(--font-serif); color: var(--muted-c); }
+.slide-sub { font-style: normal; }
 .slide-title { font-size: clamp(1.8rem, 4.4vw, 3.1rem); }
 .slide-author { font-size: 0.95rem; }
 .slide-more::after { content: none; }
 .featured.is-live .slide .cover img { transform: none; }
+
+.book-set { border-color: var(--rule); background: none; box-shadow: none; }
+.book-set-title { font: 1.15rem/1.4 var(--font-serif); color: var(--ink); }
+.book-set-vol { font-size: 0.85rem; color: var(--faint); }
+.book-set-item { border-radius: var(--radius); }
 
 .motto { margin: 36px 0 0; padding: 0 0 0 22px; border-left: 3px solid var(--gold); }
 .motto p { margin: 0; font-size: 1.25rem; line-height: 1.5; color: var(--ink); }
@@ -1144,10 +1149,10 @@ body { font-size: 17px; line-height: 1.7; }
 :root:not([data-mode="light"]) .search-btn-top { border-color: var(--gold); background: var(--gold); color: var(--gold-on); padding: 6px 14px 6px 10px; font: 1rem var(--font-serif); }
 :root:not([data-mode="light"]) .search-btn-top svg { color: inherit; }
 :root:not([data-mode="light"]) .search-btn-top kbd { color: inherit; background: none; border-color: color-mix(in srgb, var(--gold-on) 45%, transparent); }
-:root:not([data-mode="light"]) .rule-head:not(.signup .rule-head) { justify-content: center; }
-:root:not([data-mode="light"]) .featured-track { border-bottom: 20px solid; border-image: var(--wood) 20; }
+:root:not([data-mode="light"]) .featured-track { padding-bottom: 16px; background: var(--wood) bottom / 100% 16px no-repeat; }
 :root:not([data-mode="light"]) .card-link .cover::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12px; height: 12px;
   background: var(--wood); box-shadow: 0 8px 14px rgba(0, 0, 0, 0.5); }
+:root:not([data-mode="light"]) .card:last-child .cover::after { right: -100vw; }
 :root:not([data-mode="light"]) .card-link .cover img { box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6); }
 
 /* Light: Pamphleteer. Wood type across the page, Franklin's snake of 1754 under it, black ink on
@@ -1168,18 +1173,12 @@ body { font-size: 17px; line-height: 1.7; }
 [data-mode="light"] .hero::after { content: ""; width: min(100%, 1240px); aspect-ratio: 3002 / 175; margin-top: 18px;
   background: url("/american/brand/snake.svg") center / 100% 100% no-repeat; }
 [data-mode="light"] .masthead { border-bottom: 3px solid #0c0c0c; }
-[data-mode="light"] .nav a { font: 1rem var(--font-sans); }
-[data-mode="light"] .nav a[aria-current="page"] { font-weight: 700; border-color: transparent; }
+[data-mode="light"] .nav a[aria-current="page"] { border-color: #0c0c0c; }
 [data-mode="light"] .search-btn-top { border: 0; padding: 4px 0; color: var(--ink); font-size: 1rem; }
 [data-mode="light"] .search-btn-top kbd { display: none; }
 [data-mode="light"] .search-btn svg { color: currentColor; }
 [data-mode="light"] .filter { border-width: 3px 0 1px; border-color: #0c0c0c var(--rule) var(--rule); padding-inline: 0; }
-[data-mode="light"] .chips { justify-content: flex-start; }
-[data-mode="light"] .chips a { font: 0.9rem var(--font-sans); }
-[data-mode="light"] .chips a[aria-current] { font-weight: 700; border-color: #0c0c0c; }
-[data-mode="light"] .head-line-c { justify-content: flex-start; }
-[data-mode="light"] .head-line-c::before { content: none; }
-[data-mode="light"] :is(.collection-head, .collection-tag) { text-align: left; }
+[data-mode="light"] .chips a[aria-current] { border-color: #0c0c0c; }
 [data-mode="light"] .featured-track { background: #8f0d12; }
 [data-mode="light"] .slide { --ink: #fff; --ink-soft: #fff; --muted-c: #f6dcd9; --gold: #fff; --buy: #fff; --buy-on: #0c0c0c; --soon-on: #fff; --accent: #fff;
   padding-block: clamp(24px, 4vw, 48px); align-items: center; }
@@ -1187,13 +1186,14 @@ body { font-size: 17px; line-height: 1.7; }
 [data-mode="light"] .slide-title a:hover { text-decoration: underline; color: #fff; }
 [data-mode="light"] .slide-cover .cover img { box-shadow: 0 4px 14px rgba(40, 0, 0, 0.5); }
 [data-mode="light"] .card-link .cover { margin-bottom: 8px; padding-block: 18px; aspect-ratio: auto; background: #8f0d12; }
+[data-mode="light"] .card:last-child .cover::after { content: ""; position: absolute; inset: 0 -100vw 0 100%; background: #8f0d12; }
 [data-mode="light"] .card-link .cover img { box-shadow: 0 2px 8px rgba(40, 0, 0, 0.45); }
-[data-mode="light"] .card-no { color: var(--faint); }
 [data-mode="light"] :is(.btn-kindle, .btn-kindle:hover) { border-color: #0c0c0c; }
 
 @media (max-width: 720px) {
   body { font-size: 16px; }
   .nav { gap: 4px 16px; }
+  .filter { margin-top: 40px; }
   .masthead .search-btn-top { position: static; }
   .masthead:has(.search-btn-top) .brand { margin-right: 0; }
   #app:has(.hero) .nav { margin: 0 auto; }
@@ -1202,9 +1202,9 @@ body { font-size: 17px; line-height: 1.7; }
   :root:not([data-mode="light"]) .search-btn-top { padding: 0; }
   .slide { align-items: start; }
   /* on a phone the words stand under the book, so the board is the cover's own */
-  :root:not([data-mode="light"]) .featured-track { border: 0; }
+  :root:not([data-mode="light"]) .featured-track { padding: 0; background: none; }
   :root:not([data-mode="light"]) .slide { padding-inline: 0; }
-  :root:not([data-mode="light"]) .slide-cover { width: 100%; max-width: none; display: flex; justify-content: center; border-bottom: 14px solid; border-image: var(--wood) 14; }
+  :root:not([data-mode="light"]) .slide-cover { width: 100%; max-width: none; display: flex; justify-content: center; padding-bottom: 12px; background: var(--wood) bottom / 100% 12px no-repeat; }
   :root:not([data-mode="light"]) .slide-cover .cover { width: 56%; max-width: 230px; }
   :root:not([data-mode="light"]) .slide-text { padding-inline: var(--page-pad); }
   .shelf { gap: 32px 0; }

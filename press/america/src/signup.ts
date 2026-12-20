@@ -1,5 +1,6 @@
 // The mailing list's panel on a desktop (views.ts `signup`): it floats at the page's corner,
-// opened a moment after arrival, and its × closes it until the page is next loaded (a
+// opened once the reader is in among the books (a window's height down the home page, halfway down a
+// shorter one), never over the first screen, and its × closes it until the page is next loaded (a
 // refresh or a new visit brings it back; the client's hops between pages do not). A join is
 // remembered for good, in this browser alone (localStorage, and nothing if storage is refused).
 // A hop that draws a page anew draws the panel anew (the home page holds it in its body, every
@@ -9,7 +10,6 @@
 
 const WIDE = "(min-width: 721px)";
 const KEY = "press-list";
-const DELAY = 1200;
 
 const read = (): { joined?: boolean } => {
   try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; }
@@ -45,7 +45,12 @@ export function bindSignup() {
     setTimeout(close, 3500);
   });
   if (read().joined) return;
-  setTimeout(open, DELAY);
+  const look = () => {
+    if (state !== "waiting") return removeEventListener("scroll", look);
+    const run = document.documentElement.scrollHeight - innerHeight;
+    if (run > 0 && scrollY > Math.min(innerHeight, run / 2)) open();
+  };
+  addEventListener("scroll", look, { passive: true });
   // A page drawn on a hop: an open panel stays open, without rising again.
   const app = document.getElementById("app");
   if (app) new MutationObserver(() => {
