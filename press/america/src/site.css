@@ -1054,7 +1054,41 @@ body { font-size: 17px; line-height: 1.7; }
   margin-inline: calc(50% - 50vw); padding: 76px var(--page-pad) 0;
   display: flex; flex-direction: column; align-items: center;
 }
-.hero-tag { margin: 14px 0 0; font-size: clamp(1.25rem, 2.7vw, 2.1rem); line-height: 1.2; color: var(--ink); }
+/* The hero is the film: the name and the frieze drawn once, from blank paper to bold ink, in ten seconds.
+   Its still is the finished drawing, an alpha mask of the words, and it paints first (src/hero.ts puts the
+   film's state on .hero-art as data-film). The name stays in the page for the reader who does not see it:
+   the mask draws it, and an h1 screen readers read (the h1 the client focuses on each hop). */
+.hero-art { display: grid; width: min(100%, 1240px); }
+.hero-frame { grid-area: 1 / 1; position: relative; aspect-ratio: 1920 / 568; }
+.hero-still {
+  position: absolute; inset: 0; background: var(--ink); opacity: 0; animation: hero-still 0s linear 3s forwards;
+  -webkit-mask: url("/american/brand/hero-end.webp") center / 100% 100% no-repeat;
+  mask: url("/american/brand/hero-end.webp") center / 100% 100% no-repeat;
+}
+/* No film here: the still is all there is. Said once it is, since an animation that ended is opacity 1 already. */
+.hero-art[data-film="still"] .hero-still { animation: none; opacity: 1; }
+.hero-art[data-film="playing"] .hero-still, .hero-art[data-film="ended"] .hero-still { display: none; }
+@keyframes hero-still { to { opacity: 1; } }
+.hero-video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; mix-blend-mode: multiply;
+  transition: opacity 0.3s;
+}
+.hero-video.on { opacity: 1; }
+.hero-art[data-film="still"] .hero-video { display: none; }
+/* The film is black ink on white paper: in the dark look the paper is the video's own black ground, so it is
+   shown as light ink on the page's ground. */
+:root[data-mode="dark"] .hero-video { filter: invert(1); mix-blend-mode: screen; }
+.hero-name {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+/* The tagline stands in the film's own empty band, between the name and the frieze (11.56% to 16.14% of the
+   width down: a percentage margin is of the width). On a phone that band is too narrow for it: it goes under
+   the film instead. */
+.hero-tag { margin: calc(13.85% - 0.6em) 0 0; font-size: clamp(1.25rem, 2.7vw, 2.1rem); line-height: 1.2; color: var(--ink);
+  grid-area: 1 / 1; align-self: start; text-align: center; }
+@media (max-width: 600px) { .hero-tag { grid-area: 2 / 1; margin: 8px 0 0; } }
+@media (prefers-reduced-motion: reduce) { .hero-still { animation: none; opacity: 1 } }
 .frieze {
   width: min(100%, 1240px); aspect-ratio: 2480 / 310; margin-top: 8px; background: var(--ink);
   -webkit-mask: url("/american/cuts/frieze.webp") center / 100% 100% no-repeat;
