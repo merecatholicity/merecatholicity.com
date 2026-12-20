@@ -11889,6 +11889,33 @@
       {
         "src": "aplus/mcguffeys-third-eclectic-reader/02-spread-02.webp",
         "alt": "Pages 52 and 53, the lessons The Soldier and The Echo with their spelling words, and footnotes"
+      },
+      {
+        "src": "aplus/mcguffeys-third-eclectic-reader/01-hero.webp",
+        "alt": "Front cover of McGuffey's Third Eclectic Reader, Revised Edition",
+        "caption": {
+          "headline": "McGuffey's Third Eclectic Reader",
+          "headline2": "The third book of the McGuffey Readers, Revised Edition",
+          "body": "The Third Reader holds seventy-nine lessons, with poems by William Wordsworth, John G. Whittier, Jane Taylor and Celia Thaxter and pieces on the beaver, bats, Indian corn and mountains. Exercises in articulation, emphasis and punctuation come before them. This annotated edition prints the book whole on pages of 8.5 by 11 inches, with its wood engravings and an introduction for the teacher."
+        }
+      },
+      {
+        "src": "aplus/mcguffeys-third-eclectic-reader/02-susie-and-rover.webp",
+        "alt": "Wood engraving of a girl with a basket and a large dog carrying a tin pail",
+        "caption": {
+          "headline": "Stories of Children at Home and Abroad",
+          "headline2": "67 wood engravings from the old page",
+          "body": "Susie goes berrying with her great Newfoundland dog. Harry and Annie break through the ice on the pond. A white kitten goes out to play and comes home at night. The pictures stand where the printed page had them. More than 200 notes explain old words, measures and the writers."
+        }
+      },
+      {
+        "src": "aplus/mcguffeys-third-eclectic-reader/03-lesson-and-words.webp",
+        "alt": "Cuts of the page: The White Kitten with its marked words, marked definitions, an editors' note",
+        "caption": {
+          "headline": "Spelling, Reading and Definitions on One Page",
+          "headline2": "Words divided into syllables and marked for their sounds",
+          "body": "Lessons I to XXXIX, all but one, open with a list of words divided into syllables and marked for their sounds. In most lessons from XL on, definitions follow the reading under the number of the paragraph. The editors add a Pronunciation Key that explains the marks, a glossary of some 200 entries, and short notes at the foot of the page."
+        }
       }
     ]
   },
