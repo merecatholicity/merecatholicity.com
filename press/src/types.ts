@@ -118,6 +118,9 @@ export interface Title {
   /** Empty for a work with no one author (the Didache, a confession). */
   author: string;
   format: string;
+  /** A workbook, ruled to write in (the journaling editions): its paperback button reads "Buy
+   *  Workbook". */
+  workbook?: true;
   /** ISO date the title joined the catalogue: the RSS item's date and the sitemap's lastmod. */
   listed: string;
   /** ISO date it went on sale, set with its first Amazon link (`saleLink`): the RSS item's date. The feed carries only the

@@ -422,9 +422,10 @@ const soon = (short = false) => html`<span class=${short ? "soon soon-small" : "
  *  2026-11-26). */
 const avail = () => html`<span class="soon soon-small avail">Available now</span>`;
 
-/** The paperback's button, the green. */
+/** The paperback's button, the green. A workbook's says so (owner, 2026-12-20). */
 const paperback = (t: Title) => html`<a class="btn btn-paper" href=${t.amazon} rel="noopener"
-  target="_blank"><span>Paperback on Amazon<span class="sr"> of ${t.title}</span></span></a>`;
+  target="_blank"><span>${t.workbook ? html`Buy Workbook<span class="sr">, ${t.title}, on Amazon</span>`
+    : html`Paperback on Amazon<span class="sr"> of ${t.title}</span>`}</span></a>`;
 
 /** The hardcover's button, the blue. */
 const hardcover = (t: Title) => html`<a class="btn btn-hard" href=${t.hardcover} rel="noopener" target="_blank"><span>Hardcover
