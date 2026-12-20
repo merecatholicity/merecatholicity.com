@@ -947,8 +947,9 @@ main > .filter:first-child { margin-top: 18px; }
 .colophon .mark { height: 64px; }
 .colophon-name { margin: 6px 0 0; font: 500 0.95rem var(--font-caps); letter-spacing: 0.1em; color: var(--gold); }
 .colophon-links { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font: 0.85rem var(--font-sans); }
-.colophon-links a { display: inline-flex; align-items: center; min-height: 24px; color: var(--faint); text-decoration: none; }
-.colophon-links a:hover { color: var(--ink); }
+.colophon-links a, .colophon-search { display: inline-flex; align-items: center; min-height: 24px; color: var(--faint); text-decoration: none; }
+.colophon-search { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.colophon-links a:hover, .colophon-search:hover { color: var(--ink); }
 
 @media (max-width: 720px) {
   .slide { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 22px; padding: 28px 20px 30px; }
@@ -1048,7 +1049,7 @@ main > .filter:first-child { margin-top: 18px; }
   padding: 0 6px; background: var(--surface);
 }
 @media (hover: none) { .search-btn kbd { display: none; } .search-btn { padding-right: 12px; } }
-:root:has(main > .filter:first-child) .search-btn-top { display: none; }
+:root:has(main > .filter:first-child .search-btn) .search-btn-top { display: none; }
 /* the bar: on a desktop the search is the chips' last, a chip like them with its key; on a phone,
    where the chips give way to the menu, a round magnifier beside it */
 .search-btn-chip { padding: 5px 8px 5px 13px; }

@@ -1,7 +1,9 @@
 # Lérins Press: a static, single-page Lit site, apart from the main app.
 # Its own npm project (package.json + package-lock.json here), its own dist/.
 #
-#   make run      build, then serve dist/ at http://127.0.0.1:$(PORT)/ and rebuild on a save
+#   make run      build both storefronts, then serve the press at http://localhost:$(PORT)/ and the
+#                 America view (content/views/america.json) at $(PORT) + 100, and rebuild on a save
+#   make america  the America view alone, at http://localhost:8190/
 #   make build    build dist/ (PRESS_URL=... to build for another origin)
 #   make check    type-check src/ and scripts/
 #   make cover SRC=<front image> NAME=<slug>
@@ -21,7 +23,7 @@
 PORT ?= 8090
 export PORT
 
-.PHONY: run build check release cover backcover placeholders brand deploy dry-run clean
+.PHONY: run america build check release cover backcover placeholders brand deploy dry-run clean
 
 node_modules/.package-lock.json: package.json package-lock.json
 	npm ci --no-audit --no-fund
@@ -31,7 +33,12 @@ build: node_modules/.package-lock.json
 	node scripts/build.ts
 
 run: build
+	node scripts/build.ts america
 	node scripts/serve.ts
+
+america: node_modules/.package-lock.json
+	node scripts/build.ts america
+	node scripts/serve.ts america
 
 check: node_modules/.package-lock.json
 	npx tsc -p tsconfig.json
@@ -92,4 +99,4 @@ brand:
 	  static/brand/og.jpg
 
 clean:
-	rm -rf dist
+	rm -rf dist dist-*
