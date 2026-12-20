@@ -11965,6 +11965,33 @@
       {
         "src": "aplus/mcguffeys-fourth-eclectic-reader/02-spread-02.webp",
         "alt": "Pages 134 and 135, Selection LXII, Which?, with the edition's two wood engravings, a father reading a letter beside the mother, and the parents bending over a sleeping child, and footnotes on the trundle-bed and athwart"
+      },
+      {
+        "src": "aplus/mcguffeys-fourth-eclectic-reader/01-hero.webp",
+        "alt": "Front cover of McGuffey's Fourth Eclectic Reader, Revised Edition",
+        "caption": {
+          "headline": "McGuffey's Fourth Eclectic Reader",
+          "headline2": "Ninety selections of the Revised Edition",
+          "body": "The Fourth Reader holds stories, poems, dialogues and lessons on the lion, the eagle and the horse, with passages from Robinson Crusoe, Thomas Hughes's story of Rugby School and the Sermon on the Mount. Among its writers are Longfellow, Hawthorne, Louisa May Alcott and Whittier. This annotated edition prints the book whole on pages of 8.5 by 11 inches, with its 25 wood engravings and an introduction for the teacher."
+        }
+      },
+      {
+        "src": "aplus/mcguffeys-fourth-eclectic-reader/02-robinson-crusoe.webp",
+        "alt": "Wood engraving of Robinson Crusoe in goatskins, seated with his umbrella and basket",
+        "caption": {
+          "headline": "Robinson Crusoe in His Goatskins",
+          "headline2": "Two selections from Daniel Defoe",
+          "body": "Crusoe builds his house in one selection and describes his dress in the next. They stand among pieces on a Chinese story, the giraffe, a lost child and a pet fawn. The editors' notes, more than 450, say who the writers were, where their pieces come from and what the old words meant."
+        }
+      },
+      {
+        "src": "aplus/mcguffeys-fourth-eclectic-reader/03-definitions-and-exercises.webp",
+        "alt": "Cuts of page 117: marked definitions, questions on the reading, and the start of Crusoe's Dress",
+        "caption": {
+          "headline": "Definitions and Exercises After the Reading",
+          "headline2": "The method of the old schoolroom, as printed",
+          "body": "Most selections are followed by their definitions, the words parted into syllables and marked for their sounds, and about half close with questions on the reading. The editors' introduction, To the Teacher, shows how a selection can be taken in four steps. A Pronunciation Key explains the marks, and a glossary gives some 400 old and hard words, places and persons."
+        }
       }
     ]
   },
