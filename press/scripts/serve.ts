@@ -1,7 +1,9 @@
-// Serve dist/ the way a static host would, on 127.0.0.1 only, and rebuild on a save.
+// Serve the built sites the way a static host would, on 127.0.0.1 only, and rebuild on a save.
 //
-//   node scripts/serve.ts        (PORT=8090 by default)
+//   node scripts/serve.ts           every site: the press at PORT (8090), the America view at PORT + 100
+//   node scripts/serve.ts america   that view alone (`press`: the press alone)
 //
+// Here the PORT picks the storefront, as the domain will when the America view has one.
 // A path without a file serves its index.html, a page path without its trailing slash
 // redirects to it, and anything else gets 404.html with a 404. A save under src/,
 // content/ or static/ reruns the build; reload the page to see it.
@@ -12,8 +14,15 @@ import { dirname, extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const DIST = join(ROOT, "dist");
 const PORT = Number(process.env.PORT ?? 8090);
+/** Each site: its word on the command line, its view (scripts/build.ts's argument), its folder, its port. */
+const ALL = [
+  { name: "press", view: [] as string[], dist: "dist", port: PORT },
+  { name: "america", view: ["america"], dist: "dist-america", port: PORT + 100 },
+];
+const only = process.argv[2];
+const SITES = only ? ALL.filter(s => s.name === only) : ALL;
+if (!SITES.length) throw new Error(`no site "${only}": ${ALL.map(s => s.name).join(" or ")}`);
 const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8", ".json": "application/json",
@@ -24,7 +33,8 @@ const TYPES: Record<string, string> = {
 
 const isFile = (p: string) => existsSync(p) && statSync(p).isFile();
 
-createServer((req, res) => {
+for (const site of SITES) createServer((req, res) => {
+  const DIST = join(ROOT, site.dist);
   const url = new URL(req.url ?? "/", "http://localhost");
   const path = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, "");
   let file = join(DIST, path);
@@ -52,15 +62,20 @@ createServer((req, res) => {
       stream.pipe(res);
     })
     .on("error", () => { if (!res.headersSent) res.writeHead(503).end("rebuilding, reload"); else res.end(); });
-}).listen(PORT, "127.0.0.1", () => console.log(`Lérins Press at http://127.0.0.1:${PORT}/`));
+}).on("error", e => {
+  // a taken port costs that site alone, never the other
+  if ((e as NodeJS.ErrnoException).code !== "EADDRINUSE") throw e;
+  console.error(`${site.name}: port ${site.port} is in use, so this site is not served (PORT=... moves both)`);
+}).listen(site.port, "127.0.0.1", () => console.log(`${site.name} at http://localhost:${site.port}/`));
 
 let timer: NodeJS.Timeout | undefined;
 let running = false;
 const rebuild = () => {
   if (running) { timer = setTimeout(rebuild, 200); return; }
   running = true;
-  spawn(process.execPath, [join(ROOT, "scripts/build.ts")], { stdio: "inherit" })
-    .on("exit", () => { running = false; });
+  let left = SITES.length;
+  for (const site of SITES) spawn(process.execPath, [join(ROOT, "scripts/build.ts"), ...site.view], { stdio: "inherit" })
+    .on("exit", () => { running = --left > 0; });
 };
 for (const dir of ["src", "content", "static"]) {
   watch(join(ROOT, dir), { recursive: true }, () => {

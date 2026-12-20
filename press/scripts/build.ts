@@ -3,6 +3,8 @@
 // robots.txt.
 //
 //   node scripts/build.ts            (PRESS_URL=... to build for another origin)
+//   node scripts/build.ts america    the storefront content/views/america.json cuts from the
+//                                    same catalogue (src/cut.ts), into dist-america/
 //
 // Deterministic: nothing here reads the clock. Dates come from content/titles.json, and
 // asset names carry content hashes, so a rebuild of the same sources gives the same bytes.
@@ -14,25 +16,30 @@ import { build, transformSync } from "esbuild";
 import { render } from "@lit-labs/ssr";
 import { collectResultSync } from "@lit-labs/ssr/lib/render-result.js";
 import { saleLink, type Catalogue, type Press, type Route, type Schedule, type Title } from "../src/types.ts";
+import { cutCatalogue, type View } from "../src/cut.ts";
 import { validateCatalogue } from "../src/validate.ts";
 import { cardMaker } from "./cards.ts";
 import { artOf, headTags, jsonLd, metaOf, page, pathOf, shelves, themeOf } from "../src/views.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const DIST = join(ROOT, "dist");
+const VIEW = process.argv[2];
+const OUT = VIEW ? `dist-${VIEW}` : "dist";
+const DIST = join(ROOT, OUT);
 const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
 
-const press = JSON.parse(read("content/press.json")) as Press;
-if (process.env.PRESS_URL) press.url = process.env.PRESS_URL.replace(/\/$/, "");
-const titles = (JSON.parse(read("content/titles.json")) as Title[])
-  .slice().sort((a, b) => b.listed.localeCompare(a.listed));
-const cat: Catalogue = { press, titles };
+const whole: Catalogue = { press: JSON.parse(read("content/press.json")) as Press,
+  titles: (JSON.parse(read("content/titles.json")) as Title[]).slice().sort((a, b) => b.listed.localeCompare(a.listed)) };
 
 // The release schedule (content/schedule.json, written by the press's planning): only weeks,
 // slugs, volume words and what is out.
-try { statSync(join(ROOT, "content/schedule.json")); cat.schedule = JSON.parse(read("content/schedule.json")) as Schedule; }
+try { statSync(join(ROOT, "content/schedule.json")); whole.schedule = JSON.parse(read("content/schedule.json")) as Schedule; }
 catch (e) { if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e; }
-validateCatalogue(cat);
+validateCatalogue(whole);
+// A view is cut from the catalogue once the whole of it holds, and is held to the same rules.
+const cat = VIEW ? cutCatalogue(whole, JSON.parse(read(`content/views/${VIEW}.json`)) as View) : whole;
+if (VIEW) validateCatalogue(cat);
+const { press, titles } = cat;
+if (process.env.PRESS_URL) press.url = process.env.PRESS_URL.replace(/\/$/, "");
 
 /** A JPEG's width and height, from its first frame header (SOF0 to SOF15, less the markers
  *  that share the range: DHT, JPG and DAC). */
@@ -201,12 +208,24 @@ const css = transformSync(read("src/press.css").replaceAll("/assets/fonts/cinzel
   .replaceAll("/assets/fonts/pinyon-script-latin-400-normal.woff2", `/${scriptName}`),
   { loader: "css", minify: true }).code.trim();
 
-cpSync(join(ROOT, "content/covers"), join(DIST, "covers"), { recursive: true });
-try {
-  if (statSync(join(ROOT, "content/aplus")).isDirectory())
-    cpSync(join(ROOT, "content/aplus"), join(DIST, "aplus"), { recursive: true });
-} catch (e) { if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e; }
-cpSync(join(ROOT, "static"), DIST, { recursive: true });
+if (VIEW) {
+  // A view carries its own titles' pictures and no one else's, and none of the press's old addresses.
+  const files = new Set<string>();
+  for (const t of titles) {
+    for (const name of [t.cover, t.backCover]) for (const end of [".webp", "-480.webp", "-360.webp", "-wash.webp", "-hd.webp", ".jpg"])
+      if (name && existsSync(join(ROOT, "content/covers", name + end))) files.add(`covers/${name}${end}`);
+    for (const g of t.gallery ?? []) { files.add(g.src); if (g.hd) files.add(g.hd); }
+  }
+  for (const f of files) cpSync(join(ROOT, "content", f), join(DIST, f));
+  cpSync(join(ROOT, "static"), DIST, { recursive: true, filter: f => !f.endsWith("_redirects") });
+} else {
+  cpSync(join(ROOT, "content/covers"), join(DIST, "covers"), { recursive: true });
+  try {
+    if (statSync(join(ROOT, "content/aplus")).isDirectory())
+      cpSync(join(ROOT, "content/aplus"), join(DIST, "aplus"), { recursive: true });
+  } catch (e) { if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e; }
+  cpSync(join(ROOT, "static"), DIST, { recursive: true });
+}
 
 // Each title's link-preview card (scripts/cards.ts), named by its hash: a crawler caches a
 // preview by its URL, so a changed cover or title must arrive under a new one. The name rides
@@ -375,4 +394,4 @@ writeFileSync(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${abs
 
 const count = (d: string): number => readdirSync(d).reduce((n, f) =>
   n + (statSync(join(d, f)).isDirectory() ? count(join(d, f)) : 1), 0);
-console.log(`built dist/: ${routes.length} pages, ${titles.length} titles, ${count(DIST)} files (${press.url})`);
+console.log(`built ${OUT}/: ${routes.length} pages, ${titles.length} titles, ${count(DIST)} files (${press.url})`);

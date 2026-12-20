@@ -49,7 +49,7 @@ idea holds the whole thing together and is the key to reading it:
 **`press/` (2026-11-11)** is Lérins Press, the publishing arm's catalogue at
 press.merecatholicity.com. It is a separate static site, kept apart from the app on purpose: its
 own npm project and lockfile, its own `tsconfig.json` (the root one never reads it), its own
-Makefile (`run`, `build`, `check`, `release`, `cover`, `placeholders`, `brand`, `deploy`, `dry-run`). `src/views.ts` is
+Makefile (`run`, `america`, `build`, `check`, `release`, `cover`, `placeholders`, `brand`, `deploy`, `dry-run`). `src/views.ts` is
 every page as lit-html templates. `scripts/build.ts` renders them to HTML with `@lit-labs/ssr`,
 one prerendered page per route, plus the sitemap, RSS (only the titles on sale, by `released`) and 404, and `scripts/cards.ts` paints each
 title's 1200x630 link-preview card (satori + resvg, fonts from npm, never the system's). `src/app.ts` hydrates that page in
@@ -72,7 +72,9 @@ once, with one page, cover and number (`src/types.ts`; the build refuses an `als
 no such part). Every shelf head, part head and Contents group carries an id (`c-<slug>`,
 `<collection>-<part>`, `contents-<words>`) and a copy-link control (`src/anchors.ts`); a deep link to a part the lazy shelf has not drawn yet is
 drawn through by `app.ts` (`headIndex`) and lands below the sticky filter. Shipped by
-`.github/workflows/press.yml`.
+`.github/workflows/press.yml`. `src/cut.ts` cuts a second storefront from the same catalogue by the
+collections `content/views/america.json` names (America and Schoolhouse): `node scripts/build.ts america`
+writes `dist-america/`, which `make -C press america` serves at `http://localhost:8190/` and nothing deploys yet.
 
 **`pagejs/` (2026-09-18)** is the third source tree beside `app/` and `client/`:
 the seven scripts a page loads directly rather than through a bundle — `nav.ts`
