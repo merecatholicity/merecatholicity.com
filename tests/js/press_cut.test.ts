@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { nothing, type TemplateResult } from 'lit';
 import { cutCatalogue, type Site } from '../../press/src/cut.ts';
 import { validateCatalogue } from '../../press/src/validate.ts';
-import { TINTS, page, routeOf, sections, shelves } from '../../press/america/src/views.ts';
+import { FIRST_SECTIONS, TINTS, page, partId, routeOf, sections, sectionsThrough, shelves } from '../../press/america/src/views.ts';
 import { page as pressPage } from '../../press/src/views.ts';
 import type { Catalogue } from '../../press/src/types.ts';
 
@@ -71,7 +71,7 @@ test('a book on sale joins the cut carousel ahead of its standing picks', () => 
 
 test('one page holds every book, and each stop of its menu is a place on it', () => {
   // owner, 2026-12-20: "one single overview page (front page website) and book view if you click a book. nothing hidden"
-  const h = flat(page({ kind: 'home' }, cat));
+  const h = flat(page({ kind: 'home' }, cat, Infinity));
   const bar = /<nav class="filter"[\s\S]*?<\/nav>/.exec(h)![0];
   const stops = [...bar.matchAll(/<a href="#([^"]+)">([\s\S]*?)<\/a>/g)].map(m => [m[1], m[2].replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim()]);
   assert.deepEqual([stops[0][1], stops[1][1], stops.at(-2)![1], stops.at(-1)![1]],
@@ -80,6 +80,21 @@ test('one page holds every book, and each stop of its menu is a place on it', ()
   for (const t of cat.titles) assert.ok(h.includes(`class="card-link" href="/titles/${t.slug}/"`), t.slug);
   assert.deepEqual(sections(cat).map(s => s.id), stops.slice(1).map(s => s[0]));
   assert.ok(bar.includes('search-btn-bar'));
+});
+
+test('the page opens on its first sections and grows to the rest, and the menu reaches every one', () => {
+  // owner, 2026-12-20: the page grows as the reader scrolls, as the press's shelves do
+  const all = sections(cat), at = (n?: number) => flat(page({ kind: 'home' }, cat, n));
+  const drawn = (h: string) => [...h.matchAll(/<section class="collection"/g)].length;
+  assert.equal(drawn(at()), FIRST_SECTIONS);
+  assert.ok(at().includes('class="more"') && !at(all.length).includes('class="more"'));
+  assert.equal([...at().matchAll(/<li><a href="#/g)].length, all.length + 1, 'the menu names them all from the start');
+  all.forEach((x, i) => {
+    assert.equal(sectionsThrough(cat, x.id), i + 1, x.id);
+    assert.equal(drawn(at(i + 1)), i + 1);
+    for (const s of x.slots) if (s.part) assert.equal(sectionsThrough(cat, partId(x.c, s.part)), i + 1, s.part);
+  });
+  assert.equal(sectionsThrough(cat, 'no-such-place'), 0);
 });
 
 test('every featured book lights its own card, deep enough for white words', () => {
@@ -96,7 +111,7 @@ test('every featured book lights its own card, deep enough for white words', () 
 
 test('every section has its woodcut, last on its last shelf', () => {
   // a section whose part is renamed would lose its cut in silence, and its short row would end in nothing
-  const h = flat(page({ kind: 'home' }, cat));
+  const h = flat(page({ kind: 'home' }, cat, Infinity));
   const cuts = [...h.matchAll(/url\((\/american\/cuts\/[a-z-]+\.webp)\)/g)].map(m => m[1]);
   assert.equal(cuts.length, sections(cat).length);
   assert.equal(new Set(cuts).size, cuts.length);

@@ -255,6 +255,7 @@ p { overflow-wrap: break-word; }
 
 /* A collection's run of the shelf: its name (a link to its page), its tagline, a head per part. */
 .collection { margin-top: 56px; }
+.more { height: 1px; margin: 0; }
 .collection-head { margin: 0; text-align: center; font: 500 clamp(1.3rem, 3.4vw, 1.7rem)/1.2 var(--font-caps); }
 .collection-tag { margin: 6px 0 8px; text-align: center; font-style: italic; color: var(--muted-c); }
 .part-head {

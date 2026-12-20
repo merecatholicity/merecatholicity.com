@@ -16,7 +16,7 @@ import { bindCover, fitCover } from "./cover.ts";
 import { bindLightbox, bindCoverPager, resetCoverView } from "./lightbox.ts";
 import { bindSchedule } from "./schedule.ts";
 import { bindSearch } from "./searchbox.ts";
-import { headTags, metaOf, nav, page, routeOf } from "./views.ts";
+import { FIRST_SECTIONS, headTags, metaOf, nav, page, routeOf, sections, sectionsThrough } from "./views.ts";
 
 const root = document.getElementById("app");
 bindContact();
@@ -35,14 +35,19 @@ const load = () => catalogue ??= src
 bindSearch(load);
 /** The id an address's #hash names ("" for none, or one that does not decode). */
 const idOf = (hash: string) => { try { return decodeURIComponent(hash.slice(1)); } catch { return ""; } };
+/** Whether the address names a place the server did not draw (a section further down the page): the reader
+ *  came for it, so the client takes the catalogue without the idle waits below, and draws through it. */
+const deep = () => !!idOf(location.hash) && !document.getElementById(idOf(location.hash));
 // Not before the load: the first paint (and its largest image) has the network to itself.
 if (document.readyState !== "complete") await new Promise(r => addEventListener("load", r, { once: true }));
 // and not before the frame after it has painted, then the browser's next idle moment: the load
 // can come a frame before the largest paint, and the catalogue (120 KB) and the decoration fetched
 // here must not share its moment (Safari, with no requestIdleCallback, waits a beat)
-await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-await new Promise<void>(r => "requestIdleCallback" in window
-  ? requestIdleCallback(() => r(), { timeout: 1500 }) : setTimeout(r, 100));
+if (!deep()) {
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  await new Promise<void>(r => "requestIdleCallback" in window
+    ? requestIdleCallback(() => r(), { timeout: 1500 }) : setTimeout(r, 100));
+}
 const cat = await load();
 
 if (cat && root) {
@@ -52,6 +57,18 @@ if (cat && root) {
 
   let path = location.pathname;
 
+  // How many sections the home page draws. It only grows, and survives a hop, so coming back from a
+  // book finds the page as long as it was and the browser can restore the scroll.
+  let shown = FIRST_SECTIONS;
+
+  // The page grows as the reader nears its end: the marker after the last section is watched, well
+  // before it is on screen, and each sighting adds a section. No scroll listener runs.
+  const more = new IntersectionObserver(entries => {
+    if (!entries.some(e => e.isIntersecting) || shown >= sections(cat).length) return;
+    shown++;
+    draw();
+  }, { rootMargin: "0px 0px 1200px 0px" });
+
   const watch = () => {
     bindCarousel(root);
     bindCoverPager(root);
@@ -59,17 +76,27 @@ if (cat && root) {
     measureStick();
     fitCover();
     bindSchedule(root);
+    more.disconnect();
+    const marker = root.querySelector("main > .more");
+    if (marker) more.observe(marker);
   };
 
   const draw = () => {
-    render(page(routeOf(path, cat), cat), root);
+    render(page(routeOf(path, cat), cat, shown), root);
     watch();
   };
 
-  /** Bring the place a #hash names into view, below the menu (site.css, --stick). */
+  /** Bring the place a #hash names into view, below the menu (site.css, --stick). A section the reader
+   *  has not reached is not in the page yet: the page is drawn through it first. */
   const reveal = (hash: string) => {
     const id = idOf(hash);
-    if (id) document.getElementById(id)?.scrollIntoView();
+    if (!id) return;
+    const need = document.getElementById(id) || routeOf(path, cat).kind !== "home" ? 0 : sectionsThrough(cat, id);
+    if (need > shown) {
+      shown = need;
+      draw();
+    }
+    document.getElementById(id)?.scrollIntoView();
   };
 
   const show = (to: string, hop: boolean, hash = "") => {
@@ -127,6 +154,8 @@ if (cat && root) {
   hydrate(page(first, cat), root);
   head(first, false);
   watch();
+  // the address came with a place further down, or the menu was pressed before the client was here
+  if (deep()) reveal(location.hash);
 
   document.addEventListener("click", e => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
