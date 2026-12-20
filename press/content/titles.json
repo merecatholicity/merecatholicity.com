@@ -12041,6 +12041,33 @@
       {
         "src": "aplus/mcguffeys-fifth-eclectic-reader/02-spread-02.webp",
         "alt": "Pages 146 and 147, John Adams on the Declaration of Independence from Webster's speech, with its Definitions in the printing's marks of sound and notes on Lexington, Concord and Samuel Adams"
+      },
+      {
+        "src": "aplus/mcguffeys-fifth-eclectic-reader/01-hero.webp",
+        "alt": "Front cover of McGuffey's Fifth Eclectic Reader, Revised Edition",
+        "caption": {
+          "headline": "McGuffey's Fifth Eclectic Reader",
+          "headline2": "117 lessons of the Revised Edition, with its Introduction on reading aloud",
+          "body": "The Fifth Reader opens with an Introduction on articulation, inflection, accent, emphasis and the voice. Then come 117 lessons, among them The Village Blacksmith, The Cataract of Lodore, Burial of Sir John Moore, Squeers's school from Nicholas Nickleby and Charles Lamb's Dissertation on Roast Pig. This annotated edition prints the book whole on pages of 8.5 by 11 inches, with its fifteen engravings."
+        }
+      },
+      {
+        "src": "aplus/mcguffeys-fifth-eclectic-reader/02-good-reader-king.webp",
+        "alt": "Wood engraving: a page reads a petition to Frederick the Great, seated, another page beside him",
+        "caption": {
+          "headline": "The Good Reader Wins the King",
+          "headline2": "Frederick the Great hears a petition read three times",
+          "body": "Two pages read a poor widow's petition to Frederick the Great, the first in a dismal monotone, the second in an affected manner. Then Ernestine, a laborer's daughter, reads it so well that the King understands it. The Reader sets the story first because reading aloud is its subject. The editors' introduction shows how a lesson can be studied first and then read aloud at home."
+        }
+      },
+      {
+        "src": "aplus/mcguffeys-fifth-eclectic-reader/03-definitions.webp",
+        "alt": "Cuts of page 33: a paragraph of The Good Reader, its marked definitions, three editors' notes",
+        "caption": {
+          "headline": "Marks of Sound in the Definitions",
+          "headline2": "Words divided, marked, accented and defined",
+          "body": "The definitions follow the lesson and go by its paragraphs, each word divided into syllables and marked for its sounds. The marks and italics stand as printed. The editors' Pronunciation Key explains each mark and lists the sounds of 1879 that most Americans say differently today. More than 900 notes and a glossary of some 700 persons, places and old words stand beside the text."
+        }
       }
     ]
   },
