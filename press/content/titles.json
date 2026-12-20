@@ -11738,6 +11738,33 @@
       {
         "src": "aplus/the-elementary-spelling-book/03-spread-irregular-orthography.webp",
         "alt": "Pages 162 and 163, No. 148, words of irregular spelling beside their pronunciation in Webster's marks, with notes on their meanings"
+      },
+      {
+        "src": "aplus/the-elementary-spelling-book/01-hero.webp",
+        "alt": "Front cover of The Elementary Spelling Book, the Blue-Backed Speller, by Noah Webster",
+        "caption": {
+          "headline": "The Elementary Spelling Book",
+          "headline2": "Noah Webster's Blue-Backed Speller, in the revision of 1857",
+          "body": "Webster's speller sets 145 numbered lessons before the child, beginning with syllables of two letters. The words of each lesson are divided into syllables and marked for their sounds, and many lessons close with short sentences that use them. Readings, four fables and tables of words follow. This annotated edition prints the marks, the italic silent letters and the woodcuts as the Appleton printing has them, on pages of 8.5 by 11 inches."
+        }
+      },
+      {
+        "src": "aplus/the-elementary-spelling-book/02-boy-that-stole-apples.webp",
+        "alt": "Woodcut from the speller: a man throws a stone at a boy in an apple tree",
+        "caption": {
+          "headline": "Four Fables in the Speller",
+          "headline2": "The readings of No. 146",
+          "body": "After the numbered lessons come readings on the dog, the stag and the squirrel, then four fables. They are Of the boy that stole apples, The country maid and her milk-pail, The two dogs and The partial judge. Each has its woodcut from the old page. The editors' notes name the books the fables were printed in before and give the old words in the sense the fable uses them."
+        }
+      },
+      {
+        "src": "aplus/the-elementary-spelling-book/03-marks-of-sound.webp",
+        "alt": "Two cuts of the page: Webster's key to the marks of sound, and Lesson No. 17 with its marked words",
+        "caption": {
+          "headline": "Webster's Marks of Pronunciation",
+          "headline2": "Long, short and silent letters, marked as in 1857",
+          "body": "Webster called a marked letter a pointed letter. A straight line over a vowel makes it long, as in bake, and a curve makes it short, as in fat. Other marks show the a of father, the soft g of cage and the hard c of cake. The Key stands before the lessons, and a Pronunciation Key by the editors explains each mark and says where American speech today parts from the speller. The notes number more than 1,000, and a glossary gives some 800 old and hard words."
+        }
       }
     ]
   },
