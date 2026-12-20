@@ -53,7 +53,7 @@ const connection = (): Connection | undefined => (navigator as Navigator & { con
     choose before the playlist has been fetched. */
 const HEIGHTS = [142, 284, 426, 568];
 const WIDTHS = [480, 960, 1440, 1920];
-const AVERAGE_KBPS = [101, 320, 664, 1121];
+const AVERAGE_KBPS = [97, 308, 632, 1035];
 const START_WITHIN_MS = 8_000;      // no frame by then: the connection is too slow
 const STALLS_ALLOWED = 2;           // lasting stalls (src/stall.ts) beyond this: too slow
 
