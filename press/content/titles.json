@@ -12097,15 +12097,28 @@
       "The most advanced book of Ray’s New Series, the theory and practice of arithmetic for high schools, academies and the counting house."
     ],
     "description": [
-      "Joseph Ray, a physician turned teacher, taught mathematics at Woodward College in Cincinnati from 1834 and that year published his <i>Eclectic Arithmetic</i> with Truman and Smith, the firm that published McGuffey’s Readers. After his death in 1855 his publishers revised the series and issued it as Ray’s New Series in 1877 and 1880. The <i>New Higher Arithmetic</i> takes up the whole subject again for pupils who have finished the <i>Practical</i>. It treats the theory of numbers, divisibility and primes, fractions and decimals more fully, and the metric system beside the old measures, then the arithmetic of business at length: interest simple and compound, discount, partnership, exchange, stocks, bonds and annuities. It closes with ratio and proportion, powers and roots, progressions, alligation and mensuration.",
-      "This edition prints the <i>New Higher Arithmetic</i> whole from the 1880 text published by Van Antwerp, Bragg and Company of Cincinnati.",
+      "<i>Ray's New Higher Arithmetic</i> is the last of the four arithmetics of Ray's Mathematical Series, made for high schools, academies and commercial schools. It takes up the whole subject again, from numeration and the four operations through the properties of numbers to common and decimal fractions. Circulating decimals, the tables of money, weights and measures with the metric system, and ratio and proportion follow. Percentage carries the book into business, from profit and loss, stocks, insurance and the customs to interest, exchange, compound interest and annuities. Partnership, alligation, powers and roots, series and mensuration close the teaching, and more than a hundred miscellaneous exercises draw on all of it.",
+      "Each subject moves from its Definitions and Principles to a worked Solution and a Rule, and then to Examples for Practice, most with the answer at the end of the line. From Percentage on, a Formula in letters follows the Solution. Where a subject has several kinds of problem, each is a Case of its own. Square and cube root are explained twice, once on a figure and once by algebra, and Horner's Method extracts a root of any degree. Some problems, marked with a star, are worked mentally by the class, and a Topical Outline for review closes most chapters.",
+      "Joseph Ray (1807 to 1855) taught mathematics at Woodward College in Cincinnati, and his Higher Arithmetic was prepared for the press after his death. In 1880 his publishers, Van Antwerp, Bragg and Co. of Cincinnati and New York, issued this revised edition. This edition prints the book whole from a later printing of the 1880 edition. Its figures are reproduced from the printed page, and the page numbers of the 1880 edition are set in the margin, so a lesson can be found in an old copy.",
       "This book is No. 9 of Lérins Schoolhouse."
     ],
     "points": [
-      "A new introduction for the teacher at home on the course",
-      "An answer key to the exercises, each answer computed and checked",
-      "A table of the old measures beside their present values",
-      "Notes on nineteenth-century business practices"
+      "A new introduction for the teacher on the course and how a lesson runs",
+      "An answer key to the exercises the book leaves unanswered, with errors noted",
+      "Old weights, measures and money, from scruples to guineas, in today's units",
+      "More than 600 notes on the old usages, business practice and places of 1880",
+      "A glossary of some 350 old words, names and terms of trade"
+    ],
+    "backCover": "rays-new-higher-arithmetic-back",
+    "gallery": [
+      {
+        "src": "aplus/rays-new-higher-arithmetic/01-spread-01.webp",
+        "alt": "Two facing pages on factoring, with Ray's principles and propositions of divisibility and the Editors' notes on aliquot parts and the divisibility rules"
+      },
+      {
+        "src": "aplus/rays-new-higher-arithmetic/02-spread-02.webp",
+        "alt": "Two facing pages on cubic, wood and liquid measure, with the Editors' notes on the perch, hewn timber, the board foot and the wine gallon"
+      }
     ]
   },
   {
