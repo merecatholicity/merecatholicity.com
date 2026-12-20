@@ -12035,15 +12035,28 @@
       "The central book of Ray’s New Series, a full course in written arithmetic and its uses in trade, from notation to percentage, interest and measurement."
     ],
     "description": [
-      "Joseph Ray, a physician turned teacher, taught mathematics at Woodward College in Cincinnati from 1834 and that year published his <i>Eclectic Arithmetic</i> with Truman and Smith, the firm that published McGuffey’s Readers. After his death in 1855 his publishers revised the series and issued it as Ray’s New Series in 1877 and 1880. The <i>New Practical Arithmetic</i> is a full course in written arithmetic. It begins with notation and the fundamental rules, treats fractions, decimals and the compound numbers of the old measures, and applies them to percentage, profit and loss, interest, discount, banking, insurance and taxes, then to ratio and proportion, powers and roots, and the measurement of surfaces and solids. Each rule is stated, worked in examples and followed by graded exercises, many drawn from the trade and farming of the day.",
-      "This edition prints the <i>New Practical Arithmetic</i> whole from the 1877 text published by Van Antwerp, Bragg and Company of Cincinnati.",
+      "<i>Ray's New Practical Arithmetic</i> is a course in arithmetic. It begins with notation and the four fundamental rules, then takes up compound numbers, factoring and cancellation, fractions, decimals and the metric system. Percentage follows, applied to commission, profit and loss, stocks, interest and discount, exchange, insurance and taxes. Ratio and proportion, partnership, square and cube root, mensuration and progressions close the book.",
+      "Each principle is explained by the solution of simple examples, a Rule is drawn from them, and graduated exercises follow, most with their answers printed after the problem. The articles are numbered straight through, and a principle once taught is cited again by its number. Where a subject has several kinds of problem, each is taught as a Case with its own worked examples and Rule. Compound numbers come before fractions, and a note headed To Teachers gives the reasons and lets a class take Fractions first.",
+      "Joseph Ray taught at Woodward High School in Cincinnati from 1831, as its professor of mathematics from 1836 and its principal from 1851, and published his first arithmetic in 1834. He died in 1855. In 1877 his publishers, Van Antwerp, Bragg and Co. of Cincinnati and New York, issued this revision of his Practical Arithmetic, the third of the arithmetics in Ray's Mathematical Series. It dropped Beer Measure and Cloth Measure, gave the metric system a chapter of its own and enlarged the treatment of percentage. This edition prints the book whole from a Van Antwerp, Bragg printing. Its figures of square and solid measure, of square and cube root and of mensuration are reproduced from the printed page, and the page numbers of that printing are set in the margin, so a lesson can be found in an old copy.",
       "This book is No. 8 of Lérins Schoolhouse."
     ],
     "points": [
-      "A new introduction for the teacher at home on the course",
-      "An answer key to the exercises, each answer computed and checked",
-      "A table of the old measures beside their present values",
-      "Notes on nineteenth-century business practices"
+      "A new introduction for the teacher on Ray's method and how a lesson runs",
+      "An answer key to the exercises, under the book's own article numbers",
+      "A table of the gills, hogsheads, perches and shillings in present terms",
+      "More than 450 footnotes on the trade, banking and speech of the problems",
+      "A glossary of nearly 300 old words, abbreviations and business terms"
+    ],
+    "backCover": "rays-new-practical-arithmetic-back",
+    "gallery": [
+      {
+        "src": "aplus/rays-new-practical-arithmetic/01-spread-subtraction.webp",
+        "alt": "Pages 24 and 25, the rule for subtraction with worked examples and notes on promissory notes, board and drayage"
+      },
+      {
+        "src": "aplus/rays-new-practical-arithmetic/02-spread-stock-transactions.webp",
+        "alt": "Pages 160 and 161, profit and loss problems and the opening definitions of stock transactions, with notes on hogsheads, notions and a gross"
+      }
     ]
   },
   {
