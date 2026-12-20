@@ -122,8 +122,8 @@ export function contentsIds(t: Title): (string | undefined)[] {
   });
 }
 
-/** The client's own navigation, which app.ts installs: the collection menu calls it, so a pick
- *  hops like a link. Without the client it is a plain page load. */
+/** The client's own navigation, which app.ts installs: the search calls it, so a pick hops like a link.
+ *  Without the client it is a plain page load. */
 export const nav = { go(path: string, replace = false) { if (replace) location.replace(path); else location.assign(path); } };
 
 /** The path a route lives at. Every page path ends in a slash. */
@@ -355,6 +355,19 @@ const firstBuy = (t: Title) =>
 /** A book's card. Its number is its own collection's. The sections begin below the first screen, so a
  *  cover waits for the reader to near it, its place held. A card says "Available now" and never
  *  "Coming soon" (owner, 2026-12-16): the book's own page does. */
+/** Each section's woodcut (static/american/cuts), by its part, or its collection: drawn as a mask, so it
+ *  prints in whichever ink the page is in. */
+const CUTS: Record<string, string> = {
+  colonies: "ship", awakening: "oak", patriots: "drum", loyalists: "crown", founding: "quill",
+  revival: "tent", tocqueville: "steamboat", frontier: "cabin", union: "eagle", confederacy: "horse",
+  "civil-war-companions": "table", destiny: "locomotive", philosophers: "owl", "lerins-schoolhouse": "school",
+};
+/** The cut, last on its shelf: it takes whatever the row's last book leaves empty, as a printer filled a
+ *  column (site.css `.cut`). */
+const cut = (x: Section) => {
+  const name = CUTS[x.slots[0].part ?? ""] ?? CUTS[x.c.slug];
+  return name ? html`<li class="cut" aria-hidden="true"><span style="--cut: url(/american/cuts/${name}.webp)"></span></li>` : nothing;
+};
 const card = ({ t, c }: Slot) => html`<li class="card">
   <a class="card-link" href="/titles/${t.slug}/">
     ${cover(t, "(max-width: 600px) 45vw, 230px")}
@@ -365,7 +378,7 @@ const card = ({ t, c }: Slot) => html`<li class="card">
   </a>
   ${saleLink(t) ? html`<p class="card-buy">${avail()}</p>` : nothing}
 </li>`;
-const run = (slots: Slot[]) => html`<ul class="shelf">${slots.map(card)}</ul>`;
+const run = (slots: Slot[], end: unknown = nothing) => html`<ul class="shelf">${slots.map(card)}${end}</ul>`;
 
 /** A head's copy-link control: a link to the head's own address, which src/anchors.ts turns into
  *  "copy this address" (and which, before the client runs, is a plain jump to the head). Beside
@@ -374,15 +387,28 @@ const anchor = (id: string, name: string) => html`<a class="anchor" href="#${id}
   aria-label="Copy link to ${name}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path
   d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></a>`;
 
+/** A section's name as a title page sets it: the name large, its years (or the house's
+ *  phrase) apart. */
+const headName = (name: string) => {
+  const m = /^(.*), (\d{4}.*)$/.exec(name);
+  if (m) return html`${m[1]}<span class="sr">, </span><span class="years">${m[2]}</span>`;
+  const own = /^(.*) (in Their Own Words)$/.exec(name);
+  return own ? html`${own[1]} <span class="years own-words">${own[2]}</span>` : html`${name}`;
+};
+
 /** A section: its name, its line, its books, under their parts' names where it is a whole collection. */
-const section = (x: Section) => html`<section class="collection" aria-labelledby=${x.id}>
-  <div class="head-line head-line-c"><h2 class="collection-head" id=${x.id}>${x.name}</h2>${anchor(x.id, x.name)}</div>
+const section = (x: Section) => {
+  const parts = x.c.slug === SPLIT ? [] : x.c.parts.filter(p => x.slots.some(s => s.part === p.slug));
+  return html`<section class="collection" aria-labelledby=${x.id}>
+  <div class="head-line head-line-c"><h2 class="collection-head" id=${x.id}>${headName(x.name)}</h2>${anchor(x.id, x.name)}</div>
   ${x.tagline ? html`<p class="collection-tag">${x.tagline}</p>` : nothing}
-  ${x.c.slug === SPLIT || !x.c.parts.length ? run(x.slots) : x.c.parts.map(p => {
-    const id = partId(x.c, p.slug), slots = x.slots.filter(s => s.part === p.slug);
-    return slots.length ? html`<div class="head-line"><h3 class="part-head" id=${id}>${p.name}</h3>${anchor(id, p.name)}</div>${run(slots)}` : nothing;
+  ${!parts.length ? run(x.slots, cut(x)) : parts.map((p, i) => {
+    const id = partId(x.c, p.slug);
+    return html`<div class="head-line"><h3 class="part-head" id=${id}>${p.name}</h3>${anchor(id, p.name)}</div>${
+      run(x.slots.filter(s => s.part === p.slug), i === parts.length - 1 ? cut(x) : nothing)}`;
   })}
 </section>`;
+};
 
 /** The search's button (src/searchbox.ts opens the search at its press): a pill with its key on a
  *  desktop, a round magnifier on a phone. Its home is the filter's bar, on every page that has one;
@@ -400,21 +426,26 @@ const modeButton = () => html`<button class="mode-btn" type="button" data-mode-s
   d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg><svg
   class="mode-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z"/></svg></button>`;
 
-/** The page's menu, which stays at the top of the window as the books go by: the carousel, then each
- *  section, then the search. Every item is a jump down this one page. Words where there is room, a menu
- *  on a phone, and src/chipspy.ts marks the one the reader is in. */
+/** A stop's word on two lines at most, broken where the longer line is shortest. */
+function twoLines(name: string): TemplateResult {
+  const w = name.split(" ");
+  let at = 0, best = name.length;
+  for (let i = 1; i < w.length; i++) {
+    const len = Math.max(w.slice(0, i).join(" ").length, w.slice(i).join(" ").length);
+    if (len < best) { best = len; at = i; }
+  }
+  return at ? html`${w.slice(0, at).join(" ")} <br>${w.slice(at).join(" ")}` : html`${name}`;
+}
+
+/** The page's menu, which stays at the top of the window as the books go by: Franklin's snake of 1754, cut
+ *  in pieces, a section to each. A press jumps to its books, and the pieces join behind the reader as they
+ *  come down the page (src/chipspy.ts), so at the last shelf the snake is whole. */
 function menu(cat: Catalogue): TemplateResult {
   const stops = [{ id: "featured", short: "Featured" }, ...sections(cat)];
   return html`<nav class="filter" id="books" aria-label="Books">
-    <ul class="chips">
-      ${stops.map(x => html`<li><a href="#${x.id}">${x.short}</a></li>`)}
-      <li>${searchButton("search-btn search-btn-chip")}</li>
-    </ul>
-    <label class="filter-menu"><span>Go to</span>
-      <select @change=${(e: Event) => nav.go(`/#${(e.target as HTMLSelectElement).value}`)}>
-        ${stops.map(x => html`<option value=${x.id}>${x.short}</option>`)}
-      </select>
-    </label>
+    <div class="snake"><ul class="chips">
+      ${stops.map(x => html`<li><a href="#${x.id}">${twoLines(x.short)}</a></li>`)}
+    </ul></div>
     ${searchButton("search-btn search-btn-bar")}
   </nav>`;
 }
@@ -465,11 +496,17 @@ function home(cat: Catalogue): TemplateResult {
     <section class="hero">
       <h1 class="wordmark" tabindex="-1">${press.name}</h1>
       <p class="hero-tag">${press.tagline}</p>
+      <div class="frieze" aria-hidden="true"></div>
     </section>
     ${featured(cat)}
     ${signup()}
     ${menu(cat)}
-    ${sections(cat).map(section)}`;
+    ${sections(cat).map(section)}
+    <figure class="poor-richard">
+      <blockquote>If you wou’d not be forgotten<br>As soon as you are dead and rotten,<br>Either write
+        things worth reading,<br>Or do things worth the writing.</blockquote>
+      <figcaption>Benjamin Franklin, <cite>Poor Richard</cite>, 1738</figcaption>
+    </figure>`;
 }
 
 /** Copy a page's address; the button says it worked (or that it could not). */
@@ -698,6 +735,7 @@ function missing(): TemplateResult {
   return html`<article class="prose">
     <h1 tabindex="-1">No such page</h1>
     <p><a href="/">See all books</a></p>
+    <div class="cut-kite" aria-hidden="true"></div>
   </article>`;
 }
 

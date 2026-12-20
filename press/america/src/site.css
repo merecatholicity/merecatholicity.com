@@ -33,7 +33,6 @@
   --kindle-on: #0c0c0c;
   --soon-on: #3a3a3a;
   --shade: #33302b;
-  --band: #8f0d12;
   --mark: #0c0c0c;
   --snake: #0c0c0c;
 }
@@ -62,7 +61,6 @@
   --kindle-on: #f3f1ea;
   --soon-on: #c8c4bd;
   --shade: #000;
-  --band: #1d2d50;
   --mark: #d8b061;
   --snake: #d8b061;
 }
@@ -244,26 +242,6 @@ p { overflow-wrap: break-word; }
 /* The filter: chips where there is room, the native menu on a phone. A rounded bar that sticks
    just below the top of the window while a long shelf scrolls past, so another collection is
    always one press away. */
-.filter {
-  position: sticky; top: 10px; z-index: 1; margin: 0 0 8px;
-  padding: 10px 12px; border: 1px solid var(--rule); border-radius: 16px;
-  background: var(--surface);
-  box-shadow: 0 10px 28px color-mix(in srgb, var(--shade) 45%, transparent);
-  transform: translateZ(0);
-}
-.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.chips a {
-  display: inline-block; padding: 6px 14px; border: 1px solid var(--rule); border-radius: var(--radius);
-  font: 0.85rem var(--font-sans); color: var(--muted); text-decoration: none; white-space: nowrap;
-}
-.chips a:hover { color: var(--ink); border-color: var(--muted-c); }
-.chips a[aria-current] { background: var(--gold); border-color: var(--gold); color: var(--gold-on); font-weight: 600; }
-.filter-menu { display: none; align-items: center; gap: 10px; font: 0.8rem var(--font-sans); color: var(--faint);
-   }
-.filter-menu select {
-  flex: 1; min-width: 0; padding: 9px 12px; border: 1px solid var(--rule); border-radius: var(--radius);
-  background: var(--surface); color: var(--ink); font: 16px var(--font-sans); letter-spacing: 0; text-transform: none;
-}
 
 /* A collection's run of the shelf: its name (a link to its page), its tagline, a head per part. */
 .collection { margin-top: 56px; }
@@ -703,16 +681,12 @@ p { overflow-wrap: break-word; }
   .hero { padding: 32px 0 28px; }
   /* A card's cover never outgrows the book page's own (260px at this width): a card stops
      at 230px and stands centred in its column, under the centred motto. */
-  .shelf { justify-items: center; }
-  .chips { display: none; }
-  .filter-menu { display: flex; }
-}
+  }
 @media (max-width: 480px) {
   body { font-size: 17px; }
   .masthead { padding-top: 14px; padding-bottom: 14px; }
   /* A long head ("Lérins Newman Collection") keeps one line and its rules on a phone. */
   .rule-head { gap: 12px; text-align: center; }
-  .shelf { gap: 32px 16px; }
   .card-buy .soon-small { flex: 1 1 auto; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -783,13 +757,8 @@ p { overflow-wrap: break-word; }
 @media (hover: none) { .search-btn kbd { display: none; } .search-btn { padding-right: 12px; } }
 /* the bar: on a desktop the search is the chips' last, a chip like them with its key; on a phone,
    where the chips give way to the menu, a round magnifier beside it */
-.search-btn-chip { padding: 5px 8px 5px 13px; }
-.search-btn-bar { display: none; }
 @media (max-width: 720px) {
-  .filter { display: flex; align-items: center; gap: 10px; }
-  .filter-menu { flex: 1; min-width: 0; }
-  .search-btn-bar { display: inline-flex; flex: none; }
-  .search-btn-bar, .search-btn-top { width: 42px; height: 42px; padding: 0; justify-content: center; }
+    .search-btn-bar, .search-btn-top { width: 42px; height: 42px; padding: 0; justify-content: center; }
   .search-btn-bar .search-btn-text, .search-btn-top .search-btn-text, .search-btn kbd { display: none; }
   .masthead { position: relative; }
   .masthead:has(.search-btn-top) .brand { margin-right: 52px; }
@@ -1083,45 +1052,89 @@ body { font-size: 17px; line-height: 1.7; }
   display: flex; flex-direction: column; align-items: center;
 }
 .hero-tag { margin: 14px 0 0; font-size: clamp(1.25rem, 2.7vw, 2.1rem); line-height: 1.2; color: var(--ink); }
-.hero::after {
-  content: ""; width: min(100%, 1240px); aspect-ratio: 3002 / 175; margin-top: 18px; background: var(--snake);
-  -webkit-mask: url("/american/brand/snake.svg") center / 100% 100% no-repeat;
-  mask: url("/american/brand/snake.svg") center / 100% 100% no-repeat;
+.frieze {
+  width: min(100%, 1240px); aspect-ratio: 2480 / 343; margin-top: 8px; background: var(--ink);
+  -webkit-mask: url("/american/cuts/frieze.webp") center / 100% 100% no-repeat;
+  mask: url("/american/cuts/frieze.webp") center / 100% 100% no-repeat;
 }
 
 .rule-head { margin: 56px 0 22px; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; color: var(--ink); }
 .rule-head::before, .rule-head::after { content: none; }
 .signup .rule-head { font-size: 1.3rem; }
 
-/* The shelves: the books stand on a band of colour, the width of the page. */
-.shelf { gap: 44px 0; margin-inline: -14px; overflow-x: clip; }
-.card { max-width: none; gap: 10px; }
-.card-link, .card-buy { padding-inline: 14px; }
-.card-link .cover { position: relative; display: flex; align-items: flex-end; margin: 0 -14px 8px; padding: 18px 14px; background: var(--band); }
-.card-link .cover img { border-radius: 1px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); }
-/* The last book's band runs on to the page's edge, where .shelf cuts it, so three books stand on a whole
-   shelf. It is drawn inside the book's link, so it takes no press. */
-.card:last-child .cover::after { content: ""; position: absolute; inset: 0 -100vw 0 100%; background: var(--band); pointer-events: none; }
 .card-title { font-size: 1.08rem; }
 .card-sub { font-size: 0.86rem; }
 .card-no, .card-author { font: 0.84rem/1.4 var(--font-sans); }
 .card-no { color: var(--faint); }
 .head-line-c { justify-content: flex-start; }
 .head-line-c::before { content: none; }
-.collection-head, .collection-tag { text-align: left; }
-.collection-head { font-weight: 400; color: var(--ink); }
-.collection-head { font-size: clamp(1.5rem, 3vw, 2rem); }
 .part-head { font: 400 1.35rem/1.25 var(--font-serif); color: var(--ink); }
 
-/* The filter: words, the one in force underlined. */
-.filter { padding-inline: 0; border-radius: 0; border-width: 3px 0 1px; border-color: var(--ink) var(--rule) var(--rule); box-shadow: none; top: 0; background: var(--bg); }
-.chips { gap: 0 20px; align-items: center; justify-content: flex-start; }
-.search-btn-chip { padding: 6px 4px; }
-.search-btn-chip :is(.search-btn-text, kbd) { display: none; }
-.chips a { padding: 7px 0 4px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; font: 0.95rem var(--font-serif); color: var(--muted); }
-.chips a:hover { border-color: var(--rule); }
-.chips a[aria-current] { background: none; color: var(--ink); border-color: var(--mark); font-weight: 400; }
-.search-btn-chip { border-color: transparent; }
+
+/* The menu: Franklin's snake of 1754, a section to each piece. One whole snake lies along the list, and a
+   sliver of the page's own ground cuts it at the head of each piece, until src/chipspy.ts joins it. */
+.filter {
+  position: sticky; top: 0; z-index: 2; margin: 24px calc(50% - 50vw) 0; padding: 0 max(16px, calc((100vw - 1320px) / 2));
+  display: flex; align-items: center; gap: 4px; background: var(--bg); border-bottom: 1px solid var(--rule);
+}
+.snake { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.snake::-webkit-scrollbar { display: none; }
+.chips {
+  --read: 0%; list-style: none; margin: 0; padding: 48px 0 8px; display: flex; justify-content: space-between;
+  position: relative; width: max-content; min-width: 100%; isolation: isolate;
+}
+.chips::before {
+  content: ""; position: absolute; inset: 12px 0 auto; height: 32px; z-index: -1;
+  background: linear-gradient(90deg, var(--gold) var(--read), var(--ink) 0);
+  -webkit-mask: url("/american/brand/join.svg") 0 0 / 100% 100% no-repeat; mask: url("/american/brand/join.svg") 0 0 / 100% 100% no-repeat;
+}
+.chips li { position: relative; display: flex; flex: 1 0 auto; justify-content: center; }
+.chips li + li::before {
+  content: ""; position: absolute; left: -4px; top: -40px; width: 9px; height: 40px; background: var(--bg);
+  transform: skewX(-14deg); transition: transform 0.4s cubic-bezier(.2, .7, .2, 1); pointer-events: none;
+}
+.chips li.is-joined::before { transform: skewX(-14deg) scaleX(0); }
+.chips a {
+  display: grid; place-items: center; margin-top: -48px; padding: 48px 5px 0; min-height: 88px; text-align: center; white-space: nowrap;
+  font: 0.86rem/1.2 var(--font-serif); color: var(--muted); text-decoration: none;
+}
+@media (max-width: 1240px) {
+  /* more snake than window: it runs off the edge, faded, and follows the reader along */
+  .snake { -webkit-mask: linear-gradient(90deg, transparent, #000 20px calc(100% - 32px), transparent); mask: linear-gradient(90deg, transparent, #000 20px calc(100% - 32px), transparent); }
+  .chips { padding-inline: 12px; }
+  .chips a { font-size: 0.95rem; padding-inline: 10px; }
+}
+.chips a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.chips a[aria-current] { color: var(--gold); }
+.search-btn-bar { flex: none; width: 44px; height: 44px; padding: 0; justify-content: center; border: 0; }
+.search-btn-bar :is(.search-btn-text, kbd) { display: none; }
+
+/* A section opens like a title page of the day: a heavy rule and a light one, the name large, its years
+   apart. Its books stand in ruled columns, and its woodcut fills what the last row leaves. */
+.collection { margin-top: 72px; padding-top: 28px; border-top: 4px solid var(--ink); position: relative; }
+.collection::before { content: ""; position: absolute; inset: 3px 0 auto; border-top: 1px solid var(--ink); }
+.featured + .signup + .filter + .collection { margin-top: 48px; }
+.collection-head { text-align: left; font: 400 clamp(2.4rem, 6vw, 4.4rem)/1 var(--font-serif); letter-spacing: -0.015em; color: var(--ink); }
+.years { display: inline-block; margin-left: 0.5em; font-size: 0.42em; letter-spacing: 0; color: var(--gold); white-space: nowrap; }
+.own-words { margin-left: 0.15em; color: var(--ink-soft); }
+.collection-tag { margin: 14px 0 0; text-align: left; font-size: 1.2rem; }
+.shelf { --cols: 5; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 0; margin: 28px -16px 0; overflow-x: clip; }
+.card, .cut { position: relative; max-width: none; padding: 8px 16px 36px; }
+.card::before, .cut::before { content: ""; position: absolute; left: -1px; top: 0; bottom: 0; border-left: 1px solid var(--rule); }
+.card { gap: 10px; }
+.card-link .cover { margin: 0 0 10px; display: flex; align-items: flex-end; }
+.card-link .cover img { border-radius: 1px; box-shadow: 0 1px 2px color-mix(in srgb, var(--shade) 45%, transparent), 0 8px 18px color-mix(in srgb, var(--shade) 28%, transparent); }
+.cut { display: grid; grid-column: auto / -1; min-height: 240px; }
+.cut span { background: var(--ink); -webkit-mask: var(--cut) center / contain no-repeat; mask: var(--cut) center / contain no-repeat; max-height: 320px; }
+.cut:nth-child(5n+1) { grid-column: span 5; } .cut:nth-child(5n+2) { grid-column: span 4; } .cut:nth-child(5n+3) { grid-column: span 3; } .cut:nth-child(5n+4) { grid-column: span 2; } .cut:nth-child(5n+5) { grid-column: span 1; }
+@media (max-width: 1000px) { .shelf { --cols: 4; } .cut:nth-child(4n+1) { grid-column: span 4; } .cut:nth-child(4n+2) { grid-column: span 3; } .cut:nth-child(4n+3) { grid-column: span 2; } .cut:nth-child(4n+4) { grid-column: span 1; } }
+@media (max-width: 760px) { .shelf { --cols: 3; } .cut:nth-child(3n+1) { grid-column: span 3; } .cut:nth-child(3n+2) { grid-column: span 2; } .cut:nth-child(3n+3) { grid-column: span 1; } }
+@media (max-width: 600px) { .shelf { --cols: 2; margin-inline: -12px; } .card, .cut { padding-inline: 12px; } .years { display: block; margin: 8px 0 0; } .head-line-c { align-items: flex-start; } .cut { min-height: 200px; } .cut:nth-child(2n+1) { grid-column: span 2; } .cut:nth-child(2n+2) { grid-column: span 1; } }
+.poor-richard { margin: 96px 0 24px; text-align: center; }
+.poor-richard blockquote { margin: 0; font-size: clamp(1.3rem, 2.8vw, 1.9rem); line-height: 1.4; color: var(--ink); }
+.poor-richard figcaption { margin-top: 16px; color: var(--faint); }
+.cut-kite { margin-top: 40px; width: min(100%, 380px); aspect-ratio: 1; background: var(--ink);
+  -webkit-mask: url("/american/cuts/kite.webp") left top / contain no-repeat; mask: url("/american/cuts/kite.webp") left top / contain no-repeat; }
 
 /* The carousel: the book stands at the left, its words beside it. */
 .featured { margin: 0; }
@@ -1164,12 +1177,10 @@ body { font-size: 17px; line-height: 1.7; }
 @media (max-width: 720px) {
   body { font-size: 16px; }
   .nav { gap: 4px 16px; }
-  .filter { margin-top: 40px; }
   .masthead .search-btn-top { position: static; background: none; }
   .masthead:has(.search-btn-top) .brand { margin-right: 0; }
   #app:has(.hero) .nav { margin: 0 auto; }
   .featured-track { --gap: 10px; --peek: 28px; }
   .slide { align-items: start; align-content: start; }
   .slide-wash::after { background: linear-gradient(transparent, rgba(8, 10, 16, 0.6) 50%); }
-  .shelf { gap: 32px 0; }
 }
