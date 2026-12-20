@@ -349,7 +349,8 @@
    ],
    "paper": [
     {
-     "slug": "the-first-and-second-apologies-of-st-justin-martyr"
+     "slug": "the-first-and-second-apologies-of-st-justin-martyr",
+     "prepared": true
     },
     {
      "slug": "mcguffeys-primer-first-and-second-readers",
@@ -394,7 +395,8 @@
      "prepared": true
     },
     {
-     "slug": "mcguffeys-sixth-eclectic-reader"
+     "slug": "mcguffeys-sixth-eclectic-reader",
+     "prepared": true
     }
    ]
   },
@@ -410,7 +412,8 @@
    ],
    "paper": [
     {
-     "slug": "the-elementary-spelling-book"
+     "slug": "the-elementary-spelling-book",
+     "prepared": true
     },
     {
      "slug": "rays-new-primary-and-intellectual-arithmetic",
@@ -430,10 +433,12 @@
    ],
    "paper": [
     {
-     "slug": "rays-new-practical-arithmetic"
+     "slug": "rays-new-practical-arithmetic",
+     "prepared": true
     },
     {
-     "slug": "rays-new-higher-arithmetic"
+     "slug": "rays-new-higher-arithmetic",
+     "prepared": true
     }
    ]
   },
@@ -780,7 +785,8 @@
      "prepared": true
     },
     {
-     "slug": "mcguffeys-sixth-eclectic-reader"
+     "slug": "mcguffeys-sixth-eclectic-reader",
+     "prepared": true
     }
    ],
    "paper": [
@@ -800,7 +806,8 @@
      "prepared": true
     },
     {
-     "slug": "rays-new-practical-arithmetic"
+     "slug": "rays-new-practical-arithmetic",
+     "prepared": true
     }
    ],
    "paper": [
@@ -816,10 +823,12 @@
    "week": "2027-08-16",
    "hardcover": [
     {
-     "slug": "rays-new-higher-arithmetic"
+     "slug": "rays-new-higher-arithmetic",
+     "prepared": true
     },
     {
-     "slug": "the-elementary-spelling-book"
+     "slug": "the-elementary-spelling-book",
+     "prepared": true
     }
    ],
    "paper": [
@@ -975,7 +984,8 @@
      "slug": "all-quiet-on-the-western-front"
     },
     {
-     "slug": "the-first-and-second-apologies-of-st-justin-martyr"
+     "slug": "the-first-and-second-apologies-of-st-justin-martyr",
+     "prepared": true
     }
    ],
    "paper": [
