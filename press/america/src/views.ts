@@ -376,7 +376,7 @@ const CUTS: Record<string, string> = {
  *  column (site.css `.cut`). */
 const cut = (x: Section) => {
   const name = CUTS[x.slots[0].part ?? ""] ?? CUTS[x.c.slug];
-  return name ? html`<li class="cut" aria-hidden="true"><span style="--cut: url(/american/cuts/${name}.webp)"></span></li>` : nothing;
+  return name ? html`<li class="cut" aria-hidden="true"><span style="--cut: url(/american/cuts/${name}.webp)" data-film="/american/films/${name}.mp4" data-film-w="640"></span></li>` : nothing;
 };
 const card = ({ t, c }: Slot) => html`<li class="card">
   <a class="card-link" href="/titles/${t.slug}/">
@@ -545,7 +545,7 @@ function home(cat: Catalogue, shown: number): TemplateResult {
         things worth reading,<br>Or do things worth the writing.</blockquote>
       <figcaption>Benjamin Franklin, <cite>Poor Richard</cite>, 1738</figcaption>
     </figure>
-    <div class="frieze frieze-foot" aria-hidden="true"></div>`;
+    <div class="frieze-foot" aria-hidden="true"><div class="frieze" data-film="/american/films/frieze.mp4" data-film-w="1600"></div></div>`;
 }
 
 /** Copy a page's address; the button says it worked (or that it could not). */
@@ -774,7 +774,7 @@ function missing(): TemplateResult {
   return html`<article class="prose">
     <h1 tabindex="-1">No such page</h1>
     <p><a href="/">See all books</a></p>
-    <div class="cut-kite" aria-hidden="true"></div>
+    <div class="cut-kite" aria-hidden="true"><div class="cut-kite-ink" data-film="/american/films/kite.mp4" data-film-w="640"></div></div>
   </article>`;
 }
 
@@ -926,7 +926,7 @@ export function page(route: Route, cat: Catalogue, shown = FIRST_SECTIONS): Temp
     <header class="masthead">
       <a class="brand" href="/">
         <span class="brand-text">
-          <span class="brand-name">${press.name}</span>
+          <span class="brand-name-art"><span class="brand-name" data-film="/american/films/name.mp4" data-film-w="1200">${press.name}</span></span>
           <span class="brand-tag">${press.tagline}</span>
         </span>
       </a>
