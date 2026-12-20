@@ -16,6 +16,7 @@ import { bindCover, fitCover } from "./cover.ts";
 import { bindLightbox, bindCoverPager, resetCoverView } from "./lightbox.ts";
 import { bindSchedule } from "./schedule.ts";
 import { bindSearch } from "./searchbox.ts";
+import { cutFilms } from "./cutfilm.ts";
 import { heroFilm, parkHero } from "./hero.ts";
 import { FIRST_SECTIONS, headTags, metaOf, nav, page, routeOf, sections, sectionsThrough } from "./views.ts";
 
@@ -78,6 +79,7 @@ if (cat && root) {
     fitCover();
     bindSchedule(root);
     heroFilm(root);
+    cutFilms(root);
     more.disconnect();
     const marker = root.querySelector("main > .more");
     if (marker) more.observe(marker);
