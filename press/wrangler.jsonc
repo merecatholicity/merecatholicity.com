@@ -1,18 +1,28 @@
-// Lérins Press: a Worker with no code, only static assets. It serves dist/ (make build)
-// at press.merecatholicity.com. Deployed by .github/workflows/press.yml on a merge that
-// touches press/. The DNS record the route needs is Terraform's (terraform/dns.tf, `press`).
-// The route is wrangler's.
+// Lérins Press: one Worker, two domains. It serves dist/ (make build) at press.merecatholicity.com,
+// and the America and Schoolhouse view of the same catalogue at americanpaperbacks.com: src/worker.ts
+// picks by the host. Deployed by .github/workflows/press.yml on a merge that touches press/. The DNS
+// records the routes need are Terraform's (terraform/dns.tf `press`, terraform/american_paperbacks.tf).
+// The routes are wrangler's.
 {
   "name": "lerins-press",
+  "main": "src/worker.ts",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
-    // every page is prerendered at <path>/index.html; anything else answers dist/404.html
+    "binding": "ASSETS",
+    // The host picks the page, so a page asks the worker first. The folders both sites share
+    // (scripts/mount.ts SHARED) are served without it, and count for nothing.
+    "run_worker_first": ["/*", "!/assets/*", "!/cards/*", "!/covers/*", "!/aplus/*", "!/art/*", "!/brand/*"],
+    // every page is prerendered at <path>/index.html; anything else answers the nearest 404.html
     // with a 404
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
-  "routes": [{ "pattern": "press.merecatholicity.com/*", "zone_name": "merecatholicity.com" }],
+  "routes": [
+    { "pattern": "press.merecatholicity.com/*", "zone_name": "merecatholicity.com" },
+    { "pattern": "americanpaperbacks.com/*", "zone_name": "americanpaperbacks.com" },
+    { "pattern": "www.americanpaperbacks.com/*", "zone_name": "americanpaperbacks.com" }
+  ],
   "workers_dev": false,
   "preview_urls": false
 }

@@ -42,3 +42,15 @@ resource "cloudflare_dns_record" "american_paperbacks" {
   type     = "AAAA"
   zone_id  = cloudflare_zone.american_paperbacks.id
 }
+
+# The same bot settings as the main zone (zone.tf): AI crawlers are welcome, and the whole object is
+# sent because the API replaces it whole.
+resource "cloudflare_bot_management" "american_paperbacks" {
+  ai_bots_protection      = "disabled"
+  content_bots_protection = "disabled"
+  crawler_protection      = "disabled"
+  enable_js               = true
+  fight_mode              = true
+  is_robots_txt_managed   = false
+  zone_id                 = cloudflare_zone.american_paperbacks.id
+}

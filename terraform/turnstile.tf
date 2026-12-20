@@ -25,7 +25,7 @@ resource "cloudflare_turnstile_widget" "contact" {
   account_id      = var.account_id
   bot_fight_mode  = false
   clearance_level = "no_clearance"
-  domains         = ["merecatholicity.com"]
+  domains         = ["merecatholicity.com", "americanpaperbacks.com"]
   ephemeral_id    = false
   mode            = "managed"
   name            = "merecatholicity contact form"

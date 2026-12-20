@@ -1,8 +1,12 @@
 // A second storefront cut from the one catalogue: the same titles.json and press.json, holding only
 // the collections a view names (content/views/<name>.json). Every page, the filter, the carousel and
 // the search draw from the catalogue they are handed, so a cut one needs no code of its own there.
-// Pure and build-side only (scripts/build.ts): the browser gets the cut catalogue, not this.
+// Pure, and never in the browser: scripts/build.ts cuts, and the browser gets the cut catalogue.
 import type { Catalogue } from "./types.ts";
+
+/** The America view's folder in dist/ (scripts/mount.ts), where src/worker.ts finds that host's pages:
+ *  an address of neither site. */
+export const MOUNT = "/_america";
 
 export interface View {
   /** The address its canonical links, share links and link previews are written with. */

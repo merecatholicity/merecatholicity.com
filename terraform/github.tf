@@ -79,7 +79,7 @@ resource "github_repository" "site" {
   archived                    = false
   auto_init                   = false
   delete_branch_on_merge      = true
-  description                 = null
+  description                 = "A research library, social network and online Christian community, with a publishing house of its own, Lérins Press."
   gitignore_template          = null
   has_discussions             = false
   has_issues                  = true # a gate's "Approval needed" ask (scripts/ci_ask_review.sh)

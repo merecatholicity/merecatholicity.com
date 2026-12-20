@@ -1,0 +1,50 @@
+/* One worker, two domains (2026-12-20): press/src/worker.ts picks the storefront by the host.
+ *
+ * What would break silently: americanpaperbacks.com serving the whole press (or the press the cut
+ * one), the view's folder reachable by its own name on either host, a redirect showing a reader that
+ * folder, a shared folder left out of one of the two lists, and a second export, which the runtime
+ * refuses at deploy though wrangler's dry run passes it. */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import * as mod from '../../press/src/worker.ts';
+
+const press = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'press');
+/** Asks the worker, whose assets answer with the path they were asked for. */
+async function ask(url: string, answer = (u: URL) => new Response(u.pathname)) {
+  return mod.default.fetch(new Request(url), { ASSETS: { fetch: async (r: Request) => answer(new URL(r.url)) } });
+}
+const path = async (url: string) => (await ask(url)).text();
+
+test('the host picks the storefront', async () => {
+  assert.equal(await path('https://press.merecatholicity.com/titles/x/'), '/titles/x/');
+  assert.equal(await path('https://americanpaperbacks.com/titles/x/'), '/_america/titles/x/');
+  assert.equal(await path('https://americanpaperbacks.com/'), '/_america/');
+});
+
+test("the view's folder is no address on either host", async () => {
+  for (const p of ['/_america', '/_america/', '/_america/titles/x/']) {
+    assert.equal(await path('https://press.merecatholicity.com' + p), '/no-such-page');
+    assert.equal(await path('https://americanpaperbacks.com' + p), '/_america/no-such-page');
+  }
+});
+
+test('a redirect never shows the folder, and www goes to the bare domain', async () => {
+  const r = await ask('https://americanpaperbacks.com/titles/x?a=1',
+    u => new Response(null, { status: 307, headers: { Location: `${u.pathname}/${u.search}` } }));
+  assert.equal(r.headers.get('Location'), '/titles/x/?a=1');
+  const www = await ask('https://www.americanpaperbacks.com/about/?a=1');
+  assert.deepEqual([www.status, www.headers.get('Location')], [301, 'https://americanpaperbacks.com/about/?a=1']);
+});
+
+test('the shared folders skip the worker, the same ones the mount shares', () => {
+  const skipped = [...readFileSync(join(press, 'wrangler.jsonc'), 'utf8').matchAll(/"!\/([a-z]+)\/\*"/g)].map(m => m[1]);
+  const shared = /SHARED = new Set\(\[([^\]]*)\]/.exec(readFileSync(join(press, 'scripts/mount.ts'), 'utf8'))![1];
+  assert.deepEqual(skipped.sort(), [...shared.matchAll(/"([a-z]+)"/g)].map(m => m[1]).sort());
+});
+
+test('the worker exports its handler and nothing else', () => {
+  assert.deepEqual(Object.keys(mod), ['default']);
+});

@@ -20,8 +20,14 @@
  *  the words it agreed to. */
 export const CONSENT: Record<string, string> = {
   'press-2026-11': 'Email me about new books and news from Lérins Press. Unsubscribe anytime.',
+  'american-2026-12': 'Email me about new books and news from Lérins Press. Unsubscribe anytime.',
 };
-const CURRENT = 'press-2026-11';
+/** The sites whose signup box posts here, each with the key its readers join under: one list, and
+ *  the key says which storefront an address came from, so each can be written to apart. */
+export const LIST_SITES: Record<string, string | undefined> = Object.assign(Object.create(null), {
+  'https://press.merecatholicity.com': 'press-2026-11',
+  'https://americanpaperbacks.com': 'american-2026-12',
+});
 
 /** Every answer leaves no sooner than this after the request arrived. Turnstile's verify call
  *  (well under a second) and the one statement fit inside it. */
@@ -46,12 +52,12 @@ interface ListDb {
 
 /** The one statement a door runs. A join of a listed address refreshes its consent key and
  *  keeps its first day; a leave deletes the row if there is one. */
-export async function apply(db: ListDb, door: Door, email: string, now: Date): Promise<void> {
+export async function apply(db: ListDb, door: Door, email: string, now: Date, consent: string): Promise<void> {
   if (door === '/subscribe') {
     await db.prepare(
       'INSERT INTO list (email, consent, joined_at) VALUES (?, ?, ?) ' +
       'ON CONFLICT(email) DO UPDATE SET consent = excluded.consent',
-    ).bind(email, CURRENT, now.toISOString()).run();
+    ).bind(email, consent, now.toISOString()).run();
   } else {
     await db.prepare('DELETE FROM list WHERE email = ?').bind(email).run();
   }

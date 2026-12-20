@@ -16,11 +16,12 @@ AI_AGENTS = ('GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'ClaudeBot', 'Claude-Use
 
 class AiOpen(unittest.TestCase):
     def test_cloudflare_blocks_no_ai(self):
-        with open(os.path.join(ROOT, 'terraform', 'zone.tf'), encoding='utf-8') as f:
-            tf = f.read()
-        block = re.search(r'resource "cloudflare_bot_management" "main" \{(.*?)\n\}', tf, re.S).group(1)
-        self.assertRegex(block, r'\n\s*ai_bots_protection\s*=\s*"disabled"')
-        self.assertRegex(block, r'\n\s*crawler_protection\s*=\s*"disabled"')
+        for name, zone in (('zone.tf', 'main'), ('american_paperbacks.tf', 'american_paperbacks')):
+            with open(os.path.join(ROOT, 'terraform', name), encoding='utf-8') as f:
+                tf = f.read()
+            block = re.search(r'resource "cloudflare_bot_management" "%s" \{(.*?)\n\}' % zone, tf, re.S).group(1)
+            self.assertRegex(block, r'\n\s*ai_bots_protection\s*=\s*"disabled"')
+            self.assertRegex(block, r'\n\s*crawler_protection\s*=\s*"disabled"')
 
     def test_no_robots_file_turns_an_ai_crawler_away(self):
         for path in ('docs/robots.txt', 'press/scripts/build.ts'):
