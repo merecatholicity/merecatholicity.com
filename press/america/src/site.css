@@ -1022,9 +1022,9 @@ body { font-size: 17px; line-height: 1.7; }
 /* The name in wood type: the words stay in the page, and the drawing of them is their shape. */
 .wordmark, .brand-name, .colophon-name {
   margin: 0; color: transparent; overflow: hidden; white-space: nowrap; font-size: 0; letter-spacing: 0;
-  aspect-ratio: 4858 / 481; background: var(--ink);
-  -webkit-mask: url("/american/brand/wordmark.svg") left center / 100% 100% no-repeat;
-  mask: url("/american/brand/wordmark.svg") left center / 100% 100% no-repeat;
+  aspect-ratio: 2480 / 290; background: var(--ink);
+  -webkit-mask: url("/american/brand/wordmark.webp") left center / 100% 100% no-repeat;
+  mask: url("/american/brand/wordmark.webp") left center / 100% 100% no-repeat;
 }
 .wordmark { width: min(100%, 1240px); }
 .brand-name { width: clamp(190px, 24vw, 300px); }
@@ -1055,7 +1055,7 @@ body { font-size: 17px; line-height: 1.7; }
 }
 .hero-tag { margin: 14px 0 0; font-size: clamp(1.25rem, 2.7vw, 2.1rem); line-height: 1.2; color: var(--ink); }
 .frieze {
-  width: min(100%, 1240px); aspect-ratio: 2480 / 343; margin-top: 8px; background: var(--ink);
+  width: min(100%, 1240px); aspect-ratio: 2480 / 310; margin-top: 8px; background: var(--ink);
   -webkit-mask: url("/american/cuts/frieze.webp") center / 100% 100% no-repeat;
   mask: url("/american/cuts/frieze.webp") center / 100% 100% no-repeat;
 }
