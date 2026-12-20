@@ -12266,6 +12266,33 @@
       {
         "src": "aplus/rays-new-practical-arithmetic/02-spread-stock-transactions.webp",
         "alt": "Pages 160 and 161, profit and loss problems and the opening definitions of stock transactions, with notes on hogsheads, notions and a gross"
+      },
+      {
+        "src": "aplus/rays-new-practical-arithmetic/01-hero.webp",
+        "alt": "Front cover of Ray's New Practical Arithmetic by Joseph Ray",
+        "caption": {
+          "headline": "Ray's New Practical Arithmetic",
+          "headline2": "The third of Ray's arithmetics, as revised in 1877",
+          "body": "The book begins with notation and the four rules, then takes up compound numbers, factoring, fractions, decimals and the metric system. Percentage follows, with commission, stocks, interest, discount, exchange, insurance and taxes. Proportion, roots and mensuration close the course. This annotated edition prints it whole on pages of 8.5 by 11 inches, with an answer key and an introduction for the teacher."
+        }
+      },
+      {
+        "src": "aplus/rays-new-practical-arithmetic/02-square-on-the-hypotenuse.webp",
+        "alt": "Old engraved figure: a right-angled triangle with a square, ruled in small squares, on each side",
+        "caption": {
+          "headline": "Rules the Pupil Can See",
+          "headline2": "The figures of square root, cube root and measurement",
+          "body": "Ray explains each principle by solving simple examples, draws the Rule from them, and then sets graduated exercises. Where a picture helps he gives one. Here a triangle with sides of 3, 4 and 5 inches has a square on each side, divided into inches for the pupil to count. The figures are reproduced from the printed page."
+        }
+      },
+      {
+        "src": "aplus/rays-new-practical-arithmetic/03-rule-and-answers.webp",
+        "alt": "Cuts of the page: an interest problem solved, exercises with answers, a note from the answer key",
+        "caption": {
+          "headline": "An Answer Key to the Exercises",
+          "headline2": "Interest, discount and the arithmetic of trade",
+          "body": "The editors' answer key follows the book's own article numbers. Where a printed answer does not follow from its problem, the key gives the figure and the reason. A table puts gills, hogsheads, perches and shillings in present terms, more than 450 footnotes explain the trade and banking of the problems, and a glossary gives nearly 300 terms."
+        }
       }
     ]
   },
