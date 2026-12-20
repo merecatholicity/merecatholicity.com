@@ -1205,8 +1205,8 @@ body { font-size: 17px; line-height: 1.7; }
 .cut-film.on { opacity: 1; }
 [data-film].inking { opacity: 0; }
 /* Once a drawing has inked it stays ink for the visit (src/cutfilm.ts): its mask is the film's last frame, in
-   the place and size its own mask had, and the pencil under it goes, so there is no pencil to see. */
-[data-film].inked { -webkit-mask-image: var(--inked); mask-image: var(--inked); opacity: 0; }
+   the place and size its own mask had, drawn in the page's ink in place of the pencil. */
+[data-film].inked { -webkit-mask-image: var(--inked); mask-image: var(--inked); opacity: 1; }
 /* In the dark look the paper is the film's own black ground: it is shown as light ink on the page's ground,
    as the hero's film is. */
 :root[data-mode="dark"] .cut-film { filter: invert(1); mix-blend-mode: screen; }
