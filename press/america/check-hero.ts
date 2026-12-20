@@ -17,9 +17,9 @@ for (const needle of ['data-film-base="/american/video/hero-v2/"', 'class="hero-
   if (!page.includes(needle)) miss(`dist-america/index.html has no ${needle}`);
 if (page.includes('class="frieze" aria-hidden')) miss('dist-america/index.html still draws the hero\'s frieze');
 
-for (const file of ["142p", "284p", "426p", "568p"].map(h => `american/video/hero-v2/${h}.mp4`)
-  .concat([480, 960, 1920].map(w => `american/brand/hero-pencil-${w}.webp`)))
-  if (!existsSync(join(DIST, file))) miss(`dist-america/${file} is missing`);
+for (const file of ["142p", "284p", "426p", "568p"].map(h => `/american/video/hero-v2/${h}.mp4`)
+  .concat([480, 960, 1920].map(w => `/american/brand/hero-pencil-${w}.webp`)))
+  if (!existsSync(join(DIST, file))) miss(`dist-america${file} is missing`);
 
 // No streaming player rides any page: two scripts in all, the entry and the search, and none carries hls.js.
 const assets = join(DIST, "assets");
