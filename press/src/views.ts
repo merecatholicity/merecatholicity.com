@@ -547,7 +547,7 @@ const searchButton = (cls: string) => html`<button class=${cls} type="button" da
 
 /** The catalogue's filter: Featured (the home page's picks), then each shelf, and the search at its end. Links, so every view has its own address;
  *  chips where there is room, a menu on a phone, where a dozen chips would stack. With a short menu
- *  (press.shortMenu) the search stands in the masthead on every page, so the bar has none. */
+ *  (press.shortMenu) the masthead keeps its search on every page too (owner, 2026-12-20). */
 function filter(cat: Catalogue, current?: Collection | Recommendations): TemplateResult {
   const all = "/#books";
   const go = (e: Event) => nav.go((e.target as HTMLSelectElement).value);
@@ -558,7 +558,7 @@ function filter(cat: Catalogue, current?: Collection | Recommendations): Templat
         aria-current=${c === current ? "page" : nothing}>${c.short}</a></li>`)}
       ${cat.press.recommended.map(r => html`<li><a href="/${r.slug}/"
         aria-current=${r === current ? "page" : nothing}>${r.short}</a></li>`)}
-      ${cat.press.shortMenu ? nothing : html`<li>${searchButton("search-btn search-btn-chip")}</li>`}
+      <li>${searchButton("search-btn search-btn-chip")}</li>
     </ul>
     <label class="filter-menu"><span>Show</span>
       <select @change=${go}>
@@ -568,7 +568,7 @@ function filter(cat: Catalogue, current?: Collection | Recommendations): Templat
         ${cat.press.recommended.map(r => html`<option value="/${r.slug}/" ?selected=${r === current}>${r.name}</option>`)}
       </select>
     </label>
-    ${cat.press.shortMenu ? nothing : searchButton("search-btn search-btn-bar")}
+    ${searchButton("search-btn search-btn-bar")}
   </nav>`;
 }
 
@@ -1172,7 +1172,7 @@ export function page(route: Route, cat: Catalogue, shown = SHELF_BATCH): Templat
           <span class="brand-tag">${press.tagline}</span>
         </span>
       </a>
-      <nav class="nav" aria-label="Site">${links()}
+      <nav class=${press.shortMenu ? "nav nav-short" : "nav"} aria-label="Site">${links()}
         ${searchButton("search-btn search-btn-top")}
       </nav>
     </header>

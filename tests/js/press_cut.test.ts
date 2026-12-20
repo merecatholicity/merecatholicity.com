@@ -58,3 +58,10 @@ test('a book on sale joins the cut carousel ahead of its standing picks', () => 
   const c = cutCatalogue({ ...whole, press: { ...whole.press, featured: [slug, ...whole.press.featured] } }, view);
   assert.equal(c.press.featured[0], slug);
 });
+
+test('the sticky shelf bar keeps its search, on Featured and on each shelf', () => {
+  for (const path of ['/', '/collections/america/', '/collections/schoolhouse/']) {
+    const bar = /<nav class="filter"[\s\S]*?<\/nav>/.exec(flat(page(routeOf(path, cat), cat)))![0];
+    assert.ok(bar.includes('search-btn-chip') && bar.includes('search-btn-bar'), path);
+  }
+});

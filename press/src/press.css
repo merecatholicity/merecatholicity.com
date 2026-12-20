@@ -1049,7 +1049,7 @@ main > .filter:first-child { margin-top: 18px; }
   padding: 0 6px; background: var(--surface);
 }
 @media (hover: none) { .search-btn kbd { display: none; } .search-btn { padding-right: 12px; } }
-:root:has(main > .filter:first-child .search-btn) .search-btn-top { display: none; }
+:root:has(main > .filter:first-child) .nav:not(.nav-short) .search-btn-top { display: none; }
 /* the bar: on a desktop the search is the chips' last, a chip like them with its key; on a phone,
    where the chips give way to the menu, a round magnifier beside it */
 .search-btn-chip { padding: 5px 8px 5px 13px; }
