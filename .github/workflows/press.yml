@@ -89,3 +89,12 @@ jobs:
             403) echo "::notice::the edge 403'd the runner (Bot Fight Mode); verify from the dev box" ;;
             *) echo "::error::press.merecatholicity.com answered $code"; exit 1 ;;
           esac
+          # The second domain answers from the same worker by its host: the America view's page, never
+          # the press's. No answer at all (000) is a domain Terraform has not given its record yet.
+          code=$(curl -s -o /tmp/america.html -w '%{http_code}' -A 'Mozilla/5.0' "https://americanpaperbacks.com/?probe=$GITHUB_RUN_ID" || true)
+          echo "americanpaperbacks.com answered $code"
+          case "$code" in
+            200) if grep -q '/collections/newman/' /tmp/america.html; then echo "::error::americanpaperbacks.com serves the whole press"; exit 1; fi ;;
+            000|403) echo "::notice::not readable from a runner ($code); verify from the dev box" ;;
+            *) echo "::error::americanpaperbacks.com answered $code"; exit 1 ;;
+          esac

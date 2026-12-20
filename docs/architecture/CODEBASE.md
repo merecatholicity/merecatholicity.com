@@ -74,7 +74,8 @@ no such part). Every shelf head, part head and Contents group carries an id (`c-
 drawn through by `app.ts` (`headIndex`) and lands below the sticky filter. Shipped by
 `.github/workflows/press.yml`. `src/cut.ts` cuts a second storefront from the same catalogue by the
 collections `content/views/america.json` names (America and Schoolhouse): `node scripts/build.ts america`
-writes `dist-america/`, which `make -C press america` serves at `http://localhost:8190/` and nothing deploys yet.
+writes `dist-america/`, which `make -C press america` serves at `http://localhost:8190/`. `scripts/mount.ts` puts it
+under `dist/_america/`, and `src/worker.ts`, the worker's one script, serves it to the host `americanpaperbacks.com`.
 
 **`pagejs/` (2026-09-18)** is the third source tree beside `app/` and `client/`:
 the seven scripts a page loads directly rather than through a bundle — `nav.ts`

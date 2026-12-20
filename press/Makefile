@@ -4,7 +4,7 @@
 #   make run      build both storefronts, then serve the press at http://localhost:$(PORT)/ and the
 #                 America view (content/views/america.json) at $(PORT) + 100, and rebuild on a save
 #   make america  the America view alone, at http://localhost:8190/
-#   make build    build dist/ (PRESS_URL=... to build for another origin)
+#   make build    build dist/, what the worker serves: the press, and the America view in dist/_america/
 #   make check    type-check src/ and scripts/
 #   make cover SRC=<front image> NAME=<slug>
 #                 a title's cover files from its front: WebP at 1000, 480 and 360 wide and a 48-wide wash (the
@@ -14,7 +14,7 @@
 #   make placeholders  draw a "Cover coming soon" front for each collection whose books have no
 #                 cover yet (scripts/placeholders.ts), in the same three files
 #   make brand    cut the shield out of the logo and make the icons and the preview image
-#   make deploy   build, then deploy dist/ to press.merecatholicity.com. CI's road
+#   make deploy   build, then deploy dist/ to press.merecatholicity.com and americanpaperbacks.com. CI's road
 #                 (.github/workflows/press.yml): needs CLOUDFLARE_API_TOKEN.
 #   make dry-run  build, then check the deploy without credentials (what a pull request runs)
 #   make release ARGS="<slug> --hardcover <ASIN> [--date YYYY-MM-DD]"
@@ -31,9 +31,10 @@ node_modules/.package-lock.json: package.json package-lock.json
 
 build: node_modules/.package-lock.json
 	node scripts/build.ts
+	node scripts/build.ts america
+	node scripts/mount.ts
 
 run: build
-	node scripts/build.ts america
 	node scripts/serve.ts
 
 america: node_modules/.package-lock.json

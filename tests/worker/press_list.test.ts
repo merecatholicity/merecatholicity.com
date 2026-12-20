@@ -149,3 +149,12 @@ test('the address check takes what a browser email field takes', () => {
     assert.equal(normalEmail(bad), null, JSON.stringify(bad));
   }
 });
+
+test('a join from American Paperbacks is kept under its own key, on the one list', async () => {
+  const there = await post('/subscribe', 'a@example.com', { origin: 'https://americanpaperbacks.com' });
+  const here = await post('/subscribe', 'b@example.com');
+  assert.equal(there.body, here.body);
+  const key = Object.fromEntries(rows().map((r) => [r.email, r.consent]));
+  assert.notEqual(key['a@example.com'], key['b@example.com']);
+  assert.ok(Object.values(key).every((k) => String(k) in CONSENT));
+});

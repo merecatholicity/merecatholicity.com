@@ -1,0 +1,51 @@
+// One worker, two domains (2026-12-20): the host a reader typed picks the storefront. The press's
+// own host gets dist/ as it always did; americanpaperbacks.com gets the view scripts/mount.ts put
+// under dist/_america/ (src/cut.ts), at its own root. The pictures, the scripts and the cards are
+// shared and named alike in both, and never reach this code (wrangler.jsonc, run_worker_first).
+// The default export is the only one: the runtime refuses a worker that exports a plain value.
+
+import { MOUNT } from "./cut.ts";
+
+interface Env { ASSETS: { fetch(request: Request): Promise<Response> } }
+
+const AMERICA = "americanpaperbacks.com";
+
+/** What merecatholicity.com's zone rule sets on the press (terraform/rulesets.tf), here because that
+ *  rule does not reach another zone: only what is enforced there, and HSTS for this host alone. */
+const HEADERS: Record<string, string> = {
+  "Content-Security-Policy": "form-action 'self' https://contact-api.merecatholicity.com; base-uri 'none'; object-src 'none'; frame-ancestors 'self'",
+  "Cross-Origin-Opener-Policy": "same-origin",
+  "Permissions-Policy": "geolocation=(), microphone=(), camera=()",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Strict-Transport-Security": "max-age=31536000",
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "SAMEORIGIN",
+};
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
+    if (url.hostname === `www.${AMERICA}`) {
+      url.hostname = AMERICA;
+      return Response.redirect(url.href, 301);
+    }
+    // The folder is no address on either host: asked for by name, it is a page that is not there.
+    const hidden = url.pathname === MOUNT || url.pathname.startsWith(`${MOUNT}/`);
+    if (url.hostname !== AMERICA) {
+      if (!hidden) return env.ASSETS.fetch(request);
+      url.pathname = "/no-such-page";
+      return env.ASSETS.fetch(new Request(url, request));
+    }
+    url.pathname = MOUNT + (hidden ? "/no-such-page" : url.pathname);
+    const found = await env.ASSETS.fetch(new Request(url, request));
+    const answer = new Response(found.body, found);
+    for (const [k, v] of Object.entries(HEADERS)) answer.headers.set(k, v);
+    // A redirect to the page's own slash names the folder: the reader's address never does.
+    const to = answer.headers.get("Location");
+    if (to) {
+      const at = new URL(to, url);
+      if (at.pathname.startsWith(`${MOUNT}/`)) answer.headers.set("Location", at.pathname.slice(MOUNT.length) + at.search);
+    }
+    return answer;
+  },
+};

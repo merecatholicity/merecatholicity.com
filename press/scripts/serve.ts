@@ -3,7 +3,7 @@
 //   node scripts/serve.ts           every site: the press at PORT (8090), the America view at PORT + 100
 //   node scripts/serve.ts america   that view alone (`press`: the press alone)
 //
-// Here the PORT picks the storefront, as the domain will when the America view has one.
+// Here the PORT picks the storefront, as the domain does on the live site (src/worker.ts).
 // A path without a file serves its index.html, a page path without its trailing slash
 // redirects to it, and anything else gets 404.html with a 404. A save under src/,
 // content/ or static/ reruns the build; reload the page to see it.

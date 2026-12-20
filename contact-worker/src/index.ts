@@ -8,7 +8,7 @@
 
 import { guardResponse, sealEnv, secretValues } from '../../comments-worker/src/egress.ts';
 import { PUBLIC_VARS } from './vars.ts';
-import { ACTIONS, apply, atFloor, clock, normalEmail, type Door } from './list.ts';
+import { ACTIONS, LIST_SITES, apply, atFloor, clock, normalEmail, type Door } from './list.ts';
 
 interface Env {
   ALLOWED_ORIGINS?: string;
@@ -23,8 +23,10 @@ interface Env {
   LIST: { prepare(sql: string): { bind(...v: unknown[]): { run(): Promise<unknown> } } };
 }
 
-/* Lérins Press (press/) posts its Correspondence page here too (2026-11-12). */
-const DEFAULT_ORIGINS = ['https://merecatholicity.com', 'https://www.merecatholicity.com', 'https://press.merecatholicity.com'];
+/* Lérins Press (press/) posts its Correspondence page here too (2026-11-12), and its second
+   storefront, American Paperbacks, from its own domain (2026-12-20). */
+const DEFAULT_ORIGINS = ['https://merecatholicity.com', 'https://www.merecatholicity.com', 'https://press.merecatholicity.com',
+  'https://americanpaperbacks.com'];
 const DEFAULT_FROM = { email: 'contact-form@merecatholicity.com', name: 'merecatholicity.com contact form' };
 
 function allowedOrigins(env: Env): string[] {
@@ -32,7 +34,7 @@ function allowedOrigins(env: Env): string[] {
   return v ? String(v).split(',').map((s) => s.trim()).filter(Boolean) : DEFAULT_ORIGINS;
 }
 function siteOf(origin: string | null): string {
-  return origin === 'https://press.merecatholicity.com' ? 'press.merecatholicity.com' : 'merecatholicity.com';
+  return origin !== null && origin in LIST_SITES ? new URL(origin).hostname : 'merecatholicity.com';
 }
 function fromAddress(env: Env) {
   return { email: (env && env.CONTACT_FROM) || DEFAULT_FROM.email, name: DEFAULT_FROM.name };
@@ -169,7 +171,8 @@ async function handle(request: Request, env: Env): Promise<Response> {
    list is the one { ok: true }, whatever the list held. */
 async function list(request: Request, env: Env, door: Door, start: number): Promise<Response> {
   const say = (body: unknown, status: number) => atFloor(start, json(body, status, request, env));
-  if (request.headers.get('Origin') !== 'https://press.merecatholicity.com') {
+  const consent = LIST_SITES[request.headers.get('Origin') ?? ''];
+  if (!consent) {
     return say({ ok: false, error: 'Bad origin.' }, 403);
   }
   const ip = request.headers.get('CF-Connecting-IP') || '';
@@ -204,7 +207,7 @@ async function list(request: Request, env: Env, door: Door, start: number): Prom
     return say({ ok: false, error: 'Verification failed. Reload the page and try again.' }, 403);
   }
   try {
-    await apply(env.LIST, door, email, new Date(start));
+    await apply(env.LIST, door, email, new Date(start), consent);
   } catch (err) {
     /* The error's text only: it never names the address. */
     console.log(JSON.stringify({ event: 'list_failed', door, error: String(err).replace(/\S+@\S+/g, '<address>') }));
