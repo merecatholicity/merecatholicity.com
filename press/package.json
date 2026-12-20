@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@lit-labs/ssr-client": "1.1.8",
+    "hls.js": "1.7.4",
     "lit": "3.3.3"
   },
   "devDependencies": {
