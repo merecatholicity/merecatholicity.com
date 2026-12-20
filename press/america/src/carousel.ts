@@ -65,6 +65,8 @@ export function bindCarousel(root: ParentNode) {
     ring.forEach((s, slot) => {
       const on = real(slot) === i;
       s.classList.toggle("is-active", on);
+      // The book before the one in view stands at its card's far edge (site.css), so it is the part that shows.
+      s.classList.toggle("is-before", n > 2 && real(slot) === (i - 1 + n) % n);
       // The slides out of view are out of the tab order and the reading order too.
       s.inert = !on;
     });

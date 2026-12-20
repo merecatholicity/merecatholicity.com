@@ -450,8 +450,24 @@ function menu(cat: Catalogue): TemplateResult {
   </nav>`;
 }
 
+/** The two colours a featured book's card is lit in, picked by eye from its own cover: the one that catches
+ *  the light, and a deep one its white words stand on. (A blurred cover comes out brown, whatever the book:
+ *  most are a brown painting on cream.) A book without a pair takes site.css's blue. */
+export const TINTS: Record<string, [string, string]> = {
+  "the-founding-documents": ["#b0343a", "#541016"], // the red of its title
+  "mcguffeys-primer-first-and-second-readers": ["#a9803a", "#573c10"], // its ochre cloth
+  "common-sense-the-american-crisis": ["#5d7299", "#1f2c4d"], // the sky over the Delaware
+  "the-autobiography-of-benjamin-franklin": ["#9c6b47", "#45281a"], // the brown of his portrait
+  "the-elementary-spelling-book": ["#5b8cbf", "#1b3f6b"], // the blue back
+  "of-plymouth-plantation": ["#7d7433", "#33300f"], // the olive of the deck
+  "the-federalist": ["#b4532f", "#591f10"], // the brick chimneys
+  "rays-new-primary-and-intellectual-arithmetic": ["#6b9468", "#24472b"], // its green cloth
+  "the-surprising-work-of-god": ["#4f929f", "#174650"], // the sky over Northampton
+};
+const arrow = (d: string) => html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d=${d}></path></svg>`;
+
 /** Featured reads: the home page's carousel, the titles press.json names, each a large cover
- *  on a blurred wash of itself, its words beside it. A row of slides that scrolls and snaps
+ *  on a card lit in its own colours, its words beside it. A row of slides that scrolls and snaps
  *  (a phone swipes it natively); src/carousel.ts adds the arrows, the dots, the slow turn and
  *  the entrance of each slide's words. */
 function featured(cat: Catalogue): TemplateResult {
@@ -464,11 +480,10 @@ function featured(cat: Catalogue): TemplateResult {
       ${items.map((t, i) => {
         const href = `/titles/${t.slug}/`;
         const c = collectionOf(t, cat);
-        return html`<article class="slide" aria-roledescription="slide" aria-label="${i + 1} of ${n}: ${t.title}">
-          <div class="slide-wash" aria-hidden="true"><img src="/covers/${t.cover}-wash.webp" alt=""
-            loading=${i ? "lazy" : "eager"} decoding="async" width="48" height="72"></div>
+        const [lit, deep] = TINTS[t.slug] ?? ["", ""];
+        return html`<article class="slide" style=${lit ? `--lit:${lit};--deep:${deep}` : nothing} aria-roledescription="slide" aria-label="${i + 1} of ${n}: ${t.title}">
           <a class="slide-cover" href=${href} tabindex="-1" aria-hidden="true">
-            ${cover(t, "(max-width: 720px) 46vw, 300px", i === 0)}</a>
+            ${cover(t, "(max-width: 720px) 34vw, 290px", i === 0)}</a>
           <div class="slide-text">
             <p class="slide-kicker">${[c ? seriesLine(t, cat) : "", saleLink(t) ? "now available" : c ? "" : cat.press.name]
               .filter(Boolean).join(", ")}</p>
@@ -482,10 +497,10 @@ function featured(cat: Catalogue): TemplateResult {
       })}
     </div>
     <div class="featured-nav">
-      <button type="button" class="featured-step" data-step="-1" aria-label="Previous book">‹</button>
+      <button type="button" class="featured-step" data-step="-1" aria-label="Previous book">${arrow("M15 5l-7 7 7 7")}</button>
       <span class="featured-dots">${items.map((t, i) => html`<button type="button" class="featured-dot"
         data-to=${i} aria-label="Show ${t.title}" aria-current=${i === 0 ? "true" : nothing}></button>`)}</span>
-      <button type="button" class="featured-step" data-step="1" aria-label="Next book">›</button>
+      <button type="button" class="featured-step" data-step="1" aria-label="Next book">${arrow("M9 5l7 7-7 7")}</button>
     </div>
   </section>`;
 }
@@ -499,9 +514,9 @@ function home(cat: Catalogue): TemplateResult {
       <div class="frieze" aria-hidden="true"></div>
     </section>
     ${featured(cat)}
-    ${signup()}
     ${menu(cat)}
     ${sections(cat).map(section)}
+    ${signup()}
     <figure class="poor-richard">
       <blockquote>If you wou’d not be forgotten<br>As soon as you are dead and rotten,<br>Either write
         things worth reading,<br>Or do things worth the writing.</blockquote>
@@ -760,7 +775,7 @@ const contact = () => html`<article class="prose contact">
 </article>`;
 
 /** The mailing list: new books and the press's news by email. On a phone it stands in the home
- *  page between the featured reads and the shelves (`away` pages leave it out); on a desktop it
+ *  page after the shelves (`away` pages leave it out); on a desktop it
  *  is a small panel floating at the corner of every page, opened once the reader is among the books and
  *  closed with its × until the next page load (src/signup.ts). Both forms post
  *  to merecatholicity.com's contact worker, which keeps an address with the wording it agreed

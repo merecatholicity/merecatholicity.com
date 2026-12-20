@@ -73,7 +73,7 @@
   --shadow-1: 0 1px 2px color-mix(in srgb, var(--shade) 40%, transparent);
   --shadow-2: 0 6px 16px color-mix(in srgb, var(--shade) 45%, transparent);
   --page-pad: clamp(16px, 4vw, 32px);
-  --measure: 1160px;
+  --measure: 1304px;
   --dot: circle(50% at 50% 50%);
 }
 
@@ -162,81 +162,91 @@ p { overflow-wrap: break-word; }
 .soon-small { padding: 7px 14px; font-size: 0.85rem; }
 .avail { background: var(--buy); color: var(--buy-on); }
 
-/* Featured reads: a row of large slides that scrolls and snaps (a phone swipes it natively).
-   Each slide is a cover on a blurred wash of itself, its words beside it. Once the client is
-   live (.is-live, src/carousel.ts) a slide's words wait off-stage until it is the one in view,
-   then rise in one after another; without the client every slide simply shows. */
-.featured { margin: 8px 0 24px; }
+/* Featured reads: a row of cards that scrolls and snaps (a phone swipes it natively). Each card is lit in
+   two colours out of its book's own cover (src/views.ts TINTS), the book at the left, its words beside it.
+   The card in view is as wide as the column, and the row is as wide as the window, fading out on a wide one.
+   Once the client is live (.is-live, src/carousel.ts) the book before stands at its card's far edge and the
+   book after at its near one, so a book looks in from either side, and a card's words wait until it is the
+   one in view; without the client every card simply shows. */
+.featured { margin: 0; scroll-margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr); }
 .featured-track {
-  display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto;
-  scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain;
-  scrollbar-width: none; border-radius: 14px; position: relative;
-  box-shadow: 0 24px 60px color-mix(in srgb, var(--shade) 55%, transparent); outline-offset: 4px;
+  --gap: 16px; --peek: max(var(--page-pad), calc((100vw - var(--measure)) / 2 + var(--page-pad)));
+  display: grid; grid-auto-flow: column; grid-auto-columns: 100%; gap: var(--gap); grid-row: 2; grid-column: 1;
+  margin-inline: calc(50% - 50vw); padding-inline: var(--peek); scroll-padding-inline: var(--peek);
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain;
+  scrollbar-width: none; position: relative; outline-offset: -2px;
+  -webkit-mask: linear-gradient(90deg, transparent calc(var(--peek) - 660px), #000 calc(var(--peek) - 410px) calc(100% - var(--peek) + 410px), transparent calc(100% - var(--peek) + 660px));
+  mask: linear-gradient(90deg, transparent calc(var(--peek) - 660px), #000 calc(var(--peek) - 410px) calc(100% - var(--peek) + 410px), transparent calc(100% - var(--peek) + 660px));
 }
 .featured-track::-webkit-scrollbar { display: none; }
 .slide {
+  --ink: #fff; --ink-soft: #fbf8f3; --muted-c: #f3eee6; --soon-on: #fff; --gold: #fff; --accent: #fff;
+  --buy: #fff; --buy-on: #0c0c0c; --lit: #5d7299; --deep: #1f2c4d;
   scroll-snap-align: start; scroll-snap-stop: always; position: relative; overflow: hidden; min-width: 0;
-  display: grid; grid-template-columns: minmax(180px, 300px) 1fr; gap: clamp(24px, 5vw, 56px); align-items: center;
-  padding: clamp(28px, 5vw, 56px); background: color-mix(in srgb, var(--surface) 50%, transparent); isolation: isolate;
+  container-type: inline-size; display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 72px; align-items: center;
+  padding: 44px 88px; border-radius: 16px; color: var(--ink);
+  background: radial-gradient(90cqi 130% at 12% 0, var(--lit), transparent 72%) var(--deep);
   /* A held finger swipes: no iOS link preview, no Android image menu, no text selection to
      take the gesture over. */
   -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
 }
 .slide img { -webkit-user-drag: none; }
+.slide:not(.is-active) { cursor: pointer; }
 /* A mouse can drag the row (src/carousel.ts): a hand to show it, and no snapping while it moves. */
 @media (hover: hover) and (pointer: fine) { .featured-track { cursor: grab; } }
 .featured-track.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
 .featured-track.is-dragging a { pointer-events: none; }
-/* The wash: the cover itself, blurred, a little transparent so the page's painting shows faintly
-   through it. */
-.slide-wash { position: absolute; inset: -40px; z-index: -1; opacity: 0.7; }
-.slide-wash img { width: 100%; height: 100%; object-fit: cover; filter: blur(42px) saturate(1.3) brightness(0.55); transform: scale(1.15); }
-.slide-wash::after { content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 15%, transparent), color-mix(in srgb, var(--bg) 72%, transparent) 55%); }
-.slide-cover { display: block; }
-.slide-cover .cover img { box-shadow: 0 22px 50px color-mix(in srgb, var(--shade) 70%, transparent); }
+.slide-cover { display: block; transition: transform 0.6s cubic-bezier(.2, .7, .2, 1); }
+.slide-cover .cover img { border-radius: 1px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35), 0 18px 36px rgba(0, 0, 0, 0.38); }
+.featured.is-live .slide.is-before .slide-cover { transform: translateX(calc(100cqi - 100%)); }
 .slide-text { min-width: 0; }
-.slide-kicker { margin: 0 0 12px; font: 600 0.78rem/1.4 var(--font-sans);  color: var(--gold); }
-.slide-title { margin: 0; font-weight: normal; font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.12; }
+.slide-kicker { margin: 0 0 12px; font: 1rem/1.4 var(--font-serif); color: var(--muted-c); }
+.slide-title { margin: 0; font-weight: normal; font-size: clamp(1.8rem, 4.2vw, 3.2rem); line-height: 1.08; text-wrap: balance; }
 .slide-title a { color: var(--ink); text-decoration: none; }
-.slide-title a:hover { color: var(--gold); }
-.slide-sub { margin: 10px 0 0; font-style: italic; font-size: 1.1rem; line-height: 1.4; color: var(--ink-soft); }
-.slide-author { margin: 12px 0 0; font: 0.82rem var(--font-sans);  color: var(--muted-c); }
-.slide-lead { margin: 18px 0 0; max-width: 58ch; color: var(--ink-soft); font-size: 1.05rem;
-  display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.slide-title a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.slide-sub { margin: 12px 0 0; font-size: 1.15rem; line-height: 1.4; color: var(--ink-soft); }
+.slide-author { margin: 8px 0 0; font: 1rem/1.4 var(--font-serif); color: var(--muted-c); }
+.slide-lead { margin: 20px 0 0; max-width: 56ch; color: var(--ink-soft); font-size: 1.05rem;
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .slide-actions { margin: 24px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
-.slide-more { font: 0.9rem var(--font-sans); color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--muted-c); }
-.slide-more:hover { color: var(--ink); }
-.slide-more::after { content: " →"; }
+.slide-more { font: 1rem/1.4 var(--font-serif); color: var(--ink); text-decoration: none; border-bottom: 1px solid; }
+.featured.is-live .slide-text { opacity: 0; transition: opacity 0.25s; }
+.featured.is-live .slide.is-active .slide-text { opacity: 1; transition: opacity 0.5s 0.15s; }
 
-/* The entrance: the cover settles and lifts, the words rise in turn. */
-.featured.is-live .slide .cover img { transform: scale(0.92) rotate(-1.5deg); opacity: 0.6;
-  transition: transform 0.9s cubic-bezier(.2, .7, .2, 1), opacity 0.9s ease; }
-.featured.is-live .slide.is-active .cover img { transform: none; opacity: 1; }
-.featured.is-live .slide-text > * { opacity: 0; transform: translateY(14px);
-  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(.2, .7, .2, 1); }
-.featured.is-live .slide.is-active .slide-text > * { opacity: 1; transform: none; }
-.featured.is-live .slide.is-active .slide-text > :nth-child(2) { transition-delay: 0.08s; }
-.featured.is-live .slide.is-active .slide-text > :nth-child(3) { transition-delay: 0.16s; }
-.featured.is-live .slide.is-active .slide-text > :nth-child(4) { transition-delay: 0.24s; }
-.featured.is-live .slide.is-active .slide-text > :nth-child(5) { transition-delay: 0.32s; }
-.featured.is-live .slide.is-active .slide-text > :nth-child(6) { transition-delay: 0.4s; }
-.featured.is-live .slide-wash { opacity: 0; transition: opacity 1.2s ease; }
-.featured.is-live .slide.is-active .slide-wash { opacity: 0.7; }
-
-.featured-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 16px 0; }
+.featured-nav { display: contents; }
 .featured-step {
-  width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--rule); background: var(--surface);
-  color: var(--ink); font: 1.5rem/1 var(--font-serif); cursor: pointer; display: grid; place-items: center; padding: 0 0 3px;
+  width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--rule); background: var(--bg);
+  color: var(--ink); cursor: pointer; display: grid; place-items: center; padding: 0;
 }
-.featured-step:hover { border-color: var(--gold); color: var(--gold); }
+.featured-step svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.featured-step:hover { border-color: var(--ink); }
+/* With room, an arrow stands on each edge of the card in view. A phone has the swipe and the dots. */
+@media (min-width: 721px) {
+  .featured-step { grid-row: 2; grid-column: 1; align-self: center; z-index: 1; }
+  .featured-step[data-step="-1"] { justify-self: start; margin-left: -34px; }
+  .featured-step[data-step="1"] { justify-self: end; margin-right: -34px; }
+}
 /* Each dot is a 24px target (WCAG 2.5.8) drawn as a small pill inside it. */
-.featured-dots { display: flex; }
+.featured-dots { grid-row: 3; display: flex; justify-content: center; margin-top: 12px; }
 .featured-dot { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer;
   display: grid; place-items: center; }
 .featured-dot::before { content: ""; width: 9px; height: 9px; border-radius: 999px; background: var(--rule); }
 .featured-dot[aria-current] { width: 34px; }
 .featured-dot[aria-current]::before { width: 26px; background: var(--gold); }
+@media (max-width: 1000px) { .slide { grid-template-columns: 220px minmax(0, 1fr); gap: 40px; padding: 32px 48px; } .slide-lead { -webkit-line-clamp: 3; } }
+/* On a phone, a short card: the book, and beside it its name and the way in. */
+@media (max-width: 720px) {
+  .featured-track { --gap: 10px; --peek: 24px; }
+  .slide { grid-template-columns: minmax(104px, 36%) minmax(0, 1fr); gap: 18px; padding: 18px; }
+  .slide-kicker { margin-bottom: 6px; font-size: 0.9rem; }
+  /* the longest title would set every card's height: past three lines its cover says the rest */
+  .slide-title { font-size: clamp(1.25rem, 5.6vw, 1.6rem); line-height: 1.12; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .slide-sub, .slide-lead { display: none; }
+  .slide-author { font-size: 0.95rem; }
+  .slide-actions { margin-top: 12px; gap: 4px 14px; font-size: 0.95rem; }
+  .slide-actions :is(.soon, .slide-more) { font-size: inherit; }
+  .featured-step { display: none; }
+}
 
 
 /* The filter: chips where there is room, the native menu on a phone. A rounded bar that sticks
@@ -264,7 +274,6 @@ p { overflow-wrap: break-word; }
 .head-line-toc .anchor { margin-top: -7px; }
 :root:has(main > .filter) { --stick: 100px; }
 @media (max-width: 720px) { :root:has(main > .filter) { --stick: 72px; } }
-.featured { scroll-margin-top: 24px; }
 .collection-head, .part-head, .book-toc h3 { scroll-margin-top: calc(var(--stick, 0px) + 20px); }
 .anchor {
   flex: none; display: inline-flex; align-items: center; justify-content: center;
@@ -580,8 +589,7 @@ p { overflow-wrap: break-word; }
 .contact-status { margin: 0; font: 0.9rem var(--font-sans); color: var(--muted); }
 .contact-status:empty { display: none; }
 
-/* The mailing list on the home page: one quiet panel between the featured reads and the
-   shelves, its field and button on one line (wrapping on a narrow phone), the consent line
+/* The mailing list on the home page: one quiet panel after the shelves, its field and button on one line (wrapping on a narrow phone), the consent line
    under them, and the way to leave the list folded away beneath. Every field is 16px, so a
    phone never zooms in on focus. */
 .signup { max-width: 680px; margin: 64px auto 0; }
@@ -664,11 +672,6 @@ p { overflow-wrap: break-word; }
 .colophon-links a:hover, .colophon-search:hover { color: var(--ink); }
 
 @media (max-width: 720px) {
-  .slide { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 22px; padding: 28px 20px 30px; }
-  .slide-cover { width: 56%; max-width: 230px; }
-  .slide-wash::after { background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 15%, transparent), color-mix(in srgb, var(--bg) 75%, transparent) 50%); }
-  .slide-lead { -webkit-line-clamp: 4; margin-left: auto; margin-right: auto; }
-  .slide-actions { justify-content: center; }
   .book { grid-template-columns: 1fr; gap: 28px; }
   /* one column: the cover centred, its part's words under it in the flow at the text's width */
   .book-cover { position: static; }
@@ -692,9 +695,7 @@ p { overflow-wrap: break-word; }
 @media (prefers-reduced-motion: reduce) {
   .gallery-item { transition: none; }
   .featured-track, .cover-track { scroll-behavior: auto; }
-  .featured.is-live .slide .cover img, .featured.is-live .slide-text > *, .featured.is-live .slide-wash {
-    transition: none; transform: none; opacity: 1; }
-  .featured.is-live .slide-wash { opacity: 0.7; }
+  .slide-cover, .featured.is-live .slide .slide-text { transition: none; }
   .press-lightbox.is-closing::backdrop { transition: none; }
 }
 
@@ -1058,7 +1059,7 @@ body { font-size: 17px; line-height: 1.7; }
   mask: url("/american/cuts/frieze.webp") center / 100% 100% no-repeat;
 }
 
-.rule-head { margin: 56px 0 22px; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; color: var(--ink); }
+.rule-head { margin: 40px 0 20px; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; color: var(--ink); }
 .rule-head::before, .rule-head::after { content: none; }
 .signup .rule-head { font-size: 1.3rem; }
 
@@ -1074,7 +1075,7 @@ body { font-size: 17px; line-height: 1.7; }
 /* The menu: Franklin's snake of 1754, a section to each piece. One whole snake lies along the list, and a
    sliver of the page's own ground cuts it at the head of each piece, until src/chipspy.ts joins it. */
 .filter {
-  position: sticky; top: 0; z-index: 2; margin: 24px calc(50% - 50vw) 0; padding: 0 max(16px, calc((100vw - 1320px) / 2));
+  position: sticky; top: 0; z-index: 2; margin: 24px calc(50% - 50vw) 0; padding: 0 max(var(--page-pad), calc((100vw - var(--measure)) / 2 + var(--page-pad)));
   display: flex; align-items: center; gap: 4px; background: var(--bg); border-bottom: 1px solid var(--rule);
 }
 .snake { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
@@ -1113,7 +1114,7 @@ body { font-size: 17px; line-height: 1.7; }
    apart. Its books stand in ruled columns, and its woodcut fills what the last row leaves. */
 .collection { margin-top: 72px; padding-top: 28px; border-top: 4px solid var(--ink); position: relative; }
 .collection::before { content: ""; position: absolute; inset: 3px 0 auto; border-top: 1px solid var(--ink); }
-.featured + .signup + .filter + .collection { margin-top: 48px; }
+.featured + .filter + .collection { margin-top: 48px; }
 .collection-head { text-align: left; font: 400 clamp(2.4rem, 6vw, 4.4rem)/1 var(--font-serif); letter-spacing: -0.015em; color: var(--ink); }
 .years { display: inline-block; margin-left: 0.5em; font-size: 0.42em; letter-spacing: 0; color: var(--gold); white-space: nowrap; }
 .own-words { margin-left: 0.15em; color: var(--ink-soft); }
@@ -1136,33 +1137,6 @@ body { font-size: 17px; line-height: 1.7; }
 .cut-kite { margin-top: 40px; width: min(100%, 380px); aspect-ratio: 1; background: var(--ink);
   -webkit-mask: url("/american/cuts/kite.webp") left top / contain no-repeat; mask: url("/american/cuts/kite.webp") left top / contain no-repeat; }
 
-/* The carousel: the book stands at the left, its words beside it. */
-.featured { margin: 0; }
-/* Each book is a rounded card lit by its own cover. The row is as wide as the window and the card in view
-   as wide as the column, so the books before and after it show past its edges: there is more, that way. */
-.featured-track {
-  --gap: 16px; --peek: max(var(--page-pad), calc((100vw - var(--measure)) / 2 + var(--page-pad)));
-  gap: var(--gap); margin-inline: calc(50% - 50vw); padding-inline: var(--peek); scroll-padding-inline: var(--peek);
-  border-radius: 0; box-shadow: none; background: none;
-}
-.slide {
-  --ink: #fff; --ink-soft: #f1ece4; --muted-c: #d9d2c8; --soon-on: #fff; --gold: #fff; --accent: #fff;
-  --buy: #fff; --buy-on: #0c0c0c;
-  align-items: center; padding: clamp(24px, 4vw, 48px) clamp(20px, 5vw, 64px); gap: clamp(24px, 6vw, 80px);
-  border-radius: 16px; background: #0c0c0c;
-}
-.slide-wash, .featured.is-live .slide-wash, .featured.is-live .slide.is-active .slide-wash { opacity: 0.85; transition: none; }
-.slide-wash img { filter: blur(36px) saturate(1.9) brightness(0.62); }
-.slide-wash::after { background: linear-gradient(100deg, transparent, rgba(8, 10, 16, 0.5) 45%, rgba(8, 10, 16, 0.62)); }
-.slide:not(.is-active) { cursor: pointer; }
-.slide-cover .cover img { border-radius: 1px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5); }
-.slide-title a:hover { text-decoration: underline; }
-.slide-kicker { font: 1rem/1.4 var(--font-serif); color: var(--muted-c); }
-.slide-sub { font-style: normal; }
-.slide-title { font-size: clamp(1.8rem, 4.4vw, 3.1rem); }
-.slide-author { font-size: 0.95rem; }
-.slide-more::after { content: none; }
-.featured.is-live .slide .cover img { transform: none; }
 
 .book-set { border-color: var(--rule); background: none; box-shadow: none; }
 .book-set-title { font: 1.15rem/1.4 var(--font-serif); color: var(--ink); }
@@ -1180,7 +1154,4 @@ body { font-size: 17px; line-height: 1.7; }
   .masthead .search-btn-top { position: static; background: none; }
   .masthead:has(.search-btn-top) .brand { margin-right: 0; }
   #app:has(.hero) .nav { margin: 0 auto; }
-  .featured-track { --gap: 10px; --peek: 28px; }
-  .slide { align-items: start; align-content: start; }
-  .slide-wash::after { background: linear-gradient(transparent, rgba(8, 10, 16, 0.6) 50%); }
 }
