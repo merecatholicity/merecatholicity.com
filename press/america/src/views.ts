@@ -464,6 +464,11 @@ function menu(cat: Catalogue): TemplateResult {
  *  the light, and a deep one its white words stand on. (A blurred cover comes out brown, whatever the book:
  *  most are a brown painting on cream.) A book without a pair takes site.css's blue. */
 export const TINTS: Record<string, [string, string]> = {
+  "union-generals": ["#5d82c6", "#183062"], // its Union blue
+  "confederate-generals": ["#a5834e", "#453417"], // butternut, and the gold of its rules
+  "let-us-cross-over-the-river": ["#7f9152", "#2b391b"], // the trees over the grave
+  "the-march-of-the-flag": ["#8d909b", "#2a2c35"], // the dust of the moon
+  "philosophers-rebellion-to-tyrants-is-obedience-to-god": ["#b5903f", "#523d11"], // the gold of its pine tree
   "the-founding-documents": ["#b0343a", "#541016"], // the red of its title
   "mcguffeys-primer-first-and-second-readers": ["#a9803a", "#573c10"], // its ochre cloth
   "common-sense-the-american-crisis": ["#5d7299", "#1f2c4d"], // the sky over the Delaware

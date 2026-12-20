@@ -239,8 +239,8 @@ p { overflow-wrap: break-word; }
   .featured-track { --gap: 10px; --peek: 24px; }
   .slide { grid-template-columns: minmax(104px, 36%) minmax(0, 1fr); gap: 18px; padding: 18px; }
   .slide-kicker { margin-bottom: 6px; font-size: 0.9rem; }
-  /* the longest title would set every card's height: past three lines its cover says the rest */
-  .slide-title { font-size: clamp(1.25rem, 5.6vw, 1.6rem); line-height: 1.12; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  /* the longest title would set every card's height: past four lines its cover says the rest */
+  .slide-title { font-size: clamp(1.25rem, 5.6vw, 1.6rem); line-height: 1.12; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
   .slide-sub, .slide-lead { display: none; }
   .slide-author { font-size: 0.95rem; }
   .slide-actions { margin-top: 12px; gap: 4px 14px; font-size: 0.95rem; }
