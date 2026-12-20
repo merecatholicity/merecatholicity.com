@@ -1028,7 +1028,8 @@ body { font-size: 17px; line-height: 1.7; }
 }
 .wordmark { width: min(100%, 1240px); }
 .brand-name { width: clamp(190px, 24vw, 300px); }
-.colophon-name { width: 240px; }
+.colophon-name { width: 240px; aspect-ratio: 4858 / 481;   /* the footer keeps the bold wood type (owner, 2026-12-20) */
+  -webkit-mask-image: url("/american/brand/wordmark-ink.svg"); mask-image: url("/american/brand/wordmark-ink.svg"); }
 .nav { align-items: center; gap: 6px 24px; font-size: 1rem; }
 .nav a { font-family: var(--font-serif); color: var(--ink); }
 .nav a[aria-current="page"] { border-color: var(--mark); }
