@@ -12118,6 +12118,33 @@
       {
         "src": "aplus/mcguffeys-sixth-eclectic-reader/02-spread-02.webp",
         "alt": "Pages 130 and 131, Wolsey's farewell to Cromwell from Shakespeare's Henry VIII, with the Editors' footnotes"
+      },
+      {
+        "src": "aplus/mcguffeys-sixth-eclectic-reader/01-hero.webp",
+        "alt": "Front cover of McGuffey's Sixth Eclectic Reader, Revised Edition",
+        "caption": {
+          "headline": "McGuffey's Sixth Eclectic Reader",
+          "headline2": "The last and highest of the McGuffey Readers, Revised Edition",
+          "body": "The Sixth Reader gathers 138 selections of prose, verse, speeches, scenes from plays and passages of the Bible. They include Hamlet's soliloquy, Gray's Elegy in a Country Churchyard, Irving's Rip Van Winkle, Bryant's Thanatopsis, Poe's The Raven and Longfellow's A Psalm of Life. This annotated edition prints the book whole on pages of 8.5 by 11 inches, with its eight engravings and an introduction for the teacher."
+        }
+      },
+      {
+        "src": "aplus/mcguffeys-sixth-eclectic-reader/02-grays-elegy.webp",
+        "alt": "Engraving of a country church among trees at dusk, with a road and figures below",
+        "caption": {
+          "headline": "Gray's Elegy and 137 More",
+          "headline2": "Shakespeare, Milton, Byron, Scott, Irving, Bryant and Poe",
+          "body": "The Reader prints a short notice of the writer with each author's piece, and its own notes follow. The editors add more than 1,600 notes on the writers, the speeches and their history, a glossary of some 1,400 persons, places and old words, and English for the Latin, French and other foreign phrases."
+        }
+      },
+      {
+        "src": "aplus/mcguffeys-sixth-eclectic-reader/03-elocution.webp",
+        "alt": "Cuts of the page: the table of long sounds, and an inflection diagram, If you said vinegar",
+        "caption": {
+          "headline": "An Introduction on Elocution",
+          "headline2": "Six parts, beginning with Articulation and ending with Gesture",
+          "body": "Before the selections the Reader teaches the art of reading aloud. Tables give the sounds with their marks, and rules show when the voice rises and when it falls. Seven diagrams draw the slide of the voice in the type itself, reproduced from the printed page. The editors' Pronunciation Key explains the marks of sound, accent and inflection."
+        }
       }
     ]
   },
