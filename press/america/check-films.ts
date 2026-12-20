@@ -1,8 +1,9 @@
-// The drawings' films, checked after the build (node america/check-films.ts): two drawings ink from pencil
-// as the reader comes to them, the masthead's name and the footer's mark (owner, 2026-12-20: "the header and
-// footer animations across all pages are good"); every other drawing stays its pencil sketch ("keep pencil
+// The drawings' films, checked after the build (node america/check-films.ts): three drawings ink from pencil
+// as the reader comes to them, the masthead's name, the footer's mark (owner, 2026-12-20: "the header and
+// footer animations across all pages are good") and the strip closing the home page ("the footer hero
+// animation i wanted to keep"); every other drawing stays its pencil sketch ("keep pencil
 // sketches for everything else"), names no film, and fetches its pencil only as it nears the screen
-// (data-pencil). The page's script carries the player, its stylesheet the inked drawing, and each of the two
+// (data-pencil). The page's script carries the player, its stylesheet the inked drawing, and each of the
 // films ships with its small size and its ink. Exit 1, listing every miss, so one run tells the reader all
 // that is wrong.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -17,7 +18,7 @@ const read = (path: string) => readFileSync(join(DIST, path), "utf8");
 
 /** The drawing, its film, and the full film's width (its data-film-w). */
 const at = (film: string, width: number) => `data-film="/american/films/${film}.mp4" data-film-w="${width}"`;
-const FILMED = [["name", 1200], ["mark", 1560]] as const;
+const FILMED = [["name", 1200], ["mark", 1560], ["frieze", 1600]] as const;
 
 const page = read("index.html");
 for (const [film, width] of FILMED)
@@ -55,4 +56,4 @@ if (misses.length) {
   console.error(`the drawings' films are not as they should be:\n  ${misses.join("\n  ")}`);
   process.exit(1);
 }
-console.log("drawing films: the name and the mark ink, every other drawing a waiting pencil, the files in order");
+console.log("drawing films: the name, the mark and the foot strip ink, every other drawing a waiting pencil, the files in order");

@@ -547,7 +547,7 @@ function home(cat: Catalogue, shown: number): TemplateResult {
         things worth reading,<br>Or do things worth the writing.</blockquote>
       <figcaption>Benjamin Franklin, <cite>Poor Richard</cite>, 1738</figcaption>
     </figure>
-    <div class="frieze-foot" aria-hidden="true"><div class="frieze" data-pencil></div></div>`;
+    <div class="frieze-foot" aria-hidden="true"><div class="frieze" data-film="/american/films/frieze.mp4" data-film-w="1600" data-pencil></div></div>`;
 }
 
 /** Copy a page's address; the button says it worked (or that it could not). */

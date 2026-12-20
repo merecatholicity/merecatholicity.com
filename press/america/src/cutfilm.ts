@@ -1,4 +1,5 @@
-// The masthead's name and the footer's mark (owner, 2026-12-20) are each inked once, from the pencil to the
+// The masthead's name, the footer's mark and the strip closing the home page (owner, 2026-12-20) are each
+// inked once, from the pencil to the
 // bold ink of the books, in five seconds, as the reader comes to them; every other drawing stays its pencil
 // sketch (owner, the same day: "keep pencil sketches for everything else"). The pencil stays what the page
 // draws (a mask over the ink), and is the film's own first frame: the film lies over it in the same box, so
