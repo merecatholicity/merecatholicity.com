@@ -2679,18 +2679,62 @@
       "The first history of the Christian Church, from the coming of Christ to the victory of Constantine, written in ten books by Eusebius, bishop of Caesarea in Palestine, and completed about 325."
     ],
     "description": [
-      "Eusebius studied at Caesarea in Palestine under the martyr Pamphilus, worked in the library Origen had gathered there, became bishop of Caesarea about 313 and sat at the Council of Nicaea in 325. Historians read his apologetic framing with care, yet rely heavily on the verbatim documents he preserved and the Eastern persecutions he witnessed. Without him, Papias on the Gospels, Hegesippus on James the Just, the letter of Lyons and Vienne, the earliest fourfold classification of the New Testament canon and Constantine’s letters before and after Nicaea would be largely lost.",
-      "This concise thematic edition leaves out McGiffert’s nineteenth-century notes and gathers Eusebius’s lasting core into seven parts: lost Ante-Nicene texts, the New Testament canon, early Church chronology and succession, the Great Persecution and the complete <i>Martyrs of Palestine</i>, the life of Origen, biblical geography from the <i>Onomasticon</i>, and the Constantinian shift from the <i>Church History</i>, <i>Life of Constantine</i> and <i>Oration</i>. Every chosen chapter is printed whole, followed in each part by how Augustine, Jerome and the Fathers read Eusebius, modern scholarship and original-language Greek and Latin textual notes.",
-      "This book is No. 4 of Lérins Fathers."
+      "Eusebius of Caesarea (c. 260 to c. 339) wrote the earliest surviving history of Christianity from the apostles to Constantine. Without him, Papias on Mark and Matthew, Hegesippus on James the Just, the letter of Vienne and Lyons, the first fourfold New Testament canon list and Constantine's letters around Nicaea would be largely lost. This abridged thematic edition selects whole chapters from his <i>Church History</i> under their canonical book and chapter numbers and prints the shorter Greek recension of <i>The Martyrs of Palestine</i> in full. It adds selections from his <i>Chronicle</i> (with Jerome's continuation to 337 AD), <i>Onomasticon</i> with Jerome's revisions translated from Latin, <i>Life of Constantine</i> and <i>Oration in Praise of Constantine</i>. The first four parts cover lost works of ante-Nicene writers (Quadratus, Melito, Dionysius of Corinth and others), the New Testament canon, chronology and succession, and early martyrdoms and the Great Persecution. The final three cover Origen, biblical geography across Palestine, Sinai, Transjordan, Syria and Mesopotamia, and Constantine, Nicaea and imperial theology.",
+      "<i>The Church History</i> and <i>The Martyrs of Palestine</i> follow Arthur Cushman McGiffert's translation (his father, Joseph N. McGiffert, drafted Books V to VIII and <i>The Martyrs</i>). <i>The Life of Constantine</i> and <i>The Oration</i> follow Ernest Cushing Richardson's revision of the London Samuel Bagster version. Both appear in <i>A Select Library of the Nicene and Post-Nicene Fathers of the Christian Church</i>, Second Series, Vol. I, edited by Philip Schaff and Henry Wace (New York, The Christian Literature Company, 1890). Jerome's prefaces to the <i>Chronicle</i> and <i>Book on the Sites and Names of Hebrew Places</i> (<i>Liber Locorum</i>) follow W. H. Fremantle's edition of G. Lewis and W. G. Martley's draft. They appear in Vol. VI (New York, 1893), apart from one color-column paragraph. The 1890 and 1893 prefaces, prolegomena, supplementary notes and footnotes are omitted. Eusebius's prefaces, that omitted paragraph, the <i>Chronicle</i> and <i>Onomasticon</i> entries, and Jerome's continuation and <i>Liber Locorum</i> revisions are newly translated from the fourth-century Greek and Latin texts. They follow J. K. Fotheringham (London, Humphrey Milford, Oxford University Press, 1923), collated with Rudolf Helm (Leipzig, J. C. Hinrichs, 1913), and Erich Klostermann (Leipzig, J. C. Hinrichs, 1904). Readings were checked against Alfred Schoene (Berlin, Weidmann, 1866 to 1875), Wilhelm Dindorf (1871) and Ivar A. Heikel (1902).",
+      "The introduction covers Eusebius and Jerome's lives, the setting and dating of these works, and how Rufinus, Jerome, Augustine and Socrates Scholasticus weighed Eusebius. It outlines debates involving Timothy D. Barnes, Bruce M. Metzger and Walter Bauer over his editions, succession lists, canon categories and early Christian diversity. The footnotes quote Scripture in the King James Version, Douay-Rheims and Brenton's Septuagint, and check readings against Dindorf, Heikel, Klostermann and Schwartz. They cite ancient parallels and modern monographs, state facts and take no side on theological debates.",
+      "This book is No. 4 of Lérins Fathers, from Lérins Press."
     ],
     "points": [
-      "Abridged: the seven enduring pillars of Eusebius, every chapter whole",
-      "Includes the Martyrs of Palestine and selections from four other works",
-      "How Augustine, Jerome and later Fathers weighed Eusebius in each part",
-      "Modern scholarship and original Greek and Latin textual notes throughout",
-      "A synchronized early Church chronology, glossary and Scripture index"
+      "A seven-part abridged thematic edition printing chosen chapters whole",
+      "A new introduction on Eusebius, Jerome, ancient readers and the text",
+      "New translations of Chronicle and Onomasticon prefaces and entries",
+      "More than 1,500 explanatory, scriptural, patristic and lexical footnotes",
+      "A glossary of some 1,000 names and terms",
+      "Translations of the Greek, Latin, Hebrew and Aramaic phrases",
+      "Works Cited, a Scripture index and a doctrinal index"
     ],
-    "subtitle": "An Abridged Thematic Edition"
+    "subtitle": "An Abridged Thematic Edition",
+    "backCover": "the-church-history-of-eusebius-back",
+    "gallery": [
+      {
+        "src": "aplus/the-church-history-of-eusebius/01-spread-01.webp",
+        "alt": "Pages 54 and 55 of Part II, The New Testament Canon, Church History Book III, Chapter 3, with notes on Clement, Papias, 2 Peter, Hebrews and Hermas"
+      },
+      {
+        "src": "aplus/the-church-history-of-eusebius/02-spread-02.webp",
+        "alt": "Pages 286 and 287 of Part VII, The Constantinian Shift, Church History Book IX, Chapter 9 on Constantine and Maxentius at the Milvian Bridge, with notes on Barnes, Lactantius and Exodus"
+      }
+    ],
+    "authorities": [
+      {
+        "field": "Primary, Patristic and Historical Editions",
+        "scholars": [
+          "Bentley Layton and David Brakke. <i>The Gnostic Scriptures</i>. Second edition. New Haven and London: Yale University Press, 2021.",
+          "M. David Litwa. <i>Refutation of All Heresies</i>. First edition. Atlanta: SBL Press, 2016.",
+          "Frank Williams, trans. <i>The Panarion of Epiphanius of Salamis, Book I (Sects 1–46)</i>. Second edition, revised and expanded. Leiden and Boston: Brill, 2009."
+        ]
+      },
+      {
+        "field": "Modern Scholarship",
+        "scholars": [
+          "Timothy D. Barnes. <i>Constantine and Eusebius</i>. Cambridge, MA: Harvard University Press, 1981.",
+          "Richard Bauckham. <i>The Fate of the Dead: Studies on the Jewish and Christian Apocalypses</i>. First edition. Leiden: Brill, 1998 (SBL paperback reprint, Atlanta, 2008).",
+          "Richard Bauckham. <i>The Jewish World around the New Testament</i>. Collected Essays I (WUNT 233). Tübingen: Mohr Siebeck, 2008 (paperback reprint, Grand Rapids: Baker Academic, 2010).",
+          "John Behr. <i>Irenaeus of Lyons: Identifying Christianity</i>. First edition. Oxford: Oxford University Press, 2013.",
+          "Theodore A. Bergren. <i>Sixth Ezra: The Text and Origin</i>. First edition. New York and Oxford: Oxford University Press, 1998.",
+          "Jean Daniélou, trans. and ed. John A. Baker. <i>The Theology of Jewish Christianity</i>. First English edition: a revised and rearranged translation of the French edition of 1958 (Théologie du judéo-christianisme). London: Darton, Longman and Todd, 1964.",
+          "Simon Gathercole. <i>The Gospel and the Gospels: Christian Proclamation and Early Jesus Books</i>. Grand Rapids, Michigan: Wm. B. Eerdmans Publishing Co., 2022.",
+          "Jonathan A. Goldstein. <i>I Maccabees: A New Translation with Introduction and Commentary</i>. First edition. Garden City, New York: Doubleday, 1976.",
+          "Hans-Josef Klauck, trans. Brian McNeil. <i>The Apocryphal Acts of the Apostles: An Introduction</i>. English translation, revised and expanded from the German. Waco, Texas: Baylor University Press, 2008.",
+          "James L. Kugel. <i>Traditions of the Bible: A Guide to the Bible As It Was at the Start of the Common Era</i>. Revised edition of <i>The Bible As It Was</i> (1997). Cambridge, Massachusetts, and London: Harvard University Press, 1998.",
+          "Bruce M. Metzger. <i>The Canon of the New Testament: Its Origin, Development, and Significance</i>. First edition. Oxford: Clarendon Press (Oxford University Press), 1987.",
+          "Bruce M. Metzger. <i>The Early Versions of the New Testament: Their Origin, Transmission, and Limitations</i>. First edition. Oxford: Clarendon Press (Oxford University Press), 1977.",
+          "Gerbern S. Oegema, ed. <i>The Oxford Handbook of the Apocrypha</i>. First edition. New York: Oxford University Press, 2021.",
+          "Andrei A. Orlov and Gabriele Boccaccini, eds., with Jason M. Zurawski, associate editor. <i>New Perspectives on 2 Enoch: No Longer Slavonic Only</i>. First edition. Leiden and Boston: Brill, 2012.",
+          "N. T. Wright. <i>The New Testament and the People of God (Christian Origins and the Question of God, Volume One)</i>. First edition. London: SPCK (Society for Promoting Christian Knowledge), 1992."
+        ]
+      }
+    ]
   },
   {
     "slug": "on-the-incarnation-of-the-word",
