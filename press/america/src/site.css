@@ -1125,7 +1125,7 @@ body { font-size: 17px; line-height: 1.7; }
 .soon { border: 1px solid color-mix(in srgb, currentColor 45%, transparent); background: none; }
 .soon-small { padding: 3px 10px; font-size: 0.8rem; font-weight: 400; }
 .avail { border-color: var(--buy); background: var(--buy); color: var(--buy-on); }
-.btn-quiet, .btn-quiet:hover { border-color: var(--muted-c); }
+.btn-send, .btn-send:hover { border-color: var(--buy); background: var(--buy); color: var(--buy-on); }
 .btn-kindle, .btn-kindle:hover { border-color: color-mix(in srgb, var(--kindle-on) 55%, transparent); }
 
 /* The masthead: the name, the doors, the search and the switch. */
