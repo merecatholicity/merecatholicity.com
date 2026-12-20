@@ -8,10 +8,6 @@
 seg-0.m4s
 #EXTINF:2.000000,
 seg-1.m4s
-#EXTINF:2.000000,
+#EXTINF:1.000000,
 seg-2.m4s
-#EXTINF:2.000000,
-seg-3.m4s
-#EXTINF:2.000000,
-seg-4.m4s
 #EXT-X-ENDLIST

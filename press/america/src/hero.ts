@@ -1,6 +1,7 @@
-// The home page's film: the press's name and the frieze drawn in ten seconds, from blank paper to pencil
-// sketch to bold ink, ONCE. The still (the finished drawing, an alpha mask of the words) is what paints
-// first, and what stays for anyone who should not get motion, or whose connection is too slow for it.
+// The home page's film: the press's name and the frieze inked in five seconds, from the pencil draft to bold
+// ink, ONCE, and it stops on the ink (owner, 2026-12-20). The still (the pencil draft, the film's own first
+// frame, an alpha mask of the words) is what paints first, and what stays for anyone who should not get
+// motion, or whose connection is too slow for it.
 //
 // The film streams as HLS (static/american/video/hero-v1/: master.m3u8 and four sizes, 142p to 568p, each
 // in five 2 second segments that start on a key frame):
@@ -53,7 +54,7 @@ const connection = (): Connection | undefined => (navigator as Navigator & { con
     choose before the playlist has been fetched. */
 const HEIGHTS = [142, 284, 426, 568];
 const WIDTHS = [480, 960, 1440, 1920];
-const AVERAGE_KBPS = [97, 308, 632, 1035];
+const AVERAGE_KBPS = [146, 371, 729, 1188];
 const START_WITHIN_MS = 8_000;      // no frame by then: the connection is too slow
 const STALLS_ALLOWED = 2;           // lasting stalls (src/stall.ts) beyond this: too slow
 
@@ -280,7 +281,7 @@ function settle(root: ParentNode) {
             enableWorker: false,                        // fragmented MP4 needs no transmuxing: no worker, no blob: worker
             // A first guess from the browser's own estimate of the link, when it has one.
             abrEwmaDefaultEstimate: (connection()?.downlink || 5) * 1_000_000 * 0.8,
-            maxBufferLength: 12,                        // the whole film (10 s) is fetched at once
+            maxBufferLength: 12,                        // the whole film (5 s) is fetched at once
             backBufferLength: Infinity,                 // it stays buffered: a return to home fetches nothing
         });
         a.hls = hls;

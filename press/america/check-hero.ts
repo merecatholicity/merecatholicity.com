@@ -17,7 +17,7 @@ for (const needle of ['data-hls="/american/video/hero-v1/master.m3u8"', 'class="
   if (!page.includes(needle)) miss(`dist-america/index.html has no ${needle}`);
 if (page.includes('class="frieze" aria-hidden')) miss('dist-america/index.html still draws the hero\'s frieze');
 
-for (const file of ["american/video/hero-v1/568p/seg-4.m4s", "american/brand/hero-end.webp"])
+for (const file of ["american/video/hero-v1/568p/seg-2.m4s", "american/brand/hero-pencil.webp"])
   if (!existsSync(join(DIST, file))) miss(`dist-america/${file} is missing`);
 
 // hls.js is loaded by a dynamic import (america/src/hero.ts): exactly one chunk carries it, and the entry
