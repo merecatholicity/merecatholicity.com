@@ -470,13 +470,13 @@ export const TINTS: Record<string, [string, string]> = {
   "the-march-of-the-flag": ["#8d909b", "#2a2c35"], // the dust of the moon
   "philosophers-rebellion-to-tyrants-is-obedience-to-god": ["#b5903f", "#523d11"], // the gold of its pine tree
   "the-founding-documents": ["#b0343a", "#541016"], // the red of its title
-  "mcguffeys-primer-first-and-second-readers": ["#a9803a", "#573c10"], // its ochre cloth
+  "mcguffeys-primer-first-and-second-readers": ["#7d8f8a", "#2b3433"], // the Schoolhouse slate
   "common-sense-the-american-crisis": ["#5d7299", "#1f2c4d"], // the sky over the Delaware
   "the-autobiography-of-benjamin-franklin": ["#9c6b47", "#45281a"], // the brown of his portrait
-  "the-elementary-spelling-book": ["#5b8cbf", "#1b3f6b"], // the blue back
+  "the-elementary-spelling-book": ["#7d8f8a", "#2b3433"], // the Schoolhouse slate
   "of-plymouth-plantation": ["#7d7433", "#33300f"], // the olive of the deck
   "the-federalist": ["#b4532f", "#591f10"], // the brick chimneys
-  "rays-new-primary-and-intellectual-arithmetic": ["#6b9468", "#24472b"], // its green cloth
+  "rays-new-primary-and-intellectual-arithmetic": ["#7d8f8a", "#2b3433"], // the Schoolhouse slate
   "the-surprising-work-of-god": ["#4f929f", "#174650"], // the sky over Northampton
 };
 const arrow = (d: string) => html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d=${d}></path></svg>`;
