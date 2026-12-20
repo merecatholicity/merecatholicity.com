@@ -168,7 +168,7 @@ export interface Meta {
 /** The lockup preview (make brand), and each title's card, which the build makes from its
  *  cover (scripts/cards.ts). The cover itself is the fallback: portrait, so a large card crops it. */
 const OG_IMAGE: Image = { src: "/american/brand/og.jpg", width: 1200, height: 630,
-  alt: "American Paperbacks, over a torn flag made of red dawn clouds and stars" };
+  alt: "American Paperbacks, in wood type, over Franklin’s snake of 1754" };
 const cardImage = (t: Title, press: string): Image => t.card
   ? { src: t.card, width: 1200, height: 630, alt: `The cover of ${t.title} beside its title, from ${press}` }
   : { src: `/covers/${t.cover}.jpg`, width: 800, height: 1199, alt: `Cover of ${t.title}` };
@@ -295,15 +295,6 @@ export function jsonLd(route: Route, cat: Catalogue): object {
     }],
   };
 }
-
-/** The house's mark: a gilt spread eagle (static/american/brand). The light look draws the name alone. */
-const EAGLE_W = 2457;
-const EAGLE_H = 1664;
-const mark = (cls: string) => html`<img class=${cls}
-  src="/american/brand/eagle-96.webp" width=${EAGLE_W} height=${EAGLE_H} alt="" loading="lazy">`;
-const heroMark = () => html`<img class="hero-eagle" src="/american/brand/eagle-480.webp"
-  srcset="/american/brand/eagle-240.webp 240w, /american/brand/eagle-480.webp 480w" sizes="(max-width: 1353px) 17vw, 230px"
-  width=${EAGLE_W} height=${EAGLE_H} alt="" loading="lazy">`;
 
 /** A cover in WebP at three widths (360 for a card on a phone, 480 for a card, 1000 for a
  *  book's page: `make cover`), the browser choosing by `sizes`; the .jpg is the fallback. Below the first row it waits for the
@@ -472,7 +463,6 @@ function home(cat: Catalogue): TemplateResult {
   const { press } = cat;
   return html`
     <section class="hero">
-      ${heroMark()}
       <h1 class="wordmark" tabindex="-1">${press.name}</h1>
       <p class="hero-tag">${press.tagline}</p>
     </section>
@@ -858,7 +848,6 @@ export function page(route: Route, cat: Catalogue): TemplateResult {
     <a class="skip" href="#main">Skip to content</a>
     <header class="masthead">
       <a class="brand" href="/">
-        ${mark("mark")}
         <span class="brand-text">
           <span class="brand-name">${press.name}</span>
           <span class="brand-tag">${press.tagline}</span>
@@ -872,7 +861,6 @@ export function page(route: Route, cat: Catalogue): TemplateResult {
     <main id="main">${body}</main>
     ${route.kind === "home" ? nothing : signup(true)}
     <footer class="colophon">
-      ${mark("mark")}
       <p class="colophon-name">${press.name}</p>
       <nav class="colophon-links" aria-label="Footer">${links()}<button
         type="button" class="colophon-search" data-search>Search</button></nav>

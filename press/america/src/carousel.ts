@@ -9,8 +9,9 @@
 //   - a mouse drags the row like a finger (a finger needs nothing: the row is native), and a
 //     drag is never also a click on the link it began on
 //   - a ring, not a row: a swipe, an arrow or the turn past the last slide arrives at the first
-//     (and back), sliding on as if the row went round. The row carries a copy of the last
-//     slide before the first and of the first after the last; once it comes to rest on a copy
+//     (and back), sliding on as if the row went round. The row carries copies of the last two
+//     slides before the first and of the first two after the last (two, since the book beside
+//     the one in view shows past its edge); once it comes to rest on a copy
 //     it jumps, unseen, to the slide the copy stands for (both are lit alike, so nothing moves)
 // The long-press menus that would steal a held swipe (iOS's link preview, Android's image
 // menu, a text selection) are switched off in the stylesheet.
@@ -33,8 +34,8 @@ export function bindCarousel(root: ParentNode) {
   let touching = false;
   let drag: { x: number; left: number; t: number; moved: boolean } | undefined;
 
-  // The ring's two copies, hidden from a reader and out of the tab order: slot 0 stands for the
-  // last slide, slot n + 1 for the first, slot k + 1 is slide k. A lone slide has no ring.
+  // The ring's copies, hidden from a reader and out of the tab order: slot k + 2 is slide k, and the
+  // two slots at either end stand for the slides at the other. A lone slide has no ring.
   const copy = (s: HTMLElement) => {
     const c = s.cloneNode(true) as HTMLElement;
     c.classList.add("is-copy");
@@ -42,10 +43,14 @@ export function bindCarousel(root: ParentNode) {
     c.querySelectorAll<HTMLElement>("a, button").forEach(a => { a.tabIndex = -1; });
     return c;
   };
-  const ring = n > 1 ? [copy(slides[n - 1]), ...slides, copy(slides[0])] : slides;
-  if (n > 1) { track.prepend(ring[0]); track.append(ring[n + 1]); }
-  const real = (slot: number) => (n > 1 ? (slot - 1 + n) % n : 0);
-  const width = () => track.clientWidth || 1;
+  const before = n > 1 ? [slides[n - 2], slides[n - 1]].map(copy) : [];
+  const after = n > 1 ? [slides[0], slides[1]].map(copy) : [];
+  const ring = [...before, ...slides, ...after];
+  track.prepend(...before);
+  track.append(...after);
+  const real = (slot: number) => (n > 1 ? (slot - 2 + n) % n : 0);
+  /** From one slide's edge to the next one's: a card and the gap after it. */
+  const width = () => (n > 1 ? ring[1].offsetLeft - ring[0].offsetLeft : track.clientWidth) || 1;
   const slotNow = () => Math.round(track.scrollLeft / width());
   // To a slot at once, whatever the stylesheet's smooth scrolling says.
   const jump = (slot: number) => {
@@ -67,11 +72,11 @@ export function bindCarousel(root: ParentNode) {
   };
   mark(0);
   // Before the observer looks, or it would see the copy of the last slide first.
-  if (n > 1) jump(1);
+  if (n > 1) jump(2);
 
   const seen = new IntersectionObserver(entries => {
     for (const e of entries) if (e.isIntersecting) mark(real(ring.indexOf(e.target as HTMLElement)));
-  }, { root: track, threshold: 0.6 });
+  }, { root: track, rootMargin: "0px -49.9%" }); // the card on the row's middle line, however wide the window
   ring.forEach(s => seen.observe(s));
 
   // At rest on a copy, the jump to the slide it stands for. Never under a finger or a drag (it
@@ -80,8 +85,8 @@ export function bindCarousel(root: ParentNode) {
     if (n < 2 || touching || drag) return;
     const slot = slotNow();
     if (Math.abs(track.scrollLeft - slot * width()) > 2) return;
-    if (slot === 0) jump(n);
-    else if (slot === n + 1) jump(1);
+    if (slot < 2) jump(slot + n);
+    else if (slot > n + 1) jump(slot - n);
   };
   let quiet: ReturnType<typeof setTimeout> | undefined;
   track.addEventListener("scroll", () => { clearTimeout(quiet); quiet = setTimeout(settle, 120); }, { passive: true });
@@ -90,12 +95,14 @@ export function bindCarousel(root: ParentNode) {
   // One slide on (or back) from where the row is; a dot straight to its slide.
   const step = (d: number) => {
     settle();
-    glide(Math.max(0, Math.min(n + 1, slotNow() + d)));
+    glide(Math.max(0, Math.min(ring.length - 1, slotNow() + d)));
   };
-  const go = (i: number) => glide(i + 1);
+  const go = (i: number) => glide(i + 2);
 
   section.addEventListener("click", e => {
     const b = (e.target as Element).closest<HTMLElement>("[data-step], [data-to]");
+    // A press on the book showing past the edge (it is inert, so the row takes the press) turns to it.
+    if (e.target === track) { step(e.clientX > innerWidth / 2 ? 1 : -1); restart(); }
     if (!b) return;
     if (b.dataset.to !== undefined) go(Number(b.dataset.to));
     else step(Number(b.dataset.step));
