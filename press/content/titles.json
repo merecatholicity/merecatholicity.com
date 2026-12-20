@@ -11710,10 +11710,10 @@
       "Noah Webster’s Blue-Backed Speller, the book from which generations of American children learned to read and spell, in its standard form of 1829, with its fables and woodcuts."
     ],
     "description": [
-      "This is Noah Webster's <i>Elementary Spelling Book</i>, the Blue-Backed Speller, in the text of the revision of 1857. The marks the speller sets over and under the letters to show their sounds are not reproduced in the text, so the words stand in plain letters, and the Pronunciation Key at the back prints each mark with its words. Webster's Preface and his Analysis of Sounds come before the lessons. Then the Alphabet and 145 numbered lessons lead from syllables of two letters (ba, be, bi) through words of one syllable, sorted by their endings, to words of seven and eight syllables in No. 121, and the later lessons take one sound or one spelling at a time. In the lesson columns each word of more than one syllable is divided into the syllables it is spelled by, and many lessons close with short sentences that use their words. No. 146 gives readings on the dog, the stag and the squirrel and four fables, \"Of the boy that stole apples,\" \"The country maid and her milk-pail,\" \"The two dogs\" and \"The partial judge.\" Tables close the book, among them words pronounced alike and spelled differently, with sentences that use them, the rules for derivatives and plurals, and foreign phrases with their English.",
+      "This is Noah Webster's <i>Elementary Spelling Book</i>, the Blue-Backed Speller, in the text of the revision of 1857. The marks the speller sets over and under the letters to show their sounds are printed as the Appleton printing sets them, and so is the italic of its silent letters. The Pronunciation Key at the back explains each mark with its words. Webster's Preface and his Analysis of Sounds come before the lessons. Then the Alphabet and 145 numbered lessons lead from syllables of two letters (ba, be, bi) through words of one syllable, sorted by their endings, to words of seven and eight syllables in No. 121, and the later lessons take one sound or one spelling at a time. In the lesson columns each word of more than one syllable is divided into the syllables it is spelled by, and many lessons close with short sentences that use their words. No. 146 gives readings on the dog, the stag and the squirrel and four fables, \"Of the boy that stole apples,\" \"The country maid and her milk-pail,\" \"The two dogs\" and \"The partial judge.\" Tables close the book, among them words pronounced alike and spelled differently, with sentences that use them, the rules for derivatives and plurals, and foreign phrases with their English.",
       "Webster published his first speller at Hartford in 1783 as the first part of <i>A Grammatical Institute of the English Language</i>, and it was later called <i>The American Spelling Book</i>. He recast it in 1829 as <i>The Elementary Spelling Book</i>, and its covers of blue paper gave it the name of the Blue-Backed Speller. A notice in a printing of 1848 says it was then in use almost everywhere in the United States and sold a million copies a year. After Webster's death in 1843 the speller was revised so that its marks, spelling and pronunciation agreed with the abridgments of his <i>American Dictionary</i>, and the revision of 1857 opens with an Advertisement signed by his son, William Greenleaf Webster.",
       "The text follows an undated printing by D. Appleton and Co. of New York that carries the copyright entries of 1857, its lessons in their order and under their own numbers. The page numbers of that printing stand in the margin. The woodcuts of the reading lessons and fables and the Old English and script alphabets are reproduced from the printed page.",
-      "The Pronunciation Key also says where the speller's sounds and most American speech today part ways, as in path and when. The notes give old words in the sense the lesson uses them, the sounds of words whose marks are lost, the old measures and money the sentences name, the books the fables were printed in before, the writers of the sentences taken from other books, and the places of Scripture the lessons quote.",
+      "The Pronunciation Key also says where the speller's sounds and most American speech today part ways, as in path and when. The notes give old words in the sense the lesson uses them, the sounds of words whose sound has changed, the old measures and money the sentences name, the books the fables were printed in before, the writers of the sentences taken from other books, and the places of Scripture the lessons quote.",
       "This book is No. 1 of Lérins Schoolhouse."
     ],
     "points": [
@@ -11726,12 +11726,16 @@
     "backCover": "the-elementary-spelling-book-back",
     "gallery": [
       {
-        "src": "aplus/the-elementary-spelling-book/01-spread-analysis-of-sounds.webp",
-        "alt": "Pages 8 and 9, Webster's analysis of the sounds of the English letters, with notes on old words and his terms"
+        "src": "aplus/the-elementary-spelling-book/01-spread-key-to-the-sounds.webp",
+        "alt": "Pages 16 and 17, the Key to the Sounds of the Pointed Letters, each vowel and consonant with its mark over or under the letter and words that use it"
       },
       {
-        "src": "aplus/the-elementary-spelling-book/02-spread-irregular-orthography.webp",
-        "alt": "Pages 162 and 163, No. 148, words of irregular spelling set beside their pronunciation, with notes on their meanings"
+        "src": "aplus/the-elementary-spelling-book/02-spread-first-lessons.webp",
+        "alt": "Pages 28 and 29, Nos. 14 to 17, words of three letters with Webster's marks over and under the vowels, and short sentences to read"
+      },
+      {
+        "src": "aplus/the-elementary-spelling-book/03-spread-irregular-orthography.webp",
+        "alt": "Pages 162 and 163, No. 148, words of irregular spelling beside their pronunciation in Webster's marks, with notes on their meanings"
       }
     ]
   },
