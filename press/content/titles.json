@@ -11954,15 +11954,30 @@
       "The last and most advanced of McGuffey’s Eclectic Readers, with the principles of elocution and a large anthology of English and American literature, including scenes from Shakespeare."
     ],
     "description": [
-      "William Holmes McGuffey, a frontier schoolteacher who became professor of ancient languages at Miami University in Ohio, compiled a series of school readers for the Cincinnati publishers Truman and Smith, the first of them in 1836. Revised by the publishers, last in 1879, the Eclectic Readers were used in American schools for half a century. The <i>Sixth Reader</i>, the most advanced of the series, opens again with the principles of elocution, treated more fully, and then gives the largest anthology of the series: prose and verse from English and American literature, scenes from Shakespeare, oratory, history, essays, Scripture and hymns, each with a note on its author and notes on its allusions.",
-      "This edition prints the <i>Sixth Reader</i> whole, in the Revised Edition of 1879, printed by Van Antwerp, Bragg and Company of Cincinnati. That revision was made by the publisher’s editors after McGuffey’s death in 1873, and the book carries his name as the series always did.",
+      "A documentary edition: the writers of the period speak in their own words, on race and slavery among other things, printed as written for study. Their views are their own.",
+      "This is the whole McGuffey <i>Sixth Reader</i>, in the text of the Revised Edition of 1879. After the Preface and its lists of authors and illustrations comes an Introduction on elocution, in six parts from Articulation to Gesture, with tables of sounds and rules of inflection. Then come 138 selections in prose and verse, speeches, scenes from plays and passages of the Bible. They include Hamlet's soliloquy and Antony over Caesar's body from Shakespeare, Milton's \"Death of Samson,\" Gray's \"Elegy in a Country Churchyard,\" Irving's \"Rip Van Winkle,\" Bryant's \"Thanatopsis,\" Poe's \"The Raven,\" Longfellow's \"A Psalm of Life\" and passages of Byron, Scott, Tennyson and Dickens.",
+      "William Holmes McGuffey compiled the first four Eclectic Readers for the Cincinnati publishers Truman and Smith in 1836 and 1837. His younger brother, Alexander Hamilton McGuffey, compiled the <i>Rhetorical Guide</i> of 1844, whose material, in modified form, became the Fifth Reader, and much of it was used again in the Sixth. The Revised Edition of 1879 was prepared by the publishers' editors after William Holmes McGuffey's death in 1873 and carried his name.",
+      "The text follows a later printing with copyright notices to 1921, whose page numbers stand in the margin at the head of each selection and through the Introduction. The Introduction's marks of sound and inflection stand as printed, and its seven diagrams and the edition's eight engravings are reproduced from the printed page.",
+      "Poems are also by William Wordsworth, Samuel Taylor Coleridge, Alexander Pope, John Dryden, Edmund Waller, William Cowper, James Thomson, Thomas Campbell, Thomas Hood, Felicia Hemans, Elizabeth Barrett Browning, Adelaide Procter, Samuel Rogers, Leigh Hunt, Mary Russell Mitford, Hester Thrale, Henry F. Chorley, William Jones, Edwin Atherstone, Robert Lloyd, John Tobin, William Byrd, Johann Gottfried von Herder, John Greenleaf Whittier, Oliver Wendell Holmes, Joseph Rodman Drake, Fitz-Greene Halleck, Alice Cary, George Arnold, John Pierpont, Samuel Woodworth, James Gates Percival, Thomas Buchanan Read, James T. Fields, George D. Prentice, Adeline D. T. Whitney, Timothy Dwight, Henry Timrod and Joseph Hutton. Prose is also by Samuel Johnson, Joseph Addison, Oliver Goldsmith, Francis Bacon, Thomas Macaulay, William Thackeray, William Hazlitt, John Ruskin, Humphry Davy, William Howitt, Richard Brinsley Sheridan, Benjamin Disraeli, Edward Bulwer-Lytton, Henry Mackenzie, John Wilson, John Tyndall, William Blackstone, John Brown, George Colman, Henry Grattan, Charles Phillips, Edouard Laboulaye, Benjamin Franklin, Ralph Waldo Emerson, William Dean Howells, Francis Parkman, William H. Prescott, Jared Sparks, Richard Henry Dana Jr., Horace Greeley, Helen Hunt Jackson, Thomas Starr King, Orville Dewey, Noah Porter, William Wirt, John P. Kennedy, John Neal, Francis Hopkinson, Wilson Flagg, B. F. Taylor, William Gilmore Simms, John C. Calhoun, Robert C. Winthrop, Gardiner Spring, F. W. P. Greenwood, William Ellery Channing and Lyman Beecher. Speeches are also by Patrick Henry, Daniel Webster, Robert Young Hayne, Thomas Jefferson, Edward Everett, Charles Sumner, Charles Sprague, Thomas S. Grimké, Henry Lee, Edmund Burke, William Pitt, Robert Walpole and Charles James Fox. One selection is from <i>Blackwood's Magazine</i>.",
       "This book is No. 6 of Lérins Schoolhouse."
     ],
     "points": [
-      "A new introduction for the teacher at home on the series and its use",
-      "A guide to the marks of pronunciation the readers use",
-      "A glossary of old words and things",
-      "Notes on each selection naming its author and its source"
+      "A new introduction for the teacher on elocution and reading aloud",
+      "A pronunciation key to the marks of sound, accent and inflection",
+      "Notes on the writers, the speeches and their history, more than 1,600 in all",
+      "A glossary of some 1,400 persons, places and old words",
+      "English for the Latin, French and other foreign phrases"
+    ],
+    "backCover": "mcguffeys-sixth-eclectic-reader-back",
+    "gallery": [
+      {
+        "src": "aplus/mcguffeys-sixth-eclectic-reader/01-spread-01.webp",
+        "alt": "Pages 58 and 59, Everett's sunrise from the train near Boston and the opening of Disraeli's Description of a Storm, with the Editors' footnotes"
+      },
+      {
+        "src": "aplus/mcguffeys-sixth-eclectic-reader/02-spread-02.webp",
+        "alt": "Pages 130 and 131, Wolsey's farewell to Cromwell from Shakespeare's Henry VIII, with the Editors' footnotes"
+      }
     ]
   },
   {
