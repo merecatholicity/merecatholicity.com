@@ -101,6 +101,16 @@ export const sections = (cat: Catalogue): Section[] => shelves(cat).flatMap(c =>
       slots: all.filter(s => s.part === p.slug) }));
 }).filter(x => x.slots.length);
 
+/** The home page draws this many sections at first, and one more each time the reader nears the last
+ *  (app.ts watches for that), so a phone fetches the covers and the woodcuts of what it shows. Whole
+ *  sections, since a section's ruled columns end in its woodcut. */
+export const FIRST_SECTIONS = 2;
+
+/** How many sections must be drawn for the place an id names to be on the page: its section, or the one
+ *  its part stands in (0 for an id no section holds). */
+export const sectionsThrough = (cat: Catalogue, id: string): number =>
+  sections(cat).findIndex(x => x.id === id || x.slots.some(s => s.part !== undefined && partId(x.c, s.part) === id)) + 1;
+
 /** The section a book stands in. */
 const sectionOf = (t: Title, cat: Catalogue) => sections(cat).find(x => x.c.slug === t.collection?.slug && x.slots.some(s => s.t === t && s.part === t.collection!.part));
 
@@ -505,8 +515,9 @@ function featured(cat: Catalogue): TemplateResult {
   </section>`;
 }
 
-function home(cat: Catalogue): TemplateResult {
+function home(cat: Catalogue, shown: number): TemplateResult {
   const { press } = cat;
+  const all = sections(cat);
   return html`
     <section class="hero">
       <h1 class="wordmark" tabindex="-1">${press.name}</h1>
@@ -515,7 +526,8 @@ function home(cat: Catalogue): TemplateResult {
     </section>
     ${featured(cat)}
     ${menu(cat)}
-    ${sections(cat).map(section)}
+    ${all.slice(0, shown).map(section)}
+    ${shown < all.length ? html`<p class="more" aria-hidden="true"></p>` : nothing}
     ${signup()}
     <figure class="poor-richard">
       <blockquote>If you wou’d not be forgotten<br>As soon as you are dead and rotten,<br>Either write
@@ -880,10 +892,10 @@ const plain = (title: string, paras: string[]) => html`<article class="prose leg
   ${paras.map(p => html`<p>${p}</p>`)}
 </article>`;
 
-/** The whole page: masthead, the route's body, footer. */
-export function page(route: Route, cat: Catalogue): TemplateResult {
+/** The whole page: masthead, the route's body, footer. `shown` is how many sections the home page draws. */
+export function page(route: Route, cat: Catalogue, shown = FIRST_SECTIONS): TemplateResult {
   const { press } = cat;
-  const body = route.kind === "home" ? home(cat)
+  const body = route.kind === "home" ? home(cat, shown)
     : route.kind === "title" ? titlePage(route.title, cat)
     : route.kind === "about" ? about(cat)
     : route.kind === "contact" ? contact()
