@@ -1,7 +1,9 @@
-// The woodcuts come to life (owner, 2026-12-20): each pencil drawing inked once, from the sketch to bold ink,
-// in five seconds, as the reader scrolls up to it. The pencil stays what the page draws (a mask over the ink),
-// and is the film's own first frame: the film lies over it in the same box, so the swap is invisible, and it
-// stays where the pencil stays when there is no film to play.
+// The masthead's name and the footer's mark (owner, 2026-12-20) are each inked once, from the pencil to the
+// bold ink of the books, in five seconds, as the reader comes to them; every other drawing stays its pencil
+// sketch (owner, the same day: "keep pencil sketches for everything else"). The pencil stays what the page
+// draws (a mask over the ink), and is the film's own first frame: the film lies over it in the same box, so
+// the swap is invisible, and it stays where the pencil stays when there is no film to play. Every pencil
+// below the first screen (data-pencil) is fetched only as it nears the screen.
 //
 // A film is made only when its drawing nears the screen (nothing is fetched for a drawing the reader never
 // goes near), starts when at least 60% of it is in view, pauses whenever it leaves view (scrolled past quickly
@@ -9,7 +11,7 @@
 // ink: it never loops, never reverses and is never played again.
 // It is the sibling after the drawing, never a child: the mask would cut the video too.
 //
-// A pencil never stays a pencil for the rest of the visit (owner, 2026-12-20): once a drawing has inked, that
+// A filmed drawing never goes back to pencil for the rest of the visit (owner, 2026-12-20): once it has inked, that
 // drawing is ink everywhere it appears, on this page and on every page hopped to, one drawn anew included. It
 // is drawn in ink from the film's own still (`<base>-ink.webp`, its last frame as a mask over the ink), and
 // only a reload starts over. The inked drawings are kept by their data-film, in memory, for the page load.
@@ -63,6 +65,20 @@ const near = new IntersectionObserver(entries => {
         make(e.target as HTMLElement, cuts.get(e.target as HTMLElement));
     }
 }, { rootMargin: "300px 0px" });
+
+/** The drawing's pencil (its CSS mask) is fetched only once it nears the screen: site.css withholds it until
+ *  .near. Watched from the first moment the module runs, not after the page's hydration, so a drawing already
+ *  near the first screen is not left blank for long; and again after every draw. */
+const pencil = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) {
+        pencil.unobserve(e.target);
+        e.target.classList.add("near");
+    }
+}, { rootMargin: "600px 0px" });
+const pencils = (root: ParentNode) => root.querySelectorAll<HTMLElement>("[data-pencil]").forEach(el => {
+    if (!el.classList.contains("near")) pencil.observe(el);
+});
+pencils(document);
 
 /** The drawing is in view enough to play its film, and stops playing when it goes. */
 const inView = new IntersectionObserver(entries => {
@@ -181,6 +197,7 @@ still.addEventListener("change", () => {
  *  One that has inked is drawn in its ink at once and watched no more; one drawn anew is paused, and taken
  *  along with its drawing when the drawing is back; the rest wait to near the screen. */
 export function cutFilms(root: HTMLElement): void {
+    pencils(root);
     if (still.matches || connection()?.saveData) return;
     near.disconnect();
     inView.disconnect();

@@ -376,7 +376,7 @@ const CUTS: Record<string, string> = {
  *  column (site.css `.cut`). */
 const cut = (x: Section) => {
   const name = CUTS[x.slots[0].part ?? ""] ?? CUTS[x.c.slug];
-  return name ? html`<li class="cut" aria-hidden="true"><span style="--cut: url(/american/cuts/${name}.webp)" data-film="/american/films/${name}.mp4" data-film-w="640"></span></li>` : nothing;
+  return name ? html`<li class="cut" aria-hidden="true"><span style="--cut: url(/american/cuts/${name}.webp)" data-pencil></span></li>` : nothing;
 };
 const card = ({ t, c }: Slot) => html`<li class="card">
   <a class="card-link" href="/titles/${t.slug}/">
@@ -527,8 +527,8 @@ function home(cat: Catalogue, shown: number): TemplateResult {
     <section class="hero">
       <div class="hero-art">
         <div class="hero-frame" aria-hidden="true">
-          <img class="hero-still" src="/american/brand/hero-pencil-960.webp" width="1920" height="568" alt=""
-            srcset="/american/brand/hero-pencil-480.webp 480w, /american/brand/hero-pencil-960.webp 960w, /american/brand/hero-pencil-1920.webp 1920w"
+          <img class="hero-still" src="/american/brand/hero-pencil-720.webp" width="1920" height="568" alt=""
+            srcset="/american/brand/hero-pencil-480.webp 480w, /american/brand/hero-pencil-720.webp 720w, /american/brand/hero-pencil-960.webp 960w, /american/brand/hero-pencil-1280.webp 1280w, /american/brand/hero-pencil-1920.webp 1920w"
             sizes="(min-width: 1304px) 1240px, calc(100vw - 2 * clamp(16px, 4vw, 32px))" fetchpriority="high" decoding="async">
           <video class="hero-video" data-film-base="/american/video/hero-v2/" muted playsinline preload="none"
             disablepictureinpicture disableremoteplayback></video>
@@ -547,7 +547,7 @@ function home(cat: Catalogue, shown: number): TemplateResult {
         things worth reading,<br>Or do things worth the writing.</blockquote>
       <figcaption>Benjamin Franklin, <cite>Poor Richard</cite>, 1738</figcaption>
     </figure>
-    <div class="frieze-foot" aria-hidden="true"><div class="frieze" data-film="/american/films/frieze.mp4" data-film-w="1600"></div></div>`;
+    <div class="frieze-foot" aria-hidden="true"><div class="frieze" data-pencil></div></div>`;
 }
 
 /** Copy a page's address; the button says it worked (or that it could not). */
@@ -776,7 +776,7 @@ function missing(): TemplateResult {
   return html`<article class="prose">
     <h1 tabindex="-1">No such page</h1>
     <p><a href="/">See all books</a></p>
-    <div class="cut-kite" aria-hidden="true"><div class="cut-kite-ink" data-film="/american/films/kite.mp4" data-film-w="640"></div></div>
+    <div class="cut-kite" aria-hidden="true"><div class="cut-kite-ink" data-pencil></div></div>
   </article>`;
 }
 
@@ -940,7 +940,7 @@ export function page(route: Route, cat: Catalogue, shown = FIRST_SECTIONS): Temp
     <main id="main">${body}</main>
     ${route.kind === "home" ? nothing : signup(true)}
     <footer class="colophon">
-      <p class="colophon-art"><span class="colophon-name" data-film="/american/films/mark.mp4" data-film-w="1560">${press.name}</span></p>
+      <p class="colophon-art"><span class="colophon-name" data-film="/american/films/mark.mp4" data-film-w="1560" data-pencil>${press.name}</span></p>
       <nav class="colophon-links" aria-label="Footer">${links()}<button
         type="button" class="colophon-search" data-search>Search</button></nav>
     </footer>`;

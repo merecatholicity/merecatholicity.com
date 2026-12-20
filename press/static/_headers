@@ -6,3 +6,16 @@
 # file in a folder is kept for ever.
 /american/video/*
   Cache-Control: public, max-age=31536000, immutable
+# Pictures and films named without a hash (a cover redrawn keeps its name): an hour from the browser's own
+# cache, then the old copy is shown while a fresh one is fetched, for up to a day. One rule a folder, so no
+# two rules meet on a file (Workers static assets would join their values).
+/covers/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/american/art/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/american/brand/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/american/cuts/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/american/films/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400

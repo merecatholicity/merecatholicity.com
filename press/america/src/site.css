@@ -1073,7 +1073,10 @@ body { font-size: 17px; line-height: 1.7; }
 .hero-frame { grid-area: 1 / 1; position: relative; aspect-ratio: 1920 / 568; }
 /* The still is the film's first frame, the pencil draft (owner, 2026-12-20: "use the pencil image we had as
    the fallback incase the video never plays"): it paints first and stays wherever the film does not play. */
-.hero-still { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* A little past the frame on each side, in its own proportions: Chrome counts the larger paint as the page's
+   main one, and the still, painted at once, must stay larger than the film that follows it (a phone otherwise
+   counted the film). Top and bottom percentages are of the frame's height, left and right of its width. */
+.hero-still { position: absolute; top: -0.3%; bottom: -0.3%; left: -0.3%; right: -0.3%; width: 100.6%; height: 100.6%; max-width: none; }
 /* The still is black pencil on clear ground, an image so it is the first thing painted; in the dark look
    it turns light, as the film does. */
 :root[data-mode="dark"] .hero-still { filter: invert(1); }
@@ -1102,11 +1105,9 @@ body { font-size: 17px; line-height: 1.7; }
   -webkit-mask: url("/american/cuts/frieze.webp") center / 100% 100% no-repeat;
   mask: url("/american/cuts/frieze.webp") center / 100% 100% no-repeat;
 }
-/* The same strip closes the home page, under Poor Richard and over the colophon (owner, 2026-12-20), and
-   there it inks once too: the film and the strip share one cell, the whole of it. */
-.frieze-foot { display: grid; width: min(100%, 1240px); margin: 48px auto 0; }
-.frieze-foot > * { grid-area: 1 / 1; margin: 0; width: 100%; }
-.frieze-foot > .cut-film { height: 100%; object-fit: fill; }
+/* The same strip closes the home page, under Poor Richard and over the colophon (owner, 2026-12-20), in pencil. */
+.frieze-foot { width: min(100%, 1240px); margin: 48px auto 0; }
+.frieze-foot > * { margin: 0; width: 100%; }
 
 .rule-head { margin: 40px 0 20px; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; color: var(--ink); }
 .rule-head::before, .rule-head::after { content: none; }
@@ -1175,11 +1176,8 @@ body { font-size: 17px; line-height: 1.7; }
 .card-link .cover { margin: 0 0 10px; display: flex; align-items: flex-end; }
 .card-link .cover img { border-radius: 1px; box-shadow: 0 1px 2px color-mix(in srgb, var(--shade) 45%, transparent), 0 8px 18px color-mix(in srgb, var(--shade) 28%, transparent); }
 .cut { display: grid; grid-column: auto / -1; min-height: 240px; }
-/* A shelf's drawing inks once where it stands (src/cutfilm.ts), over a copy of itself: the film is its
-   sibling, which this grid stacks in the one cell, sized and contained as the mask is. */
-.cut > span, .cut > .cut-film { grid-area: 1 / 1; }
+.cut > span { grid-area: 1 / 1; }
 .cut span { background: var(--ink); -webkit-mask: var(--cut) center / contain no-repeat; mask: var(--cut) center / contain no-repeat; max-height: 320px; }
-.cut > .cut-film { width: 100%; height: 100%; min-height: 0; max-height: 320px; align-self: stretch; justify-self: stretch; object-fit: contain; }
 .cut:nth-child(5n+1) { grid-column: span 5; } .cut:nth-child(5n+2) { grid-column: span 4; } .cut:nth-child(5n+3) { grid-column: span 3; } .cut:nth-child(5n+4) { grid-column: span 2; } .cut:nth-child(5n+5) { grid-column: span 1; }
 @media (max-width: 1000px) { .shelf { --cols: 4; } .cut:nth-child(4n+1) { grid-column: span 4; } .cut:nth-child(4n+2) { grid-column: span 3; } .cut:nth-child(4n+3) { grid-column: span 2; } .cut:nth-child(4n+4) { grid-column: span 1; } }
 @media (max-width: 760px) { .shelf { --cols: 3; } .cut:nth-child(3n+1) { grid-column: span 3; } .cut:nth-child(3n+2) { grid-column: span 2; } .cut:nth-child(3n+3) { grid-column: span 1; } }
@@ -1187,13 +1185,11 @@ body { font-size: 17px; line-height: 1.7; }
 .poor-richard { margin: 96px 0 24px; text-align: center; }
 .poor-richard blockquote { margin: 0; font-size: clamp(1.3rem, 2.8vw, 1.9rem); line-height: 1.4; color: var(--ink); }
 .poor-richard figcaption { margin-top: 16px; color: var(--faint); }
-/* The kite of "No such page", which also inks once. Its ink is a child of its own, so the film beside it,
-   a sibling, can lie over it in the same cell. */
+/* The kite of "No such page", in pencil. */
 .cut-kite { margin-top: 40px; width: min(100%, 380px); aspect-ratio: 1; display: grid; }
 .cut-kite-ink { background: var(--ink);
   -webkit-mask: url("/american/cuts/kite.webp") left top / contain no-repeat; mask: url("/american/cuts/kite.webp") left top / contain no-repeat; }
 .cut-kite > * { grid-area: 1 / 1; }
-.cut-kite > .cut-film { width: 100%; height: 100%; object-fit: contain; object-position: left top; }
 
 /* The drawing's film, as it plays: hidden until it has a frame (so the pencil is what shows meanwhile), and
    black ink on white paper laid over the page in multiply, so the paper vanishes. A drawing that is inking
@@ -1206,6 +1202,11 @@ body { font-size: 17px; line-height: 1.7; }
 /* Once a drawing has inked it stays ink for the visit (src/cutfilm.ts): its mask is the film's last frame, in
    the place and size its own mask had, drawn in the page's ink in place of the pencil. */
 [data-film].inked { -webkit-mask-image: var(--inked); mask-image: var(--inked); opacity: 1; }
+/* A drawing's pencil is fetched only as it nears the screen: until src/cutfilm.ts marks it .near it is
+   neither masked nor painted. The masthead's name is in every first screen, so it carries no data-pencil and
+   is drawn at once. Without scripts the class is never set, and every pencil is there from the start. */
+html.lazy-art [data-pencil]:not(.near):not(.inked) {
+  -webkit-mask-image: none; mask-image: none; background: none; }
 /* In the dark look the paper is the film's own black ground: it is shown as light ink on the page's ground,
    as the hero's film is. */
 :root[data-mode="dark"] .cut-film { filter: invert(1); mix-blend-mode: screen; }
