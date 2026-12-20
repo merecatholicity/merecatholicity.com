@@ -175,10 +175,10 @@ export interface Meta {
   book?: Title;
 }
 
-/** The lockup preview (make brand), and each title's card, which the build makes from its
+/** The lockup preview (the books' own foot: the spaced capitals and the walking figure), and each title's card, which the build makes from its
  *  cover (scripts/cards.ts). The cover itself is the fallback: portrait, so a large card crops it. */
-const OG_IMAGE: Image = { src: "/american/brand/og.jpg", width: 1200, height: 630,
-  alt: "American Paperbacks, in wood type, over Franklin’s snake of 1754" };
+const OG_IMAGE: Image = { src: "/american/brand/og-lockup.jpg", width: 1200, height: 630,
+  alt: "American Paperbacks, with a colonial figure walking between the words, from Jamestown to the Moon" };
 const cardImage = (t: Title, press: string): Image => t.card
   ? { src: t.card, width: 1200, height: 630, alt: `The cover of ${t.title} beside its title, from ${press}` }
   : { src: `/covers/${t.cover}.jpg`, width: 800, height: 1199, alt: `Cover of ${t.title}` };
