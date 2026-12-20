@@ -376,7 +376,7 @@ const CUTS: Record<string, string> = {
  *  column (site.css `.cut`). */
 const cut = (x: Section) => {
   const name = CUTS[x.slots[0].part ?? ""] ?? CUTS[x.c.slug];
-  return name ? html`<li class="cut" aria-hidden="true"><span style="--cut: url(/american/cuts/${name}.webp)"></span></li>` : nothing;
+  return name ? html`<li class="cut" aria-hidden="true"><span style="--cut: url(/american/cuts/${name}.webp)" data-pencil></span></li>` : nothing;
 };
 const card = ({ t, c }: Slot) => html`<li class="card">
   <a class="card-link" href="/titles/${t.slug}/">
@@ -465,18 +465,18 @@ function menu(cat: Catalogue): TemplateResult {
  *  most are a brown painting on cream.) A book without a pair takes site.css's blue. */
 export const TINTS: Record<string, [string, string]> = {
   "union-generals": ["#5d82c6", "#183062"], // its Union blue
-  "confederate-generals": ["#a5834e", "#453417"], // butternut, and the gold of its rules
+  "confederate-generals": ["#8a8d94", "#2c2e32"], // the Confederacy's grey ground
   "let-us-cross-over-the-river": ["#7f9152", "#2b391b"], // the trees over the grave
   "the-march-of-the-flag": ["#8d909b", "#2a2c35"], // the dust of the moon
-  "philosophers-rebellion-to-tyrants-is-obedience-to-god": ["#b5903f", "#523d11"], // the gold of its pine tree
+  "philosophers-rebellion-to-tyrants-is-obedience-to-god": ["#6c7fa6", "#1b2a49"], // the Philosophers' navy ground
   "the-founding-documents": ["#b0343a", "#541016"], // the red of its title
-  "mcguffeys-primer-first-and-second-readers": ["#a9803a", "#573c10"], // its ochre cloth
+  "mcguffeys-primer-first-and-second-readers": ["#7d8f8a", "#2b3433"], // the Schoolhouse slate
   "common-sense-the-american-crisis": ["#5d7299", "#1f2c4d"], // the sky over the Delaware
   "the-autobiography-of-benjamin-franklin": ["#9c6b47", "#45281a"], // the brown of his portrait
-  "the-elementary-spelling-book": ["#5b8cbf", "#1b3f6b"], // the blue back
+  "the-elementary-spelling-book": ["#5b8cbf", "#1b3f6b"], // the blue back (owner, 2026-12-20: "the one book that should be an exception")
   "of-plymouth-plantation": ["#7d7433", "#33300f"], // the olive of the deck
   "the-federalist": ["#b4532f", "#591f10"], // the brick chimneys
-  "rays-new-primary-and-intellectual-arithmetic": ["#6b9468", "#24472b"], // its green cloth
+  "rays-new-primary-and-intellectual-arithmetic": ["#7d8f8a", "#2b3433"], // the Schoolhouse slate
   "the-surprising-work-of-god": ["#4f929f", "#174650"], // the sky over Northampton
 };
 const arrow = (d: string) => html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d=${d}></path></svg>`;
@@ -525,9 +525,17 @@ function home(cat: Catalogue, shown: number): TemplateResult {
   const all = sections(cat);
   return html`
     <section class="hero">
-      <h1 class="wordmark" tabindex="-1">${press.name}</h1>
-      <p class="hero-tag">${press.tagline}</p>
-      <div class="frieze" aria-hidden="true"></div>
+      <div class="hero-art">
+        <div class="hero-frame" aria-hidden="true">
+          <img class="hero-still" src="/american/brand/hero-pencil-720.webp" width="1920" height="568" alt=""
+            srcset="/american/brand/hero-pencil-480.webp 480w, /american/brand/hero-pencil-720.webp 720w, /american/brand/hero-pencil-960.webp 960w, /american/brand/hero-pencil-1280.webp 1280w, /american/brand/hero-pencil-1920.webp 1920w"
+            sizes="(min-width: 1304px) 1240px, calc(100vw - 2 * clamp(16px, 4vw, 32px))" fetchpriority="high" decoding="async">
+          <video class="hero-video" data-film-base="/american/video/hero-v2/" muted playsinline preload="none"
+            disablepictureinpicture disableremoteplayback></video>
+        </div>
+        <h1 class="hero-name" tabindex="-1">${press.name}</h1>
+        <p class="hero-tag">${press.tagline}</p>
+      </div>
     </section>
     ${featured(cat)}
     ${menu(cat)}
@@ -538,7 +546,8 @@ function home(cat: Catalogue, shown: number): TemplateResult {
       <blockquote>If you wou’d not be forgotten<br>As soon as you are dead and rotten,<br>Either write
         things worth reading,<br>Or do things worth the writing.</blockquote>
       <figcaption>Benjamin Franklin, <cite>Poor Richard</cite>, 1738</figcaption>
-    </figure>`;
+    </figure>
+    <div class="frieze-foot" aria-hidden="true"><div class="frieze" data-film="/american/films/frieze.mp4" data-film-w="1600" data-pencil></div></div>`;
 }
 
 /** Copy a page's address; the button says it worked (or that it could not). */
@@ -653,7 +662,7 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
             data-zoom-hd=${t.coverHd ? `/covers/${t.cover}-hd.webp` : nothing}
             data-zoom-alt="Front cover of ${t.title}"
             data-zoom-caption="Front cover"
-            aria-label="Zoom front cover of ${t.title}">${cover(t, "(max-width: 720px) 70vw, 340px", true)}</button>${t.backCover ? html`
+            aria-label="Zoom front cover of ${t.title}">${cover(t, "(max-width: 720px) min(70vw, 260px), 340px", true)}</button>${t.backCover ? html`
           <button type="button" class="cover-zoom cover-slide cover-zoom-back"
             data-cover-panel="back"
             data-cover-label="Back cover"
@@ -662,7 +671,7 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
             data-zoom-alt="Back cover of ${t.title}"
             data-zoom-caption="Back cover"
             aria-label="Zoom back cover of ${t.title}">${coverPicture(t.backCover, `Back cover of ${t.title}`,
-              t.backCoverSize ?? t.coverSize, "(max-width: 720px) 70vw, 340px", false, false)}</button>` : nothing}${
+              t.backCoverSize ?? t.coverSize, "(max-width: 720px) min(70vw, 260px), 340px", false, false)}</button>` : nothing}${
           plates.map(g => html`
           <button type="button" class="cover-zoom cover-slide cover-plate"
             data-cover-panel=${isSpread(g) ? "spread" : "plate"}
@@ -695,7 +704,7 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
         data-zoom-hd=${t.coverHd ? `/covers/${t.cover}-hd.webp` : nothing}
         data-zoom-alt="Front cover of ${t.title}"
         data-zoom-caption="Front cover"
-        aria-label="Zoom front cover of ${t.title}">${cover(t, "(max-width: 720px) 70vw, 340px", true)}</button><p class="cover-hint">Click cover to zoom</p>`)}${t.coverCredit ? html`
+        aria-label="Zoom front cover of ${t.title}">${cover(t, "(max-width: 720px) min(70vw, 260px), 340px", true)}</button><p class="cover-hint">Click cover to zoom</p>`)}${t.coverCredit ? html`
         <p class="cover-credit">Front after <a href=${t.coverCredit.source} rel="noopener" target="_blank">a photograph</a>
           by ${t.coverCredit.by}, <a href=${t.coverCredit.licenceUrl} rel="license noopener" target="_blank">${
           t.coverCredit.licence}</a>, adapted.</p>` : nothing}${partWords(partOf(t, cat))}</div>
@@ -767,7 +776,7 @@ function missing(): TemplateResult {
   return html`<article class="prose">
     <h1 tabindex="-1">No such page</h1>
     <p><a href="/">See all books</a></p>
-    <div class="cut-kite" aria-hidden="true"></div>
+    <div class="cut-kite" aria-hidden="true"><div class="cut-kite-ink" data-pencil></div></div>
   </article>`;
 }
 
@@ -919,7 +928,7 @@ export function page(route: Route, cat: Catalogue, shown = FIRST_SECTIONS): Temp
     <header class="masthead">
       <a class="brand" href="/">
         <span class="brand-text">
-          <span class="brand-name">${press.name}</span>
+          <span class="brand-name-art"><span class="brand-name" data-film="/american/films/name.mp4" data-film-w="1200">${press.name}</span></span>
           <span class="brand-tag">${press.tagline}</span>
         </span>
       </a>
@@ -931,7 +940,7 @@ export function page(route: Route, cat: Catalogue, shown = FIRST_SECTIONS): Temp
     <main id="main">${body}</main>
     ${route.kind === "home" ? nothing : signup(true)}
     <footer class="colophon">
-      <p class="colophon-name">${press.name}</p>
+      <p class="colophon-art"><span class="colophon-name" data-film="/american/films/mark.mp4" data-film-w="1560" data-pencil>${press.name}</span></p>
       <nav class="colophon-links" aria-label="Footer">${links()}<button
         type="button" class="colophon-search" data-search>Search</button></nav>
     </footer>`;

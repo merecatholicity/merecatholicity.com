@@ -13,8 +13,10 @@ export const look: Look = {
   css: "america/src/site.css",
   themeColor: LIGHT,
   onePage: true,
-  // Before the first paint: the reader's own choice if they have made one, else what their device asks for.
-  head: `(function(m){try{m=localStorage.getItem("${MODE_KEY}")||m}catch(e){}`
+  // Before the first paint: the reader's own choice if they have made one, else what their device asks for;
+  // and the drawings' pencils wait to near the screen (src/cutfilm.ts), which a page without scripts never asks.
+  head: `document.documentElement.classList.add("lazy-art");`
+    + `(function(m){try{m=localStorage.getItem("${MODE_KEY}")||m}catch(e){}`
     + `if(m==="dark"){document.documentElement.dataset.mode=m;document.querySelector('meta[name="theme-color"]').content="${DARK}"}`
     + `})(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")`,
   faces: [
