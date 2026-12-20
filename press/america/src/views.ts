@@ -538,7 +538,8 @@ function home(cat: Catalogue, shown: number): TemplateResult {
       <blockquote>If you wou’d not be forgotten<br>As soon as you are dead and rotten,<br>Either write
         things worth reading,<br>Or do things worth the writing.</blockquote>
       <figcaption>Benjamin Franklin, <cite>Poor Richard</cite>, 1738</figcaption>
-    </figure>`;
+    </figure>
+    <div class="frieze frieze-foot" aria-hidden="true"></div>`;
 }
 
 /** Copy a page's address; the button says it worked (or that it could not). */

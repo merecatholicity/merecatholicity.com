@@ -1059,6 +1059,8 @@ body { font-size: 17px; line-height: 1.7; }
   -webkit-mask: url("/american/cuts/frieze.webp") center / 100% 100% no-repeat;
   mask: url("/american/cuts/frieze.webp") center / 100% 100% no-repeat;
 }
+/* The same strip closes the home page, under Poor Richard and over the colophon (owner, 2026-12-20). */
+.frieze-foot { display: block; margin: 48px auto 0; }
 
 .rule-head { margin: 40px 0 20px; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; color: var(--ink); }
 .rule-head::before, .rule-head::after { content: none; }
