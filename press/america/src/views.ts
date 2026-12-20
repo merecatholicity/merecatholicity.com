@@ -465,15 +465,15 @@ function menu(cat: Catalogue): TemplateResult {
  *  most are a brown painting on cream.) A book without a pair takes site.css's blue. */
 export const TINTS: Record<string, [string, string]> = {
   "union-generals": ["#5d82c6", "#183062"], // its Union blue
-  "confederate-generals": ["#a5834e", "#453417"], // butternut, and the gold of its rules
+  "confederate-generals": ["#8a8d94", "#2c2e32"], // the Confederacy's grey ground
   "let-us-cross-over-the-river": ["#7f9152", "#2b391b"], // the trees over the grave
   "the-march-of-the-flag": ["#8d909b", "#2a2c35"], // the dust of the moon
-  "philosophers-rebellion-to-tyrants-is-obedience-to-god": ["#b5903f", "#523d11"], // the gold of its pine tree
+  "philosophers-rebellion-to-tyrants-is-obedience-to-god": ["#6c7fa6", "#1b2a49"], // the Philosophers' navy ground
   "the-founding-documents": ["#b0343a", "#541016"], // the red of its title
   "mcguffeys-primer-first-and-second-readers": ["#7d8f8a", "#2b3433"], // the Schoolhouse slate
   "common-sense-the-american-crisis": ["#5d7299", "#1f2c4d"], // the sky over the Delaware
   "the-autobiography-of-benjamin-franklin": ["#9c6b47", "#45281a"], // the brown of his portrait
-  "the-elementary-spelling-book": ["#7d8f8a", "#2b3433"], // the Schoolhouse slate
+  "the-elementary-spelling-book": ["#5b8cbf", "#1b3f6b"], // the blue back (owner, 2026-12-20: "the one book that should be an exception")
   "of-plymouth-plantation": ["#7d7433", "#33300f"], // the olive of the deck
   "the-federalist": ["#b4532f", "#591f10"], // the brick chimneys
   "rays-new-primary-and-intellectual-arithmetic": ["#7d8f8a", "#2b3433"], // the Schoolhouse slate
@@ -938,7 +938,7 @@ export function page(route: Route, cat: Catalogue, shown = FIRST_SECTIONS): Temp
     <main id="main">${body}</main>
     ${route.kind === "home" ? nothing : signup(true)}
     <footer class="colophon">
-      <p class="colophon-name">${press.name}</p>
+      <p class="colophon-art"><span class="colophon-name" data-film="/american/films/mark.mp4" data-film-w="1560">${press.name}</span></p>
       <nav class="colophon-links" aria-label="Footer">${links()}<button
         type="button" class="colophon-search" data-search>Search</button></nav>
     </footer>`;

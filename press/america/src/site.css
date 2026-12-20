@@ -1033,8 +1033,14 @@ body { font-size: 17px; line-height: 1.7; }
 .brand-name-art > * { grid-area: 1 / 1; }
 .brand-name-art > .brand-name { width: 100%; }
 .brand-name-art > .cut-film { width: 100%; height: 100%; object-fit: fill; }
-.colophon-name { width: 240px; aspect-ratio: 4858 / 481;   /* the footer keeps the bold wood type (owner, 2026-12-20) */
-  -webkit-mask-image: url("/american/brand/wordmark-ink.svg"); mask-image: url("/american/brand/wordmark-ink.svg"); }
+/* The footer carries the books' own mark (owner, 2026-12-20: "the footer logo should be changed now to be the
+   logo of the books ... pencil at first then animates to the style of the books"): its pencil draft is what
+   paints, and src/cutfilm.ts inks it in the film over it, in the same cell. */
+.colophon-art { display: grid; width: min(100%, 360px); margin: 8px 0 0; }
+.colophon-art > * { grid-area: 1 / 1; }
+.colophon-art > .colophon-name { width: 100%; aspect-ratio: 1560 / 240;
+  -webkit-mask-image: url("/american/brand/mark-pencil.webp"); mask-image: url("/american/brand/mark-pencil.webp"); }
+.colophon-art > .cut-film { width: 100%; height: 100%; object-fit: fill; }
 .nav { align-items: center; gap: 6px 24px; font-size: 1rem; }
 .nav a { font-family: var(--font-serif); color: var(--ink); }
 .nav a[aria-current="page"] { border-color: var(--mark); }
