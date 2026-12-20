@@ -1,7 +1,7 @@
 // One worker, two domains (2026-12-20): the host a reader typed picks the storefront. The press's
-// own host gets dist/ as it always did; americanpaperbacks.com gets the view scripts/mount.ts put
-// under dist/_america/ (src/cut.ts), at its own root. The pictures, the scripts and the cards are
-// shared and named alike in both, and never reach this code (wrangler.jsonc, run_worker_first).
+// own host gets dist/ as it always did; americanpaperbacks.com gets the site scripts/mount.ts put
+// under dist/_america/, at its own root. The pictures, the scripts and the cards stand under names
+// that hold one file for both hosts, and never reach this code (wrangler.jsonc, run_worker_first).
 // The default export is the only one: the runtime refuses a worker that exports a plain value.
 
 import { MOUNT } from "./cut.ts";
@@ -29,6 +29,9 @@ export default {
       url.hostname = AMERICA;
       return Response.redirect(url.href, 301);
     }
+    // That site is one page and its books: its shelves had pages for a day (2026-12-20).
+    if (url.hostname === AMERICA && url.pathname.startsWith("/collections/"))
+      return Response.redirect(`https://${AMERICA}/#books`, 301);
     // The folder is no address on either host: asked for by name, it is a page that is not there.
     const hidden = url.pathname === MOUNT || url.pathname.startsWith(`${MOUNT}/`);
     if (url.hostname !== AMERICA) {

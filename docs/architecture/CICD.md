@@ -382,8 +382,8 @@ was declared before it was ever deployed. The zone's response-header rule (CSP, 
 the rest) reaches the press too, and everything it enforces is compatible with a static site.
 Assets under `/assets/` are content-hashed and served immutable (`press/static/_headers`).
 
-The same worker serves `americanpaperbacks.com` (2026-12-20), the America and Schoolhouse view.
-`make build` writes that view under `dist/_america/` (`scripts/mount.ts`), and the host decides
+The same worker serves `americanpaperbacks.com` (2026-12-20), the America and Schoolhouse books under
+their own look (`press/america/`). `make build` writes that site under `dist/_america/` (`scripts/mount.ts`), and the host decides
 which tree answers. The second zone, its route records, its HTTPS and its bot settings are
 `terraform/american_paperbacks.tf`, behind the Terraform gate like the rest. Pages on both hosts
 now count as Worker requests. The shared folders (covers, scripts, cards, art) do not.

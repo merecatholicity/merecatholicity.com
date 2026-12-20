@@ -30,9 +30,6 @@ export interface Press {
   recommended: Recommendations[];
   /** The Amazon Associates links' tag and thanks, one for every recommendation shelf. */
   affiliate: Affiliate;
-  /** The masthead and the footer carry Books, About and Contact alone, with the search (a cut
-   *  storefront, src/cut.ts). Never written in press.json. */
-  shortMenu?: true;
   /** The press's collections, in shelf order: a title joins one by its slug. */
   collections: Collection[];
 }

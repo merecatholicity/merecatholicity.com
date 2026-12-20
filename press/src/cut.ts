@@ -1,43 +1,43 @@
-// A second storefront cut from the one catalogue: the same titles.json and press.json, holding only
-// the collections a view names (content/views/<name>.json). Every page, the filter, the carousel and
-// the search draw from the catalogue they are handed, so a cut one needs no code of its own there.
+// American Paperbacks' catalogue: the press's own books (content/titles.json), only those of the
+// collections america/site.json names, under that file's words. The books' data is all the two sites
+// share. Its pages, styles, scripts, pictures and words are its own, under america/.
 // Pure, and never in the browser: scripts/build.ts cuts, and the browser gets the cut catalogue.
-import type { Catalogue } from "./types.ts";
+import type { Catalogue, Collection, Press } from "./types.ts";
 
-/** The America view's folder in dist/ (scripts/mount.ts), where src/worker.ts finds that host's pages:
+/** That site's folder in dist/ (scripts/mount.ts), where src/worker.ts finds that host's pages:
  *  an address of neither site. */
 export const MOUNT = "/_america";
 
-export interface View {
-  /** The address its canonical links, share links and link previews are written with. */
-  url: string;
-  /** The collections it keeps, by slug, in its own shelf order. */
-  collections: string[];
+/** A second site's own words, whole: what press.json is to the press. */
+export interface Site extends Omit<Press, "collections" | "recommended" | "affiliate" | "home"> {
+  /** The collections it keeps, in its own shelf order, under its own names. A collection's parts are
+   *  how its books are arranged, so they come with the books. */
+  collections: Omit<Collection, "parts">[];
   /** Its carousel until its own books are on sale: each release joins press.json's `featured`, and
    *  from there stands ahead of these. */
   featured: string[];
 }
 
-export function cutCatalogue(cat: Catalogue, view: View): Catalogue {
-  const collections = view.collections.map(slug => {
-    const c = cat.press.collections.find(x => x.slug === slug);
-    if (!c) throw new Error(`view: no collection "${slug}"`);
-    return c;
+export function cutCatalogue(cat: Catalogue, site: Site): Catalogue {
+  const collections = site.collections.map(own => {
+    const c = cat.press.collections.find(x => x.slug === own.slug);
+    if (!c) throw new Error(`site: no collection "${own.slug}"`);
+    return { ...own, parts: c.parts };
   });
-  const kept = new Set(view.collections);
+  const kept = new Set(collections.map(c => c.slug));
   const titles = cat.titles.filter(t => t.collection && kept.has(t.collection.slug)).map(t => {
     const { alsoIn, ...rest } = t;
     const also = alsoIn?.filter(a => kept.has(a.collection));
     return also?.length ? { ...rest, alsoIn: also } : rest;
   });
   const here = new Set(titles.map(t => t.slug));
-  for (const slug of view.featured)
-    if (!here.has(slug)) throw new Error(`view: featured "${slug}" is no title of its collections`);
-  // The release schedule and the recommendation shelves are the whole press's: a cut has neither.
+  for (const slug of site.featured)
+    if (!here.has(slug)) throw new Error(`site: featured "${slug}" is no title of its collections`);
+  // No release schedule and no recommendation shelves: those are the press's.
   return {
     press: {
-      ...cat.press, url: view.url, collections, recommended: [], shortMenu: true,
-      featured: [...new Set([...cat.press.featured.filter(s => here.has(s)), ...view.featured])],
+      ...site, collections, recommended: [], affiliate: { tag: "", thanks: [] },
+      featured: [...new Set([...cat.press.featured.filter(s => here.has(s)), ...site.featured])],
       ...(cat.press.home ? { home: cat.press.home.filter(s => here.has(s)) } : {}),
     },
     titles,
