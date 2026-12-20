@@ -1,0 +1,44 @@
+# americanpaperbacks.com (2026-12-20): the America and Schoolhouse storefront, a second domain on the
+# one `lerins-press` worker (press/src/worker.ts picks the view by the host). Bought at Cloudflare
+# Registrar, which made the zone, so the zone is imported. The worker's routes are wrangler's
+# (press/wrangler.jsonc); a route needs a proxied record under it, as `press` does in dns.tf.
+
+data "cloudflare_zone" "american_paperbacks" {
+  filter = {
+    name = "americanpaperbacks.com"
+  }
+}
+
+import {
+  to = cloudflare_zone.american_paperbacks
+  id = data.cloudflare_zone.american_paperbacks.zone_id
+}
+
+resource "cloudflare_zone" "american_paperbacks" {
+  account = {
+    id = var.account_id
+  }
+  name = "americanpaperbacks.com"
+  type = "full"
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "cloudflare_zone_setting" "american_paperbacks_https" {
+  setting_id = "always_use_https"
+  value      = "on"
+  zone_id    = cloudflare_zone.american_paperbacks.id
+}
+
+resource "cloudflare_dns_record" "american_paperbacks" {
+  for_each = toset(["americanpaperbacks.com", "www.americanpaperbacks.com"])
+  comment  = "American Paperbacks: the lerins-press worker's route (press/wrangler.jsonc)"
+  content  = "100::"
+  name     = each.value
+  proxied  = true
+  ttl      = 1
+  type     = "AAAA"
+  zone_id  = cloudflare_zone.american_paperbacks.id
+}
