@@ -3882,7 +3882,7 @@
       },
       {
         "src": "aplus/the-pursuit-of-god-journaling-edition/01-desk-snapshot.webp",
-        "alt": "The Journaling Edition on a round table in a tire shop waiting room, with a foam cup of black coffee and a ballpoint pen",
+        "alt": "The Journaling Edition on a tire shop waiting room table, with a foam cup of coffee and a pen",
         "caption": {
           "headline": "The Pursuit of God: Journaling Edition",
           "headline2": "A. W. Tozer’s complete 1948 first edition",
@@ -3898,7 +3898,9 @@
           "body": "Tozer was a pastor in Chicago from 1928 to 1959. Each of the ten chapters opens on a photograph of the city made between 1940 and 1943 by Jack Delano and John Vachon for the Farm Security Administration and the Office of War Information. Under each picture stands one sentence of 1948, set beside the older Tozer's later words on the same matter. Chapter III opens on the waiting room of Union Station in January 1943."
         }
       }
-    ]
+    ],
+    "released": "2026-12-19",
+    "amazon": "https://www.amazon.com/dp/B0HWZFWM5B"
   },
   {
     "slug": "daily-readings-for-the-year-journaling-edition",
@@ -3919,7 +3921,7 @@
       "Every reading has a page to itself. At the head of the page stand the date, the title and the verse, and the whole reading follows in two columns. Under it a swelled rule opens the writing space, and lines ruled 9/32 of an inch apart, college ruled, run to the foot of the page.",
       "Each month opens with a full page of its own, with a picture of a British church, chapel or abbey and one sentence of Chambers from that month’s readings. The pictures are drawings, engravings and photographs made between 1803 and about 1920, and a photograph of Ely Cathedral faces the title page. The small cross at the head of each day was designed by John Leighton for a London book of 1868.",
       "Oswald Chambers was principal of the Bible Training College at Clapham, in London, from 1911 until it closed in 1915. He then served the Y.M.C.A. as a chaplain at the camp of Zeitoun, near Cairo, where he died in November 1917. His wife took down his lectures and his evening talks to the soldiers in shorthand, and from her notes she made a reading for every day of the year.",
-      "The text is set from the nineteenth printing of the London edition (Oswald Chambers Publications Association and Marshall, Morgan and Scott, 1955), in its British spelling, with her Foreword and dedication. The book is 8.5 by 11 inches, on white paper, 404 pages."
+      "The text is set from the nineteenth printing of the London edition (Oswald Chambers Publications Association and Marshall, Morgan and Scott, 1955), in its British spelling, with her Foreword and dedication. The book is 8.5 by 11 inches, on cream paper, 404 pages."
     ],
     "points": [
       "A new introduction on Oswald Chambers, his wife’s shorthand and the 1927 text",
@@ -3943,7 +3945,21 @@
       },
       {
         "src": "aplus/daily-readings-for-the-year-journaling-edition/01-desk-snapshot.webp",
-        "alt": "The Journaling Edition lying on a wooden desk by a window, beside a fountain pen, reading glasses and a cup of coffee"
+        "alt": "The Journaling Edition on a wooden desk by a window, beside a fountain pen, glasses and coffee",
+        "caption": {
+          "headline": "Daily Readings for the Year: Journaling Edition",
+          "headline2": "Oswald Chambers, in the London text of 1927",
+          "body": "Every day of the year has a page to itself. The date, the title and the verse stand at the head, the whole reading follows in two columns, and college-ruled lines run below it to the foot of the page. Biddy Chambers made the 366 readings from her shorthand notes of her husband's talks. The book is 8.5 by 11 inches, with an introduction, Mrs. Chambers's two indexes and an index of the Scripture cited."
+        }
+      },
+      {
+        "src": "aplus/daily-readings-for-the-year-journaling-edition/02-durham-in-winter.webp",
+        "alt": "Photograph of about 1857: Durham Cathedral above the River Wear, with snow on the banks and roofs",
+        "caption": {
+          "headline": "A Picture and a Sentence for Each Month",
+          "headline2": "British churches, chapels and abbeys, 1803 to about 1920",
+          "body": "Each month opens on a full page of its own, with a drawing, engraving or photograph of a British church, chapel or abbey and one sentence of Chambers from that month's readings. January has Durham Cathedral in the snow, photographed by Henry Holden about 1857. July has the chapel of King's College in Aberdeen, the city where Chambers was born. A note at the back tells of each picture, its maker and the place it shows."
+        }
       }
     ]
   },
@@ -11736,6 +11752,33 @@
       {
         "src": "aplus/the-elementary-spelling-book/03-spread-irregular-orthography.webp",
         "alt": "Pages 162 and 163, No. 148, words of irregular spelling beside their pronunciation in Webster's marks, with notes on their meanings"
+      },
+      {
+        "src": "aplus/the-elementary-spelling-book/01-hero.webp",
+        "alt": "Front cover of The Elementary Spelling Book, the Blue-Backed Speller, by Noah Webster",
+        "caption": {
+          "headline": "The Elementary Spelling Book",
+          "headline2": "Noah Webster's Blue-Backed Speller, in the revision of 1857",
+          "body": "Webster's speller sets 145 numbered lessons before the child, beginning with syllables of two letters. The words of each lesson are divided into syllables and marked for their sounds, and many lessons close with short sentences that use them. Readings, four fables and tables of words follow. This annotated edition prints the marks, the italic silent letters and the woodcuts as the Appleton printing has them, on pages of 8.5 by 11 inches."
+        }
+      },
+      {
+        "src": "aplus/the-elementary-spelling-book/02-boy-that-stole-apples.webp",
+        "alt": "Woodcut from the speller: a man throws a stone at a boy in an apple tree",
+        "caption": {
+          "headline": "Four Fables in the Speller",
+          "headline2": "The readings of No. 146",
+          "body": "After the numbered lessons come readings on the dog, the stag and the squirrel, then four fables. They are Of the boy that stole apples, The country maid and her milk-pail, The two dogs and The partial judge. Each has its woodcut from the old page. The editors' notes name the books the fables were printed in before and give the old words in the sense the fable uses them."
+        }
+      },
+      {
+        "src": "aplus/the-elementary-spelling-book/03-marks-of-sound.webp",
+        "alt": "Two cuts of the page: Webster's key to the marks of sound, and Lesson No. 17 with its marked words",
+        "caption": {
+          "headline": "Webster's Marks of Pronunciation",
+          "headline2": "Long, short and silent letters, marked as in 1857",
+          "body": "Webster called a marked letter a pointed letter. A straight line over a vowel makes it long, as in bake, and a curve makes it short, as in fat. Other marks show the a of father, the soft g of cage and the hard c of cake. The Key stands before the lessons, and a Pronunciation Key by the editors explains each mark and says where American speech today parts from the speller. The notes number more than 1,000, and a glossary gives some 800 old and hard words."
+        }
       }
     ]
   },
@@ -11784,6 +11827,33 @@
       {
         "src": "aplus/mcguffeys-primer-first-and-second-readers/02-spread-02.webp",
         "alt": "Second Reader Lessons XVI and XVII, A Kind Brother with its engraving and the poem My Good-for-nothing, with the Editors' footnotes"
+      },
+      {
+        "src": "aplus/mcguffeys-primer-first-and-second-readers/01-hero.webp",
+        "alt": "Front cover of McGuffey's Eclectic Primer, First and Second Readers, Revised Edition",
+        "caption": {
+          "headline": "McGuffey's Eclectic Primer, First and Second Readers",
+          "headline2": "Three books of the Revised Edition in the order a child read them",
+          "body": "The Primer begins with the alphabet and words of two or three letters. The First Reader carries the child on through short lessons with slate work, and the Second Reader brings longer stories and poems by Alice Cary, Mary Mapes Dodge and Alfred Tennyson, among others. This annotated edition prints all three whole on pages of 8.5 by 11 inches, with the wood engravings of the lessons and an introduction for the teacher."
+        }
+      },
+      {
+        "src": "aplus/mcguffeys-primer-first-and-second-readers/02-last-lesson.webp",
+        "alt": "Wood engraving of a teacher at her desk and four small children standing with their books",
+        "caption": {
+          "headline": "A Picture With the Lesson",
+          "headline2": "168 wood engravings of children, animals, farm and school",
+          "body": "The First Reader's Preface says its pictures were designed and engraved for the lessons in which they occur, and many serve for talk before the reading begins. This edition reproduces them from the printed page, each where the lesson has it. The notes, more than 200, explain old customs and money and name the writers of verses the books print unsigned."
+        }
+      },
+      {
+        "src": "aplus/mcguffeys-primer-first-and-second-readers/03-words-and-lesson.webp",
+        "alt": "Cuts of the page: marked words and sentences from the Primer, a marked word list, Second Reader",
+        "caption": {
+          "headline": "Word Lists Marked for Their Sounds",
+          "headline2": "One key of marks for all three books",
+          "body": "A Primer lesson gives its words at the head of the page, then a picture and the reading, set in large type. The Second Reader divides its longer words into syllables and marks the accent. The editors' Pronunciation Key explains each mark with the book's own words, and the First Reader's Suggestions to Teachers set out the Phonic Method, the Word Method and the two combined."
+        }
       }
     ]
   },
@@ -11833,6 +11903,33 @@
       {
         "src": "aplus/mcguffeys-third-eclectic-reader/02-spread-02.webp",
         "alt": "Pages 52 and 53, the lessons The Soldier and The Echo with their spelling words, and footnotes"
+      },
+      {
+        "src": "aplus/mcguffeys-third-eclectic-reader/01-hero.webp",
+        "alt": "Front cover of McGuffey's Third Eclectic Reader, Revised Edition",
+        "caption": {
+          "headline": "McGuffey's Third Eclectic Reader",
+          "headline2": "The third book of the McGuffey Readers, Revised Edition",
+          "body": "The Third Reader holds seventy-nine lessons, with poems by William Wordsworth, John G. Whittier, Jane Taylor and Celia Thaxter and pieces on the beaver, bats, Indian corn and mountains. Exercises in articulation, emphasis and punctuation come before them. This annotated edition prints the book whole on pages of 8.5 by 11 inches, with its wood engravings and an introduction for the teacher."
+        }
+      },
+      {
+        "src": "aplus/mcguffeys-third-eclectic-reader/02-susie-and-rover.webp",
+        "alt": "Wood engraving of a girl with a basket and a large dog carrying a tin pail",
+        "caption": {
+          "headline": "Stories of Children at Home and Abroad",
+          "headline2": "67 wood engravings from the old page",
+          "body": "Susie goes berrying with her great Newfoundland dog. Harry and Annie break through the ice on the pond. A white kitten goes out to play and comes home at night. The pictures stand where the printed page had them. More than 200 notes explain old words, measures and the writers."
+        }
+      },
+      {
+        "src": "aplus/mcguffeys-third-eclectic-reader/03-lesson-and-words.webp",
+        "alt": "Cuts of the page: The White Kitten with its marked words, marked definitions, an editors' note",
+        "caption": {
+          "headline": "Spelling, Reading and Definitions on One Page",
+          "headline2": "Words divided into syllables and marked for their sounds",
+          "body": "Lessons I to XXXIX, all but one, open with a list of words divided into syllables and marked for their sounds. In most lessons from XL on, definitions follow the reading under the number of the paragraph. The editors add a Pronunciation Key that explains the marks, a glossary of some 200 entries, and short notes at the foot of the page."
+        }
       }
     ]
   },
@@ -11882,6 +11979,33 @@
       {
         "src": "aplus/mcguffeys-fourth-eclectic-reader/02-spread-02.webp",
         "alt": "Pages 134 and 135, Selection LXII, Which?, with the edition's two wood engravings, a father reading a letter beside the mother, and the parents bending over a sleeping child, and footnotes on the trundle-bed and athwart"
+      },
+      {
+        "src": "aplus/mcguffeys-fourth-eclectic-reader/01-hero.webp",
+        "alt": "Front cover of McGuffey's Fourth Eclectic Reader, Revised Edition",
+        "caption": {
+          "headline": "McGuffey's Fourth Eclectic Reader",
+          "headline2": "Ninety selections of the Revised Edition",
+          "body": "The Fourth Reader holds stories, poems, dialogues and lessons on the lion, the eagle and the horse, with passages from Robinson Crusoe, Thomas Hughes's story of Rugby School and the Sermon on the Mount. Among its writers are Longfellow, Hawthorne, Louisa May Alcott and Whittier. This annotated edition prints the book whole on pages of 8.5 by 11 inches, with its 25 wood engravings and an introduction for the teacher."
+        }
+      },
+      {
+        "src": "aplus/mcguffeys-fourth-eclectic-reader/02-robinson-crusoe.webp",
+        "alt": "Wood engraving of Robinson Crusoe in goatskins, seated with his umbrella and basket",
+        "caption": {
+          "headline": "Robinson Crusoe in His Goatskins",
+          "headline2": "Two selections from Daniel Defoe",
+          "body": "Crusoe builds his house in one selection and describes his dress in the next. They stand among pieces on a Chinese story, the giraffe, a lost child and a pet fawn. The editors' notes, more than 450, say who the writers were, where their pieces come from and what the old words meant."
+        }
+      },
+      {
+        "src": "aplus/mcguffeys-fourth-eclectic-reader/03-definitions-and-exercises.webp",
+        "alt": "Cuts of page 117: marked definitions, questions on the reading, and the start of Crusoe's Dress",
+        "caption": {
+          "headline": "Definitions and Exercises After the Reading",
+          "headline2": "The method of the old schoolroom, as printed",
+          "body": "Most selections are followed by their definitions, the words parted into syllables and marked for their sounds, and about half close with questions on the reading. The editors' introduction, To the Teacher, shows how a selection can be taken in four steps. A Pronunciation Key explains the marks, and a glossary gives some 400 old and hard words, places and persons."
+        }
       }
     ]
   },
@@ -11931,6 +12055,33 @@
       {
         "src": "aplus/mcguffeys-fifth-eclectic-reader/02-spread-02.webp",
         "alt": "Pages 146 and 147, John Adams on the Declaration of Independence from Webster's speech, with its Definitions in the printing's marks of sound and notes on Lexington, Concord and Samuel Adams"
+      },
+      {
+        "src": "aplus/mcguffeys-fifth-eclectic-reader/01-hero.webp",
+        "alt": "Front cover of McGuffey's Fifth Eclectic Reader, Revised Edition",
+        "caption": {
+          "headline": "McGuffey's Fifth Eclectic Reader",
+          "headline2": "117 lessons of the Revised Edition, with its Introduction on reading aloud",
+          "body": "The Fifth Reader opens with an Introduction on articulation, inflection, accent, emphasis and the voice. Then come 117 lessons, among them The Village Blacksmith, The Cataract of Lodore, Burial of Sir John Moore, Squeers's school from Nicholas Nickleby and Charles Lamb's Dissertation on Roast Pig. This annotated edition prints the book whole on pages of 8.5 by 11 inches, with its fifteen engravings."
+        }
+      },
+      {
+        "src": "aplus/mcguffeys-fifth-eclectic-reader/02-good-reader-king.webp",
+        "alt": "Wood engraving: a page reads a petition to Frederick the Great, seated, another page beside him",
+        "caption": {
+          "headline": "The Good Reader Wins the King",
+          "headline2": "Frederick the Great hears a petition read three times",
+          "body": "Two pages read a poor widow's petition to Frederick the Great, the first in a dismal monotone, the second in an affected manner. Then Ernestine, a laborer's daughter, reads it so well that the King understands it. The Reader sets the story first because reading aloud is its subject. The editors' introduction shows how a lesson can be studied first and then read aloud at home."
+        }
+      },
+      {
+        "src": "aplus/mcguffeys-fifth-eclectic-reader/03-definitions.webp",
+        "alt": "Cuts of page 33: a paragraph of The Good Reader, its marked definitions, three editors' notes",
+        "caption": {
+          "headline": "Marks of Sound in the Definitions",
+          "headline2": "Words divided, marked, accented and defined",
+          "body": "The definitions follow the lesson and go by its paragraphs, each word divided into syllables and marked for its sounds. The marks and italics stand as printed. The editors' Pronunciation Key explains each mark and lists the sounds of 1879 that most Americans say differently today. More than 900 notes and a glossary of some 700 persons, places and old words stand beside the text."
+        }
       }
     ]
   },
@@ -11981,6 +12132,33 @@
       {
         "src": "aplus/mcguffeys-sixth-eclectic-reader/02-spread-02.webp",
         "alt": "Pages 130 and 131, Wolsey's farewell to Cromwell from Shakespeare's Henry VIII, with the Editors' footnotes"
+      },
+      {
+        "src": "aplus/mcguffeys-sixth-eclectic-reader/01-hero.webp",
+        "alt": "Front cover of McGuffey's Sixth Eclectic Reader, Revised Edition",
+        "caption": {
+          "headline": "McGuffey's Sixth Eclectic Reader",
+          "headline2": "The last and highest of the McGuffey Readers, Revised Edition",
+          "body": "The Sixth Reader gathers 138 selections of prose, verse, speeches, scenes from plays and passages of the Bible. They include Hamlet's soliloquy, Gray's Elegy in a Country Churchyard, Irving's Rip Van Winkle, Bryant's Thanatopsis, Poe's The Raven and Longfellow's A Psalm of Life. This annotated edition prints the book whole on pages of 8.5 by 11 inches, with its eight engravings and an introduction for the teacher."
+        }
+      },
+      {
+        "src": "aplus/mcguffeys-sixth-eclectic-reader/02-grays-elegy.webp",
+        "alt": "Engraving of a country church among trees at dusk, with a road and figures below",
+        "caption": {
+          "headline": "Gray's Elegy and 137 More",
+          "headline2": "Shakespeare, Milton, Byron, Scott, Irving, Bryant and Poe",
+          "body": "The Reader prints a short notice of the writer with each author's piece, and its own notes follow. The editors add more than 1,600 notes on the writers, the speeches and their history, a glossary of some 1,400 persons, places and old words, and English for the Latin, French and other foreign phrases."
+        }
+      },
+      {
+        "src": "aplus/mcguffeys-sixth-eclectic-reader/03-elocution.webp",
+        "alt": "Cuts of the page: the table of long sounds, and an inflection diagram, If you said vinegar",
+        "caption": {
+          "headline": "An Introduction on Elocution",
+          "headline2": "Six parts, beginning with Articulation and ending with Gesture",
+          "body": "Before the selections the Reader teaches the art of reading aloud. Tables give the sounds with their marks, and rules show when the voice rises and when it falls. Seven diagrams draw the slide of the voice in the type itself, reproduced from the printed page. The editors' Pronunciation Key explains the marks of sound, accent and inflection."
+        }
       }
     ]
   },
@@ -12028,6 +12206,33 @@
       {
         "src": "aplus/rays-new-primary-and-intellectual-arithmetic/02-spread-02.webp",
         "alt": "Pages 142 and 143, Lessons LIV and LV of Ray's New Intellectual Arithmetic, with problems in money and fractions and notes on candles, barrels and the horse sold for $99"
+      },
+      {
+        "src": "aplus/rays-new-primary-and-intellectual-arithmetic/01-hero.webp",
+        "alt": "Front cover of Ray's New Primary Arithmetic and Ray's New Intellectual Arithmetic",
+        "caption": {
+          "headline": "Ray's New Primary Arithmetic and Ray's New Intellectual Arithmetic",
+          "headline2": "Counting, the four rules and arithmetic worked in the head",
+          "body": "The Primary teaches the youngest pupils to count with objects, to read and write numbers to 100, and to add, subtract, multiply and divide. The Intellectual is mental arithmetic, problems worked without slate or pencil and explained aloud. This annotated edition prints both books whole, as revised in 1877, on pages of 8.5 by 11 inches, with answer keys for each and an introduction for the teacher."
+        }
+      },
+      {
+        "src": "aplus/rays-new-primary-and-intellectual-arithmetic/02-oral-exercises.webp",
+        "alt": "Woodcut of a teacher and children around a table with counting balls, lettered Oral Exercises",
+        "caption": {
+          "headline": "Arithmetic That Begins With Counting Things",
+          "headline2": "Marbles, pebbles, kernels of corn and beans",
+          "body": "Ray's Suggestions to Teachers ask for movable objects before figures, and the Oral Exercises are written for counters of any kind. Then come problems about cents, apples, books and rabbits, the first of each kind worked out as a model answer. The woodcuts of the Primary and the counting balls are reproduced from the printed page."
+        }
+      },
+      {
+        "src": "aplus/rays-new-primary-and-intellectual-arithmetic/03-lesson-and-key.webp",
+        "alt": "Cuts of the page: the counting balls of Lesson I, a problem with its solution, the answer key",
+        "caption": {
+          "headline": "Model Solutions and Answer Keys",
+          "headline2": "The editors' answers stand at the back, by lesson and number",
+          "body": "The first problem of each kind is given with its printed Solution, a plain statement the child can follow aloud. The editors add answer keys to both books, a table that puts pecks, rods, scruples and shillings in present terms, more than 200 notes on old measures, money and customs, and a glossary. The page numbers of the old printings stand in the margin."
+        }
       }
     ]
   },
@@ -12075,6 +12280,33 @@
       {
         "src": "aplus/rays-new-practical-arithmetic/02-spread-stock-transactions.webp",
         "alt": "Pages 160 and 161, profit and loss problems and the opening definitions of stock transactions, with notes on hogsheads, notions and a gross"
+      },
+      {
+        "src": "aplus/rays-new-practical-arithmetic/01-hero.webp",
+        "alt": "Front cover of Ray's New Practical Arithmetic by Joseph Ray",
+        "caption": {
+          "headline": "Ray's New Practical Arithmetic",
+          "headline2": "The third of Ray's arithmetics, as revised in 1877",
+          "body": "The book begins with notation and the four rules, then takes up compound numbers, factoring, fractions, decimals and the metric system. Percentage follows, with commission, stocks, interest, discount, exchange, insurance and taxes. Proportion, roots and mensuration close the course. This annotated edition prints it whole on pages of 8.5 by 11 inches, with an answer key and an introduction for the teacher."
+        }
+      },
+      {
+        "src": "aplus/rays-new-practical-arithmetic/02-square-on-the-hypotenuse.webp",
+        "alt": "Old engraved figure: a right-angled triangle with a square, ruled in small squares, on each side",
+        "caption": {
+          "headline": "Rules the Pupil Can See",
+          "headline2": "The figures of square root, cube root and measurement",
+          "body": "Ray explains each principle by solving simple examples, draws the Rule from them, and then sets graduated exercises. Where a picture helps he gives one. Here a triangle with sides of 3, 4 and 5 inches has a square on each side, divided into inches for the pupil to count. The figures are reproduced from the printed page."
+        }
+      },
+      {
+        "src": "aplus/rays-new-practical-arithmetic/03-rule-and-answers.webp",
+        "alt": "Cuts of the page: an interest problem solved, exercises with answers, a note from the answer key",
+        "caption": {
+          "headline": "An Answer Key to the Exercises",
+          "headline2": "Interest, discount and the arithmetic of trade",
+          "body": "The editors' answer key follows the book's own article numbers. Where a printed answer does not follow from its problem, the key gives the figure and the reason. A table puts gills, hogsheads, perches and shillings in present terms, more than 450 footnotes explain the trade and banking of the problems, and a glossary gives nearly 300 terms."
+        }
       }
     ]
   },
@@ -12122,6 +12354,33 @@
       {
         "src": "aplus/rays-new-higher-arithmetic/02-spread-02.webp",
         "alt": "Two facing pages on cubic, wood and liquid measure, with the Editors' notes on the perch, hewn timber, the board foot and the wine gallon"
+      },
+      {
+        "src": "aplus/rays-new-higher-arithmetic/01-hero.webp",
+        "alt": "Front cover of Ray's New Higher Arithmetic by Joseph Ray",
+        "caption": {
+          "headline": "Ray's New Higher Arithmetic",
+          "headline2": "The revised edition of 1880, printed whole",
+          "body": "The Higher Arithmetic takes up the whole subject again and carries it into business. After the properties of numbers, fractions, decimals and measures come percentage, stocks, insurance, interest, exchange and annuities, then partnership, powers and roots, series and mensuration. This annotated edition prints the book whole on pages of 8.5 by 11 inches, with an answer key and an introduction for the teacher."
+        }
+      },
+      {
+        "src": "aplus/rays-new-higher-arithmetic/02-sphere.webp",
+        "alt": "Old engraved figure of a shaded sphere with its diameter and radius drawn in dotted lines",
+        "caption": {
+          "headline": "Definitions, Principles, Solution, Rule",
+          "headline2": "The order of every subject in the book",
+          "body": "Each subject moves from its Definitions and Principles to a worked Solution and a Rule, then to Examples for Practice. Square and cube root are explained twice, once on a figure and once by algebra, and Horner's Method extracts a root of any degree. Some problems, marked with a star, are worked mentally by the class. The 26 figures are reproduced from the printed page."
+        }
+      },
+      {
+        "src": "aplus/rays-new-higher-arithmetic/03-formula-and-key.webp",
+        "alt": "Cuts of the page: Case IV with its formulas, examples for practice, a note in the answer key",
+        "caption": {
+          "headline": "Business Arithmetic, With an Answer Key",
+          "headline2": "Stocks, drafts, bonds, exchange and annuities",
+          "body": "The exercises deal in railroad bonds, drafts on Baltimore, silver and foreign exchange. The answer key supplies the answers the book leaves out and notes the printed ones that do not follow from their figures. A table puts the old weights, measures and money in present terms, more than 600 notes explain the usages of 1880, and a glossary gives some 350 words."
+        }
       }
     ]
   },
