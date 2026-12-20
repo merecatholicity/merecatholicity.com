@@ -12340,6 +12340,33 @@
       {
         "src": "aplus/rays-new-higher-arithmetic/02-spread-02.webp",
         "alt": "Two facing pages on cubic, wood and liquid measure, with the Editors' notes on the perch, hewn timber, the board foot and the wine gallon"
+      },
+      {
+        "src": "aplus/rays-new-higher-arithmetic/01-hero.webp",
+        "alt": "Front cover of Ray's New Higher Arithmetic by Joseph Ray",
+        "caption": {
+          "headline": "Ray's New Higher Arithmetic",
+          "headline2": "The revised edition of 1880, printed whole",
+          "body": "The Higher Arithmetic takes up the whole subject again and carries it into business. After the properties of numbers, fractions, decimals and measures come percentage, stocks, insurance, interest, exchange and annuities, then partnership, powers and roots, series and mensuration. This annotated edition prints the book whole on pages of 8.5 by 11 inches, with an answer key and an introduction for the teacher."
+        }
+      },
+      {
+        "src": "aplus/rays-new-higher-arithmetic/02-sphere.webp",
+        "alt": "Old engraved figure of a shaded sphere with its diameter and radius drawn in dotted lines",
+        "caption": {
+          "headline": "Definitions, Principles, Solution, Rule",
+          "headline2": "The order of every subject in the book",
+          "body": "Each subject moves from its Definitions and Principles to a worked Solution and a Rule, then to Examples for Practice. Square and cube root are explained twice, once on a figure and once by algebra, and Horner's Method extracts a root of any degree. Some problems, marked with a star, are worked mentally by the class. The 26 figures are reproduced from the printed page."
+        }
+      },
+      {
+        "src": "aplus/rays-new-higher-arithmetic/03-formula-and-key.webp",
+        "alt": "Cuts of the page: Case IV with its formulas, examples for practice, a note in the answer key",
+        "caption": {
+          "headline": "Business Arithmetic, With an Answer Key",
+          "headline2": "Stocks, drafts, bonds, exchange and annuities",
+          "body": "The exercises deal in railroad bonds, drafts on Baltimore, silver and foreign exchange. The answer key supplies the answers the book leaves out and notes the printed ones that do not follow from their figures. A table puts the old weights, measures and money in present terms, more than 600 notes explain the usages of 1880, and a glossary gives some 350 words."
+        }
       }
     ]
   },
