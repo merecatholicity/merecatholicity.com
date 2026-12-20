@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { nothing, type TemplateResult } from 'lit';
 import { cutCatalogue, type Site } from '../../press/src/cut.ts';
 import { validateCatalogue } from '../../press/src/validate.ts';
-import { page, routeOf, shelves } from '../../press/america/src/views.ts';
+import { page, routeOf, sections, shelves } from '../../press/america/src/views.ts';
 import { page as pressPage } from '../../press/src/views.ts';
 import type { Catalogue } from '../../press/src/types.ts';
 
@@ -69,9 +69,25 @@ test('a book on sale joins the cut carousel ahead of its standing picks', () => 
   assert.equal(c.press.featured[0], slug);
 });
 
-test('the sticky shelf bar keeps its search, on Featured and on each shelf', () => {
-  for (const path of ['/', '/collections/america/', '/collections/schoolhouse/']) {
-    const bar = /<nav class="filter"[\s\S]*?<\/nav>/.exec(flat(page(routeOf(path, cat), cat)))![0];
-    assert.ok(bar.includes('search-btn-chip') && bar.includes('search-btn-bar'), path);
+test('one page holds every book, and each stop of its menu is a place on it', () => {
+  // owner, 2026-12-20: "one single overview page (front page website) and book view if you click a book. nothing hidden"
+  const h = flat(page({ kind: 'home' }, cat));
+  const bar = /<nav class="filter"[\s\S]*?<\/nav>/.exec(h)![0];
+  const stops = [...bar.matchAll(/<a href="#([^"]+)">([^<]+)</g)].map(m => [m[1], m[2]]);
+  assert.deepEqual([stops[0][1], stops[1][1], stops.at(-2)![1], stops.at(-1)![1]],
+    ['Featured', 'The Colonies', 'Philosophers of Freedom', 'Schoolhouse']);
+  for (const [id] of stops) assert.equal([...h.matchAll(new RegExp(` id="?${id}[">\\s]`, 'g'))].length, 1, id);
+  for (const t of cat.titles) assert.ok(h.includes(`class="card-link" href="/titles/${t.slug}/"`), t.slug);
+  assert.deepEqual(sections(cat).map(s => s.id), stops.slice(1).map(s => s[0]));
+  assert.ok(bar.includes('search-btn-chip') && bar.includes('search-btn-bar'));
+});
+
+test('no shelf has a page, and nothing links to one', () => {
+  for (const p of ['/collections/america/', '/collections/schoolhouse/']) assert.equal(routeOf(p, cat).kind, 'missing');
+  const ids = new Set(sections(cat).map(s => s.id));
+  for (const t of cat.titles) {
+    const h = flat(page({ kind: 'title', title: t }, cat));
+    assert.ok(!h.includes('/collections/'), t.slug);
+    assert.ok(ids.has(/<p class="book-series"><a href="?\/#([a-z0-9-]+)/.exec(h)![1]), `${t.slug}: no way back to its section`);
   }
 });

@@ -12,6 +12,7 @@ const caslon = { licence: "america/fonts/libre-caslon-LICENSE", licenceAs: "libr
 export const look: Look = {
   css: "america/src/site.css",
   themeColor: DARK,
+  onePage: true,
   head: `try{if(localStorage.getItem("${MODE_KEY}")==="light"){document.documentElement.dataset.mode="light";`
     + `document.querySelector('meta[name="theme-color"]').content="${LIGHT}"}}catch(e){}`,
   faces: [

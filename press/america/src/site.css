@@ -246,8 +246,6 @@ p { overflow-wrap: break-word; }
 .featured-dot[aria-current] { width: 34px; }
 .featured-dot[aria-current]::before { width: 26px; background: var(--gold); }
 
-/* The whole catalogue under one head, its filter, then every shelf. */
-.rule-head-books { margin-top: 72px; }
 
 /* The filter: chips where there is room, the native menu on a phone. A rounded bar that sticks
    just below the top of the window while a long shelf scrolls past, so another collection is
@@ -259,14 +257,13 @@ p { overflow-wrap: break-word; }
   box-shadow: 0 10px 28px color-mix(in srgb, var(--shade) 45%, transparent);
   transform: translateZ(0);
 }
-main > .filter:first-child { margin-top: 18px; }
 .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .chips a {
   display: inline-block; padding: 6px 14px; border: 1px solid var(--rule); border-radius: 999px;
   font: 0.85rem var(--font-sans); color: var(--muted); text-decoration: none; white-space: nowrap;
 }
-.chips a:hover, .chips a[data-near] { color: var(--ink); border-color: var(--muted-c); }
-.chips a[aria-current="page"] { background: var(--gold); border-color: var(--gold); color: var(--gold-on); font-weight: 600; }
+.chips a:hover { color: var(--ink); border-color: var(--muted-c); }
+.chips a[aria-current] { background: var(--gold); border-color: var(--gold); color: var(--gold-on); font-weight: 600; }
 .filter-menu { display: none; align-items: center; gap: 10px; font: 0.8rem var(--font-sans); color: var(--faint);
    }
 .filter-menu select {
@@ -277,53 +274,9 @@ main > .filter:first-child { margin-top: 18px; }
 /* A collection's run of the shelf: its name (a link to its page), its tagline, a head per part. */
 .collection { margin-top: 56px; }
 .collection-head { margin: 0; text-align: center; font: 500 clamp(1.3rem, 3.4vw, 1.7rem)/1.2 var(--font-caps); letter-spacing: 0.08em; }
-.collection-head a { color: var(--gold); text-decoration: none; }
-.collection-head a:hover { color: var(--ink); }
 .collection-tag { margin: 6px 0 8px; text-align: center; font-style: italic; color: var(--muted-c); }
-.collection-intro { max-width: 680px; margin: 40px auto 8px; text-align: center; }
-.collection-intro h1 { margin: 6px 0 0; font: 500 clamp(1.2rem, 7.2vw, 2.8rem)/1.15 var(--font-caps); letter-spacing: 0.08em; color: var(--gold); }
-/* A shelf's name stands on two lines, always: the collection's, then "Collection" (src/views.ts),
-   each at a size its longest ("Lérins Schoolhouse", 12.3em in Cinzel with its spacing) fits on one
-   line from a 280px phone up. So the name takes the same height in Cinzel as in the narrower face
-   the browser lays out first, and the page below never moves when Cinzel arrives (Lighthouse's
-   CLS 0.026 on a desktop, 2026-11-26: "Lérins Newman Collection" was one line, then two). */
-.collection-intro h1 span { display: block; }
-.collection-intro .ornament { margin: 18px auto 20px; }
-.collection-intro > p:not(.ornament):not(.collection-kicker):not(.collection-tagline) { color: var(--ink-soft); text-align: left; }
-.collection-kicker { margin: 0; font: 600 0.75rem var(--font-sans);  color: var(--faint); }
-.collection-tagline { margin: 10px 0 0; font-style: italic; font-size: 1.15rem; color: var(--muted); }
 .part-head {
   margin: 40px 0 24px; font: 600 0.8rem var(--font-sans);  color: var(--gold);
-}
-/* A part's own line, where press.json gives one (Part.tagline): small and italic under the part's
-   name. Its words (Part.about) stand on its titles' pages, under the cover (.part-words), never
-   on a shelf. */
-.part-tag { margin: -16px 0 20px; font-style: italic; font-size: 0.95rem; color: var(--muted-c); }
-/* Consecutive single-book parts (e.g. Lérins Sacred Music's five traditions): two columns wide
-   on desktop, each holding a compact cover-beside-text card so the page reads like a catalogue
-   spread instead of a long single-column scroll. Collapses cleanly to one column on phones. */
-.parts-grid {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 44px 40px; margin-top: 40px; align-items: stretch;
-}
-.part-col { min-width: 0; border-top: 1px solid var(--rule); padding-top: 18px; display: flex; flex-direction: column; }
-.part-col .head-line { margin: 0 0 12px; }
-.part-col .part-tag { margin: -4px 0 18px; font-size: 0.9rem; line-height: 1.45; }
-.part-col .shelf { display: block; margin-top: auto; }
-.part-col .shelf .card { max-width: none; gap: 10px; }
-.part-col .shelf .card-link {
-  display: grid; grid-template-columns: 140px minmax(0, 1fr);
-  column-gap: 18px; row-gap: 4px; align-content: start; align-items: start;
-}
-.part-col .shelf .card-link .cover { grid-column: 1; grid-row: 1 / span 6; margin-bottom: 0; }
-.part-col .shelf .card-link > :not(.cover) { grid-column: 2; min-width: 0; }
-.part-col .shelf .card-buy { padding-left: 158px; margin-top: -2px; }
-@media (max-width: 780px) {
-  .parts-grid { grid-template-columns: 1fr; gap: 32px; margin-top: 28px; }
-}
-@media (max-width: 460px) {
-  .part-col .shelf .card-link { grid-template-columns: 108px minmax(0, 1fr); column-gap: 14px; }
-  .part-col .shelf .card-buy { padding-left: 122px; }
 }
 /* Every head a link can be shared to (owner, 2026-11-28): the heading and, beside it, its
    copy-link control (src/views.ts `anchor`, src/anchors.ts), a 44px target whose negative margins
@@ -339,6 +292,7 @@ main > .filter:first-child { margin-top: 18px; }
 .head-line-toc .anchor { margin-top: -7px; }
 :root:has(main > .filter) { --stick: 100px; }
 @media (max-width: 720px) { :root:has(main > .filter) { --stick: 72px; } }
+.featured { scroll-margin-top: 24px; }
 .collection-head, .part-head, .book-toc h3 { scroll-margin-top: calc(var(--stick, 0px) + 20px); }
 .anchor {
   flex: none; display: inline-flex; align-items: center; justify-content: center;
@@ -360,16 +314,6 @@ main > .filter:first-child { margin-top: 18px; }
 }
 .anchor-note.on { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .anchor-note { transition: none; transform: translate(-50%, 0); } }
-/* The marker the client watches to draw the next batch (app.ts): it holds a little room so
-   the shelf's end is never flush with the footer while a batch is coming. */
-.shelf-more { height: 1px; margin: 0; }
-/* The Featured view's door to a shelf's own page, after its picks (owner, 2026-12-16). */
-.shelf-all { margin: 32px 0 36px; text-align: center; }
-.shelf-all a { display: inline-flex; align-items: center; gap: 0.4em; padding: 10px 22px; border-radius: 999px;
-  border: 1px solid var(--gold); background: var(--gold); color: var(--gold-on); font: 600 0.95rem/1.2 var(--font-sans); text-decoration: none; }
-.shelf-all a::after { content: "→"; }
-.shelf-all a:hover { filter: brightness(1.08); color: var(--gold-on); }
-
 /* A title's page. */
 /* Two ways back, each its own button: a finger must never hit one meaning the other. */
 .back { margin: 28px 0 12px; font: 0.9rem var(--font-sans); display: flex; flex-wrap: wrap; gap: 10px; }
@@ -638,30 +582,6 @@ main > .filter:first-child { margin-top: 18px; }
 .book-toc h3 { font-weight: normal; font-style: italic; font-size: 1rem; color: var(--ink-soft); margin: 20px 0 6px; }
 .book-toc ul { list-style: none; margin: 0 0 12px; padding: 0; }
 .book-toc li { margin: 0 0 6px; padding-left: 1.2em; text-indent: -1.2em; overflow-wrap: anywhere; }
-
-/* Catechisms: other publishers' editions the press recommends, a shelf like any other. The thanks
-   is a card of its own, warm: a gold heart, the thanks in a script, its heart in bold, and Amazon's
-   line small beneath. */
-.rec-thanks { max-width: 620px; margin: 28px auto 8px; padding: 26px 28px 22px; text-align: center;
-  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); border-radius: 12px;
-  background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--gold) 12%, var(--surface)), var(--surface));
-  box-shadow: var(--shadow-2); }
-.rec-heart { margin: 0; font-size: 1.7rem; line-height: 1; color: var(--accent); }
-.rec-thanks-head { margin: 4px 0 10px; font: 2.3rem/1.2 "Pinyon Script", var(--font-serif); color: var(--gold); }
-.rec-thanks p:not(.rec-heart):not(.rec-thanks-head) { margin: 0 0 12px; color: var(--ink-soft); }
-.rec-thanks strong { font-weight: 700; color: var(--ink); }
-.rec-thanks p:not(.rec-heart):not(.rec-thanks-head):last-child { margin: 0; font: 0.8rem var(--font-sans); font-style: normal; color: var(--faint); }
-.rec-thanks-small { margin: 28px 0 0; padding: 20px 22px 18px; }
-.rec-thanks-small .rec-thanks-head { font-size: 1.9rem; }
-.rec-thanks-small p:not(.rec-heart):not(.rec-thanks-head):not(:last-child) { font-size: 0.95rem; }
-/* A Bible's photograph is cut out of its white ground (the WebP keeps the cut, the JPEG fallback
-   is on white for link previews): no cream box behind it, and a shadow that follows the book. */
-.rec-actions { align-items: center; }
-.rec-buy { flex-direction: column; gap: 6px; }
-.rec-buy .btn { align-self: stretch; }
-.rec-buy .rec-aff { align-self: center; font-size: 0.7rem; }
-.btn-small { padding: 7px 12px; font-size: 0.82rem; }
-.rec-aff { font: 0.78rem var(--font-sans);  color: var(--faint); }
 
 /* Plain pages. */
 .prose { max-width: 680px; margin: 48px auto 0; }
@@ -1120,7 +1040,7 @@ html.press-lightbox-open { overflow: hidden; }
    --------------------------------------------------------------------------------------------- */
 body { font-size: 17px; line-height: 1.7; }
 .card-title, .slide-title, .book h1 { letter-spacing: -0.005em; }
-.btn, .soon, .avail, .search-btn, .shelf-all a, .back a { border-radius: 3px; }
+.btn, .soon, .avail, .search-btn, .back a { border-radius: 3px; }
 .btn { font-weight: 600; }
 .soon { border: 1px solid color-mix(in srgb, currentColor 45%, transparent); background: none; }
 .soon-small { padding: 3px 10px; font-size: 0.8rem; font-weight: 400; }
@@ -1167,20 +1087,19 @@ body { font-size: 17px; line-height: 1.7; }
 .card-sub { font-size: 0.86rem; }
 .card-no, .card-author { font: 0.84rem/1.4 var(--font-sans); }
 .card-no { color: var(--gold); }
-.collection-head, .collection-intro h1 { font-weight: 400; letter-spacing: 0; color: var(--ink); }
+.collection-head { font-weight: 400; letter-spacing: 0; color: var(--ink); }
 .collection-head { font-size: clamp(1.5rem, 3vw, 2rem); }
-.collection-head a { color: inherit; }
-.collection-intro h1 { font-size: clamp(2rem, 6vw, 3.2rem); }
-.collection-tag { margin-bottom: 22px; }
 .part-head { font: 400 1.35rem/1.25 var(--font-serif); color: var(--ink); }
 .ornament { display: none; }
 
 /* The filter: words, the one in force underlined. */
 .filter { border-radius: 0; border-width: 1px 0; box-shadow: none; top: 0; background: var(--bg); }
-.chips { gap: 4px 26px; align-items: center; }
-.chips a { padding: 8px 0 5px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; font: 1rem var(--font-serif); color: var(--muted); }
-.chips a:hover, .chips a[data-near] { border-color: var(--rule); }
-.chips a[aria-current="page"] { background: none; color: var(--ink); border-color: var(--gold); font-weight: 400; }
+.chips { gap: 0 20px; align-items: center; }
+.search-btn-chip { padding: 6px 4px; }
+.search-btn-chip :is(.search-btn-text, kbd) { display: none; }
+.chips a { padding: 7px 0 4px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; font: 0.95rem var(--font-serif); color: var(--muted); }
+.chips a:hover { border-color: var(--rule); }
+.chips a[aria-current] { background: none; color: var(--ink); border-color: var(--gold); font-weight: 400; }
 .search-btn-chip { border-color: transparent; }
 
 /* The carousel: the book stands at the left, its words beside it. */
@@ -1256,13 +1175,11 @@ body { font-size: 17px; line-height: 1.7; }
 [data-mode="light"] .search-btn svg { color: currentColor; }
 [data-mode="light"] .filter { border-width: 3px 0 1px; border-color: #0c0c0c var(--rule) var(--rule); padding-inline: 0; }
 [data-mode="light"] .chips { justify-content: flex-start; }
-[data-mode="light"] .chips a { font: 1rem var(--font-sans); }
-[data-mode="light"] .chips a[aria-current="page"] { font-weight: 700; border-color: #0c0c0c; }
+[data-mode="light"] .chips a { font: 0.9rem var(--font-sans); }
+[data-mode="light"] .chips a[aria-current] { font-weight: 700; border-color: #0c0c0c; }
 [data-mode="light"] .head-line-c { justify-content: flex-start; }
 [data-mode="light"] .head-line-c::before { content: none; }
-[data-mode="light"] .collection-tag { text-align: left; }
-[data-mode="light"] .shelf-all { text-align: left; }
-[data-mode="light"] .shelf-all a { background: #0c0c0c; border-color: #0c0c0c; }
+[data-mode="light"] :is(.collection-head, .collection-tag) { text-align: left; }
 [data-mode="light"] .featured-track { background: #8f0d12; }
 [data-mode="light"] .slide { --ink: #fff; --ink-soft: #fff; --muted-c: #f6dcd9; --gold: #fff; --buy: #fff; --buy-on: #0c0c0c; --soon-on: #fff; --accent: #fff;
   padding-block: clamp(24px, 4vw, 48px); align-items: center; }

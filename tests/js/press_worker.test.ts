@@ -39,6 +39,12 @@ test('a redirect never shows the folder, and www goes to the bare domain', async
   assert.deepEqual([www.status, www.headers.get('Location')], [301, 'https://americanpaperbacks.com/about/?a=1']);
 });
 
+test("American Paperbacks' old shelf addresses go to its one page, and the press keeps its shelves", async () => {
+  const r = await ask('https://americanpaperbacks.com/collections/america/');
+  assert.deepEqual([r.status, r.headers.get('Location')], [301, 'https://americanpaperbacks.com/#books']);
+  assert.equal(await path('https://press.merecatholicity.com/collections/lerins/'), '/collections/lerins/');
+});
+
 test('the folders that skip the worker are the ones the mount knows', () => {
   const skipped = [...readFileSync(join(press, 'wrangler.jsonc'), 'utf8').matchAll(/"!\/([a-z]+)\/\*"/g)].map(m => m[1]);
   const shared = [...readFileSync(join(press, 'scripts/mount.ts'), 'utf8').matchAll(/(?:SHARED|PRESS_ONLY) = new Set\(\[([^\]]*)\]/g)].map(m => m[1]).join();

@@ -29,6 +29,9 @@ export default {
       url.hostname = AMERICA;
       return Response.redirect(url.href, 301);
     }
+    // That site is one page and its books: its shelves had pages for a day (2026-12-20).
+    if (url.hostname === AMERICA && url.pathname.startsWith("/collections/"))
+      return Response.redirect(`https://${AMERICA}/#books`, 301);
     // The folder is no address on either host: asked for by name, it is a page that is not there.
     const hidden = url.pathname === MOUNT || url.pathname.startsWith(`${MOUNT}/`);
     if (url.hostname !== AMERICA) {

@@ -16,7 +16,7 @@ import { bindCover, fitCover } from "./cover.ts";
 import { bindLightbox, bindCoverPager, resetCoverView } from "./lightbox.ts";
 import { bindSchedule } from "./schedule.ts";
 import { bindSearch } from "./searchbox.ts";
-import { SHELF_BATCH, headIndex, headTags, metaOf, nav, page, routeOf, shelfOrder } from "./views.ts";
+import { headTags, metaOf, nav, page, routeOf } from "./views.ts";
 
 const root = document.getElementById("app");
 bindContact();
@@ -35,20 +35,14 @@ const load = () => catalogue ??= src
 bindSearch(load);
 /** The id an address's #hash names ("" for none, or one that does not decode). */
 const idOf = (hash: string) => { try { return decodeURIComponent(hash.slice(1)); } catch { return ""; } };
-// A deep link to a head the server did not draw (a part further down the lazy shelf): the reader
-// came for that head, so the client takes the catalogue as soon as the page has loaded, without
-// the waits below, and then draws the shelf through it (reveal).
-const deep = !!idOf(location.hash) && !document.getElementById(idOf(location.hash));
 // Not before the load: the first paint (and its largest image) has the network to itself.
 if (document.readyState !== "complete") await new Promise(r => addEventListener("load", r, { once: true }));
 // and not before the frame after it has painted, then the browser's next idle moment: the load
 // can come a frame before the largest paint, and the catalogue (120 KB) and the decoration fetched
 // here must not share its moment (Safari, with no requestIdleCallback, waits a beat)
-if (!deep) {
-  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-  await new Promise<void>(r => "requestIdleCallback" in window
-    ? requestIdleCallback(() => r(), { timeout: 1500 }) : setTimeout(r, 100));
-}
+await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+await new Promise<void>(r => "requestIdleCallback" in window
+  ? requestIdleCallback(() => r(), { timeout: 1500 }) : setTimeout(r, 100));
 const cat = await load();
 
 if (cat && root) {
@@ -56,21 +50,7 @@ if (cat && root) {
   const setMeta = (sel: string, attr: string, value: string) =>
     document.querySelector(sel)?.setAttribute(attr, value);
 
-  // How many shelf cards each page draws (the home page, each collection's). It only grows,
-  // and survives a hop, so coming back from a book finds the shelf as long as it was and the
-  // browser can restore the scroll.
-  const shown = new Map<string, number>();
   let path = location.pathname;
-  const count = () => shown.get(path) ?? SHELF_BATCH;
-
-  // The shelf grows as the reader nears its end: the marker after the last card is watched,
-  // well before it is on screen, and each sighting adds a batch. No scroll listener runs.
-  const more = new IntersectionObserver(entries => {
-    const total = shelfOrder(routeOf(path, cat), cat).length;
-    if (!entries.some(e => e.isIntersecting) || count() >= total) return;
-    shown.set(path, Math.min(total, count() + SHELF_BATCH));
-    draw();
-  }, { rootMargin: "0px 0px 1200px 0px" });
 
   const watch = () => {
     bindCarousel(root);
@@ -79,30 +59,17 @@ if (cat && root) {
     measureStick();
     fitCover();
     bindSchedule(root);
-    more.disconnect();
-    const marker = root.querySelector(".shelf-more");
-    if (marker) more.observe(marker);
   };
 
   const draw = () => {
-    render(page(routeOf(path, cat), cat, count()), root);
+    render(page(routeOf(path, cat), cat), root);
     watch();
   };
 
-  /** Bring the head a #hash names into view. The shelf is lazy, so a head of a part not yet
-   *  reached is not in the page: the shelf is drawn through it first (its first batch of cards
-   *  after it), then the head is scrolled to, below the sticky filter (press.css, --stick). */
+  /** Bring the place a #hash names into view, below the menu (site.css, --stick). */
   const reveal = (hash: string) => {
     const id = idOf(hash);
-    if (!id) return;
-    if (!document.getElementById(id)) {
-      const route = routeOf(path, cat);
-      const at = headIndex(route, cat, id);
-      if (at < 0) return;
-      shown.set(path, Math.max(count(), Math.min(shelfOrder(route, cat).length, at + SHELF_BATCH)));
-      draw();
-    }
-    document.getElementById(id)?.scrollIntoView();
+    if (id) document.getElementById(id)?.scrollIntoView();
   };
 
   const show = (to: string, hop: boolean, hash = "") => {
@@ -160,7 +127,6 @@ if (cat && root) {
   hydrate(page(first, cat), root);
   head(first, false);
   watch();
-  if (deep) reveal(location.hash);
 
   document.addEventListener("click", e => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -174,8 +140,7 @@ if (cat && root) {
   });
 
   window.addEventListener("popstate", () => show(location.pathname, false));
-  // A new #hash on the same page (typed, or a link to a head): land on it, drawing the shelf
-  // through it if need be. Not when the page changed too (back to a shelf from a book): there
+  // A new #hash on the same page (typed, or a link to a head): land on it. Not when the page changed too (back to the books from one): there
   // the browser restores where the reader was.
   window.addEventListener("hashchange", e => {
     if (new URL(e.oldURL).pathname === new URL(e.newURL).pathname) reveal(location.hash);

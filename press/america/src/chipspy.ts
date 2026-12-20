@@ -1,52 +1,30 @@
-// The Featured view's filter follows the reader (owner, 2026-12-16): while a shelf's run of covers
-// holds the middle of the window, its chip lights as a hovered one does, so a reader scrolling by
-// sees where they are. The chips stand on a desktop only (a phone has the menu), and only on the
-// home page; a shelf's own page marks its chip already (aria-current).
+// The menu follows the reader (owner, 2026-12-20: one page, and the menu jumps about it): the stop whose
+// books are passing just under the menu is marked in its words, and named by the phone's own menu.
 import type { Route } from "../../src/types.ts";
 
-const seen = new Map<Element, string>();
-let observed = new WeakSet<Element>();
-let onHome = false;
-let chips: HTMLAnchorElement[] = [];
+let watched: Element[] = [];
+let mark = (_id: string) => {};
 
-function light() {
-  const href = [...seen.values()].pop();
-  for (const a of chips) a.toggleAttribute("data-near", a.getAttribute("href") === href);
-}
+// One line across the window, a third of the way down: below a head a jump has just landed on, so
+// the stop pressed is the stop marked. Between two stops the last one keeps the mark.
+const line = new IntersectionObserver(entries => {
+  for (const e of entries) if (e.isIntersecting)
+    mark(e.target.id || e.target.getAttribute("aria-labelledby") || "");
+}, { rootMargin: "-33% 0px -66% 0px" });
 
-const band = new IntersectionObserver(entries => {
-  for (const e of entries) {
-    const href = e.target.querySelector<HTMLAnchorElement>(".collection-head a")?.getAttribute("href");
-    if (e.isIntersecting && href) seen.set(e.target, href);
-    else seen.delete(e.target);
-  }
-  light();
-}, { rootMargin: "-45% 0px -45% 0px" });
-
-/** After every draw: on the home page, watch each shelf without resetting existing observations
- *  when lazy-loading additional batches; anywhere else, light nothing. */
+/** After every draw: on the home page, watch the carousel and each section; anywhere else, nothing. */
 export function bindChipSpy(app: HTMLElement, route: Route) {
-  if (route.kind !== "home") {
-    band.disconnect();
-    seen.clear();
-    observed = new WeakSet();
-    onHome = false;
-    chips = [];
-    light();
-    return;
-  }
-  chips = [...app.querySelectorAll<HTMLAnchorElement>(".chips a")];
-  if (!onHome) {
-    band.disconnect();
-    seen.clear();
-    observed = new WeakSet();
-    onHome = true;
-    light();
-  }
-  for (const s of app.querySelectorAll("section.collection")) {
-    if (!observed.has(s)) {
-      observed.add(s);
-      band.observe(s);
+  const stops = route.kind === "home" ? [...app.querySelectorAll("#featured, section.collection")] : [];
+  if (stops.length === watched.length && stops.every((s, i) => s === watched[i])) return;
+  line.disconnect();
+  watched = stops;
+  const links = [...app.querySelectorAll<HTMLAnchorElement>(".chips a")];
+  const select = app.querySelector<HTMLSelectElement>(".filter-menu select");
+  mark = id => {
+    for (const a of links) {
+      if (a.hash === `#${id}`) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
     }
-  }
+    if (select) select.value = id;
+  };
+  for (const s of stops) line.observe(s);
 }

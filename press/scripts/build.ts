@@ -293,7 +293,7 @@ ${preloads}<link rel="alternate" type="application/rss+xml" title="${esc(press.n
 
 const routes: Route[] = [{ kind: "home" }, { kind: "about" }, { kind: "contact" }, { kind: "privacy" }, { kind: "terms" },
   ...(cat.schedule ? [{ kind: "schedule" as const }] : []),
-  ...shelves(cat).map(collection => ({ kind: "collection" as const, collection })), 
+  ...(look.onePage ? [] : shelves(cat).map(collection => ({ kind: "collection" as const, collection }))),
   ...press.recommended.flatMap(shelf => [{ kind: "recs" as const, shelf },
     ...shelf.items.map(item => ({ kind: "rec" as const, shelf, item }))]),
   ...titles.map(title => ({ kind: "title" as const, title }))];

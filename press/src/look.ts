@@ -13,7 +13,9 @@ export interface Face {
 }
 export interface Look { css: string; themeColor: string; faces: Face[];
   /** A line of script the head runs before the first paint (American Paperbacks' dark or light). */
-  head?: string }
+  head?: string;
+  /** Its collections stand on the home page alone, with no page of their own (American Paperbacks). */
+  onePage?: true }
 
 export const look: Look = {
   css: "src/press.css",
