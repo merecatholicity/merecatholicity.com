@@ -10623,16 +10623,17 @@
       "Volume 1 of John Calvin’s final 1559 Institutes in Henry Beveridge’s translation: the prefatory addresses, Book I on the knowledge of God the Creator, and the One Hundred Aphorisms."
     ],
     "description": [
-      "John Calvin published the first <i>Institutes of the Christian Religion</i> at Basel in 1536, dedicated to King Francis I in defence of the persecuted Protestants of France. In the final Latin edition of 1559 he arranged the work into four books following the Apostles’ Creed. Volume 1 opens with the 1599 Printers’ address, Thomas Norton’s preface, Calvin’s Prefatory Address to Francis I, and his 1539, 1545, and 1560 epistles to the reader, followed by all eighteen chapters of Book I and the One Hundred Aphorisms that summarize the whole work.",
-      "Book I treats the knowledge of God and of ourselves, the witness of creation, the authority and sufficiency of Scripture, the Trinity against ancient and sixteenth-century anti-Trinitarians, the creation of angels and humanity, and divine providence. Throughout the Prefatory Address and Book I, Calvin appeals repeatedly to Augustine, Chrysostom, Hilary, Gregory of Nazianzus, Irenaeus, and the ancient councils. This edition prints Henry Beveridge’s 1845 translation whole with Beveridge’s own footnotes set apart from the editors’ notes.",
-      "This volume is No. 5.1 of Lérins Reformation, the first of four volumes of the <i>Institutes of the Christian Religion</i>."
+      "This first volume of John Calvin's <i>Institutes of the Christian Religion</i> prints Book I on God the Creator, the prefatory addresses, and the <i>One Hundred Aphorisms</i>. It uses Henry Beveridge's 1845 to 1846 English translation (Edinburgh, Calvin Translation Society). First published at Basel in March 1536 as a six-chapter handbook, the <i>Institutes</i> reached its final four-book Latin form at Robert Estienne's Geneva press in August 1559. Calvin arranged the 1559 edition on the Apostles' Creed. Book I treats God the Creator and Book II God the Redeemer. Book III treats the Holy Spirit and union with Christ, and Book IV the Church, sacraments and civil rule.",
+      "Two Elizabethan pieces precede Calvin, <i>The Printers to the Readers</i> (1561) and Thomas Norton's preface to the fourth English edition (1578, dated 1581 in Beveridge). Calvin's prefaces follow in volume order, opening with the Prefatory Address to Francis I (1535, dated 1536 in the 1559 Latin text). Then come the 1539 Epistle to the Reader, <i>Subject of the Present Work</i> (1545), and the 1559 Epistle to the Reader. Next stand Gaspar Olevian's <i>Method and Arrangement</i> and the General Index of Chapters. Across eighteen chapters, Book I treats knowledge of God and self, the sense of deity, natural revelation, Scripture's authority, the Holy Spirit's witness, and images in worship. Calvin then defends the Trinity against ancient and sixteenth-century objections and examines creation, angels, the human soul and divine providence. The <i>One Hundred Aphorisms</i>, furnished by the Rev. William Pringle (first printed in Volume III, 1846), summarize all four books.",
+      "Broken Greek and evident misprints are repaired against the 1845 first volume, and twentieth-century reprint additions are omitted. Beveridge's 141 footnotes stand visibly apart from the editors' notes throughout. The editors' notes locate Calvin's patristic, conciliar, medieval and classical sources and examine his 1559 Latin beside Greek and Hebrew terms. They quote King James Version Scripture for unlabeled allusions and compare Vulgate and Septuagint readings. They also cross-reference <i>The Reformed Catholic Reader</i>, Volumes I to III, a companion set of Reformed primary texts.",
+      "This book is No. 5.1 of Lérins Reformation, Volume 1 of four, from Lérins Press."
     ],
     "points": [
-      "A new introduction on the making and four-book order of the <i>Institutes</i>",
-      "Notes on the Church Fathers, councils, and 1559 Latin terms Calvin cites",
-      "Inline KJV Scripture quotations and Vulgate, Greek, and Hebrew checks",
-      "Cross-references to <i>The Reformed Catholic Reader</i>, Volumes I to III",
-      "A Doctrinal Index, Index of the Fathers Cited, Scripture Index, and glossary"
+      "A new introduction on Calvin, Geneva, the 1536 to 1559 editions and Book I",
+      "More than 1,300 new editorial notes on Fathers, councils, Latin and Scripture",
+      "A glossary of some 900 theological terms, persons, works and places",
+      "English translations of Latin, Greek, French, Hebrew and Aramaic phrases",
+      "Indexes of Scripture, Church Fathers and doctrine, with Works Cited"
     ],
     "set": {
       "slug": "institutes-of-the-christian-religion",
@@ -10640,7 +10641,43 @@
       "no": 1,
       "volume": "Volume 1",
       "note": "Book I: Of the Knowledge of God the Creator"
-    }
+    },
+    "authorities": [
+      {
+        "field": "Primary, Patristic and Historical Editions",
+        "scholars": [
+          "Bernard of Clairvaux. <i>On Loving God, Letters, Concerning Grace and Free Will, and Sermons on the Song of Songs</i>. <i>On Loving God</i> (tr. Marianne Robertson and Edmund Gardner). <i>Some Letters</i> (ed. F. A. Gasquet, 1904). <i>Concerning Grace and Free Will</i> (tr. Watkin W. Williams, London: SPCK, 1920). <i>Sermons on the Canticle of Canticles</i> (tr. Ailbe J. Luddy, 2 vols., Dublin: Browne and Nolan, 1920).",
+          "<i>The Holy Bible, Authorized (King James) Version</i>. 1611. Corrected Oxford text. Oxford: Clarendon Press, 1769."
+        ]
+      },
+      {
+        "field": "Modern Scholarship",
+        "scholars": [
+          "Lyle D. Bierma, Charles D. Gunnoe Jr., Karin Y. Maag, and Paul W. Fields. <i>An Introduction to the Heidelberg Catechism: Sources, History, and Theology</i>. ebook with print page numbers. Grand Rapids: Baker Academic, 2005.",
+          "J. Todd Billings. <i>Calvin, Participation, and the Gift: The Activity of Believers in Union with Christ</i>. Oxford: Oxford University Press, 2007.",
+          "Julie Canlis. <i>Calvin’s Ladder: A Spiritual Theology of Ascent and Ascension</i>. Grand Rapids: Eerdmans, 2010.",
+          "B. A. Gerrish. <i>Grace and Gratitude: The Eucharistic Theology of John Calvin</i>. Minneapolis: Fortress Press, 1993.",
+          "Bruce Gordon. <i>Calvin</i>. New Haven: Yale University Press, 2009.",
+          "Anthony N. S. Lane. <i>John Calvin: Student of the Church Fathers</i>. US ed., licensed from T&T Clark, Edinburgh. Grand Rapids: Baker Books, 1999.",
+          "Kilian McDonnell. <i>John Calvin, the Church, and the Eucharist</i>. Princeton: Princeton University Press, 1967.",
+          "Richard A. Muller. <i>The Unaccommodated Calvin: Studies in the Foundation of a Theological Tradition</i>. New York: Oxford University Press, 2000.",
+          "Richard A. Muller. <i>Dictionary of Latin and Greek Theological Terms: Drawn Principally from Protestant Scholastic Theology</i>. 2nd ed., ebook. Grand Rapids: Baker Academic, 2017.",
+          "David C. Steinmetz. <i>Calvin in Context</i>. 1st ed. New York: Oxford University Press, 1995.",
+          "François Wendel. <i>Calvin: The Origins and Development of His Religious Thought</i>. tr. Philip Mairet. New York: Harper and Row, 1963."
+        ]
+      }
+    ],
+    "backCover": "calvin-institutes-back",
+    "gallery": [
+      {
+        "src": "aplus/calvin-institutes/01-spread-01.webp",
+        "alt": "Pages 154 and 155 of Book I, Chapter 12, on dulia and latria, with patristic, conciliar, and Greek lexical notes"
+      },
+      {
+        "src": "aplus/calvin-institutes/02-spread-02.webp",
+        "alt": "Pages 264 and 265 of Book I, Chapter 18, on the instrumentality of the wicked, showing Beveridge's footnote above the editors' notes"
+      }
+    ]
   },
   {
     "slug": "calvin-institutes-2",
