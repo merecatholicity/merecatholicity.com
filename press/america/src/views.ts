@@ -122,8 +122,8 @@ export function contentsIds(t: Title): (string | undefined)[] {
   });
 }
 
-/** The client's own navigation, which app.ts installs: the collection menu calls it, so a pick
- *  hops like a link. Without the client it is a plain page load. */
+/** The client's own navigation, which app.ts installs: the search calls it, so a pick hops like a link.
+ *  Without the client it is a plain page load. */
 export const nav = { go(path: string, replace = false) { if (replace) location.replace(path); else location.assign(path); } };
 
 /** The path a route lives at. Every page path ends in a slash. */
@@ -168,7 +168,7 @@ export interface Meta {
 /** The lockup preview (make brand), and each title's card, which the build makes from its
  *  cover (scripts/cards.ts). The cover itself is the fallback: portrait, so a large card crops it. */
 const OG_IMAGE: Image = { src: "/american/brand/og.jpg", width: 1200, height: 630,
-  alt: "American Paperbacks, over a torn flag made of red dawn clouds and stars" };
+  alt: "American Paperbacks, in wood type, over Franklin’s snake of 1754" };
 const cardImage = (t: Title, press: string): Image => t.card
   ? { src: t.card, width: 1200, height: 630, alt: `The cover of ${t.title} beside its title, from ${press}` }
   : { src: `/covers/${t.cover}.jpg`, width: 800, height: 1199, alt: `Cover of ${t.title}` };
@@ -296,15 +296,6 @@ export function jsonLd(route: Route, cat: Catalogue): object {
   };
 }
 
-/** The house's mark: a gilt spread eagle (static/american/brand). The light look draws the name alone. */
-const EAGLE_W = 2457;
-const EAGLE_H = 1664;
-const mark = (cls: string) => html`<img class=${cls}
-  src="/american/brand/eagle-96.webp" width=${EAGLE_W} height=${EAGLE_H} alt="" loading="lazy">`;
-const heroMark = () => html`<img class="hero-eagle" src="/american/brand/eagle-480.webp"
-  srcset="/american/brand/eagle-240.webp 240w, /american/brand/eagle-480.webp 480w" sizes="(max-width: 1353px) 17vw, 230px"
-  width=${EAGLE_W} height=${EAGLE_H} alt="" loading="lazy">`;
-
 /** A cover in WebP at three widths (360 for a card on a phone, 480 for a card, 1000 for a
  *  book's page: `make cover`), the browser choosing by `sizes`; the .jpg is the fallback. Below the first row it waits for the
  *  reader to scroll near it (native lazy loading), and its width and height hold its place.
@@ -364,6 +355,19 @@ const firstBuy = (t: Title) =>
 /** A book's card. Its number is its own collection's. The sections begin below the first screen, so a
  *  cover waits for the reader to near it, its place held. A card says "Available now" and never
  *  "Coming soon" (owner, 2026-12-16): the book's own page does. */
+/** Each section's woodcut (static/american/cuts), by its part, or its collection: drawn as a mask, so it
+ *  prints in whichever ink the page is in. */
+const CUTS: Record<string, string> = {
+  colonies: "ship", awakening: "oak", patriots: "drum", loyalists: "crown", founding: "quill",
+  revival: "tent", tocqueville: "steamboat", frontier: "cabin", union: "eagle", confederacy: "horse",
+  "civil-war-companions": "table", destiny: "locomotive", philosophers: "owl", "lerins-schoolhouse": "school",
+};
+/** The cut, last on its shelf: it takes whatever the row's last book leaves empty, as a printer filled a
+ *  column (site.css `.cut`). */
+const cut = (x: Section) => {
+  const name = CUTS[x.slots[0].part ?? ""] ?? CUTS[x.c.slug];
+  return name ? html`<li class="cut" aria-hidden="true"><span style="--cut: url(/american/cuts/${name}.webp)"></span></li>` : nothing;
+};
 const card = ({ t, c }: Slot) => html`<li class="card">
   <a class="card-link" href="/titles/${t.slug}/">
     ${cover(t, "(max-width: 600px) 45vw, 230px")}
@@ -374,7 +378,7 @@ const card = ({ t, c }: Slot) => html`<li class="card">
   </a>
   ${saleLink(t) ? html`<p class="card-buy">${avail()}</p>` : nothing}
 </li>`;
-const run = (slots: Slot[]) => html`<ul class="shelf">${slots.map(card)}</ul>`;
+const run = (slots: Slot[], end: unknown = nothing) => html`<ul class="shelf">${slots.map(card)}${end}</ul>`;
 
 /** A head's copy-link control: a link to the head's own address, which src/anchors.ts turns into
  *  "copy this address" (and which, before the client runs, is a plain jump to the head). Beside
@@ -383,15 +387,28 @@ const anchor = (id: string, name: string) => html`<a class="anchor" href="#${id}
   aria-label="Copy link to ${name}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path
   d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></a>`;
 
+/** A section's name as a title page sets it: the name large, its years (or the house's
+ *  phrase) apart. */
+const headName = (name: string) => {
+  const m = /^(.*), (\d{4}.*)$/.exec(name);
+  if (m) return html`${m[1]}<span class="sr">, </span><span class="years">${m[2]}</span>`;
+  const own = /^(.*) (in Their Own Words)$/.exec(name);
+  return own ? html`${own[1]} <span class="years own-words">${own[2]}</span>` : html`${name}`;
+};
+
 /** A section: its name, its line, its books, under their parts' names where it is a whole collection. */
-const section = (x: Section) => html`<section class="collection" aria-labelledby=${x.id}>
-  <div class="head-line head-line-c"><h2 class="collection-head" id=${x.id}>${x.name}</h2>${anchor(x.id, x.name)}</div>
+const section = (x: Section) => {
+  const parts = x.c.slug === SPLIT ? [] : x.c.parts.filter(p => x.slots.some(s => s.part === p.slug));
+  return html`<section class="collection" aria-labelledby=${x.id}>
+  <div class="head-line head-line-c"><h2 class="collection-head" id=${x.id}>${headName(x.name)}</h2>${anchor(x.id, x.name)}</div>
   ${x.tagline ? html`<p class="collection-tag">${x.tagline}</p>` : nothing}
-  ${x.c.slug === SPLIT || !x.c.parts.length ? run(x.slots) : x.c.parts.map(p => {
-    const id = partId(x.c, p.slug), slots = x.slots.filter(s => s.part === p.slug);
-    return slots.length ? html`<div class="head-line"><h3 class="part-head" id=${id}>${p.name}</h3>${anchor(id, p.name)}</div>${run(slots)}` : nothing;
+  ${!parts.length ? run(x.slots, cut(x)) : parts.map((p, i) => {
+    const id = partId(x.c, p.slug);
+    return html`<div class="head-line"><h3 class="part-head" id=${id}>${p.name}</h3>${anchor(id, p.name)}</div>${
+      run(x.slots.filter(s => s.part === p.slug), i === parts.length - 1 ? cut(x) : nothing)}`;
   })}
 </section>`;
+};
 
 /** The search's button (src/searchbox.ts opens the search at its press): a pill with its key on a
  *  desktop, a round magnifier on a phone. Its home is the filter's bar, on every page that has one;
@@ -409,27 +426,48 @@ const modeButton = () => html`<button class="mode-btn" type="button" data-mode-s
   d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg><svg
   class="mode-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z"/></svg></button>`;
 
-/** The page's menu, which stays at the top of the window as the books go by: the carousel, then each
- *  section, then the search. Every item is a jump down this one page. Words where there is room, a menu
- *  on a phone, and src/chipspy.ts marks the one the reader is in. */
+/** A stop's word on two lines at most, broken where the longer line is shortest. */
+function twoLines(name: string): TemplateResult {
+  const w = name.split(" ");
+  let at = 0, best = name.length;
+  for (let i = 1; i < w.length; i++) {
+    const len = Math.max(w.slice(0, i).join(" ").length, w.slice(i).join(" ").length);
+    if (len < best) { best = len; at = i; }
+  }
+  return at ? html`${w.slice(0, at).join(" ")} <br>${w.slice(at).join(" ")}` : html`${name}`;
+}
+
+/** The page's menu, which stays at the top of the window as the books go by: Franklin's snake of 1754, cut
+ *  in pieces, a section to each. A press jumps to its books, and the pieces join behind the reader as they
+ *  come down the page (src/chipspy.ts), so at the last shelf the snake is whole. */
 function menu(cat: Catalogue): TemplateResult {
   const stops = [{ id: "featured", short: "Featured" }, ...sections(cat)];
   return html`<nav class="filter" id="books" aria-label="Books">
-    <ul class="chips">
-      ${stops.map(x => html`<li><a href="#${x.id}">${x.short}</a></li>`)}
-      <li>${searchButton("search-btn search-btn-chip")}</li>
-    </ul>
-    <label class="filter-menu"><span>Go to</span>
-      <select @change=${(e: Event) => nav.go(`/#${(e.target as HTMLSelectElement).value}`)}>
-        ${stops.map(x => html`<option value=${x.id}>${x.short}</option>`)}
-      </select>
-    </label>
+    <div class="snake"><ul class="chips">
+      ${stops.map(x => html`<li><a href="#${x.id}">${twoLines(x.short)}</a></li>`)}
+    </ul></div>
     ${searchButton("search-btn search-btn-bar")}
   </nav>`;
 }
 
+/** The two colours a featured book's card is lit in, picked by eye from its own cover: the one that catches
+ *  the light, and a deep one its white words stand on. (A blurred cover comes out brown, whatever the book:
+ *  most are a brown painting on cream.) A book without a pair takes site.css's blue. */
+export const TINTS: Record<string, [string, string]> = {
+  "the-founding-documents": ["#b0343a", "#541016"], // the red of its title
+  "mcguffeys-primer-first-and-second-readers": ["#a9803a", "#573c10"], // its ochre cloth
+  "common-sense-the-american-crisis": ["#5d7299", "#1f2c4d"], // the sky over the Delaware
+  "the-autobiography-of-benjamin-franklin": ["#9c6b47", "#45281a"], // the brown of his portrait
+  "the-elementary-spelling-book": ["#5b8cbf", "#1b3f6b"], // the blue back
+  "of-plymouth-plantation": ["#7d7433", "#33300f"], // the olive of the deck
+  "the-federalist": ["#b4532f", "#591f10"], // the brick chimneys
+  "rays-new-primary-and-intellectual-arithmetic": ["#6b9468", "#24472b"], // its green cloth
+  "the-surprising-work-of-god": ["#4f929f", "#174650"], // the sky over Northampton
+};
+const arrow = (d: string) => html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d=${d}></path></svg>`;
+
 /** Featured reads: the home page's carousel, the titles press.json names, each a large cover
- *  on a blurred wash of itself, its words beside it. A row of slides that scrolls and snaps
+ *  on a card lit in its own colours, its words beside it. A row of slides that scrolls and snaps
  *  (a phone swipes it natively); src/carousel.ts adds the arrows, the dots, the slow turn and
  *  the entrance of each slide's words. */
 function featured(cat: Catalogue): TemplateResult {
@@ -442,11 +480,10 @@ function featured(cat: Catalogue): TemplateResult {
       ${items.map((t, i) => {
         const href = `/titles/${t.slug}/`;
         const c = collectionOf(t, cat);
-        return html`<article class="slide" aria-roledescription="slide" aria-label="${i + 1} of ${n}: ${t.title}">
-          <div class="slide-wash" aria-hidden="true"><img src="/covers/${t.cover}-wash.webp" alt=""
-            loading=${i ? "lazy" : "eager"} decoding="async" width="48" height="72"></div>
+        const [lit, deep] = TINTS[t.slug] ?? ["", ""];
+        return html`<article class="slide" style=${lit ? `--lit:${lit};--deep:${deep}` : nothing} aria-roledescription="slide" aria-label="${i + 1} of ${n}: ${t.title}">
           <a class="slide-cover" href=${href} tabindex="-1" aria-hidden="true">
-            ${cover(t, "(max-width: 720px) 46vw, 300px", i === 0)}</a>
+            ${cover(t, "(max-width: 720px) 34vw, 290px", i === 0)}</a>
           <div class="slide-text">
             <p class="slide-kicker">${[c ? seriesLine(t, cat) : "", saleLink(t) ? "now available" : c ? "" : cat.press.name]
               .filter(Boolean).join(", ")}</p>
@@ -460,10 +497,10 @@ function featured(cat: Catalogue): TemplateResult {
       })}
     </div>
     <div class="featured-nav">
-      <button type="button" class="featured-step" data-step="-1" aria-label="Previous book">‹</button>
+      <button type="button" class="featured-step" data-step="-1" aria-label="Previous book">${arrow("M15 5l-7 7 7 7")}</button>
       <span class="featured-dots">${items.map((t, i) => html`<button type="button" class="featured-dot"
         data-to=${i} aria-label="Show ${t.title}" aria-current=${i === 0 ? "true" : nothing}></button>`)}</span>
-      <button type="button" class="featured-step" data-step="1" aria-label="Next book">›</button>
+      <button type="button" class="featured-step" data-step="1" aria-label="Next book">${arrow("M9 5l7 7-7 7")}</button>
     </div>
   </section>`;
 }
@@ -472,14 +509,19 @@ function home(cat: Catalogue): TemplateResult {
   const { press } = cat;
   return html`
     <section class="hero">
-      ${heroMark()}
       <h1 class="wordmark" tabindex="-1">${press.name}</h1>
       <p class="hero-tag">${press.tagline}</p>
+      <div class="frieze" aria-hidden="true"></div>
     </section>
     ${featured(cat)}
-    ${signup()}
     ${menu(cat)}
-    ${sections(cat).map(section)}`;
+    ${sections(cat).map(section)}
+    ${signup()}
+    <figure class="poor-richard">
+      <blockquote>If you wou’d not be forgotten<br>As soon as you are dead and rotten,<br>Either write
+        things worth reading,<br>Or do things worth the writing.</blockquote>
+      <figcaption>Benjamin Franklin, <cite>Poor Richard</cite>, 1738</figcaption>
+    </figure>`;
 }
 
 /** Copy a page's address; the button says it worked (or that it could not). */
@@ -708,6 +750,7 @@ function missing(): TemplateResult {
   return html`<article class="prose">
     <h1 tabindex="-1">No such page</h1>
     <p><a href="/">See all books</a></p>
+    <div class="cut-kite" aria-hidden="true"></div>
   </article>`;
 }
 
@@ -732,7 +775,7 @@ const contact = () => html`<article class="prose contact">
 </article>`;
 
 /** The mailing list: new books and the press's news by email. On a phone it stands in the home
- *  page between the featured reads and the shelves (`away` pages leave it out); on a desktop it
+ *  page after the shelves (`away` pages leave it out); on a desktop it
  *  is a small panel floating at the corner of every page, opened once the reader is among the books and
  *  closed with its × until the next page load (src/signup.ts). Both forms post
  *  to merecatholicity.com's contact worker, which keeps an address with the wording it agreed
@@ -858,7 +901,6 @@ export function page(route: Route, cat: Catalogue): TemplateResult {
     <a class="skip" href="#main">Skip to content</a>
     <header class="masthead">
       <a class="brand" href="/">
-        ${mark("mark")}
         <span class="brand-text">
           <span class="brand-name">${press.name}</span>
           <span class="brand-tag">${press.tagline}</span>
@@ -872,7 +914,6 @@ export function page(route: Route, cat: Catalogue): TemplateResult {
     <main id="main">${body}</main>
     ${route.kind === "home" ? nothing : signup(true)}
     <footer class="colophon">
-      ${mark("mark")}
       <p class="colophon-name">${press.name}</p>
       <nav class="colophon-links" aria-label="Footer">${links()}<button
         type="button" class="colophon-search" data-search>Search</button></nav>

@@ -39,14 +39,24 @@ test('each names its own pictures, and every one American Paperbacks names is th
     for (const m of read(f).matchAll(/\/american\/(?:art|brand)\/[a-z0-9-]+\.(?:webp|jpg|svg)/g)) assert.ok(existsSync(join(own, m[0])), `${f}: ${m[0]}`);
 });
 
-test('the light look is chosen before the first paint, and both looks name every colour', () => {
+test('light or dark is settled before the first paint, by the reader, else by their device', async () => {
   const css = read('america/src/site.css');
-  const vars = (sel: string) => new Set([...css.slice(css.indexOf(sel)).split('}')[0].matchAll(/(--[a-z0-9-]+):/g)].map(m => m[1]));
-  const dark = vars(':root, .press-lightbox {'), light = vars(':root[data-mode="light"] {');
-  // a colour the light look forgets would keep the dark one's: pale words on white. The soon pill has no
-  // ground of its own and the walnut is the dark look's alone.
-  assert.deepEqual([...dark].filter(v => !light.has(v)), ['--soon', '--wood']);
-  assert.match(read('america/src/look.ts'), /head: `try\{if\(localStorage/);
+  const vars = (sel: string) => [...css.slice(css.indexOf(sel)).split('}')[0].matchAll(/(--[a-z0-9-]+):/g)].map(m => m[1]);
+  // a colour one of them forgets would keep the other's: pale words on white
+  assert.deepEqual(vars(':root {'), vars(':root[data-mode="dark"], .press-lightbox {'));
   assert.match(read('scripts/build.ts'), /<meta name="theme-color"[^\n]*\n\$\{look\.head \?/);
   assert.equal(/head:/.test(read('src/look.ts').split('export const look')[1]), false, 'the press has one look');
+  const { look, LIGHT, DARK, MODE_KEY } = await import('../../press/america/src/look.ts');
+  const open = (kept: string | null | 'refused', device: boolean) => {
+    const root = { dataset: {} as { mode?: string } }, bar = { content: LIGHT };
+    new Function('localStorage', 'matchMedia', 'document', look.head!)(
+      { getItem: (k: string) => { if (kept === 'refused') throw new Error(); return k === MODE_KEY ? kept : null; } },
+      () => ({ matches: device }), { documentElement: root, querySelector: () => bar });
+    return [root.dataset.mode ?? 'light', bar.content];
+  };
+  assert.deepEqual(open(null, true), ['dark', DARK]);
+  assert.deepEqual(open(null, false), ['light', LIGHT]);
+  assert.deepEqual(open('light', true), ['light', LIGHT]);
+  assert.deepEqual(open('dark', false), ['dark', DARK]);
+  assert.deepEqual(open('refused', true), ['dark', DARK]);
 });

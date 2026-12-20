@@ -2,7 +2,7 @@
 // faces (what each field means is ../../src/look.ts). Change any of it here: the press never reads it.
 import type { Look } from "../../src/look.ts";
 
-/** The dark look's page and the light one's, for the browser's bar, and where the choice is kept (mode.ts). */
+/** The page's ground in dark and in light, for the browser's bar, and where a reader's choice is kept (mode.ts). */
 export const DARK = "#0b1221";
 export const LIGHT = "#ffffff";
 export const MODE_KEY = "ap-mode";
@@ -11,10 +11,12 @@ const caslon = { licence: "america/fonts/libre-caslon-LICENSE", licenceAs: "libr
 
 export const look: Look = {
   css: "america/src/site.css",
-  themeColor: DARK,
+  themeColor: LIGHT,
   onePage: true,
-  head: `try{if(localStorage.getItem("${MODE_KEY}")==="light"){document.documentElement.dataset.mode="light";`
-    + `document.querySelector('meta[name="theme-color"]').content="${LIGHT}"}}catch(e){}`,
+  // Before the first paint: the reader's own choice if they have made one, else what their device asks for.
+  head: `(function(m){try{m=localStorage.getItem("${MODE_KEY}")||m}catch(e){}`
+    + `if(m==="dark"){document.documentElement.dataset.mode=m;document.querySelector('meta[name="theme-color"]').content="${DARK}"}`
+    + `})(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")`,
   faces: [
     { from: "america/fonts/libre-caslon-text-latin-400-normal.woff2", css: "/assets/fonts/caslon-400.woff2", as: "caslon-400",
       ...caslon, preload: true },

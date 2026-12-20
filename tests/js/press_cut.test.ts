@@ -6,13 +6,13 @@
  * or a renamed title leaving the cut's carousel naming nothing. Runs on the real content. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { nothing, type TemplateResult } from 'lit';
 import { cutCatalogue, type Site } from '../../press/src/cut.ts';
 import { validateCatalogue } from '../../press/src/validate.ts';
-import { page, routeOf, sections, shelves } from '../../press/america/src/views.ts';
+import { TINTS, page, routeOf, sections, shelves } from '../../press/america/src/views.ts';
 import { page as pressPage } from '../../press/src/views.ts';
 import type { Catalogue } from '../../press/src/types.ts';
 
@@ -73,13 +73,34 @@ test('one page holds every book, and each stop of its menu is a place on it', ()
   // owner, 2026-12-20: "one single overview page (front page website) and book view if you click a book. nothing hidden"
   const h = flat(page({ kind: 'home' }, cat));
   const bar = /<nav class="filter"[\s\S]*?<\/nav>/.exec(h)![0];
-  const stops = [...bar.matchAll(/<a href="#([^"]+)">([^<]+)</g)].map(m => [m[1], m[2]]);
+  const stops = [...bar.matchAll(/<a href="#([^"]+)">([\s\S]*?)<\/a>/g)].map(m => [m[1], m[2].replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim()]);
   assert.deepEqual([stops[0][1], stops[1][1], stops.at(-2)![1], stops.at(-1)![1]],
     ['Featured', 'The Colonies', 'Philosophers of Freedom', 'Schoolhouse']);
   for (const [id] of stops) assert.equal([...h.matchAll(new RegExp(` id="?${id}[">\\s]`, 'g'))].length, 1, id);
   for (const t of cat.titles) assert.ok(h.includes(`class="card-link" href="/titles/${t.slug}/"`), t.slug);
   assert.deepEqual(sections(cat).map(s => s.id), stops.slice(1).map(s => s[0]));
-  assert.ok(bar.includes('search-btn-chip') && bar.includes('search-btn-bar'));
+  assert.ok(bar.includes('search-btn-bar'));
+});
+
+test('every featured book lights its own card, deep enough for white words', () => {
+  // a book featured without its pair falls to the default blue in silence, whatever its cover
+  const deep = (hex: string) => {
+    const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 1.05 / (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] + 0.05);
+  };
+  for (const slug of cat.press.featured) {
+    assert.ok(TINTS[slug], slug);
+    assert.ok(deep(TINTS[slug][1]) >= 7, `${slug}: ${TINTS[slug][1]}`);
+  }
+});
+
+test('every section has its woodcut, last on its last shelf', () => {
+  // a section whose part is renamed would lose its cut in silence, and its short row would end in nothing
+  const h = flat(page({ kind: 'home' }, cat));
+  const cuts = [...h.matchAll(/url\((\/american\/cuts\/[a-z-]+\.webp)\)/g)].map(m => m[1]);
+  assert.equal(cuts.length, sections(cat).length);
+  assert.equal(new Set(cuts).size, cuts.length);
+  for (const c of cuts) assert.ok(existsSync(new URL(`../../press/america/static${c}`, import.meta.url)), c);
 });
 
 test('no shelf has a page, and nothing links to one', () => {

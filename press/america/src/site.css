@@ -1,42 +1,15 @@
-/* American Paperbacks. One page, two looks (owner, 2026-12-20): the dark one, "Banner in the sky",
-   is the default, and the light one, "Pamphleteer", is the switch after Search (src/mode.ts sets
-   <html data-mode="light">). Every colour is a variable named here, twice; what each look draws of its
-   own stands at the foot of this file ("The two looks"). */
+/* American Paperbacks. One design, "Pamphleteer", in light and in dark (owner, 2026-12-20): wood type,
+   Franklin's snake, and the books on a band of colour. The reader's device says which, until they press
+   the switch after Search (src/mode.ts, <html data-mode="dark">). Every colour is a variable named here,
+   once for each, and no rule below asks which is on. */
 /* Libre Caslon Text (SIL OFL 1.1): Caslon's letter, in which John Dunlap set the first printing of
-   the Declaration. Both looks read in it. */
+   the Declaration. All of it reads in it. */
 @font-face { font-family: "Caslon"; font-weight: 400; font-style: normal; font-display: swap;
   src: url("/assets/fonts/caslon-400.woff2") format("woff2"); }
 @font-face { font-family: "Caslon"; font-weight: 400; font-style: italic; font-display: swap;
   src: url("/assets/fonts/caslon-400-italic.woff2") format("woff2"); }
 
-:root, .press-lightbox {
-  color-scheme: dark;
-  --bg: #0b1221;
-  --surface: #131d31;
-  --cream: #1b2740;
-  --cream-2: #24324f;
-  --ink: #f5eddf;
-  --ink-soft: #ded6c8;
-  --muted: #c8c4bd;
-  --muted-c: #a9b0bd;
-  --faint: #98a1b2;
-  --rule: #2c3954;
-  --accent: #d8b061;
-  --accent-2: #ecd09a;
-  --gold: #d8b061;
-  --gold-on: #1d1505;
-  --buy: #d8b061;
-  --buy-on: #1d1505;
-  --hard: #a8382c;
-  --hard-on: #fff4e6;
-  --kindle: #2f4b7c;
-  --kindle-on: #f3f1ea;
-  --soon: transparent;
-  --soon-on: #c8c4bd;
-  --shade: #000;
-  --wood: linear-gradient(#6d4a31, #4f3221 35%, #38220f);
-}
-:root[data-mode="light"] {
+:root {
   color-scheme: light;
   --bg: #ffffff;
   --surface: #ffffff;
@@ -60,16 +33,47 @@
   --kindle-on: #0c0c0c;
   --soon-on: #3a3a3a;
   --shade: #33302b;
+  --mark: #0c0c0c;
+  --snake: #0c0c0c;
+}
+/* The picture viewer is dark in both. */
+:root[data-mode="dark"], .press-lightbox {
+  color-scheme: dark;
+  --bg: #0b1221;
+  --surface: #131d31;
+  --cream: #1b2740;
+  --cream-2: #24324f;
+  --ink: #f5eddf;
+  --ink-soft: #ded6c8;
+  --muted: #c8c4bd;
+  --muted-c: #a9b0bd;
+  --faint: #98a1b2;
+  --rule: #2c3954;
+  --accent: #d8b061;
+  --accent-2: #ecd09a;
+  --gold: #d8b061;
+  --gold-on: #1d1505;
+  --buy: #d8b061;
+  --buy-on: #1d1505;
+  --hard: #a8382c;
+  --hard-on: #fff4e6;
+  --kindle: #2f4b7c;
+  --kindle-on: #f3f1ea;
+  --soon-on: #c8c4bd;
+  --shade: #000;
+  --mark: #d8b061;
+  --snake: #d8b061;
 }
 :root {
   --font-serif: "Caslon", "Big Caslon", Georgia, 'Palatino Linotype', serif;
   --font-caps: var(--font-serif);
   --font-sans: var(--font-serif);
+  --soon: transparent;
   --radius: 3px;
   --shadow-1: 0 1px 2px color-mix(in srgb, var(--shade) 40%, transparent);
   --shadow-2: 0 6px 16px color-mix(in srgb, var(--shade) 45%, transparent);
   --page-pad: clamp(16px, 4vw, 32px);
-  --measure: 1160px;
+  --measure: 1304px;
   --dot: circle(50% at 50% 50%);
 }
 
@@ -103,7 +107,6 @@ p { overflow-wrap: break-word; }
 }
 .brand { display: flex; align-items: center; gap: 14px; color: var(--ink); text-decoration: none; min-width: 0; }
 .brand:hover { color: var(--ink); }
-.mark { width: auto; height: 52px; flex: none; }
 .brand-text { display: flex; flex-direction: column; min-width: 0; }
 .brand-name { font: 500 1.3rem/1.15 var(--font-caps); color: var(--gold); }
 .brand-tag { font: 0.8rem/1.3 var(--font-sans); color: var(--faint); }
@@ -159,106 +162,96 @@ p { overflow-wrap: break-word; }
 .soon-small { padding: 7px 14px; font-size: 0.85rem; }
 .avail { background: var(--buy); color: var(--buy-on); }
 
-/* Featured reads: a row of large slides that scrolls and snaps (a phone swipes it natively).
-   Each slide is a cover on a blurred wash of itself, its words beside it. Once the client is
-   live (.is-live, src/carousel.ts) a slide's words wait off-stage until it is the one in view,
-   then rise in one after another; without the client every slide simply shows. */
-.featured { margin: 8px 0 24px; }
+/* Featured reads: a row of cards that scrolls and snaps (a phone swipes it natively). Each card is lit in
+   two colours out of its book's own cover (src/views.ts TINTS), the book at the left, its words beside it.
+   The card in view is as wide as the column, and the row is as wide as the window, fading out on a wide one.
+   Once the client is live (.is-live, src/carousel.ts) the book before stands at its card's far edge and the
+   book after at its near one, so a book looks in from either side, and a card's words wait until it is the
+   one in view; without the client every card simply shows. */
+.featured { margin: 0; scroll-margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr); }
 .featured-track {
-  display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto;
-  scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain;
-  scrollbar-width: none; border-radius: 14px; position: relative;
-  box-shadow: 0 24px 60px color-mix(in srgb, var(--shade) 55%, transparent); outline-offset: 4px;
+  --gap: 16px; --peek: max(var(--page-pad), calc((100vw - var(--measure)) / 2 + var(--page-pad)));
+  display: grid; grid-auto-flow: column; grid-auto-columns: 100%; gap: var(--gap); grid-row: 2; grid-column: 1;
+  margin-inline: calc(50% - 50vw); padding-inline: var(--peek); scroll-padding-inline: var(--peek);
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain;
+  scrollbar-width: none; position: relative; outline-offset: -2px;
+  -webkit-mask: linear-gradient(90deg, transparent calc(var(--peek) - 660px), #000 calc(var(--peek) - 410px) calc(100% - var(--peek) + 410px), transparent calc(100% - var(--peek) + 660px));
+  mask: linear-gradient(90deg, transparent calc(var(--peek) - 660px), #000 calc(var(--peek) - 410px) calc(100% - var(--peek) + 410px), transparent calc(100% - var(--peek) + 660px));
 }
 .featured-track::-webkit-scrollbar { display: none; }
 .slide {
+  --ink: #fff; --ink-soft: #fbf8f3; --muted-c: #f3eee6; --soon-on: #fff; --gold: #fff; --accent: #fff;
+  --buy: #fff; --buy-on: #0c0c0c; --lit: #5d7299; --deep: #1f2c4d;
   scroll-snap-align: start; scroll-snap-stop: always; position: relative; overflow: hidden; min-width: 0;
-  display: grid; grid-template-columns: minmax(180px, 300px) 1fr; gap: clamp(24px, 5vw, 56px); align-items: center;
-  padding: clamp(28px, 5vw, 56px); background: color-mix(in srgb, var(--surface) 50%, transparent); isolation: isolate;
+  container-type: inline-size; display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 72px; align-items: center;
+  padding: 44px 88px; border-radius: 16px; color: var(--ink);
+  background: radial-gradient(90cqi 130% at 12% 0, var(--lit), transparent 72%) var(--deep);
   /* A held finger swipes: no iOS link preview, no Android image menu, no text selection to
      take the gesture over. */
   -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
 }
 .slide img { -webkit-user-drag: none; }
+.slide:not(.is-active) { cursor: pointer; }
 /* A mouse can drag the row (src/carousel.ts): a hand to show it, and no snapping while it moves. */
 @media (hover: hover) and (pointer: fine) { .featured-track { cursor: grab; } }
 .featured-track.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
 .featured-track.is-dragging a { pointer-events: none; }
-/* The wash: the cover itself, blurred, a little transparent so the page's painting shows faintly
-   through it. */
-.slide-wash { position: absolute; inset: -40px; z-index: -1; opacity: 0.7; }
-.slide-wash img { width: 100%; height: 100%; object-fit: cover; filter: blur(42px) saturate(1.3) brightness(0.55); transform: scale(1.15); }
-.slide-wash::after { content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 15%, transparent), color-mix(in srgb, var(--bg) 72%, transparent) 55%); }
-.slide-cover { display: block; }
-.slide-cover .cover img { box-shadow: 0 22px 50px color-mix(in srgb, var(--shade) 70%, transparent); }
+.slide-cover { display: block; transition: transform 0.6s cubic-bezier(.2, .7, .2, 1); }
+.slide-cover .cover img { border-radius: 1px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35), 0 18px 36px rgba(0, 0, 0, 0.38); }
+.featured.is-live .slide.is-before .slide-cover { transform: translateX(calc(100cqi - 100%)); }
 .slide-text { min-width: 0; }
-.slide-kicker { margin: 0 0 12px; font: 600 0.78rem/1.4 var(--font-sans);  color: var(--gold); }
-.slide-title { margin: 0; font-weight: normal; font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.12; }
+.slide-kicker { margin: 0 0 12px; font: 1rem/1.4 var(--font-serif); color: var(--muted-c); }
+.slide-title { margin: 0; font-weight: normal; font-size: clamp(1.8rem, 4.2vw, 3.2rem); line-height: 1.08; text-wrap: balance; }
 .slide-title a { color: var(--ink); text-decoration: none; }
-.slide-title a:hover { color: var(--gold); }
-.slide-sub { margin: 10px 0 0; font-style: italic; font-size: 1.1rem; line-height: 1.4; color: var(--ink-soft); }
-.slide-author { margin: 12px 0 0; font: 0.82rem var(--font-sans);  color: var(--muted-c); }
-.slide-lead { margin: 18px 0 0; max-width: 58ch; color: var(--ink-soft); font-size: 1.05rem;
-  display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.slide-title a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.slide-sub { margin: 12px 0 0; font-size: 1.15rem; line-height: 1.4; color: var(--ink-soft); }
+.slide-author { margin: 8px 0 0; font: 1rem/1.4 var(--font-serif); color: var(--muted-c); }
+.slide-lead { margin: 20px 0 0; max-width: 56ch; color: var(--ink-soft); font-size: 1.05rem;
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .slide-actions { margin: 24px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
-.slide-more { font: 0.9rem var(--font-sans); color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--muted-c); }
-.slide-more:hover { color: var(--ink); }
-.slide-more::after { content: " →"; }
+.slide-more { font: 1rem/1.4 var(--font-serif); color: var(--ink); text-decoration: none; border-bottom: 1px solid; }
+.featured.is-live .slide-text { opacity: 0; transition: opacity 0.25s; }
+.featured.is-live .slide.is-active .slide-text { opacity: 1; transition: opacity 0.5s 0.15s; }
 
-/* The entrance: the cover settles and lifts, the words rise in turn. */
-.featured.is-live .slide .cover img { transform: scale(0.92) rotate(-1.5deg); opacity: 0.6;
-  transition: transform 0.9s cubic-bezier(.2, .7, .2, 1), opacity 0.9s ease; }
-.featured.is-live .slide.is-active .cover img { transform: none; opacity: 1; }
-.featured.is-live .slide-text > * { opacity: 0; transform: translateY(14px);
-  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(.2, .7, .2, 1); }
-.featured.is-live .slide.is-active .slide-text > * { opacity: 1; transform: none; }
-.featured.is-live .slide.is-active .slide-text > :nth-child(2) { transition-delay: 0.08s; }
-.featured.is-live .slide.is-active .slide-text > :nth-child(3) { transition-delay: 0.16s; }
-.featured.is-live .slide.is-active .slide-text > :nth-child(4) { transition-delay: 0.24s; }
-.featured.is-live .slide.is-active .slide-text > :nth-child(5) { transition-delay: 0.32s; }
-.featured.is-live .slide.is-active .slide-text > :nth-child(6) { transition-delay: 0.4s; }
-.featured.is-live .slide-wash { opacity: 0; transition: opacity 1.2s ease; }
-.featured.is-live .slide.is-active .slide-wash { opacity: 0.7; }
-
-.featured-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 16px 0; }
+.featured-nav { display: contents; }
 .featured-step {
-  width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--rule); background: var(--surface);
-  color: var(--ink); font: 1.5rem/1 var(--font-serif); cursor: pointer; display: grid; place-items: center; padding: 0 0 3px;
+  width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--rule); background: var(--bg);
+  color: var(--ink); cursor: pointer; display: grid; place-items: center; padding: 0;
 }
-.featured-step:hover { border-color: var(--gold); color: var(--gold); }
+.featured-step svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.featured-step:hover { border-color: var(--ink); }
+/* With room, an arrow stands on each edge of the card in view. A phone has the swipe and the dots. */
+@media (min-width: 721px) {
+  .featured-step { grid-row: 2; grid-column: 1; align-self: center; z-index: 1; }
+  .featured-step[data-step="-1"] { justify-self: start; margin-left: -34px; }
+  .featured-step[data-step="1"] { justify-self: end; margin-right: -34px; }
+}
 /* Each dot is a 24px target (WCAG 2.5.8) drawn as a small pill inside it. */
-.featured-dots { display: flex; }
+.featured-dots { grid-row: 3; display: flex; justify-content: center; margin-top: 12px; }
 .featured-dot { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer;
   display: grid; place-items: center; }
 .featured-dot::before { content: ""; width: 9px; height: 9px; border-radius: 999px; background: var(--rule); }
 .featured-dot[aria-current] { width: 34px; }
 .featured-dot[aria-current]::before { width: 26px; background: var(--gold); }
+@media (max-width: 1000px) { .slide { grid-template-columns: 220px minmax(0, 1fr); gap: 40px; padding: 32px 48px; } .slide-lead { -webkit-line-clamp: 3; } }
+/* On a phone, a short card: the book, and beside it its name and the way in. */
+@media (max-width: 720px) {
+  .featured-track { --gap: 10px; --peek: 24px; }
+  .slide { grid-template-columns: minmax(104px, 36%) minmax(0, 1fr); gap: 18px; padding: 18px; }
+  .slide-kicker { margin-bottom: 6px; font-size: 0.9rem; }
+  /* the longest title would set every card's height: past three lines its cover says the rest */
+  .slide-title { font-size: clamp(1.25rem, 5.6vw, 1.6rem); line-height: 1.12; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .slide-sub, .slide-lead { display: none; }
+  .slide-author { font-size: 0.95rem; }
+  .slide-actions { margin-top: 12px; gap: 4px 14px; font-size: 0.95rem; }
+  .slide-actions :is(.soon, .slide-more) { font-size: inherit; }
+  .featured-step { display: none; }
+}
 
 
 /* The filter: chips where there is room, the native menu on a phone. A rounded bar that sticks
    just below the top of the window while a long shelf scrolls past, so another collection is
    always one press away. */
-.filter {
-  position: sticky; top: 10px; z-index: 1; margin: 0 0 8px;
-  padding: 10px 12px; border: 1px solid var(--rule); border-radius: 16px;
-  background: var(--surface);
-  box-shadow: 0 10px 28px color-mix(in srgb, var(--shade) 45%, transparent);
-  transform: translateZ(0);
-}
-.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.chips a {
-  display: inline-block; padding: 6px 14px; border: 1px solid var(--rule); border-radius: var(--radius);
-  font: 0.85rem var(--font-sans); color: var(--muted); text-decoration: none; white-space: nowrap;
-}
-.chips a:hover { color: var(--ink); border-color: var(--muted-c); }
-.chips a[aria-current] { background: var(--gold); border-color: var(--gold); color: var(--gold-on); font-weight: 600; }
-.filter-menu { display: none; align-items: center; gap: 10px; font: 0.8rem var(--font-sans); color: var(--faint);
-   }
-.filter-menu select {
-  flex: 1; min-width: 0; padding: 9px 12px; border: 1px solid var(--rule); border-radius: var(--radius);
-  background: var(--surface); color: var(--ink); font: 16px var(--font-sans); letter-spacing: 0; text-transform: none;
-}
 
 /* A collection's run of the shelf: its name (a link to its page), its tagline, a head per part. */
 .collection { margin-top: 56px; }
@@ -281,7 +274,6 @@ p { overflow-wrap: break-word; }
 .head-line-toc .anchor { margin-top: -7px; }
 :root:has(main > .filter) { --stick: 100px; }
 @media (max-width: 720px) { :root:has(main > .filter) { --stick: 72px; } }
-.featured { scroll-margin-top: 24px; }
 .collection-head, .part-head, .book-toc h3 { scroll-margin-top: calc(var(--stick, 0px) + 20px); }
 .anchor {
   flex: none; display: inline-flex; align-items: center; justify-content: center;
@@ -597,8 +589,7 @@ p { overflow-wrap: break-word; }
 .contact-status { margin: 0; font: 0.9rem var(--font-sans); color: var(--muted); }
 .contact-status:empty { display: none; }
 
-/* The mailing list on the home page: one quiet panel between the featured reads and the
-   shelves, its field and button on one line (wrapping on a narrow phone), the consent line
+/* The mailing list on the home page: one quiet panel after the shelves, its field and button on one line (wrapping on a narrow phone), the consent line
    under them, and the way to leave the list folded away beneath. Every field is 16px, so a
    phone never zooms in on focus. */
 .signup { max-width: 680px; margin: 64px auto 0; }
@@ -674,7 +665,6 @@ p { overflow-wrap: break-word; }
   width: 100%; padding: 36px var(--page-pad) 48px;
   display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
 }
-.colophon .mark { height: 64px; }
 .colophon-name { margin: 6px 0 0; font: 500 0.95rem var(--font-caps); color: var(--gold); }
 .colophon-links { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font: 0.85rem var(--font-sans); }
 .colophon-links a, .colophon-search { display: inline-flex; align-items: center; min-height: 24px; color: var(--faint); text-decoration: none; }
@@ -682,11 +672,6 @@ p { overflow-wrap: break-word; }
 .colophon-links a:hover, .colophon-search:hover { color: var(--ink); }
 
 @media (max-width: 720px) {
-  .slide { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 22px; padding: 28px 20px 30px; }
-  .slide-cover { width: 56%; max-width: 230px; }
-  .slide-wash::after { background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 15%, transparent), color-mix(in srgb, var(--bg) 75%, transparent) 50%); }
-  .slide-lead { -webkit-line-clamp: 4; margin-left: auto; margin-right: auto; }
-  .slide-actions { justify-content: center; }
   .book { grid-template-columns: 1fr; gap: 28px; }
   /* one column: the cover centred, its part's words under it in the flow at the text's width */
   .book-cover { position: static; }
@@ -699,25 +684,18 @@ p { overflow-wrap: break-word; }
   .hero { padding: 32px 0 28px; }
   /* A card's cover never outgrows the book page's own (260px at this width): a card stops
      at 230px and stands centred in its column, under the centred motto. */
-  .shelf { justify-items: center; }
-  .chips { display: none; }
-  .filter-menu { display: flex; }
-}
+  }
 @media (max-width: 480px) {
   body { font-size: 17px; }
   .masthead { padding-top: 14px; padding-bottom: 14px; }
-  .mark { height: 46px; }
   /* A long head ("Lérins Newman Collection") keeps one line and its rules on a phone. */
   .rule-head { gap: 12px; text-align: center; }
-  .shelf { gap: 32px 16px; }
   .card-buy .soon-small { flex: 1 1 auto; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gallery-item { transition: none; }
   .featured-track, .cover-track { scroll-behavior: auto; }
-  .featured.is-live .slide .cover img, .featured.is-live .slide-text > *, .featured.is-live .slide-wash {
-    transition: none; transform: none; opacity: 1; }
-  .featured.is-live .slide-wash { opacity: 0.7; }
+  .slide-cover, .featured.is-live .slide .slide-text { transition: none; }
   .press-lightbox.is-closing::backdrop { transition: none; }
 }
 
@@ -780,13 +758,8 @@ p { overflow-wrap: break-word; }
 @media (hover: none) { .search-btn kbd { display: none; } .search-btn { padding-right: 12px; } }
 /* the bar: on a desktop the search is the chips' last, a chip like them with its key; on a phone,
    where the chips give way to the menu, a round magnifier beside it */
-.search-btn-chip { padding: 5px 8px 5px 13px; }
-.search-btn-bar { display: none; }
 @media (max-width: 720px) {
-  .filter { display: flex; align-items: center; gap: 10px; }
-  .filter-menu { flex: 1; min-width: 0; }
-  .search-btn-bar { display: inline-flex; flex: none; }
-  .search-btn-bar, .search-btn-top { width: 42px; height: 42px; padding: 0; justify-content: center; }
+    .search-btn-bar, .search-btn-top { width: 42px; height: 42px; padding: 0; justify-content: center; }
   .search-btn-bar .search-btn-text, .search-btn-top .search-btn-text, .search-btn kbd { display: none; }
   .masthead { position: relative; }
   .masthead:has(.search-btn-top) .brand { margin-right: 52px; }
@@ -1021,8 +994,8 @@ html.press-lightbox-open { overflow: hidden; }
 }
 
 /* ---------------------------------------------------------------------------------------------
-   The two looks. What follows is laid over the plain page above: first what both share, then the
-   dark look's painting, gilt and walnut, then the light look's ink and red.
+   Pamphleteer. What follows is laid over the plain page above. Wood type across the page, Franklin's
+   snake of 1754 under it, heavy rules, and one colour for the books to stand on.
    --------------------------------------------------------------------------------------------- */
 body { font-size: 17px; line-height: 1.7; }
 .card-title, .slide-title, .book h1 { letter-spacing: -0.005em; }
@@ -1040,80 +1013,130 @@ body { font-size: 17px; line-height: 1.7; }
 .soon-small { padding: 3px 10px; font-size: 0.8rem; font-weight: 400; }
 .avail { border-color: var(--buy); background: var(--buy); color: var(--buy-on); }
 .btn-send, .btn-send:hover { border-color: var(--buy); background: var(--buy); color: var(--buy-on); }
-.btn-kindle, .btn-kindle:hover { border-color: color-mix(in srgb, var(--kindle-on) 55%, transparent); }
+.btn-kindle, .btn-kindle:hover { border-color: var(--kindle-on); }
 
 /* The masthead: the name, the doors, the search and the switch. */
-.masthead { width: calc(100% - 2 * var(--page-pad)); max-width: calc(var(--measure) - 2 * var(--page-pad)); border-bottom: 1px solid var(--rule); padding: 16px 0; }
-.mark { height: 44px; width: auto; }
-.brand-name { font: 400 1.35rem/1.1 var(--font-serif); color: var(--ink); letter-spacing: 0; }
+.masthead { width: calc(100% - 2 * var(--page-pad)); max-width: calc(var(--measure) - 2 * var(--page-pad)); border-bottom: 3px solid var(--ink); padding: 16px 0; }
+.brand-tag { margin-top: 5px; font: 0.9rem/1.3 var(--font-serif); color: var(--ink); }
+/* The name in wood type: the words stay in the page, and the drawing of them is their shape. */
+.wordmark, .brand-name, .colophon-name {
+  margin: 0; color: transparent; overflow: hidden; white-space: nowrap; font-size: 0; letter-spacing: 0;
+  aspect-ratio: 4858 / 481; background: var(--ink);
+  -webkit-mask: url("/american/brand/wordmark.svg") left center / 100% 100% no-repeat;
+  mask: url("/american/brand/wordmark.svg") left center / 100% 100% no-repeat;
+}
+.wordmark { width: min(100%, 1240px); }
+.brand-name { width: clamp(190px, 24vw, 300px); }
+.colophon-name { width: 240px; }
 .nav { align-items: center; gap: 6px 24px; font-size: 1rem; }
 .nav a { font-family: var(--font-serif); color: var(--ink); }
+.nav a[aria-current="page"] { border-color: var(--mark); }
+.search-btn-top { border: 0; padding: 4px 0; color: var(--ink); font-size: 1rem; }
+.search-btn-top kbd { display: none; }
+.search-btn svg { color: currentColor; }
 .mode-btn {
   display: inline-grid; place-items: center; width: 40px; height: 40px; margin: 0 -8px 0 -14px; padding: 0;
   border: 0; border-radius: 3px; background: none; color: inherit; cursor: pointer; touch-action: manipulation;
 }
 .mode-btn:hover { color: var(--gold); }
 .mode-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.mode-moon, [data-mode="light"] .mode-sun { display: none; }
-[data-mode="light"] .mode-moon { display: block; }
+.mode-sun, [data-mode="dark"] .mode-moon { display: none; }
+[data-mode="dark"] .mode-sun { display: block; }
 
 /* Home opens on the hero, the width of the window, and the hero carries the name: the masthead lies
    over it and leaves its own name out. */
 #app:has(.hero) .masthead { position: absolute; left: 0; right: 0; z-index: 3; border: 0; }
 #app:has(.hero) .brand { display: none; }
 #app:has(.hero) .nav { margin-left: auto; }
-.hero { margin-inline: calc(50% - 50vw); padding: 0 var(--page-pad); position: relative; isolation: isolate; }
-.hero-eagle { width: clamp(150px, 17vw, 230px); height: auto; }
-.wordmark { margin: 0; text-transform: none; letter-spacing: 0; color: var(--ink); }
-.hero-tag { margin: 0; }
+.hero {
+  margin-inline: calc(50% - 50vw); padding: 76px var(--page-pad) 0;
+  display: flex; flex-direction: column; align-items: center;
+}
+.hero-tag { margin: 14px 0 0; font-size: clamp(1.25rem, 2.7vw, 2.1rem); line-height: 1.2; color: var(--ink); }
+.frieze {
+  width: min(100%, 1240px); aspect-ratio: 2480 / 343; margin-top: 8px; background: var(--ink);
+  -webkit-mask: url("/american/cuts/frieze.webp") center / 100% 100% no-repeat;
+  mask: url("/american/cuts/frieze.webp") center / 100% 100% no-repeat;
+}
 
-.rule-head { margin: 56px 0 22px; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; color: var(--ink); }
+.rule-head { margin: 40px 0 20px; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; color: var(--ink); }
 .rule-head::before, .rule-head::after { content: none; }
 .signup .rule-head { font-size: 1.3rem; }
 
-/* The shelves: every cover stands on one line, whatever its shape, so a row has one floor. */
-.shelf { gap: 44px 0; margin-inline: -14px; overflow-x: clip; }
-.card { max-width: none; gap: 10px; }
-.card-link, .card-buy { padding-inline: 14px; }
-.card-link .cover { position: relative; display: flex; align-items: flex-end; aspect-ratio: 1000 / 1510; margin: 0 -14px 24px; padding-inline: 14px; }
-.card-link .cover img { border-radius: 1px; }
-/* The row's last shelf board (or red band) runs on to the page's edge, where .shelf cuts it, so three books
-   stand on a whole shelf. It is drawn inside the last book's link, so it takes no press. */
-.card-link .cover::after { pointer-events: none; }
 .card-title { font-size: 1.08rem; }
 .card-sub { font-size: 0.86rem; }
 .card-no, .card-author { font: 0.84rem/1.4 var(--font-sans); }
 .card-no { color: var(--faint); }
 .head-line-c { justify-content: flex-start; }
 .head-line-c::before { content: none; }
-.collection-head, .collection-tag { text-align: left; }
-.collection-head { font-weight: 400; color: var(--ink); }
-.collection-head { font-size: clamp(1.5rem, 3vw, 2rem); }
 .part-head { font: 400 1.35rem/1.25 var(--font-serif); color: var(--ink); }
 
-/* The filter: words, the one in force underlined. */
-.filter { padding-inline: 0; border-radius: 0; border-width: 1px 0; box-shadow: none; top: 0; background: var(--bg); }
-.chips { gap: 0 20px; align-items: center; justify-content: flex-start; }
-.search-btn-chip { padding: 6px 4px; }
-.search-btn-chip :is(.search-btn-text, kbd) { display: none; }
-.chips a { padding: 7px 0 4px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; font: 0.95rem var(--font-serif); color: var(--muted); }
-.chips a:hover { border-color: var(--rule); }
-.chips a[aria-current] { background: none; color: var(--ink); border-color: var(--gold); font-weight: 400; }
-.search-btn-chip { border-color: transparent; }
 
-/* The carousel: the book stands at the left, its words beside it. */
-.featured { margin: 0; }
-.featured-track { border-radius: 0; box-shadow: none; }
-.slide { align-items: end; padding: 28px clamp(16px, 5vw, 64px) 0; background: none; gap: clamp(24px, 6vw, 80px); }
-.slide-wash { display: none; }
-.slide-cover .cover img { border-radius: 1px; }
-.slide-text { align-self: center; padding-bottom: 24px; }
-.slide-kicker { font: 1rem/1.4 var(--font-serif); color: var(--muted-c); }
-.slide-sub { font-style: normal; }
-.slide-title { font-size: clamp(1.8rem, 4.4vw, 3.1rem); }
-.slide-author { font-size: 0.95rem; }
-.slide-more::after { content: none; }
-.featured.is-live .slide .cover img { transform: none; }
+/* The menu: Franklin's snake of 1754, a section to each piece. One whole snake lies along the list, and a
+   sliver of the page's own ground cuts it at the head of each piece, until src/chipspy.ts joins it. */
+.filter {
+  position: sticky; top: 0; z-index: 2; margin: 24px calc(50% - 50vw) 0; padding: 0 max(var(--page-pad), calc((100vw - var(--measure)) / 2 + var(--page-pad)));
+  display: flex; align-items: center; gap: 4px; background: var(--bg); border-bottom: 1px solid var(--rule);
+}
+.snake { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.snake::-webkit-scrollbar { display: none; }
+.chips {
+  --read: 0%; list-style: none; margin: 0; padding: 48px 0 8px; display: flex; justify-content: space-between;
+  position: relative; width: max-content; min-width: 100%; isolation: isolate;
+}
+.chips::before {
+  content: ""; position: absolute; inset: 12px 0 auto; height: 32px; z-index: -1;
+  background: linear-gradient(90deg, var(--gold) var(--read), var(--ink) 0);
+  -webkit-mask: url("/american/brand/join.svg") 0 0 / 100% 100% no-repeat; mask: url("/american/brand/join.svg") 0 0 / 100% 100% no-repeat;
+}
+.chips li { position: relative; display: flex; flex: 1 0 auto; justify-content: center; }
+.chips li + li::before {
+  content: ""; position: absolute; left: -4px; top: -40px; width: 9px; height: 40px; background: var(--bg);
+  transform: skewX(-14deg); transition: transform 0.4s cubic-bezier(.2, .7, .2, 1); pointer-events: none;
+}
+.chips li.is-joined::before { transform: skewX(-14deg) scaleX(0); }
+.chips a {
+  display: grid; place-items: center; margin-top: -48px; padding: 48px 5px 0; min-height: 88px; text-align: center; white-space: nowrap;
+  font: 0.86rem/1.2 var(--font-serif); color: var(--muted); text-decoration: none;
+}
+@media (max-width: 1240px) {
+  /* more snake than window: it runs off the edge, faded, and follows the reader along */
+  .snake { -webkit-mask: linear-gradient(90deg, transparent, #000 20px calc(100% - 32px), transparent); mask: linear-gradient(90deg, transparent, #000 20px calc(100% - 32px), transparent); }
+  .chips { padding-inline: 12px; }
+  .chips a { font-size: 0.95rem; padding-inline: 10px; }
+}
+.chips a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.chips a[aria-current] { color: var(--gold); }
+.search-btn-bar { flex: none; width: 44px; height: 44px; padding: 0; justify-content: center; border: 0; }
+.search-btn-bar :is(.search-btn-text, kbd) { display: none; }
+
+/* A section opens like a title page of the day: a heavy rule and a light one, the name large, its years
+   apart. Its books stand in ruled columns, and its woodcut fills what the last row leaves. */
+.collection { margin-top: 72px; padding-top: 28px; border-top: 4px solid var(--ink); position: relative; }
+.collection::before { content: ""; position: absolute; inset: 3px 0 auto; border-top: 1px solid var(--ink); }
+.featured + .filter + .collection { margin-top: 48px; }
+.collection-head { text-align: left; font: 400 clamp(2.4rem, 6vw, 4.4rem)/1 var(--font-serif); letter-spacing: -0.015em; color: var(--ink); }
+.years { display: inline-block; margin-left: 0.5em; font-size: 0.42em; letter-spacing: 0; color: var(--gold); white-space: nowrap; }
+.own-words { margin-left: 0.15em; color: var(--ink-soft); }
+.collection-tag { margin: 14px 0 0; text-align: left; font-size: 1.2rem; }
+.shelf { --cols: 5; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 0; margin: 28px -16px 0; overflow-x: clip; }
+.card, .cut { position: relative; max-width: none; padding: 8px 16px 36px; }
+.card::before, .cut::before { content: ""; position: absolute; left: -1px; top: 0; bottom: 0; border-left: 1px solid var(--rule); }
+.card { gap: 10px; }
+.card-link .cover { margin: 0 0 10px; display: flex; align-items: flex-end; }
+.card-link .cover img { border-radius: 1px; box-shadow: 0 1px 2px color-mix(in srgb, var(--shade) 45%, transparent), 0 8px 18px color-mix(in srgb, var(--shade) 28%, transparent); }
+.cut { display: grid; grid-column: auto / -1; min-height: 240px; }
+.cut span { background: var(--ink); -webkit-mask: var(--cut) center / contain no-repeat; mask: var(--cut) center / contain no-repeat; max-height: 320px; }
+.cut:nth-child(5n+1) { grid-column: span 5; } .cut:nth-child(5n+2) { grid-column: span 4; } .cut:nth-child(5n+3) { grid-column: span 3; } .cut:nth-child(5n+4) { grid-column: span 2; } .cut:nth-child(5n+5) { grid-column: span 1; }
+@media (max-width: 1000px) { .shelf { --cols: 4; } .cut:nth-child(4n+1) { grid-column: span 4; } .cut:nth-child(4n+2) { grid-column: span 3; } .cut:nth-child(4n+3) { grid-column: span 2; } .cut:nth-child(4n+4) { grid-column: span 1; } }
+@media (max-width: 760px) { .shelf { --cols: 3; } .cut:nth-child(3n+1) { grid-column: span 3; } .cut:nth-child(3n+2) { grid-column: span 2; } .cut:nth-child(3n+3) { grid-column: span 1; } }
+@media (max-width: 600px) { .shelf { --cols: 2; margin-inline: -12px; } .card, .cut { padding-inline: 12px; } .years { display: block; margin: 8px 0 0; } .head-line-c { align-items: flex-start; } .cut { min-height: 200px; } .cut:nth-child(2n+1) { grid-column: span 2; } .cut:nth-child(2n+2) { grid-column: span 1; } }
+.poor-richard { margin: 96px 0 24px; text-align: center; }
+.poor-richard blockquote { margin: 0; font-size: clamp(1.3rem, 2.8vw, 1.9rem); line-height: 1.4; color: var(--ink); }
+.poor-richard figcaption { margin-top: 16px; color: var(--faint); }
+.cut-kite { margin-top: 40px; width: min(100%, 380px); aspect-ratio: 1; background: var(--ink);
+  -webkit-mask: url("/american/cuts/kite.webp") left top / contain no-repeat; mask: url("/american/cuts/kite.webp") left top / contain no-repeat; }
+
 
 .book-set { border-color: var(--rule); background: none; box-shadow: none; }
 .book-set-title { font: 1.15rem/1.4 var(--font-serif); color: var(--ink); }
@@ -1124,88 +1147,11 @@ body { font-size: 17px; line-height: 1.7; }
 .motto p { margin: 0; font-size: 1.25rem; line-height: 1.5; color: var(--ink); }
 .motto cite { display: block; margin-top: 8px; font: 0.9rem/1.5 var(--font-sans); color: var(--faint); }
 
-.colophon .mark { height: 56px; }
-.colophon-name { font: 400 1.15rem var(--font-serif); color: var(--ink); letter-spacing: 0; }
-
-/* Dark: Banner in the sky. The painting is the masthead, gilt is the eagle's and the buttons' alone,
-   and the books stand on walnut. */
-:root:not([data-mode="light"]) .hero {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-  min-height: clamp(440px, 46vw, 720px); padding-top: 72px;
-  background: url("/american/art/sky-1600.webp") center 38% / cover;
-}
-@media (min-width: 1400px), (min-width: 800px) and (min-resolution: 1.5dppx) {
-  :root:not([data-mode="light"]) .hero { background-image: url("/american/art/sky-2400.webp"); }
-}
-/* the dusk behind the name, so it reads over the stripes, and the hills going down into the page */
-:root:not([data-mode="light"]) .hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
-  background: radial-gradient(60% 46% at 50% 54%, rgba(16, 12, 20, 0.72), rgba(16, 12, 20, 0.34) 60%, transparent),
-    linear-gradient(rgba(11, 18, 33, 0.62), transparent 24%, transparent 72%, var(--bg)); }
-:root:not([data-mode="light"]) .hero-eagle { filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.6)); }
-:root:not([data-mode="light"]) .wordmark { margin-top: 10px; font-size: clamp(1.9rem, 6.3vw, 5.4rem); line-height: 1.05;
-  text-transform: uppercase; color: #fff6e6; text-shadow: 0 2px 3px rgba(0, 0, 0, 0.55), 0 4px 26px rgba(0, 0, 0, 0.6); }
-:root:not([data-mode="light"]) .hero-tag { margin-top: 12px; font-size: clamp(1.1rem, 2.1vw, 1.6rem); color: #fbeedb; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85); }
-:root:not([data-mode="light"]) #app:has(.hero) .nav a { text-shadow: 0 1px 5px rgba(0, 0, 0, 0.8); }
-:root:not([data-mode="light"]) .search-btn-top { border-color: var(--gold); background: var(--gold); color: var(--gold-on); padding: 6px 14px 6px 10px; font: 1rem var(--font-serif); }
-:root:not([data-mode="light"]) .search-btn-top svg { color: inherit; }
-:root:not([data-mode="light"]) .search-btn-top kbd { color: inherit; background: none; border-color: color-mix(in srgb, var(--gold-on) 45%, transparent); }
-:root:not([data-mode="light"]) .featured-track { padding-bottom: 16px; background: var(--wood) bottom / 100% 16px no-repeat; }
-:root:not([data-mode="light"]) .card-link .cover::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12px; height: 12px;
-  background: var(--wood); box-shadow: 0 8px 14px rgba(0, 0, 0, 0.5); }
-:root:not([data-mode="light"]) .card:last-child .cover::after { right: -100vw; }
-:root:not([data-mode="light"]) .card-link .cover img { box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6); }
-
-/* Light: Pamphleteer. Wood type across the page, Franklin's snake of 1754 under it, black ink on
-   white, and one red for the books to stand on. */
-[data-mode="light"] .hero { display: flex; flex-direction: column; align-items: center; padding-top: 76px; }
-[data-mode="light"] .hero-eagle { display: none; }
-[data-mode="light"] .wordmark, [data-mode="light"] .brand-name, [data-mode="light"] .colophon-name {
-  color: transparent; overflow: hidden; white-space: nowrap; font-size: 0; aspect-ratio: 4858 / 481; background: #0c0c0c;
-  -webkit-mask: url("/american/brand/wordmark.svg") left center / 100% 100% no-repeat;
-  mask: url("/american/brand/wordmark.svg") left center / 100% 100% no-repeat;
-}
-[data-mode="light"] .wordmark { width: min(100%, 1240px); }
-[data-mode="light"] .brand-name { width: clamp(190px, 24vw, 300px); }
-[data-mode="light"] .colophon-name { width: 240px; }
-[data-mode="light"] :is(.brand, .colophon) .mark { display: none; }
-[data-mode="light"] .brand-tag { margin-top: 5px; font: 0.9rem/1.3 var(--font-serif); color: var(--ink); }
-[data-mode="light"] .hero-tag { margin-top: 14px; font-size: clamp(1.25rem, 2.7vw, 2.1rem); line-height: 1.2; color: #0c0c0c; }
-[data-mode="light"] .hero::after { content: ""; width: min(100%, 1240px); aspect-ratio: 3002 / 175; margin-top: 18px;
-  background: url("/american/brand/snake.svg") center / 100% 100% no-repeat; }
-[data-mode="light"] .masthead { border-bottom: 3px solid #0c0c0c; }
-[data-mode="light"] .nav a[aria-current="page"] { border-color: #0c0c0c; }
-[data-mode="light"] .search-btn-top { border: 0; padding: 4px 0; color: var(--ink); font-size: 1rem; }
-[data-mode="light"] .search-btn-top kbd { display: none; }
-[data-mode="light"] .search-btn svg { color: currentColor; }
-[data-mode="light"] .filter { border-width: 3px 0 1px; border-color: #0c0c0c var(--rule) var(--rule); padding-inline: 0; }
-[data-mode="light"] .chips a[aria-current] { border-color: #0c0c0c; }
-[data-mode="light"] .featured-track { background: #8f0d12; }
-[data-mode="light"] .slide { --ink: #fff; --ink-soft: #fff; --muted-c: #f6dcd9; --gold: #fff; --buy: #fff; --buy-on: #0c0c0c; --soon-on: #fff; --accent: #fff;
-  padding-block: clamp(24px, 4vw, 48px); align-items: center; }
-[data-mode="light"] .slide-text { padding: 0; }
-[data-mode="light"] .slide-title a:hover { text-decoration: underline; color: #fff; }
-[data-mode="light"] .slide-cover .cover img { box-shadow: 0 4px 14px rgba(40, 0, 0, 0.5); }
-[data-mode="light"] .card-link .cover { margin-bottom: 8px; padding-block: 18px; aspect-ratio: auto; background: #8f0d12; }
-[data-mode="light"] .card:last-child .cover::after { content: ""; position: absolute; inset: 0 -100vw 0 100%; background: #8f0d12; }
-[data-mode="light"] .card-link .cover img { box-shadow: 0 2px 8px rgba(40, 0, 0, 0.45); }
-[data-mode="light"] :is(.btn-kindle, .btn-kindle:hover) { border-color: #0c0c0c; }
 
 @media (max-width: 720px) {
   body { font-size: 16px; }
   .nav { gap: 4px 16px; }
-  .filter { margin-top: 40px; }
-  .masthead .search-btn-top { position: static; }
+  .masthead .search-btn-top { position: static; background: none; }
   .masthead:has(.search-btn-top) .brand { margin-right: 0; }
   #app:has(.hero) .nav { margin: 0 auto; }
-  :root:not([data-mode="light"]) .hero { min-height: 118vw; padding-top: 96px; background-image: url("/american/art/sky-tall.webp"); background-position: center; }
-  :root:not([data-mode="light"]) .wordmark { font-size: 12.4vw; }
-  :root:not([data-mode="light"]) .search-btn-top { padding: 0; }
-  .slide { align-items: start; }
-  /* on a phone the words stand under the book, so the board is the cover's own */
-  :root:not([data-mode="light"]) .featured-track { padding: 0; background: none; }
-  :root:not([data-mode="light"]) .slide { padding-inline: 0; }
-  :root:not([data-mode="light"]) .slide-cover { width: 100%; max-width: none; display: flex; justify-content: center; padding-bottom: 12px; background: var(--wood) bottom / 100% 12px no-repeat; }
-  :root:not([data-mode="light"]) .slide-cover .cover { width: 56%; max-width: 230px; }
-  :root:not([data-mode="light"]) .slide-text { padding-inline: var(--page-pad); }
-  .shelf { gap: 32px 0; }
 }
