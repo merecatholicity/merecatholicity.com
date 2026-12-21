@@ -23,8 +23,11 @@
 // when the film is made, so it is here when the film ends.
 //
 // Anyone who asks for reduced motion, or whose connection asks to save data, gets the pencil alone, and no
-// film at all. The site is a single page app and this runs after every draw: a drawing's film is kept when the
+// film at all. A phone (src/phone.ts) gets no film either: site.css draws each of these drawings in its ink
+// still from the first paint. The site is a single page app and this runs after every draw: a drawing's film is kept when the
 // page is drawn again, and one that has inked is drawn in ink and left as it is.
+import { PHONE } from "./phone.ts";
+
 interface Cut {
     /** The film's element; made when the drawing nears the screen. */
     video?: HTMLVideoElement;
@@ -45,6 +48,7 @@ const cuts = new WeakMap<HTMLElement, Cut>();
 const FILMS = '[data-film$=".mp4"]';
 const inked = new Set<string>();
 const still = matchMedia("(prefers-reduced-motion: reduce)");
+const phone = matchMedia(PHONE);
 /** The films' small size: the slow links and the small drawings. */
 const SLOW_TYPES = ["slow-2g", "2g", "3g"];
 /** The smallest downlink below which the small film plays, whatever the screen. */
@@ -212,7 +216,7 @@ still.addEventListener("change", () => {
  *  along with its drawing when the drawing is back; the rest wait to near the screen. */
 export function cutFilms(root: HTMLElement): void {
     pencils(root);
-    if (still.matches || connection()?.saveData) return;
+    if (still.matches || phone.matches || connection()?.saveData) return;
     near.disconnect();
     inView.disconnect();
     const here = new Set(root.querySelectorAll<HTMLElement>(FILMS));

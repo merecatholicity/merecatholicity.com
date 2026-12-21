@@ -3,6 +3,7 @@
 // so the first paint and every later one come from one source.
 import { html, nothing, type TemplateResult } from "lit";
 import { keyed } from "lit/directives/keyed.js";
+import { PHONE } from "./phone.ts";
 import { isSpreadSrc, saleLink, type Catalogue, type Collection, type Part, type Route, type ScheduleItem, type ScheduleWeek, type Title } from "../../src/types.ts";
 
 /** The collection a title belongs to, if any. */
@@ -527,9 +528,13 @@ function home(cat: Catalogue, shown: number): TemplateResult {
     <section class="hero">
       <div class="hero-art">
         <div class="hero-frame" aria-hidden="true">
-          <img class="hero-still" src="/american/brand/hero-pencil-720.webp" width="1920" height="568" alt=""
-            srcset="/american/brand/hero-pencil-480.webp 480w, /american/brand/hero-pencil-720.webp 720w, /american/brand/hero-pencil-960.webp 960w, /american/brand/hero-pencil-1280.webp 1280w, /american/brand/hero-pencil-1920.webp 1920w"
-            sizes="(min-width: 1304px) 1240px, calc(100vw - 2 * clamp(16px, 4vw, 32px))" fetchpriority="high" decoding="async">
+          <picture>
+            <source media="${PHONE}" sizes="(min-width: 1304px) 1240px, calc(100vw - 2 * clamp(16px, 4vw, 32px))"
+              srcset="/american/brand/hero-ink-480.webp 480w, /american/brand/hero-ink-720.webp 720w, /american/brand/hero-ink-960.webp 960w, /american/brand/hero-ink-1280.webp 1280w, /american/brand/hero-ink-1920.webp 1920w">
+            <img class="hero-still" src="/american/brand/hero-pencil-720.webp" width="1920" height="568" alt=""
+              srcset="/american/brand/hero-pencil-480.webp 480w, /american/brand/hero-pencil-720.webp 720w, /american/brand/hero-pencil-960.webp 960w, /american/brand/hero-pencil-1280.webp 1280w, /american/brand/hero-pencil-1920.webp 1920w"
+              sizes="(min-width: 1304px) 1240px, calc(100vw - 2 * clamp(16px, 4vw, 32px))" fetchpriority="high" decoding="async">
+          </picture>
           <video class="hero-video" data-film-base="/american/video/hero-v2/" muted playsinline preload="none"
             disablepictureinpicture disableremoteplayback></video>
         </div>
