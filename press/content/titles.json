@@ -15899,20 +15899,20 @@
       "part": ""
     },
     "lead": [
-      "St. Philaret of Moscow’s Longer Catechism (611 questions and answers) bound with his Shorter Catechism in R. W. Blackmore’s classic 1845 translation, illustrated with historic Orthodox icons."
+      "Philaret of Moscow’s catechism of 1839 in 611 questions and answers, with his Shorter Catechism, in the English of R. W. Blackmore, beside icons of the Greek and Russian Churches."
     ],
     "description": [
-      "St. Philaret, Metropolitan of Moscow, compiled the <i>Longer Catechism of the Orthodox, Catholic, Eastern Church</i> for the instruction of the faithful, and the Most Holy Governing Synod approved it in 1839. Built upon the three theological virtues of faith, hope and love, it expounds the Nicene-Constantinopolitan Creed under faith, the Lord’s Prayer and the Beatitudes under hope, and the Ten Commandments under love.",
-      "This edition prints all 611 questions and answers of the Longer Catechism alongside all 96 questions and answers of St. Philaret’s <i>Shorter Catechism</i> in the classic English translation of R. W. Blackmore (1845), as preserved in Philip Schaff’s <i>Creeds of Christendom</i> (1877) and checked against the 1845 printing. Blackmore’s text is unmodernized, with a concise introduction and light notes glossing liturgical and historical terms.",
-      "Traditional Byzantine and Russian Orthodox iconography accompanies the text throughout, opening with Theophanes the Greek’s fifteenth-century icon of the Transfiguration. No AI imagery is used anywhere in the book.",
-      "This book is No. 2 of the Lérins Press Catechisms collection."
+      "St. Philaret, metropolitan of Moscow, wrote this catechism for the Holy Synod of the Russian Church. It was first published in 1823, was suspended the next year, and was approved in its final form in 1839. It was translated into Greek and sent to the Eastern patriarchs.",
+      "In 611 questions and answers it teaches faith by the Nicene Creed, hope by the Lord’s Prayer and the Beatitudes, and love by the Ten Commandments. The seven sacraments, holy tradition, the icons, the saints and prayer for the departed each have their place, with the texts of Scripture and the Fathers on which the answers rest.",
+      "The <i>Shorter Catechism</i> follows, with ninety-six questions for children. Both are in the English of R. W. Blackmore, chaplain at Cronstadt, published in 1845. The numbers of the questions are those Philip Schaff gave them in 1877.",
+      "The pictures stand beside the articles they show. Among them are Theophanes the Greek’s <i>Transfiguration</i>, Rublev’s <i>Holy Trinity</i>, the <i>Christ Pantocrator</i> of Sinai and <i>Our Lady of Vladimir</i>.",
+      "No. 2 of the Catechisms from Lérins Press."
     ],
     "points": [
-      "Historic Byzantine and Russian Orthodox icons paired with each part",
-      "Complete Longer Catechism of 1839 in all 611 questions and answers",
-      "Includes St. Philaret’s Shorter Catechism in R. W. Blackmore’s translation",
-      "A concise introduction and light notes on Orthodox liturgical terms",
-      "Classic text preserved intact from Blackmore’s 1845 edition"
+      "Nineteen icons in color, from the sixth century to the nineteenth",
+      "A portrait of St. Philaret painted in 1854",
+      "A new introduction on Philaret and the making of the catechism",
+      "Short notes on persons, books and Orthodox church terms"
     ],
     "contents": [
       {
@@ -15922,19 +15922,36 @@
         ]
       },
       {
-        "part": "The Longer Catechism (1839)",
+        "part": "The Longer Catechism",
         "items": [
-          "Introduction (Questions 1–65)",
-          "Part I: On Faith — The Nicene-Constantinopolitan Creed (Questions 66–385)",
-          "Part II: On Hope — The Lord’s Prayer and the Beatitudes (Questions 386–480)",
-          "Part III: On Love — The Ten Commandments and Conclusion (Questions 481–611)"
+          "Introduction to the Orthodox Catechism (questions 1 to 65)",
+          "Part I. On Faith (questions 66 to 385)",
+          "Part II. On Hope (questions 386 to 480)",
+          "Part III. On Love (questions 481 to 611)"
         ]
       },
       {
         "part": "The Shorter Catechism",
         "items": [
-          "Introduction, the Creed, the Lord’s Prayer, and the Ten Commandments (Questions 1–96)"
+          "Introduction",
+          "Of the Creed",
+          "Of the Lord’s Prayer",
+          "Of the Ten Commandments"
         ]
+      }
+    ],
+    "gallery": [
+      {
+        "src": "aplus/longer-catechism-philaret/01-spread-nicaea.webp",
+        "alt": "The First Council of Nicaea and the opening of the part on faith"
+      },
+      {
+        "src": "aplus/longer-catechism-philaret/02-spread-trinity.webp",
+        "alt": "Rublev's Holy Trinity and the questions on the three Persons"
+      },
+      {
+        "src": "aplus/longer-catechism-philaret/03-spread-savior.webp",
+        "alt": "The questions on holy icons and the Savior Not Made by Hands"
       }
     ]
   },
