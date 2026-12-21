@@ -10740,16 +10740,17 @@
       "Volume 2 of John Calvin’s 1559 Institutes in Henry Beveridge’s translation: Book II on the fall, the moral law, the two Testaments, and the person and offices of Christ the Mediator."
     ],
     "description": [
-      "Book II of the 1559 <i>Institutes</i> moves to the second article of the Apostles’ Creed: the knowledge of God the Redeemer in Jesus Christ. Across seventeen chapters Calvin examines the fall of Adam, original sin, the bondage and renewal of the human will, the exposition of the Ten Commandments and the three uses of the moral law, and the continuity and differences between the Old and New Testaments.",
-      "The second half of Book II sets out Calvin’s Christology and soteriology: why the Mediator had to be both God and man, the union of the two natures in one person according to the Council of Chalcedon, Christ’s threefold office as Prophet, Priest, and King, and the Creed’s confession of his suffering, descent, resurrection, and ascension. Explanatory notes verify Calvin’s citations of Augustine, Irenaeus, Cyril, Bernard of Clairvaux, and Peter Lombard, check his 1559 Latin terms, and link his Christology forward to union with Christ in Book III and the sacraments in Book IV.",
-      "This volume is No. 5.2 of Lérins Reformation, the second of four volumes of the <i>Institutes of the Christian Religion</i>."
+      "This second volume of John Calvin's <i>Institutes of the Christian Religion</i> prints the whole of Book II on God the Redeemer in Christ. It uses Henry Beveridge's 1845 to 1846 English translation (Edinburgh, Calvin Translation Society), where Book II runs across Volumes I and II (both 1845). The text follows a later printing with some modernized spelling and Arabic numerals. In his final four-book Latin revision issued at Geneva in August 1559, Calvin ordered the treatise on the Apostles' Creed. Book I treats God the Creator, Book II God the Redeemer, Book III the Holy Spirit and union with Christ, and Book IV the Church, sacraments and civil rule.",
+      "Opening with the Argument of Book II, Calvin moves across seventeen chapters from Adam's fall and original sin to the bondage of the human will. He cites ancient philosophers, Church Fathers including Augustine, Chrysostom, Jerome and Origen, and medieval writers such as Peter Lombard, Anselm, Bernard of Clairvaux and Thomas Aquinas. He treats the three uses of the moral law and expounds the Ten Commandments in Book II's longest chapter, then compares the unity and outward differences of the Old and New Testaments. Turning to the Mediator, he examines why the Son took human flesh from Mary and how two natures unite in one person, citing Ephesus, Constantinople (448) and Chalcedon. He then sets out Christ's threefold office of prophet, king and priest. Book II closes with Christ's death, descent into hell, resurrection, ascension, return and merit. Across the volume, Calvin engages disputes with Pelagius, Anabaptist writers, Andreas Osiander and Michael Servetus, while the introduction and notes identify the background exchanges with Albert Pighius and Lelio Sozzini.",
+      "Misprints and garbled Greek and Hebrew encodings are corrected, with selected pages and the two unpointed Hebrew words checked against the 1845 Edinburgh volumes, and twentieth-century reprint additions are omitted. Beveridge's 1845 footnotes stand visibly apart from the editors' notes throughout. The editors' notes locate Calvin's patristic, conciliar, medieval and classical sources and examine his 1559 Latin beside Greek and Hebrew terms. They quote King James Version and Douay-Rheims Scripture for unlabeled allusions, compare Vulgate and Septuagint readings, and cross-reference <i>The Reformed Catholic Reader</i>, Volumes I to III, a companion set of Reformed primary texts.",
+      "This book is No. 5.2 of Lérins Reformation, Volume 2 of four, from Lérins Press."
     ],
     "points": [
-      "A focused introduction to Book II, its opponents, and its Christology",
-      "Notes on Augustine, Chrysostom, Lombard, and the 1559 Latin vocabulary",
-      "Inline KJV Scripture quotations and Vulgate, Greek, and Hebrew checks",
-      "Cross-references to <i>The Reformed Catholic Reader</i>, Volumes I to III",
-      "A Doctrinal Index, Index of the Fathers Cited, Scripture Index, and glossary"
+      "A new introduction on Book II, its opponents, Christology and text",
+      "More than 1,200 editorial notes on Fathers, councils, Latin and Scripture",
+      "A glossary of some 800 terms, persons, works, places and events",
+      "Translations of Latin, Greek, Hebrew, French, Aramaic and German phrases",
+      "Indexes of Scripture, Fathers, councils and doctrine, with Works Cited"
     ],
     "set": {
       "slug": "institutes-of-the-christian-religion",
@@ -10757,7 +10758,43 @@
       "no": 2,
       "volume": "Volume 2",
       "note": "Book II: Of the Knowledge of God the Redeemer in Christ"
-    }
+    },
+    "backCover": "calvin-institutes-2-back",
+    "gallery": [
+      {
+        "src": "aplus/calvin-institutes-2/01-spread-01.webp",
+        "alt": "Pages 106 and 107 of Institutes of the Christian Religion, Volume 2, Book II, chapter 6, Redemption Sought in Christ, with editorial notes on Scripture and Latin terms"
+      },
+      {
+        "src": "aplus/calvin-institutes-2/02-spread-02.webp",
+        "alt": "Pages 190 and 191 of Institutes of the Christian Religion, Volume 2, Book II, chapter 9, Christ Manifested Under the Gospel, showing Beveridge's footnote separated from the editors' notes"
+      }
+    ],
+    "authorities": [
+      {
+        "field": "Primary, Patristic and Historical Editions",
+        "scholars": [
+          "Bernard of Clairvaux. <i>On Loving God, Letters, Concerning Grace and Free Will, and Sermons on the Song of Songs</i>. <i>On Loving God</i> (tr. Marianne Robertson and Edmund Gardner). <i>Some Letters</i> (ed. F. A. Gasquet, 1904). <i>Concerning Grace and Free Will</i> (tr. Watkin W. Williams, London: SPCK, 1920). <i>Sermons on the Canticle of Canticles</i> (tr. Ailbe J. Luddy, 2 vols., Dublin: Browne and Nolan, 1920).",
+          "<i>The Holy Bible, Authorized (King James) Version</i>. 1611. Corrected Oxford text. Oxford: Clarendon Press, 1769."
+        ]
+      },
+      {
+        "field": "Modern Scholarship",
+        "scholars": [
+          "Lyle D. Bierma, Charles D. Gunnoe Jr., Karin Y. Maag, and Paul W. Fields. <i>An Introduction to the Heidelberg Catechism: Sources, History, and Theology</i>. ebook with print page numbers. Grand Rapids: Baker Academic, 2005.",
+          "J. Todd Billings. <i>Calvin, Participation, and the Gift: The Activity of Believers in Union with Christ</i>. Oxford: Oxford University Press, 2007.",
+          "Julie Canlis. <i>Calvin’s Ladder: A Spiritual Theology of Ascent and Ascension</i>. Grand Rapids: Eerdmans, 2010.",
+          "B. A. Gerrish. <i>Grace and Gratitude: The Eucharistic Theology of John Calvin</i>. Minneapolis: Fortress Press, 1993.",
+          "Bruce Gordon. <i>Calvin</i>. New Haven: Yale University Press, 2009.",
+          "Anthony N. S. Lane. <i>John Calvin: Student of the Church Fathers</i>. US ed., licensed from T&T Clark, Edinburgh. Grand Rapids: Baker Books, 1999.",
+          "Kilian McDonnell. <i>John Calvin, the Church, and the Eucharist</i>. Princeton: Princeton University Press, 1967.",
+          "Richard A. Muller. <i>The Unaccommodated Calvin: Studies in the Foundation of a Theological Tradition</i>. New York: Oxford University Press, 2000.",
+          "Richard A. Muller. <i>Dictionary of Latin and Greek Theological Terms: Drawn Principally from Protestant Scholastic Theology</i>. 2nd ed., ebook. Grand Rapids: Baker Academic, 2017.",
+          "David C. Steinmetz. <i>Calvin in Context</i>. 1st ed. New York: Oxford University Press, 1995.",
+          "François Wendel. <i>Calvin: The Origins and Development of His Religious Thought</i>. tr. Philip Mairet. New York: Harper and Row, 1963."
+        ]
+      }
+    ]
   },
   {
     "slug": "calvin-institutes-3",
