@@ -50,6 +50,13 @@ test("American Paperbacks' old shelf addresses go to its one page, and the press
   assert.equal(await path('https://lerinspress.com/collections/lerins/'), '/collections/lerins/');
 });
 
+test("the press's old address, printed in the books, goes to the same page", async () => {
+  for (const p of ['/', '/titles/x/?a=1', '/schedule/', '/rss.xml']) {
+    const r = await ask('https://press.merecatholicity.com' + p);
+    assert.deepEqual([r.status, r.headers.get('Location')], [301, 'https://lerinspress.com' + p]);
+  }
+});
+
 test('each domain of its own carries the headers merecatholicity.com sets on its zone', async () => {
   for (const host of ['lerinspress.com', 'americanpaperbacks.com']) {
     const h = (await ask(`https://${host}/`)).headers;

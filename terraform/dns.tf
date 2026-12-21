@@ -185,7 +185,9 @@ resource "cloudflare_dns_record" "contact_api" {
   zone_id = var.zone_id
 }
 
-# Lérins Press (2026-11-11): press.merecatholicity.com is served by the
+# Lérins Press's address before lerinspress.com (lerins_press.tf, 2026-12-21),
+# printed in the books: the worker redirects it for good, so this record stays.
+# Since 2026-11-11 press.merecatholicity.com is served by the
 # `lerins-press` worker (press/wrangler.jsonc), a static-assets Worker on a zone
 # ROUTE, not a custom domain. A route needs a proxied record under it, and the
 # record is declared here rather than made by wrangler. 100:: is the discard

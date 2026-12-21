@@ -1,7 +1,7 @@
 // One worker, two domains (2026-12-20): the host a reader typed picks the storefront. lerinspress.com,
 // the press's own since 2026-12-21, gets dist/; americanpaperbacks.com gets the site scripts/mount.ts
 // put under dist/_america/, at its own root. press.merecatholicity.com, the press's address before,
-// answers as lerinspress.com does. The pictures, the scripts and the cards stand under names
+// is printed in the books: its pages redirect to the same page here, for good. The pictures, the scripts and the cards stand under names
 // that hold one file for both hosts, and never reach this code (wrangler.jsonc, run_worker_first).
 // The default export is the only one: the runtime refuses a worker that exports a plain value.
 
@@ -10,6 +10,7 @@ import { MOUNT } from "./cut.ts";
 interface Env { ASSETS: { fetch(request: Request): Promise<Response> } }
 
 const PRESS = "lerinspress.com";
+const WAS = "press.merecatholicity.com";
 const AMERICA = "americanpaperbacks.com";
 
 /** What merecatholicity.com's zone rule sets on the press (terraform/rulesets.tf), here because that
@@ -31,6 +32,7 @@ export default {
       url.hostname = url.hostname.slice(4);
       return Response.redirect(url.href, 301);
     }
+    if (url.hostname === WAS) return Response.redirect(`https://${PRESS}${url.pathname}${url.search}`, 301);
     // That site is one page and its books: its shelves had pages for a day (2026-12-20).
     if (url.hostname === AMERICA && url.pathname.startsWith("/collections/"))
       return Response.redirect(`https://${AMERICA}/#books`, 301);
