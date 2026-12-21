@@ -10,7 +10,8 @@
 // It was HLS played by hls.js until 2026-12-20: for five seconds chosen once, a player of 370 KB fetched
 // before the first frame was most of the page's weight and the whole of its slowest paint.
 //
-// The still stays, and no video is fetched at all, when: the visitor asks for reduced motion or less data
+// The still stays, and no video is fetched at all, when: the screen is a phone's (src/phone.ts: there the still
+// is the ink, the film's last frame, not the pencil), the visitor asks for reduced motion or less data
 // (Save-Data), the connection reports itself 2G or slower than half a megabit, or it takes a round trip
 // over a second and a half. If the film is going to play but the connection proves too slow after all (no
 // frame within 8 seconds, or the picture stalling for good), it is dropped for the rest of the visit: the
@@ -29,8 +30,11 @@
 // own, until the player is here), "loading", "playing", "ended", "still". Nothing else in hero.ts writes the
 // page: Lit draws the view, and its video element may change its classes here alone.
 import { StallWatch } from './stall.ts';
+import { PHONE } from './phone.ts';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
+/** A phone keeps the hero's ink still and fetches no film (src/phone.ts): its <picture> chose the ink. */
+const phone = matchMedia(PHONE);
 
 // /?hero=debug: the film says what it is doing in the console (its state, why it stayed a still, the size
 // it chose, each stall).
@@ -55,6 +59,7 @@ const STALLS_ALLOWED = 2;           // lasting stalls (src/stall.ts) beyond this
 function reasonForStill(): string {
     const c = connection();
     if (still.matches) return 'reduced motion';
+    if (phone.matches) return 'a phone: the ink still';
     if (c?.saveData) return 'save-data';
     if (c?.effectiveType && /(^|-)2g$/.test(c.effectiveType)) return '2g';
     if (c?.downlink !== undefined && c.downlink > 0 && c.downlink < 0.5) return 'slow link';

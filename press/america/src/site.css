@@ -1233,3 +1233,14 @@ html.lazy-art [data-pencil]:not(.near):not(.inked) {
   .masthead:has(.search-btn-top) .brand { margin-right: 0; }
   #app:has(.hero) .nav { margin: 0 auto; }
 }
+
+/* A phone (src/phone.ts, the same query): the drawings that ink on a desktop are their finished ink from the
+   first paint, each film's last frame as the mask in place of the pencil, and no film is fetched. */
+@media (max-width: 720px), (hover: none) and (pointer: coarse) {
+  .brand-name[data-film] {
+    -webkit-mask-image: url("/american/films/name-ink.webp"); mask-image: url("/american/films/name-ink.webp"); }
+  .colophon-art > .colophon-name[data-film] {
+    -webkit-mask-image: url("/american/films/mark-ink.webp"); mask-image: url("/american/films/mark-ink.webp"); }
+  .frieze[data-film] {
+    -webkit-mask-image: url("/american/films/frieze-ink.webp"); mask-image: url("/american/films/frieze-ink.webp"); }
+}
