@@ -9,6 +9,7 @@ import {
   pickAd,
   surfaceEnabled,
 } from '../../purescript/output/Domain.Ads/index.js';
+import { pressOrigin } from '../../purescript/output/Domain.Links/index.js';
 import { Just } from '../../purescript/output/Data.Maybe/index.js';
 import { cacheSchema } from '../core.ts';
 import { html as _litHtml } from 'lit';
@@ -225,7 +226,7 @@ function ensureSupportCss(): void {
 function safeBookUrl(url: string, slug: string): string {
   const raw = (url || '').trim();
   if (/^https:\/\//i.test(raw)) return raw;
-  return 'https://press.merecatholicity.com/titles/' + encodeURIComponent(slug || '') + '/';
+  return pressOrigin + '/titles/' + encodeURIComponent(slug || '') + '/';
 }
 
 function insertAfter(ref: Element, node: Node): void {
@@ -324,7 +325,7 @@ function renderFeedCard(pick: AdPick, href: string): HTMLElement {
   siteLine.className = 'mc-og-site';
   const dom = document.createElement('span');
   dom.className = 'mc-og-dom';
-  dom.textContent = 'press.merecatholicity.com';
+  dom.textContent = new URL(pressOrigin).hostname;
   siteLine.appendChild(dom);
   if (item.author) {
     const authorSpan = document.createElement('span');

@@ -47,7 +47,7 @@ idea holds the whole thing together and is the key to reading it:
 ```
 
 **`press/` (2026-11-11)** is Lérins Press, the publishing arm's catalogue at
-press.merecatholicity.com. It is a separate static site, kept apart from the app on purpose: its
+lerinspress.com. It is a separate static site, kept apart from the app on purpose: its
 own npm project and lockfile, its own `tsconfig.json` (the root one never reads it), its own
 Makefile (`run`, `america`, `build`, `check`, `release`, `cover`, `placeholders`, `brand`, `deploy`, `dry-run`). `src/views.ts` is
 every page as lit-html templates. `scripts/build.ts` renders them to HTML with `@lit-labs/ssr`,

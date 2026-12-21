@@ -234,7 +234,7 @@ const ITEMS = [
     collectionName: 'Lérins Fathers',
     seriesNo: 1,
     description: 'Antiquity, universality, and consent in Christian doctrine.',
-    url: 'https://press.merecatholicity.com/titles/the-commonitory/',
+    url: 'https://lerinspress.com/titles/the-commonitory/',
     cover: 'the-commonitory',
     released: '2026-11-01',
     scheduleRank: 0,
@@ -247,7 +247,7 @@ const ITEMS = [
     collectionName: 'Lérins Devotions',
     seriesNo: 2,
     description: 'The classic spiritual autobiography of grace and conversion.',
-    url: 'https://press.merecatholicity.com/titles/the-confessions-of-st-augustine/',
+    url: 'https://lerinspress.com/titles/the-confessions-of-st-augustine/',
     cover: 'the-confessions-of-st-augustine',
     released: '2026-11-10',
     scheduleRank: 1,
@@ -260,7 +260,7 @@ const ITEMS = [
     collectionName: 'Lérins Chesterton',
     seriesNo: 1,
     description: 'Chesterton’s two great essays on creed and modern error.',
-    url: 'https://press.merecatholicity.com/titles/heretics-and-orthodoxy/',
+    url: 'https://lerinspress.com/titles/heretics-and-orthodoxy/',
     cover: 'heretics-and-orthodoxy',
     released: '2026-11-15',
     scheduleRank: 2,
@@ -273,7 +273,7 @@ const ITEMS = [
     collectionName: 'Lérins America',
     seriesNo: 1,
     description: 'Essays on the American Constitution and republic.',
-    url: 'https://press.merecatholicity.com/titles/the-federalist-papers/',
+    url: 'https://lerinspress.com/titles/the-federalist-papers/',
     cover: 'the-federalist-papers',
     released: '2026-11-20',
     scheduleRank: 3,
@@ -336,7 +336,7 @@ test('renderAdCard feed variant uses the 1200x630 OpenGraph social card image an
   const img = card.querySelector('img')!;
   assert.equal(img.src, '/api/comments/ads/cover?slug=heretics-and-orthodoxy&kind=card');
   const htmlStr = card.serialize();
-  assert.ok(htmlStr.includes('press.merecatholicity.com'));
+  assert.ok(htmlStr.includes('lerinspress.com'));
   assert.ok(htmlStr.includes('View at Lérins Press'));
   assert.ok(!/amazon\.com|lerinspress-20|sponsored|affiliate/i.test(htmlStr));
 

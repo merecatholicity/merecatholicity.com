@@ -1,4 +1,4 @@
-/* Lérins Press's mailing list (2026-11-16): the two doors of press.merecatholicity.com's
+/* Lérins Press's mailing list (2026-11-16): the two doors of lerinspress.com's
    signup box, /subscribe and /unsubscribe, on the contact worker beside its contact form.
    Write-only: an address goes in or comes out, and no road reads the list back.
 
@@ -26,6 +26,7 @@ export const CONSENT: Record<string, string> = {
 /** The sites whose signup box posts here, each with the key its readers join under: one list, and
  *  the key says which storefront an address came from, so each can be written to apart. */
 export const LIST_SITES: Record<string, string | undefined> = Object.assign(Object.create(null), {
+  'https://lerinspress.com': 'press-2026-11',
   'https://press.merecatholicity.com': 'press-2026-11',
   'https://americanpaperbacks.com': 'american-2026-12b',
 });

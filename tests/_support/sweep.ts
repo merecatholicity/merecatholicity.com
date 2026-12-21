@@ -386,11 +386,11 @@ const PRESS_RSS = `<?xml version="1.0" encoding="UTF-8"?>
     <title>Lérins Press</title>
     <item>
       <title>An Essay on the Development of Christian Doctrine</title>
-      <link>https://press.merecatholicity.com/titles/newman-development/</link>
+      <link>https://lerinspress.com/titles/newman-development/</link>
       <dc:creator>John Henry Newman</dc:creator>
       <description>Newman's account of doctrinal continuity and development.</description>
       <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
-      <enclosure url="https://press.merecatholicity.com/covers/newman-development.jpg" type="image/jpeg" />
+      <enclosure url="https://lerinspress.com/covers/newman-development.jpg" type="image/jpeg" />
     </item>
   </channel>
 </rss>`;
@@ -436,10 +436,10 @@ export function responder(url: string, init?: RequestInit): Response;
 export function responder(url: string): Response {
   if (/\/profile\.html$/.test(url)) return new Response(PROFILE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
   if (/\/community\.html$/.test(url)) return new Response(COMMUNITY_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
-  if (url === 'https://press.merecatholicity.com/rss.xml') return new Response(PRESS_RSS, { status: 200, headers: { 'Content-Type': 'application/rss+xml; charset=utf-8' } });
-  if (url === 'https://press.merecatholicity.com/schedule/') return new Response(PRESS_SCHEDULE, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
-  if (url.startsWith('https://press.merecatholicity.com/assets/catalogue-')) return new Response(PRESS_CATALOGUE, { status: 200, headers: { 'Content-Type': 'application/json' } });
-  if (url.startsWith('https://press.merecatholicity.com/covers/') || url.startsWith('https://press.merecatholicity.com/cards/')) {
+  if (url === 'https://lerinspress.com/rss.xml') return new Response(PRESS_RSS, { status: 200, headers: { 'Content-Type': 'application/rss+xml; charset=utf-8' } });
+  if (url === 'https://lerinspress.com/schedule/') return new Response(PRESS_SCHEDULE, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+  if (url.startsWith('https://lerinspress.com/assets/catalogue-')) return new Response(PRESS_CATALOGUE, { status: 200, headers: { 'Content-Type': 'application/json' } });
+  if (url.startsWith('https://lerinspress.com/covers/') || url.startsWith('https://lerinspress.com/cards/')) {
     return new Response(OG_PNG, { status: 200, headers: { 'Content-Type': 'image/png' } });
   }
   if (url === 'https://example.org/sweep-card.png') return new Response(OG_PNG, { status: 200, headers: { 'Content-Type': 'image/png' } });

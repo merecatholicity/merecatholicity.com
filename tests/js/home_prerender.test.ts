@@ -150,7 +150,7 @@ test('the newest reading position wins, and a broken entry is skipped', () => {
 
 test('the press card is a plain first-party link, with nothing a blocker could name', () => {
   /* Lérins Press (2026-11-11): one more launcher card, not an advertisement. */
-  assert.match(HOME_PRESS.href, /^https:\/\/press\.merecatholicity\.com\//);
+  assert.match(HOME_PRESS.href, /^https:\/\/lerinspress\.com\//);
   const card = PAGE.slice(PAGE.indexOf('<a class="mc-home-feat mc-home-press"'));
   const html = card.slice(0, card.indexOf('</a>') + 4);
   assert.ok(html.includes('src="' + HOME_PRESS.shield + '"'), 'the shield is in the painted card');

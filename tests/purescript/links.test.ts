@@ -48,14 +48,21 @@ test('handles reject illegal characters and over-length', () => {
 test('our own hosts: the apex, www and every subdomain, and nothing that only looks like one', () => {
   for (const u of ['https://merecatholicity.com', 'https://merecatholicity.com/journal.html?a=1',
                    'http://www.merecatholicity.com/#x', 'https://press.merecatholicity.com/',
-                   'https://files.merecatholicity.com/book.pdf', 'HTTPS://Press.MereCatholicity.com/titles/x/']) {
+                   'https://files.merecatholicity.com/book.pdf', 'https://lerinspress.com/titles/x/', 'https://www.lerinspress.com', 'HTTPS://Press.MereCatholicity.com/titles/x/']) {
     assert.equal(Links.isOwnHost(u), true, u);
   }
   for (const u of ['https://merecatholicity.com.evil.example/', 'https://notmerecatholicity.com/',
                    'https://evil.example/?https://merecatholicity.com', 'javascript:alert(1)//merecatholicity.com',
-                   'https://merecatholicity.community/', 'ftp://merecatholicity.com/', '']) {
+                   'https://merecatholicity.community/', 'https://lerinspress.com.evil.example/', 'https://notlerinspress.com/', 'ftp://merecatholicity.com/', '']) {
     assert.equal(Links.isOwnHost(u), false, u);
   }
+});
+
+test("the press is its own domain, and the address before it that the books print", () => {
+  assert.equal(Links.isPressHost(Links.pressOrigin + '/titles/x/'), true);
+  assert.equal(Links.isPressHost('https://press.merecatholicity.com/titles/x/'), true);
+  assert.equal(Links.isPressHost('https://merecatholicity.com/'), false);
+  assert.equal(Links.isOwnSite('https://lerinspress.com/'), false);
 });
 
 test('the site itself is the apex or www alone: a subdomain is ours but not this app', () => {

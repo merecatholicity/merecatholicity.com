@@ -417,8 +417,8 @@ test('trusted members, admins, and own-host URLs bypass AI text/image screening 
   const flaggedSitePage = 'https://example.org/flagged-sitename';
   const adminPage = 'https://example.org/admin-article';
   const adminImg = 'https://example.org/admin-img.jpg';
-  const ownPage = 'https://press.merecatholicity.com/titles/the-city-of-god/';
-  const ownImg = 'https://press.merecatholicity.com/cards/the-city-of-god.jpg';
+  const ownPage = 'https://lerinspress.com/titles/the-city-of-god/';
+  const ownImg = 'https://lerinspress.com/cards/the-city-of-god.jpg';
   const holdAllPage = 'https://example.org/hold-all-article';
 
   handler = (url) => {
@@ -523,10 +523,10 @@ test('trusted members, admins, and own-host URLs bypass AI text/image screening 
   db.close();
 });
 
-test('PRESS service binding handles press.merecatholicity.com HTML and images with zero outbound net fetches', async () => {
+test('PRESS service binding handles lerinspress.com HTML and images with zero outbound net fetches', async () => {
   const db = seededDb();
-  const ownPage = 'https://press.merecatholicity.com/titles/the-city-of-god/';
-  const ownImg = 'https://press.merecatholicity.com/cards/the-city-of-god.jpg';
+  const ownPage = 'https://lerinspress.com/titles/the-city-of-god/';
+  const ownImg = 'https://lerinspress.com/cards/the-city-of-god.jpg';
   const pressCalls: string[] = [];
 
   const env = makeEnv({ db });
@@ -557,7 +557,7 @@ test('PRESS service binding handles press.merecatholicity.com HTML and images wi
   assert.equal(r.json.cards[0].title, 'The City of God');
   assert.equal(r.json.cards[0].image, '/api/comments/og/image?h=' + sha256(ownPage));
   assert.deepEqual(pressCalls, [ownPage, ownImg], 'HTML and image fetched via env.PRESS');
-  assert.equal(net.calls.length, 0, 'zero outbound global fetch calls when env.PRESS handles press.merecatholicity.com');
+  assert.equal(net.calls.length, 0, 'zero outbound global fetch calls when env.PRESS handles lerinspress.com');
 
   const imgResp = await call(worker, env, 'GET', r.json.cards[0].image);
   assert.equal(imgResp.status, 200);

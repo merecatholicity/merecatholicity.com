@@ -29,7 +29,8 @@ export interface Env {
      only so the daily backup dumps it. Nothing in this worker reads it otherwise. */
   PRESSLIST?: D1Database;
   /* Lérins Press static-assets worker (press/wrangler.jsonc): reached directly via service
-     binding because same-zone fetch() to press.merecatholicity.com hits its 100:: route record. */
+     binding because a same-zone fetch() to press.merecatholicity.com, the press's old address, hits
+     its 100:: route record. */
   PRESS?: Fetcher;
   /* Vectorize and Workers AI (merecat) */
   MERECAT_INDEX: VectorizeIndex;

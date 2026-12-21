@@ -448,13 +448,13 @@ async function waitFor(pred: () => boolean, timeoutMs = 1500): Promise<void> {
 test('6. ogRenderCard enforces off-site away.html protection and direct own-host access', () => {
   const restoreDom = installFakeDom();
   try {
-    const pressUrl = 'https://press.merecatholicity.com/titles/the-city-of-god/';
+    const pressUrl = 'https://lerinspress.com/titles/the-city-of-god/';
     const pressNormal = OgKit.ogRenderCard({
       url: pressUrl,
       title: 'The City of God',
       description: 'Abridged edition',
       site_name: 'Mere Catholicity Press',
-      domain: 'press.merecatholicity.com',
+      domain: 'lerinspress.com',
       image: null,
     });
     assert.equal(pressNormal.href, pressUrl);
@@ -464,7 +464,7 @@ test('6. ogRenderCard enforces off-site away.html protection and direct own-host
     const pressInComposer = OgKit.ogRenderCard({
       url: pressUrl,
       title: 'The City of God',
-      domain: 'press.merecatholicity.com',
+      domain: 'lerinspress.com',
     }, { inComposer: true });
     assert.equal(pressInComposer.href, pressUrl);
     assert.equal(pressInComposer.target, '_blank');
@@ -515,7 +515,7 @@ test('7. ogArmComposer unfurls before submit, stays stable while typing prose, h
     const urls = body.urls || [];
     fetchCalls.push({ url: reqUrl, urls });
     const cards = urls.map((u) => {
-      if (u === 'https://press.merecatholicity.com/titles/the-city-of-god/') {
+      if (u === 'https://lerinspress.com/titles/the-city-of-god/') {
         return {
           url: u,
           title: 'The City of God',
@@ -554,7 +554,7 @@ test('7. ogArmComposer unfurls before submit, stays stable while typing prose, h
     );
     assert.ok(handle);
 
-    const pressUrl = 'https://press.merecatholicity.com/titles/the-city-of-god/';
+    const pressUrl = 'https://lerinspress.com/titles/the-city-of-god/';
     ta.value = `Decided to run city of God as abridged in Merton's recommended reading order with added commentary flare from Jerome Giibbon and Livy because its such a slog ${pressUrl} but such an important book`;
     ta.dispatchEvent('paste');
 
@@ -1051,7 +1051,7 @@ test('11. viewDm executes OG preview unfurl, E4 send, peer decryption, and edit 
     const bobPq = bob.crypto.dmMyPqPubkey() as string;
     const cyPq = cy.crypto.dmMyPqPubkey() as string;
 
-    const urlPress = 'https://press.merecatholicity.com/titles/the-city-of-god/';
+    const urlPress = 'https://lerinspress.com/titles/the-city-of-god/';
     const urlEdit = 'https://example.org/patristics';
     const ogCalls: Array<{ key?: string; urls?: string[]; ephemeral?: boolean }> = [];
     const sendCalls: Array<Record<string, unknown>> = [];
@@ -1149,7 +1149,7 @@ test('11. viewDm executes OG preview unfurl, E4 send, peer decryption, and edit 
     await waitFor(() => !ogBar.hidden && ogBar.textContent.includes('The City of God'));
     assert.equal(ogCalls.length, 1);
     assert.equal(ogCalls[0].ephemeral, true);
-    assert.ok(ogBar.textContent.includes('press.merecatholicity.com'));
+    assert.ok(ogBar.textContent.includes('lerinspress.com'));
 
     // 2. Click send: E4. ciphertext sealed for all 3 members, OG painted on Ann's local echo, and Bob & Cy decrypt it
     sendBtn.click();
@@ -1170,7 +1170,7 @@ test('11. viewDm executes OG preview unfurl, E4 send, peer decryption, and edit 
       title: 'The City of God',
       desc: 'St. Augustine abridged',
       site: 'Mere Catholicity Press',
-      domain: 'press.merecatholicity.com',
+      domain: 'lerinspress.com',
     };
     const peerCtx = { kind: 1, pubOf: (h: string) => (h === annHash ? annPub : null), nameOf: (h: string) => h.slice(0, 4) };
     const bobWire = {

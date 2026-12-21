@@ -13,7 +13,7 @@ import worker from '../../contact-worker/src/index.ts';
 import { CONSENT, FLOOR_MS, clock, normalEmail } from '../../contact-worker/src/list.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const PRESS = 'https://press.merecatholicity.com';
+const PRESS = 'https://lerinspress.com';
 
 let db: DatabaseSync;
 let sql: string[];
@@ -148,6 +148,12 @@ test('the address check takes what a browser email field takes', () => {
   for (const bad of ['', 'plain', 'a@b', 'a@@b.org', 'a b@c.org', 'a@b.org\nBcc: x@y.org', 'x'.repeat(250) + '@b.org']) {
     assert.equal(normalEmail(bad), null, JSON.stringify(bad));
   }
+});
+
+test("the press's old address joins under the same key as its domain", async () => {
+  await post('/subscribe', 'a@example.com', { origin: 'https://press.merecatholicity.com' });
+  await post('/subscribe', 'b@example.com');
+  assert.equal(new Set(rows().map((r) => r.consent)).size, 1);
 });
 
 test('a join from American Paperbacks is kept under its own key, on the one list', async () => {

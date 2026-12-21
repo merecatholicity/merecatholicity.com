@@ -11,6 +11,8 @@ module Domain.Links
   , maxLen
   , isOwnSite
   , isOwnHost
+  , isPressHost
+  , pressOrigin
   ) where
 
 import Prelude
@@ -88,8 +90,9 @@ handleOrDomain platform raw =
 -- | publishing arm, was "an off-site resource we don't control".
 -- |
 -- | `isOwnHost` covers merecatholicity.com and every subdomain of it (press.,
--- | files., audio.). The host must END in `.merecatholicity.com` or be it, so
--- | `merecatholicity.com.evil.example` and `notmerecatholicity.com` are not ours.
+-- | files., audio.), and the press's own domain. The host must END in
+-- | `.merecatholicity.com` or be it, so `merecatholicity.com.evil.example` and
+-- | `notmerecatholicity.com` are not ours.
 -- | `isOwnSite` is the apex or www alone: the pages this app itself serves, where a
 -- | link may also be a scripture link into our own Bible.
 isOwnHost :: String -> Boolean
@@ -99,7 +102,20 @@ isOwnSite :: String -> Boolean
 isOwnSite = test ownSiteRe
 
 ownHostRe :: Regex
-ownHostRe = unsafeRegex "^https?://(?:[a-z0-9-]+\\.)*merecatholicity\\.com(?:[/?#]|$)" ignoreCase
+ownHostRe = unsafeRegex "^https?://(?:(?:[a-z0-9-]+\\.)*merecatholicity|(?:www\\.)?lerinspress)\\.com(?:[/?#]|$)" ignoreCase
 
 ownSiteRe :: Regex
 ownSiteRe = unsafeRegex "^https?://(?:www\\.)?merecatholicity\\.com(?:[/?#]|$)" ignoreCase
+
+-- | Lérins Press's address (2026-12-21): its own domain, in the place
+-- | press.merecatholicity.com had.
+pressOrigin :: String
+pressOrigin = "https://lerinspress.com"
+
+-- | Is a link the press's? Its domain, or the address before it, which is printed in
+-- | the books and redirects for good.
+isPressHost :: String -> Boolean
+isPressHost = test pressHostRe
+
+pressHostRe :: Regex
+pressHostRe = unsafeRegex "^https?://(?:(?:www\\.)?lerinspress\\.com|press\\.merecatholicity\\.com)(?:[/?#]|$)" ignoreCase

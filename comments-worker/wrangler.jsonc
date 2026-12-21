@@ -131,7 +131,7 @@
   // ALERT_FROM (default alerts@merecatholicity.com). Same binding shape as the
   // contact worker; sending to a verified destination is free on every plan.
   "send_email": [{ "name": "EMAIL" }],
-  // Lérins Press (press/wrangler.jsonc): press.merecatholicity.com sits on a zone route over a
+  // Lérins Press (press/wrangler.jsonc): its old address, press.merecatholicity.com, sits on a zone route over a
   // 100:: discard AAAA record on this same zone, so a raw fetch() from this worker bypasses the
   // zone route and hits 100::. The service binding reaches lerins-press's static-assets router
   // directly in-process for /ads sync + covers and /og previews of press titles.

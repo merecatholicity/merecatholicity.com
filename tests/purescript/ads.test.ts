@@ -33,7 +33,7 @@ function mkItem(overrides: Partial<{
     collectionName: overrides.collectionName ?? 'Lérins Newman',
     seriesNo: overrides.seriesNo ?? 1,
     description: overrides.description ?? 'Christian doctrine and patristic theology.',
-    url: overrides.url ?? `https://press.merecatholicity.com/titles/${slug}/`,
+    url: overrides.url ?? `https://lerinspress.com/titles/${slug}/`,
     cover: overrides.cover ?? slug,
     released: overrides.released ?? '2026-12-01',
     scheduleRank: overrides.scheduleRank ?? 4,
