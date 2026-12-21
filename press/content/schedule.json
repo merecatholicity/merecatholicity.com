@@ -753,7 +753,8 @@
      "prepared": true
     },
     {
-     "slug": "calvin-institutes-2"
+     "slug": "calvin-institutes-2",
+     "prepared": true
     }
    ],
    "paper": [
@@ -902,7 +903,8 @@
    ],
    "paper": [
     {
-     "slug": "apocryphal-acts"
+     "slug": "apocryphal-acts",
+     "prepared": true
     },
     {
      "slug": "apocryphal-apocalypses"
@@ -1890,7 +1892,8 @@
    "week": "2028-08-28",
    "hardcover": [
     {
-     "slug": "the-anglo-catholic-reader-1"
+     "slug": "the-anglo-catholic-reader-1",
+     "prepared": true
     },
     {
      "slug": "the-anglo-catholic-reader-2"
@@ -1901,7 +1904,8 @@
      "slug": "catena-aurea-on-st-mark"
     },
     {
-     "slug": "the-evangelical-catholic-reader-1"
+     "slug": "the-evangelical-catholic-reader-1",
+     "prepared": true
     }
    ]
   },
@@ -1936,7 +1940,8 @@
    ],
    "paper": [
     {
-     "slug": "the-anglo-catholic-reader-1"
+     "slug": "the-anglo-catholic-reader-1",
+     "prepared": true
     },
     {
      "slug": "the-anglo-catholic-reader-2"
@@ -2032,7 +2037,8 @@
    ],
    "paper": [
     {
-     "slug": "calvin-institutes-2"
+     "slug": "calvin-institutes-2",
+     "prepared": true
     },
     {
      "slug": "calvin-institutes-3"
