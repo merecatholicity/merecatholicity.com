@@ -24,9 +24,10 @@ interface Env {
 }
 
 /* Lérins Press (press/) posts its Correspondence page here too (2026-11-12), and its second
-   storefront, American Paperbacks, from its own domain (2026-12-20). */
-const DEFAULT_ORIGINS = ['https://merecatholicity.com', 'https://www.merecatholicity.com', 'https://press.merecatholicity.com',
-  'https://americanpaperbacks.com'];
+   storefront, American Paperbacks, from its own domain (2026-12-20). press.merecatholicity.com is
+   the press's address before lerinspress.com (2026-12-21). */
+const DEFAULT_ORIGINS = ['https://merecatholicity.com', 'https://www.merecatholicity.com', 'https://lerinspress.com',
+  'https://press.merecatholicity.com', 'https://americanpaperbacks.com'];
 const DEFAULT_FROM = { email: 'contact-form@merecatholicity.com', name: 'merecatholicity.com contact form' };
 
 function allowedOrigins(env: Env): string[] {

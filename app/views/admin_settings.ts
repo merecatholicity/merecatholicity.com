@@ -1617,7 +1617,7 @@ class McAdmAds extends AdminSettingsBase {
       return card({
         kind: 'actions',
         title: 'Catalogue sync',
-        help: 'Live released books from press.merecatholicity.com/rss.xml and /schedule/',
+        help: 'Live released books from lerinspress.com/rss.xml and /schedule/',
         body: loading(),
         status: this.syncStatus,
       });
@@ -1627,7 +1627,7 @@ class McAdmAds extends AdminSettingsBase {
       return card({
         kind: 'actions',
         title: 'Catalogue sync',
-        help: 'Live released books from press.merecatholicity.com/rss.xml and /schedule/',
+        help: 'Live released books from lerinspress.com/rss.xml and /schedule/',
         body: [
           failed(this.catErr, () => { void this._loadCatalog(); }),
           syncBtn,
@@ -1662,7 +1662,7 @@ class McAdmAds extends AdminSettingsBase {
     return card({
       kind: 'actions',
       title: 'Catalogue sync',
-      help: 'Live released books from press.merecatholicity.com/rss.xml and /schedule/',
+      help: 'Live released books from lerinspress.com/rss.xml and /schedule/',
       body: [
         factRow({
           label: 'Released books on sale',
@@ -1826,7 +1826,7 @@ class McAdmAds extends AdminSettingsBase {
             key: 'ads_top_schedule_pct',
             label: 'Priority schedule window',
             help: 'Opening share of the release schedule treated as priority titles',
-            more: 'Titles in this opening share of press.merecatholicity.com/schedule/ enter the priority tier.',
+            more: 'Titles in this opening share of lerinspress.com/schedule/ enter the priority tier.',
             min: topSchedulePctRange.min,
             max: topSchedulePctRange.max,
             step: 1,

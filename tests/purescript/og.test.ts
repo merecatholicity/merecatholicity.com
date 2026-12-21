@@ -16,9 +16,9 @@ test('validateFetchUrl admits standard public HTTP/HTTPS hosts and strips defaul
     ownHost: false,
     error: '',
   });
-  const bare = Og.validateFetchUrl('http://press.merecatholicity.com:80');
+  const bare = Og.validateFetchUrl('http://lerinspress.com:80');
   assert.equal(bare.ok, true);
-  assert.equal(bare.url, 'http://press.merecatholicity.com/');
+  assert.equal(bare.url, 'http://lerinspress.com/');
   assert.equal(bare.ownHost, true);
 });
 
@@ -110,12 +110,12 @@ test('extractUrls deduplicates valid unquoted non-Scripture URLs in order, skips
     'https://fenced.example/skip',
     '```',
     'First https://example.org/a, scripture https://merecatholicity.com/kjv.html#john-1-1,',
-    'dup https://example.org/a and second https://press.merecatholicity.com/titles/the-commonitory/',
+    'dup https://example.org/a and second https://lerinspress.com/titles/the-commonitory/',
     'third https://vatican.va/1 fourth https://newadvent.org/2 fifth https://catholic.org/3 sixth https://extra.org/4',
   ].join('\n');
   assert.deepEqual(Og.extractUrls(body), [
     'https://example.org/a',
-    'https://press.merecatholicity.com/titles/the-commonitory/',
+    'https://lerinspress.com/titles/the-commonitory/',
     'https://vatican.va/1',
     'https://newadvent.org/2',
     'https://catholic.org/3',
@@ -166,7 +166,7 @@ test('scoreCard and pickBestIndex rank richest metadata highest and break ties b
 });
 
 test('sanitizeOgChoice distinguishes auto (null), dismissed (""), and pinned body URLs while rejecting spoofed URLs', () => {
-  const body = 'Compare https://example.org/one and https://press.merecatholicity.com/titles/the-commonitory/ today.';
+  const body = 'Compare https://example.org/one and https://lerinspress.com/titles/the-commonitory/ today.';
   assert.deepEqual(
     Og.sanitizeOgChoice({ body, hasChoice: false, choice: '' }),
     { explicit: false, url: '' },
@@ -176,8 +176,8 @@ test('sanitizeOgChoice distinguishes auto (null), dismissed (""), and pinned bod
     { explicit: true, url: '' },
   );
   assert.deepEqual(
-    Og.sanitizeOgChoice({ body, hasChoice: true, choice: 'https://press.merecatholicity.com/titles/the-commonitory/' }),
-    { explicit: true, url: 'https://press.merecatholicity.com/titles/the-commonitory/' },
+    Og.sanitizeOgChoice({ body, hasChoice: true, choice: 'https://lerinspress.com/titles/the-commonitory/' }),
+    { explicit: true, url: 'https://lerinspress.com/titles/the-commonitory/' },
   );
   assert.deepEqual(
     Og.sanitizeOgChoice({ body, hasChoice: true, choice: 'https://evil.example/not-in-body' }),

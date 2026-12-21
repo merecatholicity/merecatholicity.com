@@ -4,6 +4,7 @@
    `/api/comments/og/image?h=<urlHash>`. Private E2E DM previews (`ephemeral: true`)
    write nothing to `og_cache`, skip AI screening, and mint a short-lived
    HMAC-signed proxy URL (`/api/comments/og/image?u=...&exp=...&sig=...`). */
+import * as Links from '../../../purescript/output/Domain.Links/index.js';
 import * as Og from '../../../purescript/output/Domain.Og/index.js';
 import { inList } from '../db.ts';
 import {
@@ -137,7 +138,7 @@ async function fetchSafeBytes(
           'User-Agent': OG_UA,
         },
       };
-      const isPress = Boolean(env.PRESS) && new URL(curUrl).hostname.toLowerCase() === 'press.merecatholicity.com';
+      const isPress = Boolean(env.PRESS) && Links.isPressHost(curUrl);
       res = isPress && env.PRESS
         ? await env.PRESS.fetch(new Request(curUrl, init))
         : await fetch(curUrl, init);

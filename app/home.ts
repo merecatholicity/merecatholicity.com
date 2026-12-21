@@ -46,7 +46,7 @@ export const HOME_FEATURES = [
 export const HOME_PRESS = {
   title: 'Lérins Press', sub: 'The publishing arm of Mere Catholicity',
   more: 'Our books in paperback and on Kindle',
-  href: 'https://press.merecatholicity.com/', shield: 'theme/lerins-shield.webp',
+  href: 'https://lerinspress.com/', shield: 'theme/lerins-shield.webp',
 };
 
 /* The reading shelf, grouped the way a newcomer reads it. Surfaces the rest of

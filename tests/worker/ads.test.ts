@@ -70,11 +70,11 @@ function buildRss(items: { slug: string; title: string; author?: string; desc?: 
   const xmlItems = items.map((it) => `
     <item>
       <title>${it.title}</title>
-      <link>https://press.merecatholicity.com/titles/${it.slug}/</link>
+      <link>https://lerinspress.com/titles/${it.slug}/</link>
       ${it.author ? `<dc:creator>${it.author}</dc:creator>` : ''}
       <description>${it.desc || 'A classic volume.'}</description>
       <pubDate>${it.pubDate || 'Wed, 02 Dec 2026 00:00:00 GMT'}</pubDate>
-      <enclosure url="https://press.merecatholicity.com/covers/${it.cover || it.slug}.jpg" type="image/jpeg" />
+      <enclosure url="https://lerinspress.com/covers/${it.cover || it.slug}.jpg" type="image/jpeg" />
     </item>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel>${xmlItems}</channel></rss>`;
 }
@@ -152,13 +152,13 @@ test('GET /api/comments/ads cold-syncs rss.xml + /schedule/, excludes unpublishe
   });
 
   net = netSpy((url) => {
-    if (url === 'https://press.merecatholicity.com/rss.xml') {
+    if (url === 'https://lerinspress.com/rss.xml') {
       return new Response(rss, { status: 200, headers: { 'Content-Type': 'application/rss+xml' } });
     }
-    if (url === 'https://press.merecatholicity.com/schedule/') {
+    if (url === 'https://lerinspress.com/schedule/') {
       return new Response(scheduleHtml, { status: 200, headers: { 'Content-Type': 'text/html' } });
     }
-    if (url === 'https://press.merecatholicity.com/assets/catalogue-1234abcd.json') {
+    if (url === 'https://lerinspress.com/assets/catalogue-1234abcd.json') {
       return new Response(catalogueJson, { status: 200, headers: { 'Content-Type': 'application/json' } });
     }
     throw new Error('unexpected url: ' + url);
@@ -246,7 +246,7 @@ test('GET /api/comments/ads degrades gracefully when catalogue JSON fails and re
         collectionName: 'Lérins Newman',
         seriesNo: 6,
         description: 'Old blurb',
-        url: 'https://press.merecatholicity.com/titles/newman-development/',
+        url: 'https://lerinspress.com/titles/newman-development/',
         cover: 'newman-development',
         released: '2026-12-01',
         scheduleRank: 0,
@@ -279,13 +279,13 @@ test('GET /api/comments/ads degrades gracefully when catalogue JSON fails and re
   </body></html>`;
 
   net = netSpy((url) => {
-    if (url === 'https://press.merecatholicity.com/rss.xml') {
+    if (url === 'https://lerinspress.com/rss.xml') {
       return new Response(updatedRss, { status: 200 });
     }
-    if (url === 'https://press.merecatholicity.com/schedule/') {
+    if (url === 'https://lerinspress.com/schedule/') {
       return new Response(scheduleNoCat, { status: 200 });
     }
-    if (url.startsWith('https://press.merecatholicity.com/assets/catalogue-')) {
+    if (url.startsWith('https://lerinspress.com/assets/catalogue-')) {
       return new Response('nope', { status: 500 });
     }
     throw new Error('unexpected url: ' + url);
@@ -326,7 +326,7 @@ test('GET /api/comments/ads/cover serves released covers & cards and 404s unknow
         collectionName: 'Lérins Newman',
         seriesNo: 6,
         description: 'Desc',
-        url: 'https://press.merecatholicity.com/titles/newman-development/',
+        url: 'https://lerinspress.com/titles/newman-development/',
         cover: 'newman-development',
         released: '2026-12-02',
         scheduleRank: 0,
@@ -340,7 +340,7 @@ test('GET /api/comments/ads/cover serves released covers & cards and 404s unknow
         collectionName: 'Lérins Fathers',
         seriesNo: 1,
         description: 'Desc',
-        url: 'https://press.merecatholicity.com/titles/the-commonitory/',
+        url: 'https://lerinspress.com/titles/the-commonitory/',
         cover: 'the-commonitory',
         released: '2026-12-02',
         scheduleRank: 1,
@@ -352,16 +352,16 @@ test('GET /api/comments/ads/cover serves released covers & cards and 404s unknow
     .run(JSON.stringify(snap), now);
 
   net = netSpy((url) => {
-    if (url === 'https://press.merecatholicity.com/covers/newman-development-360.webp') {
+    if (url === 'https://lerinspress.com/covers/newman-development-360.webp') {
       return new Response(PNG, { status: 200, headers: { 'Content-Type': 'image/png' } });
     }
-    if (url === 'https://press.merecatholicity.com/cards/newman-development-abc123.jpg') {
+    if (url === 'https://lerinspress.com/cards/newman-development-abc123.jpg') {
       return new Response(JPEG, { status: 200, headers: { 'Content-Type': 'image/jpeg' } });
     }
-    if (url === 'https://press.merecatholicity.com/covers/the-commonitory-360.webp') {
+    if (url === 'https://lerinspress.com/covers/the-commonitory-360.webp') {
       return new Response('missing', { status: 404 });
     }
-    if (url === 'https://press.merecatholicity.com/covers/the-commonitory.jpg') {
+    if (url === 'https://lerinspress.com/covers/the-commonitory.jpg') {
       return new Response(JPEG, { status: 200, headers: { 'Content-Type': 'image/jpeg' } });
     }
     throw new Error('unexpected url: ' + url);
@@ -429,8 +429,8 @@ test('POST /api/comments/admin/ads/refresh gates non-admins and weak keys, handl
     <a href="/titles/book-d-unreleased/">D</a>
   </article></body></html>`;
   net = netSpy((url) => {
-    if (url === 'https://press.merecatholicity.com/rss.xml') return new Response(rss, { status: 200 });
-    if (url === 'https://press.merecatholicity.com/schedule/') return new Response(sched, { status: 200 });
+    if (url === 'https://lerinspress.com/rss.xml') return new Response(rss, { status: 200 });
+    if (url === 'https://lerinspress.com/schedule/') return new Response(sched, { status: 200 });
     throw new Error('unexpected url: ' + url);
   });
 
@@ -557,19 +557,19 @@ test('PRESS service binding handles /api/comments/ads and /api/comments/ads/cove
     fetch: async (input: RequestInfo | URL) => {
       const reqUrl = typeof input === 'string' ? input : (input instanceof URL ? input.href : input.url);
       pressCalls.push(reqUrl);
-      if (reqUrl === 'https://press.merecatholicity.com/rss.xml') {
+      if (reqUrl === 'https://lerinspress.com/rss.xml') {
         return new Response(rss, { status: 200, headers: { 'Content-Type': 'application/rss+xml' } });
       }
-      if (reqUrl === 'https://press.merecatholicity.com/schedule/') {
+      if (reqUrl === 'https://lerinspress.com/schedule/') {
         return new Response(null, { status: 308, headers: { Location: '/schedule/index.html' } });
       }
-      if (reqUrl === 'https://press.merecatholicity.com/schedule/index.html') {
+      if (reqUrl === 'https://lerinspress.com/schedule/index.html') {
         return new Response(scheduleHtml, { status: 200, headers: { 'Content-Type': 'text/html' } });
       }
-      if (reqUrl === 'https://press.merecatholicity.com/covers/the-city-of-god-360.webp') {
-        return new Response(null, { status: 308, headers: { Location: 'https://press.merecatholicity.com/covers/the-city-of-god.jpg' } });
+      if (reqUrl === 'https://lerinspress.com/covers/the-city-of-god-360.webp') {
+        return new Response(null, { status: 308, headers: { Location: 'https://lerinspress.com/covers/the-city-of-god.jpg' } });
       }
-      if (reqUrl === 'https://press.merecatholicity.com/covers/the-city-of-god.jpg') {
+      if (reqUrl === 'https://lerinspress.com/covers/the-city-of-god.jpg') {
         return new Response(JPEG, { status: 200, headers: { 'Content-Type': 'image/jpeg' } });
       }
       return new Response('not found', { status: 404 });
@@ -581,15 +581,15 @@ test('PRESS service binding handles /api/comments/ads and /api/comments/ads/cove
   assert.equal(adsRes.json.items.length, 1);
   assert.equal(adsRes.json.items[0].slug, 'the-city-of-god');
   assert.equal(net.calls.length, 0, 'zero global fetch calls for /api/comments/ads');
-  assert.ok(pressCalls.includes('https://press.merecatholicity.com/rss.xml'));
-  assert.ok(pressCalls.includes('https://press.merecatholicity.com/schedule/'));
-  assert.ok(pressCalls.includes('https://press.merecatholicity.com/schedule/index.html'));
+  assert.ok(pressCalls.includes('https://lerinspress.com/rss.xml'));
+  assert.ok(pressCalls.includes('https://lerinspress.com/schedule/'));
+  assert.ok(pressCalls.includes('https://lerinspress.com/schedule/index.html'));
 
   const coverRes = await call(worker, env, 'GET', '/api/comments/ads/cover?slug=the-city-of-god');
   assert.equal(coverRes.status, 200);
   assert.equal(coverRes.res.headers.get('Content-Type'), 'image/jpeg');
   assert.equal(net.calls.length, 0, 'zero global fetch calls for /api/comments/ads/cover');
-  assert.ok(pressCalls.includes('https://press.merecatholicity.com/covers/the-city-of-god-360.webp'));
-  assert.ok(pressCalls.includes('https://press.merecatholicity.com/covers/the-city-of-god.jpg'));
+  assert.ok(pressCalls.includes('https://lerinspress.com/covers/the-city-of-god-360.webp'));
+  assert.ok(pressCalls.includes('https://lerinspress.com/covers/the-city-of-god.jpg'));
   db.close();
 });

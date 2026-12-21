@@ -276,7 +276,7 @@ test('4. ogArmComposer displays an immediate .mc-load-in preview spinner while /
       { api: '/api/comments', getKey: () => 'k' },
     );
 
-    const targetUrl = 'https://press.merecatholicity.com/titles/the-city-of-god/';
+    const targetUrl = 'https://lerinspress.com/titles/the-city-of-god/';
     ta.value = `Reading ${targetUrl}`;
     handle.sync();
 

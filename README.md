@@ -2,7 +2,7 @@
 
 A static site (`docs/`, served by GitHub Pages behind Cloudflare) plus two Cloudflare
 Workers, and Lérins Press, the publishing arm's own static catalogue (`press/`, its own npm
-project, served at press.merecatholicity.com by a static-assets Worker). `main` is production and takes no direct push: every change is a pull request whose
+project, served at lerinspress.com by a static-assets Worker). `main` is production and takes no direct push: every change is a pull request whose
 checks must pass, and **the merge IS the deploy** (`scripts/ship.sh` is the road).
 
 [![merecatholicity.com architecture overview: developer, source, build, CI/CD, Cloudflare edge, workers, data](docs/architecture/architecture.png)](docs/architecture/architecture.png)

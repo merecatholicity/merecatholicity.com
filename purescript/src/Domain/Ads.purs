@@ -1,8 +1,8 @@
 -- | Lérins Press native book recommendation & ads engine (2026-12-10).
 -- |
 -- | Only advertises released books Lérins Press publishes and sells itself,
--- | synced automatically from https://press.merecatholicity.com/rss.xml and
--- | weighted by https://press.merecatholicity.com/schedule/ so the priority
+-- | synced automatically from https://lerinspress.com/rss.xml and
+-- | weighted by https://lerinspress.com/schedule/ so the priority
 -- | window of the release schedule (default: first 30%) receives the target
 -- | impression share (default: 50%).
 -- |

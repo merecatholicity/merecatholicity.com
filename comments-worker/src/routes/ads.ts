@@ -1,11 +1,12 @@
 /* comments-worker/src/routes/ads.ts — live Lérins Press book catalogue sync,
    public catalogue read, same-origin cover/card proxy, and admin refresh.
 
-   Only released, on-sale titles in https://press.merecatholicity.com/rss.xml
-   are ever advertised; https://press.merecatholicity.com/schedule/ (and its
+   Only released, on-sale titles in https://lerinspress.com/rss.xml
+   are ever advertised; https://lerinspress.com/schedule/ (and its
    referenced catalogue JSON when present) supplies release-schedule ranking
    and collection metadata. */
 import * as Ads from '../../../purescript/output/Domain.Ads/index.js';
+import * as Links from '../../../purescript/output/Domain.Links/index.js';
 import {
   adminGated,
   adsSettingsFrom,
@@ -17,7 +18,7 @@ import {
 import type { AdsSettings } from '../lib.ts';
 import type { Env } from '../env.ts';
 
-const PRESS_ORIGIN = 'https://press.merecatholicity.com';
+const PRESS_ORIGIN = Links.pressOrigin;
 const PRESS_UA = 'Mozilla/5.0 (compatible; MereCatholicity/1.0; +https://merecatholicity.com)';
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,120}$/;
 const CARD_RE = /^\/cards\/[a-z0-9][a-z0-9._-]{0,140}\.jpg$/;
@@ -180,6 +181,8 @@ function parseIsoDate(raw: string): string {
   return new Date(ms).toISOString().slice(0, 10);
 }
 
+/* The feed is the press's own, reached by the binding, so a title is known by its path: the host in
+   it is whichever address the press was built for (2026-12-21, lerinspress.com). */
 function parseRssItems(xml: string): RssEntry[] {
   const out: RssEntry[] = [];
   const seen = new Set<string>();
@@ -189,7 +192,7 @@ function parseRssItems(xml: string): RssEntry[] {
     const block = m[1] || '';
     const linkMatch = /<link\b[^>]*>([\s\S]*?)<\/link>/i.exec(block);
     const linkText = linkMatch ? stripCdata(linkMatch[1]).trim() : '';
-    const slugMatch = /^https:\/\/press\.merecatholicity\.com\/titles\/([a-z0-9][a-z0-9-]{0,120})\/?$/i.exec(linkText);
+    const slugMatch = /^https:\/\/[^/]+\/titles\/([a-z0-9][a-z0-9-]{0,120})\/?$/i.exec(linkText);
     if (!slugMatch) continue;
     const slug = slugMatch[1].toLowerCase();
     if (!SLUG_RE.test(slug) || seen.has(slug)) continue;
@@ -207,7 +210,7 @@ function parseRssItems(xml: string): RssEntry[] {
     const pubMatch = /<pubDate\b[^>]*>([\s\S]*?)<\/pubDate>/i.exec(block);
     const released = pubMatch ? parseIsoDate(cleanXmlText(pubMatch[1])) : '';
 
-    const encMatch = /<enclosure\b[^>]*\burl=["']https:\/\/press\.merecatholicity\.com\/covers\/([a-z0-9][a-z0-9-]{0,120})\.jpg["']/i.exec(block);
+    const encMatch = /<enclosure\b[^>]*\burl=["']https:\/\/[^/\"']+\/covers\/([a-z0-9][a-z0-9-]{0,120})\.jpg["']/i.exec(block);
     const coverCandidate = encMatch ? encMatch[1].toLowerCase() : '';
     const cover = SLUG_RE.test(coverCandidate) ? coverCandidate : slug;
 
@@ -714,7 +717,7 @@ export async function handleAdminAdsRefresh(
   try {
     snap = await syncPressCatalog(env);
   } catch {
-    return json({ ok: false, error: 'Could not sync from press.merecatholicity.com.' }, 502);
+    return json({ ok: false, error: 'Could not sync from lerinspress.com.' }, 502);
   }
 
   const settings = adsSettingsFrom(await getAppSettings(env));
