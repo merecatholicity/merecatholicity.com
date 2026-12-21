@@ -61,6 +61,19 @@ test('a workbook\'s paperback button says Buy Workbook, on its own page and in t
   }
 });
 
+test('a deferred title marked tbd shows TBD instead of Coming soon and cannot also be on sale (owner, 2026-12-21)', () => {
+  const tbdBook: Title = { ...book, tbd: true };
+  const tbdCat = { ...cat, titles: [tbdBook] } as unknown as Catalogue;
+  const titleHtml = flat(page({ kind: 'title', title: tbdBook }, tbdCat)).replace(/\s+/g, ' ');
+  assert.match(titleHtml, /class="?soon tbd"?>TBD</);
+  assert.ok(!titleHtml.includes('Coming soon'));
+  const homeHtml = flat(page({ kind: 'home' }, tbdCat)).replace(/\s+/g, ' ');
+  assert.match(homeHtml, /class="?soon soon-small tbd"?>TBD</);
+  assert.ok(!homeHtml.includes('Coming soon'));
+  const badCat = { ...cat, titles: [{ ...book, tbd: true, amazon: 'https://www.amazon.com/dp/B0HWZFWM5B', released: '2026-12-21' }] } as unknown as Catalogue;
+  assert.throws(() => validateCatalogue(badCat), /cannot be marked "tbd"/);
+});
+
 test('the structured data carries the description without its tags', () => {
   const d = JSON.stringify(jsonLd({ kind: 'title', title: book }, cat));
   assert.ok(d.includes('In Heretics he took on his day.'));

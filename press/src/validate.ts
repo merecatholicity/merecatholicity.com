@@ -247,6 +247,8 @@ export function validateCatalogue(cat: Catalogue): void {
     }
     if (!saleLink(t) !== !t.released)
       throw new Error(`${t.slug}: an Amazon link and "released" go together`);
+    if (t.tbd && saleLink(t))
+      throw new Error(`${t.slug}: a title on sale cannot be marked "tbd"`);
     if (t.released !== undefined && !ISO_DATE_RE.test(t.released))
       throw new Error(`${t.slug}: released date "${t.released}" must be YYYY-MM-DD`);
     if (t.backCover !== undefined && (typeof t.backCover !== "string" || !SLUG_RE.test(t.backCover)))

@@ -63,7 +63,7 @@ export function cardMaker(root: string, press: Press) {
         lineHeight: 1.3, color: SOFT, marginTop: 18 }, t.subtitle)] : []),
       rule,
       el("div", { fontFamily: "Gelasio", fontSize: 26, color: SOFT },
-        [t.author, saleLink(t) ? "" : "Coming soon"].filter(Boolean).join(" · ")));
+        [t.author, saleLink(t) ? "" : t.tbd ? "TBD" : "Coming soon"].filter(Boolean).join(" · ")));
     const card = el("div", { width: CARD_W, height: CARD_H, display: "flex", alignItems: "center",
       padding: "0 72px 0 64px",
       backgroundColor: "#0f1113",

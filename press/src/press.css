@@ -342,6 +342,7 @@ p { overflow-wrap: break-word; }
 }
 .soon-small { padding: 7px 14px; font-size: 0.85rem; }
 .avail { background: var(--buy); color: var(--buy-on); }
+.tbd { background: var(--cream-2); color: var(--ink-soft); border: 1px solid var(--rule); }
 
 /* Featured reads: a row of large slides that scrolls and snaps (a phone swipes it natively).
    Each slide is a cover on a blurred wash of itself, its words beside it. Once the client is
