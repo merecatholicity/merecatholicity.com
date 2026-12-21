@@ -372,14 +372,16 @@ Build nor Workers builds it. One job, in `press/`: `npm ci`, `tsc`, `make dry-ru
 then `wrangler deploy --dry-run`). On `main` it then deploys with `CLOUDFLARE_ROOT_TOKEN`:
 `wrangler deploy` uploads `dist/` as the static assets of the `lerins-press` worker, whose one
 script (`src/worker.ts`) picks the storefront by the host.
-Then it reads `https://press.merecatholicity.com/?probe=<run>` back and requires the bundle
+Then it reads `https://lerinspress.com/?probe=<run>` back and requires the bundle
 this build named. A 403 is Bot Fight Mode refusing the runner (a notice, verify from the dev
 box), and anything else non-200 is red.
 
-The worker sits on the zone **route** `press.merecatholicity.com/*` (wrangler's). The proxied
-AAAA `100::` record the route needs is Terraform's (`terraform/dns.tf`, `press`), so the host
-was declared before it was ever deployed. The zone's response-header rule (CSP, HSTS, COOP and
-the rest) reaches the press too, and everything it enforces is compatible with a static site.
+The worker serves `lerinspress.com` (the press's own domain since 2026-12-21) on zone **routes**
+(wrangler's). The zone, the proxied AAAA `100::` records the routes need, its HTTPS and its bot settings
+are Terraform's (`terraform/lerins_press.tf`). merecatholicity.com's response-header rule does not reach
+another zone, so `src/worker.ts` sets the CSP, HSTS, COOP and the rest itself. `press.merecatholicity.com`,
+the address before it, keeps its route and its record (`terraform/dns.tf`, `press`): it is printed in the
+books.
 Assets under `/assets/` are content-hashed and served immutable (`press/static/_headers`).
 
 The same worker serves `americanpaperbacks.com` (2026-12-20), the America and Schoolhouse books under

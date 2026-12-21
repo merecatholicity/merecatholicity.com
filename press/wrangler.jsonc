@@ -1,7 +1,8 @@
-// Lérins Press: one Worker, two domains. It serves dist/ (make build) at press.merecatholicity.com,
+// Lérins Press: one Worker, two domains. It serves dist/ (make build) at lerinspress.com (and at
+// press.merecatholicity.com, its address before 2026-12-21, which the printed books name),
 // and the America and Schoolhouse view of the same catalogue at americanpaperbacks.com: src/worker.ts
 // picks by the host. Deployed by .github/workflows/press.yml on a merge that touches press/. The DNS
-// records the routes need are Terraform's (terraform/dns.tf `press`, terraform/american_paperbacks.tf).
+// records the routes need are Terraform's (terraform/lerins_press.tf, terraform/american_paperbacks.tf, terraform/dns.tf `press`).
 // The routes are wrangler's.
 {
   "name": "lerins-press",
@@ -19,6 +20,8 @@
     "not_found_handling": "404-page"
   },
   "routes": [
+    { "pattern": "lerinspress.com/*", "zone_name": "lerinspress.com" },
+    { "pattern": "www.lerinspress.com/*", "zone_name": "lerinspress.com" },
     { "pattern": "press.merecatholicity.com/*", "zone_name": "merecatholicity.com" },
     { "pattern": "americanpaperbacks.com/*", "zone_name": "americanpaperbacks.com" },
     { "pattern": "www.americanpaperbacks.com/*", "zone_name": "americanpaperbacks.com" }

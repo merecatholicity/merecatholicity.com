@@ -1,4 +1,4 @@
-# Lérins Press: the static catalogue under press/, served at press.merecatholicity.com
+# Lérins Press: the static catalogue under press/, served at lerinspress.com
 # by the `lerins-press` worker (static assets only, no code). Since 2026-11-11.
 #
 # The press is its own npm project (press/package.json + lock), apart from the main
@@ -12,7 +12,7 @@
 #
 # A path filter is safe here: Press is not a required check (the `main` ruleset requires
 # build, check and plan), so a pull request that never runs it waits for nothing. The DNS
-# record the worker's route needs is Terraform's (terraform/dns.tf, `press`).
+# record the worker's route needs is Terraform's (terraform/lerins_press.tf).
 #
 # Secret: CLOUDFLARE_ROOT_TOKEN (the one Cloudflare credential, CICD.md §4).
 
@@ -82,12 +82,12 @@ jobs:
           # verdict on the deploy (CLAUDE.md). Anything else must be the page, with the bundle
           # this build named.
           want=$(grep -o 'assets/app-[0-9a-f]*\.js' dist/index.html | head -1)
-          code=$(curl -s -o /tmp/press.html -w '%{http_code}' -A 'Mozilla/5.0' "https://press.merecatholicity.com/?probe=$GITHUB_RUN_ID")
-          echo "press.merecatholicity.com answered $code"
+          code=$(curl -s -o /tmp/press.html -w '%{http_code}' -A 'Mozilla/5.0' "https://lerinspress.com/?probe=$GITHUB_RUN_ID")
+          echo "lerinspress.com answered $code"
           case "$code" in
             200) grep -q "$want" /tmp/press.html || { echo "::error::the edge serves another build than $want"; exit 1; } ;;
             403) echo "::notice::the edge 403'd the runner (Bot Fight Mode); verify from the dev box" ;;
-            *) echo "::error::press.merecatholicity.com answered $code"; exit 1 ;;
+            *) echo "::error::lerinspress.com answered $code"; exit 1 ;;
           esac
           # The second domain answers from the same worker by its host: the America view's page, never
           # the press's. No answer at all (000) is a domain Terraform has not given its record yet.

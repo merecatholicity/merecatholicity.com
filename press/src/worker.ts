@@ -1,6 +1,7 @@
-// One worker, two domains (2026-12-20): the host a reader typed picks the storefront. The press's
-// own host gets dist/ as it always did; americanpaperbacks.com gets the site scripts/mount.ts put
-// under dist/_america/, at its own root. The pictures, the scripts and the cards stand under names
+// One worker, two domains (2026-12-20): the host a reader typed picks the storefront. lerinspress.com,
+// the press's own since 2026-12-21, gets dist/; americanpaperbacks.com gets the site scripts/mount.ts
+// put under dist/_america/, at its own root. press.merecatholicity.com, the press's address before,
+// answers as lerinspress.com does. The pictures, the scripts and the cards stand under names
 // that hold one file for both hosts, and never reach this code (wrangler.jsonc, run_worker_first).
 // The default export is the only one: the runtime refuses a worker that exports a plain value.
 
@@ -8,6 +9,7 @@ import { MOUNT } from "./cut.ts";
 
 interface Env { ASSETS: { fetch(request: Request): Promise<Response> } }
 
+const PRESS = "lerinspress.com";
 const AMERICA = "americanpaperbacks.com";
 
 /** What merecatholicity.com's zone rule sets on the press (terraform/rulesets.tf), here because that
@@ -25,8 +27,8 @@ const HEADERS: Record<string, string> = {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    if (url.hostname === `www.${AMERICA}`) {
-      url.hostname = AMERICA;
+    if (url.hostname === `www.${AMERICA}` || url.hostname === `www.${PRESS}`) {
+      url.hostname = url.hostname.slice(4);
       return Response.redirect(url.href, 301);
     }
     // That site is one page and its books: its shelves had pages for a day (2026-12-20).
@@ -34,12 +36,7 @@ export default {
       return Response.redirect(`https://${AMERICA}/#books`, 301);
     // The folder is no address on either host: asked for by name, it is a page that is not there.
     const hidden = url.pathname === MOUNT || url.pathname.startsWith(`${MOUNT}/`);
-    if (url.hostname !== AMERICA) {
-      if (!hidden) return env.ASSETS.fetch(request);
-      url.pathname = "/no-such-page";
-      return env.ASSETS.fetch(new Request(url, request));
-    }
-    url.pathname = MOUNT + (hidden ? "/no-such-page" : url.pathname);
+    url.pathname = (url.hostname === AMERICA ? MOUNT : "") + (hidden ? "/no-such-page" : url.pathname);
     const found = await env.ASSETS.fetch(new Request(url, request));
     const answer = new Response(found.body, found);
     for (const [k, v] of Object.entries(HEADERS)) answer.headers.set(k, v);
