@@ -11519,9 +11519,11 @@
       "The English Church on baptism and the Lord’s Supper, from the mission of Augustine to the Elizabethan Settlement, the first of three volumes of The Anglo-Catholic Reader."
     ],
     "description": [
-      "It opens with the Venerable Bede on the mission, the synods of Whitby and Hatfield and St. Cuthbert, and Ælfric’s Easter sermon on the sacrifice of the altar. Thomas Cranmer, Archbishop of Canterbury from 1533 until he was burned at Oxford in 1556, follows in the order the record was made: the formularies of Henry VIII’s church, his preface to the Great Bible, the Litany, the Order of the Communion of 1548, the Book of Common Prayer of 1549 and the Ordinal of 1550, with Stephen Gardiner’s reading of the book and Cranmer’s answer.",
-      "The last part turns to Elizabeth I: the Act of Uniformity and Prayer Book of 1559, the record of Matthew Parker’s consecration, John Jewel’s challenge and parts of his <i>Apology of the Church of England</i>, the Articles of Religion on the Church and the sacraments, and <i>A Testimony of Antiquity</i>, in which Parker’s circle printed Ælfric’s sermon in 1566. The texts come chiefly from editions of the nineteenth and early twentieth centuries, among them the Parker Society’s Cranmer and Jewel.",
-      "This book is No. 14 of Lérins Reformation."
+      "This first volume of <i>The Anglo-Catholic Reader</i> gathers forty-five pieces in six parts on baptism, the Eucharist, ministry and liturgy from 597 to 1571. It links Bede and Ælfric to Henry VIII's formularies, Cranmer's 1549 Prayer Book, his 1551 debate with Stephen Gardiner and the Elizabethan Settlement. Part One opens with Bede on Augustine's mission, Gregory's answers, the British bishops, Whitby (664) and Hatfield (680) with John the Archchanter. Bede adds Imma, whose chains fell off at Mass, St. Cuthbert at the altar and his last Communion, two Gospel homilies and the <i>Letter to Egbert</i>. Cuthbert of Jarrow on Bede's death and Ælfric's Easter sermon close Part One.",
+      "Part Two prints the whole Ten Articles (1536) and selections from the <i>Institution of a Christian Man</i> (1537), Six Articles (1539) and <i>Necessary Doctrine</i> (1543). Part Three gathers Cranmer's letters (to Hawkyns, Vadian and Henry VIII), his selected 1540 Great Bible preface and the 1544 Litany. It adds the 1547 Homily of Salvation (attributed), the 1548 <i>Order of the Communion</i> (committee) and three 1548 Catechism sermons (from Jonas's Latin). Part Four prints 1549's preface, <i>Of Ceremonies</i>, Communion, Public and Private Baptism, Catechism and Confirmation, Visitation and Communion of the Sick, and Burial with its Communion. <i>Certain Notes</i> and the 1550 Ordinal's Preface and Ordering of Priests follow.",
+      "Part Five pairs seven sections of Gardiner's 1551 reading of 1549 and the 1548 Catechism with Cranmer's answer. Cranmer's change of mind follows, with John Cawood's 1556 printing and John Foxe's account of his last words. Part Six opens with the 1559 Act of Uniformity, Prayer Book extracts and selections from Elizabeth I's 1559 Injunctions. Next come Matthew Parker's consecration (Lambeth Register, 1559 English forms verbatim) and 1560 Latin Prayer Book selections (attributed to Haddon). John Jewel adds his 1560 Paul's Cross Challenge extract and Parts I, II and the Recapitulation of his <i>Apology of the Church of England</i> (Anne Bacon's translation). Twelve Articles of Religion (Church, sacraments, traditions, homilies and ministry) follow, with a Second Tome extract on the number of the sacraments and the Homily of the Worthy Receiving. Parker and Joscelyn's preface and fifteen bishops' attestation in <i>A Testimony of Antiquity</i> (1566) close Part Six.",
+      "Forty-one pieces follow 1537 to 1910 prints (plus a 1919 printing of Philip Schaff's 1877 edition), including Tudor prints by Berthelet, Grafton, Lynne, Cawood, Jugge and Day. Later editors are Charles Lloyd, J. A. Giles, Benjamin Thorpe, John Edmund Cox, Henry Baskerville Walton, Henry Morley, Henry Gee, William John Hardy and A. M. Sellar. Imprints are Griffith Farran Okeden and Welsh, the Henry Bradshaw Society and J. M. Dent. The four Latin texts follow Giles (1843), William Keatinge Clay (1847) and Arthur W. Haddan (1887). Earlier edition notes and marginalia stand apart from the editors' notes and Volume II and III links.",
+      "Other writers are Henry VIII, Elizabeth I, Thomas Martin, John Joscelyn and the Tudor Convocations and Parliaments. It also prints translations by Lady Anne Bacon, Walter Haddon (attributed) and Cranmer (from Justus Jonas). Volume II covers Hooker, the Caroline Divines, Nonjurors and Scottish and American rites, and Volume III the Oxford Movement. This book is No. 14 of Lérins Reformation, from Lérins Press."
     ],
     "contents": [
       {
@@ -11615,11 +11617,23 @@
       }
     ],
     "points": [
-      "A new introduction",
-      "New translations from Bede and from Elizabethan Latin texts",
-      "Notes on the Fathers, councils and controversies behind the texts",
-      "Cross-references to the second and third volumes",
-      "A chronology, a glossary, an index of Scripture and an index of the Fathers"
+      "A new introduction on Bede, Cranmer, 1549 and the Elizabethan Settlement",
+      "Four new English translations from Bede and Elizabethan Latin texts",
+      "More than 2,200 explanatory notes on the Fathers, councils and liturgy",
+      "A glossary of nearly 700 people, terms, documents, places and events",
+      "Translations of Latin, Greek, Old English, Hebrew and other phrases",
+      "Scripture, Fathers and doctrinal indexes, plus a 597 to 1911 set chronology"
+    ],
+    "backCover": "the-anglo-catholic-reader-1-back",
+    "gallery": [
+      {
+        "src": "aplus/the-anglo-catholic-reader-1/01-spread-01.webp",
+        "alt": "Pages 42 and 43 showing Bede on the Synod of Hatfield (680) with original and editorial footnotes"
+      },
+      {
+        "src": "aplus/the-anglo-catholic-reader-1/02-spread-02.webp",
+        "alt": "Pages 492 and 493 showing the Act of Uniformity and Book of 1559 with editorial notes on the Ornaments Rubric"
+      }
     ]
   },
   {
