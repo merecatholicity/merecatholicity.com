@@ -15969,37 +15969,52 @@
       "part": ""
     },
     "lead": [
-      "The complete Lutheran Confessions of 1580 in the 1921 Concordia Triglotta translation, in one volume, illustrated with sixteenth-century German Reformation paintings and woodcuts."
+      "The Lutheran confessions of 1580 in one volume, in the English of the Concordia Triglotta of 1921, with paintings by the Cranachs and woodcuts by Dürer."
     ],
     "description": [
-      "Published at Dresden on 25 June 1580, the fiftieth anniversary of the Diet of Augsburg, the <i>Book of Concord</i> gathers the doctrinal confessions to which the historic Lutheran churches subscribe.",
-      "This Lérins Press edition prints the complete English text of F. Bente and W. H. T. Dau’s landmark <i>Concordia Triglotta</i> (1921) in one volume, with the standard confessional paragraph numbers: the Preface of 1580, the Three Ecumenical Creeds, the Augsburg Confession and its Apology, the Smalcald Articles, the Treatise on the Power and Primacy of the Pope, the Small and Large Catechisms, and the Epitome and Solid Declaration of the Formula of Concord.",
-      "Sixteenth-century German Reformation artwork accompanies the text, drawn from the paintings and woodcuts of Lucas Cranach the Elder and Younger, Albrecht Dürer and Hans Holbein the Younger, opening with Cranach’s 1547 Wittenberg Altarpiece. The 1921 text is unmodernized, with light historical notes.",
-      "This book is No. 3 of the Lérins Press Catechisms collection."
+      "On 25 June 1580, fifty years to the day after the Augsburg Confession was read to the Emperor Charles V, the Elector of Saxony published at Dresden the confessions of the Lutheran churches in one book. It is the <i>Book of Concord</i>, which many Lutheran pastors still subscribe at their ordination.",
+      "It opens with the Preface signed by the princes and cities. After it come the three ancient creeds, the Augsburg Confession and Philip Melanchthon’s Apology for it, Martin Luther’s Smalcald Articles, the Treatise on the Power and Primacy of the Pope, Luther’s Small and Large Catechisms, and the Formula of Concord in both its forms, the Epitome and the Solid Declaration.",
+      "The English is that of F. Bente and W. H. T. Dau from the <i>Concordia Triglotta</i> of 1921. The paragraph numbers by which the confessions are cited stand in heavy type, and the whole is set in two columns.",
+      "The pictures stand beside the documents they belong to. Among them are three panels of the Wittenberg altarpiece, Cranach’s <i>Law and the Gospel</i> of 1529, his portraits of Luther and Bugenhagen, and woodcuts from Dürer’s <i>Small Passion</i>.",
+      "No. 3 of the Catechisms from Lérins Press."
     ],
     "points": [
-      "16th-century Reformation paintings and woodcuts by Cranach and Dürer",
-      "Complete 1921 Concordia Triglotta English text in one volume",
-      "All ten Lutheran confessional writings with standard paragraph numbers",
-      "A concise historical introduction and light textual notes",
-      "Unmodernized 1921 text of the 1580 confessions"
+      "Twenty-one pictures, by Cranach, Dürer and others",
+      "A caption to each picture, with its date",
+      "A new introduction on how the ten documents came to be written",
+      "Short historical notes on persons, dates and disputes"
     ],
     "contents": [
       {
         "part": "",
         "items": [
           "Introduction",
-          "Preface to the Christian Book of Concord (1580)",
-          "The Three Ecumenical Creeds (Apostles’, Nicene, Athanasian)",
-          "The Augsburg Confession (1530)",
-          "The Apology of the Augsburg Confession (1531)",
-          "The Smalcald Articles (1537)",
-          "Treatise on the Power and Primacy of the Pope (1537)",
-          "Dr. Martin Luther’s Small Catechism (1529)",
-          "Dr. Martin Luther’s Large Catechism (1529)",
-          "The Formula of Concord: The Epitome (1577)",
-          "The Formula of Concord: The Solid Declaration (1577)"
+          "Preface to the Christian Book of Concord",
+          "The Three Ecumenical Creeds",
+          "The Augsburg Confession",
+          "The Apology of the Augsburg Confession",
+          "The Smalcald Articles",
+          "Treatise on the Power and Primacy of the Pope",
+          "Dr. Martin Luther’s Small Catechism",
+          "Dr. Martin Luther’s Large Catechism",
+          "The Formula of Concord: The Epitome",
+          "The Formula of Concord: The Solid Declaration",
+          "Further reading"
         ]
+      }
+    ],
+    "gallery": [
+      {
+        "src": "aplus/book-of-concord/01-spread-crucifixion.webp",
+        "alt": "The first articles of the Augsburg Confession facing Dürer’s Crucifixion, a woodcut colored by hand"
+      },
+      {
+        "src": "aplus/book-of-concord/02-spread-small-catechism.webp",
+        "alt": "A sixteenth-century manuscript page of the Third Commandment facing the opening of the Small Catechism"
+      },
+      {
+        "src": "aplus/book-of-concord/03-spread-pentecost.webp",
+        "alt": "The Large Catechism on the Creed facing Dürer’s Pentecost woodcut"
       }
     ]
   },
