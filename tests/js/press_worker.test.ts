@@ -19,14 +19,14 @@ async function ask(url: string, answer = (u: URL) => new Response(u.pathname)) {
 const path = async (url: string) => (await ask(url)).text();
 
 test('the host picks the storefront', async () => {
-  assert.equal(await path('https://press.merecatholicity.com/titles/x/'), '/titles/x/');
+  assert.equal(await path('https://lerinspress.com/titles/x/'), '/titles/x/');
   assert.equal(await path('https://americanpaperbacks.com/titles/x/'), '/_america/titles/x/');
   assert.equal(await path('https://americanpaperbacks.com/'), '/_america/');
 });
 
 test("the view's folder is no address on either host", async () => {
   for (const p of ['/_america', '/_america/', '/_america/titles/x/']) {
-    assert.equal(await path('https://press.merecatholicity.com' + p), '/no-such-page');
+    assert.equal(await path('https://lerinspress.com' + p), '/no-such-page');
     assert.equal(await path('https://americanpaperbacks.com' + p), '/_america/no-such-page');
   }
 });
@@ -37,12 +37,24 @@ test('a redirect never shows the folder, and www goes to the bare domain', async
   assert.equal(r.headers.get('Location'), '/titles/x/?a=1');
   const www = await ask('https://www.americanpaperbacks.com/about/?a=1');
   assert.deepEqual([www.status, www.headers.get('Location')], [301, 'https://americanpaperbacks.com/about/?a=1']);
+  const press = await ask('https://www.lerinspress.com/about/?a=1');
+  assert.deepEqual([press.status, press.headers.get('Location')], [301, 'https://lerinspress.com/about/?a=1']);
+  const slash = await ask('https://lerinspress.com/titles/x?a=1',
+    u => new Response(null, { status: 307, headers: { Location: `${u.pathname}/${u.search}` } }));
+  assert.equal(slash.headers.get('Location'), '/titles/x/?a=1');
 });
 
 test("American Paperbacks' old shelf addresses go to its one page, and the press keeps its shelves", async () => {
   const r = await ask('https://americanpaperbacks.com/collections/america/');
   assert.deepEqual([r.status, r.headers.get('Location')], [301, 'https://americanpaperbacks.com/#books']);
-  assert.equal(await path('https://press.merecatholicity.com/collections/lerins/'), '/collections/lerins/');
+  assert.equal(await path('https://lerinspress.com/collections/lerins/'), '/collections/lerins/');
+});
+
+test('each domain of its own carries the headers merecatholicity.com sets on its zone', async () => {
+  for (const host of ['lerinspress.com', 'americanpaperbacks.com']) {
+    const h = (await ask(`https://${host}/`)).headers;
+    for (const k of ['Content-Security-Policy', 'Strict-Transport-Security', 'X-Frame-Options']) assert.ok(h.get(k), `${host} ${k}`);
+  }
 });
 
 test('the folders that skip the worker are the ones the mount knows', () => {
