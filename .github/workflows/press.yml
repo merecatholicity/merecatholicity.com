@@ -89,6 +89,14 @@ jobs:
             403) echo "::notice::the edge 403'd the runner (Bot Fight Mode); verify from the dev box" ;;
             *) echo "::error::lerinspress.com answered $code"; exit 1 ;;
           esac
+          # The address before lerinspress.com is printed in the books: it must go to the same page.
+          to=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -A 'Mozilla/5.0' "https://press.merecatholicity.com/about/" || true)
+          echo "press.merecatholicity.com answered $to"
+          case "$to" in
+            "301 https://lerinspress.com/about/") ;;
+            000*|403*) echo "::notice::not readable from a runner ($to); verify from the dev box" ;;
+            *) echo "::error::press.merecatholicity.com does not redirect to lerinspress.com ($to)"; exit 1 ;;
+          esac
           # The second domain answers from the same worker by its host: the America view's page, never
           # the press's. No answer at all (000) is a domain Terraform has not given its record yet.
           code=$(curl -s -o /tmp/america.html -w '%{http_code}' -A 'Mozilla/5.0' "https://americanpaperbacks.com/?probe=$GITHUB_RUN_ID" || true)

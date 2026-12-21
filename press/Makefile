@@ -14,7 +14,7 @@
 #   make placeholders  draw a "Cover coming soon" front for each collection whose books have no
 #                 cover yet (scripts/placeholders.ts), in the same three files
 #   make brand    cut the shield out of the logo and make the icons and the preview image
-#   make deploy   build, then deploy dist/ to press.merecatholicity.com and americanpaperbacks.com. CI's road
+#   make deploy   build, then deploy dist/ to lerinspress.com and americanpaperbacks.com. CI's road
 #                 (.github/workflows/press.yml): needs CLOUDFLARE_API_TOKEN.
 #   make dry-run  build, then check the deploy without credentials (what a pull request runs)
 #   make release ARGS="<slug> --hardcover <ASIN> [--date YYYY-MM-DD]"

@@ -1,9 +1,9 @@
-// Lérins Press: one Worker, two domains. It serves dist/ (make build) at lerinspress.com (and at
-// press.merecatholicity.com, its address before 2026-12-21, which the printed books name),
+// Lérins Press: one Worker, two domains. It serves dist/ (make build) at lerinspress.com,
 // and the America and Schoolhouse view of the same catalogue at americanpaperbacks.com: src/worker.ts
 // picks by the host. Deployed by .github/workflows/press.yml on a merge that touches press/. The DNS
 // records the routes need are Terraform's (terraform/lerins_press.tf, terraform/american_paperbacks.tf, terraform/dns.tf `press`).
-// The routes are wrangler's.
+// The routes are wrangler's. press.merecatholicity.com, the press's address before 2026-12-21, is
+// printed in the books and only redirects.
 {
   "name": "lerins-press",
   "main": "src/worker.ts",

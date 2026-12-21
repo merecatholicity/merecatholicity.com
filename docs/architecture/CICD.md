@@ -381,7 +381,7 @@ The worker serves `lerinspress.com` (the press's own domain since 2026-12-21) on
 are Terraform's (`terraform/lerins_press.tf`). merecatholicity.com's response-header rule does not reach
 another zone, so `src/worker.ts` sets the CSP, HSTS, COOP and the rest itself. `press.merecatholicity.com`,
 the address before it, keeps its route and its record (`terraform/dns.tf`, `press`): it is printed in the
-books.
+books, and the worker answers its pages with a 301 to the same page. The read-back asks for that too.
 Assets under `/assets/` are content-hashed and served immutable (`press/static/_headers`).
 
 The same worker serves `americanpaperbacks.com` (2026-12-20), the America and Schoolhouse books under

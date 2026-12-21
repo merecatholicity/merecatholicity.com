@@ -434,13 +434,15 @@ test('Finding 5: atomic last-admin removal under concurrency and persistent boot
 
   // Race concurrent removals where both requests authenticate as adm1:
   // one removes adm2, the other removes adm1. The atomic guarded DELETE ensures
-  // exactly one succeeds (200) and the second is refused as the last admin (400).
+  // exactly one succeeds (200). The second is refused as the last admin (400), or, when adm1's
+  // own removal landed before its auth check, as no admin at all (403).
   const [resA, resB] = await Promise.all([
     call(worker, env, 'POST', '/api/comments/admin', { key: adm1.key, hash: adm2.hash, admin: false }),
     call(worker, env, 'POST', '/api/comments/admin', { key: adm1.key, hash: adm1.hash, admin: false }),
   ]);
-  const statuses = [resA.status, resB.status].sort((a, b) => a - b);
-  assert.deepEqual(statuses, [200, 400], 'concurrent removals must leave exactly one admin');
+  const [won, lost] = [resA.status, resB.status].sort((a, b) => a - b);
+  assert.equal(won, 200);
+  assert.ok(lost === 400 || lost === 403, 'concurrent removals must leave exactly one admin: ' + lost);
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM admins').get()!.n, 1);
 
   // Also test mutual removal race (adm1 removing adm2 vs adm2 removing adm1):
