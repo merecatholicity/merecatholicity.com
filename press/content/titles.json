@@ -15836,20 +15836,20 @@
       "part": ""
     },
     "lead": [
-      "The catechism the Council of Trent called for and Pope St. Pius V published in 1566, in the 1923 McHugh and Callan translation, illustrated with sixteenth-century Roman art."
+      "The catechism the Council of Trent asked for and Pope St. Pius V published in 1566, in the 1923 translation of McHugh and Callan, with paintings and engravings of its own century."
     ],
     "description": [
-      "The Council of Trent called for a clear, authoritative manual of Christian doctrine for parish priests, and Pope St. Pius V published it in 1566 as the <i>Catechism of the Council of Trent</i>, also known as the Roman Catechism. Prepared by theologians under St. Charles Borromeo, it set forth the traditional Catholic faith calmly and methodically in the century of the Reformation.",
-      "This edition prints the complete 1923 first-edition translation by John A. McHugh, O.P., and Charles J. Callan, O.P., across its four parts (the Apostles’ Creed, the Seven Sacraments, the Ten Commandments, and the Lord’s Prayer). The text is unmodernized, with a concise historical introduction and light notes.",
-      "The volume reproduces paintings, frescoes and engravings from sixteenth-century Rome and the Counter-Reformation, including Pasquale Cati’s 1588 fresco of the Council of Trent in Santa Maria in Trastevere. No AI imagery is used anywhere in the book.",
-      "This book is No. 1 of the Lérins Press Catechisms collection."
+      "On 4 December 1563, the day it closed, the Council of Trent left the pope a catechism to finish. Theologians working under St. Charles Borromeo wrote it for parish priests, and Pope St. Pius V published it at Rome in 1566. It is also called the Roman Catechism.",
+      "The book explains the Apostles’ Creed, the seven sacraments, the Ten Commandments and the Lord’s Prayer, phrase by phrase, and tells the pastor what to teach on each and where Scripture and the Fathers support it.",
+      "The text is the English translation by John A. McHugh, O.P., and Charles J. Callan, O.P., as first published at New York in 1923, with their account of the Catechism’s origin and authority and more than 2,200 of their footnotes. Words quoted from Scripture are in italics, as they are in that printing.",
+      "The pictures are paintings, frescoes and engravings placed beside the chapters they illustrate. Among them are Pasquale Cati’s fresco of the Council of Trent, Raphael’s <i>Disputation of the Holy Sacrament</i>, Titian’s <i>Annunciation</i> and Michelangelo’s <i>Last Judgment</i>.",
+      "No. 1 of the Catechisms from Lérins Press."
     ],
     "points": [
-      "16th-century Roman and Counter-Reformation art throughout",
-      "Complete 1923 McHugh and Callan first edition English translation",
-      "A concise new introduction on the making of the Roman Catechism",
-      "Unmodernized text with light historical notes",
-      "Complete four-part structure covering Creed, Sacraments, Decalogue and Prayer"
+      "Twenty-two pictures in color, most of them of the sixteenth century",
+      "Captions that name each artist, date, medium and place",
+      "A new introduction on the making of the Roman Catechism",
+      "Short historical notes on persons, dates and changes in church law"
     ],
     "contents": [
       {
@@ -15861,13 +15861,27 @@
         ]
       },
       {
-        "part": "The Catechism of the Council of Trent",
+        "part": "The Catechism",
         "items": [
-          "Part I: The Creed (Articles I–XII)",
-          "Part II: The Sacraments (Baptism, Confirmation, Eucharist, Penance, Extreme Unction, Holy Orders, Matrimony)",
-          "Part III: The Decalogue (The Ten Commandments)",
-          "Part IV: The Lord’s Prayer (The Seven Petitions and Conclusion)"
+          "Part I. The Creed",
+          "Part II. The Sacraments",
+          "Part III. The Decalogue",
+          "Part IV. The Lord’s Prayer"
         ]
+      }
+    ],
+    "gallery": [
+      {
+        "src": "aplus/catechism-of-trent/01-spread-pius-v.webp",
+        "alt": "A portrait of Pope St. Pius V facing the opening of the Catechism"
+      },
+      {
+        "src": "aplus/catechism-of-trent/02-spread-disputation.webp",
+        "alt": "Raphael’s Disputation of the Holy Sacrament facing the chapter on the Eucharist"
+      },
+      {
+        "src": "aplus/catechism-of-trent/03-spread-creation.webp",
+        "alt": "Michelangelo’s Creation of Adam facing the first article of the Creed"
       }
     ]
   },
