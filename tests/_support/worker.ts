@@ -301,7 +301,7 @@ export function makeEnv({ db, libdb, hub, vars = {}, snapshot, emailFail, email 
   const lib = libdb || freshLibDb();
   return {
     DB: d1(db || freshDb()),
-    LIBDB: d1(lib), LIBDB2: d1(lib), LIBDB3: d1(lib),
+    LIBDB: d1(lib),
     ...Object.fromEntries(LIMITERS.map((n) => [n, limiter(n, limited, limits[n] == null ? Infinity : limits[n])])),
     AVATARS: r2Bucket('AVATARS', r2, snapshot), MEDIA: r2Bucket('MEDIA', r2, snapshot),
     WALLMEDIA: r2Bucket('WALLMEDIA', r2, snapshot), BACKUPS: r2Bucket('BACKUPS', r2, snapshot),

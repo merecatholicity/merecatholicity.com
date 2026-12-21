@@ -94,6 +94,7 @@ export function r2Known(action: string): boolean {
 export const D1_NAMES: Record<string, string> = {
   'af00d34a-c1bc-46a3-b51f-1a2fdfec3eb8': 'merecatholicity-comments',
   'c21d00ec-55d3-4288-b462-a373315f95e7': 'merecat-library',
+  /* the two rooms merecat closed on 2026-12-21: unread, but they count against the account's storage while they stand */
   'a75f874a-7922-426c-be74-c479f268006e': 'merecat-library-deep',
   '98e30c6d-dacf-4c6b-8417-ee6ad176c9a2': 'merecat-library-deep2',
 };

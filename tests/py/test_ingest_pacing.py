@@ -1,7 +1,7 @@
 """The shelf takes a slice of the day, not the day (librarian/ingest.py, 2026-09-19).
 
 D1's free tier allows 100,000 row writes per ACCOUNT per day, shared by the
-three librarian rooms, the comments database, every migration a worker deploy
+librarian's room, the comments database, every migration a worker deploy
 applies, and every comment, DM and reaction a member writes. On 2026-09-18 a
 PARSER_VERSION bump re-ingested the whole corpus in one burst, spent 109,021 of
 them in six minutes, and production took no writes at all until midnight.
@@ -14,6 +14,8 @@ the behaviour this change removed. So these tests hold the pacing itself: the
 ceiling binds, the live meter may only LOWER it, a spent day yields nothing, and
 an absent meter falls back to the ceiling rather than to the sky.
 """
+import contextlib
+import io
 import os
 import re
 import sys
@@ -85,6 +87,44 @@ class Pacing(unittest.TestCase):
         wf = source(os.path.join('.github', 'workflows', 'merecat.yml'))
         self.assertNotIn('--budget-rows', wf)
         self.assertNotIn('--reserve-rows', wf)
+
+
+
+class Prune(unittest.TestCase):
+    def test_a_removal_is_paid_for_from_the_same_budget(self):
+        """2026-12-21: works.yml dropped 152 works in one commit. The prune ran
+        before the budget was read, so it would have deleted some 100,000 chunks
+        (each a row and its search index) and taken the account's writes with it."""
+        kept = next(iter(ingest.yaml.safe_load(source(os.path.join('librarian', 'works.yml')))['works']))
+        roster = {'works': [{'id': 'gone-small', 'chunks': 100, 'hash': 'x'},
+                            {'id': 'gone-huge', 'chunks': 50_000, 'hash': 'x'},
+                            {'id': 'gone-too', 'chunks': 100, 'hash': 'x'}]}
+        deleted = []
+
+        def post(api, path, body, auth, **kw):
+            if path == '/works':
+                return roster
+            if body.get('mode') == 'delete':
+                deleted.append(body['work']['id'])
+            return {'ok': True}
+
+        names = ('post', 'PipelineAuth', 'build', 'src_path', 'source_sig')
+        saved, argv = [getattr(ingest, n) for n in names], sys.argv
+        here = os.path.abspath(__file__)          # every source "exists": this is about the removals
+        ingest.post, ingest.PipelineAuth = post, lambda: None
+        ingest.build = lambda entry: ([], [])
+        ingest.src_path = lambda rel: here
+        ingest.source_sig = lambda entry, path: ''
+        sys.argv = ['ingest.py', '--push', '--budget-rows', '1000']
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                ingest.main()
+        finally:
+            for n, f in zip(names, saved):
+                setattr(ingest, n, f)
+            sys.argv = argv
+        self.assertEqual(deleted, ['gone-small', 'gone-too'], 'the huge one waits; nothing passes 1,000 rows')
+        self.assertNotIn(kept, deleted)
 
 
 if __name__ == '__main__':

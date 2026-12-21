@@ -28,9 +28,17 @@ source bytes or manifest entry changed are re-sent, so re-running is cheap
 and an interrupted run resumes where it left off. Removing an entry from
 `works.yml` prunes it from the bot on the next full push.
 
+**One room** (2026-12-21). The shelf is 135 chosen works, about 42,000 passages
+and 148 MB, in one D1 database (the free plan's cap is 500 MB each). The Schaff
+sets, the Summa, the histories, the classics and the private shelves were in two
+more, which the worker no longer reads. `git show 46949811:librarian/works.yml`
+has their entries: to bring a work back, copy its entry here without `store`.
+Removing works is paid for from the same row budget as adding them, so a big cut
+takes several daily runs.
+
 **A BIG INGEST YIELDS TO A PENDING MIGRATION** (2026-09-18). D1's free tier
-allows 100,000 row writes *per account per day*, shared by the three librarian
-rooms, the comments database, every migration a worker deploy applies, and
+allows 100,000 row writes *per account per day*, shared by the librarian's
+room, the comments database, every migration a worker deploy applies, and
 every comment, DM and reaction a member writes. An ordinary incremental push
 costs almost nothing. A run that re-ingests the whole corpus — a
 `PARSER_VERSION` bump, a rebuilt shelf — costs most of the day: on 2026-09-18
@@ -83,7 +91,8 @@ catalog; `config.yml` explains the trade if you want a bigger one.
 
 ## Copyrighted works (the private shelf)
 
-Works you cannot host still become part of the librarian's knowledge:
+No work comes from it today (2026-12-21). The road still stands: works you
+cannot host become part of the librarian's knowledge this way:
 
 1. Put the text as plain `.txt` or `.md` into `librarian/private/` — a
    SEPARATE clone of the PRIVATE repo `merecatholicity/private-shelf` (never a
@@ -108,13 +117,15 @@ Works you cannot host still become part of the librarian's knowledge:
 
 ## Tiers: how importance works
 
-- **Tier 1** — the primary works: the three Charting papers, the companion
-  paper, the credo, lex orandi. These are vectorized for semantic search, boosted in
-  keyword rank, and framed to the model as "the positions of this site."
-- **Tier 2** — the evidence shelf: our other papers, the curated Fathers,
-  the councils and schism documents, the Catena, Newman, the prayer pages,
-  both Bibles.
-- **Tier 3** — the deep corpus: the 36 Schaff volumes and the Summa.
+The band is one number on the entry, and the ladder runs 1, 2, 6, 3, 4, 5:
+
+- **Tier 1**: the site's works and its catechetical core (Cyril, Gregory, the
+  Enchiridion). These are vectorized for search by meaning.
+- **Tier 2**: the King James Bible and the Deuterocanon.
+- **Tier 6**: Newman.
+- **Tier 3**: the named works of the Fathers and the Catena.
+- **Tier 4**: the councils, the schism documents, the confessions.
+- **Tier 5**: the divines and the apologists.
 
 Tier is bias, not blinders: the bot retrieves from every tier on every
 question, the tier only weights rank and framing, and the persona orders it
@@ -134,14 +145,14 @@ readers resolve. Anchors are validated at build time; a bad anchor fails
 the push.
 
 Pushes respect the free-tier ledgers: Vectorize holds vectors for Tier 1
-only (~4,880 vector budget, warned on), and `--budget-rows` (default 20,000)
+only (984 of a ~4,880 vector budget, warned on), and `--budget-rows` (default 20,000)
 with `--reserve-rows` (default 40,000) keeps a big push to a slice of D1's
 daily write cap — re-run the next day and it resumes from the works that
 didn't finish. First-time full corpus:
 
     python ingest.py                    # dry run: counts + anchor validation
-    python ingest.py --push --tiers 1,2 # day one: positions + the shelf
-    python ingest.py --push             # following days: the deep corpus,
+    python ingest.py --push --tiers 1,2 # day one: positions + the Scriptures
+    python ingest.py --push             # following days: the rest,
                                         # rerun until "done" lists no stops
     python ingest.py --config-status    # do persona.md / config.yml differ from the server?
     python ingest.py --config [--force] # push the one that differs (or both)

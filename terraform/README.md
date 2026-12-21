@@ -33,7 +33,7 @@ source of truth for it stays `comments-worker/wrangler.jsonc`,
 `contact-worker/wrangler.jsonc` and `press/wrangler.jsonc` (Lérins Press: its route
 needs the proxied `press` record, which is Terraform's).
 
-**ingest.py owns** — the contents of the three librarian D1 rooms and the
+**ingest.py owns** — the contents of the librarian's D1 room and the
 Vectorize index. All derived data, rebuilt by `make librarian`.
 
 ## Adopted 2026-09-09

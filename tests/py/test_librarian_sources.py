@@ -35,8 +35,8 @@ import ingest  # noqa: E402
 
 # librarian/private/ is a SEPARATE PRIVATE REPOSITORY cloned into place, git
 # -ignored here and deliberately absent from any public checkout — including
-# CI, where it must never appear. Its 31 works are therefore expected to be
-# unresolvable when it is not present, and only then.
+# CI, where it must never appear. No work comes from it since the one room
+# (2026-12-21); one that did would be unresolvable without it, and only then.
 HAVE_PRIVATE = os.path.isdir(os.path.join(LIB, 'private'))
 
 
@@ -59,13 +59,13 @@ class Sources(unittest.TestCase):
                          + '\n  '.join('%s -> %s' % m for m in missing))
 
     def test_the_whole_public_shelf_is_reachable_not_just_the_private_one(self):
-        """The tell that would have caught this on day one. The private shelves
-        live inside librarian/ and were never affected by the reorg, so 'some
-        sources resolve' was true throughout — only 31 of 288 did."""
+        """The tell that would have caught this on day one. Sources inside
+        librarian/ were never affected by the reorg, so 'some sources resolve'
+        was true throughout — only 31 of 288 did."""
         got = sum(1 for w, e in manifest().items()
                   if isinstance(e, dict) and 'src' in e
                   and os.path.exists(ingest.src_path(e['src'])))
-        self.assertGreater(got, 200,
+        self.assertGreater(got, 100,
                            'only %d sources resolve — the public shelf is unreachable '
                            'again, which is what six weeks of stale answers looked like' % got)
 
@@ -75,19 +75,6 @@ class Sources(unittest.TestCase):
         self.assertTrue(os.path.exists(ingest.src_path('../credo.html')),
                         '../credo.html must resolve into docs/')
         self.assertTrue(ingest.src_path('../credo.html').replace('\\', '/').endswith('docs/credo.html'))
-
-    @unittest.skipUnless(HAVE_PRIVATE, 'the private shelf is not cloned here')
-    def test_the_private_shelf_is_reached_by_its_own_path(self):
-        """Its entries address files inside librarian/ and were never touched by
-        the docs/ reorg — which is exactly why 31 works kept resolving while the
-        other 257 silently did not."""
-        with open(os.path.join(LIB, 'works.yml'), encoding='utf-8') as f:
-            all_works = yaml.safe_load(f)['works']
-        priv = [e['src'] for e in all_works.values()
-                if isinstance(e, dict) and str(e.get('src', '')).startswith('private/')]
-        self.assertTrue(priv, 'no private works in the manifest at all')
-        for rel in priv:
-            self.assertTrue(os.path.exists(ingest.src_path(rel)), rel)
 
     def test_a_path_that_resolves_as_written_still_wins(self):
         """The private shelves address files inside librarian/ and must not be

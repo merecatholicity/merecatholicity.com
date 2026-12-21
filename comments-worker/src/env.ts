@@ -20,11 +20,9 @@ export type EnvFree<T> = typeof ENV_BRAND extends keyof T ? never : unknown;
 
 export interface Env {
   readonly [ENV_BRAND]: 'the worker env: never an answer, a row or an event';
-  /* D1: the platform, and the three librarian rooms (derived data) */
+  /* D1: the platform, and the librarian's room (derived data) */
   DB: D1Database;
   LIBDB: D1Database;
-  LIBDB2: D1Database;
-  LIBDB3: D1Database;
   /* Lérins Press's mailing list, the contact worker's (contact-worker/src/list.ts): bound here
      only so the daily backup dumps it. Nothing in this worker reads it otherwise. */
   PRESSLIST?: D1Database;

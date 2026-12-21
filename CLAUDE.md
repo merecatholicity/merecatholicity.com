@@ -255,11 +255,11 @@ rule brings its test in the same change; never delete a test to go green.
   `press.json` `home` only, every collection at least one (validated), a release joins it, a "See all" door, no Coming soon.
 - **PDFs**: the 244 published PDFs live in R2 `merecatholicity-files` at `files.merecatholicity.com`;
   `docs/pdfs.txt` is the manifest; `scripts/publish_pdfs.py` publishes and verifies.
-- **Workers**: `comments-worker` (`/api/comments*`, `/api/merecat*`, `/@*`; D1 + three librarian
-  rooms; R2 avatars/backups/dm-media/wall-media; Vectorize; Workers AI; two Durable Objects; four
+- **Workers**: `comments-worker` (`/api/comments*`, `/api/merecat*`, `/@*`; D1 + the librarian's
+  room; R2 avatars/backups/dm-media/wall-media; Vectorize; Workers AI; two Durable Objects; four
   crons), `contact-worker` (`contact-api.`), `lerins-press` (`press/`: static assets, own npm, `press.yml`). `wrangler.jsonc` is the truth.
-- **merecat**, the librarian: a `ChatRoom` DO state machine, five-legged retrieval over three D1
-  rooms + Vectorize, `librarian/` its mind, Workers AI its only backend, dials `Domain.Merecat`.
+- **merecat**, the librarian: a `ChatRoom` DO state machine, five-legged retrieval over ONE D1
+  room (2026-12-21) + Vectorize, `librarian/` its mind, Workers AI its only backend, dials `Domain.Merecat`.
   **Band weighting and persona are the owner's standing law — read the merecat passage first.** The
   AI guard (`quota.ts`) stands OPEN when unread; the ingest takes a SLICE of D1's day, never the day.
 - **Terraform** owns the zone settings, DNS, the six rulesets, bot management, the R2 buckets, the

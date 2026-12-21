@@ -1,6 +1,9 @@
 # EXISTENCE ONLY. Schema belongs to comments-worker/migrations/ via wrangler;
-# the three librarian rooms are derived data rebuilt by ingest.py. A replace of
-# any of these destroys the database.
+# the librarian's room is derived data rebuilt by ingest.py. A replace of any of
+# these destroys the database.
+#
+# library_deep and library_deep2 have had no worker reading them since 2026-12-21
+# (merecat keeps one room). They stay until the owner says to delete them.
 
 resource "cloudflare_d1_database" "library_deep2" {
   account_id            = var.account_id

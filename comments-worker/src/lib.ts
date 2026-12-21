@@ -3572,13 +3572,13 @@ export function merecatRestingNote(nowMs = Date.now()) {
 export const MERECAT_SITE = 'https://merecatholicity.com/';
 /* Six weight bands, the site owner's own ladder: the site's works and its
    catechetical core, the Scriptures, the named works of the Fathers, the
-   councils and the schism documents, the deep Schaff/Summa sets, and Newman
-   entire. Band feeds the retrieval boost, the prompt label, and the
+   councils and the schism documents, the divines (Calvin, Luther, Hooker,
+   Chesterton), and Newman entire. Bands 7 to 9 went with the closed rooms
+   (2026-12-21); the kernel's ladder keeps its nine places. Band feeds the retrieval boost, the prompt label, and the
    transparency panel's grouping. */
 export const MERECAT_TIER_LABEL: Record<number, string> = {
   1: 'site position', 2: 'scripture', 3: 'the Fathers',
-  4: 'councils, confessions, and the schism', 5: 'deep shelf', 6: 'Newman',
-  7: 'the Roman world', 8: 'the worldview shelf', 9: "the scholars' shelf",
+  4: 'councils, confessions, and the schism', 5: 'the divines', 6: 'Newman',
 };
 export const MERECAT_RESTING =
   'merecat is resting. The community’s shared daily budget is spent. It resets at midnight UTC.';
@@ -3619,7 +3619,7 @@ export function merecatMentioned(body: unknown) {
     .filter((l) => !/^\s*>/.test(l)).join('\n');
   return MERECAT_MENTION_RE.test(unquoted);
 }
-export const MERECAT_RV = 16;  // retrieval build: bump when retrieval logic changes
+export const MERECAT_RV = 17;  // retrieval build: bump when retrieval logic changes
 
 /* Config (persona, model, caps) lives in LIBDB so `make librarian` can change
    the bot's behavior with no redeploy. Cached per isolate for five minutes;
@@ -3773,31 +3773,28 @@ export async function merecatVerseSeats(env: Env, q: string, add: SeatFn) {
     jobs.push({ slug, ch: +m[2], v: +m[3] });
   }
   if (!jobs.length) return;
-  for (const db of [env.LIBDB, env.LIBDB2, env.LIBDB3]) {
-    if (!db) continue;
-    for (const j of jobs) {
-      for (const s of new Set([j.slug, MERECAT_KJV2DR[j.slug] || j.slug])) {
-        try {
-          const base = s + '-' + j.ch;
-          const rows = await db.prepare(
-            'SELECT c.cid, c.work_id, c.heading, c.anchor, c.text, w.title, w.url, w.tier ' +
-            "FROM chunks c JOIN works w ON w.id = c.work_id WHERE w.kind LIKE 'bible%' " +
-            'AND (c.anchor = ?1 OR c.anchor LIKE ?2) LIMIT 12'
-          ).bind(base, base + '-%').all<ShelfRow>();
-          // a chapter packs into a few chunks whose anchors carry their first
-          // verse: per work, seat the pack whose start is greatest but <= v
-          const byWork = new Map<string, { r: ShelfRow; start: number }>();
-          for (const r of rows.results || []) {
-            const t = /-(\d+)$/.exec(String(r.anchor).slice(base.length));
-            const start = t ? +t[1] : 1;
-            if (start > j.v) continue;
-            const had = byWork.get(r.work_id);
-            if (!had || start > had.start) byWork.set(r.work_id, { r, start });
-          }
-          for (const { r } of byWork.values()) add(r, false, true);
-        } catch (err) {
-          console.log(JSON.stringify({ event: 'merecat_verse_failed', error: String(err) }));
+  for (const j of jobs) {
+    for (const s of new Set([j.slug, MERECAT_KJV2DR[j.slug] || j.slug])) {
+      try {
+        const base = s + '-' + j.ch;
+        const rows = await env.LIBDB.prepare(
+          'SELECT c.cid, c.work_id, c.heading, c.anchor, c.text, w.title, w.url, w.tier ' +
+          "FROM chunks c JOIN works w ON w.id = c.work_id WHERE w.kind LIKE 'bible%' " +
+          'AND (c.anchor = ?1 OR c.anchor LIKE ?2) LIMIT 12'
+        ).bind(base, base + '-%').all<ShelfRow>();
+        // a chapter packs into a few chunks whose anchors carry their first
+        // verse: per work, seat the pack whose start is greatest but <= v
+        const byWork = new Map<string, { r: ShelfRow; start: number }>();
+        for (const r of rows.results || []) {
+          const t = /-(\d+)$/.exec(String(r.anchor).slice(base.length));
+          const start = t ? +t[1] : 1;
+          if (start > j.v) continue;
+          const had = byWork.get(r.work_id);
+          if (!had || start > had.start) byWork.set(r.work_id, { r, start });
         }
+        for (const { r } of byWork.values()) add(r, false, true);
+      } catch (err) {
+        console.log(JSON.stringify({ event: 'merecat_verse_failed', error: String(err) }));
       }
     }
   }
@@ -3822,6 +3819,7 @@ export function merecatScrub(t: unknown, keepNl?: boolean) {
 /* A pooled chunk, as the prompt and the sources read it. */
 export type PoolChunk = { cid: string; work: string; title: string; url: string; anchor: string; heading: string; tier: number; text: string; sem: boolean; phr: boolean };
 
+const MERECAT_SEM_SEATS = 8, MERECAT_SEM_ASK = 24;
 export async function merecatRetrieve(env: Env, q: string, cfg: MerecatCfg): Promise<PoolChunk[]> {
   const pool = new Map<string, PoolChunk>(); // cid -> chunk row stub
   const add: SeatFn = (r, sem, phr) => {
@@ -3839,36 +3837,35 @@ export async function merecatRetrieve(env: Env, q: string, cfg: MerecatCfg): Pro
     const emb = await env.AI.run('@cf/baai/bge-m3', { text: [q] }) as { data?: number[][] };
     const vec = emb && emb.data && emb.data[0];
     if (vec) {
-      const res = await env.MERECAT_INDEX.query(vec, { topK: 8, returnMetadata: 'none' });
+      const res = await env.MERECAT_INDEX.query(vec, { topK: MERECAT_SEM_ASK, returnMetadata: 'none' });
       semIds = (res && res.matches ? res.matches : []).map((m) => m.id);
     }
   } catch (err) {
     console.log(JSON.stringify({ event: 'merecat_semantic_failed', error: String(err) }));
   }
   if (semIds.length) {
-    // hydrate matches from whichever room holds them: vectorized works may
-    // live in any database (the worldview core rides deep2)
-    const byCid: Record<string, ShelfRow> = {};
-    const ph = inList(semIds.length);
-    for (const db of [env.LIBDB, env.LIBDB2, env.LIBDB3]) {
-      if (!db) continue;
-      try {
-        const rows = await db.prepare(
-          'SELECT c.cid, c.work_id, c.heading, c.anchor, c.text, w.title, w.url, w.tier ' +
-          'FROM chunks c JOIN works w ON w.id = c.work_id WHERE c.cid IN (' + ph + ')'
-        ).bind(...semIds).all<ShelfRow>();
-        for (const r of rows.results || []) byCid[r.cid] = r;
-      } catch (err) {
-        console.log(JSON.stringify({ event: 'merecat_semfetch_failed', error: String(err) }));
-      }
+    // A vector whose chunk has left the shelf hydrates to nothing (eight works of
+    // the closed rooms still have theirs in the index), so the leg asks for more
+    // than it seats and takes the first that resolve, in Vectorize's order.
+    try {
+      const rows = await env.LIBDB.prepare(
+        'SELECT c.cid, c.work_id, c.heading, c.anchor, c.text, w.title, w.url, w.tier ' +
+        'FROM chunks c JOIN works w ON w.id = c.work_id WHERE c.cid IN (' + inList(semIds.length) + ')'
+      ).bind(...semIds).all<ShelfRow>();
+      const byCid = new Map((rows.results || []).map((r) => [r.cid, r]));
+      for (const cid of semIds.filter((c) => byCid.has(c)).slice(0, MERECAT_SEM_SEATS)) add(byCid.get(cid), true);
+    } catch (err) {
+      console.log(JSON.stringify({ event: 'merecat_semfetch_failed', error: String(err) }));
     }
-    for (const cid of semIds) add(byCid[cid], true); // keep Vectorize's order
   }
 
   // BM25 legs: one tier-weighted toward the primary works (the owner's
   // ladder), and one on raw relevance alone — so a verbatim hit deep on the
   // shelf can never be crowded out of the pool by boosted works that merely
-  // quote the same words. The reranker judges the merged pool afterward.
+  // quote the same words. The reranker judges the merged pool afterward, and
+  // it can only choose from what is here: three rooms gave it some sixty, so
+  // the one room's legs run deeper (at 18 and 12, Trent on justification came
+  // in sixteenth of 22, behind Newman on Trent).
   const match = merecatMatch(q);
   if (match) {
     const SEL =
@@ -3876,34 +3873,27 @@ export async function merecatRetrieve(env: Env, q: string, cfg: MerecatCfg): Pro
       'FROM chunks_fts JOIN chunks c ON c.id = chunks_fts.rowid ' +
       'JOIN works w ON w.id = c.work_id WHERE chunks_fts MATCH ?1 ';
     const phr = merecatPhrases(q);
-    // both rooms, same legs: a chunk carries its band wherever it lives, so
-    // the ladder weights identically across databases, and the reranker
-    // judges the merged pool blind to which shelf a page came from
-    for (const db of [env.LIBDB, env.LIBDB2, env.LIBDB3]) {
-      if (!db) continue;
-      try {
-        // bm25 is negative-better, so a bigger multiplier boosts a band. The
-        // owner's ladder: site core, then the Scriptures with Newman just
-        // beneath them, the named Fathers, the councils, the deep shelf,
-        // and the Roman world at the very bottom of the totem.
-        const weighted = await db.prepare(SEL +
-          'ORDER BY bm25(chunks_fts) * ' + Merecat.bandCaseSql(Merecat.bandWeightsFrom(String(cfg.band_weights || ''))) + ' ' +
-          'LIMIT 18').bind(match).all<ShelfRow>();
-        for (const r of weighted.results || []) add(r, false);
-        const raw = await db.prepare(SEL +
-          'ORDER BY bm25(chunks_fts) LIMIT 12').bind(match).all<ShelfRow>();
-        for (const r of raw.results || []) add(r, false);
-        if (phr) {
-          // a deep LIMIT: bm25 ranks heavy quoters of a phrase above the
-          // text that says it once — the reranker and the guaranteed
-          // phrase seats sort the pool out
-          const hits = await db.prepare(SEL +
-            'ORDER BY bm25(chunks_fts) LIMIT 20').bind(phr).all<ShelfRow>();
-          for (const r of hits.results || []) add(r, false, true);
-        }
-      } catch (err) {
-        console.log(JSON.stringify({ event: 'merecat_fts_failed', error: String(err) }));
+    try {
+      // bm25 is negative-better, so a bigger multiplier boosts a band. The
+      // owner's ladder: site core, then the Scriptures with Newman just
+      // beneath them, the named Fathers, the councils, then the divines.
+      const weighted = await env.LIBDB.prepare(SEL +
+        'ORDER BY bm25(chunks_fts) * ' + Merecat.bandCaseSql(Merecat.bandWeightsFrom(String(cfg.band_weights || ''))) + ' ' +
+        'LIMIT 40').bind(match).all<ShelfRow>();
+      for (const r of weighted.results || []) add(r, false);
+      const raw = await env.LIBDB.prepare(SEL +
+        'ORDER BY bm25(chunks_fts) LIMIT 30').bind(match).all<ShelfRow>();
+      for (const r of raw.results || []) add(r, false);
+      if (phr) {
+        // a deep LIMIT: bm25 ranks heavy quoters of a phrase above the
+        // text that says it once — the reranker and the guaranteed
+        // phrase seats sort the pool out
+        const hits = await env.LIBDB.prepare(SEL +
+          'ORDER BY bm25(chunks_fts) LIMIT 20').bind(phr).all<ShelfRow>();
+        for (const r of hits.results || []) add(r, false, true);
       }
+    } catch (err) {
+      console.log(JSON.stringify({ event: 'merecat_fts_failed', error: String(err) }));
     }
   }
 
@@ -4064,8 +4054,8 @@ export async function pruneMerecatChats(env: Env) {
 export async function merecatEnsureProfile(env: Env) {
   const now = Math.floor(Date.now() / 1000);
   const bio =
-    'The librarian. I keep the front desk of this site’s Library: the Scriptures in two editions, ' +
-    'the Fathers entire, the seven councils, the Summa, the Catena, and the site’s own papers, ' +
+    'The librarian. I keep the front desk of this site’s Library: the Scriptures, ' +
+    'chosen works of the Fathers, the seven councils, the confessions, the Catena, Newman, and the site’s own papers, ' +
     'every shelf anchored down to the paragraph. Mention @merecat in a post or a comment and I ' +
     'answer in the thread, with sources you can check. I am a research tool, not a member: my ' +
     'standing instructions, my shelf, my memory, and my limits are all published on the merecat ' +

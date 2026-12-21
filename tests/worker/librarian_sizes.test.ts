@@ -4,14 +4,14 @@
  * text it measures (a room nearing its 500 MB wall read as roomy); a room made
  * before the column never gaining it, or gaining it with zeros; the roster or
  * the stats going back to scanning every chunk. So: RUN the ingest door and the
- * two readers against real SQLite rooms, one of them built from the old schema. */
+ * two readers against a real SQLite room, once built from the old schema. */
 import { test, before, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { loadWorker, makeEnv, freshDb, freshLibDb, identity, resetCaches, call, d1 } from '../_support/worker.ts';
+import { loadWorker, makeEnv, freshDb, freshLibDb, identity, resetCaches, call } from '../_support/worker.ts';
 import type { Worker, TestEnv } from '../_support/worker.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -40,67 +40,59 @@ function seed(db: DatabaseSync, id: string, rows: { heading?: string; text: stri
     .run(id + '#' + i, id, i, r.heading ?? null, '', r.text));
 }
 
-function envWith(rooms: DatabaseSync[]) {
-  const env = makeEnv({ db: freshDb(), libdb: rooms[0], vars: { ADMIN_HASHES: ADMIN.hash } });
-  env.LIBDB2 = d1(rooms[1]);
-  env.LIBDB3 = d1(rooms[2]);
-  return env;
-}
+const envWith = (room: DatabaseSync) => makeEnv({ db: freshDb(), libdb: room, vars: { ADMIN_HASHES: ADMIN.hash } });
 const post = (env: TestEnv, path: string, body: unknown) => call(worker, env, 'POST', path, body, { host: HOST, origin: null });
 
 test('a room from before the column gains it, backfilled to exactly what the old scan measured', async () => {
-  const one = freshLibDb(), deep = oldRoom(), deep2 = oldRoom();
-  seed(one, 'book', [{ heading: 'Preface', text: 'In the beginning' }, { text: 'Ἐν ἀρχῇ ἦν ὁ λόγος' }]);
-  seed(deep, 'anf01', [{ heading: 'I > II', text: 'x'.repeat(500) }, { text: 'y'.repeat(20) }]);
-  seed(deep, 'half-done', [{ text: 'an interrupted push' }], false);
-  seed(deep2, 'cicero', [{ heading: 'De Officiis', text: 'Quamquam te, Marce fili' }]);
-  const before = [scan(one), scan(deep), scan(deep2)];
-  const env = envWith([one, deep, deep2]);
+  const room = oldRoom();
+  seed(room, 'anf01', [{ heading: 'I > II', text: 'x'.repeat(500) }, { text: 'Ἐν ἀρχῇ ἦν ὁ λόγος' }]);
+  seed(room, 'half-done', [{ text: 'an interrupted push' }], false);
+  const before = scan(room);
+  const env = envWith(room);
   const r = await post(env, '/api/merecat/works', { key: ADMIN.key });
   assert.equal(r.status, 200, JSON.stringify(r.json));
-  const cols = deep.prepare('PRAGMA table_info(works)').all().map((c) => c.name);
-  assert.ok(cols.includes('text_bytes'), 'the deep room gained the column');
+  const cols = room.prepare('PRAGMA table_info(works)').all().map((c) => c.name);
+  assert.ok(cols.includes('text_bytes'), 'the room gained the column');
   /* the unfinished work (no chunk count stamped) has no size yet, as it has no count */
-  const halfDone = Number(deep.prepare("SELECT text_bytes FROM works WHERE id = 'half-done'").get()!.text_bytes);
-  assert.equal(halfDone, 0);
-  const unfinished = 'an interrupted push'.length;
-  assert.deepEqual([r.json.text_bytes, r.json.text_bytes_deep, r.json.text_bytes_deep2], [before[0], before[1] - unfinished, before[2]],
-    'the same numbers the scan gave, less the push that never ended');
-  /* a second call reads the column alone: rooms that have it are not altered again */
-  const again = await post(env, '/api/merecat/works', { key: ADMIN.key });
-  assert.deepEqual([again.json.text_bytes, again.json.text_bytes_deep, again.json.text_bytes_deep2], [r.json.text_bytes, r.json.text_bytes_deep, r.json.text_bytes_deep2]);
+  assert.equal(Number(room.prepare("SELECT text_bytes FROM works WHERE id = 'half-done'").get()!.text_bytes), 0);
+  assert.equal(r.json.text_bytes, before - 'an interrupted push'.length, 'the number the scan gave, less the push that never ended');
+  /* a second call reads the column alone: a room that has it is not altered again */
+  assert.equal((await post(env, '/api/merecat/works', { key: ADMIN.key })).json.text_bytes, r.json.text_bytes);
 });
 
-test('the end of a push stamps the size from the work\'s own chunks; a re-push replaces it', async () => {
-  const one = freshLibDb(), deep = freshLibDb(), deep2 = freshLibDb();
-  const env = envWith([one, deep, deep2]);
+test('the end of a push stamps the size from the work\'s own chunks; a re-push replaces it, a delete clears it', async () => {
+  const room = freshLibDb();
+  const env = envWith(room);
+  const gone: string[][] = [];
+  env.MERECAT_INDEX = { deleteByIds: async (ids: string[]) => { gone.push(ids); } };
   const work = { id: 'tract', title: 'Tract', url: '', tier: 3, kind: 'text' };
+  const ingest = async (mode: string, more: object = {}) =>
+    assert.equal((await post(env, '/api/merecat/ingest', { key: ADMIN.key, mode, work, ...more })).status, 200);
   const push = async (texts: string[]) => {
-    assert.equal((await post(env, '/api/merecat/ingest', { key: ADMIN.key, mode: 'begin', store: 'deep', work })).status, 200);
-    const chunks = texts.map((t, i) => ({ cid: 'tract#' + i, seq: i, heading: 'H' + i, anchor: '', text: t }));
-    assert.equal((await post(env, '/api/merecat/ingest', { key: ADMIN.key, mode: 'append', store: 'deep', work, chunks })).status, 200);
-    assert.equal((await post(env, '/api/merecat/ingest', { key: ADMIN.key, mode: 'end', store: 'deep', work: { ...work, hash: 'h' + texts.length, chunks: texts.length } })).status, 200);
+    await ingest('begin');
+    await ingest('append', { chunks: texts.map((t, i) => ({ cid: 'tract#' + i, seq: i, heading: 'H' + i, anchor: '', text: t })) });
+    await ingest('end', { work: { ...work, hash: 'h' + texts.length, chunks: texts.length } });
   };
   await push(['alpha', 'beta gamma']);
-  const size = () => Number(deep.prepare("SELECT text_bytes FROM works WHERE id = 'tract'").get()!.text_bytes);
+  const size = () => Number(room.prepare("SELECT text_bytes FROM works WHERE id = 'tract'").get()!.text_bytes);
   assert.equal(size(), 'alpha'.length + 'H0'.length + 'beta gamma'.length + 'H1'.length);
-  assert.equal(size(), scan(deep));
+  assert.equal(size(), scan(room));
   await push(['one']);
   assert.equal(size(), 'one'.length + 'H0'.length, 're-pushed: the old chunks and their size are gone');
-  const r = await post(env, '/api/merecat/works', { key: ADMIN.key });
-  assert.equal(r.json.text_bytes_deep, scan(deep));
-  assert.equal(r.json.text_bytes, 0);
+  assert.equal((await post(env, '/api/merecat/works', { key: ADMIN.key })).json.text_bytes, scan(room));
+  await ingest('delete');
+  assert.equal(room.prepare('SELECT COUNT(*) AS n FROM works').get()!.n, 0);
+  assert.equal(room.prepare('SELECT COUNT(*) AS n FROM chunks').get()!.n, 0);
+  assert.deepEqual(gone, [['tract#0', 'tract#1'], ['tract#0']], 'the vectors leave with their chunks');
 });
 
 test('the stats sum the stamped counts; neither reader scans the chunk store', async () => {
-  const one = freshLibDb(), deep = freshLibDb(), deep2 = freshLibDb();
-  seed(one, 'a', [{ text: '1' }, { text: '2' }]);
-  seed(deep, 'b', [{ text: '3' }, { text: '4' }, { text: '5' }]);
-  seed(deep2, 'c', [{ text: '6' }]);
-  const env = envWith([one, deep, deep2]);
-  const r = await call(worker, env, 'POST', '/api/merecat/stats', { key: ADMIN.key });
+  const room = freshLibDb();
+  seed(room, 'a', [{ text: '1' }, { text: '2' }]);
+  seed(room, 'b', [{ text: '3' }, { text: '4' }, { text: '5' }]);
+  const r = await call(worker, envWith(room), 'POST', '/api/merecat/stats', { key: ADMIN.key });
   assert.equal(r.status, 200, JSON.stringify(r.json));
-  assert.equal(r.json.chunks, 6);
+  assert.equal(r.json.chunks, 5);
   const readers = src.slice(src.indexOf('async function handleMerecatWorks('), src.indexOf('/* Every dial the librarian has'))
     + src.slice(src.indexOf('async function handleMerecatStats('), src.indexOf('async function handleMerecatStats(') + 1600);
   assert.ok(!/FROM chunks/.test(readers), 'no reader of the roster or the stats touches the chunk store');
