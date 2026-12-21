@@ -415,7 +415,8 @@ const cover = (t: Pick<Title, "cover" | "title" | "coverSize">, sizes: string, e
   coverPicture(t.cover, `Cover of ${t.title}`, t.coverSize, sizes, eager, high);
 
 /** A title not out yet: one pill in the charcoal theme's red, and no link. */
-const soon = (short = false) => html`<span class=${short ? "soon soon-small" : "soon"}>Coming soon</span>`;
+const soon = (short = false, tbd = false) =>
+  html`<span class=${short ? `soon soon-small${tbd ? " tbd" : ""}` : `soon${tbd ? " tbd" : ""}`}>${tbd ? "TBD" : "Coming soon"}</span>`;
 
 /** A title on sale, on its shelf card: the same pill in the paperback's green, and no link, since
  *  the shelves carry no buy buttons (owner, 2026-11-13). It replaced the card's silence (owner,
@@ -439,7 +440,7 @@ const kindle = (t: Title) => html`<a class="btn btn-kindle" href=${t.kindle} rel
  *  the hardcover, gold for the Kindle edition, each only where that format is out (a Newman goes
  *  out as a hardcover first: owner, 2026-11-30). All stand on the title's own page only, the
  *  featured reads carry the first alone, and the shelves none (owner, 2026-11-13). */
-const buy = (t: Title) => !saleLink(t) ? soon() : html`
+const buy = (t: Title) => !saleLink(t) ? soon(false, !!t.tbd) : html`
   ${t.amazon ? paperback(t) : nothing}
   ${t.hardcover ? hardcover(t) : nothing}
   ${t.kindle ? kindle(t) : nothing}`;
@@ -449,7 +450,7 @@ const buy = (t: Title) => !saleLink(t) ? soon() : html`
  *  hardcovers first). */
 const firstBuy = (t: Title) =>
   t.hardcover && t.collection?.slug === "lerins-newman" ? hardcover(t)
-    : t.amazon ? paperback(t) : t.hardcover ? hardcover(t) : t.kindle ? kindle(t) : soon();
+    : t.amazon ? paperback(t) : t.hardcover ? hardcover(t) : t.kindle ? kindle(t) : soon(false, !!t.tbd);
 
 /** A shelf's card. Its number is its own collection's, so a book drawn on another collection's
  *  shelf (`alsoIn`) shows none there. On a shelf's own page the first row loads at once (`eager`), it being the
@@ -466,7 +467,7 @@ const card = ({ t, c }: Slot, eager: boolean, high = false, featured = false) =>
     ${t.author ? html`<span class="card-author">${t.author}</span>` : nothing}
   </a>
   ${saleLink(t) ? html`<p class="card-buy">${avail()}</p>`
-    : featured ? nothing : html`<p class="card-buy">${soon(true)}</p>`}
+    : featured ? nothing : html`<p class="card-buy">${soon(true, !!t.tbd)}</p>`}
 </li>`;
 
 type Placed = Slot & { i: number };

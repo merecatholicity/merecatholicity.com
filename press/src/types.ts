@@ -121,6 +121,8 @@ export interface Title {
   /** A workbook, ruled to write in (the journaling editions): its paperback button reads "Buy
    *  Workbook". */
   workbook?: true;
+  /** Deferred without a scheduled release date: shows "TBD" instead of "Coming soon" (owner, 2026-12-21). */
+  tbd?: true;
   /** ISO date the title joined the catalogue: the RSS item's date and the sitemap's lastmod. */
   listed: string;
   /** ISO date it went on sale, set with its first Amazon link (`saleLink`): the RSS item's date. The feed carries only the
