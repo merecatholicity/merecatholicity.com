@@ -96,13 +96,13 @@ handleOrDomain platform raw =
 -- | `isOwnSite` is the apex or www alone: the pages this app itself serves, where a
 -- | link may also be a scripture link into our own Bible.
 isOwnHost :: String -> Boolean
-isOwnHost u = test ownHostRe u || isPressHost u
+isOwnHost = test ownHostRe
 
 isOwnSite :: String -> Boolean
 isOwnSite = test ownSiteRe
 
 ownHostRe :: Regex
-ownHostRe = unsafeRegex "^https?://(?:[a-z0-9-]+\\.)*merecatholicity\\.com(?:[/?#]|$)" ignoreCase
+ownHostRe = unsafeRegex "^https?://(?:(?:[a-z0-9-]+\\.)*merecatholicity|(?:www\\.)?lerinspress)\\.com(?:[/?#]|$)" ignoreCase
 
 ownSiteRe :: Regex
 ownSiteRe = unsafeRegex "^https?://(?:www\\.)?merecatholicity\\.com(?:[/?#]|$)" ignoreCase
