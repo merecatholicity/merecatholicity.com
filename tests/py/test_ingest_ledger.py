@@ -42,7 +42,7 @@ class Signature(unittest.TestCase):
         self.path = os.path.join(self.dir, 'work.txt')
         with open(self.path, 'w', encoding='utf-8') as f:
             f.write('# A chapter\n\nSome text.\n')
-        self.entry = {'src': 'private/x.txt', 'title': 'X', 'kind': 'text', 'tier': 8, 'store': 'deep2'}
+        self.entry = {'src': 'private/x.txt', 'title': 'X', 'kind': 'text', 'tier': 5}
 
     def test_stable_for_the_same_inputs(self):
         self.assertEqual(ingest.source_sig(self.entry, self.path), ingest.source_sig(dict(self.entry), self.path))

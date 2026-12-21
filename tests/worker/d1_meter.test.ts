@@ -17,7 +17,7 @@
 import { test, before, beforeEach, after } from 'node:test';
 import assert from 'node:assert/strict';
 import type { Worker, TestEnv, Row } from '../_support/worker.ts';
-import { loadWorker, makeEnv, freshDb, freshLibDb, identity, resetCaches, call, d1 } from '../_support/worker.ts';
+import { loadWorker, makeEnv, freshDb, freshLibDb, identity, resetCaches, call } from '../_support/worker.ts';
 import { fetchD1Writes, d1WritesSelect } from '../../comments-worker/src/usage.ts';
 import { FREE } from '../../comments-worker/src/usagecalc.ts';
 
@@ -77,8 +77,6 @@ test('a meter that cannot be read THROWS — it never answers zero', async () =>
 
 function libEnv(): TestEnv {
   const env = makeEnv({ db: freshDb(), libdb: freshLibDb(), vars: { ADMIN_HASHES: ADMIN.hash } });
-  env.LIBDB2 = d1(freshLibDb());
-  env.LIBDB3 = d1(freshLibDb());
   env.CF_USAGE_TOKEN = 't'; env.CF_ACCOUNT_ID = 'a';
   return env;
 }

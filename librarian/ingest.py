@@ -589,8 +589,8 @@ def write_summary(path, tally, spent, budget, picked, meter=""):
 
 
 def audit_library(manifest):
-    """The shelf audit: warn when library.html offers a work this manifest
-    lacks, so the daily push always names what the bot is still missing."""
+    """How much of library.html the bot does not know, in one line. The shelf is
+    a chosen one (2026-12-21), so an absence is a choice and not a warning."""
     try:
         src = open(src_path("../library.html"), encoding="utf-8").read()
     except OSError:
@@ -600,12 +600,7 @@ def audit_library(manifest):
     # (the KJV chunks from kjv.json but the shelf links kjv.html), so both count
     have = {os.path.basename(e["src"]) for e in manifest.values()}
     have |= {os.path.basename(e["url"]) for e in manifest.values()}
-    missing = sorted(hrefs - have)
-    if missing:
-        print(f"\nNOTE: library.html lists {len(missing)} work(s) absent from works.yml:")
-        for h in missing:
-            print("  " + h)
-        print("Add an entry for each (or exclude deliberately) so the shelf and the bot stay in step.")
+    print(f"library.html offers {len(hrefs)} works; {len(hrefs - have)} are not on merecat's shelf")
 
 
 def content_hash(entry, chunks):
@@ -791,10 +786,9 @@ def write_output(name, value):
 
 def push_work(api, auth, wid, entry, chunks, chash):
     vec = bool(entry.get("vectorize"))
-    store = entry.get("store", "")
     workmeta = {"id": wid, "title": entry["title"], "url": entry["url"],
                 "tier": entry["tier"], "kind": entry["kind"]}
-    post(api, "/ingest", {"mode": "begin", "work": workmeta, "store": store}, auth)
+    post(api, "/ingest", {"mode": "begin", "work": workmeta}, auth)
     # modest bodies: the free plan's per-request CPU allowance is small, and
     # JSON parsing is the ingest endpoint's main CPU cost
     batch = 100 if vec else 250
@@ -802,11 +796,11 @@ def push_work(api, auth, wid, entry, chunks, chash):
         rows = [{"cid": f"{wid}#{i + j}", "seq": i + j, **c}
                 for j, c in enumerate(chunks[i:i + batch])]
         post(api, "/ingest", {"mode": "append", "work": workmeta,
-                              "chunks": rows, "vectorize": vec, "store": store}, auth)
+                              "chunks": rows, "vectorize": vec}, auth)
         print(f"    {min(i + batch, len(chunks))}/{len(chunks)}", flush=True)
         time.sleep(0.3)
     post(api, "/ingest", {"mode": "end",
-                          "work": {"id": wid, "hash": chash, "chunks": len(chunks)}, "store": store}, auth)
+                          "work": {"id": wid, "hash": chash, "chunks": len(chunks)}}, auth)
 
 
 def run_config(args):
@@ -941,35 +935,16 @@ def main():
         audit_library(manifest)
         return
 
-    # vectorize may ride any room since the semantic leg hydrates across
-    # all three databases (RV 15); the only wall is the vector budget below.
-
     # The corpus only: the persona and the dials are the config job's
     # (run_config), which the worker admits only after a reviewer.
     auth = PipelineAuth()
     roster = post(args.api, "/works", {}, auth)
     server = {w["id"]: w for w in roster["works"]}
     # early warning on D1's 500 MB per-database cap: the database runs about
-    # 2.1x the stored text (search index and btrees); past ~450 MB projected,
-    # mark more works `store: deep` — D1 reclaims file space on delete, so a
-    # full room recovers as soon as the works move out
+    # 2.1x the stored text (search index and btrees)
     db_mb = roster.get("text_bytes", 0) * 2.09 / 1e6
-    deep_mb = roster.get("text_bytes_deep", 0) * 2.09 / 1e6
-    deep2_mb = roster.get("text_bytes_deep2", 0) * 2.09 / 1e6
-    print(f"database projection: room one ~{db_mb:.0f} MB, deep ~{deep_mb:.0f} MB, "
-          f"deep2 ~{deep2_mb:.0f} MB (caps 500 each)"
-          + ("  << ROOM ONE NEARING ITS CAP" if db_mb > 450 else "")
-          + ("  << DEEP ROOM NEARING ITS CAP" if deep_mb > 450 else "")
-          + ("  << DEEP2 NEARING ITS CAP" if deep2_mb > 450 else ""))
-
-    # Prune works that left the manifest (only on unfiltered runs, so a
-    # --only/--tiers pass never mistakes filtering for removal).
-    if not only and not tiers:
-        for wid in [w for w in server if w not in manifest]:
-            print(f"pruning {wid} (no longer in works.yml)")
-            post(args.api, "/ingest", {"mode": "delete",
-                                       "work": {"id": wid}}, auth)
-            tally["pruned"].append(wid)
+    print(f"database projection: ~{db_mb:.0f} MB (cap 500)"
+          + ("  << NEARING ITS CAP" if db_mb > 450 else ""))
 
     vec_total = sum(server[w]["chunks"] for w in server
                     if w in manifest and manifest[w].get("vectorize"))
@@ -1008,6 +983,23 @@ def main():
         print("      If a worker deploy with a pending migration is waiting, LET IT "
               "DEPLOY FIRST — it needs a few rows and this needs thousands.")
     spent = 0
+    # Prune works that left the manifest (only on unfiltered runs, so a
+    # --only/--tiers pass never mistakes filtering for removal). A DELETE is
+    # paid for like a push (2026-12-21): dropping a chunk writes its row and its
+    # search index again, and the prune once ran before the budget was even
+    # read, so a big cut to works.yml would have spent the whole account's day.
+    if not only and not tiers:
+        for wid in [w for w in server if w not in manifest]:
+            est = (server[wid].get("chunks") or 0) * 5
+            if spent + est > budget:
+                print(f"leaving {wid} for a later run: its removal is {est} est. rows, "
+                      f"past this run's budget of {budget} ({spent} spent)")
+                continue
+            print(f"pruning {wid} (no longer in works.yml)")
+            post(args.api, "/ingest", {"mode": "delete",
+                                       "work": {"id": wid}}, auth)
+            spent += est
+            tally["pruned"].append(wid)
     waiting = 0
     for wid, entry in picked.items():
         path = src_path(entry["src"])

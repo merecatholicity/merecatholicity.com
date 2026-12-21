@@ -1059,14 +1059,14 @@ external-content over `comments`, `porter unicode61`, kept in lockstep by three
 triggers). Indexes on page/status/id, parent/status/id, author/page/status,
 and the obvious per-table keys.
 
-**Databases `merecat-library[-deep][2]`** (bindings `LIBDB`/`LIBDB2`/`LIBDB3`,
-one shared schema): `works` (id PK, title, url, tier 1–9, kind, hash, chunks),
+**Database `merecat-library`** (binding `LIBDB`, the librarian's one room since
+2026-12-21): `works` (id PK, title, url, tier 1–9, kind, hash, chunks),
 `chunks` (cid unique, work_id, seq, heading, anchor, text), `chunks_fts`;
-config/usage/user_usage/chats/chat_msgs live only in `LIBDB`. `chats`
+config/usage/user_usage/chats/chat_msgs. `chats`
 (id, hash, title, created_at, last_at, msgs, summary, summarized_to, saved);
 `chat_msgs` (id, chat_id, role `user|assistant`, body, sources JSON,
 created_at, answers, done). Only these two tables are non-derived; everything
-else in the library DBs is rebuilt by `librarian/ingest.py`.
+else in the library DB is rebuilt by `librarian/ingest.py`.
 
 ---
 
@@ -1108,7 +1108,7 @@ bare titles), `/backends` (local GPU health probe, multi-second), `/stats`,
 
 **The pipeline doors** (`oidc.ts`, 2026-09-17; also on the workers.dev
 hostname): `POST /api/merecat/works` → `{ok, works:[{id,title,tier,kind,hash,chunks}],
-text_bytes, text_bytes_deep, text_bytes_deep2, persona_file_hash, config_file_hash}`
+text_bytes, persona_file_hash, config_file_hash}`
 — and, when the usage meter can be read, `d1_rows_written` / `d1_rows_limit`:
 the account's D1 row writes so far today against the free tier's daily cap
 (2026-09-19). The ingest sizes its push from them so it never takes the day's

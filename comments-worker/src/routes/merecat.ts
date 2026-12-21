@@ -244,55 +244,36 @@ async function handleMerecatIngest(request: Request, env: Env) {
   const work = bodyOf(data.work);
   const id = String(work.id || '');
   if (!id || !/^[a-z0-9-]{1,40}$/.test(id)) return json({ ok: false, error: 'Bad work id.' }, 400);
-  // which room: works.yml store: deep -> LIBDB2, deep2 -> LIBDB3, else room one
-  const st = String(data.store || work.store || '');
-  const LIB = (st === 'deep2' && env.LIBDB3) ? env.LIBDB3
-    : (st === 'deep' && env.LIBDB2) ? env.LIBDB2 : env.LIBDB;
+  const LIB = env.LIBDB;
 
   if (mode === 'begin' || mode === 'delete') {
-    /* Sweep BOTH rooms, not just the target: when a work's store flag flips
-       rooms, the old room would otherwise keep a stale twin — same cids, so
-       the first room searched shadows the fresh text out of the retrieval
-       pool, and the /works union carries two hashes for one id, which makes
-       ingest re-push the work on every run. Vectors are cleared over the
-       union of both rooms' cids (only Tier-1 works ever have them). */
-    const cidset = new Set();
-    for (const db of [env.LIBDB, env.LIBDB2, env.LIBDB3]) {
-      if (!db) continue;
-      try {
-        const olds = await db.prepare('SELECT cid FROM chunks WHERE work_id = ?1').bind(id).all();
-        for (const r of olds.results || []) cidset.add(r.cid);
-      } catch (err) {
-        console.log(JSON.stringify({ event: 'merecat_clear_failed', error: String(err) }));
-      }
+    /* the work's vectors go with its chunks (a work without any costs a no-op) */
+    let cids: string[] = [];
+    try {
+      const olds = await LIB.prepare('SELECT cid FROM chunks WHERE work_id = ?1').bind(id).all<{ cid: string }>();
+      cids = (olds.results || []).map((r) => r.cid);
+    } catch (err) {
+      console.log(JSON.stringify({ event: 'merecat_clear_failed', error: String(err) }));
     }
-    const cids = [...cidset];
     // deleteByIds has a LOW per-call id cap (a 257-id call fails outright, a
     // 50-id call succeeds) — the old 1000-per-call batching made every sweep
     // of a real-sized work fail silently into this catch, which is how two
     // de-vectorized works kept their stale vectors (found 2026-07-28).
     for (let i = 0; i < cids.length; i += 50) {
-      try { await env.MERECAT_INDEX.deleteByIds(cids.slice(i, i + 50) as string[]); }
+      try { await env.MERECAT_INDEX.deleteByIds(cids.slice(i, i + 50)); }
       catch (err) { console.log(JSON.stringify({ event: 'merecat_vecdel_failed', error: String(err) })); }
       // breathe between batches: a multi-work prune once fired ~60 calls
       // back-to-back and the API rate-limited some sweeps into the catch
       if (i + 50 < cids.length) await new Promise((res) => setTimeout(res, 250));
     }
-    for (const db of [env.LIBDB, env.LIBDB2, env.LIBDB3]) {
-      if (!db) continue;
-      try {
-        if (db === LIB && mode !== 'delete') {
-          // the target room keeps its works row for the upsert below
-          await db.prepare('DELETE FROM chunks WHERE work_id = ?1').bind(id).run();
-        } else {
-          await db.batch([
-            db.prepare('DELETE FROM chunks WHERE work_id = ?1').bind(id),
-            db.prepare('DELETE FROM works WHERE id = ?1').bind(id),
-          ]);
-        }
-      } catch (err) {
-        console.log(JSON.stringify({ event: 'merecat_sweep_failed', error: String(err) }));
-      }
+    try {
+      // a re-push keeps its works row for the upsert below
+      await LIB.batch([
+        LIB.prepare('DELETE FROM chunks WHERE work_id = ?1').bind(id),
+        ...(mode === 'delete' ? [LIB.prepare('DELETE FROM works WHERE id = ?1').bind(id)] : []),
+      ]);
+    } catch (err) {
+      console.log(JSON.stringify({ event: 'merecat_sweep_failed', error: String(err) }));
     }
     if (mode === 'delete') return json({ ok: true, deleted: id }, 200);
     await LIB.prepare(
@@ -537,16 +518,6 @@ async function handleMerecatAbout(request: Request, env: Env) {
   // "additional works" heading with no links (the owner's standing word,
   // reversed 2026-07-28 from the earlier omission rule)
   const list = works.results || [];
-  for (const db of [env.LIBDB2, env.LIBDB3]) {
-    if (!db) continue;
-    try {
-      const deep = await db.prepare(
-        'SELECT id, title, url, tier, chunks FROM works ORDER BY tier, title').all<{ id: string; title: string; url: string; tier: number; chunks: number }>();
-      for (const r of deep.results || []) list.push(r);
-    } catch (err) {
-      console.log(JSON.stringify({ event: 'merecat_about2_failed', error: String(err) }));
-    }
-  }
   const g = await env.LIBDB.prepare('SELECT q FROM usage WHERE day = ?1').bind(day).first<{ q: number }>();
   const out: Body = {
     ok: true,
@@ -576,33 +547,14 @@ async function handleMerecatWorks(request: Request, env: Env) {
   const pre = await pipelineGated(request, env, ['ingest']);
   if (pre instanceof Response) return pre;
   const { data } = pre;
-  const works = [];
-  let tb1 = 0, tb2 = 0;
   const rows = await env.LIBDB.prepare(
     'SELECT id, title, tier, kind, hash, chunks FROM works ORDER BY tier, id').all<WorkRow>();
-  for (const r of rows.results || []) works.push(r);
-  // the stored text per room, from the sizes stamped at ingest end — never a
+  const works = rows.results || [];
+  // the stored text, from the sizes stamped at ingest end — never a
   // scan of the chunk store (2026-09-17)
   await ensureLibSchema(env.LIBDB);
   const t1 = await env.LIBDB.prepare(
     'SELECT COALESCE(SUM(text_bytes), 0) AS b FROM works').first<{ b: number }>();
-  tb1 = (t1 && t1.b) || 0;
-  let tb3 = 0;
-  const deepRooms: [D1Database | undefined, number][] = [[env.LIBDB2, 2], [env.LIBDB3, 3]];
-  for (const [db, tag] of deepRooms) {
-    if (!db) continue;
-    try {
-      const rows2 = await db.prepare(
-        'SELECT id, title, tier, kind, hash, chunks FROM works ORDER BY tier, id').all<WorkRow>();
-      for (const r of rows2.results || []) works.push(r);
-      await ensureLibSchema(db);
-      const t2 = await db.prepare(
-        'SELECT COALESCE(SUM(text_bytes), 0) AS b FROM works').first<{ b: number }>();
-      if (tag === 2) tb2 = (t2 && t2.b) || 0; else tb3 = (t2 && t2.b) || 0;
-    } catch (err) {
-      console.log(JSON.stringify({ event: 'merecat_works' + tag + '_failed', error: String(err) }));
-    }
-  }
   const hashes = await env.LIBDB.prepare(
     "SELECT k, v FROM config WHERE k IN ('persona_file_hash', 'config_file_hash')").all<{ k: string; v: string }>();
   const fileHash = (k: string) => ((hashes.results || []).find((r) => r.k === k) || { v: '' }).v || '';
@@ -622,7 +574,7 @@ async function handleMerecatWorks(request: Request, env: Env) {
   } catch (err) {
     console.log(JSON.stringify({ event: 'merecat_works_d1meter_unread', error: String(err).slice(0, 200) }));
   }
-  return json({ ok: true, works, text_bytes: tb1, text_bytes_deep: tb2, text_bytes_deep2: tb3,
+  return json({ ok: true, works, text_bytes: (t1 && t1.b) || 0,
     ...(d1Written != null && d1Limit ? { d1_rows_written: d1Written, d1_rows_limit: d1Limit } : {}),
     persona_file_hash: fileHash('persona_file_hash'), config_file_hash: fileHash('config_file_hash') }, 200);
 }
@@ -694,18 +646,10 @@ async function handleMerecatStats(request: Request, env: Env) {
     'SELECT day, COUNT(*) AS users FROM user_usage GROUP BY day ORDER BY day DESC LIMIT 14').all();
   // the chunk counts stamped at ingest end, summed — not a count of the store
   const total = await env.LIBDB.prepare('SELECT COALESCE(SUM(chunks), 0) AS n FROM works').first<{ n: number }>();
-  let deepN = 0;
-  for (const db of [env.LIBDB2, env.LIBDB3]) {
-    if (!db) continue;
-    try {
-      const d2 = await db.prepare('SELECT COALESCE(SUM(chunks), 0) AS n FROM works').first<{ n: number }>();
-      deepN += (d2 && d2.n) || 0;
-    } catch { /* the first room still reports */ }
-  }
   const byDay: Record<string, number> = {};
   for (const r of users.results || []) byDay[String(r.day)] = Number(r.users) || 0;
   const days = (use.results || []).map((r) => ({ ...r, users: byDay[String(r.day)] || 0 }));
-  return json({ ok: true, days, chunks: ((total && total.n) || 0) + deepN }, 200);
+  return json({ ok: true, days, chunks: (total && total.n) || 0 }, 200);
 }
 
 /* The single send primitive: EVERY board event reaches the hub through here, so

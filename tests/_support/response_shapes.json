@@ -2249,8 +2249,6 @@
    "ok:boolean",
    "persona_file_hash:string",
    "text_bytes:number",
-   "text_bytes_deep2:number",
-   "text_bytes_deep:number",
    "works:array"
   ],
   "lists": [

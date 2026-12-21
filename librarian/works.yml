@@ -1,29 +1,26 @@
 # The librarian's manifest: every work merecat knows, one entry each.
-# Edit this file, then run the daily push from the repo root:
-#   cd librarian && python ingest.py --push
-# Only works whose source content (or entry) changed are re-pushed; entries
-# removed here are pruned from the bot; sources not yet built are skipped
-# with a note and picked up by a later run; and every run audits this
-# manifest against library.html so nothing on the shelf goes missing here.
+# Edit this file, then commit and push (or, by hand from the repo root:
+# cd librarian && python ingest.py --push). Only works whose source content
+# or entry changed are re-pushed. Entries removed here are pruned from the bot.
+#
+# ONE ROOM (2026-12-21): a chosen shelf, not the whole Library. The Schaff sets,
+# the Summa, the histories, the classics and the private shelves lived in two
+# more databases, which are gone from the bot. D1 caps a database at 500 MB on
+# the free plan and this shelf runs near 150, so there is space to add a work.
 #
 # Fields: src (source file), url (page citations link to), title, kind
-# (pandoc | hand | bible | bible-deutero | bible-dr-proto | text),
-# vectorize (any room, ~4,880-vector free budget shared and warned on;
-# chunk_words coarsens a work's chunks to spend fewer vectors), store
-# ("deep" sends the work to the second database, merecat-library-deep —
-# retrieval reads both rooms as one and the weights ride the tier either
-# way, so deep is purely a space decision), and tier — the weight bands
-# of the shelf, in ladder order (not tier-number order):
+# (pandoc | hand | bible | bible-deutero | bible-dr-proto | text), vectorize
+# (search by meaning, ~4,880-vector free budget warned on; chunk_words coarsens
+# a work's chunks to spend fewer vectors), and tier, the weight band, in ladder
+# order (not tier-number order):
 #   1  the site's works and its catechetical core (vectorized, top boost)
 #   2  the Scriptures (the KJV and the Deuterocanon from the DR)
 #   6  Newman entire (directly beneath the Scriptures; the persona
 #      carries the site's reading of him)
 #   3  the named works of the Fathers (and the Catena)
 #   4  the seven councils, the schism documents, the confessions
-#   5  the deep shelf: the Schaff sets, the Summa, the whole Douay-Rheims,
-#      Hooker, Calvin, the apologetics
-#   7  the Roman world, the bottom of the totem (background for the
-#      classics, never atop a doctrine answer; lives in the deep room)
+#   5  the divines and the apologists: Calvin, Luther, Hooker, Chesterton
+#   7, 8, 9  unused since the one room
 
 works:
   # ---- Band 1: the site's voice and its catechetical core -------------
@@ -89,14 +86,7 @@ works:
   apocrypha:
     { src: ../dr.json, url: douay-rheims.html, tier: 2, kind: bible-deutero,
       title: "The Deuterocanon (Apocrypha), from the Douay-Rheims" }
-
   # ---- Band 3: the named works of the Fathers, and the Catena ---------
-  # The rest of the Douay-Rheims, band 5 by design: the KJV (band 2) stays
-  # the quoting Scripture, but a DR-specific question finds Challoner's text
-  # directly. Exact complement of the apocrypha entry above, deep room.
-  douay-rheims:
-    { src: ../dr.json, url: douay-rheims.html, tier: 5, kind: bible-dr-proto, store: deep,
-      title: "The Holy Bible, Douay-Rheims Version (Challoner revision)" }
   commonitory:
     { src: ../commonitory.html, url: commonitory.html, tier: 3, kind: pandoc,
       title: "The Commonitory, by Vincent of Lerins" }
@@ -246,132 +236,7 @@ works:
   guettee:
     { src: ../guettee.html, url: guettee.html, tier: 4, kind: pandoc,
       title: "The Papacy, by Wladimir Guettee, the historic case against the claims" }
-
-
-  # ---- Band 5: the deep shelf, for digging ----------------------------
-  summa-fp:
-    { src: ../summa-fp.html, url: summa-fp.html, tier: 5, kind: pandoc, store: deep,
-      title: "Summa Theologica, First Part" }
-  summa-fs:
-    { src: ../summa-fs.html, url: summa-fs.html, tier: 5, kind: pandoc, store: deep,
-      title: "Summa Theologica, First Part of the Second Part" }
-  summa-ss:
-    { src: ../summa-ss.html, url: summa-ss.html, tier: 5, kind: pandoc, store: deep,
-      title: "Summa Theologica, Second Part of the Second Part" }
-  summa-tp:
-    { src: ../summa-tp.html, url: summa-tp.html, tier: 5, kind: pandoc, store: deep,
-      title: "Summa Theologica, Third Part" }
-  summa-xp:
-    { src: ../summa-xp.html, url: summa-xp.html, tier: 5, kind: pandoc, store: deep,
-      title: "Summa Theologica, Supplement" }
-  anf01:
-    { src: ../anf01.html, url: anf01.html, tier: 5, kind: pandoc, store: deep,
-      title: "Ante-Nicene Fathers, Vol. 1 (The Apostolic Fathers with Justin Martyr and Irenaeus)" }
-  anf02:
-    { src: ../anf02.html, url: anf02.html, tier: 5, kind: pandoc, store: deep,
-      title: "Ante-Nicene Fathers, Vol. 2 (Fathers of the Second Century)" }
-  anf03:
-    { src: ../anf03.html, url: anf03.html, tier: 5, kind: pandoc, store: deep,
-      title: "Ante-Nicene Fathers, Vol. 3 (Latin Christianity: Its Founder, Tertullian)" }
-  anf04:
-    { src: ../anf04.html, url: anf04.html, tier: 5, kind: pandoc, store: deep,
-      title: "Ante-Nicene Fathers, Vol. 4 (Fathers of the Third Century)" }
-  anf05:
-    { src: ../anf05.html, url: anf05.html, tier: 5, kind: pandoc, store: deep,
-      title: "Ante-Nicene Fathers, Vol. 5 (Fathers of the Third Century)" }
-  anf06:
-    { src: ../anf06.html, url: anf06.html, tier: 5, kind: pandoc, store: deep,
-      title: "Ante-Nicene Fathers, Vol. 6 (Fathers of the Third Century)" }
-  anf07:
-    { src: ../anf07.html, url: anf07.html, tier: 5, kind: pandoc, store: deep,
-      title: "Ante-Nicene Fathers, Vol. 7 (Fathers of the Third and Fourth Centuries)" }
-  anf08:
-    { src: ../anf08.html, url: anf08.html, tier: 5, kind: pandoc, store: deep,
-      title: "Ante-Nicene Fathers, Vol. 8 (The Twelve Patriarchs, Excerpts and Epistles, and the Ancient Remains)" }
-  anf09:
-    { src: ../anf09.html, url: anf09.html, tier: 5, kind: pandoc, store: deep,
-      title: "Ante-Nicene Fathers, Vol. 9 (Recently Discovered Additions, with Origen's Commentaries)" }
-  npnf101:
-    { src: ../npnf101.html, url: npnf101.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 1, Vol. 1 (Augustine: Prolegomena, Confessions, Letters)" }
-  npnf102:
-    { src: ../npnf102.html, url: npnf102.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 1, Vol. 2 (Augustine: City of God, On Christian Doctrine)" }
-  npnf103:
-    { src: ../npnf103.html, url: npnf103.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 1, Vol. 3 (Augustine: On the Trinity, Doctrinal and Moral Treatises)" }
-  npnf104:
-    { src: ../npnf104.html, url: npnf104.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 1, Vol. 4 (Augustine: Anti-Manichaean and Anti-Donatist)" }
-  npnf105:
-    { src: ../npnf105.html, url: npnf105.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 1, Vol. 5 (Augustine: Anti-Pelagian Writings)" }
-  npnf106:
-    { src: ../npnf106.html, url: npnf106.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 1, Vol. 6 (Augustine: Sermon on the Mount, Harmony, Homilies)" }
-  npnf107:
-    { src: ../npnf107.html, url: npnf107.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 1, Vol. 7 (Augustine: Homilies on John and First John, Soliloquies)" }
-  npnf108:
-    { src: ../npnf108.html, url: npnf108.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 1, Vol. 8 (Augustine: Expositions on the Psalms)" }
-  npnf109:
-    { src: ../npnf109.html, url: npnf109.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 1, Vol. 9 (Chrysostom: Priesthood, Treatises, Homilies, Statues)" }
-  npnf110:
-    { src: ../npnf110.html, url: npnf110.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 1, Vol. 10 (Chrysostom: Homilies on Matthew)" }
-  npnf111:
-    { src: ../npnf111.html, url: npnf111.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 1, Vol. 11 (Chrysostom: Homilies on Acts and Romans)" }
-  npnf112:
-    { src: ../npnf112.html, url: npnf112.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 1, Vol. 12 (Chrysostom: Homilies on Corinthians)" }
-  npnf113:
-    { src: ../npnf113.html, url: npnf113.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 1, Vol. 13 (Chrysostom: Homilies on Galatians through Philemon)" }
-  npnf114:
-    { src: ../npnf114.html, url: npnf114.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 1, Vol. 14 (Chrysostom: Homilies on John and Hebrews)" }
-  npnf201:
-    { src: ../npnf201.html, url: npnf201.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 2, Vol. 1 (Eusebius: Church History, Life of Constantine)" }
-  npnf202:
-    { src: ../npnf202.html, url: npnf202.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 2, Vol. 2 (Socrates and Sozomen: Ecclesiastical Histories)" }
-  npnf203:
-    { src: ../npnf203.html, url: npnf203.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 2, Vol. 3 (Theodoret, Jerome and Gennadius, Rufinus)" }
-  npnf204:
-    { src: ../npnf204.html, url: npnf204.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 2, Vol. 4 (Athanasius: Select Works and Letters)" }
-  npnf205:
-    { src: ../npnf205.html, url: npnf205.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 2, Vol. 5 (Gregory of Nyssa: Dogmatic Treatises, Writings, Letters)" }
-  npnf206:
-    { src: ../npnf206.html, url: npnf206.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 2, Vol. 6 (Jerome: Letters and Select Works)" }
-  npnf207:
-    { src: ../npnf207.html, url: npnf207.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 2, Vol. 7 (Cyril of Jerusalem and Gregory Nazianzen)" }
-  npnf208:
-    { src: ../npnf208.html, url: npnf208.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 2, Vol. 8 (Basil: Letters and Select Works)" }
-  npnf209:
-    { src: ../npnf209.html, url: npnf209.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 2, Vol. 9 (Hilary of Poitiers, and John of Damascus)" }
-  npnf210:
-    { src: ../npnf210.html, url: npnf210.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 2, Vol. 10 (Ambrose: Select Works and Letters)" }
-  npnf211:
-    { src: ../npnf211.html, url: npnf211.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 2, Vol. 11 (Sulpitius Severus, Vincent of Lerins, John Cassian)" }
-  npnf212:
-    { src: ../npnf212.html, url: npnf212.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 2, Vol. 12 (Leo the Great and Gregory the Great)" }
-  npnf213:
-    { src: ../npnf213.html, url: npnf213.html, tier: 5, kind: pandoc, store: deep,
-      title: "NPNF Series 2, Vol. 13 (Gregory the Great, Ephraim Syrus, Aphrahat)" }
+  # ---- Band 5: the divines and the apologists -------------------------
   institutes:
     { src: ../institutes.html, url: institutes.html, tier: 5, kind: pandoc,
       title: "Institutes of the Christian Religion, by John Calvin" }
@@ -390,46 +255,10 @@ works:
   andrewes-devotions:
     { src: ../andrewes-devotions.html, url: andrewes-devotions.html, tier: 5, kind: pandoc,
       title: "The Private Devotions of Lancelot Andrewes" }
-
-  # ---- Band 5 addendum: Schaff's History, the Creeds, and Trent ------
-  hcc1:
-    { src: ../hcc1.html, url: hcc1.html, tier: 5, kind: pandoc, store: deep,
-      title: "Vol. I. Apostolic Christianity, A.D. 1–100" }
-  hcc2:
-    { src: ../hcc2.html, url: hcc2.html, tier: 5, kind: pandoc, store: deep,
-      title: "Vol. II. Ante-Nicene Christianity, A.D. 100–325" }
-  hcc3:
-    { src: ../hcc3.html, url: hcc3.html, tier: 5, kind: pandoc, store: deep,
-      title: "Vol. III. Nicene and Post-Nicene Christianity, A.D. 311–600" }
-  hcc4:
-    { src: ../hcc4.html, url: hcc4.html, tier: 5, kind: pandoc, store: deep,
-      title: "Vol. IV. Mediaeval Christianity, A.D. 590–1073" }
-  hcc5:
-    { src: ../hcc5.html, url: hcc5.html, tier: 5, kind: pandoc, store: deep,
-      title: "Vol. V. The Middle Ages, A.D. 1049–1294" }
-  hcc6:
-    { src: ../hcc6.html, url: hcc6.html, tier: 5, kind: pandoc, store: deep,
-      title: "Vol. VI. The Middle Ages, A.D. 1294–1517" }
-  hcc7:
-    { src: ../hcc7.html, url: hcc7.html, tier: 5, kind: pandoc, store: deep,
-      title: "Vol. VII. Modern Christianity: The German Reformation" }
-  hcc8:
-    { src: ../hcc8.html, url: hcc8.html, tier: 5, kind: pandoc, store: deep,
-      title: "Vol. VIII. Modern Christianity: The Swiss Reformation" }
-  creeds1:
-    { src: ../creeds1.html, url: creeds1.html, tier: 5, kind: pandoc, store: deep,
-      title: "Vol. I. The History of Creeds" }
-  creeds2:
-    { src: ../creeds2.html, url: creeds2.html, tier: 5, kind: pandoc, store: deep,
-      title: "Vol. II. The Greek and Latin Creeds, with Translations" }
-  creeds3:
-    { src: ../creeds3.html, url: creeds3.html, tier: 5, kind: pandoc, store: deep,
-      title: "Vol. III. The Evangelical Protestant Creeds, with Translations" }
   trent:
     { src: ../trent.html, url: trent.html, tier: 4, kind: pandoc,
       title: "The Canons and Dogmatic Decrees of the Council of Trent" }
 
-  # ---- Band 5 addendum: the modern apologetics shelf (promote at will) --
   orthodoxy:
     { src: ../orthodoxy.html, url: orthodoxy.html, tier: 5, kind: pandoc,
       title: "Orthodoxy, by G. K. Chesterton" }
@@ -442,354 +271,6 @@ works:
   gibbons:
     { src: ../gibbons.html, url: gibbons.html, tier: 5, kind: pandoc,
       title: "The Faith of Our Fathers, by James Cardinal Gibbons" }
-
-
-
-
-  # ---- Band 5 addendum: the Second Temple, the world of the New
-  # Testament (2026-07-28 wave) — primary sources at the deep-shelf
-  # reference weight, third room. Josephus was weighed for a higher band
-  # and kept at 5: on Second Temple questions these works dominate the
-  # pool by content, not boost, and the persona carries the emphasis
-  # (Wars = the partial-preterism eyewitness, Wright their interpreter).
-  antiquities:
-    { src: ../antiquities.html, url: antiquities.html, tier: 5, kind: pandoc, store: deep2,
-      title: "The Antiquities of the Jews, by Flavius Josephus" }
-  wars:
-    { src: ../wars.html, url: wars.html, tier: 5, kind: pandoc, store: deep2,
-      title: "The Wars of the Jews, by Flavius Josephus" }
-  josephus-minor:
-    { src: ../josephus-minor.html, url: josephus-minor.html, tier: 5, kind: pandoc, store: deep2,
-      title: "The Life of Flavius Josephus, with Against Apion and the Discourse on Hades" }
-  philo1:
-    { src: ../philo1.html, url: philo1.html, tier: 5, kind: pandoc, store: deep2,
-      title: "The Works of Philo Judaeus, Vol. 1: On the Creation, and the Allegorical Commentary" }
-  philo2:
-    { src: ../philo2.html, url: philo2.html, tier: 5, kind: pandoc, store: deep2,
-      title: "The Works of Philo Judaeus, Vol. 2: The Exposition of the Law" }
-  philo3:
-    { src: ../philo3.html, url: philo3.html, tier: 5, kind: pandoc, store: deep2,
-      title: "The Works of Philo Judaeus, Vol. 3: The Philosophical and Historical Treatises" }
-  philo4:
-    { src: ../philo4.html, url: philo4.html, tier: 5, kind: pandoc, store: deep2,
-      title: "The Works of Philo Judaeus, Vol. 4: Questions and Answers on Genesis, with the Fragments" }
-  enoch:
-    { src: ../enoch.html, url: enoch.html, tier: 5, kind: pandoc, store: deep2,
-      title: "The Book of Enoch, translated by R. H. Charles" }
-  jubilees:
-    { src: ../jubilees.html, url: jubilees.html, tier: 5, kind: pandoc, store: deep2,
-      title: "The Book of Jubilees, translated by R. H. Charles" }
-  testaments:
-    { src: ../testaments.html, url: testaments.html, tier: 5, kind: pandoc, store: deep2,
-      title: "The Testaments of the Twelve Patriarchs" }
-
-  # ---- Band 9: the scholars' shelf. Private like band 8 (url-less, never
-  # committed, absent from the transparency roster), weighted 1.3 between
-  # the Fathers and the councils: the site's modern research authorities.
-  # Wright is the prioritized lens on Paul, justification, Trent-and-Luther,
-  # Sanders, Second Temple Judaism, and the Roman world, and the fierce
-  # first authority on resurrection apologetics; Fitzmyer the exegetical
-  # fallback; Beale settles the last things (amillennial partial preterism);
-  # Hahn, Pitre, and Marshall are side voices, their papal maximalism not
-  # defended. ----
-  wright-resurrection:
-    { src: private/scholars/wright-resurrection.txt, url: "", tier: 9, kind: text, store: deep2,
-      title: "The Resurrection of the Son of God, by N. T. Wright (Christian Origins, vol. 3)" }
-  wright-jesus-victory:
-    { src: private/scholars/wright-jesus-victory.txt, url: "", tier: 9, kind: text, store: deep2,
-      title: "Jesus and the Victory of God, by N. T. Wright (Christian Origins, vol. 2)" }
-  wright-paul-faithfulness:
-    { src: private/scholars/wright-paul-faithfulness.txt, url: "", tier: 9, kind: text, store: deep2,
-      title: "Paul and the Faithfulness of God, by N. T. Wright (Christian Origins, vol. 4)" }
-  sanders-paul:
-    { src: private/scholars/sanders-paul.txt, url: "", tier: 9, kind: text, store: deep2,
-      title: "Paul and Palestinian Judaism, by E. P. Sanders" }
-  fitzmyer-romans:
-    { src: private/scholars/fitzmyer-romans.txt, url: "", tier: 9, kind: text, store: deep2,
-      title: "Romans, by Joseph A. Fitzmyer (Anchor Yale Bible 33)" }
-  beale-revelation:
-    { src: private/scholars/beale-revelation.txt, url: "", tier: 9, kind: text, store: deep2,
-      title: "The Book of Revelation (NIGTC), by G. K. Beale" }
-  hahn-kinship:
-    { src: private/scholars/hahn-kinship.txt, url: "", tier: 9, kind: text, store: deep2,
-      title: "Kinship by Covenant, by Scott W. Hahn" }
-  pitre-covenant-jew:
-    { src: private/scholars/pitre-covenant-jew.txt, url: "", tier: 9, kind: text, store: deep2,
-      title: "Paul, a New Covenant Jew, by Brant Pitre, John A. Kincaid, and Michael P. Barber" }
-  marshall-crucified-rabbi:
-    { src: private/scholars/marshall-crucified-rabbi.txt, url: "", tier: 9, kind: text, store: deep2,
-      title: "The Crucified Rabbi, by Taylor Marshall" }
-  marshall-paul:
-    { src: private/scholars/marshall-paul.txt, url: "", tier: 9, kind: text, store: deep2,
-      title: "A Catholic Perspective on Paul, by Taylor Marshall" }
-  marshall-eternal-city:
-    { src: private/scholars/marshall-eternal-city.txt, url: "", tier: 9, kind: text, store: deep2,
-      title: "The Eternal City: Rome and the Origins of Catholic Christianity, by Taylor Marshall" }
-
-  # ---- Band 8: the worldview shelf. Private (librarian/private/, never
-  # committed or hosted, url-less so citations carry no link), weighted
-  # 1.55 on its own second rung just beneath the site's voice, with the
-  # POLITICAL-THEOLOGICAL CORE VECTORIZED (four Faheys — mystical-body,
-  # the two Kingships, money-manip; rulers-russ and secret-societies ceded
-  # their vectors to Russell — the crusades and inquisition essays, and
-  # the Indo-European research at coarser chunk_words: 1000 to fit the
-  # ~4,880-vector free budget) (the owner's
-  # settled 2026-07-29 ruling; the weight lives in the worker CASE, not
-  # here): traditional Catholic writing
-  # that forms the bot's outlook on the world, history, other religions,
-  # the social order, philosophy, and science. The site's confession corrects its papal
-  # maximalism (explicitly papal-maximalist items were pulled entirely);
-  # by the owner's 2026-07-28 word /about returns EVERY works row, and
-  # url-less works are listed by plain title with no link. ----
-  fisheaters-astronomy-zodiac:
-    { src: private/worldview/fisheaters-astronomy-zodiac.txt, url: "", tier: 8, kind: text, store: deep2,
-      title: "Christian Astronomy and the Zodiac (Fish Eaters)" }
-  fisheaters-crusades:
-    { src: private/worldview/fisheaters-crusades.txt, url: "", tier: 8, kind: text, store: deep2, vectorize: true,
-      title: "The Crusades (Fish Eaters)" }
-  fisheaters-inquisition:
-    { src: private/worldview/fisheaters-inquisition.txt, url: "", tier: 8, kind: text, store: deep2, vectorize: true,
-      title: "The Spanish Inquisition (Fish Eaters)" }
-  indo-european-research:
-    { src: private/worldview/indo-european-research.txt, url: "", tier: 8, kind: text, store: deep2, vectorize: true, chunk_words: 1000,
-      title: "Misc indo european catholic christianity research" }
-  fahey-mystical-body:
-    { src: private/worldview/fahey-mystical-body.txt, url: "", tier: 8, kind: text, store: deep2, vectorize: true,
-      title: "The Mystical Body of Christ in the Modern World, by Fr. Denis Fahey" }
-  fahey-kingship-naturalism:
-    { src: private/worldview/fahey-kingship-naturalism.txt, url: "", tier: 8, kind: text, store: deep2, vectorize: true,
-      title: "The Kingship of Christ and Organized Naturalism, by Fr. Denis Fahey" }
-  fahey-kingship-jewish:
-    { src: private/worldview/fahey-kingship-jewish.txt, url: "", tier: 8, kind: text, store: deep2, vectorize: true,
-      title: "The Kingship of Christ and the Conversion of the Jewish Nation, by Fr. Denis Fahey" }
-  fahey-money-manip:
-    { src: private/worldview/fahey-money-manip.txt, url: "", tier: 8, kind: text, store: deep2, vectorize: true,
-      title: "Money Manipulation and Social Order, by Fr. Denis Fahey" }
-  fahey-rulers-russ:
-    { src: private/worldview/fahey-rulers-russ.txt, url: "", tier: 8, kind: text, store: deep2,
-      title: "The Rulers of Russia, by Fr. Denis Fahey" }
-  fahey-secret-societies:
-    { src: private/worldview/fahey-secret-societies.txt, url: "", tier: 8, kind: text, store: deep2,
-      title: "Secret Societies and the Kingship of Christ, by Fr. Denis Fahey" }
-  # The two smallest Faheys ceded their vectors (2026-07-28) so Russell could be
-  # vectorized whole — they remain fully on the shelf via the keyword legs.
-  # Russell rides the DEEP shelf (band 5, owner's 2026-07-29 ruling, beside the
-  # Schaff History and the Second Temple sources) though his file lives in the
-  # worldview directory; he keeps his vectors, so semantic recall still finds
-  # him and his content, not a boost, carries Germanization questions.
-  russell-germanization:
-    { src: private/worldview/russell-germanization.txt, url: "", tier: 5, kind: text, store: deep2, vectorize: true, chunk_words: 1000,
-      title: "The Germanization of Early Medieval Christianity, by James C. Russell" }
-  copleston-history-philosophy:
-    { src: private/worldview/copleston-history-philosophy.txt, url: "", tier: 8, kind: text, store: deep2,
-      title: "A History of Philosophy, by Frederick Copleston, S.J." }
-  ripperger-mental-health:
-    { src: private/worldview/ripperger-mental-health.txt, url: "", tier: 8, kind: text, store: deep2,
-      title: "Introduction to the Science of Mental Health, by Fr. Chad Ripperger" }
-  wsmith-cosmos-transcendence:
-    { src: private/worldview/wsmith-cosmos-transcendence.txt, url: "", tier: 8, kind: text, store: deep2,
-      title: "Cosmos and Transcendence, by Wolfgang Smith" }
-  wsmith-quantum-enigma:
-    { src: private/worldview/wsmith-quantum-enigma.txt, url: "", tier: 8, kind: text, store: deep2,
-      title: "The Quantum Enigma, by Wolfgang Smith" }
-  wsmith-science-myth:
-    { src: private/worldview/wsmith-science-myth.txt, url: "", tier: 8, kind: text, store: deep2,
-      title: "Science and Myth, by Wolfgang Smith" }
-  wsmith-hawking:
-    { src: private/worldview/wsmith-hawking.txt, url: "", tier: 8, kind: text, store: deep2,
-      title: "Response to Stephen Hawking's Physics-as-Philosophy, by Wolfgang Smith" }
-  woods-built-western-civ:
-    { src: private/worldview/woods-built-western-civ.txt, url: "", tier: 8, kind: text, store: deep2,
-      title: "How the Catholic Church Built Western Civilization, by Thomas E. Woods" }
-  marshall-aquinas-50:
-    { src: private/worldview/marshall-aquinas-50.txt, url: "", tier: 8, kind: text, store: deep2,
-      title: "Thomas Aquinas in 50 Pages, by Taylor Marshall" }
-  adler-aristotle:
-    { src: private/worldview/adler-aristotle.txt, url: "", tier: 8, kind: text, store: deep2,
-      title: "Aristotle for Everybody, by Mortimer J. Adler (summary)" }
-
-  # ---- Band 7: the Roman world, for background — the very bottom of
-  # the totem (weight 0.9), stored in the deep room (merecat-library-deep) --
-  annals:
-    { src: ../annals.html, url: annals.html, tier: 7, kind: pandoc, store: deep,
-      title: "The Annals, by Tacitus" }
-  histories:
-    { src: ../histories.html, url: histories.html, tier: 7, kind: pandoc, store: deep,
-      title: "The Histories, by Tacitus" }
-  suetonius:
-    { src: ../suetonius.html, url: suetonius.html, tier: 7, kind: pandoc, store: deep,
-      title: "The Lives of the Twelve Caesars, by Suetonius" }
-  ammianus:
-    { src: ../ammianus.html, url: ammianus.html, tier: 7, kind: pandoc, store: deep,
-      title: "The Roman History of Ammianus Marcellinus" }
-  zosimus:
-    { src: ../zosimus.html, url: zosimus.html, tier: 7, kind: pandoc, store: deep,
-      title: "The New History, by Count Zosimus" }
-  dio1:
-    { src: ../dio1.html, url: dio1.html, tier: 7, kind: pandoc, store: deep,
-      title: "Roman History, Vol. 1: The Fragments, by Cassius Dio" }
-  dio2:
-    { src: ../dio2.html, url: dio2.html, tier: 7, kind: pandoc, store: deep,
-      title: "Roman History, Vol. 2: Books XXXVI–LX, by Cassius Dio" }
-  dio3:
-    { src: ../dio3.html, url: dio3.html, tier: 7, kind: pandoc, store: deep,
-      title: "Roman History, Vol. 3: The Epitomes, by Cassius Dio" }
-  burlat:
-    { src: ../burlat.html, url: burlat.html, tier: 7, kind: pandoc, store: deep,
-      title: "History of the Later Roman Empire, by J. B. Bury" }
-  gibbon1:
-    { src: ../gibbon1.html, url: gibbon1.html, tier: 7, kind: pandoc, store: deep,
-      title: "The Decline and Fall of the Roman Empire, Vol. 1" }
-  gibbon2:
-    { src: ../gibbon2.html, url: gibbon2.html, tier: 7, kind: pandoc, store: deep,
-      title: "The Decline and Fall of the Roman Empire, Vol. 2" }
-  gibbon3:
-    { src: ../gibbon3.html, url: gibbon3.html, tier: 7, kind: pandoc, store: deep,
-      title: "The Decline and Fall of the Roman Empire, Vol. 3" }
-  gibbon4:
-    { src: ../gibbon4.html, url: gibbon4.html, tier: 7, kind: pandoc, store: deep,
-      title: "The Decline and Fall of the Roman Empire, Vol. 4" }
-  gibbon5:
-    { src: ../gibbon5.html, url: gibbon5.html, tier: 7, kind: pandoc, store: deep,
-      title: "The Decline and Fall of the Roman Empire, Vol. 5" }
-  gibbon6:
-    { src: ../gibbon6.html, url: gibbon6.html, tier: 7, kind: pandoc, store: deep,
-      title: "The Decline and Fall of the Roman Empire, Vol. 6" }
-  gibbon7:
-    { src: ../gibbon7.html, url: gibbon7.html, tier: 7, kind: pandoc, store: deep,
-      title: "The Decline and Fall of the Roman Empire, Vol. 7" }
-  gibbon8:
-    { src: ../gibbon8.html, url: gibbon8.html, tier: 7, kind: pandoc, store: deep,
-      title: "The Decline and Fall of the Roman Empire, Vol. 8" }
-  gibbon9:
-    { src: ../gibbon9.html, url: gibbon9.html, tier: 7, kind: pandoc, store: deep,
-      title: "The Decline and Fall of the Roman Empire, Vol. 9" }
-  gibbon10:
-    { src: ../gibbon10.html, url: gibbon10.html, tier: 7, kind: pandoc, store: deep,
-      title: "The Decline and Fall of the Roman Empire, Vol. 10" }
-  gibbon11:
-    { src: ../gibbon11.html, url: gibbon11.html, tier: 7, kind: pandoc, store: deep,
-      title: "The Decline and Fall of the Roman Empire, Vol. 11" }
-  gibbon12:
-    { src: ../gibbon12.html, url: gibbon12.html, tier: 7, kind: pandoc, store: deep,
-      title: "The Decline and Fall of the Roman Empire, Vol. 12" }
-
-  # ---- Band 7 continued: the Latin & Greek classics and the
-  # Indo-European shelf (2026-07-27 wave) — same bottom-of-the-totem
-  # weight, THIRD room (store: deep2, opened when the deep room hit its
-  # 500 MB wall). New arrivals on this shelf (the Second Temple works,
-  # more classics) belong here too. -----------------------------------
-  iliad:
-    { src: ../iliad.html, url: iliad.html, tier: 7, kind: pandoc, store: deep2,
-      title: "The Iliad, by Homer" }
-  odyssey:
-    { src: ../odyssey.html, url: odyssey.html, tier: 7, kind: pandoc, store: deep2,
-      title: "The Odyssey, by Homer" }
-  hesiod:
-    { src: ../hesiod.html, url: hesiod.html, tier: 7, kind: pandoc, store: deep2,
-      title: "Hesiod, the Homeric Hymns, and Homerica" }
-  herodotus:
-    { src: ../herodotus.html, url: herodotus.html, tier: 7, kind: pandoc, store: deep2,
-      title: "The History of Herodotus" }
-  thucydides:
-    { src: ../thucydides.html, url: thucydides.html, tier: 7, kind: pandoc, store: deep2,
-      title: "The History of the Peloponnesian War, by Thucydides" }
-  republic:
-    { src: ../republic.html, url: republic.html, tier: 7, kind: pandoc, store: deep2,
-      title: "The Republic, by Plato" }
-  phaedo:
-    { src: ../phaedo.html, url: phaedo.html, tier: 7, kind: pandoc, store: deep2,
-      title: "Phaedo, by Plato" }
-  timaeus:
-    { src: ../timaeus.html, url: timaeus.html, tier: 7, kind: pandoc, store: deep2,
-      title: "Timaeus, by Plato" }
-  ethics:
-    { src: ../ethics.html, url: ethics.html, tier: 7, kind: pandoc, store: deep2,
-      title: "The Nicomachean Ethics of Aristotle" }
-  politics:
-    { src: ../politics.html, url: politics.html, tier: 7, kind: pandoc, store: deep2,
-      title: "Politics: A Treatise on Government, by Aristotle" }
-  metaphysics:
-    { src: ../metaphysics.html, url: metaphysics.html, tier: 7, kind: pandoc, store: deep2,
-      title: "The Metaphysics of Aristotle" }
-  polybius:
-    { src: ../polybius.html, url: polybius.html, tier: 7, kind: pandoc, store: deep2,
-      title: "The Histories of Polybius" }
-  livy1:
-    { src: ../livy1.html, url: livy1.html, tier: 7, kind: pandoc, store: deep2,
-      title: "The History of Rome, Vol. 1: Books I–VIII, by Livy" }
-  livy2:
-    { src: ../livy2.html, url: livy2.html, tier: 7, kind: pandoc, store: deep2,
-      title: "The History of Rome, Vol. 2: Books IX–XXVI, by Livy" }
-  livy3:
-    { src: ../livy3.html, url: livy3.html, tier: 7, kind: pandoc, store: deep2,
-      title: "The History of Rome, Vol. 3: Books XXVII–XXXVI, by Livy" }
-  livy4:
-    { src: ../livy4.html, url: livy4.html, tier: 7, kind: pandoc, store: deep2,
-      title: "The History of Rome, Vol. 4: Books XXXVII to the End, by Livy" }
-  caesar:
-    { src: ../caesar.html, url: caesar.html, tier: 7, kind: pandoc, store: deep2,
-      title: "The Commentaries of Julius Caesar" }
-  sallust:
-    { src: ../sallust.html, url: sallust.html, tier: 7, kind: pandoc, store: deep2,
-      title: "Conspiracy of Catiline and the Jugurthine War, by Sallust" }
-  plutarch:
-    { src: ../plutarch.html, url: plutarch.html, tier: 7, kind: pandoc, store: deep2,
-      title: "Plutarch's Lives" }
-  cicero:
-    { src: ../cicero.html, url: cicero.html, tier: 7, kind: pandoc, store: deep2,
-      title: "Cicero: Tusculan Disputations, On the Nature of the Gods, and On the Commonwealth" }
-  cicero-div:
-    { src: ../cicero-div.html, url: cicero-div.html, tier: 7, kind: pandoc, store: deep2,
-      title: "On Divination, by Cicero" }
-  lucretius:
-    { src: ../lucretius.html, url: lucretius.html, tier: 7, kind: pandoc, store: deep2,
-      title: "On the Nature of Things, by Lucretius" }
-  aeneid:
-    { src: ../aeneid.html, url: aeneid.html, tier: 7, kind: pandoc, store: deep2,
-      title: "The Aeneid of Virgil" }
-  metam:
-    { src: ../metam.html, url: metam.html, tier: 7, kind: pandoc, store: deep2,
-      title: "The Metamorphoses of Ovid" }
-  seneca:
-    { src: ../seneca.html, url: seneca.html, tier: 7, kind: pandoc, store: deep2,
-      title: "Moral Letters to Lucilius, by Seneca" }
-  epictetus:
-    { src: ../epictetus.html, url: epictetus.html, tier: 7, kind: pandoc, store: deep2,
-      title: "The Discourses of Epictetus, with the Manual and Fragments" }
-  marcus:
-    { src: ../marcus.html, url: marcus.html, tier: 7, kind: pandoc, store: deep2,
-      title: "The Meditations of Marcus Aurelius" }
-  pliny:
-    { src: ../pliny.html, url: pliny.html, tier: 7, kind: pandoc, store: deep2,
-      title: "The Letters of Pliny the Younger" }
-  lucian:
-    { src: ../lucian.html, url: lucian.html, tier: 7, kind: pandoc, store: deep2,
-      title: "The Works of Lucian of Samosata" }
-  julian:
-    { src: ../julian.html, url: julian.html, tier: 7, kind: pandoc, store: deep2,
-      title: "Against the Galileans, by Julian the Apostate" }
-  apuleius:
-    { src: ../apuleius.html, url: apuleius.html, tier: 7, kind: pandoc, store: deep2,
-      title: "The Golden Asse, by Apuleius" }
-  boethius:
-    { src: ../boethius.html, url: boethius.html, tier: 7, kind: pandoc, store: deep2,
-      title: "The Consolation of Philosophy, by Boethius" }
-  agricola:
-    { src: ../agricola.html, url: agricola.html, tier: 7, kind: pandoc, store: deep2,
-      title: "The Agricola and Germania, by Tacitus" }
-  eddas:
-    { src: ../eddas.html, url: eddas.html, tier: 7, kind: pandoc, store: deep2,
-      title: "The Elder Eddas and the Younger Eddas" }
-  rigveda:
-    { src: ../rigveda.html, url: rigveda.html, tier: 7, kind: pandoc, store: deep2,
-      title: "The Hymns of the Rigveda" }
-  beowulf:
-    { src: ../beowulf.html, url: beowulf.html, tier: 7, kind: pandoc, store: deep2,
-      title: "Beowulf" }
-  frazer:
-    { src: ../frazer.html, url: frazer.html, tier: 7, kind: pandoc, store: deep2,
-      title: "The Golden Bough, by J. G. Frazer" }
 
   # ---- Band 6: Newman entire (harvested from library.html) ------------
   oxford-sermons:

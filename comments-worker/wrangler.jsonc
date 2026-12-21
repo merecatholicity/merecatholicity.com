@@ -68,22 +68,6 @@
       "database_id": "c21d00ec-55d3-4288-b462-a373315f95e7"
     },
     {
-      // The deep room: bottom-band corpora (the Roman world and whatever
-      // outgrows the first database). Same schema, same derived-data rules;
-      // retrieval searches all rooms and merges, weights riding each work.
-      "binding": "LIBDB2",
-      "database_name": "merecat-library-deep",
-      "database_id": "a75f874a-7922-426c-be74-c479f268006e"
-    },
-    {
-      // The third room, opened when the deep room hit its 500 MB wall:
-      // the Latin & Greek classics and the Indo-European shelf live here
-      // (works.yml `store: deep2`). Same schema, same derived-data rules.
-      "binding": "LIBDB3",
-      "database_name": "merecat-library-deep2",
-      "database_id": "98e30c6d-dacf-4c6b-8417-ee6ad176c9a2"
-    },
-    {
       // Lérins Press's mailing list, the contact worker's (contact-worker/src/list.ts). Bound here
       // for the daily backup alone (runBackup dumps it beside the ledger); nothing else reads it.
       "binding": "PRESSLIST",
@@ -93,8 +77,8 @@
   ],
   "vectorize": [
     // Semantic index over the Tier-1 chunks only (free plan stores 5M
-    // dimensions total = ~4,880 vectors at 1024 dims; the deep shelf rides
-    // FTS5 BM25 in LIBDB instead).
+    // dimensions total = ~4,880 vectors at 1024 dims; the rest of the shelf
+    // rides FTS5 BM25 in LIBDB instead).
     { "binding": "MERECAT_INDEX", "index_name": "merecat-t1" }
   ],
   "ai": { "binding": "AI" },

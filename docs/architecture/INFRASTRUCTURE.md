@@ -349,5 +349,6 @@ on page one.)
 - **Progressive Faith Declaration drill-down replaces the flat three-way picker (2026-12-08)** — `log/2026-12.md`
 - **`/@handle` serves pubid avatars at `max-age=300`, key rotation wakes warm reverse-pubid caches and migrates R2 avatars, and wall-media purges evict `caches.default` (2026-12-08)** — `log/2026-12.md`
 - **Client caching, write-busting, SWR views, account isolation, and asset stamping tightened end to end (2026-12-08)** — `log/2026-12.md`
+- **merecat keeps one room (2026-12-21)** — `log/2026-12.md`
 
 <!-- infra-index:end -->

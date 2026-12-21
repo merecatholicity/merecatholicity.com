@@ -22,7 +22,7 @@
 # What it needs, and what it does NOT: the built docs/ tree (restored from the
 # Build workflow's cache — an EXACT hit is required; a fallback would ingest
 # an older site); the private shelf (a read-only deploy key, PRIVATE_SHELF_DEPLOY_KEY;
-# absent, its 31 works are skipped, never pruned). No credential for the
+# works.yml names none of its works since 2026-12-21). No credential for the
 # worker (2026-09-17): each job asks GitHub for its OIDC token (`id-token:
 # write`), and the worker checks GitHub's signature and the claims —
 # this repository, main, this file, a push, schedule or dispatch
