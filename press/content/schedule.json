@@ -642,7 +642,8 @@
      "prepared": true
     },
     {
-     "slug": "music-anglican-plainsong-and-hymns"
+     "slug": "music-anglican-plainsong-and-hymns",
+     "prepared": true
     }
    ],
    "paper": [
@@ -658,7 +659,8 @@
    "week": "2027-06-14",
    "hardcover": [
     {
-     "slug": "music-lutheran-chorale-treasury"
+     "slug": "music-lutheran-chorale-treasury",
+     "prepared": true
     },
     {
      "slug": "the-founding-documents"
