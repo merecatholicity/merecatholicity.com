@@ -15591,53 +15591,73 @@
       "part": "eastern-chant"
     },
     "lead": [
-      "Byzantine Eight-Tone chant, Slavic liturgical music and hymns of the Eastern Church gathered in one illustrated volume with a self-contained singing primer, fourteen full-color plates and patristic notes."
+      "The chants of Vespers, Matins, the Divine Liturgy and Pascha, the Greek in Byzantine signs with a staff below and the Slavonic in four voices, with English beside them, six lessons for a beginner and a hundred and twenty hymns in English verse."
     ],
     "description": [
-      "This illustrated volume gathers the Byzantine Eight-Tone system, Slavic choral music and the patristic hymnographers.",
-      "The book opens with a complete, self-contained primer on Orthodox sacred music. Drawing on Chrysanthos of Madytos and classic Byzantine and Slavic authorities, it explains the Eight Tones (<i>Octoechos</i>) in their authentic and plagal forms, the role of the vocal drone (<i>ison</i>), the interval signs and martyria of Chrysanthine Byzantine neume notation, and the structure of the Slavic <i>Obikhod</i> and Znamenny chant traditions. Western staff transcriptions marked with <i>ison</i> lines allow any singer to learn and sing the melodies immediately, while authentic Byzantine neume examples preserve the classical Greek notation for study.",
-      "The book prints the unchanging chants of the Divine Liturgy of St. John Chrysostom, Great Vespers and Matins, including the Antiphons, <i>Only-Begotten Son</i>, the Trisagion, the Cherubic Hymn, <i>It is Truly Meet</i>, <i>O Gladsome Light</i>, the Great Doxology, <i>Let My Prayer Arise</i> and the Paschal hymn <i>Christ is Risen</i>. The scores draw on the 1905 Constantinople <i>Anastasimatarion</i>, the 1910 Kiev-Pechersk <i>Obikhod</i> and settings by Bortniansky and Tchaikovsky, with Isabel Hapgood's English liturgical texts. A full anthology of Eastern Christian hymnography follows in the classic verse translations of John Mason Neale and John Brownlie, including St. John of Damascus's Paschal Canon, St. Romanos the Melodist's Nativity Kontakion, St. Andrew of Crete's Great Canon and the Akathist Hymn.",
-      "Fourteen full-color plates of Byzantine icons, mosaics, frescoes and musical manuscripts from Sinai, Hagia Sophia, Daphni, Chora, Mount Athos and medieval Rus appear with captions. Explanatory historical, patristic and liturgical notes, a glossary of Byzantine and Slavic musical terms, and complete indices finish the volume. This book is No. 2 of Lérins Sacred Music."
+      "The services are here in the order in which they are sung. They begin with Great Vespers, Compline and Matins, and go on to the Divine Liturgy, Lent and Holy Week, Pascha, the twelve feasts and the burial of the dead.",
+      "The Greek melodies come from books printed at Constantinople in 1850 and 1851 and at Athens in 1895. They include <i>O Gladsome Light</i>, the Trisagion, <i>Axion Estin</i>, <i>Christ is risen</i>, the Christmas kontakion of St. Romanos and the opening of the Akathist. Letters under the staff suggest the ison, the held note beneath the melody.",
+      "The Slavonic melodies are those of the Monastery of the Caves at Kiev, for four voices, with the whole Great Doxology. Bortniansky’s seventh Cherubic Hymn and Tchaikovsky’s <i>Our Father</i> stand beside them. The sung words are spelled in our letters under the notes, with their sense in English after them.",
+      "The service texts are in the English of Isabel Florence Hapgood. They include the whole canon of Pascha and the sermon of St. John Chrysostom. Twenty-four psalms from the King James Version are broken into lines for chanting.",
+      "Neale’s <i>Hymns of the Eastern Church</i> gives <i>The Day of Resurrection</i>, <i>Come, ye faithful, raise the strain</i>, <i>Art thou weary</i> and <i>O happy band of pilgrims</i>. The last three have their tunes.",
+      "No. 2 of Lérins Sacred Music."
     ],
     "points": [
-      "Self-contained primer on the Byzantine Eight Tones, neumes and ison drone",
-      "Divine Liturgy, Vespers and Matins chants in staff and Byzantine notation",
-      "Classic Slavic Obikhod and four-part choral liturgical settings included",
-      "Great hymns and canons of the Eastern Church in classic English verse",
-      "Fourteen full-color Byzantine icons, frescoes and chant manuscript plates",
-      "Historical, patristic and liturgical notes, glossary and reference indices"
+      "Seventy-three new engravings, the Greek in Byzantine signs over a staff",
+      "Six lessons for a reader who has never seen a Byzantine sign",
+      "The hymns of the Resurrection in all eight tones",
+      "A hundred and twenty hymns in English verse by Neale and Brownlie",
+      "Fourteen color plates of icons, mosaics, frescoes and chant books",
+      "Notes, a glossary and seven indices"
     ],
     "contents": [
       {
-        "part": "Part I. Introduction and Generational Primer",
+        "part": "Learning the Chant",
         "items": [
-          "Editors’ Introduction: The Sung Worship of the Christian East",
-          "How to Read and Sing Orthodox Chant: The Eight Tones (Octoechos), Ison Drone, Byzantine Neumes and Slavic Obikhod"
+          "The Order of the Services",
+          "The Byzantine Signs",
+          "The Eight Modes",
+          "The Ison",
+          "Slavic Chant and Part Singing",
+          "The Sounds of the Words"
         ]
       },
       {
-        "part": "Part II. The Core Sung Liturgy",
+        "part": "The Services",
         "items": [
-          "The Divine Liturgy of St. John Chrysostom (Byzantine Staff Transcriptions with Ison and Classic Slavic Four-Part Settings)",
-          "Great Vespers and Matins Chants (O Gladsome Light, Great Doxology, Lord I Call, Let My Prayer Arise)",
-          "Paschal and Festal Chants (Christ is Risen, The Angel Cried, Trisagion and Cherubic Hymns)"
+          "Great Vespers",
+          "Compline",
+          "The Eight Tones",
+          "Matins",
+          "The Divine Liturgy",
+          "Great Lent and Holy Week",
+          "Pascha",
+          "The Feasts of the Year",
+          "The Departed",
+          "The Psalms of the Services"
         ]
       },
       {
-        "part": "Part III. Hymns and Canons of the Eastern Church",
+        "part": "Hymns of the Eastern Church",
         "items": [
-          "St. John of Damascus’s Paschal Canon and Hymns of the Eight Tones",
-          "St. Romanos the Melodist, St. Andrew of Crete and the Akathist Hymn",
-          "Classic English Translations by John Mason Neale, John Brownlie and Isabel Hapgood"
+          "English Hymns from the Greek, by John Mason Neale",
+          "English Hymns from the Greek, by John Brownlie",
+          "English Hymns from the Slavonic, by John Brownlie",
+          "Glossary, sources and seven indices"
         ]
+      }
+    ],
+    "gallery": [
+      {
+        "src": "aplus/music-byzantine-and-orthodox-chant/01-spread-byzantine-signs.webp",
+        "alt": "A page of a Greek Sticherarion of the seventeenth century, facing the lesson on the Byzantine signs"
       },
       {
-        "part": "Part IV. Full-Color Museum Plates and Apparatus",
-        "items": [
-          "Fourteen Full-Color Byzantine Icons, Mosaics, Frescoes and Chant Manuscript Plates",
-          "Historical, Patristic and Liturgical Notes",
-          "Glossary of Byzantine and Slavic Musical Terms and Reference Indices"
-        ]
+        "src": "aplus/music-byzantine-and-orthodox-chant/02-spread-first-mode.webp",
+        "alt": "The hymns of the first mode at Matins, in Byzantine signs with a staff below"
+      },
+      {
+        "src": "aplus/music-byzantine-and-orthodox-chant/03-spread-christmas-kontakion.webp",
+        "alt": "St. Romanos the Melodist, a fresco of 1192, facing his kontakion for Christmas"
       }
     ]
   },
