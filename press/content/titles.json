@@ -16117,20 +16117,20 @@
       "part": ""
     },
     "lead": [
-      "The historic standards of the Continental Reformed churches, the Belgic Confession, Heidelberg Catechism and unabridged Canons of Dort with the Three Ecumenical Creeds, illustrated with Dutch Golden Age art."
+      "The Belgic Confession, the Heidelberg Catechism with its Scripture proofs and the Canons of Dort with the three creeds, beside Dutch paintings and prints of the sixteenth to eighteenth centuries."
     ],
     "description": [
-      "Three historic documents form the common confessional standard of the Continental and Dutch Reformed churches: Guido de Brès’s <i>Belgic Confession</i> of 1561, the <i>Heidelberg Catechism</i> of 1563 organized into fifty-two Lord’s Days, and the <i>Canons of the Synod of Dort</i> of 1618 and 1619. Together with the Apostles’, Nicene and Athanasian Creeds, they bind the Reformed churches to the faith of the ancient Catholic Church.",
-      "This edition prints the three standards complete in traditional English translations, including the Belgic Confession (37 articles), the Heidelberg Catechism (129 questions and answers with Scripture citations), and the unabridged Canons of Dort in Thomas Scott’s 1818 translation (five Heads of Doctrine, Rejection of Errors sections, and Conclusion). Footnotes record how the churches have treated two passages. Belgic Article 36, on the civil magistrate, was shortened by the Reformed Churches in the Netherlands in 1905, footnoted by the Christian Reformed Church (CRC) in 1910 and revised by it in 1938, 1958 and 1985, and the United Reformed Churches (URCNA) print the 1938 wording with the original in a footnote. Heidelberg Question 80, on the Mass, was added in the second and third editions of 1563. The CRC set its last three paragraphs in brackets in 2006, and the Reformed Church in America (RCA) prints it whole.",
-      "Period Dutch Golden Age and Reformation artwork accompanies the text throughout, including Pouwels Weyts’s 1621 painting of the Synod of Dordrecht, church interiors by Pieter Saenredam and biblical works by Rembrandt. No AI imagery is used anywhere in the book.",
-      "This book is No. 5 of the Lérins Press Catechisms collection."
+      "Guido de Brès wrote the <i>Belgic Confession</i> in 1561 for the Reformed of the Low Countries. The <i>Heidelberg Catechism</i> was made at the order of the Elector Frederick III in 1563, and its 129 questions are divided among fifty-two Lord’s Days. The Synod of Dort of 1618 and 1619 revised the one, approved the other and drew up its own <i>Canons</i>. The three have been the standards of the Dutch Reformed churches since.",
+      "The Confession and the Catechism are printed in the English of the Reformed Dutch Church of North America, from its Constitution of 1840, with the Scripture proofs of that printing. The Canons are in Thomas Scott’s translation of 1818, with the Rejection of Errors under each head and the Conclusion. The Apostles’, Nicene and Athanasian Creeds, which the Confession receives in its ninth article, stand first.",
+      "Notes give what the churches print today where it differs. The Reformed Churches in the Netherlands cut words from Belgic Article 36, on the magistrate, in 1905, and the Christian Reformed Church (CRC) changed it in 1938, 1958 and 1985. The CRC put part of Heidelberg Question 80, on the mass, in brackets in 2006. The notes name the present texts of the Reformed Church in America (RCA) and the United, Canadian, Protestant and Free Reformed churches as well.",
+      "The pictures open with Pouwels Weyts’s painting of the Synod of Dort. Among the others are church interiors by Pieter Saenredam and Emanuel de Witte, two paintings by Rembrandt, and portraits of Ursinus, Olevianus, Gomarus and Bogerman.",
+      "No. 5 of the Catechisms from Lérins Press."
     ],
     "points": [
-      "17th-century Dutch Golden Age paintings, church interiors and etchings",
-      "Complete Belgic Confession, Heidelberg Catechism and unabridged Dort",
-      "Includes the Apostles’, Nicene and Athanasian Creeds in full",
-      "Traditional English translations with light footnotes",
-      "Footnotes give the CRC, URCNA and RCA texts of Belgic 36 and Heidelberg 80"
+      "Twenty Dutch and Flemish paintings and prints, twelve of them in color",
+      "A new introduction on Tournai, Heidelberg and the Synod of Dort",
+      "Notes on what the CRC, RCA, URCNA and other churches print today",
+      "Scripture proofs of the 1840 printing, corrected and set at the foot of the page"
     ],
     "contents": [
       {
@@ -16140,7 +16140,7 @@
         ]
       },
       {
-        "part": "The Ecumenical Creeds",
+        "part": "The Three Ecumenical Creeds",
         "items": [
           "The Apostles’ Creed",
           "The Nicene Creed",
@@ -16150,10 +16150,24 @@
       {
         "part": "The Three Forms of Unity",
         "items": [
-          "The Belgic Confession of Faith (1561, revised 1619, Articles I–XXXVII)",
-          "The Heidelberg Catechism (1563, 52 Lord’s Days, Questions 1–129)",
-          "The Canons of the Synod of Dort (1618–1619, Five Heads of Doctrine, Rejection of Errors, and Conclusion)"
+          "The Belgic Confession of Faith (articles 1 to 37)",
+          "The Heidelberg Catechism (questions 1 to 129, in 52 Lord’s Days)",
+          "The Canons of the Synod of Dort (five heads of doctrine, with the Rejection of Errors and the Conclusion)"
         ]
+      }
+    ],
+    "gallery": [
+      {
+        "src": "aplus/three-forms-of-unity/01-spread-baptism-of-the-eunuch.webp",
+        "alt": "Belgic Confession on baptism and the Lord's Supper, facing Rembrandt's The Baptism of the Eunuch of 1626"
+      },
+      {
+        "src": "aplus/three-forms-of-unity/02-spread-frederick-iii.webp",
+        "alt": "The Elector Frederick III with his wives, facing Questions 20 to 23 of the Heidelberg Catechism with their Scripture proofs"
+      },
+      {
+        "src": "aplus/three-forms-of-unity/03-spread-old-woman-saying-grace.webp",
+        "alt": "Questions 115 to 118 of the Heidelberg Catechism on prayer, facing Nicolaes Maes's Old Woman Saying Grace"
       }
     ]
   },
