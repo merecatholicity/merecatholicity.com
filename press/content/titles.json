@@ -812,6 +812,33 @@
       {
         "src": "aplus/newman-viamedia1/02-spread-02.webp",
         "alt": "Interior sample spread showing annotated text and page layout"
+      },
+      {
+        "src": "aplus/newman-viamedia1/01-hero.webp",
+        "alt": "Front cover of The Via Media, Volume 1, by John Henry Newman, with Lambeth Palace in 1773",
+        "caption": {
+          "headline": "The Via Media, Volume 1",
+          "headline2": "Newman's Lectures on the Prophetical Office of the Church",
+          "body": "In 1837 John Henry Newman, Fellow of Oriel and Vicar of St Mary the Virgin, Oxford, published the lectures he had given on weekdays in his church. He set out to say what the article of the Creed on the Holy Catholic Church binds a Christian to, and how the Church teaches. Forty years later, a Catholic, he reissued them as the first volume of The Via Media of the Anglican Church, with a long preface and further notes. This edition prints that third edition of 1877."
+        }
+      },
+      {
+        "src": "aplus/newman-viamedia1/02-st-marys-oxford.webp",
+        "alt": "Engraving of the north front of St Mary's, Oxford, where Newman gave the lectures",
+        "caption": {
+          "headline": "Prophetical Tradition",
+          "headline2": "The Introduction and fourteen lectures",
+          "body": "Newman takes up the appeal to Antiquity and the rule of Vincent of Lérins, the doctrine of infallibility, the use and abuse of private judgment, and the indefectibility of the Church. The later lectures treat the fundamentals of faith and the Creed, and Scripture as the Rule of Faith. In the tenth he distinguishes Episcopal Tradition, the Creed handed down from bishop to bishop, from Prophetical Tradition, the wider teaching of the doctors of the Church."
+        }
+      },
+      {
+        "src": "aplus/newman-viamedia1/03-panini-st-peters.webp",
+        "alt": "Panini's painting of the nave of St Peter's, Rome, with visitors, about 1754",
+        "caption": {
+          "headline": "The Preface of 1877",
+          "headline2": "Newman the Catholic answers his Anglican lectures",
+          "body": "In the Preface to the Third Edition Newman goes back over his lectures as a Catholic, then writes on the three offices of the Church, in her teaching, her worship and her rule. This edition keeps his notes of 1837 and of 1877 and marks the page numbers of the Longmans uniform edition. It adds an introduction, more than 1,300 notes set apart from his own, a glossary of some 400 names and terms, translations of the Latin, Greek and French, and an index of the Scripture cited."
+        }
       }
     ],
     "hardcover": "https://www.amazon.com/dp/B0HX9H5M1P",
@@ -1011,6 +1038,33 @@
       {
         "src": "aplus/newman-viamedia2/02-spread-02.webp",
         "alt": "Interior sample spread showing annotated text and page layout"
+      },
+      {
+        "src": "aplus/newman-viamedia2/01-hero.webp",
+        "alt": "Front cover of The Via Media, Volume 2, by John Henry Newman, with Rembrandt's storm at sea",
+        "caption": {
+          "headline": "The Via Media, Volume 2",
+          "headline2": "Newman's occasional letters and tracts, 1830 to 1841",
+          "body": "Between 1830 and 1841 John Henry Newman, Fellow of Oriel and Vicar of St Mary the Virgin, Oxford, wrote a run of letters, pamphlets and Tracts for the Times on the Church of England, her bishops, her Articles and her controversy with Rome. In 1877, a Catholic, he gathered them as the second volume of The Via Media of the Anglican Church. This edition prints the text of the Longmans uniform edition, with the Notices and notes he added in 1877 and 1883."
+        }
+      },
+      {
+        "src": "aplus/newman-viamedia2/02-canaletto-henry-vii-chapel.webp",
+        "alt": "Canaletto's painting of the interior of Henry VII's Chapel in Westminster Abbey",
+        "caption": {
+          "headline": "The Via Media",
+          "headline2": "The two dialogues, and the tracts on Rome and on Baptism",
+          "body": "In Tracts 38 and 41 a clergyman and a layman talk over the Reformation and the middle way of the English Church. Around the two dialogues stand a letter of 1830 on the Church Missionary Society, a pamphlet on suffragan bishops, Tract 71 on the controversy with Rome, Tract 82 in defence of Pusey's Tracts on Baptism, and a letter on Hurrell Froude and the Holy Eucharist."
+        }
+      },
+      {
+        "src": "aplus/newman-viamedia2/03-balliol-quadrangle.webp",
+        "alt": "Engraving of the quadrangle of Balliol College, Oxford, 1820",
+        "caption": {
+          "headline": "Tract 90 and Its Censure",
+          "headline2": "The Thirty-nine Articles, and the documents of 1841",
+          "body": "Tract 90 of 1841 takes up the Thirty-nine Articles. Four Oxford tutors, A. C. Tait of Balliol among them, wrote against it, and the documents of its censure are printed here with Newman's letters to Dr. Jelf and to the Bishop of Oxford and his Retractation of 1843 and 1845. This edition adds an introduction, more than 1,400 notes set apart from Newman's own, a glossary of some 600 names and terms, translations of the Latin and Greek, and an index of the Scripture cited."
+        }
       }
     ],
     "hardcover": "https://www.amazon.com/dp/B0HX9HS14K",
