@@ -15579,7 +15579,8 @@
         "src": "aplus/music-gregorian-chant/03-spread-requiem.webp",
         "alt": "A funeral procession in the first letter of Requiem facing the end of the Introit and the Kyrie of the Requiem Mass"
       }
-    ]
+    ],
+    "backCover": "music-gregorian-chant-back"
   },
   {
     "slug": "music-byzantine-and-orthodox-chant",
@@ -15663,7 +15664,8 @@
         "src": "aplus/music-byzantine-and-orthodox-chant/03-spread-christmas-kontakion.webp",
         "alt": "St. Romanos the Melodist, a fresco of 1192, facing his kontakion for Christmas"
       }
-    ]
+    ],
+    "backCover": "music-byzantine-and-orthodox-chant-back"
   },
   {
     "slug": "music-anglican-plainsong-and-hymns",
@@ -15819,7 +15821,8 @@
         "src": "aplus/music-reformed-metrical-psalter/03-spread-french-psalms.webp",
         "alt": "The title page of the French psalms of 1563, facing Psalm 8 with its Genevan melody"
       }
-    ]
+    ],
+    "backCover": "music-reformed-metrical-psalter-back"
   },
   {
     "slug": "music-lutheran-chorale-treasury",
@@ -15947,7 +15950,8 @@
         "src": "aplus/catechism-of-trent/03-spread-creation.webp",
         "alt": "Michelangelo’s Creation of Adam facing the first article of the Creed"
       }
-    ]
+    ],
+    "backCover": "catechism-of-trent-back"
   },
   {
     "slug": "longer-catechism-philaret",
@@ -16017,7 +16021,8 @@
         "src": "aplus/longer-catechism-philaret/03-spread-savior.webp",
         "alt": "The questions on holy icons and the Savior Not Made by Hands"
       }
-    ]
+    ],
+    "backCover": "longer-catechism-philaret-back"
   },
   {
     "slug": "book-of-concord",
@@ -16080,7 +16085,8 @@
         "src": "aplus/book-of-concord/03-spread-pentecost.webp",
         "alt": "The Large Catechism on the Creed facing Dürer’s Pentecost woodcut"
       }
-    ]
+    ],
+    "backCover": "book-of-concord-back"
   },
   {
     "slug": "westminster-standards",
@@ -16146,7 +16152,8 @@
         "src": "aplus/westminster-standards/03-spread-heaven.webp",
         "alt": "The Larger Catechism on the day of judgment facing John Martin’s Plains of Heaven"
       }
-    ]
+    ],
+    "backCover": "westminster-standards-back"
   },
   {
     "slug": "three-forms-of-unity",
@@ -16214,7 +16221,8 @@
         "src": "aplus/three-forms-of-unity/03-spread-old-woman-saying-grace.webp",
         "alt": "Questions 115 to 118 of the Heidelberg Catechism on prayer, facing Nicolaes Maes's Old Woman Saying Grace"
       }
-    ]
+    ],
+    "backCover": "three-forms-of-unity-back"
   },
   {
     "slug": "book-of-common-prayer-1928",
@@ -16300,7 +16308,8 @@
         "src": "aplus/book-of-common-prayer-1928/03-spread-psalter.webp",
         "alt": "Thomas Cole's The Good Shepherd facing the Psalter"
       }
-    ]
+    ],
+    "backCover": "book-of-common-prayer-1928-back"
   },
   {
     "slug": "book-of-common-prayer-1662",
@@ -16392,6 +16401,7 @@
         "src": "aplus/book-of-common-prayer-1662/03-spread-king-david.webp",
         "alt": "King David with his harp, facing the first psalms"
       }
-    ]
+    ],
+    "backCover": "book-of-common-prayer-1662-back"
   }
 ]

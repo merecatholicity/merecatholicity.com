@@ -1,5 +1,5 @@
 {
- "revised": "2026-12-21",
+ "revised": "2026-12-22",
  "weeks": [
   {
    "week": "2026-11-09",
@@ -132,12 +132,12 @@
    "week": "2026-12-21",
    "hardcover": [
     {
-     "slug": "newman-parochial1",
-     "prepared": true
+     "slug": "newman-viamedia1",
+     "out": true
     },
     {
-     "slug": "newman-parochial2",
-     "prepared": true
+     "slug": "newman-viamedia2",
+     "out": true
     }
    ],
    "paper": [
@@ -155,11 +155,11 @@
    "week": "2026-12-28",
    "hardcover": [
     {
-     "slug": "newman-parochial3",
+     "slug": "newman-parochial1",
      "prepared": true
     },
     {
-     "slug": "newman-parochial4",
+     "slug": "newman-parochial2",
      "prepared": true
     }
    ],
@@ -178,11 +178,11 @@
    "week": "2027-01-04",
    "hardcover": [
     {
-     "slug": "newman-parochial5",
+     "slug": "newman-parochial3",
      "prepared": true
     },
     {
-     "slug": "newman-parochial6",
+     "slug": "newman-parochial4",
      "prepared": true
     }
    ],
@@ -201,11 +201,11 @@
    "week": "2027-01-11",
    "hardcover": [
     {
-     "slug": "newman-parochial7",
+     "slug": "newman-parochial5",
      "prepared": true
     },
     {
-     "slug": "newman-parochial8",
+     "slug": "newman-parochial6",
      "prepared": true
     }
    ],
@@ -224,10 +224,11 @@
    "week": "2027-01-18",
    "hardcover": [
     {
-     "slug": "newman-british-critic"
+     "slug": "newman-parochial7",
+     "prepared": true
     },
     {
-     "slug": "newman-viamedia1",
+     "slug": "newman-parochial8",
      "prepared": true
     }
    ],
@@ -246,11 +247,10 @@
    "week": "2027-01-25",
    "hardcover": [
     {
-     "slug": "newman-justification",
-     "prepared": true
+     "slug": "newman-british-critic"
     },
     {
-     "slug": "newman-subjects",
+     "slug": "newman-justification",
      "prepared": true
     }
    ],
@@ -268,7 +268,7 @@
    "week": "2027-02-01",
    "hardcover": [
     {
-     "slug": "newman-viamedia2",
+     "slug": "newman-subjects",
      "prepared": true
     },
     {
@@ -536,7 +536,8 @@
      "slug": "newman-addresses"
     },
     {
-     "slug": "catechism-of-trent"
+     "slug": "catechism-of-trent",
+     "prepared": true
     }
    ],
    "paper": [
@@ -552,10 +553,12 @@
    "week": "2027-05-10",
    "hardcover": [
     {
-     "slug": "book-of-common-prayer-1928"
+     "slug": "book-of-common-prayer-1928",
+     "prepared": true
     },
     {
-     "slug": "book-of-common-prayer-1662"
+     "slug": "book-of-common-prayer-1662",
+     "prepared": true
     }
    ],
    "paper": [
@@ -572,10 +575,12 @@
    "week": "2027-05-17",
    "hardcover": [
     {
-     "slug": "book-of-concord"
+     "slug": "book-of-concord",
+     "prepared": true
     },
     {
-     "slug": "westminster-standards"
+     "slug": "westminster-standards",
+     "prepared": true
     }
    ],
    "paper": [
@@ -591,10 +596,12 @@
    "week": "2027-05-24",
    "hardcover": [
     {
-     "slug": "three-forms-of-unity"
+     "slug": "three-forms-of-unity",
+     "prepared": true
     },
     {
-     "slug": "longer-catechism-philaret"
+     "slug": "longer-catechism-philaret",
+     "prepared": true
     }
    ],
    "paper": [
@@ -610,10 +617,12 @@
    "week": "2027-05-31",
    "hardcover": [
     {
-     "slug": "music-gregorian-chant"
+     "slug": "music-gregorian-chant",
+     "prepared": true
     },
     {
-     "slug": "music-reformed-metrical-psalter"
+     "slug": "music-reformed-metrical-psalter",
+     "prepared": true
     }
    ],
    "paper": [
@@ -629,7 +638,8 @@
    "week": "2027-06-07",
    "hardcover": [
     {
-     "slug": "music-byzantine-and-orthodox-chant"
+     "slug": "music-byzantine-and-orthodox-chant",
+     "prepared": true
     },
     {
      "slug": "music-anglican-plainsong-and-hymns"
