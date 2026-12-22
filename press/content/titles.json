@@ -16271,21 +16271,20 @@
       "part": ""
     },
     "lead": [
-      "The Prayer Book of the Church of England as it was settled in 1662, with John Sturt’s engravings from the Oxford Prayer Book of 1706."
+      "The Prayer Book of the Church of England as it was settled in 1662, with John Sturt’s engravings from a Prayer Book of 1706 and ten paintings."
     ],
     "description": [
-      "The Act of Uniformity ordered this book into every parish church in England from St. Bartholomew’s Day, 24 August 1662. Parliament had forbidden Archbishop Cranmer’s services in 1645. The bishops who came back with Charles II revised them, added the General Thanksgiving, a baptism for adults and prayers for use at sea, and took the Epistles and Gospels from the King James Bible. The <i>Book of Common Prayer</i> of 1662 is still an authorized book of the Church of England, and evensong is sung from it in English cathedrals.",
-      "The text follows the edition John Baskerville printed for the University of Cambridge in 1762, checked against the manuscript that Parliament attached to the Act. It prays for King Charles, Queen Catherine and James Duke of York, as the first printing did. The Calendar and its lessons, the Catechism, the 150 Psalms in Coverdale’s English, the Ordinal and the Articles are here, with the three State services that Queen Victoria withdrew in 1859.",
-      "Bernard Lens drew and John Sturt engraved the plates sold with the Oxford Prayer Book of 1706, from Christ’s entry into Jerusalem for Advent to King David for the Psalter. They stand beside the days they were made for. Portraits and prints of the Restoration Church open the main divisions.",
-      "This book is No. 7 of the Lérins Press Catechisms collection."
+      "The Act of Uniformity ordered this <i>Book of Common Prayer</i> into every parish church in England by St. Bartholomew’s Day, 24 August 1662. Parliament had forbidden the older book in 1645. The bishops who came back with Charles II revised it, added the General Thanksgiving, a baptism for those of riper years and prayers for use at sea, and took the Epistles and Gospels from the King James Bible. It is still an authorized book of the Church of England, and evensong is sung from it in English cathedrals.",
+      "The book is printed whole, in the words of 1662 and the spelling and pointing of John Baskerville’s Cambridge printing of 1762. It has Morning and Evening Prayer, the Athanasian Creed, the Litany, the Collects, Epistles and Gospels, the Holy Communion, Baptism, the Catechism, Confirmation, Matrimony, the Visitation of the Sick, the Burial of the Dead, the Commination, the 150 Psalms in Coverdale’s English, the Ordinal and the Thirty-nine Articles. The Calendar with its lessons and the tables for finding Easter are here in full. The prayers name King Charles, Queen Catherine and James Duke of York, as the first printings did. The services for 5 November, 30 January and 29 May, which Queen Victoria withdrew in 1859, stand at the end.",
+      "Bernard Lens drew and John Sturt engraved a set of plates that buyers bound into their Prayer Books. Fifty-three of them, from a copy printed at Oxford in 1706, stand beside the words they picture, from Christ’s entry into Jerusalem in Advent to King David at the Psalter. Ten paintings show the England of the book. Among them are John Michael Wright’s Charles II, the Great Fire of London, a christening, a wedding, the frozen Thames and an English ship in a gale.",
+      "Twenty-three short notes explain words whose sense has changed, such as “prevent” and “indifferently”, and say what the revisers of 1662 altered. Among the subjects are the Ornaments Rubric, the declaration on kneeling and the ordination of ministers by bishops.",
+      "No. 7 of the Catechisms from Lérins Press."
     ],
     "points": [
-      "Engravings by John Sturt after Bernard Lens, from the Prayer Book of 1706",
-      "The 1662 text whole, with Psalter, Ordinal and Thirty-Nine Articles",
-      "Set from John Baskerville’s Cambridge printing of 1762",
-      "Every Collect, Epistle and Gospel of the Christian year in the King James text",
-      "The services of 1662 for 5 November, 30 January and 29 May",
-      "An introduction on the Restoration book, and light historical notes"
+      "Fifty-three engravings of 1706 and ten paintings, sixty-three pictures in all",
+      "A new introduction, from the ban of 1645 to the book of 1662 and after",
+      "Twenty-three notes on old words, rubrics and the changes of 1662",
+      "A table of the dates of Easter from 2026 to 2075"
     ],
     "contents": [
       {
@@ -16333,6 +16332,20 @@
           "A Table of Kindred and Affinity",
           "Forms of Prayer for the Fifth of November, the Thirtieth of January, and the Twenty-ninth of May"
         ]
+      }
+    ],
+    "gallery": [
+      {
+        "src": "aplus/book-of-common-prayer-1662/01-spread-charles-ii.webp",
+        "alt": "King Charles II in his crown and robes, facing the Preface"
+      },
+      {
+        "src": "aplus/book-of-common-prayer-1662/02-spread-christ-enters-jerusalem.webp",
+        "alt": "The first Sunday in Advent, facing John Sturt's engraving of Christ entering Jerusalem"
+      },
+      {
+        "src": "aplus/book-of-common-prayer-1662/03-spread-king-david.webp",
+        "alt": "King David with his harp, facing the first psalms"
       }
     ]
   }
