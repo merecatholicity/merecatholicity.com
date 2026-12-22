@@ -813,7 +813,9 @@
         "src": "aplus/newman-viamedia1/02-spread-02.webp",
         "alt": "Interior sample spread showing annotated text and page layout"
       }
-    ]
+    ],
+    "hardcover": "https://www.amazon.com/dp/B0HX9H5M1P",
+    "released": "2026-12-22"
   },
   {
     "slug": "newman-justification",
@@ -1010,7 +1012,9 @@
         "src": "aplus/newman-viamedia2/02-spread-02.webp",
         "alt": "Interior sample spread showing annotated text and page layout"
       }
-    ]
+    ],
+    "hardcover": "https://www.amazon.com/dp/B0HX9HS14K",
+    "released": "2026-12-22"
   },
   {
     "slug": "newman-loss-and-gain",
