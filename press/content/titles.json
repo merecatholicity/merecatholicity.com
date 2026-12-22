@@ -16051,20 +16051,20 @@
       "part": ""
     },
     "lead": [
-      "The complete Westminster Confession of Faith, Larger Catechism, and Shorter Catechism with Scripture proofs, illustrated with seventeenth-century British art."
+      "The Confession of Faith and the Larger and Shorter Catechisms of the Westminster Assembly with its Scripture proofs, beside British paintings and engravings of the Assembly, its members and the Presbyterian Church."
     ],
     "description": [
-      "Summoned to Westminster Abbey in 1643, the Westminster Assembly of Divines drew up the <i>Confession of Faith</i> in 1646 and the <i>Larger</i> and <i>Shorter Catechisms</i> in 1647 and 1648. These three writings are the doctrinal standards of Presbyterian churches.",
-      "This edition prints the complete Confession of Faith (33 chapters), Larger Catechism (196 questions and answers), and Shorter Catechism (107 questions and answers). The Confession and Shorter Catechism include Scripture proofs. Original 1646 and 1647 readings are kept in the text. Footnotes give the American text confessed by the Presbyterian Church in America (PCA) and the Orthodox Presbyterian Church (OPC) wherever it differs: the 1788 revisions on the civil magistrate (Confession 20.4, 23.3 and 31, Larger Catechism Q. 109), and the later omission of the sentence on refusing a lawful oath (22.3), the rule against marrying a deceased wife’s kin (24.4) and the words calling the Pope of Rome the Antichrist (25.6).",
-      "English and Scottish historical paintings, Westminster Abbey engravings by Wenceslaus Hollar and portraits of the Westminster divines accompany the text, opening with John Rogers Herbert’s painting of the Westminster Assembly in the Jerusalem Chamber. No AI imagery is used anywhere in the book.",
-      "This book is No. 4 of the Lérins Press Catechisms collection."
+      "Parliament called the Westminster Assembly of Divines in 1643. The Assembly completed its Confession of Faith in 1646 and its Larger and Shorter Catechisms in 1647, and added proofs from Scripture to each. The Church of Scotland approved the three in 1647 and 1648, and Presbyterian churches in Scotland, Ireland and America have held them since.",
+      "The Confession has thirty-three chapters, the Larger Catechism 196 questions and the Shorter 107. The Ten Commandments, the Lord’s Prayer and the Creed stand after the Shorter Catechism, where the Assembly put them. The text is that of 1647, compared with four British printings.",
+      "Notes give the text of the Presbyterian Church in America (PCA) and the Orthodox Presbyterian Church (OPC) where it differs from the original, on the civil magistrate (Confession 20.4, 23.3 and 31, Larger Catechism 109), oaths (22.3), marriage (24.4) and the Pope (25.6). The American paragraphs of 1788 are printed whole at the end.",
+      "The pictures open with John Rogers Herbert’s painting of the Assembly in debate. Among the others are etchings by Wenceslaus Hollar made in the Assembly’s own years, the title pages of 1647, and three works by John Martin.",
+      "No. 4 of the Catechisms from Lérins Press."
     ],
     "points": [
-      "17th-century British Reformation paintings and engravings",
-      "Complete Confession of Faith, Larger Catechism and Shorter Catechism",
-      "Original 1646 and 1647 Westminster text preserved intact throughout",
-      "Scripture proof references and a concise new historical introduction",
-      "Footnotes give the PCA and OPC text wherever it differs from 1647"
+      "Twenty British paintings, engravings and title pages, most of them in color",
+      "Scripture proofs of the Westminster Assembly to all three documents",
+      "A new introduction on the Assembly and the making of its standards",
+      "Notes on the text the PCA and the OPC print, with the year of each change"
     ],
     "contents": [
       {
@@ -16074,12 +16074,32 @@
         ]
       },
       {
-        "part": "The Westminster Standards (1646–1648)",
+        "part": "The Westminster Standards",
         "items": [
-          "The Westminster Confession of Faith (Chapters I–XXXIII)",
-          "The Westminster Larger Catechism (Questions 1–196)",
-          "The Westminster Shorter Catechism (Questions 1–107)"
+          "The Westminster Confession of Faith (chapters 1 to 33)",
+          "The Westminster Larger Catechism (questions 1 to 196)",
+          "The Westminster Shorter Catechism (questions 1 to 107), with the Ten Commandments, the Lord’s Prayer and the Creed"
         ]
+      },
+      {
+        "part": "Back matter",
+        "items": [
+          "The American text of 1788"
+        ]
+      }
+    ],
+    "gallery": [
+      {
+        "src": "aplus/westminster-standards/01-spread-title.webp",
+        "alt": "Herbert’s painting of the Westminster Assembly facing the title page"
+      },
+      {
+        "src": "aplus/westminster-standards/02-spread-offering.webp",
+        "alt": "The Second Commandment in the Larger Catechism facing Phillip’s painting of an offering in a Scottish church"
+      },
+      {
+        "src": "aplus/westminster-standards/03-spread-heaven.webp",
+        "alt": "The Larger Catechism on the day of judgment facing John Martin’s Plains of Heaven"
       }
     ]
   },
