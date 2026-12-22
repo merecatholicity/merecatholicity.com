@@ -15919,54 +15919,82 @@
       "part": "lutheran-chorale"
     },
     "lead": [
-      "All thirty-six of Martin Luther’s hymns, his music prefaces, over eighty four-part J. S. Bach chorale harmonizations, the sung Common Service, fourteen plates with works by Cranach and Dürer, and a singing primer."
+      "All thirty-six of Martin Luther’s hymns with their melodies, ninety-nine of Bach’s four-part settings for the Church’s year with English words, the sung services of Holy Communion, Matins and Vespers, and three lessons for a beginner."
     ],
     "description": [
-      "The edition opens with a primer on reading and singing the Lutheran chorale and the historic Divine Service. Alongside Martin Luther's own prefaces of 1524, 1538 (<i>Encomion Musices</i>), 1542 and 1545 on the office of music in the Church, it explains German bar form, rhythmic Reformation melodies, four-part choral harmony and the chanting of the liturgy. Part Two prints the complete sung ordinary of the historic 1917 <i>Common Service Book</i>, including the Kyrie, Gloria in Excelsis, Sanctus, Agnus Dei, Nunc Dimittis, Magnificat and Litany.",
-      "Part Three gathers all thirty-six hymns written by Martin Luther with their German incipits, classic English translations and historical notes. Part Four presents over eighty Lutheran chorales for the Church year by Luther, Gerhardt, Nicolai, Crüger, Decius, Franck, Rinkart and Weisse in newly engraved four-part harmonizations by Johann Sebastian Bach, including <i>Nun komm, der Heiden Heiland</i>, <i>Vom Himmel hoch</i>, <i>O Haupt voll Blut und Wunden</i>, <i>Christ lag in Todesbanden</i>, <i>Wachet auf</i> and <i>Ein feste Burg</i>. English verse translations come from Catherine Winkworth (<i>Lyra Germanica</i> and <i>The Chorale Book for England</i>) and the 1912 and 1917 Lutheran hymnals.",
-      "Fourteen full-color plates include works by Lucas Cranach the Elder, Albrecht Dürer and Michael Praetorius and a page from the 1545 <i>Babstsches Gesangbuch</i>. Historical, liturgical and musical annotations, a glossary and complete indices close the volume. This book is No. 5 of Lérins Sacred Music."
+      "The lessons begin with the names of the notes. They go on to the form of a chorale, the old modes, how to find the first note without an instrument, how to learn a part and how to sing the German words.",
+      "The hymns of Luther stand in the order in which they were printed, from 1524 to 1543. Each has its melody with the German under the notes or beside them, and an English version that keeps the stanzas of the German.",
+      "Bach's settings follow the Church's year from Advent to Holy Trinity, and then the Reformation, the Catechism, Baptism and Holy Communion, morning and evening, marriage and burial. Eleven are from the <i>St. Matthew Passion</i>, nine from the <i>St. John Passion</i> and eleven from the <i>Christmas Oratorio</i>. <i>Ein feste Burg</i>, <i>Wachet auf</i>, <i>Vom Himmel hoch</i>, <i>O Haupt voll Blut und Wunden</i>, <i>Christ lag in Todesbanden</i> and <i>Nun danket alle Gott</i> are among them. The English words are by Catherine Winkworth, Richard Massie, John Troutbeck, August Crull and others, many of them from the <i>Evangelical Lutheran Hymn-Book</i> of 1909.",
+      "The services are from <i>Music for the Liturgy</i> (1921) and the <i>Common Service Book</i> (1917). They have the <i>Kyrie</i>, <i>Gloria in Excelsis</i>, <i>Sanctus</i>, <i>Agnus Dei</i>, <i>Nunc Dimittis</i>, <i>Te Deum</i> and <i>Magnificat</i>, with the parts of the Minister and the congregation.",
+      "No. 5 of Lérins Sacred Music."
     ],
     "points": [
-      "Self-contained primer on the Lutheran chorale, bar form and sung liturgy",
-      "All 36 of Martin Luther's hymns with German incipits and music prefaces",
-      "Over eighty four-part J. S. Bach chorale harmonizations across the year",
-      "The sung liturgy of the historic Lutheran Common Service newly engraved",
-      "Fourteen full-color plates of Reformation art with works by Cranach and Dürer",
-      "Historical, liturgical and musical notes, glossary and reference indices"
+      "All thirty-six of Martin Luther's hymns, in German and English, with melodies",
+      "Ninety-nine of Bach's four-part settings, with English words under the notes",
+      "The sung services of Holy Communion, Matins and Vespers, and the Litany",
+      "Three lessons for a reader who has never read music, and a twelve-week course",
+      "Luther's prefaces on music, one of them in a new translation from the Latin",
+      "Fifteen pictures, more than 100 notes, a glossary and seven indexes"
     ],
     "contents": [
       {
-        "part": "Part I. Introduction, Prefaces and Generational Primer",
+        "part": "Learning to Sing",
         "items": [
-          "Editors’ Introduction: The Singing Church from Wittenberg to Leipzig",
-          "Martin Luther’s Prefaces on Sacred Music (1524, 1538, 1542 and 1545)",
-          "How to Read and Sing the Lutheran Chorale: Bar Form, Four-Part Harmony and Liturgical Chant"
+          "Luther’s Prefaces to the Hymn-Books",
+          "The Praise of Music",
+          "Reading the Notes",
+          "The Shape of a Chorale",
+          "Singing and Leading"
         ]
       },
       {
-        "part": "Part II. The Sung Liturgy of the Common Service",
+        "part": "The Sung Liturgy",
         "items": [
-          "Kyrie, Gloria in Excelsis, Sanctus, Agnus Dei, Nunc Dimittis, Magnificat and Litany"
+          "The Service, or Holy Communion",
+          "Matins",
+          "Vespers",
+          "The Litany"
         ]
       },
       {
-        "part": "Part III. The Complete Thirty-Six Hymns of Martin Luther",
+        "part": "The Hymns of Martin Luther",
         "items": [
-          "All Thirty-Six Hymns with Original German Incipits, Classic English Translations and Notes"
+          "Luther’s Hymns from the Books of 1524",
+          "Luther’s Hymns from 1526 to 1539",
+          "Luther’s Hymns from the Book of 1543"
         ]
       },
       {
-        "part": "Part IV. The Four-Part Chorale Treasury Across the Church Year",
+        "part": "The Chorales of Bach through the Church’s Year",
         "items": [
-          "Over Eighty Foundational Chorales in Four-Part J. S. Bach Harmonizations (Advent through Trinity, Sacraments, Daily Life and Reformation)"
+          "Advent",
+          "Christmas",
+          "New Year, Epiphany and the Purification",
+          "Lent and Passiontide",
+          "Easter",
+          "Ascension, Pentecost and Holy Trinity",
+          "Reformation, the Word and the Catechism",
+          "Holy Baptism and Holy Communion",
+          "Penitence, Praise and Trust, Morning and Evening",
+          "Holy Matrimony",
+          "Death, Burial and Eternity",
+          "Glossary, sources and seven indexes"
         ]
+      }
+    ],
+    "backCover": "music-lutheran-chorale-treasury-back",
+    "gallery": [
+      {
+        "src": "aplus/music-lutheran-chorale-treasury/01-spread-first-hymn-book.webp",
+        "alt": "The title page of the first Lutheran hymn-book, 1524, and stanzas of Luther’s Nun freut euch in German and English"
       },
       {
-        "part": "Part V. Full-Color Museum Plates and Apparatus",
-        "items": [
-          "Fourteen Full-Color Cranach, Dürer, Praetorius and 1545 Babstsches Gesangbuch Plates",
-          "Historical, Liturgical and Musical Notes, Glossary and Reference Indices"
-        ]
+        "src": "aplus/music-lutheran-chorale-treasury/02-spread-o-haupt.webp",
+        "alt": "O Haupt voll Blut und Wunden in Bach’s four-part setting, with the stanzas in English"
+      },
+      {
+        "src": "aplus/music-lutheran-chorale-treasury/03-spread-ein-feste-burg.webp",
+        "alt": "Ein feste Burg and Erhalt uns, Herr in Bach’s four-part settings, with English words under the notes"
       }
     ]
   },
