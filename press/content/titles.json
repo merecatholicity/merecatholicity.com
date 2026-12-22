@@ -16185,54 +16185,75 @@
       "part": ""
     },
     "lead": [
-      "The classic 1928 American Book of Common Prayer complete with Daily Offices, Holy Communion, Offices of Instruction, the Psalter, Ordinal and Thirty-Nine Articles, illustrated with historic English cathedral and liturgical art."
+      "The American Prayer Book of 1928 printed whole, with its calendar, lessons, Psalter and Ordinal, beside twenty-two English and American pictures."
     ],
     "description": [
-      "The 1928 <i>Book of Common Prayer</i> is the classic American heir to Thomas Cranmer’s prayer book of 1549 and the English book of 1662, keeping the cadence of King James English and the ordered rhythm of daily prayer, the Christian Year and the sacraments. Long the standard of the Episcopal Church and still treasured by traditional Anglicans and Anglo-Catholics, it unites worship, Scripture and catechesis in one book.",
-      "This edition prints the complete official 1928 text. It contains the Preface and Calendar, Daily Morning and Evening Prayer, the Litany, Holy Communion with its manual acts, all 100 Propers, the Offices of Instruction and Catechism, the sacramental and pastoral offices, the Psalter of 150 Psalms, the Ordinal, Family Prayer, and the Thirty-Nine Articles.",
-      "English cathedral paintings, Tudor and Caroline engravings, Pre-Raphaelite stained glass and medieval Psalter illuminations accompany the text throughout, opening with John Constable’s 1823 painting of Salisbury Cathedral. Light historical notes trace the American book’s continuity with 1662 and the Scottish and Nonjuring tradition.",
-      "This book is No. 6 of the Lérins Press Catechisms collection."
+      "The General Convention of the Episcopal Church adopted this <i>Book of Common Prayer</i> at Washington in October 1928. It came down from Thomas Cranmer’s book of 1549 through the English book of 1662 and the first American book of 1789, whose Prayer of Consecration draws on the Scottish office of 1764. It was the Prayer Book of the Episcopal Church until 1979.",
+      "The book is printed whole. It has Daily Morning and Evening Prayer, the Litany, the Holy Communion with the manual acts, the Collects, Epistles and Gospels, Baptism, the Offices of Instruction, Confirmation, Matrimony, the Visitation of the Sick, the Burial of the Dead, the Psalter, the Ordinal, the Catechism, Family Prayer and the Thirty-nine Articles. The Calendar, the tables of psalms and lessons of 1928 and the tables for finding Easter are here in full. The words were compared with five printings certified in 1929.",
+      "Twenty short notes show where the book differs from the English book of 1662. Among them are the Oblation and the Invocation, prayer for the departed, the marriage promises, the anointing of the sick and the Articles that the Episcopal Church changed in 1801. The Anglican Catholic Church, the Anglican Province of Christ the King, the Anglican Province of America and the United Episcopal Church of North America use the book of 1928 today, and it is still read in Anglo-Catholic parishes.",
+      "The pictures open with John Constable’s <i>Salisbury Cathedral from the Bishop’s Grounds</i>. Among the others are the title page of the American Prayer Book of 1790, Benjamin West’s <i>The Last Supper</i>, Henry Ossawa Tanner’s <i>The Annunciation</i>, a leaf from an English Psalter of the thirteenth century, and portraits of Cranmer, Parker and Seabury.",
+      "No. 6 of the Catechisms from Lérins Press."
     ],
     "points": [
-      "Historic English cathedral paintings, stained glass and Psalter art",
-      "Complete official 1928 American Book of Common Prayer",
-      "The Episcopal Church’s book from 1928 to 1979, still used by Anglo-Catholics",
-      "Includes Daily Offices, Holy Communion, all 100 Propers and 150 Psalms",
-      "Offices of Instruction, Catechism, Ordinal and all 39 Articles included",
-      "A concise introduction and light historical notes"
+      "Twenty-two pictures, from Constable and Turner to Tanner and Burne-Jones",
+      "A new introduction, from Cranmer and Seabury to the vote of October 1928",
+      "Twenty notes comparing the book with the English Prayer Book of 1662",
+      "The text compared with five printings certified in 1929"
     ],
     "contents": [
       {
         "part": "Front matter and Daily Offices",
         "items": [
           "Introduction",
-          "The Ratification, Preface, Calendar and Tables",
+          "The Ratification and Preface",
+          "Concerning the Service of the Church, with the tables of psalms and lessons",
+          "The Calendar and Tables",
           "Daily Morning Prayer and Daily Evening Prayer",
           "Prayers and Thanksgivings, the Litany, and the Penitential Office"
         ]
       },
       {
-        "part": "The Eucharist and the Christian Year",
+        "part": "The Holy Communion and the Christian Year",
         "items": [
           "The Order for the Administration of the Lord’s Supper, or Holy Communion",
-          "The Collects, Epistles, and Gospels (All 100 Propers)"
+          "The Collects, Epistles, and Gospels"
         ]
       },
       {
         "part": "Sacraments, Instruction, and Pastoral Offices",
         "items": [
           "The Ministration of Holy Baptism",
-          "Offices of Instruction and A Catechism",
-          "The Order of Confirmation, Matrimony, Churching of Women, Visitation of the Sick, and Burial of the Dead"
+          "Offices of Instruction",
+          "Confirmation and Matrimony",
+          "The Thanksgiving of Women after Child-birth",
+          "The Visitation of the Sick, with the Communion of the Sick",
+          "The Burial of the Dead"
         ]
       },
       {
         "part": "Psalter, Ordinal, and Articles",
         "items": [
-          "The Psalter, or Psalms of David (Psalms 1–150)",
-          "The Ordinal, Consecration of a Church, Institution of Ministers, and Family Prayer",
-          "Articles of Religion (Articles I–XXXIX)"
+          "The Psalter, or Psalms of David (Psalms 1 to 150)",
+          "The Ordinal",
+          "The Consecration of a Church and the Institution of Ministers",
+          "A Catechism",
+          "Forms of Prayer to be used in Families",
+          "Articles of Religion (1 to 39)"
         ]
+      }
+    ],
+    "gallery": [
+      {
+        "src": "aplus/book-of-common-prayer-1928/01-spread-litany.webp",
+        "alt": "Thomas Cranmer's portrait facing the opening of the Litany"
+      },
+      {
+        "src": "aplus/book-of-common-prayer-1928/02-spread-communion.webp",
+        "alt": "The Prayer of Consecration in the Holy Communion"
+      },
+      {
+        "src": "aplus/book-of-common-prayer-1928/03-spread-psalter.webp",
+        "alt": "Thomas Cole's The Good Shepherd facing the Psalter"
       }
     ]
   },
