@@ -15735,57 +15735,84 @@
       "part": "anglican-song"
     },
     "lead": [
-      "John Merbecke’s 1550 plainsong, fifty-eight four-part Anglican chants, the pointed Coverdale Psalter and core hymns of the English Church in one annotated volume with a singing primer and fifteen full-color plates."
+      "All of John Merbecke’s Prayer Book plainsong of 1550, the 150 Psalms pointed for chanting, thirty-six Anglican chants in four parts, sixty-one hymns with their tunes, and five lessons for a beginner."
     ],
     "description": [
-      "This book collects English sacred music, including John Merbecke's 1550 Prayer Book plainsong, works by Thomas Tallis and Henry Purcell, the cathedral Psalter, Sarum plainsong and the 1906 <i>English Hymnal</i>.",
-      "The volume begins with a self-contained primer for readers with no formal training. It explains four-line English plainsong notation, the pointing of Miles Coverdale's Psalter for speech-rhythm chanting, the structure of single and double four-part Anglican chants, and the singing of Matins, Evensong and Holy Communion. Part Two presents John Merbecke's complete <i>Booke of Common Praier Noted</i> (1550) newly engraved in crimson-stave plainsong alongside Tallis's Festal Preces and Responses, the Litany and core Tudor motets.",
-      "Part Three pairs fifty-eight newly engraved four-part Anglican chants by Tallis, Purcell, Croft, Attwood, Wesley, Goss, Turle and Stanford with the Coverdale Psalter and historic pointing from the <i>Cathedral Psalter</i> and Briggs and Frere's <i>Manual of Plainsong</i>. Part Four gathers the great hymns of the English Church from <i>The Hymnal Noted</i> (1851), <i>Hymns Ancient and Modern</i> (1889 and 1904) and <i>The English Hymnal</i> (1906) in newly engraved four-part scores and Sarum plainsong settings arranged across the Church year.",
-      "Fifteen full-color plates of English medieval illuminated psalters, Tudor Prayer Book woodcuts, Gothic cathedrals and Victorian stained glass accompany the music with captions. Explanatory historical and liturgical notes, a musical glossary and complete indices close the volume. This book is No. 3 of Lérins Sacred Music."
+      "John Merbecke, organist of St. George's Chapel at Windsor, set the first English Prayer Book to plain melodies in 1550. Mattins, Evensong, the Communion and the burial of the dead are here in his four signs, with his wording in modern spelling. A page at the end of the book tells how to sing his music with the Communion of 1662.",
+      "The Psalms are Miles Coverdale's, in the Prayer Book of 1662, divided over the thirty days of the month. Each has marks that show where the chords change, the number of a psalm tone and the number of a chant. Thomas Tallis, Thomas Purcell, William Boyce, Battishill, Attwood, Crotch, Goss, Turle and the Wesleys are among the makers of the chants.",
+      "The Litany of 1544 stands with the plain responses and with the festal responses that Edward Lowe printed in 1661. There is part music by Thomas Tallis, Orlando Gibbons and Henry Purcell.",
+      "The hymns follow the Christian year and then the day. They come chiefly from <i>The Hymnal Noted</i> of 1851, <i>Hymns Ancient and Modern</i> and <i>The English Hymnal</i> of 1906. <i>O Come, O Come, Emmanuel</i>, <i>When I Survey the Wondrous Cross</i>, <i>Come Down, O Love Divine</i>, <i>For All the Saints</i>, <i>Abide with Me</i> and <i>Jerusalem</i> are among them.",
+      "The lessons teach Merbecke's notes, the eight psalm tones, the pointing of a psalm, the reading of a hymn in four parts and the finding of a pitch without an instrument.",
+      "No. 3 of Lérins Sacred Music."
     ],
     "points": [
-      "Self-contained primer on English plainsong, pointing and Anglican chant",
-      "Merbecke's 1550 Booke of Common Praier Noted engraved in four-line chant",
-      "Fifty-eight engraved four-part Anglican chants and pointed Psalter guide",
-      "Core hymns from the 1906 English Hymnal and Hymns Ancient and Modern",
-      "Fifteen full-color plates of English psalters, cathedrals and art",
-      "Historical and liturgical notes, musical glossary and reference indices"
+      "The whole of Merbecke's 1550 Booke of Common Praier Noted on four red lines",
+      "All 150 Psalms and nine canticles, pointed for chanting",
+      "Thirty-six Anglican chants in four parts, engraved for this edition",
+      "Sixty-one hymns with their tunes",
+      "Five lessons that begin with the staff and the names of the notes",
+      "More than 40 notes, sixteen pictures, a glossary and six indices"
     ],
     "contents": [
       {
-        "part": "Part I. Introduction and Generational Primer",
+        "part": "Learning to Sing the Service",
         "items": [
-          "Editors’ Introduction: From Sarum Plainsong to the English Hymnal",
-          "How to Read and Sing English Plainsong, Pointed Psalms and Four-Part Anglican Chant"
+          "Merbecke’s Staff, Clefs, and Notes",
+          "The Eight Psalm Tones",
+          "Pointing and Singing Anglican Chant",
+          "Reading a Hymn in Four Parts",
+          "Finding the Pitch, Rehearsing, and Keeping the Year"
         ]
       },
       {
-        "part": "Part II. The Core Sung Liturgy",
+        "part": "Merbecke, the Responses, and Part Music",
         "items": [
-          "John Merbecke’s Booke of Common Praier Noted (1550) in Crimson-Stave Four-Line Plainsong",
-          "Thomas Tallis’s Festal Preces and Responses, the Litany and Tudor Polyphonic Classics"
+          "Merbecke: Mattins and Evensong",
+          "Merbecke: Benedicite and Quicunque Vult",
+          "Merbecke: The Communion",
+          "Merbecke: The Burial of the Dead",
+          "The Responses at Morning and Evening Prayer",
+          "The Litany",
+          "Tallis, Gibbons, and Purcell"
         ]
       },
       {
-        "part": "Part III. Anglican Chant and the Pointed Psalter",
+        "part": "Chants, Canticles, and the Pointed Psalter",
         "items": [
-          "Fifty-Eight Newly Engraved Four-Part Single and Double Anglican Chants",
-          "The Coverdale Psalter Pointed for Plainsong and Anglican Chant"
+          "Thirty-Six Anglican Chants",
+          "The Psalm Tones and Their Endings",
+          "The Canticles, Pointed",
+          "The Psalter, Day by Day"
         ]
       },
       {
-        "part": "Part IV. The Great Hymns of the English Tradition",
+        "part": "Hymns of the Christian Year",
         "items": [
-          "Sarum Plainsong Office Hymns from The Hymnal Noted (1851)",
-          "Core Four-Part Hymns from Hymns Ancient and Modern (1889, 1904) and The English Hymnal (1906)"
+          "Advent",
+          "Christmas and Epiphany",
+          "Lent and Passiontide",
+          "Easter and Ascension",
+          "Whitsuntide and Trinity",
+          "Saints’ Days and Holy Communion",
+          "Morning, Evening, and Compline",
+          "Praise, Pilgrimage, and Eternity",
+          "Notes on the music and the hymns, glossary, sources and six indices"
         ]
+      }
+    ],
+    "backCover": "music-anglican-plainsong-and-hymns-back",
+    "gallery": [
+      {
+        "src": "aplus/music-anglican-plainsong-and-hymns/01-spread-gloria-and-creed.webp",
+        "alt": "The Gloria in excelsis and the Nicene Creed in Merbecke's music of 1550"
       },
       {
-        "part": "Part V. Full-Color Museum Plates and Apparatus",
-        "items": [
-          "Fifteen Full-Color English Medieval Psalter, Cathedral and Stained-Glass Plates",
-          "Historical and Liturgical Notes, Musical Glossary and Reference Indices"
-        ]
+        "src": "aplus/music-anglican-plainsong-and-hymns/02-spread-ormesby-psalter.webp",
+        "alt": "Psalm 69 in the Ormesby Psalter, facing the first psalms with their pointing"
+      },
+      {
+        "src": "aplus/music-anglican-plainsong-and-hymns/03-spread-love-divine-and-nicaea.webp",
+        "alt": "Come Down, O Love Divine and Holy, Holy, Holy, with their tunes in four parts"
       }
     ]
   },
