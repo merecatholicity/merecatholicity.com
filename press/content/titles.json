@@ -1877,19 +1877,35 @@
       "The prayers and meditations Newman wrote for his own use and for his community, gathered after his death, including the meditation on God creating each person for “some definite service.”"
     ],
     "description": [
-      "<i>Meditations and Devotions</i> gathers the prayers and meditations John Henry Newman wrote for his own use and for his community. Father William P. Neville, his secretary in his last years, edited them in 1893 from papers Newman had meant in part for a year-book of devotion he never completed. The first part contains meditations on the Litany of Loretto for May, with a novena and litany of St. Philip Neri. The second gives meditations on the Stations of the Cross, for Good Friday and for eight days, and a series of litanies. The third is a set of meditations on Christian doctrine, written in the first person and addressed to God, among them the one that says \"God has created me to do Him some definite service.\"",
-      "This edition prints Neville's edition in its 1907 impression, with his dedication to the boys of the Oratory School, his prefatory notice, and Newman's own notes with the few Neville added.",
+      "These are meditations, litanies and prayers that Cardinal John Henry Newman left among his papers. He meditated with a pen in his hand. When a thought struck him he put it down in rough notes, went back to it during the day, and later wrote it out again. He meant to make a book of devotion for the seasons and feasts of the year, but he never carried it out. He died in 1890. Father William Neville of the Birmingham Oratory, who had looked after him in his last years, chose these pieces and published them in 1893.",
+      "The first part has a meditation for each day of May, the month Roman Catholics keep in honour of Mary. Most of them take one of her titles in the Litany of Loreto. A memorandum on the Immaculate Conception follows, and then a novena and litany of St. Philip Neri, who founded the first Oratory in Rome.",
+      "The second part has two sets of meditations on the Stations of the Cross, twelve meditations for Good Friday, and meditations for eight days that were written to teach a young invalid how to meditate. It also has litanies for Lent, Easter and August, and prayers to St. Joseph and St. Philip. Two more prayers are for a happy death and for the light of truth. In \"A Short Road to Perfection\" Newman says that we become perfect by doing the ordinary duties of the day well.",
+      "The third part is the Meditations on Christian Doctrine. Their subjects include hope in God, sin, the Resurrection, the Holy Ghost, the Mass and eternity, and in most of them Newman speaks to God from the opening lines. In the paper of 7 March 1848 he writes, \"God has created me to do Him some definite service.\" He adds that this work has been given to no one else. In \"Jesus the Light of the Soul\" he asks to be a light to others and to preach Christ by his example. The book closes with two short papers he wrote in prospect of death, in 1864 and 1876. In the second he gives the Latin words he wanted on his memorial tablet.",
+      "This edition prints the whole book from the Longmans impression of 1907, with Neville's dedication to the boys of the Oratory School, his Prefatory Notice and the footnotes. The page numbers of that printing are marked in place. The editors' notes are numbered and set apart from the footnotes of 1893.",
       "This book is No. 35 of Lérins Newman."
     ],
     "points": [
-      "A new introduction on the papers, their dates and Neville's arrangement",
-      "Notes on the litanies, feasts, Latin texts and Oratory devotions",
-      "A glossary of names and terms"
+      "A new introduction on the papers, their dates and how they became a book",
+      "More than 1,400 notes on Scripture, feasts, devotions, people and doctrine",
+      "A glossary of some 450 names and terms",
+      "English translations of the Latin, Greek, Hebrew and Italian phrases",
+      "An index of the Scripture cited"
     ],
     "alsoIn": [
       {
         "collection": "lerins-devotions",
         "part": "catholic"
+      }
+    ],
+    "backCover": "newman-meditations-back",
+    "gallery": [
+      {
+        "src": "aplus/newman-meditations/01-spread-01.webp",
+        "alt": "Two facing pages of the Good Friday meditations, with the opening of Jesus the Son of David and the Editors' notes below"
+      },
+      {
+        "src": "aplus/newman-meditations/02-spread-02.webp",
+        "alt": "Two facing pages of the meditations on the Ascension, with the opening of Our Advocate Above and the Editors' notes below"
       }
     ]
   },
