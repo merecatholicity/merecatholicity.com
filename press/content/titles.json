@@ -1969,7 +1969,7 @@
   {
     "slug": "newman-prefaces",
     "title": "Prefaces and Occasional Writings",
-    "subtitle": "Froude’s Remains, the Library of the Fathers, the Lives of the English Saints and other pieces",
+    "subtitle": "Prefaces to Froude’s Remains and the Library of the Fathers, three Lives of the English Saints and other pieces",
     "author": "John Henry Newman",
     "format": "Paperback",
     "listed": "2026-11-12",
@@ -1983,14 +1983,30 @@
       "The shorter pieces Newman wrote for other men’s books and for the reviews, from his preface to Hurrell Froude’s Remains in 1838 to his last article, written at eighty-four."
     ],
     "description": [
-      "This volume gathers the shorter pieces John Henry Newman wrote for other men's books and for the reviews, each too brief for a book of its own, in the order he wrote them. The Preface to the <i>Remains</i> of Richard Hurrell Froude (1838), written with John Keble, defends the printing of their dead friend's journal and letters. The prefaces to the Oxford Library of the Fathers introduce its Cyril of Jerusalem, Cyprian and Chrysostom, and Lives of hermits come from the <i>Lives of the English Saints</i> projected at Littlemore in 1843. From the Catholic years come the memoir of his friend Henry Wilberforce (1873), the Prefatory Notice to William Palmer's <i>Notes of a Visit to the Russian Church</i> (1882), and <i>The Development of Religious Error</i> (1885), his reply to A. M. Fairbairn, with the sections he added in 1890.",
-      "This edition prints Newman's prefaces and pieces, including the Froude preface written with Keble, without the books they introduced. Each is set under its own heading, with Newman's own notes.",
-      "This book is No. 37 of Lérins Newman."
+      "These are shorter pieces by John Henry Newman, some of them written with others. They include the preface to Hurrell Froude's <i>Remains</i>, three prefaces for the Library of the Fathers, three lives from the <i>Lives of the English Saints</i>, memoirs of two friends, and Newman's answer of 1885 to the charge of scepticism. They were published between 1838 and 1890, first when he was an Anglican at Oxford and later when he was a Roman Catholic priest and cardinal. The books that the prefaces introduce are not printed here.",
+      "The preface to the <i>Remains</i> of Richard Hurrell Froude (1838) is by John Keble and Newman. It defends the printing of their dead friend's private journal and letters. By the account of Keble's biographer, Sir John Taylor Coleridge, Keble wrote most of it, and Newman wrote the answer to the charge that Froude leaned to Rome. From the Library of the Fathers come the dedication and Newman's prefaces to Cyril of Jerusalem, Cyprian and Chrysostom. Inside the preface to Cyprian stand the Life of the martyr by his deacon Pontius and the Proconsular Acts, which give his hearings by question and answer.",
+      "Newman announced the <i>Lives of the English Saints</i> in 1843, and they began to appear in 1844. He gave up the editorship after the first two numbers. Printed here are his prefatory notice, called the Advertisement, to <i>The Family of St. Richard</i>, on the oil said to flow at the tomb of St. Walburga, and the lives of three hermits, St. Gundleus in Wales, St. Edelwald on Farne and St. Bettelin of Stafford. The series named no authors. Arthur Wollaston Hutton, who edited it again in 1900 and 1901, gave Newman the life of St. Gundleus, the prose of St. Bettelin and, in St. Edelwald, only the verses from Bede. He gave the verse of St. Bettelin to John Dobrée Dalgairns.",
+      "The memoir of Henry Wilberforce (1874) recalls a pupil who became a friend and followed Newman into the Roman Catholic Church. The notice of William Palmer (1882) concerns an Anglican deacon who went to Russia in 1840 and asked to receive communion there as his right. In \"The Development of Religious Error\" (1885) Newman answers the theologian A. M. Fairbairn, who had called his thought sceptical at its root. Six sections he added in 1890 follow it, on reason, scepticism and the argument from design.",
+      "The footnotes of the old printings are kept, and a small number shows where each of their pages begins.",
+      "This book is No. 37 of Lérins Newman, the works of John Henry Newman from Lérins Press."
     ],
     "points": [
-      "A new introduction on the pieces and their occasions",
-      "Notes on the people, places and books they name",
-      "A glossary of names and terms"
+      "A new introduction on the pieces' authorship, occasions, arguments and text",
+      "More than 700 notes on people, places, events, books and doctrine",
+      "A glossary of some 600 names and terms",
+      "Translations of the Latin, Greek and other foreign phrases",
+      "An index of the Scripture cited"
+    ],
+    "backCover": "newman-prefaces-back",
+    "gallery": [
+      {
+        "src": "aplus/newman-prefaces/01-spread-01.webp",
+        "alt": "Pages 48 and 49, from the Life of St. Cyprian in The Treatises of S. Cyprian, with the edition's own footnotes and the Editors' notes"
+      },
+      {
+        "src": "aplus/newman-prefaces/02-spread-02.webp",
+        "alt": "Pages 152 and 153, Newman on the faculty of reason, with his footnotes and the Editors' notes"
+      }
     ]
   },
   {
