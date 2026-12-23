@@ -10955,7 +10955,44 @@
       "no": 3,
       "volume": "Volume 3",
       "note": "Book III: The Mode of Obtaining the Grace of Christ"
-    }
+    },
+    "backCover": "calvin-institutes-3-back",
+    "gallery": [
+      {
+        "src": "aplus/calvin-institutes-3/01-spread-01.webp",
+        "alt": "Two-page spread from Book III, Chapter 6 (The Life of a Christian Man) showing Beveridge footnotes above numbered editors' notes on Latin terms, Scripture, and the Church Fathers"
+      },
+      {
+        "src": "aplus/calvin-institutes-3/02-spread-02.webp",
+        "alt": "Two-page spread from Book III, Chapter 24 (Election Confirmed by Calling) with numbered editors' notes citing patristic, Tridentine, and Reformation sources"
+      }
+    ],
+    "authorities": [
+      {
+        "field": "Primary, Patristic and Historical Editions",
+        "scholars": [
+          "Bernard of Clairvaux. <i>On Loving God, Letters, Concerning Grace and Free Will, and Sermons on the Song of Songs</i>. <i>On Loving God</i> (tr. Marianne Robertson and Edmund Gardner). <i>Some Letters</i> (ed. F. A. Gasquet, 1904). <i>Concerning Grace and Free Will</i> (tr. Watkin W. Williams, London: SPCK, 1920). <i>Sermons on the Canticle of Canticles</i> (tr. Ailbe J. Luddy, 2 vols., Dublin: Browne and Nolan, 1920).",
+          "<i>The Holy Bible, Authorized (King James) Version</i>. 1611. Corrected Oxford text. Oxford: Clarendon Press, 1769."
+        ]
+      },
+      {
+        "field": "Modern Scholarship",
+        "scholars": [
+          "Lyle D. Bierma, Charles D. Gunnoe Jr., Karin Y. Maag, and Paul W. Fields. <i>An Introduction to the Heidelberg Catechism: Sources, History, and Theology</i>. Grand Rapids: Baker Academic, 2005.",
+          "J. Todd Billings. <i>Calvin, Participation, and the Gift: The Activity of Believers in Union with Christ</i>. Oxford: Oxford University Press, 2007.",
+          "Julie Canlis. <i>Calvin’s Ladder: A Spiritual Theology of Ascent and Ascension</i>. Grand Rapids: Eerdmans, 2010.",
+          "Thomas J. Davis. <i>This Is My Body: The Presence of Christ in Reformation Thought</i>. Grand Rapids: Baker Academic, 2008.",
+          "B. A. Gerrish. <i>Grace and Gratitude: The Eucharistic Theology of John Calvin</i>. Minneapolis: Fortress Press, 1993.",
+          "Bruce Gordon. <i>Calvin</i>. New Haven: Yale University Press, 2009.",
+          "Anthony N. S. Lane. <i>John Calvin: Student of the Church Fathers</i>. US ed., licensed from T&T Clark, Edinburgh. Grand Rapids: Baker Books, 1999.",
+          "Kilian McDonnell. <i>John Calvin, the Church, and the Eucharist</i>. Princeton: Princeton University Press, 1967.",
+          "Richard A. Muller. <i>The Unaccommodated Calvin: Studies in the Foundation of a Theological Tradition</i>. New York: Oxford University Press, 2000.",
+          "Richard A. Muller. <i>Dictionary of Latin and Greek Theological Terms: Drawn Principally from Protestant Scholastic Theology</i>. 2nd ed. Grand Rapids: Baker Academic, 2017.",
+          "David C. Steinmetz. <i>Calvin in Context</i>. 1st ed. New York: Oxford University Press, 1995.",
+          "François Wendel. <i>Calvin: The Origins and Development of His Religious Thought</i>. tr. Philip Mairet. New York: Harper and Row, 1963."
+        ]
+      }
+    ]
   },
   {
     "slug": "calvin-institutes-4",
@@ -10991,7 +11028,64 @@
       "no": 4,
       "volume": "Volume 4",
       "note": "Book IV: Of the Holy Catholic Church and the Sacraments"
-    }
+    },
+    "backCover": "calvin-institutes-4-back",
+    "gallery": [
+      {
+        "src": "aplus/calvin-institutes-4/01-spread-01.webp",
+        "alt": "Two-page spread from Book IV, Chapter 6 (Primacy of the Romish See) showing Beveridge footnotes above numbered editors' notes on Matt 16:18 across Christian traditions"
+      },
+      {
+        "src": "aplus/calvin-institutes-4/02-spread-02.webp",
+        "alt": "Two-page spread from Book IV, Chapter 15 (Of Baptism) with numbered editors' notes citing Ambrose, Cyprian, Aquinas, and The Reformed Catholic Reader"
+      }
+    ],
+    "authorities": [
+      {
+        "field": "Primary, Patristic and Historical Editions",
+        "scholars": [
+          "<i>Ante-Nicene Fathers: Translations of the Writings of the Fathers down to A.D. 325</i>. Ed. Alexander Roberts and James Donaldson, American reprint rev. A. Cleveland Coxe. 10 vols. Buffalo: Christian Literature Publishing Co., 1885 to 1887.",
+          "Aquinas, Thomas. <i>Summa Theologiae</i>. Tr. Fathers of the English Dominican Province. 2nd rev. ed. London: Burns Oates and Washbourne, 1920 to 1922.",
+          "<i>Biblia Sacra juxta Vulgatam Clementinam</i>. Rome, 1592.",
+          "<i>The Book of Common Prayer, and Administration of the Sacraments, and Other Rites and Ceremonies of the Church, According to the Use of the Church of England</i>. London, 1662.",
+          "Calvin, John. <i>Commentaries of John Calvin</i>. 45 vols. Edinburgh: Calvin Translation Society, 1843 to 1855.",
+          "Calvin, John. <i>Institutes of the Christian Religion</i>. Tr. Henry Beveridge. 3 vols. Edinburgh: Calvin Translation Society, 1845 to 1846.",
+          "Calvin, John. <i>Institution de la religion chrestienne</i> [1560 French text]. Ed. Frank Baumgartner. Geneva, 1888.",
+          "Calvin, John. <i>Institutionis Christianae Religionis Libri Quatuor</i> [1559 Latin text]. Ed. August Tholuck. 2 vols. Berlin: Gustav Eichler, 1834 to 1835 (1874 printing).",
+          "Calvin, John. <i>Letters of John Calvin</i>. Ed. Jules Bonnet, Tr. David Constable and Marcus Robert Gilchrist. 4 vols. Edinburgh and Philadelphia: Constable and Presbyterian Board of Publication, 1855 to 1858.",
+          "Calvin, John. <i>Tracts Relating to the Reformation</i>. Tr. Henry Beveridge. 3 vols. Edinburgh: Calvin Translation Society, 1844 to 1851.",
+          "<i>Canons and Decrees of the Sacred and Oecumenical Council of Trent</i>. Tr. J. Waterworth. London: Dolman, 1848.",
+          "<i>The Holy Bible, Translated from the Latin Vulgate</i> (Douay-Rheims, Challoner revision). Baltimore: John Murphy, 1899.",
+          "Nevin, John Williamson. <i>The Mystical Presence: A Vindication of the Reformed or Calvinistic Doctrine of the Holy Eucharist</i>. Philadelphia: J. B. Lippincott, 1846.",
+          "<i>Nicene and Post-Nicene Fathers of the Christian Church</i>, First Series. Ed. Philip Schaff. 14 vols. Buffalo and New York: Christian Literature Publishing Co., 1886 to 1890.",
+          "<i>Nicene and Post-Nicene Fathers of the Christian Church</i>, Second Series. Ed. Philip Schaff and Henry Wace. 14 vols. New York: Christian Literature Publishing Co., 1890 to 1900.",
+          "<i>The Reformed Catholic Reader</i>. Ed. the Editors of the Mere Catholicity Project. Vol. I, <i>John Calvin and the Reformation</i>. Vol. II, <i>John Williamson Nevin, Mercersburg, and the Reformed Confessions</i>. Vol. III, <i>Philip Schaff, the Mercersburg Liturgy, and the Heidelberg Catechism</i>. Lérins Press, 2026.",
+          "Schaff, Philip. <i>The Creeds of Christendom</i>. 3 vols. New York: Harper and Brothers, 1877.",
+          "Schaff, Philip. <i>History of the Christian Church</i>. Vol. VIII, <i>Modern Christianity: The Swiss Reformation</i>. New York: Charles Scribner's Sons, 1892.",
+          "<i>The Septuagint Version of the Old Testament, with an English Translation</i>. Tr. Sir Lancelot C. L. Brenton. London: Samuel Bagster and Sons, 1844.",
+          "<i>The Westminster Confession of Faith and Catechisms</i>. Edinburgh, 1647.",
+          "Bernard of Clairvaux. <i>On Loving God, Letters, Concerning Grace and Free Will, and Sermons on the Song of Songs</i>. <i>On Loving God</i> (tr. Marianne Robertson and Edmund Gardner). <i>Some Letters</i> (ed. F. A. Gasquet, 1904). <i>Concerning Grace and Free Will</i> (tr. Watkin W. Williams, London: SPCK, 1920). <i>Sermons on the Canticle of Canticles</i> (tr. Ailbe J. Luddy, 2 vols., Dublin: Browne and Nolan, 1920).",
+          "<i>The Holy Bible, Authorized (King James) Version</i>. 1611. Corrected Oxford text. Oxford: Clarendon Press, 1769."
+        ]
+      },
+      {
+        "field": "Modern Scholarship",
+        "scholars": [
+          "J. Todd Billings. <i>Calvin, Participation, and the Gift: The Activity of Believers in Union with Christ</i>. Oxford: Oxford University Press, 2007.",
+          "Julie Canlis. <i>Calvin’s Ladder: A Spiritual Theology of Ascent and Ascension</i>. Grand Rapids: Eerdmans, 2010.",
+          "Thomas J. Davis. <i>This Is My Body: The Presence of Christ in Reformation Thought</i>. Grand Rapids: Baker Academic, 2008.",
+          "B. A. Gerrish. <i>Grace and Gratitude: The Eucharistic Theology of John Calvin</i>. Minneapolis: Fortress Press, 1993.",
+          "Bruce Gordon. <i>Calvin</i>. New Haven: Yale University Press, 2009.",
+          "Anthony N. S. Lane. <i>John Calvin: Student of the Church Fathers</i>. US ed., licensed from T&T Clark, Edinburgh. Grand Rapids: Baker Books, 1999.",
+          "Kilian McDonnell. <i>John Calvin, the Church, and the Eucharist</i>. Princeton: Princeton University Press, 1967.",
+          "Elsie Anne McKee. <i>Elders and the Plural Ministry: The Role of Exegetical History in Illuminating John Calvin’s Theology</i>. Travaux d’Humanisme et Renaissance 223. Geneva: Librairie Droz, 1988.",
+          "Richard A. Muller. <i>The Unaccommodated Calvin: Studies in the Foundation of a Theological Tradition</i>. New York: Oxford University Press, 2000.",
+          "Richard A. Muller. <i>Dictionary of Latin and Greek Theological Terms: Drawn Principally from Protestant Scholastic Theology</i>. 2nd ed. Grand Rapids: Baker Academic, 2017.",
+          "David C. Steinmetz. <i>Calvin in Context</i>. 1st ed. New York: Oxford University Press, 1995.",
+          "François Wendel. <i>Calvin: The Origins and Development of His Religious Thought</i>. tr. Philip Mairet. New York: Harper and Row, 1963."
+        ]
+      }
+    ]
   },
   {
     "slug": "a-meer-christian",
