@@ -1626,22 +1626,38 @@
       "part": "catholic"
     },
     "lead": [
-      "Newman’s 1868 collected poems run from verses written at sea in 1833 (Lead, Kindly Light among them) to The Dream of Gerontius, followed by Hymni Ecclesiae, his Latin hymns from the old breviaries."
+      "Newman’s collected poems of 1868, from verses written at sea in 1833 (Lead, Kindly Light among them) to The Dream of Gerontius, with his two prefaces to Hymni Ecclesiae."
     ],
     "description": [
-      "<i>Verses on Various Occasions</i> is the collection of his poems John Henry Newman published in 1868, dedicated to his friend Edward Badeley. The poems are broadly arranged by date. Many were written on the Mediterranean voyage of 1832 and 1833, among them <i>The Pillar of the Cloud</i>, dated at sea on June 16, 1833, which begins \"Lead, Kindly Light, amid the encircling gloom.\" The Catholic poems include translations of breviary hymns, poems on St. Philip Neri, and <i>The Dream of Gerontius</i>, dated January 1865, which follows a soul from its deathbed to judgment.",
-      "This edition prints the collection of 1868 with Newman's dates and places at the foot of the poems, <i>The Dream of Gerontius</i> in its place among them, and the Latin verse of the appendices. After it comes <i>Hymni Ecclesiae</i>, the Latin office hymns Newman drew from the breviaries of Paris, Rome, Salisbury and York, issued together in 1865, with his English preface of 1838.",
+      "Gerontius is an old man on his deathbed, with a priest and his friends praying beside him. He dies, and finds that his breath and pulse are still and that he no longer hears the beat of time. The angel who has had charge of him from birth is carrying him to his Judge. They pass the demons and the choirs of angels. The soul is given one sight of Christ, and the angel then lowers it into the waters of Purgatory. John Henry Newman wrote <i>The Dream of Gerontius</i> in January 1865, on small bits of paper, and Edward Elgar set a shortened text of it for voices and orchestra, first performed in 1900.",
+      "Of <i>Hymni Ecclesiae</i>, Newman's selection of the Latin hymns of the Breviaries, this book has only the title page of 1865 and the two prefaces he wrote, one in English and one in Latin. The hymns themselves are not reprinted. They were first published as two collections in 1838 and joined in one book in 1865.",
+      "The <i>Dream</i> closes the numbered poems of <i>Verses on Various Occasions</i>, which Newman published in 1868 and added to in later printings. Among them is <i>The Pillar of the Cloud</i>, the hymn now known by its first words, <i>Lead, Kindly Light</i>. He dated it at sea in June 1833, near the end of a Mediterranean voyage on which he wrote more than eighty of the poems. The earliest poem dates from 1818, when he was a student at Oxford.",
+      "Newman turned hymns of the Roman Breviary into English between 1836 and 1838, when he was a clergyman of the Church of England. Most of them follow the hours of prayer from Matins to Compline. He became a Roman Catholic in 1845, and from 1849 he wrote songs for the people and the feasts of the Birmingham Oratory. Among them are <i>The Pilgrim Queen</i>, <i>Guardian Angel</i> and several on St. Philip Neri. The appendices have his Latin hymns to St. Philip and the prologues, also in Latin, that he wrote for comedies of Terence acted by the boys of his school. He put the first of the prologues into English himself.",
+      "The poems follow Longmans' edition in the impression of 1903, with a few words from the earlier printings of Burns, Oates. The prefaces follow Macmillan's edition of 1865. Newman's dedication to Edward Badeley, his footnotes, and the dates and places he set under the poems are printed with them. The page numbers of those two editions are marked in place. The editors' notes name the people, places and events Newman mentions and translate his Latin, and they are set apart from his own.",
       "This book is No. 30 of Lérins Newman."
     ],
     "points": [
-      "A new introduction on the poems and the occasions behind them",
-      "Notes on the names, places and allusions of the poems",
-      "A glossary of names and terms"
+      "A new introduction on the poems and when, where and why they were written",
+      "More than 800 notes on people, places, Scripture, allusions and old words",
+      "A glossary of some 600 names and terms",
+      "English translations of the Latin verse, the Latin preface and Latin phrases",
+      "An index of the Scripture cited"
     ],
     "alsoIn": [
       {
         "collection": "lerins-devotions",
         "part": "catholic"
+      }
+    ],
+    "backCover": "newman-gerontius-back",
+    "gallery": [
+      {
+        "src": "aplus/newman-gerontius/01-spread-01.webp",
+        "alt": "Pages 232 and 233, the deathbed prayers of The Dream of Gerontius, with notes on the Roman litany for the dying"
+      },
+      {
+        "src": "aplus/newman-gerontius/02-spread-02.webp",
+        "alt": "Pages 118 and 119, the poems Reverence and The Pillar of the Cloud (Lead, Kindly Light), with notes on their Scripture and on Newman's voyage of June 1833"
       }
     ]
   },
