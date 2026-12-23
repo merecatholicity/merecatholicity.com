@@ -10955,7 +10955,44 @@
       "no": 3,
       "volume": "Volume 3",
       "note": "Book III: The Mode of Obtaining the Grace of Christ"
-    }
+    },
+    "backCover": "calvin-institutes-3-back",
+    "gallery": [
+      {
+        "src": "aplus/calvin-institutes-3/01-spread-01.webp",
+        "alt": "Two-page spread from Book III, Chapter 6 (The Life of a Christian Man) showing Beveridge footnotes above numbered editors' notes on Latin terms, Scripture, and the Church Fathers"
+      },
+      {
+        "src": "aplus/calvin-institutes-3/02-spread-02.webp",
+        "alt": "Two-page spread from Book III, Chapter 24 (Election Confirmed by Calling) with numbered editors' notes citing patristic, Tridentine, and Reformation sources"
+      }
+    ],
+    "authorities": [
+      {
+        "field": "Primary, Patristic and Historical Editions",
+        "scholars": [
+          "Bernard of Clairvaux. <i>On Loving God, Letters, Concerning Grace and Free Will, and Sermons on the Song of Songs</i>. <i>On Loving God</i> (tr. Marianne Robertson and Edmund Gardner). <i>Some Letters</i> (ed. F. A. Gasquet, 1904). <i>Concerning Grace and Free Will</i> (tr. Watkin W. Williams, London: SPCK, 1920). <i>Sermons on the Canticle of Canticles</i> (tr. Ailbe J. Luddy, 2 vols., Dublin: Browne and Nolan, 1920).",
+          "<i>The Holy Bible, Authorized (King James) Version</i>. 1611. Corrected Oxford text. Oxford: Clarendon Press, 1769."
+        ]
+      },
+      {
+        "field": "Modern Scholarship",
+        "scholars": [
+          "Lyle D. Bierma, Charles D. Gunnoe Jr., Karin Y. Maag, and Paul W. Fields. <i>An Introduction to the Heidelberg Catechism: Sources, History, and Theology</i>. Grand Rapids: Baker Academic, 2005.",
+          "J. Todd Billings. <i>Calvin, Participation, and the Gift: The Activity of Believers in Union with Christ</i>. Oxford: Oxford University Press, 2007.",
+          "Julie Canlis. <i>Calvin’s Ladder: A Spiritual Theology of Ascent and Ascension</i>. Grand Rapids: Eerdmans, 2010.",
+          "Thomas J. Davis. <i>This Is My Body: The Presence of Christ in Reformation Thought</i>. Grand Rapids: Baker Academic, 2008.",
+          "B. A. Gerrish. <i>Grace and Gratitude: The Eucharistic Theology of John Calvin</i>. Minneapolis: Fortress Press, 1993.",
+          "Bruce Gordon. <i>Calvin</i>. New Haven: Yale University Press, 2009.",
+          "Anthony N. S. Lane. <i>John Calvin: Student of the Church Fathers</i>. US ed., licensed from T&T Clark, Edinburgh. Grand Rapids: Baker Books, 1999.",
+          "Kilian McDonnell. <i>John Calvin, the Church, and the Eucharist</i>. Princeton: Princeton University Press, 1967.",
+          "Richard A. Muller. <i>The Unaccommodated Calvin: Studies in the Foundation of a Theological Tradition</i>. New York: Oxford University Press, 2000.",
+          "Richard A. Muller. <i>Dictionary of Latin and Greek Theological Terms: Drawn Principally from Protestant Scholastic Theology</i>. 2nd ed. Grand Rapids: Baker Academic, 2017.",
+          "David C. Steinmetz. <i>Calvin in Context</i>. 1st ed. New York: Oxford University Press, 1995.",
+          "François Wendel. <i>Calvin: The Origins and Development of His Religious Thought</i>. tr. Philip Mairet. New York: Harper and Row, 1963."
+        ]
+      }
+    ]
   },
   {
     "slug": "calvin-institutes-4",
