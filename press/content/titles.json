@@ -1851,14 +1851,30 @@
       "The second volume of Newman’s Athanasius is his own reference book to the Arian controversy, a series of short articles on its persons, doctrines and Greek terms, arranged in alphabetical order."
     ],
     "description": [
-      "The second volume of John Henry Newman's Athanasius contains no translation. It is his own reference book to the treatises of the first volume, short articles arranged alphabetically in two series. The first takes theological subjects, among them the Arians, the Coinherence, Deification, Economical Language, the Incarnation, Private Judgment, the Rule of Faith, Tradition and the Holy Trinity, with entries on figures such as Arius, Eusebius, Marcellus and Sabellius. The second takes the Greek terms of the controversy, from agenneton and homoousios to ousia, Logos and Theotokos. Much of it grew out of the long notes to his Oxford translation of the 1840s, gathered into one place for the revised edition of 1881.",
-      "This edition follows the 1903 impression of the uniform edition, with Newman's articles, cross-references and Greek terms as he left them. It is the companion to No. 33, which prints the treatises.",
-      "This book is No. 34 of Lérins Newman."
+      "These are the annotations that John Henry Newman wrote on the treatises of Athanasius of Alexandria against the Arians. He arranged them himself as articles in alphabetical order. The treatises are in Volume 1 and are not printed here. Athanasius was bishop of Alexandria from 328 until he died in 373. Arius, a priest of the same city, had taught that the Son of God was made and once was not, and the Council of Nicaea condemned him in 325.",
+      "The first part is on subjects. Among them are the Arians, the Coinherence, Deification, Heresies, the Incarnation, the Blessed Mary, the Rule of Faith, Tradition and the Holy Trinity in Unity. In \"Economical Language\" Newman says that Scripture speaks of heaven in likenesses suited to our minds, and that we may not argue from them as if they told us everything. In \"The Nicene Tests of Orthodoxy\" he asks why the bishops chose <i>homoousios</i>, \"of one substance,\" a word that was not in Scripture and that needed a definition. \"Ignorance Assumed Economically by Our Lord\" takes up the verse in which Christ says that the Son does not know the day of judgment.",
+      "The second part is on Greek terms, in the order of the Greek alphabet. They include <i>homoousios</i> itself, <i>ousia</i> (substance), <i>monogenes</i> (only-begotten) and <i>prototokos</i> (first-born). The Greek is printed in Latin letters.",
+      "Newman first wrote most of these annotations for his translation of Athanasius in the Oxford Library of the Fathers. The translation came out in 1842 and 1844, when he was still in the Church of England, with the notes at the foot of the page. He became a Roman Catholic in 1845. For the edition of 1881, when he was a cardinal, he gathered the notes under headings, recast some of them and added quotations.",
+      "This edition prints the second volume of <i>Select Treatises of St. Athanasius</i> from the Longmans impression of 1903. The page numbers of that printing are marked in place, so that Newman's references from one article to another can be followed. The editors' notes are numbered and set apart from Newman's text.",
+      "This book is No. 34 of Lérins Newman. <i>Select Treatises of St. Athanasius, Volume 1</i>, with the treatises, is No. 33."
     ],
     "points": [
-      "A new introduction on the annotations and how to use them",
-      "Notes on the Fathers, councils and heretics Newman cites",
-      "Notes rendering Newman's Greek and Latin terms"
+      "A new introduction on Newman's annotations, their history and their sources",
+      "More than 2,700 notes on people, councils, writings, terms and Scripture texts",
+      "A glossary of some 600 names and terms",
+      "A list of the Greek, Latin and Hebrew phrases with English translations",
+      "An index of the Scripture cited"
+    ],
+    "backCover": "newman-athanasius2-back",
+    "gallery": [
+      {
+        "src": "aplus/newman-athanasius2/01-spread-01.webp",
+        "alt": "Pages 98 and 99, from Newman's article The Father Almighty, with the editors' notes"
+      },
+      {
+        "src": "aplus/newman-athanasius2/02-spread-02.webp",
+        "alt": "Pages 238 and 239, from Newman's article Scripture Passages, on Exodus, Deuteronomy and the Psalms, with the editors' notes"
+      }
     ]
   },
   {
