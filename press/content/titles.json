@@ -1128,15 +1128,28 @@
       "Eighteen sermons from Newman’s first year as a Catholic priest in England, preached in a former Birmingham distillery to a congregation of Catholics and their curious Protestant neighbours."
     ],
     "description": [
-      "<i>Discourses to Mixed Congregations</i>, published in 1849, was the first volume of sermons John Henry Newman issued as a Catholic. The Oratory of St. Philip Neri opened its first Birmingham chapel in Alcester Street on 2 February 1849, and the opening discourse, <i>The Salvation of the Hearer the Motive of the Preacher</i>, was preached that day. The congregations were mixed in that Catholics and Protestants sat together, and the discourses speak to both, with a more direct appeal and a fuller rhetoric than his Oxford sermons. They run from <i>Faith and Private Judgment</i> and <i>Nature and Grace</i> to <i>Mental Sufferings of Our Lord in His Passion</i> and two discourses on the glories of Mary.",
-      "This edition prints the discourses from the uniform edition in its 1906 impression, with the dedication to Nicholas Wiseman, then Vicar Apostolic of the London District, and Newman's own notes.",
+      "These eighteen sermons were the first work John Henry Newman published as a Father of the Oratory of St Philip Neri, as he says in the Dedication. He preached the first of them on 2 February 1849, when the Oratory opened a chapel in a former gin distillery in Alcester Street, Birmingham. Protestants as well as Catholics came to hear him, and these were the mixed congregations of the title. The book was published in London the same year.",
+      "The early discourses are on death and judgment, the priests of the Gospel, the saints, the purpose of a life and perseverance in grace. Four others, among them <i>Faith and Private Judgment</i> and <i>Faith and Doubt</i>, are addressed most directly to those outside the Catholic Church. Newman tells them that faith is more than an opinion, and that an inquirer should wait to join the Church until he is convinced. <i>Prospects of the Catholic Missioner</i> was preached, in substance, at the opening of the London Oratory on 31 May 1849. The later discourses treat the Incarnation and the sufferings of Christ in Gethsemane. The last two are on the honours the Catholic Church pays to the Virgin Mary, and Discourse 18 gives Newman's argument for her Immaculate Conception and Assumption.",
+      "The title in full is <i>Discourses Addressed to Mixed Congregations</i>. This edition prints Newman's revised text from Longmans' uniform edition of his works, as reprinted in the New Impression of 1906, with the Dedication to Nicholas Wiseman and Newman's own footnotes. It marks the page numbers of that printing. Newman quotes Scripture without giving chapter and verse, and the editors supply the references in their notes, which are numbered and set below his own.",
       "This book is No. 20 of Lérins Newman."
     ],
     "points": [
-      "A new introduction on the Birmingham Oratory and the town in 1849",
-      "Notes on the Scripture, Fathers, saints and Catholic practices named",
-      "A glossary of names and terms",
+      "A new introduction on the Birmingham Oratory, the discourses and their text",
+      "More than 1,500 notes on Scripture, people, events and Catholic practice",
+      "A glossary of some 700 names and terms",
+      "English translations of the Latin phrases",
       "An index of the Scripture cited"
+    ],
+    "backCover": "newman-discourses-back",
+    "gallery": [
+      {
+        "src": "aplus/newman-discourses/01-spread-01.webp",
+        "alt": "Pages 60 and 61, from Purity and Love, on St. John the Baptist, with the editors' notes below"
+      },
+      {
+        "src": "aplus/newman-discourses/02-spread-02.webp",
+        "alt": "Pages 276 and 277, from The Infinitude of the Divine Attributes, with Newman's Latin footnotes and the editors' translations below"
+      }
     ]
   },
   {
