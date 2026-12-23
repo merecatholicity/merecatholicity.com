@@ -1802,14 +1802,30 @@
       "Newman’s own translation of the treatises in which Athanasius defended the Council of Nicaea against the Arians, made for the Oxford Library of the Fathers and revised by him as a Catholic in 1881."
     ],
     "description": [
-      "Athanasius was bishop of Alexandria for most of the years from 328 to 373 and was exiled again and again for his defence of the faith of Nicaea. These treatises are his case that the Son is of one substance with the Father: the encyclical letter of Alexander on the deposition of Arius, the <i>Epistle in Defence of the Nicene Definition</i>, with the letter of Eusebius of Cæsarea to his diocese, the <i>Epistle on the Councils</i> of Ariminum and Seleucia, and the <i>Discourses against the Arians</i>. John Henry Newman first translated them in 1841 to 1844 for the Oxford Library of the Fathers, and revised the translation as a Catholic in 1881, relaxing the strict literalism of the Oxford translators while keeping close to the Greek.",
-      "This edition prints the revised translation from the uniform edition's 1903 impression, with Newman's prefatory notice to each work and his footnotes, which form a running commentary. Like his revision, it omits the so-called Fourth Discourse. The companion volume of Newman's annotations is No. 34.",
+      "This is John Henry Newman's English version of three works that Athanasius of Alexandria wrote against Arianism in the fourth century. Arius, a priest of Alexandria, taught that the Son of God had a beginning and was made from nothing. The Council of Nicaea condemned him in 325 and wrote into its creed that the Son is of one substance with the Father. Athanasius attended the council as a deacon. He was bishop of Alexandria from 328 until he died in 373, and spent some seventeen of those years in exile. In these works he argues that the Son is God by nature, from the Father's own being and as eternal as the Father, and that no creature can be called Son in this sense.",
+      "The <i>Epistle in Defence of the Nicene Definition</i>, also known as <i>De Decretis</i>, tells a friend why the bishops at Nicaea used words that are not in Scripture. The <i>Epistle on the Councils of Ariminum and Seleucia</i>, or <i>De Synodis</i>, was begun in 359, the year those councils met. In it Athanasius copies out the creeds that his opponents had put forth one after another since 341. The three <i>Discourses against Arianism</i>, often called the <i>Orations against the Arians</i>, answer the Arians' arguments from reason and then the passages of Scripture they quoted. Seven chapters lead up to and explain Proverbs 8:22 and the verses after it, and later ones go to the places in the Gospels where Christ prays, weeps and is afraid.",
+      "Two shorter pieces are printed with them. The encyclical letter of Alexander, the bishop before Athanasius, announces the deposition of Arius. The letter of Eusebius of Caesarea tells his diocese why he signed the creed of Nicaea.",
+      "John Henry Newman began this translation at Littlemore in 1841, four years before he became a Roman Catholic, and it came out in the Oxford Library of the Fathers. Nearly forty years later he took it up again and made a freer version, which was published in 1881, when he was a cardinal. He says that he shortened Athanasius where he was diffuse and paraphrased him where he was obscure. Of the Discourse known as the Fourth he kept only a short passage.",
+      "This edition prints the first volume of that version from the Longmans impression of 1903, with Newman's Advertisement, his notices to the treatises and his footnotes. The page numbers of that printing are marked in place. Newman's longer annotations, to which many of his footnotes refer, are his second volume and are not printed here. The editors' notes are set apart from Newman's own.",
       "This book is No. 33 of Lérins Newman."
     ],
     "points": [
-      "A new introduction on Athanasius, the councils and Newman as translator",
-      "Notes on the persons, creeds and Greek terms of the controversy",
-      "A glossary of names and terms"
+      "A new introduction on Athanasius, the councils and Newman's translation",
+      "More than 1,900 notes on people, councils, creeds, terms and Scripture texts",
+      "A glossary of nearly 400 names and terms",
+      "A list of the Greek, Latin and Hebrew phrases with English translations",
+      "An index of the Scripture cited"
+    ],
+    "backCover": "newman-athanasius1-back",
+    "gallery": [
+      {
+        "src": "aplus/newman-athanasius1/01-spread-01.webp",
+        "alt": "Pages 198 and 199, the opening of Chapter 9 of the Three Discourses, with Newman's footnote and the editors' notes"
+      },
+      {
+        "src": "aplus/newman-athanasius1/02-spread-02.webp",
+        "alt": "Pages 396 and 397, the opening of Chapter 27 in Discourse III, with the editors' notes"
+      }
     ]
   },
   {
