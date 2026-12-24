@@ -2166,14 +2166,30 @@
       "Newman’s Latin dissertations on Athanasius written in Rome in 1847 and his technical studies of Arianism, the Ignatian letters, Cyril’s formula and the Douay Bible."
     ],
     "description": [
-      "<i>Tracts Theological and Ecclesiastical</i>, with an Advertisement dated 5 January 1874, gathers studies John Henry Newman wrote over more than forty years. It opens with Latin dissertations written in Rome in 1847, among them one on the fourth Oration of St. Athanasius against the Arians and two on the anathemas of Nicaea. Then come an essay defending the substantial genuineness of the seven Epistles of St. Ignatius, a study of the causes of the rise and successes of Arianism, essays on the heresy of Apollinaris and on St. Cyril's formula, and two later pieces, on the Ordo de Tempore in the Roman Breviary and on the text of the Rheims and Douay Bible.",
-      "This edition prints the collection of 1874 with Newman's Advertisement, his list of the editions of the Fathers he used, and his corrigenda. His own notes are kept as he left them, in the languages he wrote them in.",
-      "This book is No. 41 of Lérins Newman."
+      "These seven studies by John Henry Newman are on the doctrine and history of the early Church, the calendar of the Roman Breviary and the text of the Rheims and Douay Bible. He called them Tracts, but none of them is from the <i>Tracts for the Times</i>. The first is in Latin and the other six are in English. The earliest notes for them are of 1828, when he was a clergyman of the Church of England. One of the Postscripts is dated 1883, when he was a cardinal.",
+      "The first Tract is made up of four Latin dissertations, dated from Rome in 1847. The first two are on the fourth Oration against the Arians that bears the name of Athanasius and on a creed preserved in the Acts of the Council of Ephesus. The third is on a clause in the anathemas of the Council of Nicaea, and the fourth is on the Greek words <i>usia</i> (substance) and <i>hypostasis</i> in the same anathemas. The Latin is not translated in full here. The editors' notes give in English the sentences that carry its argument.",
+      "The second Tract defends the shorter Greek text of the seven letters of Ignatius of Antioch as genuine in substance. It answers William Cureton, who had printed a Syriac text of three of them and held it to be nearer to what Ignatius wrote. The third, which fills more than a third of the volume, asks why Arianism arose so suddenly and spread so fast. Newman finds part of the answer in the politics of the fourth century, and the greater part in three openings which, in his view, the writers before Nicaea left to the heresy. The fourth traces the steps by which Apollinaris of Laodicea, an enemy of the Arians, came to teach that in Christ the Word took the place of a human mind.",
+      "The fifth Tract is on Cyril of Alexandria, who wrote of one nature of God the Word incarnate. Newman follows the Greek words <i>hypostasis</i>, <i>usia</i> and <i>physis</i> (nature) through the Fathers to show what Cyril meant. The sixth explains how the Breviary fits its Sundays and seasons to an Easter that may fall on any of thirty-five days. The seventh sets editions of the Rheims and Douay Bible side by side, and finds that Richard Challoner's Old Testament of 1750 was almost a new translation.",
+      "Newman collected six of the Tracts in 1874, added the study of Ignatius in 1881 and went on revising. This edition prints his later text from the Longmans, Green, and Co. edition of 1895, with his footnotes, his Postscripts and his list of Corrigenda. The page numbers of that edition are marked. The Greek is given in Latin letters.",
+      "This book is No. 41 of Lérins Newman, the works of John Henry Newman from Lérins Press."
     ],
     "points": [
-      "A new introduction setting each tract in its time and controversy",
-      "Notes on the Fathers, councils and modern critics Newman cites",
-      "Notes on the Greek and Latin terms on which his arguments turn"
+      "A new introduction on Newman, the seven Tracts and the history of their text",
+      "More than 2,500 notes on the persons, councils, books and terms in the Tracts",
+      "A glossary of some 500 names and terms",
+      "English for Latin and Greek phrases and the main sentences of the Latin Tract",
+      "An index of the Scripture cited"
+    ],
+    "backCover": "newman-tracts-theological-back",
+    "gallery": [
+      {
+        "src": "aplus/newman-tracts-theological/01-spread-01.webp",
+        "alt": "Pages 130 and 131, Newman on the longer edition of the Epistles of St. Ignatius, with the Editors' notes at the foot"
+      },
+      {
+        "src": "aplus/newman-tracts-theological/02-spread-02.webp",
+        "alt": "Pages 386 and 387, Newman on Easter, Advent and the Ordo de Tempore, with the Editors' notes at the foot"
+      }
     ]
   },
   {
