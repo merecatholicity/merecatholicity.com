@@ -2208,14 +2208,31 @@
       "Six pieces from 1836 to 1866, among them Newman’s Tract lectures on Antichrist and on Scripture and the Creed, and his letters to the Times answering Sir Robert Peel on the Tamworth Reading Room."
     ],
     "description": [
-      "<i>Discussions and Arguments on Various Subjects</i> is a volume John Henry Newman issued in January 1872, dedicated to his Oxford friend Henry Arthur Woodgate. It contains <i>How to Accomplish It</i> (a discussion between two Anglicans from 1836) and Tracts 83 and 85 on the patristical idea of Antichrist and Holy Scripture in its relation to the Catholic Creed. Then come <i>The Tamworth Reading Room</i>, <i>Who's to Blame?</i> (letters of 1855 on the British constitution), and <i>An Internal Argument for Christianity</i> (a review of 1866). In <i>The Tamworth Reading Room</i>, letters to the <i>Times</i> of February 1841 signed Catholicus, Newman answered Sir Robert Peel, who had spoken as if secular knowledge could make men morally better, and argued that without personal religion it tends to unbelief.",
-      "This edition prints the volume from the 1872 edition, with Newman's Advertisement on the origin of each piece and his own notes, including the brackets he added when he reprinted the pieces.",
-      "This book is No. 42 of Lérins Newman."
+      "John Henry Newman gathered six of his pieces into this volume in 1872. They are a dialogue on the future of the Church of England, two of the <i>Tracts for the Times</i>, on Antichrist and on Scripture and the Creed, the letters to the <i>Times</i> called <i>The Tamworth Reading Room</i>, letters on the Crimean War, and a review of <i>Ecce Homo</i>. The first four came out between 1836 and 1841, when he was a clergyman of the Church of England. The last two are of 1855 and 1866, when he was a Roman Catholic priest.",
+      "In <i>How to Accomplish It</i> three English friends argue in a garden on the Palatine at Rome about what is to become of their Church. One is for reunion with Rome. Another holds that Rome has erred in doctrine, and proposes that the Church of England have religious communities of its own. The third says that the Church has waited for centuries before and may have to wait again.",
+      "<i>The Patristical Idea of Antichrist</i> and <i>Holy Scripture in its Relation to the Catholic Creed</i> are Nos. 83 and 85 of the <i>Tracts for the Times</i>, both of 1838. The first sets what Irenaeus, Hippolytus, Cyril of Jerusalem, Jerome and other Fathers say of Antichrist beside Daniel, Paul and John. The second fills more than a third of the volume. It answers the objection that the Bible says little of certain doctrines of the Church. Newman replies that Christians baptize infants and keep Sunday in place of the seventh day although no single text enjoins either, and he compares the evidence for the Creed with the evidence for the canon of the Bible.",
+      "<i>The Tamworth Reading Room</i> is seven letters to the <i>Times</i> of February 1841, signed Catholicus. Sir Robert Peel had opened a library at Tamworth whose rules shut out books of religious controversy, and had said that men become better as they become wiser. Newman answers that to know is one thing and to do is another, and that the heart is commonly reached through the imagination and not through the reason.",
+      "<i>Who's to Blame?</i> is eight letters written in 1855, when the British army was suffering in the Crimea. Newman traces its troubles to the British Constitution, which he thinks fitted for peace and not for war, and he does not want it changed. <i>An Internal Argument for Christianity</i> reviews <i>Ecce Homo</i>, a study of the life of Christ which John Robert Seeley published without his name at the end of 1865. Newman accepts its argument from the portrait of Christ in the Gospels, finds fault with much of its reasoning, and defends belief on the word of a messenger from God.",
+      "This edition prints the volume as Newman later revised it, from the Longmans, Green, and Co. impression of 1907, with his footnotes and the Index. Some of the footnotes he added after the pieces first appeared, and in several of these he comments on or qualifies what he had written as an Anglican. The page numbers of that impression are marked.",
+      "This book is No. 42 of Lérins Newman, the works of John Henry Newman from Lérins Press."
     ],
     "points": [
-      "A new introduction on the pieces and their occasions",
-      "Notes on the persons, books and public events Newman answers",
-      "A glossary of names and terms"
+      "A new introduction on the occasion and argument of each of the six pieces",
+      "More than 1,600 notes on the persons, books and public events Newman mentions",
+      "A glossary of some 1,200 names and terms",
+      "A list of foreign words and phrases in the text and notes, with translations",
+      "An index of the Scripture cited"
+    ],
+    "backCover": "newman-arguments-back",
+    "gallery": [
+      {
+        "src": "aplus/newman-arguments/01-spread-01.webp",
+        "alt": "Pages 116 and 117 of Discussions and Arguments, from Difficulties in the Scripture Proof, with the Editors' notes on the Jebusites and Haman"
+      },
+      {
+        "src": "aplus/newman-arguments/02-spread-02.webp",
+        "alt": "Pages 302 and 303 of Discussions and Arguments, from The British Constitution on its Trial, with the Editors' notes on Inkerman and Exeter Hall"
+      }
     ]
   },
   {
