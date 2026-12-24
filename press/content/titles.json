@@ -13707,15 +13707,26 @@
       "Jane Austen’s novel of Elizabeth Bennet and Mr Darcy, published in 1813."
     ],
     "description": [
-      "Jane Austen first drafted the novel in 1796 and 1797 as <i>First Impressions</i>. Revised and retitled, it was published in January 1813 by Thomas Egerton, and Austen called it her “own darling child.” Mr and Mrs Bennet of Longbourn have five daughters and no son, and their estate is entailed away to a cousin. When Mr Bingley takes a house nearby, he brings his friend Mr Darcy, whose pride offends Elizabeth Bennet at their first meeting. The novel follows how her prejudice and his pride are undone, through his first proposal and her refusal, his letter, her visit to Pemberley, and her sister Lydia’s elopement.",
-      "This edition prints <i>Pride and Prejudice</i> whole, from the first edition of 1813.",
-      "This book is No. 15 of Lérins Classics."
+      "Elizabeth Bennet is the second of five unmarried sisters at Longbourn. Her father's estate brings in two thousand pounds a year, and it is entailed on a distant cousin, so that at Mr. Bennet's death his wife and daughters will lose both the income and the house. When the rich Mr. Bingley takes a house three miles off, Mrs. Bennet means him to marry one of her girls. With him comes his friend Mr. Darcy, who has ten thousand a year and is soon thought the proudest man in the world. At a public ball Elizabeth hears Darcy say that she is not handsome enough to tempt him. Darcy, against his own wish, soon begins to admire her, but she readily believes what a militia officer, Mr. Wickham, tells her against him.",
+      "This edition prints the whole of Jane Austen's novel from the first edition, published at London by Thomas Egerton in January 1813 without the author's name. The novel's three volumes are all in this one book, and the chapters are numbered afresh in each. Older forms such as <i>shew</i> and <i>teazed</i> remain, though some spellings and hyphens have been changed to agree with one another. The notes explain how an entail worked and how a father and son could end it, how the militia differed from the regular army, how a clergyman came by his living, and how partners were engaged at a ball. They also give the older sense of words such as <i>condescension</i>, which was then commonly a word of praise.",
+      "Austen began the novel in October 1796, when she was twenty, and called it <i>First Impressions</i>. The next year her father offered it to a London publisher, who declined it without seeing the manuscript. She later cut it, gave it a new title and sold the copyright to Egerton for £110. She was thirty-seven when it came out. The introduction gives her life, follows the book from its first form to the reviews of 1813, and tells what Walter Scott and Charlotte Brontë wrote about it.",
+      "This book is No. 15 of Lérins Classics, from Lérins Press."
     ],
     "points": [
-      "A new introduction on the novel’s making and its reception",
-      "Explanatory notes on the entail, the militia, the clergy and their livings",
-      "Notes on the conduct of a Regency courtship",
-      "Notes on the words whose sense has moved since Austen’s day"
+      "A new introduction on the novel's making, its story and its reception",
+      "More than 600 notes on the law, money, ranks, manners and words of the story",
+      "A glossary of some 350 names, places and words of the period"
+    ],
+    "backCover": "pride-and-prejudice-back",
+    "gallery": [
+      {
+        "src": "aplus/pride-and-prejudice/01-spread-01.webp",
+        "alt": "Pages 122 and 123, the Gardiners arrive at Longbourn for Christmas, with notes on long sleeves and independent fortune"
+      },
+      {
+        "src": "aplus/pride-and-prejudice/02-spread-02.webp",
+        "alt": "Pages 212 and 213, the housekeeper at Pemberley praises Mr. Darcy to Elizabeth, with notes on the words affable and family"
+      }
     ]
   },
   {
