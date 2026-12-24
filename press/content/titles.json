@@ -2258,14 +2258,30 @@
       "Newman’s lectures of 1853 on the history of the Turks, given as Russia and Turkey moved toward war, with his early encyclopedia articles on Cicero and Apollonius of Tyana and his Anglican papers on primitive Christianity."
     ],
     "description": [
-      "In 1872 John Henry Newman gathered his historical writing in the three volumes of <i>Historical Sketches</i>, and dedicated the first to David Moriarty, Bishop of Kerry. Most of it is taken up by lectures on the history of the Turks in its relation to Christianity, given in 1853 as Russia and Turkey moved toward war. They run from the tribes of the north and the Tartars to the past, present and future of the Ottomans, and weigh barbarism against civilization. Then come two of his earliest published pieces, articles for the <i>Encyclopaedia Metropolitana</i> on Cicero and on Apollonius of Tyana, and five chapters on primitive Christianity from his Anglican years that ask what St. Ambrose, Vincent of Lerins and the Apostolical Canons say.",
-      "This edition prints the volume from the collection of 1872, with the notes and chronological tables of the Turkish lectures. Newman’s own notes are kept as he left them, the classical references of the Cicero and Apollonius articles among them.",
-      "This book is No. 43 of Lérins Newman."
+      "In October 1853, the month the Ottoman Empire declared war on Russia, John Henry Newman, by then a Roman Catholic priest, lectured at the Catholic Institute in Liverpool on who the Turks were, where they had come from and how long their power in Europe was likely to last. His nine lectures fill more than half of this volume, the first of the three volumes of <i>Historical Sketches</i>. With them are his lives of Cicero and of the Greek philosopher Apollonius of Tyana, and <i>Primitive Christianity</i>, papers on St. Ambrose, Vincent of Lérins and the early Church. The second and third volumes are not in this book.",
+      "The lectures begin on the plains of central Asia, with the Huns under Attila, the Moguls under Zingis (Genghis Khan) and the Tartars under Timour (Tamerlane). They follow the Turks from the same plains through their service as soldiers of the Saracens and their conversion to Islam, and come to the empire that still ruled at Constantinople when Newman spoke. Against the Turks he sets the Popes, who by his reckoning called for war with them for seven or eight centuries, and he tells the story of Pius V on the day of the battle of Lepanto. The seventh lecture asks what makes a people barbarous or civilized, and the last two apply the answer to the Ottomans, past, present and future. Newman counts them barbarians still. He thinks their power will last while they keep to their religion and their imperial line, and if a blow comes he expects it from Russia.",
+      "He wrote the lives of Cicero and Apollonius for the <i>Encyclopaedia Metropolitana</i>, in 1824 and 1826. The first follows the Roman orator through the civil war of Caesar and Pompey to the murder of Caesar, and then takes up his philosophy, his speeches and his Latin style. Newman finds him no great statesman, and a man of rare virtue and kindness. Apollonius was a Pythagorean philosopher of the first century whose wonders were later set against the miracles of Christ. Newman asks whether they are such as God might work and whether anyone claimed them as miracles, and he answers no to both.",
+      "<i>Primitive Christianity</i> is made of papers Newman wrote for the <i>British Magazine</i> between 1833 and 1836, as a clergyman of the Church of England. They ask whether the Christianity of the first centuries was like the Protestantism of his own day. St. Ambrose refuses the Empress Justina a church in Milan, soldiers are sent to take one, and the people fill it. Other chapters go to Vincent of Lérins and his rule for telling the true faith, to Apollinaris, to Jovinian, Aerius and Vigilantius, and to the Apostolical Canons. Newman concludes that the religion of the first ages was not the religion of Luther. In a notice of 1872, as a Roman Catholic, he withdraws what the papers assume about the place of the Anglican Church and still claims their principles and doctrines as his own.",
+      "Newman collected the volume in 1872. This edition follows the Longmans, Green, and Co. impression of 1908, with his own footnotes and his notes and chronological tables to the lectures. The page numbers of that impression are marked in the margin.",
+      "This book is No. 43 of Lérins Newman, the works of John Henry Newman from Lérins Press."
     ],
     "points": [
-      "A new introduction on the three groups of writings and their dates",
-      "Explanatory notes on the peoples, rulers and places Newman names",
-      "A glossary of names and terms"
+      "A new introduction on the occasion and argument of each of the four works",
+      "More than 2,200 notes on the peoples, rulers, places and books Newman mentions",
+      "A glossary of nearly 1,500 names and terms",
+      "A list of the Latin, Greek, Turkish and other phrases, with translations",
+      "An index of the Scripture cited"
+    ],
+    "backCover": "newman-historical1-back",
+    "gallery": [
+      {
+        "src": "aplus/newman-historical1/01-spread-01.webp",
+        "alt": "Pages 60 and 61 of Historical Sketches, Volume 1, from The Tartar and the Turk, with the Editors' notes on Justin II and the feast of Bairam"
+      },
+      {
+        "src": "aplus/newman-historical1/02-spread-02.webp",
+        "alt": "Pages 372 and 373 of Historical Sketches, Volume 1, from Ambrose and Justina, with the Editors' notes on the basilicas of Milan and the imperial hangings"
+      }
     ]
   },
   {
