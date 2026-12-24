@@ -13474,14 +13474,29 @@
       "Machiavelli’s handbook for a new prince, the founding book of modern political thought, in W. K. Marriott’s translation."
     ],
     "description": [
-      "Niccolò Machiavelli served the Florentine republic for fourteen years as secretary to its council of war and as its envoy. When the Medici returned to power in 1512 he lost his post, was imprisoned and tortured, and retired to a farm outside the city, where in 1513 he wrote <i>The Prince</i>, dedicated to Lorenzo de’ Medici. It was printed in 1532, five years after his death. In short chapters he sets out how principalities are won and kept, by arms, by fortune, by crime or by the favor of the people. He writes of mercenaries and citizen armies, of whether a prince should be loved or feared, and of keeping faith. The last chapter calls for Italy to be freed from the foreign armies that had overrun it.",
-      "This edition prints <i>The Prince</i> whole in the translation of W. K. Marriott, published in 1908.",
-      "This book is No. 7 of Lérins Classics."
+      "In a dedication and twenty-six short chapters Niccolò Machiavelli asks how principalities are won, kept and lost. His chief subject is the new prince, who has made enemies in taking his state. He draws his examples from the Greeks and Romans and from rulers he had met as an envoy, among them Cesare Borgia, Louis XII of France and Pope Julius II. He asks whether it is safer to be loved or feared, and whether a prince must keep his word. He writes on hired soldiers and a prince's own, on cruelty and mercy, and on how far fortune governs what men do. The last chapter calls on the house of Medici to deliver Italy from foreign armies.",
+      "Machiavelli served the Florentine republic for fourteen years as a secretary and envoy. When the Medici returned to power in 1512 he was dismissed, and early in 1513 he was arrested on suspicion of a part in a conspiracy and tortured. After his release he withdrew to his farm south of Florence, and there, in 1513, he was at work on <i>The Prince</i>. He hoped that the Medici would give him employment. He dedicated the book to Lorenzo de' Medici, the grandson of Lorenzo the Magnificent, who gave him no post. It was first printed at Rome in 1532, after its author's death.",
+      "This edition prints <i>The Prince</i> whole in the English of W. K. Marriott, whose translation was first published in Everyman's Library in 1908. He wished to give an exact and literal rendering. His own notes are printed too, set apart from the editors' notes. His introduction and the two shorter works of Machiavelli that stood in the same volume are not included.",
+      "The editors' notes say who the popes, princes and hired captains were and date the battles and sieges. They point to passages in Livy, Polybius, Plutarch and other ancient writers that tell the same stories. They give the Italian for many of Machiavelli's words, among them words he repeats and words that Marriott translates freely. Marriott translates <i>virtù</i> most often as ability, and in other places as valour, virtue, courage or genius, and notes in many of the chapters point out the Italian word behind the English.",
+      "The introduction tells of Machiavelli's missions to Cesare Borgia, of the letter of December 1513 in which he describes his day on the farm and his new book, and of what Cardinal Pole, Frederick of Prussia, Rousseau and Isaiah Berlin made of it.",
+      "This book is No. 7 of Lérins Classics, from Lérins Press."
     ],
     "points": [
-      "A new introduction on Machiavelli, Medici Florence and the Italian wars",
-      "Explanatory notes on the popes, princes and captains he names",
-      "Notes on the ancient histories he takes his examples from"
+      "A new introduction on Machiavelli's life, the book and its readers",
+      "More than 700 notes on the rulers, captains, wars and ancient histories",
+      "Notes on Machiavelli's own Italian words, such as virtù and fortuna",
+      "A glossary of some 400 entries on people, places, events and terms"
+    ],
+    "backCover": "the-prince-back",
+    "gallery": [
+      {
+        "src": "aplus/the-prince/01-spread-01.webp",
+        "alt": "Pages 34 and 35 of The Prince, Chapter VII on Francesco Sforza and Cesare Borgia, with Marriott’s notes and the editors’ notes at the foot"
+      },
+      {
+        "src": "aplus/the-prince/02-spread-02.webp",
+        "alt": "Pages 70 and 71 of The Prince, Chapter XII on the hired captains of Venice and Italy, with Marriott’s notes and the editors’ notes at the foot"
+      }
     ]
   },
   {
