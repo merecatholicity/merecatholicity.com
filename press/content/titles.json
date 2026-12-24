@@ -11161,7 +11161,44 @@
       "no": 1,
       "volume": "No. 4.1",
       "note": "The Ninety-Five Theses · The Bondage of the Will"
-    }
+    },
+    "backCover": "the-ninety-five-theses-the-bondage-of-the-will-back",
+    "gallery": [
+      {
+        "src": "aplus/the-ninety-five-theses-the-bondage-of-the-will/01-spread-01.webp",
+        "alt": "Interior sample spread showing typography and editorial apparatus"
+      },
+      {
+        "src": "aplus/the-ninety-five-theses-the-bondage-of-the-will/02-spread-02.webp",
+        "alt": "Interior sample spread showing annotated text and page layout"
+      }
+    ],
+    "authorities": [
+      {
+        "field": "Primary, Patristic and Historical Editions",
+        "scholars": [
+          "Bernard of Clairvaux (d. 1153). <i>On Loving God, Letters, Concerning Grace and Free Will, and Sermons on the Song of Songs</i>. <i>On Loving God</i>, tr. Marianne Robertson and Edmund Gardner. <i>Some Letters</i>, ed. F. A. Gasquet (London, 1904). <i>Concerning Grace and Free Will</i>, tr. Watkin W. Williams (London: SPCK, 1920). <i>Sermons on the Canticle of Canticles</i>, tr. Ailbe J. Luddy (2 vols., Dublin: Browne and Nolan, 1920).",
+          "Martin Chemnitz. <i>Examen Concilii Tridentini</i>. ed. Eduard Preuss. Berlin: Gust. Schlawitz, 1861.",
+          "Desiderius Erasmus. <i>De libero arbitrio diatribe sive collatio</i> (1524). ed. Johannes von Walter, Quellenschriften zur Geschichte des Protestantismus, Heft 8. Leipzig: A. Deichert, 1910."
+        ]
+      },
+      {
+        "field": "Modern Scholarship",
+        "scholars": [
+          "Oswald Bayer. <i>Martin Luther's Theology: A Contemporary Interpretation</i>. tr. Thomas H. Trapp (based on 3rd German ed., 2007). Grand Rapids and Cambridge: William B. Eerdmans Publishing Company, 2008.",
+          "Robert Kolb. <i>Bound Choice, Election, and Wittenberg Theological Method: From Martin Luther to the Formula of Concord</i>. 2017 Fortress Press reprint of 2005 Lutheran Quarterly Books ed. (unpaged ebook PDF). Minneapolis: Fortress Press, 2017.",
+          "Anthony N. S. Lane. <i>Justification by Faith in Catholic-Protestant Dialogue: An Evangelical Assessment</i>. 2006 reprint of 2002 ed. London and New York: T&T Clark, 2002.",
+          "Volker Leppin. <i>Martin Luther: A Late Medieval Life</i>. tr. Rhys Bezzant and Karen Roe (2017 ebook edition). Grand Rapids: Baker Academic, 2017.",
+          "Harry J. McSorley. <i>Luther: Right or Wrong? An Ecumenical-Theological Study of Luther's Major Work, The Bondage of the Will</i>. English revision of Munich 1967 German ed. New York and Minneapolis: Newman Press and Augsburg Publishing House, 1969.",
+          "Heiko A. Oberman. <i>Luther: Man between God and the Devil</i>. tr. Eileen Walliser-Schwarzbart (2006 paperback reprint of 1989 Yale UP ed.). New Haven and London: Yale University Press, 1989.",
+          "Jaroslav Pelikan. <i>Obedient Rebels: Catholic Substance and Protestant Principle in Luther's Reformation</i>. 1st ed. New York and Evanston: Harper and Row, 1964.",
+          "Hermann Sasse. <i>This Is My Body: Luther's Contention for the Real Presence in the Sacrament of the Altar</i>. 1st ed. Minneapolis: Augsburg Publishing House, 1959.",
+          "Frank C. Senn. <i>Christian Liturgy: Catholic and Evangelical</i>. Minneapolis: Fortress Press, 1997.",
+          "Timothy J. Wengert. <i>Martin Luther's Ninety-Five Theses: With Introduction, Commentary, and Study Guide</i>. Minneapolis: Fortress Press, 2015.",
+          "Jared Wicks, SJ. <i>Luther and His Spiritual Legacy</i>. 2016 Wipf and Stock reprint of Michael Glazier 1993 ed. (orig. 1983). Eugene, OR: Wipf and Stock Publishers, 2016."
+        ]
+      }
+    ]
   },
   {
     "slug": "the-freedom-of-a-christian-commentary-on-galatians",
