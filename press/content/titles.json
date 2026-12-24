@@ -2383,14 +2383,30 @@
       "Short speeches and sermons from Newman’s Catholic life, from a Birmingham lecture on poetry in 1849 to his last reply to an address in July 1890, many of them as the newspapers reported them."
     ],
     "description": [
-      "<i>Sayings of Cardinal Newman</i>, gathered in 1890, collects speeches and sermons John Henry Newman gave as a Catholic. It runs from a lecture on the characteristics of poetry at St. Chad’s Schools, Birmingham, in 1849 to his reply to the Catholic Truth Society in July 1890, headed “For the last Time.” Between them come his remarks on receiving converts, on leaving the rectorship of the Catholic University of Ireland, on writing the <i>Apologia</i>, at the funeral of Henry Wilberforce and on his elevation to the Sacred College, with words to the boys of the Oratory School. There are the sermons he preached at Oxford in May 1880, the first in any Oxford pulpit since he left the Church of England.",
-      "This edition prints the collection of 1890. Some pieces give Newman’s replies in the first person, as he spoke or wrote them. Many others report his words in the third person, written by those who heard them, and the short accounts of each occasion are the reporters’ and the compiler’s.",
+      "On 12 May 1879, in Rome, John Henry Newman received the formal notice that Pope Leo XIII had made him a cardinal. His answer, known as the Biglietto Speech, was a protest against liberalism in religion, by which he meant the doctrine that one creed is as good as another. It is one of thirty-three pieces in this book. The sayings of the title are speeches, sermons and replies to addresses, not short extracts. They run from a lecture on poetry at Birmingham in 1849 to a few words to the Catholic Truth Society in July 1890, the month before he died. The text comes from the reports of the Catholic newspapers, and some of these reports give his words in the third person.",
+      "In the lecture on poetry Newman compares the village ale-house in Oliver Goldsmith's poem with the one in a painting by David Wilkie, and asks what makes a common object poetical. At Leeds in 1851 he preaches to clergymen of St. Saviour's, an Anglican church, on the day they are received as Roman Catholics. At the funeral of Henry Wilberforce in 1873 he is called to the pulpit without warning, and stands there for some minutes before he can speak of a friend he says he has known for fifty years.",
+      "Most of the pieces belong to 1879 and 1880. Newman replies to addresses from the Irish members of Parliament, the Catholics of Australia, and the boys of the Oratory School and their mothers. He tells one learned society that he has envied men who could keep to a single line of study, because he himself had written on many subjects as occasion called for it.",
+      "In January 1880 he speaks to the Catholics of Birmingham on why their Protestant neighbours have grown friendlier in thirty years. In May he asks the Catholic Union what Catholics mean when they pray for the conversion of England. The same month he preaches twice at St. Aloysius's, his first sermons in Oxford since he left the Church of England. Other sermons are on the Rosary, the training of priests and Christian education.",
+      "A compiler who gave no name gathered the reports, and Burns and Oates published them in London in 1890, after Newman's death. This edition prints the text of 1890 with its Publisher's Notice, the compiler's accounts of the occasions and his three footnotes. The page numbers of 1890 are marked in place.",
       "This book is No. 46 of Lérins Newman."
     ],
     "points": [
-      "A new introduction on the occasions and the reporting behind them",
-      "Explanatory notes on people, places and events",
-      "A glossary of names and terms"
+      "A new introduction on Newman, the occasions of his speeches and their text",
+      "More than 400 notes on the people, places, events and writings mentioned",
+      "A glossary of some 250 names and terms",
+      "Translations of the Latin and other foreign phrases in the text and notes",
+      "An index of the Scripture cited"
+    ],
+    "backCover": "newman-sayings-back",
+    "gallery": [
+      {
+        "src": "aplus/newman-sayings/01-spread-01.webp",
+        "alt": "Pages 4 and 5 of Sayings of Cardinal Newman, from About Poetry, with the Editors' notes on Wordsworth, David Wilkie and Byron's Cain"
+      },
+      {
+        "src": "aplus/newman-sayings/02-spread-02.webp",
+        "alt": "Pages 70 and 71 of Sayings of Cardinal Newman, from Catholics and Protestants, with the Editors' notes on the Papal States and Bishop Ilsley"
+      }
     ]
   },
   {
