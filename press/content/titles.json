@@ -13826,14 +13826,28 @@
       "Mary Shelley’s novel of the student who makes a living man, in its first text of 1818."
     ],
     "description": [
-      "Mary Shelley, born Mary Wollstonecraft Godwin in London in 1797, was the daughter of William Godwin and Mary Wollstonecraft. In the summer of 1816, beside Lake Geneva with Percy Bysshe Shelley and Lord Byron, she began <i>Frankenstein</i> in a ghost-story contest. It was published anonymously in January 1818. In letters home, an English explorer in the Arctic tells of a stranger taken aboard his ship, Victor Frankenstein of Geneva, who as a student at Ingolstadt learned how to give life to dead matter, made a man, and abandoned the creature in horror. The creature tells his own story, of how he learned to speak and read, was driven off by everyone he met, and took his revenge on his maker.",
-      "This edition prints <i>Frankenstein</i> whole in its first text, the first edition of 1818, before Mary Shelley's revisions of 1831.",
-      "This book is No. 19 of Lérins Classics."
+      "This is Mary Shelley's novel <i>Frankenstein</i> in the text of its first edition of 1818, before she revised it in 1831. Robert Walton, an Englishman sailing for the North Pole, writes to his sister that his ship has been shut in by ice and that the crew have taken aboard a stranger, near death, from a drifting sledge. The stranger is Victor Frankenstein of Geneva, and he tells Walton his story. As a student at Ingolstadt he found out how to give life to dead matter. He built the figure of a man about eight feet high, and when it opened its eyes he ran from the room. When his young brother is murdered outside Geneva, Victor believes that the creature did it. On a glacier above Chamonix the creature comes to him, and in a hut on the mountain he tells his own story. He has learned to speak and read by watching a cottage family in secret, he has been driven off by those who saw him, and he wants something from his maker.",
+      "The first edition was published at London by Lackington, Hughes, Harding, Mavor, and Jones in January 1818 without the author's name. The novel is printed whole, and all three volumes of 1818 are in this one book. The Preface, which Percy Bysshe Shelley wrote in the author's person, is included. Older spellings such as <i>shewed</i> and <i>recompence</i> remain, and evident misprints have been corrected.",
+      "The notes explain the northern sea passage that Walton hopes to find, the old books of magic and alchemy that Victor reads as a boy, the experiments of Galvani and Aldini with electricity, and the criminal courts of the time. The creature reads <i>Paradise Lost</i>, and the notes give the lines of Milton that the novel recalls. They also give the older sense of words such as <i>mischief</i>, which then meant serious harm.",
+      "Mary Shelley, then Mary Godwin and eighteen years old, began the story beside the Lake of Geneva in June 1816, after the friends there, Lord Byron among them, agreed to write ghost stories. She was twenty when it was published. The introduction gives her life, compares her own later account of that summer with the diary of Byron's physician, John William Polidori, and tells what Walter Scott and the reviewers of 1818 wrote about the book.",
+      "This book is No. 19 of Lérins Classics, from Lérins Press."
     ],
     "points": [
-      "A new introduction on Mary Shelley, her circle and the summer at Lake Geneva",
-      "Notes on the science of galvanism and anatomy the novel draws on",
-      "Notes on the books the creature reads and the places of the story"
+      "A new introduction on Mary Shelley, the summer of 1816 and the first reviews",
+      "More than 500 notes on the science, places, books and older words of the story",
+      "A glossary of some 250 names, places and words of the period",
+      "Notes that point out the echoes of Milton's Paradise Lost"
+    ],
+    "backCover": "frankenstein-back",
+    "gallery": [
+      {
+        "src": "aplus/frankenstein/01-spread-01.webp",
+        "alt": "Two facing pages of Frankenstein, Volume I, where Victor tells how he gave life to the creature on a night of November, with the editors’ notes at the foot"
+      },
+      {
+        "src": "aplus/frankenstein/02-spread-02.webp",
+        "alt": "Two facing pages of Frankenstein, Volume II, where the creature tells of reading Paradise Lost, with the editors’ notes at the foot"
+      }
     ]
   },
   {
