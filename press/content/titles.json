@@ -13941,11 +13941,15 @@
     "backCover": "a-christmas-carol-the-chimes-the-cricket-on-the-hearth-back",
     "gallery": [
       {
-        "src": "aplus/a-christmas-carol-the-chimes-the-cricket-on-the-hearth/01-spread-01.webp",
+        "src": "aplus/a-christmas-carol-the-chimes-the-cricket-on-the-hearth/01-spread-fezziwig.webp",
+        "alt": "Two facing pages from Stave Two of A Christmas Carol, the end of Mr. Fezziwig's ball with John Leech's picture of the dance opposite"
+      },
+      {
+        "src": "aplus/a-christmas-carol-the-chimes-the-cricket-on-the-hearth/02-spread-chimes.webp",
         "alt": "Two facing pages from the First Quarter of The Chimes, on the church bells and Toby Veck the ticket-porter, with the Editors’ notes at the foot"
       },
       {
-        "src": "aplus/a-christmas-carol-the-chimes-the-cricket-on-the-hearth/02-spread-02.webp",
+        "src": "aplus/a-christmas-carol-the-chimes-the-cricket-on-the-hearth/03-spread-cricket.webp",
         "alt": "Two facing pages from the first Chirp of The Cricket on the Hearth, on Mrs. Peerybingle and the kettle, with the Editors’ notes at the foot"
       }
     ]
