@@ -13965,7 +13965,7 @@
     ],
     "description": [
       "This edition prints Charles Dickens's first three Christmas books whole, in the order he wrote them. In <i>A Christmas Carol</i> two gentlemen ask Ebenezer Scrooge, a moneylender of the City of London, for a gift to the poor on Christmas Eve. He answers that he already helps to pay for the prisons and the workhouses. That night the ghost of his partner Jacob Marley, seven years dead, comes to him in a chain made of cash-boxes, keys and ledgers, and tells him to expect three Spirits. In <i>The Chimes</i> Toby Veck, called Trotty, waits for errands in the wind at a church door. On New Year's Eve an alderman and a political economist talk to him, and he is left sure of what he had only feared, that the poor are born bad. The bells call him up into their tower, and their goblins show him the years to come. In <i>The Cricket on the Hearth</i> the carrier John Peerybingle is led to doubt his young wife, Dot. Caleb Plummer, a toymaker, has told his blind daughter for years that their bare room is handsome and their hard master is kind.",
-      "<i>A Christmas Carol</i> follows the first edition of 1843, with its Preface and its old spellings. <i>The Chimes</i> and <i>The Cricket on the Hearth</i> follow the later <i>Works of Charles Dickens</i> published by Charles Scribner's Sons in New York. The notes reckon Bob Cratchit's fifteen shillings a week as £39 a year, and half a crown as a day's pay. They say why families carried their Christmas dinners to a baker's oven, and what went into a bowl of smoking bishop. For <i>The Chimes</i> they explain the Vagrancy Act of 1824, under which a beggar could be sent to hard labour, and the Poor Law of 1834, which joined parishes into unions, each with a workhouse.",
+      "<i>A Christmas Carol</i> follows the first edition of 1843, with its Preface, its old spellings and the eight illustrations John Leech made for it. <i>The Chimes</i> and <i>The Cricket on the Hearth</i> follow the later <i>Works of Charles Dickens</i> published by Charles Scribner's Sons in New York. The notes reckon Bob Cratchit's fifteen shillings a week as £39 a year, and half a crown as a day's pay. They say why families carried their Christmas dinners to a baker's oven, and what went into a bowl of smoking bishop. For <i>The Chimes</i> they explain the Vagrancy Act of 1824, under which a beggar could be sent to hard labour, and the Poor Law of 1834, which joined parishes into unions, each with a workhouse.",
       "In September 1843 Dickens visited a school for destitute children at Saffron Hill. He began the <i>Carol</i> the next month, and the six thousand copies of the first printing were gone by Christmas Eve. He wrote <i>The Chimes</i> at Genoa the following autumn, and the <i>Cricket</i> followed for Christmas 1845. The introduction quotes Thackeray and Lord Jeffrey on the <i>Carol</i>, and the reviews of the day on the <i>Carol</i> and <i>The Chimes</i>.",
       "This book is No. 20 of Lérins Classics, from Lérins Press."
     ],
@@ -13978,11 +13978,15 @@
     "backCover": "a-christmas-carol-the-chimes-the-cricket-on-the-hearth-back",
     "gallery": [
       {
-        "src": "aplus/a-christmas-carol-the-chimes-the-cricket-on-the-hearth/01-spread-01.webp",
+        "src": "aplus/a-christmas-carol-the-chimes-the-cricket-on-the-hearth/01-spread-fezziwig.webp",
+        "alt": "Two facing pages from Stave Two of A Christmas Carol, the end of Mr. Fezziwig's ball with John Leech's picture of the dance opposite"
+      },
+      {
+        "src": "aplus/a-christmas-carol-the-chimes-the-cricket-on-the-hearth/02-spread-chimes.webp",
         "alt": "Two facing pages from the First Quarter of The Chimes, on the church bells and Toby Veck the ticket-porter, with the Editors’ notes at the foot"
       },
       {
-        "src": "aplus/a-christmas-carol-the-chimes-the-cricket-on-the-hearth/02-spread-02.webp",
+        "src": "aplus/a-christmas-carol-the-chimes-the-cricket-on-the-hearth/03-spread-cricket.webp",
         "alt": "Two facing pages from the first Chirp of The Cricket on the Hearth, on Mrs. Peerybingle and the kettle, with the Editors’ notes at the foot"
       }
     ]
