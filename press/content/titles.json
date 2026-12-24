@@ -2291,14 +2291,31 @@
       "Portraits of the Fathers drawn from their own letters and lives, Basil and Gregory, Antony, Augustine, Martin, Chrysostom and Theodoret, with Newman’s two essays on St. Benedict and the Benedictine schools."
     ],
     "description": [
-      "The second volume of John Henry Newman’s <i>Historical Sketches</i> gathers his studies of the early and early medieval Church. Its largest part is <i>The Church of the Fathers</i>, papers first printed in the <i>British Magazine</i> from 1833 and dedicated to Isaac Williams in 1840, on Basil and Gregory, Antony, Augustine and the Vandals, the conversion of Augustine, Demetrias, and Martin and Maximus. Newman meant them to show the tone, habits and manners of the early Church through its saints, often in their own words, which he translated at length. The volume adds <i>St. Chrysostom</i> from the <i>Rambler</i> of 1859, the <i>Trials of Theodoret</i>, and two essays of 1858 and 1859, <i>The Mission of St. Benedict</i> and <i>The Benedictine Schools</i>.",
-      "This edition prints the volume from the collection of 1872, in Newman’s order, with the dedication, the Advertisement and the chronology of contemporary events. The papers come from both his Anglican and Catholic years, and his own notes and translations are kept as he left them.",
-      "This book is No. 44 of Lérins Newman."
+      "This is the second of the three volumes of <i>Historical Sketches</i>. It has five works by John Henry Newman, three on the saints and bishops of the fourth and fifth centuries and two on the Benedictine monks. The first and third volumes are not in this book.",
+      "The longest is <i>The Church of the Fathers</i>, which begins with Basil of Caesarea. Late in the year 371 the Emperor Valens, who held with the Arians, was crossing Asia Minor to depose the Catholic bishops on his road. His Prefect sent for Basil and threatened him with confiscation, exile, torture and death. Basil answered that a man who owned poor clothes and a few books had little to confiscate.",
+      "Most of <i>The Church of the Fathers</i> appeared in the <i>British Magazine</i> from 1833, when Newman was a clergyman of the Church of England. He draws on the letters, poems and sermons of the saints and on the lives written by men who knew them, and he put much of what he quotes into English himself. After the chapters on Basil he follows Basil's friend Gregory of Nazianzus to Constantinople, and goes with Antony into the desert of Egypt. Augustine is converted at Milan, and he dies at Hippo with the Vandals outside the walls. The Roman heiress Demetrias takes the vow of virginity at Carthage. Martin of Tours pleads with the usurper Maximus that heretics should not be tried by a civil judge. In paragraphs added in 1857, as a Roman Catholic, Newman calls the sketches polemical and says that they were aimed at certain Protestant ideas.",
+      "<i>St. Chrysostom</i>, from the <i>Rambler</i> of 1859 and 1860, follows John Chrysostom, bishop of Constantinople, into exile in 404 and to his death three years later on a forced march toward the Caucasus. Newman tells it largely in extracts from the letters Chrysostom sent to his friends. <i>Trials of Theodoret</i> is about the bishop of Cyrrhus in Syria, who took Cyril of Alexandria for a heretic, refused for twenty years to condemn Nestorius, and was deposed in 449 and restored at the Council of Chalcedon in 451. Newman holds that he made great errors of judgment and that nothing in his life forbids calling him a saint.",
+      "The last two works are essays from the <i>Atlantis</i>, a journal conducted by members of the Catholic University of Ireland, of January 1858 and January 1859. In <i>The Mission of St. Benedict</i> Newman gives a word to each of three founders of religious orders, Poetry to Benedict, Science to Dominic and Practical Sense to Ignatius Loyola. He shows the monks clearing forests, copying books and keeping the annals of their houses. <i>The Benedictine Schools</i> asks how men who had fled the world came to teach it. Its account of their teaching begins with Theodore of Tarsus at Canterbury, passes to Bede and to Alcuin at the court of Charlemagne, and ends with Lanfranc and Anselm at Bec.",
+      "This edition follows the Longmans, Green, and Co. impression of 1906, with Newman's dedication to Isaac Williams, his Advertisement, his chronology of the times and his own footnotes. The page numbers of that impression are marked.",
+      "This book is No. 44 of Lérins Newman, the works of John Henry Newman from Lérins Press."
     ],
     "points": [
-      "A new introduction on the papers and their first readers",
-      "Explanatory notes on the saints, places and ancient sources Newman uses",
-      "A glossary of names and terms"
+      "A new introduction to these five works on early saints and Benedictine monks",
+      "More than 2,300 notes on the saints, emperors, places and books in the text",
+      "A glossary of some 1,200 names and terms",
+      "English translations of the Latin, Greek and French phrases",
+      "An index of the Scripture cited"
+    ],
+    "backCover": "newman-historical2-back",
+    "gallery": [
+      {
+        "src": "aplus/newman-historical2/01-spread-01.webp",
+        "alt": "Pages 226 and 227 of Historical Sketches, Volume 2, from Martin and Maximus, with the Editors' notes on Sulpicius Severus and Pannonia"
+      },
+      {
+        "src": "aplus/newman-historical2/02-spread-02.webp",
+        "alt": "Pages 478 and 479 of Historical Sketches, Volume 2, from The Benedictine Schools, with the Editors' notes on St. Benedict and St. Dominic"
+      }
     ]
   },
   {
