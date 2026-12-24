@@ -13341,14 +13341,30 @@
       "Homer’s poem of the wrath of Achilles in the tenth year of the war at Troy, in Samuel Butler’s English prose."
     ],
     "description": [
-      "The <i>Iliad</i>, the oldest work of Greek literature, was ascribed by the Greeks to Homer, a poet of whose life nothing certain is known. It seems to have taken its present form in the eighth or seventh century before Christ, at the end of a long tradition of poetry sung without writing. It is set in the tenth year of the Greek siege of Troy. Achilles, slighted by Agamemnon, withdraws from the fighting, and the Trojans under Hector drive the Greeks back to their ships. Only the death of his friend Patroclus brings Achilles back to the field. He kills Hector, and the poem ends when the old king Priam comes by night to his tent to ransom his son.",
-      "This edition prints the <i>Iliad</i> whole in the English prose of Samuel Butler, published in 1898.",
-      "This book is No. 1 of Lérins Classics."
+      "Homer's <i>Iliad</i> is printed here in all twenty-four books, in the English prose of Samuel Butler. In the tenth year of the siege of Troy, King Agamemnon, who commands the Greek army, takes away the girl Briseis, who had been given to Achilles as his prize of war. Achilles leaves the fighting and asks his mother, the goddess Thetis, to have Zeus give the Trojans the victory until the Greeks learn what they have lost. The Trojans under Hector drive the Greeks back to their ships. Patroclus goes out to save them in the armour of his friend Achilles, and Hector kills him. Achilles comes back to the battle and kills Hector before the walls of Troy, while Hector's parents look on. In the last book the old king Priam drives by night to the Greek camp to ask Achilles for the body of his son.",
+      "The <i>Iliad</i> covers about fifty days of the war. It ends with the funeral of Hector, before Troy has fallen, and the wooden horse is not in it.",
+      "Butler was the author of <i>Erewhon</i> and <i>The Way of All Flesh</i>. His translation of the <i>Iliad</i> was first published in 1898, for readers who had no Greek. He gives most of the gods and some of the heroes their Latin names, so that Zeus is Jove, Athena is Minerva and Odysseus is Ulysses. His preface on translating Homer is printed with the poem, and so are his notes and the short argument he set at the head of each book. He visited the country round Troy in 1895, and several of his notes describe it.",
+      "The editors' notes are set apart from Butler's. They explain the armour, the sacrifices, the funeral games and the bond between host and guest. Many give the Greek words behind the English.",
+      "The introduction tells how the poem was recited at Athens and edited at Alexandria, and what scholars since F. A. Wolf in 1795 have said about who made it. It describes the digging at Hissarlik in Turkey, the mound where Heinrich Schliemann looked for Troy, and reports what Plato, Basil of Caesarea and Matthew Arnold said of Homer. It also tells how Butler worked on the translation, part of it at sea, and how it came to be published.",
+      "This book is No. 1 of Lérins Classics, from Lérins Press."
     ],
     "points": [
-      "A new introduction on the poem, its making and its readers",
-      "Explanatory notes on the gods, the heroes and the places of the Greek world",
-      "Notes on the customs of war and hospitality the poem takes for granted"
+      "A new introduction on Homer, the making of the poem and its readers",
+      "More than 1,000 notes on the gods, warriors, places, customs and old words",
+      "Notes that point to parallel passages in the <i>Odyssey</i>, Hesiod and Virgil",
+      "A glossary of some 600 names and terms",
+      "A list of the Greek and Latin words in the notes, with their English"
+    ],
+    "backCover": "the-iliad-back",
+    "gallery": [
+      {
+        "src": "aplus/the-iliad/01-spread-01.webp",
+        "alt": "Pages 64 and 65, Book IV of the Iliad, where Minerva goes down to the Trojans and persuades Pandarus to shoot at Menelaus, with the editors' notes at the foot"
+      },
+      {
+        "src": "aplus/the-iliad/02-spread-02.webp",
+        "alt": "Pages 196 and 197, Book XII of the Iliad, where Hector and the Trojans leave their chariots at the Achaean trench, with the editors' notes at the foot"
+      }
     ]
   },
   {
