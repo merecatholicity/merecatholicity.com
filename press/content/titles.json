@@ -17246,16 +17246,17 @@
     ],
     "description": [
       "On 25 June 1580, fifty years to the day after the Augsburg Confession was read to the Emperor Charles V, the Elector of Saxony published at Dresden the confessions of the Lutheran churches in one book. It is the <i>Book of Concord</i>, which many Lutheran pastors still subscribe at their ordination.",
-      "It opens with the Preface signed by the princes and cities. After it come the three ancient creeds, the Augsburg Confession and Philip Melanchthon’s Apology for it, Martin Luther’s Smalcald Articles, the Treatise on the Power and Primacy of the Pope, Luther’s Small and Large Catechisms, and the Formula of Concord in both its forms, the Epitome and the Solid Declaration.",
-      "The English is that of F. Bente and W. H. T. Dau from the <i>Concordia Triglotta</i> of 1921. The paragraph numbers by which the confessions are cited stand in heavy type, and the whole is set in two columns.",
+      "It opens with the Preface signed by the princes and cities. After it come the three ancient creeds, the Augsburg Confession and Philip Melanchthon’s Apology for it, Martin Luther’s Smalcald Articles, the Treatise on the Power and Primacy of the Pope, Luther’s Small and Large Catechisms, the Formula of Concord in both its forms, the Epitome and the Solid Declaration, and the 1580 Catalogue of Testimonies.",
+      "The English is that of F. Bente and W. H. T. Dau from the <i>Concordia Triglotta</i> of 1921. The paragraph numbers by which the confessions are cited stand in heavy type, and the whole is set in two columns. At the back stand a Scripture index, an index of the Church Fathers and ancient councils cited, and a brief reading list.",
       "The pictures stand beside the documents they belong to. Among them are three panels of the Wittenberg altarpiece, Cranach’s <i>Law and the Gospel</i> of 1529, his portraits of Luther and Bugenhagen, and woodcuts from Dürer’s <i>Small Passion</i>.",
       "No. 3 of the Catechisms from Lérins Press."
     ],
     "points": [
       "Twenty-one pictures, by Cranach, Dürer and others",
       "A caption to each picture, with its date",
-      "A new introduction on how the ten documents came to be written",
-      "Short historical notes on persons, dates and disputes"
+      "A new introduction on how the confessions came to be written",
+      "Short historical notes on persons, dates and disputes",
+      "A Scripture index and an index of the Church Fathers and councils cited"
     ],
     "contents": [
       {
@@ -17272,7 +17273,10 @@
           "Dr. Martin Luther’s Large Catechism",
           "The Formula of Concord: The Epitome",
           "The Formula of Concord: The Solid Declaration",
-          "Further reading"
+          "Catalogue of Testimonies",
+          "Index of the Fathers Cited",
+          "Further reading",
+          "Scripture Index"
         ]
       }
     ],
