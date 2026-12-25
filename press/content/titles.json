@@ -14419,14 +14419,31 @@
       "Herman Melville’s novel of Captain Ahab’s hunt for the white whale, published in 1851."
     ],
     "description": [
-      "Herman Melville was born in New York in 1819. In 1841 he sailed from Fairhaven on the whaler Acushnet, deserted in the Marquesas, and came home in a frigate of the United States Navy. <i>Moby-Dick</i> was published in London and New York in 1851 and sold poorly in his lifetime. Its narrator, who asks to be called Ishmael, ships from Nantucket on the whaler Pequod with the harpooner Queequeg. Once at sea the captain, Ahab, who lost his leg to a great white sperm whale, tells the crew that the voyage is to hunt that one whale round the world. The story of the hunt is set among chapters on whales and whaling, sermons, soliloquies and scenes written like a play.",
-      "This edition prints <i>Moby-Dick</i> whole, from the first American edition of 1851, with its Etymology and Extracts.",
-      "This book is No. 24 of Lérins Classics."
+      "The man who tells the story asks to be called Ishmael. Short of money and low in spirits, he sets out for Nantucket to ship as a whaleman, and at a crowded inn in New Bedford, on the way, he has to share a bed with Queequeg, a tattooed harpooneer from the South Seas. They become friends and sail from Nantucket on Christmas Day in the <i>Pequod</i>. Her captain, Ahab, keeps to his cabin until the ship is well to the south. Then he comes on deck, standing on a leg made from a whale's jaw. In time he calls the crew aft and tells them what they have shipped for. A white sperm whale called Moby Dick took his leg, and he means to hunt that one whale round the world. He nails a gold coin to the mainmast for the man who sights it first. Starbuck, the chief mate, holds that it is madness to take vengeance on a dumb brute.",
+      "Along the way Ishmael describes the trade and the animal. He sorts the kinds of whale as a librarian sorts books, goes over the sperm whale from the head to the tail, and follows the oil from the harpoon to the cask. Before the ship sails there is a sermon on Jonah, and later some chapters are written as scenes in a play.",
+      "The text is that of the first American edition, published in New York by Harper and Brothers in 1851. The London edition of that October had been cut and altered in passages on religion, kings and sex. It left out the whole of Chapter XXV, and the Epilogue was missing. Both are printed here, with the dedication to Nathaniel Hawthorne, the Etymology, the Extracts and Melville's own notes. The spelling and punctuation of 1851 are kept, and evident misprints have been corrected.",
+      "The notes say how a whale was harpooned, killed, cut up and boiled down for oil, and what the ropes, sails and tools on board were for. They identify the books on whales that Melville used, among them those of Thomas Beale and William Scoresby. They tell of the <i>Essex</i>, a Nantucket ship that a sperm whale sank in 1820, and give the story of Ahab, king of Israel, from the First Book of Kings.",
+      "Melville was born in New York in 1819. In January 1841 he sailed for the Pacific in the whaleship <i>Acushnet</i>, and eighteen months later he deserted her in the Marquesas Islands. He wrote much of <i>Moby-Dick</i> on his farm at Pittsfield in Massachusetts, where Hawthorne was a neighbor.",
+      "This book is No. 24 of Lérins Classics, from Lérins Press."
     ],
     "points": [
-      "A new introduction on Melville and the American whale fishery",
-      "Notes on ships and whaling and the nautical words of the story",
-      "Notes on the Bible and the books Melville quotes"
+      "More than 2,900 notes on whaling, the ship, places, people and older words",
+      "A new introduction on Melville, the writing of the book and its first reviews",
+      "A glossary of some 450 names, sea words, whaling terms and older words",
+      "Sources given for lines taken from Scripture, Shakespeare and Milton",
+      "English translations of the Latin, French, Spanish and other phrases",
+      "An index of the Scripture cited"
+    ],
+    "backCover": "moby-dick-back",
+    "gallery": [
+      {
+        "src": "aplus/moby-dick/01-spread-affidavit.webp",
+        "alt": "Pages 226 and 227, Chapter XLV, The Affidavit, with Melville's footnote and notes on the whaleship Essex, Captain Pollard and Owen Chase"
+      },
+      {
+        "src": "aplus/moby-dick/02-spread-sermon.webp",
+        "alt": "Pages 66 and 67, Chapter IX, The Sermon, Father Mapple on Jonah, with the editors' notes"
+      }
     ]
   },
   {
