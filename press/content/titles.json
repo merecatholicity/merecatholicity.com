@@ -14357,15 +14357,27 @@
       "Dickens’s novel of the orphan Pip, the convict on the marshes and the great expectations that come to him, published in 1861."
     ],
     "description": [
-      "<i>Great Expectations</i> was published in weekly parts in Charles Dickens's own magazine, <i>All the Year Round</i>, from December 1860 to August 1861, and as a book in 1861. Dickens set it partly in the Kentish marshes near Rochester, the country of his own childhood, and told it in the first person. Philip Pirrip, called Pip, an orphan raised by his sister and her husband Joe Gargery, the blacksmith, meets an escaped convict in the churchyard on the marshes and helps him. He is taken to play at the house of Miss Havisham, a rich woman jilted on her wedding day, and falls in love with her ward, Estella. When an unknown benefactor gives him the great expectations of a gentleman, Pip leaves the forge for London and learns to be ashamed of Joe.",
-      "This edition prints the novel whole, from the first edition of 1861, with its ending as published.",
-      "This book is No. 26 of Lérins Classics."
+      "Charles Dickens's novel is told by Pip, an orphan brought up in the marsh country of Kent by his sister and her husband, the blacksmith Joe Gargery. On Christmas Eve an escaped convict seizes him in the churchyard and frightens him into stealing food and a file. Some time afterwards he is sent to play at Satis House. Its owner, Miss Havisham, was deserted on her wedding morning. She has stopped the clocks and still wears the dress. There he meets Estella, who scorns his coarse hands and his thick boots, and he begins to be ashamed of his home. He is already bound apprentice to Joe when a London lawyer, Mr. Jaggers, brings the news that he has great expectations from a person whose name must be kept secret. Pip goes to London to become a gentleman, runs into debt, and stays away from the forge because he is ashamed of Joe.",
+      "Dickens published the novel in weekly parts in his magazine <i>All the Year Round</i>, from December 1860 to August 1861, and as a book in three volumes in 1861. He had planned twenty monthly numbers, but the sale of the magazine was falling, and he wrote the story week by week instead. This edition prints the novel whole, in the text of the edition of 1867. The novelist Edward Bulwer-Lytton read the last chapters in proof and persuaded Dickens to change the ending. The novel has here the ending Dickens published, and the introduction quotes the one he first wrote.",
+      "The notes describe the Hulks, the old ships moored as floating prisons, and the transportation of convicts to Australia. They explain what Newgate and the Inns of Court were, how a debtor could be arrested, and what became of a wife's property when she married. They also explain the words of Joe and the convict, such as <i>wittles</i>, meaning food.",
+      "This book is No. 26 of Lérins Classics, from Lérins Press."
     ],
     "points": [
-      "A new introduction on Dickens and the novel's serial publication",
-      "The ending Dickens first wrote, given in the introduction",
-      "Notes on the law, the prisons and transportation to Australia",
-      "Notes on the Inns of Court and the money of the story"
+      "A new introduction on how Dickens wrote the novel and how critics received it",
+      "More than 1,000 notes on the law, prisons, trades, money and speech of the time",
+      "A glossary of some 250 names, places and words",
+      "An index of the Scripture cited in the text and notes"
+    ],
+    "backCover": "great-expectations-back",
+    "gallery": [
+      {
+        "src": "aplus/great-expectations/01-spread-01.webp",
+        "alt": "Pages 184 and 185, from Chapter XXII, Pip’s first dinner with Herbert Pocket, with notes on the spelling-book, Handel and the Lord Mayor’s Feast"
+      },
+      {
+        "src": "aplus/great-expectations/02-spread-02.webp",
+        "alt": "Pages 286 and 287, from Chapter XXXIV, how Pip and Herbert spent their money in London, with notes on Drummle’s cab and a line of James Thomson"
+      }
     ]
   },
   {
