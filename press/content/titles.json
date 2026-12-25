@@ -12625,9 +12625,11 @@
       "John Keble, John Henry Newman, Edward Bouverie Pusey and the Oxford Movement on the Church, baptism and the Eucharist, the third of three volumes of The Anglo-Catholic Reader."
     ],
     "description": [
-      "On 14 July 1833 John Keble preached on <i>National Apostasy</i> in the University Church at Oxford, and that September John Henry Newman wrote the first of the <i>Tracts for the Times</i>. In 1834 Newman wrote that the English Church “has taken the Via Media, as it has been called.” In 1841 the heads of houses at Oxford censured Newman’s reading of the Thirty-Nine Articles in Tract 90, in 1843 Edward Bouverie Pusey was suspended from preaching in the University for a sermon on the Eucharist, and in 1845 Newman was received into the Roman Catholic Church. Pusey and Keble remained in the Church of England.",
-      "This volume prints the Movement's writings from the editions of 1833 to 1914, every omission marked. It begins with Keble’s sermon, Newman’s first Tract and the Catenae Patrum, in which the Tracts gathered the English divines on the apostolical succession, baptismal regeneration and the rule of Vincent of Lérins. Pusey and Newman follow on baptism, with the Gorham judgment of 1850, and on the Eucharist, with Tract 90 and Keble. It closes with the Lambeth Quadrilateral of 1888, the Bishop of Lincoln’s case of 1890 and Bishop Charles Chapman Grafton on the Holy Communion.",
-      "This book is No. 16 of Lérins Reformation, Volume III of The Anglo-Catholic Reader."
+      "On 14 July 1833 John Keble preached his Assize Sermon <i>National Apostasy</i> at Oxford after Parliament moved to suppress ten Irish bishoprics, and that September John Henry Newman issued <i>Tract 1</i> on apostolical succession. Edward Bouverie Pusey joined on baptism, while Newman set out the Via Media in <i>Tract 38</i> and his 1837 <i>Lectures on the Prophetical Office of the Church</i>. In 1841 Oxford's heads of houses censured <i>Tract 90</i> on the Thirty-Nine Articles, in 1843 the University suspended Pusey for two years over a eucharistic sermon, and in 1845 Newman entered the Roman Catholic Church while Pusey and Keble stayed in the Church of England. This third volume gathers twenty-four pieces in five parts, 1833 to 1911.",
+      "Part One prints Keble's sermon and Newman's Tracts 1 and 38. Part Two pairs the <i>Prophetical Office</i> Introduction with prefatory statements (selected passages in Tract 81), full author lists and selected witnesses (Jewel alone in Tract 78) from the four <i>Catenae Patrum</i> (Tracts 74, 76, 78 and 81, Pusey's introduction with Benjamin Harrison's catena), extracting John Jewel, John Donne, John Overall, John Pearson, George Bull, William Beveridge, Daniel Waterland, Thomas Wilson, William Law, Joseph Bingham, Samuel Johnson and others. Part Three covers baptism (1835 to 1850) with Pusey's <i>Scriptural Views of Holy Baptism</i> (Tract 67 in part, Preface extract, two Appendix tables), Newman's <i>Regenerating Baptism</i> and <i>Lectures on Justification</i> (Lecture 10 in part), Robert Isaac Wilberforce's <i>The Doctrine of Holy Baptism</i> in part, and the 1850 Gorham controversy on infant regeneration, printing whole the Privy Council Judicial Committee judgment (delivered by Lord Langdale) beside Bishop Henry Phillpotts's <i>Letter to the Archbishop of Canterbury</i> in part.",
+      "Part Four treats the Eucharist (1841 to 1859) with <i>Tract 90</i> selections, Newman's <i>The Eucharistic Presence</i>, Pusey's <i>The Holy Eucharist a Comfort to the Penitent</i> (1843, with his Protest) and <i>The Presence of Christ in the Holy Eucharist</i> (1853), Wilberforce's <i>The Doctrine of the Holy Eucharist</i> in part, and Keble's <i>On Eucharistical Adoration</i> in part. Part Five (1864 to 1911) prints selections from Newman's <i>Apologia pro Vita Sua</i>, Pusey's <i>An Eirenicon</i> on the sacraments (Oxford 1865, pages 20 to 31), Resolution 11 of the 1888 Lambeth Conference (the Lambeth Quadrilateral), selections from Archbishop Edward White Benson's 1890 ceremonial judgment in <i>Read and Others v. the Lord Bishop of Lincoln</i>, and Bishop Charles Chapman Grafton's undated tract <i>The Holy Communion</i> (collected 1914) with selections from <i>The Lineage from Apostolic Times of the American Catholic Church</i> (1911).",
+      "Every piece follows a printed edition of 1833 to 1914, omitting Newman's later Catholic prefaces and bracketed notes and marking text omissions in square brackets. Twenty of the twenty-four pieces mark source-edition page numbers. The authors' and compilers' own notes stand apart from the editors' numbered footnotes, which locate patristic and English witnesses, translate Latin, Greek, German, Hebrew and other phrases, and point to Volumes I and II.",
+      "Volume I runs from Bede and Ælfric through Cranmer and 1549 to the Elizabethan Settlement, and Volume II gathers Hooker, the Caroline Divines, the Nonjurors and the Scottish and American rites. This book is No. 16 of Lérins Reformation, from Lérins Press."
     ],
     "contents": [
       {
@@ -12695,11 +12697,22 @@
       }
     ],
     "points": [
-      "A new introduction on the Oxford Movement and its men",
-      "Explanatory notes on the Fathers and English divines they cite",
-      "Cross-references to the first two volumes of the Reader",
-      "A chronology and a glossary of names and terms",
-      "An index of Scripture and an index of the Fathers"
+      "A new introduction on the Oxford Movement, its writers and the texts",
+      "Nearly 1,800 explanatory notes on the Fathers, English divines and liturgy",
+      "A glossary of some 1,200 theological and historical names and terms",
+      "Translations of Latin, Greek, German and other phrases in the text and notes",
+      "A 597 to 1911 set chronology, plus Scripture, Fathers and doctrinal indexes"
+    ],
+    "backCover": "the-anglo-catholic-reader-3-back",
+    "gallery": [
+      {
+        "src": "aplus/the-anglo-catholic-reader-3/01-spread-01.webp",
+        "alt": "Interior sample spread showing typography and editorial apparatus"
+      },
+      {
+        "src": "aplus/the-anglo-catholic-reader-3/02-spread-02.webp",
+        "alt": "Interior sample spread showing annotated text and page layout"
+      }
     ]
   },
   {
