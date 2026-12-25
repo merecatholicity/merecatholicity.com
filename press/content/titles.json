@@ -12503,9 +12503,11 @@
       "Richard Hooker, the Caroline divines and the Nonjurors on baptism and the Lord’s Supper, with the Scottish and American communion offices, the second of three volumes of The Anglo-Catholic Reader."
     ],
     "description": [
-      "Richard Hooker, Master of the Temple from 1585, published the first books of <i>Of the Laws of Ecclesiastical Polity</i> in 1593 and the fifth in 1597, and died in 1600. This volume opens with the fifth book’s chapters on the sacraments as instruments of participation in Christ, baptism, confirmation, the sacrament of the body and blood of Christ and the power of order. After Hooker follow Lancelot Andrewes, William Laud, John Bramhall, Jeremy Taylor, John Cosin and Herbert Thorndike. “The Eucharist ever was, and by us is considered, both as a Sacrament, and as a Sacrifice,” Andrewes wrote.",
-      "Then come the Scottish Prayer Book of 1637 and Laud’s defence. The Nonjurors, who refused the oaths to William and Mary after 1688, follow with Thomas Ken, their Proposal of 1716 for communion with the Eastern patriarchs and their Communion Office of 1718. The volume closes with the Scottish Communion Office of 1764, Samuel Seabury’s office of 1786 and the prayer of consecration of the American Prayer Book of 1789. The texts come chiefly from the Library of Anglo-Catholic Theology and Keble’s edition of Hooker.",
-      "This book is No. 15 of Lérins Reformation."
+      "From 1586 to 1789, Richard Hooker, the Caroline Divines and the Nonjurors set out Anglican teaching on baptism, the Eucharist, absolution and ordination. This second volume gathers thirty-two pieces in five parts, tracing that line into the Scottish and American offices. Part One prints six selections from Books V and VI of Hooker's <i>Laws of Ecclesiastical Polity</i> on participation in Christ, baptism, confirmation, the Eucharist, ordination and absolution. They cover V.50, 56 to 60, 66, 67, 77 and VI.vi, with selections from his 1586 <i>Learned Discourse of Justification</i>.",
+      "Part Two opens with the 1604 Catechism questions on the sacraments, ascribed to John Overall. Lancelot Andrewes follows with the closing parts of Nativity Sermons XII (1618) and XVI (1623), and the Holy Mysteries prayers and general intercessions from <i>Preces Privatae</i> in F. E. Brightman's translation. Andrewes adds selections from chapters I and VIII of <i>Responsio ad Apologiam Cardinalis Bellarmini</i> (1610) and his Answer to Cardinal Perron, chapter XVIII. Next come selections from William Laud's <i>Conference with Fisher</i>, section 35, and the altar passage of his 1637 Star Chamber speech. Two passages from John Bramhall's 1653 answer to Milletière precede section I of Jeremy Taylor's <i>Real Presence and Spiritual</i>. John Cosin's <i>History of Popish Transubstantiation</i>, chapters I to III in Luke de Beaulieu's translation, and Bramhall's chapter III against the Nag's Head fable (1658) appear next. Selections from Herbert Thorndike's <i>Epilogue to the Tragedy of the Church of England</i>, Book III, chapters IV and V, end Part Two.",
+      "Part Three prints the 1637 Scottish Prayer Book Communion office, drafted by John Maxwell and James Wedderburn and revised by Laud and Matthew Wren. Laud's eucharistic defence in the <i>History of the Troubles and Trial</i> appears beside it. Part Four opens with Thomas Ken's 1685 <i>Exposition on the Church-Catechism</i> on the sacraments and the Nonjurors' 1716 Proposal to the Eastern patriarchs. The 1718 Communion Office and Preface, by Jeremy Collier, Thomas Brett, Archibald Campbell, James Gadderar and others, follow. Section 17 of Brett's 1720 <i>Dissertation on the Ancient Liturgies</i> and Article 4 of the 1722 Reply end Part Four. Part Five prints the 1764 Scottish Communion Office by Bishops William Falconar and Robert Forbes. It adds Article V of the 1784 Aberdeen Concordat, signed by Robert Kilgour, Arthur Petrie, John Skinner and Samuel Seabury. Seabury's 1786 Connecticut Communion-Office with Private Devotions and the General Convention's 1789 American Prayer of Consecration close the volume.",
+      "Thirty pieces follow 1604 to 1903 printed editions, including early prints, John Keble's Hooker (revised by R. W. Church and Francis Paget) and Reginald Heber's Taylor. Others come from the Library of Anglo-Catholic Theology, edited by J. P. Wilson, James Bliss, William Scott and Arthur W. Haddan. Liturgical editions include the 1838 Brett reprint, Peter Hall's <i>Fragmenta Liturgica</i>, George Williams, E. E. Beardsley and John Dowden. Both <i>Responsio</i> selections are newly translated from Bliss's 1851 Latin edition. Earlier edition notes and marginalia are set apart from the editors' notes and cross-references to Volumes I and III.",
+      "Volume I runs from Bede and Thomas Cranmer through 1549 to the Elizabethan Settlement, and Volume III covers the Oxford Movement. This book is No. 15 of Lérins Reformation, from Lérins Press."
     ],
     "contents": [
       {
@@ -12581,11 +12583,22 @@
       }
     ],
     "points": [
-      "A new introduction",
-      "A new translation of Andrewes’s answer to Cardinal Bellarmine",
-      "Notes on the Fathers and liturgies behind the texts",
-      "Cross-references to Volumes I and III",
-      "A chronology, a glossary, an index of Scripture and an index of the Fathers"
+      "A new introduction on Hooker, the Caroline Divines and the Nonjurors",
+      "Two new English translations of Andrewes's Responsio (1610)",
+      "More than 1,800 explanatory notes and a glossary of some 500 entries",
+      "Translations of Latin, Greek, French and Hebrew phrases in the text and notes",
+      "Scripture, Fathers and doctrinal indexes, and a 597 to 1911 chronology"
+    ],
+    "backCover": "the-anglo-catholic-reader-2-back",
+    "gallery": [
+      {
+        "src": "aplus/the-anglo-catholic-reader-2/01-spread-hooker-laws-v-77.webp",
+        "alt": "Open cream two-page spread of Hooker, Laws V.77, pages 84 to 85, with source footnotes and editorial notes"
+      },
+      {
+        "src": "aplus/the-anglo-catholic-reader-2/02-spread-american-prayer-1789.webp",
+        "alt": "Open cream two-page spread of the American Prayer of Consecration (1789), pages 544 to 545, with rubric footnotes and editorial notes"
+      }
     ]
   },
   {
