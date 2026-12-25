@@ -3483,19 +3483,20 @@
       "An abridged City of God, its heart printed chapter by chapter in Augustine’s order: the two loves, the peace of the two cities, the thousand years and the vision of God."
     ],
     "description": [
-      "Augustine began the <i>City of God</i> in 413, three years after Alaric’s Goths sacked Rome, to answer the charge that the Christians were to blame, and finished it about 426. In Bethlehem, Jerome wrote: “The City which had taken the whole world was itself taken.” The book shaped the Christian West. Charlemagne liked to have it read aloud to him over dinner, popes and emperors both quoted it in their long medieval quarrel over who ruled Christendom, and its reading of the thousand years of Revelation is still held by Catholic, Lutheran and Reformed churches. “Two cities have been formed by two loves,” Augustine writes: “the earthly by the love of self, even to the contempt of God; the heavenly by the love of God, even to the contempt of self.”",
-      "This abridged edition prints the heart of the twenty-two books in Augustine’s order: Book XIV on the two loves, Book XIX on peace, the core of Book XX on the thousand years and Book XXII on the vision of God, with shorter selections: his answer to the charge, Rome’s gods and justice, the Platonists, the two cities in history. The text is the translation of Marcus Dods (1871), with his notes.",
-      "This book is No. 12 of Lérins Fathers."
+      "After Alaric and his Visigoths sacked Rome in August 410, surviving pagans charged that abandoning the old gods for Christ had ruined the empire. Between 413 and 426, St. Augustine of Hippo answered in twenty-two books. He argued that two cities run side by side through history, formed by two loves. The earthly city rests on love of self to the contempt of God, and the heavenly city on love of God to the contempt of self. Because the full work runs to some 470,000 words, many readers stop inside its opening books. This abridged edition prints 136 whole chapters in Augustine's own order across nine parts, nearly a quarter of the work, with nothing cut inside any chapter.",
+      "Following Thomas Merton's 1950 reading advice, the edition prints Books XIV, XIX and XXII in full. Those books trace the fall and divided will, universal peace as the tranquility of order, bodily resurrection and the vision of God. Selections from Books I to X follow the C.S. Lewis Institute's reading guide on the sack of Rome, Cicero's republic, Varro's gods and the Platonists. Chapters from Books XI, XII, XV, XVIII and XX link them on linear time, the two cities in history, Revelation 20 and the last judgment. Each part opens with an editorial headnote. In print, short italic bridges summarize omitted chapters between selections.",
+      "The translation is Marcus Dods's (Edinburgh, T. and T. Clark, 1871), with Books IV and XVIII by George Wilson and Books V, VI and VIII by J. J. Smith. The text follows Volume II of the First Series of <i>A Select Library of the Nicene and Post-Nicene Fathers of the Christian Church</i>, edited by Philip Schaff (Buffalo, The Christian Literature Company, 1887). Dods's footnotes and Philip Schaff's bracketed notes signed P.S. are kept with evident misprints corrected, set apart from the editors' footnotes. The editors' notes quote Scripture in the Douay-Rheims Bible, with King James Version crosswalks where psalm or verse numbers differ. They pair passages with echoes of Augustine's <i>Confessions</i> in J. G. Pilkington's 1876 translation and supply Roman historical background chiefly from Edward Gibbon (J. B. Bury's edition), Livy and St. Jerome.",
+      "The introduction covers Augustine's life, the 410 sack of Rome, Jerome's letters from Bethlehem and his correspondence with Augustine, the book's argument and Western influence, and how to read this edition. Its chronology spans 354 to 430, and its phrase list provides English glosses of Latin, Greek, Hebrew, Aramaic and French phrases.",
+      "This book is No. 12 of Lérins Fathers, from Lérins Press."
     ],
     "points": [
-      "Abridged: the heart of the work, every chosen chapter printed whole",
-      "A new introduction on Augustine, Jerome, the sack of Rome and the book’s legacy",
-      "A short guide to reading it, following Thomas Merton’s advice",
-      "Headnotes to each part and bridges over the chapters left out",
-      "Notes on the people, gods and philosophers Augustine names",
-      "Notes on Rome’s fall from Jerome and Gibbon, and on its past from Livy",
-      "Notes linking the text to Augustine’s own Confessions",
-      "A chronology, a glossary, and indexes of Scripture and the Confessions"
+      "Abridged edition printing 136 whole chapters in Augustine's own order",
+      "A new introduction on Augustine, Jerome, the sack of Rome and the book's legacy",
+      "A reading guide following Thomas Merton's 1950 reading order",
+      "Headnotes introducing each of the book's nine parts",
+      "More than 700 footnotes on Rome, Scripture and Confessions echoes",
+      "A glossary of some 200 names and terms, plus glosses of foreign phrases",
+      "Scripture, Confessions and doctrinal indexes, chronology and Works Cited"
     ],
     "contents": [
       {
@@ -3610,6 +3611,30 @@
           "Index of Scripture",
           "Index of Passages from the Confessions"
         ]
+      }
+    ],
+    "authorities": [
+      {
+        "field": "Works Cited",
+        "scholars": [
+          "Gary A. Anderson. <i>The Genesis of Perfection: Adam and Eve in Jewish and Christian Imagination</i>. First edition. Louisville, Kentucky: Westminster John Knox Press, 2001.",
+          "Timothy D. Barnes. <i>Constantine and Eusebius</i>. Cambridge, MA: Harvard University Press, 1981.",
+          "Richard Bauckham. <i>The Fate of the Dead: Studies on the Jewish and Christian Apocalypses</i>. Leiden: Brill, 1998 (repr. Atlanta: Society of Biblical Literature, 2008).",
+          "Jean Daniélou, trans. and ed. John A. Baker. <i>The Theology of Jewish Christianity</i>. London: Darton, Longman and Todd, 1964. Revised English translation of <i>Théologie du judéo-christianisme</i> (1958).",
+          "James L. Kugel. <i>Traditions of the Bible: A Guide to the Bible As It Was at the Start of the Common Era</i>. Revised edition of <i>The Bible As It Was</i> (1997). Cambridge, Massachusetts, and London: Harvard University Press, 1998.",
+          "Bruce M. Metzger. <i>The Early Versions of the New Testament: Their Origin, Transmission, and Limitations</i>. Oxford: Clarendon Press, 1977."
+        ]
+      }
+    ],
+    "backCover": "the-city-of-god-back",
+    "gallery": [
+      {
+        "src": "aplus/the-city-of-god/01-spread-01.webp",
+        "alt": "Interior sample spread showing typography and editorial apparatus"
+      },
+      {
+        "src": "aplus/the-city-of-god/02-spread-02.webp",
+        "alt": "Interior sample spread showing annotated text and page layout"
       }
     ]
   },
