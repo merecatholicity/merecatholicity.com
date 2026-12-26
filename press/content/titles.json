@@ -3333,16 +3333,45 @@
       "Basil of Caesarea’s defence of the honour due to the Holy Spirit with the Father and the Son, written for Amphilochius, bishop of Iconium, in 375."
     ],
     "description": [
-      "Basil, bishop of Caesarea in Cappadocia from 370 to 379, wrote <i>On the Holy Spirit</i> in 375 for Amphilochius, bishop of Iconium, after some of his hearers objected when he gave glory in public prayer to the Father with the Son, together with the Holy Spirit. He examines the prepositions Scripture uses of the three persons, and he answers those who held the Son unlike the Father and those who denied that the Spirit is to be ranked with the Father and the Son. The Spirit, he teaches, is inseparable from the Father and the Son in every work, and he who sanctifies cannot be one of the things sanctified. In the twenty-seventh chapter he distinguishes the teaching set down in Scripture from what the Church has received in unwritten tradition, such as the sign of the cross and turning to the east in prayer.",
-      "This edition prints <i>On the Holy Spirit</i> in the translation of Blomfield Jackson, published in the <i>Nicene and Post-Nicene Fathers</i>, Second Series, in 1895. Jackson’s notes are kept.",
-      "This book is No. 7 of Lérins Fathers."
+      "In 374 at Caesarea in Cappadocia, St. Basil the Great closed the doxology in two ways, saying “with the Son together with the Holy Ghost” alongside “through the Son in the Holy Ghost.” Critics objected that he had introduced a novelty, and his friend Amphilochius, bishop of Iconium, asked him to answer in writing.",
+      "Across thirty chapters written in 375, Basil answers Aetius’s argument that unlike words prove unlike natures between Father and Son. He refutes the Pneumatomachians (the “Spirit-fighters”), who denied that the Holy Spirit shares equal honor with the Father and the Son. He examines Scripture’s prepositions and argues from the baptismal command that the Spirit who sanctifies is no creature. Against charges of tritheism, he defends one God in three distinct persons (<i>hypostases</i>).",
+      "In Chapter XXVII he distinguishes public proclamation (<i>kerygma</i>) from guarded teaching and practice (<i>dogma</i>), citing unwritten apostolic tradition for the sign of the cross, eastward prayer, the Eucharistic invocation and baptizing thrice. Chapters XXIX and XXX close the treatise with earlier church witnesses and a lament over fourth-century divisions.",
+      "This edition prints <i>On the Holy Spirit</i> (<i>De Spiritu Sancto</i>) in the English translation of the Rev. Blomfield Jackson, with his preface and 1895 notes. It follows pages 1 to 50 of Volume VIII of the Second Series of <i>A Select Library of the Nicene and Post-Nicene Fathers of the Christian Church</i>. Philip Schaff and Henry Wace edited that volume (New York, The Christian Literature Company, and Oxford and London, Parker and Company, 1895).",
+      "Jackson’s notes stay with the text above the editors’ notes, while the 1895 volume’s general preface, tables, prolegomena, other works of Basil and indexes are omitted. The editors’ notes quote Scripture from the King James Version and the Douay-Rheims for deuterocanonical books, adding Sir Lancelot Brenton’s English Septuagint where Basil’s argument turns on the Greek Old Testament. A short Works Cited list at the back gives full references for the modern scholarly works cited in the notes.",
+      "This book is No. 7 of Lérins Fathers, from Lérins Press."
     ],
     "points": [
-      "A new introduction on Basil and the dispute behind the book",
-      "Explanatory notes on the persons, heresies and councils Basil names",
-      "Notes on the earlier writers he cites",
-      "A glossary of names and terms",
+      "A new introduction on St. Basil, the 375 dispute and reception",
+      "More than 300 new notes on people, heresies, Greek terms and Scripture",
+      "A glossary of some 150 names and terms",
+      "English translations of the Greek, Latin and modern phrases",
+      "A topical doctrinal index to the treatise",
       "An index of the Scripture cited"
+    ],
+    "authorities": [
+      {
+        "field": "Primary, Patristic and Historical Editions",
+        "scholars": [
+          "Frank Williams, trans. <i>The Panarion of Epiphanius of Salamis, Book I (Sects 1–46)</i>. Second edition, revised and expanded. Leiden and Boston: Brill, 2009."
+        ]
+      },
+      {
+        "field": "Modern Scholarship",
+        "scholars": [
+          "Timothy D. Barnes. <i>Constantine and Eusebius</i>. Cambridge, MA: Harvard University Press, 1981."
+        ]
+      }
+    ],
+    "backCover": "on-the-holy-spirit-back",
+    "gallery": [
+      {
+        "src": "aplus/on-the-holy-spirit/01-spread-01.webp",
+        "alt": "Interior sample spread showing typography and editorial apparatus"
+      },
+      {
+        "src": "aplus/on-the-holy-spirit/02-spread-02.webp",
+        "alt": "Interior sample spread showing annotated text and page layout"
+      }
     ]
   },
   {
