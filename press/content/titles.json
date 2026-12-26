@@ -7721,9 +7721,12 @@
     ],
     "description": [
       "A documentary edition: the writers of the period speak in their own words, on race and slavery among other things, printed as written for study. Their views are their own.",
-      "Joseph Plumb Martin enlisted in Connecticut in 1776 at fifteen and served to the end of the war, from the retreat from Long Island through Valley Forge and Monmouth to the trenches at Yorktown. In 1830, an old farmer in Maine, he wrote it all down and printed it without his name: \"Great men get great praise, little men, nothing.\" Ethan Allen, captured before Montreal in 1775 and carried in irons to England and back, described his captivity in a 1779 narrative. John Joseph Henry, a Lancaster rifleman of sixteen, marched with Arnold through the wilderness to Quebec, was taken in the assault on the last night of 1775, and wrote of the march in old age.",
-      "This volume prints Martin's <i>Narrative of a Revolutionary Soldier</i>, Allen's <i>Narrative of Colonel Ethan Allen's Captivity</i> and Henry's account of the march, printed in 1812, each whole from its first edition with its author's own notes and spelling. It faces <i>Loyalist Soldiers and the War</i>, where Simcoe of the Queen's Rangers, James Moody, David Fanning and Alexander Chesney describe the same war from the other side.",
-      "This book is No. 44 of Lérins America."
+      "Joseph Plumb Martin, Ethan Allen and John Joseph Henry each wrote down what he did and suffered in the Revolutionary War, and their three narratives are printed here whole.",
+      "Joseph Plumb Martin enlisted in Connecticut as a boy in the summer of 1776. He served six months, enlisted again in April 1777 and stayed until the army was sent home in June 1783. His <i>Narrative of Some of the Adventures, Dangers and Sufferings of a Revolutionary Soldier</i> was printed at Hallowell, Maine, in 1830, without his name. It gives a chapter to each year from 1776 to 1783. Martin tells of the retreat from Long Island, the shelling of Fort Mifflin, the march to Valley Forge, the battle of Monmouth and the mutiny of hungry Connecticut troops in 1780. Of the little notice given to the defence of Fort Mifflin he writes, \"Great men get great praise, little men, nothing.\" At Yorktown he is a sergeant of the Sappers and Miners, who go in front with axes to open a way into a British redoubt.",
+      "Ethan Allen's narrative of his captivity begins with the taking of Fort Ticonderoga in May 1775, where he demanded the fort \"In the name of the great Jehovah, and the Continental Congress.\" He was captured near Montreal that September, sent to England in irons and brought back a prisoner to Halifax and New York. He went into the New York churches where captured soldiers were held and tells of men dying there of hunger, and he charges the British with a plan to destroy them. He was exchanged in May 1778 and wrote the book within a year.",
+      "John Joseph Henry of Lancaster, Pennsylvania, was a rifleman of sixteen when he set out with Benedict Arnold for Quebec in 1775. His <i>Account</i> follows the march up the rivers of Maine and down the Chaudière into Canada, where the food ran out and some of the men boiled their moccasins and chewed the leather. He was taken in the assault on Quebec on the last day of the year and held there until August 1776. Henry was later a judge, and he addressed the story to his children. It was printed in 1812, the year after he died, with a letter by General Michael Simpson and a life of Henry by his daughter.",
+      "Martin's and Henry's texts follow the first editions of 1830 and 1812. Allen's narrative was first printed at Philadelphia in 1779, and the text here is that of the fifth edition (Burlington, 1849), with its publishers' notes. The notes that came with the three texts stand apart from the editors' notes.",
+      "<i>Loyalist Soldiers and the War</i>, Volume 3 of The Loyalists in Their Own Words, has the other side, with John Graves Simcoe of the Queen's Rangers, James Moody, David Fanning and Alexander Chesney. This book is No. 44 of American Paperbacks."
     ],
     "contents": [
       {
@@ -7748,15 +7751,29 @@
       {
         "items": [
           "Glossary",
-          "Index"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on the authors and the campaigns",
-      "Headnotes that place each chapter in the war",
-      "Notes on the people, places, regiments, ranks, weapons and old words",
-      "A glossary and an index"
+      "A new introduction on Martin, Allen and Henry and their campaigns",
+      "A headnote to each of the three narratives",
+      "More than 1,700 notes on people, places, battles, army terms and older words",
+      "A glossary of some 1,100 names and terms",
+      "English translations of the French, Latin, German and other foreign phrases",
+      "An index of the Scripture cited"
+    ],
+    "backCover": "patriot-soldiers-back",
+    "gallery": [
+      {
+        "src": "aplus/patriot-soldiers/01-spread-01.webp",
+        "alt": "Pages 196 and 197, Ethan Allen's Narrative, his march from Longueuil toward Montreal, with the printing's notes and the editors' footnotes"
+      },
+      {
+        "src": "aplus/patriot-soldiers/02-spread-02.webp",
+        "alt": "Pages 434 and 435, Joseph Plumb Martin's Narrative, the campaign of 1781, with the editors' footnotes"
+      }
     ]
   },
   {
