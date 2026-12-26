@@ -7619,9 +7619,14 @@
     ],
     "description": [
       "A documentary edition: the writers of the period speak in their own words, on race and slavery among other things, printed as written for study. Their views are their own.",
-      "The revival George Whitefield preached from Georgia to New England made a people who heard sermons as news, and his heirs filled the American pulpits of the war. This volume opens where Whitefield and John Wesley parted, with Whitefield's <i>Letter to the Reverend Mr. John Wesley</i> of 1740 on free grace, and follows him to his grave at Newburyport in 1770. Jonathan Mayhew's <i>Discourse Concerning Unlimited Submission</i>, preached in Boston in 1750, gave New England its doctrine of resistance. When Wesley put his name to <i>A Calm Address to Our American Colonies</i> in 1775, Caleb Evans and Augustus Toplady answered him. The war sermons of Samuel Langdon, Jacob Duché, Samuel Sherwood, John Witherspoon, Abraham Keteltas and Nathaniel Whitaker follow.",
-      "Every sermon, letter and pamphlet is printed whole from its first printing or the edition of record, with the preachers' own prefaces and notes and their spelling, italics and capitals. The volume faces <i>The Loyalist Pulpit</i>, where Wesley, John Fletcher, Jonathan Boucher and Charles Inglis speak for the King.",
-      "This book is No. 43 of Lérins America."
+      "Thirteen sermons, pamphlets and other pieces are printed here whole. Nine of them are from 1775 to 1777, the first years of the Revolutionary War. The earliest is George Whitefield's <i>Letter to the Reverend Mr. John Wesley</i>, written at his orphan house in Georgia in December 1740. Wesley had preached against the doctrine of election in <i>Free Grace</i>, and Whitefield defends the doctrine.",
+      "Whitefield died at Newburyport, Massachusetts, on 30 September 1770, and Jonathan Parsons preached his funeral sermon, <i>To Live Is Christ, to Die Is Gain</i>, that day. It is printed with the account of the burial, Jedidiah Jewett's exhortation at the grave and Thomas Gibbons's epitaph. A chapter of J. T. Headley's <i>The Chaplains and Clergy of the Revolution</i> (1864) tells of the chaplain Samuel Spring on Benedict Arnold's march to Quebec in 1775. Spring says that the officers had Whitefield's coffin opened and divided his collar and wristbands among them.",
+      "In <i>A Discourse Concerning Unlimited Submission</i> (1750) Jonathan Mayhew of Boston works through Romans 13 and argues that a nation abused by its prince may rise and dethrone him. Mayhew was a critic of Whitefield's preaching and denied election as Whitefield held it.",
+      "In 1775 Wesley told the colonists in <i>A Calm Address</i> that Parliament had a right to tax them. Caleb Evans, a Baptist minister at Bristol, answered him in <i>A Letter to the Rev. Mr. John Wesley</i> and then answered Wesley's defender John Fletcher in <i>A Reply to the Rev. Mr. Fletcher's Vindication</i>. Augustus Toplady leaves the dispute with America to others. His satire <i>An Old Fox Tarr'd and Feather'd</i> sets thirty-one passages of the <i>Calm Address</i> beside Samuel Johnson's <i>Taxation No Tyranny</i> and calls Wesley a plagiarist and a turncoat.",
+      "Six sermons and addresses of the war close the book. Samuel Langdon preached <i>Government Corrupted by Vice, and Recovered by Righteousness</i> to the Provincial Congress of Massachusetts six weeks after Lexington and Concord. Jacob Duché preached <i>The Duty of Standing Fast in Our Spiritual and Temporal Liberties</i> to a battalion of Philadelphia volunteers in July 1775. Samuel Sherwood found America in the twelfth chapter of Revelation in <i>The Church's Flight into the Wilderness</i>. John Witherspoon preached <i>The Dominion of Providence over the Passions of Men</i> at Princeton on 17 May 1776, and that summer he signed the Declaration of Independence. In 1777 Abraham Keteltas argued in <i>God Arising and Pleading His People's Cause</i> that the American cause was God's, and Nathaniel Whitaker published <i>An Antidote against Toryism</i>, on the curse of Meroz, against those who held back from the war.",
+      "Eleven of the pieces follow American and British printings of 1740 to 1777. Toplady's follows his <i>Works</i> of 1825 and Headley's his book of 1864. The writers' own notes stand apart from the editors' notes.",
+      "<i>The Loyalist Pulpit</i>, Volume 2 of The Loyalists in Their Own Words, has the other side, with Wesley's <i>Free Grace</i> and <i>Calm Address</i> and Fletcher's defence of him. This book is No. 43 of American Paperbacks.",
+      "With writings by Jonathan Parsons, Abraham Keteltas, J. T. Headley, Jedidiah Jewett and Thomas Gibbons."
     ],
     "contents": [
       {
@@ -7666,15 +7671,29 @@
       {
         "items": [
           "Glossary",
-          "Index"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on the two evangelists and the two pulpits",
-      "A headnote to each piece giving the day, the place and the text",
-      "Notes on the people, places, Scriptures, doctrines and old words",
-      "A glossary and an index"
+      "A new introduction to Whitefield and the preachers of the American Revolution",
+      "A headnote to each of the thirteen pieces",
+      "More than 2,000 notes on the people, places, events, Scripture and older words",
+      "A glossary of some 600 names and terms",
+      "English translations of the Latin, Greek and other foreign phrases",
+      "An index of the Scripture cited"
+    ],
+    "backCover": "patriot-pulpit-back",
+    "gallery": [
+      {
+        "src": "aplus/patriot-pulpit/01-spread-01.webp",
+        "alt": "Toplady’s An Old Fox Tarr’d and Feather’d, pages 174 and 175, with his notes and the editors’ notes on Wesley and the colonies"
+      },
+      {
+        "src": "aplus/patriot-pulpit/02-spread-02.webp",
+        "alt": "Witherspoon’s The Dominion of Providence, pages 388 and 389, with notes on the war and on Scripture"
+      }
     ]
   },
   {
