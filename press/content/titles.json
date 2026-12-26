@@ -7394,9 +7394,12 @@
       "Captain John Smith’s Generall Historie of Virginia, New-England, and the Summer Isles (1624), printed whole in its six books: the voyages before Jamestown, the founding of Virginia and Pocahontas, the colony to 1624, the Bermudas and the first years of New England."
     ],
     "description": [
-      "Captain John Smith landed with the Virginia Company's colonists on the James River in May 1607. Taken prisoner in the first winter and brought before Powhatan, he was spared, he wrote, when Pocahontas \"got his head in her armes, and laid her owne upon his to save him from death.\" He was president of the council from 1608 until, badly burned by gunpowder, he went home in 1609. In 1614 he mapped the northern coast and named it New England. In 1624 he printed his <i>Generall Historie</i> in London, the story of England's first colonies from the Roanoke voyages of 1584 to that year.",
-      "This edition prints Smith's <i>Generall Historie</i> whole, in his own spelling, from the text of 1624 as reprinted in 1907, with his dedication, his Preface of Four Points, the verses his friends wrote for the book and his marginal notes. Its books cover the voyages before Jamestown, the Chesapeake country and Powhatan's people, the founding of Jamestown, Virginia from the starving time to the end of the Company, the Bermudas and the first years of New England.",
-      "This book is No. 39 of Lérins America."
+      "Captain John Smith's history of the English colonies in Virginia, the Bermudas and New England was published in London in 1624. It is where the story of Pocahontas saving his life was first told in full. Taken prisoner in December 1607 and brought before Powhatan, Smith was about to be clubbed to death, he wrote, when Powhatan's daughter \"got his head in her armes, and laid her owne upon his to save him from death.\"",
+      "The First Book is mostly about Raleigh's colonies at Roanoke, the lost colony among them. The Second describes the Chesapeake country and the people whom Powhatan ruled, with a list of their words. The Third tells the story of Jamestown from its founding in 1607 to Smith's last months there in 1609. He became president of the colony's council and told the settlers that \"he that will not worke shall not eate.\"",
+      "The Fourth Book carries Virginia on to 1624. It covers the hunger that the colonists called the starving time, the marriage of Pocahontas and John Rolfe, her visit to England, the sale of twenty Africans in 1619 and the attack of March 1622 on the English plantations. The Fifth is on the Bermudas, where the <i>Sea Venture</i> was wrecked in 1609. The Sixth is on New England, which Smith mapped and named in 1614, and on the first years of the Plymouth settlers.",
+      "Smith did not see much of what he relates. He shortened and joined the reports of other men, Thomas Hariot, John White, John Rolfe and Edward Winslow among them. The introduction and the notes name the writers of most of these accounts.",
+      "All six Books are printed whole in the old spelling, with Smith's dedication and preface, the verses to him by Samuel Purchas, George Wither and others, and the notes he put in the margins. The first five Books follow the Glasgow reprint of 1907, and the Sixth follows the edition of 1624. The page numbers of 1624 are kept. The maps and portraits are not reprinted.",
+      "This book is No. 39 of American Paperbacks."
     ],
     "contents": [
       {
@@ -7420,15 +7423,27 @@
       {
         "items": [
           "Glossary",
-          "Index"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on Smith, the Virginia Company and the making of the book",
-      "Notes on people, places, ships, offices, Powhatan words and old words",
-      "A glossary of names and terms",
-      "An index"
+      "A new introduction on Smith, the Virginia Company and the sources of the book",
+      "More than 3,100 notes on people, places, ships, old words and Powhatan words",
+      "A glossary of some 1,600 names and terms",
+      "English translations of the Latin, French and Italian phrases"
+    ],
+    "backCover": "generall-historie-of-virginia-back",
+    "gallery": [
+      {
+        "src": "aplus/generall-historie-of-virginia/01-spread-01.webp",
+        "alt": "Pages 66 and 67 of the Second Book, on the climate of Virginia and the entrance to Chesapeake Bay, with Smith's side notes and the editors' footnotes"
+      },
+      {
+        "src": "aplus/generall-historie-of-virginia/02-spread-02.webp",
+        "alt": "Pages 400 and 401 of the Fifth Book, on the soil, fresh water and air of the Bermudas, with footnotes on old words and places"
+      }
     ]
   },
   {
