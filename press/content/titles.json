@@ -8022,7 +8022,7 @@
   {
     "slug": "loyalist-soldiers",
     "title": "Loyalist Soldiers and the War",
-    "subtitle": "Volume 3: Simcoe of the Queen’s Rangers, James Moody, David Fanning and Alexander Chesney, 1776–1783",
+    "subtitle": "Volume 3: Simcoe of the Queen’s Rangers, James Moody, David Fanning and Alexander Chesney, 1775–1783",
     "author": "Loyalist Soldiers",
     "format": "Paperback",
     "listed": "2026-11-27",
@@ -8037,16 +8037,20 @@
       "name": "The Loyalists in Their Own Words",
       "no": 3,
       "volume": "Volume 3",
-      "note": "Loyalist Soldiers and the War, 1776–1783"
+      "note": "Loyalist Soldiers and the War, 1775–1783"
     },
     "lead": [
       "John Graves Simcoe’s Journal of the Operations of the Queen’s Rangers, whole with its appendix, and the narratives of James Moody of New Jersey, David Fanning of North Carolina and Alexander Chesney of South Carolina."
     ],
     "description": [
       "A documentary edition: the writers of the period speak in their own words, on race and slavery among other things, printed as written for study. Their views are their own.",
-      "John Graves Simcoe commanded the Queen's Rangers, a corps of Americans raised for the King, from 1777 to the surrender at Yorktown, and printed their history in 1787: the skirmishes around Philadelphia, the raids in New Jersey, the posts on the Hudson and the campaign in Virginia, with the orders and letters that bear it out. James Moody, a New Jersey farmer driven from his land, turned raider and dispatch carrier and printed his narrative in London in 1783. David Fanning, a Loyalist partisan of North Carolina, took the governor prisoner at Hillsborough in 1781. Alexander Chesney of the South Carolina backcountry served under Major Ferguson at Kings Mountain and wrote his journal in Ireland.",
-      "This volume prints Simcoe's <i>Journal of the Operations of the Queen's Rangers</i> whole with its appendix, and the narratives of Moody, Fanning and Chesney, each whole from its first edition. It faces <i>Patriot Soldiers and the War</i>, where Joseph Plumb Martin, Ethan Allen and John Joseph Henry describe the war from the American side.",
-      "This book is No. 47 of Lérins America."
+      "John Graves Simcoe, James Moody, David Fanning and Alexander Chesney fought for the King in the American Revolution, and each wrote an account of it. The four narratives are printed here together.",
+      "Simcoe was an Englishman and a regular officer. In October 1777 he was given the Queen's Rangers, a corps raised among American Loyalists, and he led it until the surrender at Yorktown. His <i>Journal of the Operations of the Queen's Rangers</i> tells of Hancock's Bridge and the Crooked Billet, the ambush near Kingsbridge, Benedict Arnold's expedition to Virginia and the fight at Spencer's Ordinary, which he calls \"an honourable victory earned by veteran intrepidity.\" The Appendix has his letters and papers and his argument on the hanging of Major John André. He had the <i>Journal</i> printed privately in 1787. In 1791 he became the first lieutenant governor of Upper Canada.",
+      "James Moody was a New Jersey farmer who went to the British lines in April 1777. He took prisoners, was captured in 1780, escaped by night from Washington's camp, and went back to seize the American mails. His brother John was hanged after a plan to carry off the papers of Congress was betrayed. At the end of his <i>Narrative</i> are certificates vouching for him, one of them from William Franklin, the last royal governor of New Jersey.",
+      "David Fanning, a farmer in the South Carolina backcountry, took the King's side in 1775. In July 1781 he was made colonel of the Loyalist militia of two North Carolina counties, and that September he rode into Hillsborough and captured Governor Thomas Burke. He tells of one fight after another and of killings on both sides, and copies out the letters the two sides exchanged. To one offer of peace he answered that he was \"determined to make peace with the sword\" or otherwise, until his enemies \"should become subjects of Great Britain.\" He wrote his preface in New Brunswick in 1790.",
+      "Alexander Chesney came to South Carolina from the north of Ireland as a boy. His journal is in part a family record, from his birth in 1756 to 1820. Arrested in 1776 for guiding Loyalists, he joined the American army to save his father's family from ruin. He later fought for the King under Major Patrick Ferguson and was taken at King's Mountain. After the war he pressed his claim in London and became a customs officer in County Down.",
+      "Simcoe's text is that of the New York reprint of 1844. Its ten engraved plans are not reproduced. Moody's follows the second edition of 1783 as reprinted in 1865 with his last corrections and his own notes. Fanning's is from <i>The State Records of North Carolina</i> (1907). Some letters and speeches listed in Fanning's index are missing from that printing. Chesney's is from the first edition (1921).",
+      "The same war is told from the Patriot side in <i>Patriot Soldiers and the War</i>, Volume 3 of The Patriots in Their Own Words, by Joseph Plumb Martin, Ethan Allen and John Joseph Henry. This book is No. 47 of American Paperbacks."
     ],
     "contents": [
       {
@@ -8062,25 +8066,39 @@
         ]
       },
       {
-        "part": "Part Two. Partisans and Spies, 1776-1783",
+        "part": "Part Two. Partisans and Spies, 1775-1783",
         "items": [
           "James Moody, Lieut. James Moody’s Narrative of His Exertions and Sufferings, with the Appendix (1783)",
-          "David Fanning, The Narrative of Colonel David Fanning (written c. 1790)",
+          "David Fanning, The Narrative of Colonel David Fanning, Written by Himself (1790)",
           "Alexander Chesney, The Journal of Alexander Chesney (written c. 1820)"
         ]
       },
       {
         "items": [
           "Glossary",
-          "Index"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on the authors, their corps and what became of them",
-      "Headnotes that place each chapter in the war",
-      "Notes on the people, places, regiments, ranks and old words",
-      "A glossary and an index"
+      "A new introduction on four men who fought for the King in the Revolution",
+      "A headnote to each of the four narratives",
+      "More than 1,900 notes on people, places, battles, army terms and older words",
+      "A glossary of some 1,200 names and terms",
+      "English translations of the French, Latin and other foreign phrases",
+      "An index of the Scripture cited"
+    ],
+    "backCover": "loyalist-soldiers-back",
+    "gallery": [
+      {
+        "src": "aplus/loyalist-soldiers/01-spread-01.webp",
+        "alt": "Pages 202 and 203, the Appendix to Simcoe's Journal, the officers' petition for rank in the army and a letter in French from Colonel Wurmb, with the editors' footnotes"
+      },
+      {
+        "src": "aplus/loyalist-soldiers/02-spread-02.webp",
+        "alt": "Pages 264 and 265, James Moody's Narrative, why a New Jersey farmer took the King's side, with the editors' footnotes"
+      }
     ]
   },
   {
