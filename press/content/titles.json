@@ -7522,9 +7522,11 @@
     ],
     "description": [
       "A documentary edition: the writers of the period speak in their own words, on race and slavery among other things, printed as written for study. Their views are their own.",
-      "In 1767 and 1768 John Dickinson, a Philadelphia lawyer writing as a farmer, argued against the Townshend duties in his <i>Letters from a Farmer in Pennsylvania</i>: \"Let these truths be indelibly impressed on our minds, that we cannot be HAPPY, without being FREE.\" In the autumn of 1774 the First Continental Congress set out its declaration of rights, its Association to stop all trade with Britain, its addresses and its petition to the King. Alexander Hamilton, a student of nineteen, answered the Westchester Farmer in <i>A Full Vindication of the Measures of the Congress</i> and <i>The Farmer Refuted</i>, and John Adams answered Massachusettensis in the letters of <i>Novanglus</i>.",
-      "This volume runs from 1767 to July 1775, when the Congress issued its <i>Declaration of the Causes and Necessity of Taking Up Arms</i>. Each piece is printed whole, from the edition its first readers had or the government's printing of the <i>Journals of the Continental Congress</i>. It faces the first volume of The Loyalists in Their Own Words, where Massachusettensis is printed whole, so each of Adams's letters can be set beside the one it answers.",
-      "This book is No. 42 of Lérins America."
+      "Eleven pieces of the colonists' case against Parliament are printed here whole. The first is John Dickinson's <i>Letters from a Farmer in Pennsylvania</i>, twelve letters that began to appear in a Philadelphia newspaper in December 1767. Dickinson was a lawyer who signed himself \"A Farmer.\" He argued against the act that stopped the New York assembly from passing laws and against the new duties on glass, lead, paint, paper and tea. Nineteen of the twenty-three English-language newspapers in the colonies printed some or all of the letters.",
+      "The First Continental Congress met at Philadelphia in September 1774. Six of its papers are here. They are the Declaration and Resolves, the Association to stop trade with Britain, the addresses to the people of Great Britain, to the colonies and to Quebec, and the petition to the King. John Jay drafted the address to Great Britain and, by Jay's account, Richard Henry Lee the one to the colonies. Dickinson drafted the letter to Quebec and most of the petition.",
+      "Alexander Hamilton was a student at King's College in New York when he wrote <i>A Full Vindication of the Measures of the Congress</i> and <i>The Farmer Refuted</i>. Both answer Samuel Seabury, who wrote as A. W. Farmer and is often called the Westchester Farmer. John Adams answered Massachusettensis, the Loyalist lawyer Daniel Leonard, in the <i>Boston Gazette</i> from January to April 1775. His twelve letters, signed Novanglus, are printed with the preface he wrote for them in 1819. The last piece is the Declaration of the Causes and Necessity of Taking Up Arms, which Congress adopted on 6 July 1775. Thomas Jefferson wrote a draft of it and Dickinson recast it.",
+      "Dickinson's letters follow the Philadelphia edition of 1768, Hamilton's pamphlets the Federal Edition of his <i>Works</i> (1904) and Adams's letters the Boston edition of 1819. The papers of Congress follow <i>American Archives</i> (1837), the <i>Journals of the Continental Congress</i> (1904 and 1905) and, for the Declaration and Resolves, <i>Documents Illustrative of the Formation of the Union of the American States</i> (1927). The notes that Dickinson and Hamilton wrote to their own works are kept.",
+      "Volume 1 of The Loyalists in Their Own Words has the other side, with the letters of Massachusettensis and the pamphlets of the Westchester Farmer. This book is No. 42 of American Paperbacks."
     ],
     "contents": [
       {
@@ -7567,16 +7569,29 @@
       {
         "items": [
           "Glossary",
-          "Index"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on the authors and the controversy",
-      "A headnote to each piece naming the writing it answers",
-      "Notes on the people, places, offices, statutes and old words",
-      "Notes giving the page of the facing volume where a quoted opponent appears",
-      "A glossary and an index"
+      "A new introduction on the writers, both Congresses and the dispute with Britain",
+      "A headnote to each of the eleven pieces",
+      "More than 1,900 notes on the people, places, statutes, events and older words",
+      "A glossary of some 900 names and terms",
+      "English translations of the Latin and French phrases",
+      "An index of the Scripture cited"
+    ],
+    "backCover": "patriot-pamphlets-back",
+    "gallery": [
+      {
+        "src": "aplus/patriot-pamphlets/01-spread-01.webp",
+        "alt": "Pages 38 and 39, Letter VI of John Dickinson's Letters from a Farmer, with his own note and the editors' footnotes"
+      },
+      {
+        "src": "aplus/patriot-pamphlets/02-spread-02.webp",
+        "alt": "Pages 352 and 353, John Adams as Novanglus on the Boston newspapers, with the editors' footnotes"
+      }
     ]
   },
   {
