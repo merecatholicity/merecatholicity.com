@@ -7889,13 +7889,18 @@
       "note": "The Loyalist Pulpit, 1739–1782"
     },
     "lead": [
-      "The pulpit of the King’s side, 1739 to 1782, framed by the quarrel of Wesley and Whitefield: Wesley’s Free Grace and his sermon on Whitefield’s death, Jonathan Boucher’s discourses on the American episcopate and on civil liberty, Wesley’s Calm Address with Johnson’s Taxation No Tyranny and all his American tracts, Fletcher’s Vindication, Duché’s letter to Washington and Inglis’s sermon on honouring the King."
+      "The pulpit of the King’s side, 1739 to 1782, framed by the quarrel of Wesley and Whitefield: Wesley’s Free Grace and his sermon on Whitefield’s death, Jonathan Boucher’s discourses on the American episcopate and on civil liberty, Wesley’s Calm Address and his other tracts on liberty, slavery and the war, Johnson’s Taxation No Tyranny, Fletcher’s Vindication, Duché’s letter to Washington and Inglis’s sermon on honouring the King."
     ],
     "description": [
       "A documentary edition: the writers of the period speak in their own words, on race and slavery among other things, printed as written for study. Their views are their own.",
-      "John Wesley and George Whitefield parted in 1740 over predestination, when Wesley preached <i>Free Grace</i> and Whitefield answered him. Thirty years later Wesley preached his friend's funeral sermon in London. When the colonies took up arms, Wesley took the King's side, and his <i>Calm Address to Our American Colonies</i> of 1775 drew much of its matter from Samuel Johnson's <i>Taxation No Tyranny</i>. John Fletcher defended it against Caleb Evans. In America Jonathan Boucher preached for an American episcopate and on civil liberty before he sailed for England, Jacob Duché wrote from occupied Philadelphia begging Washington to end the war, and Charles Inglis preached in New York in 1780 on the duty of honouring the King.",
-      "Every sermon, tract and letter is printed whole from its first printing or the edition of record, with the authors' own prefaces and notes. Wesley's <i>Calm Address</i> is printed beside Johnson's pamphlet, with all of Wesley's American tracts from his collected <i>Works</i>. The volume faces <i>The Patriot Pulpit</i>, where Whitefield, Mayhew, Witherspoon, Evans and Toplady speak for the American cause.",
-      "This book is No. 46 of Lérins America."
+      "The pieces date from 1739 to 1782, and each is printed whole. John Wesley, the leader of the Methodists, wrote twelve of them. Wesley, John Fletcher and Samuel Johnson, the author of the <i>Dictionary</i>, argued for the King's side from England. Jonathan Boucher, Charles Inglis and Jacob Duché were clergymen of the Church of England in America.",
+      "Wesley preached <i>Free Grace</i> at Bristol in 1739 against the doctrine of predestination. George Whitefield, who held the doctrine, answered him, and the two parted over it in 1741. The hymn printed with the sermon, <i>Universal Redemption</i>, is usually given to Charles Wesley. When Whitefield died in 1770, Wesley preached his funeral sermon in London.",
+      "Boucher's <i>On the American Episcopate</i> asks for a bishop in the colonies, which had none. <i>On Civil Liberty</i> answers a sermon that Duché had preached for the American cause. In 1775 armed men kept Boucher from preaching in his own church in Maryland. He came back the following Sunday and preached <i>A Farewell Sermon</i>. He printed the three discourses in London in 1797 with notes of his own.",
+      "Wesley's <i>Thoughts upon Liberty</i> and <i>Thoughts Concerning the Origin of Power</i> date from 1772, and <i>Thoughts upon Slavery</i> (1774) attacks slavery and the slave trade. In <i>A Calm Address to Our American Colonies</i> (1775) he told the colonists that Parliament had a right to tax them. Its first seven sections are the argument of Johnson's <i>Taxation No Tyranny</i>, much of it in Johnson's words, and this book prints Johnson's pamphlet just before it. Fletcher defended Wesley in <i>A Vindication</i>, three letters to the Baptist minister Caleb Evans.",
+      "In <i>Some Observations on Liberty</i> Wesley answers Richard Price, a Dissenting minister who had written for the colonies. <i>A Seasonable Address</i> (1776) takes the war for God's judgment on the nation. Wesley then wrote <i>A Calm Address to the Inhabitants of England</i> (1777), <i>A Serious Address</i> to the English again and <i>A Compassionate Address</i> to the Irish (both 1778). The last of his tracts, of 1782, asks <i>How Far Is It the Duty of a Christian Minister to Preach Politics?</i>",
+      "Duché had preached for the American cause and served as chaplain to Congress. On 8 October 1777, with the British army in Philadelphia, he wrote to George Washington and asked him to have the Declaration of Independence withdrawn and to seek terms. Inglis preached <i>The Duty of Honouring the King</i> in New York on 30 January 1780, the day the Church kept for the death of Charles I.",
+      "Most of Wesley's pieces follow the London edition of his <i>Works</i> of 1872. Duché's letter follows the one in his own hand, and the other texts follow printings of 1739 to 1797. The notes that came with the texts, most of them by Boucher and Inglis, are kept apart from the editors' notes.",
+      "<i>The Patriot Pulpit</i>, Volume 2 of The Patriots in Their Own Words, has the other side, with Whitefield's answer to <i>Free Grace</i>, the replies of Evans and Augustus Toplady to Wesley and the sermon by Duché that Boucher answers."
     ],
     "contents": [
       {
@@ -7907,7 +7912,7 @@
       {
         "part": "Part One. Free Grace and the Two Evangelists, 1739-1770",
         "items": [
-          "John Wesley, Free Grace: A Sermon Preached at Bristol, with Charles Wesley’s Hymn on Universal Redemption (1739)",
+          "John Wesley, Free Grace: A Sermon Preached at Bristol, with the Hymn Universal Redemption (1739)",
           "John Wesley, A Sermon on the Death of the Rev. Mr. George Whitefield (1770)"
         ]
       },
@@ -7946,15 +7951,29 @@
       {
         "items": [
           "Glossary",
-          "Index"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on the two evangelists and the two pulpits",
-      "A headnote to each piece giving the day, the place and the occasion",
-      "Notes on the people, places, Scriptures, doctrines and old words",
-      "A glossary and an index"
+      "A new introduction to Wesley and the Loyalist clergy of the American Revolution",
+      "A headnote to each of the nineteen sermons, tracts and letters",
+      "More than 2,500 notes on the people, places, events, Scripture and older words",
+      "A glossary of some 600 names and terms",
+      "English translations of the Latin, Greek and French phrases",
+      "An index of the Scripture cited"
+    ],
+    "backCover": "loyalist-pulpit-back",
+    "gallery": [
+      {
+        "src": "aplus/loyalist-pulpit/01-spread-01.webp",
+        "alt": "Pages 216 and 217, John Wesley's Thoughts Concerning the Origin of Power with notes on Greek and Roman government"
+      },
+      {
+        "src": "aplus/loyalist-pulpit/02-spread-02.webp",
+        "alt": "Pages 440 and 441, John Fletcher's A Vindication, the third letter, with his own notes and the editors' notes below them"
+      }
     ]
   },
   {
