@@ -7460,12 +7460,15 @@
       "part": "colonies"
     },
     "lead": [
-      "William Bradford’s Of Plymouth Plantation (in his own spelling, Of Plimoth Plantation) printed whole from the manuscript edition of 1898: the Scrooby church and the years at Leiden, the Mayflower and the Compact, and the annals of Plymouth to 1647, with Bradford’s list of the first comers."
+      "William Bradford’s Of Plymouth Plantation (in his own spelling, Of Plimoth Plantation) printed whole from the Boston edition of 1898: the Scrooby church and the years at Leiden, the Mayflower and the Compact, and the annals of Plymouth to 1646, with Bradford’s list of the first comers."
     ],
     "description": [
-      "William Bradford, of the Scrooby congregation that left England for Holland in 1608, crossed in the Mayflower in 1620 and was governor of Plymouth in most years from 1621 until his death in 1657. About 1630 he began the colony's history. His First Book tells why the church left England and recounts its years at Leiden and the voyage to the landing at Cape Cod. His Second Book follows Plymouth year by year, from the Compact and the first winter through Squanto and Massasoit, Merrymount, the debts to the London partners and the Pequot War, to 1647. \"As one small candle may light a thousand,\" he wrote, \"so ye light here kindled hath shone to many.\"",
-      "This edition prints Bradford's history whole from the Commonwealth of Massachusetts edition of 1898, printed from the manuscript after it returned from the Bishop of London's library in 1897. It keeps his notes, spelling and abbreviations, the letters and agreements he copied into his pages, the royal commission of 1634, and his list of those who came in the Mayflower and what had become of each family by 1650.",
-      "This book is No. 40 of Lérins America."
+      "William Bradford's history of the Pilgrims tells of their church in the north of England and follows the Plymouth colony to 1646. Bradford joined that church as a young man, when it met at William Brewster's house at Scrooby in Nottinghamshire. He went with it to Holland in 1608, crossed the ocean in the <i>Mayflower</i> in 1620 and was chosen governor of Plymouth in the spring of 1621. He was governor in all but five of the years from then until his death in 1657. About 1630 he began to write the history, so that the settlers' children \"may see with what difficulties their fathers wrastled in going through these things.\"",
+      "The First Book tells why the congregation broke with the Church of England, how it got away to Holland in secret, and why part of it left Leiden after nearly twelve years. When they set out, Bradford says, \"they knew they were pilgrimes.\" The First Book then follows the <i>Mayflower</i> to Cape Cod and ends in December 1620, when the settlers began to build.",
+      "The Second Book goes year by year from the agreement now called the Mayflower Compact to 1646. More than half of the company died in the first sickness. Squanto showed the survivors how to plant corn and where to fish. In 1623 each family was assigned a parcel of land on which to plant corn for itself, and Bradford explains why he thought that planting in common had failed. He writes of Massasoit, of Thomas Morton's maypole at Merrymount, of Roger Williams and of the long debts to the London merchants. He tells of the Pequot War of 1637 and of the families who moved away and left the first church \"like an anciente mother, growne olde, and forsaken of her children.\"",
+      "Letters, agreements and other papers make up more than a third of the history. Bradford copied them into his pages, and John Robinson, Robert Cushman, Thomas Weston and James Sherley are among their writers.",
+      "The history is printed whole, with Bradford's own notes, from the edition published at Boston in 1898 by order of the General Court of Massachusetts. The old spelling and the abbreviations are kept, with \"ye\" for \"the\" and \"yt\" for \"that.\" The appendix has Bradford's list of the <i>Mayflower</i> passengers, with what had become of each household by 1650, and the King's commission of 1634 for the government of the colonies.",
+      "This book is No. 40 of American Paperbacks."
     ],
     "contents": [
       {
@@ -7478,7 +7481,7 @@
         "part": "Of Plymouth Plantation, by William Bradford",
         "items": [
           "The First Book: The Church at Scrooby and Leiden and the Voyage, 1606-1620",
-          "The Second Book: The Annals of Plymouth, 1620-1647",
+          "The Second Book: The Annals of Plymouth, 1620-1646",
           "The Names of Those Which Came Over First, in the Year 1620, with Their Decreasings and Increasings (1650)",
           "The Commission for Regulating Plantations (1634)"
         ]
@@ -7486,15 +7489,28 @@
       {
         "items": [
           "Glossary",
-          "Index"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on Bradford, Scrooby, Leiden and the manuscript",
-      "Notes on people, places, ships, money, Scripture and old words",
-      "A glossary of names and terms",
-      "An index"
+      "A new introduction on Bradford, his church and the story of the manuscript",
+      "More than 2,600 notes on people, places, ships, money, Scripture and old words",
+      "A glossary of some 1,300 names and terms",
+      "English translations of the Latin, Dutch and other foreign phrases",
+      "An index of the Scripture cited"
+    ],
+    "backCover": "of-plymouth-plantation-back",
+    "gallery": [
+      {
+        "src": "aplus/of-plymouth-plantation/01-spread-01.webp",
+        "alt": "Pages 196 and 197 of the Second Book, 1624, from the colony's answer about the minister John Lyford, with the editors' notes on the Scripture and old words"
+      },
+      {
+        "src": "aplus/of-plymouth-plantation/02-spread-02.webp",
+        "alt": "Pages 276 and 277 of the Second Book, 1629, a letter on the choosing of a pastor and a teacher at Salem, with the editors' notes on the church and the men named"
+      }
     ]
   },
   {
