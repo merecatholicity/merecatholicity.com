@@ -4887,19 +4887,31 @@
       "part": "founding"
     },
     "lead": [
-      "Thomas Paine’s pamphlet of January 1776 for American independence, and the sixteen papers he wrote through the war that followed."
+      "Thomas Paine’s pamphlet of January 1776 for American independence, and the sixteen papers he wrote from December 1776 to December 1783."
     ],
     "description": [
-      "Thomas Paine came to Philadelphia from England in 1774 with a letter of introduction from Benjamin Franklin. In January 1776, with the colonies at war with Britain but still professing loyalty to the King, he published <i>Common Sense</i>, which attacks monarchy and hereditary succession, argues that reconciliation with Britain is impossible and against America’s interest, and sets out a plan of continental government. It was read aloud in taverns and camps. <i>The American Crisis</i> is the series of papers he wrote from December 1776 to 1783. The first, which opens “These are the times that try men’s souls,” was read to Washington’s army before it crossed the Delaware.",
-      "It prints both works whole: <i>Common Sense</i> in the enlarged edition of February 1776, with its Appendix and its Address to the Quakers, and <i>The American Crisis</i> in all its numbers, as Paine dated them.",
-      "This book is No. 8 of Lérins America."
+      "Thomas Paine had been in America a little over a year when <i>Common Sense</i> was printed at Philadelphia in January 1776, without his name. The colonies were at war with George III but had not declared independence. Paine argued that no man has a right by birth to rule others, and quoted the Bible's accounts of Gideon and Samuel against monarchy. He held that reconciliation with Britain would end in revolt, and he offered a plan for a Congress and a charter in which the law would be king.",
+      "<i>The American Crisis</i> is the series of sixteen papers he wrote from December 1776 to December 1783. The first begins \"These are the times that try men's souls.\" It was printed a week before Washington took the Hessian garrison at Trenton. In the papers that followed Paine told Lord Howe, General Howe, the British commissioners and the people of England that America could not be conquered. He told Americans what the war cost and why they should pay taxes for it. The last two, of 1783, are on the peace and the union of the States.",
+      "Both works are printed whole. <i>Common Sense</i> is the enlarged text of February 1776 as John Carter reprinted it at Providence that year, with Paine's Introduction, his Appendix, his address to the Quakers and the Addition on the cost of a navy. It keeps the spelling, capitals and italics of Carter's reprint. <i>The American Crisis</i> follows the first volume of <i>The Writings of Thomas Paine</i>, edited by Moncure Daniel Conway (1894), with some spellings and verb forms modernized. Paine's own notes are set apart from the editors' notes. Conway's introduction and notes are not included.",
+      "The introduction tells how Paine came to write each work and how James Chalmers and Charles Inglis argued against <i>Common Sense</i>. It quotes what George Washington and John Adams wrote of the pamphlet in the first months of 1776.",
+      "This book is No. 8 of American Paperbacks."
     ],
     "points": [
-      "A new introduction on Paine’s life and the reception of his pamphlets",
-      "Notes on the persons, battles and events he names",
-      "Notes on the British ministers and loyalist writers he answers",
-      "A glossary of names and old words",
-      "An index"
+      "A new introduction on Paine, both works and the replies to <i>Common Sense</i>",
+      "More than 1,000 notes on people, battles, laws, money and old words",
+      "A glossary of some 700 names and terms",
+      "An index of the Scripture cited in the text and the notes"
+    ],
+    "backCover": "common-sense-the-american-crisis-back",
+    "gallery": [
+      {
+        "src": "aplus/common-sense-the-american-crisis/01-spread-01.webp",
+        "alt": "Pages 60 and 61 of Common Sense, the address to the Quakers, with Paine's note quoting Barclay and the editors' notes on William Penn's laws, Thomas Gage and Robert Barclay"
+      },
+      {
+        "src": "aplus/common-sense-the-american-crisis/02-spread-02.webp",
+        "alt": "Pages 188 and 189 of The American Crisis, No. VII, to the people of England, where Paine tells how he came to write, with notes on the opposition in Parliament and Paine's landing at Philadelphia"
+      }
     ]
   },
   {
