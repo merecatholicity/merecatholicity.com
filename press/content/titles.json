@@ -3443,20 +3443,33 @@
       "Fifty homilies on prayer, grace and the indwelling of the Holy Spirit in the soul, handed down under the name of Macarius the Egyptian, a desert father of the fourth century."
     ],
     "description": [
-      "The <i>Fifty Spiritual Homilies</i> have come down in Greek under the name of Macarius of Egypt, a monk of Scetis in the fourth century. They are sermons, letters and answers to questions, written for monks and for those who sought their counsel, and many modern scholars hold that they come from an unknown author in Syria or Mesopotamia in the later fourth century. They speak of the soul as darkened by the sin that entered with Adam, and of the Holy Spirit as the power that cleanses it, dwelling in the heart and bringing the believer to a living knowledge of Christ. They call for constant prayer and watchfulness, and they describe the inner warfare of the soul and its growth. They were read in Eastern monasticism, and John Wesley printed extracts from them in 1749.",
-      "This edition prints the homilies in the translation of A. J. Mason, first published as <i>Fifty Spiritual Homilies of St. Macarius the Egyptian</i> in 1921, in the Translations of Christian Literature of the Society for Promoting Christian Knowledge.",
-      "This book is No. 9 of Lérins Fathers."
+      "The <i>Fifty Spiritual Homilies</i> are fifty Greek discourses, including nine question-and-answer exchanges and a closing letter, addressed to monks and seekers on the life of the heart. Transmitted under the name of St. Macarius the Egyptian, a fourth-century desert father of Scetis, the homilies open with Ezekiel's vision of the Cherubim chariot. That vision pictures the soul governed by Christ. They examine the darkness left by Adam's disobedience, the struggle between sin and grace, human choice, watchful prayer, and the resurrection of the body. A Byzantine digest of the homilies entered the <i>Philokalia</i>, and John Wesley abridged Thomas Haywood's 1721 English translation in 1749. In 1920 Louis Villecourt and André Wilmart linked passages in the homilies to Messalian propositions, and later scholars have debated whether the collection arose in fourth-century Syria or Mesopotamia.",
+      "This edition prints A. J. Mason's English translation from <i>Fifty Spiritual Homilies of St. Macarius the Egyptian</i> (SPCK and Macmillan, 1921). It includes Mason's dedication, introduction, additional note, footnotes, and the translated homily summaries. The 1921 page numbers appear in the margin, since Mason's own references cite them. The editors' notes are set apart from Mason's to explain the people, Greek terms, and patristic parallels. They quote cited Scripture in the King James Version, the Douay-Rheims Bible for deuterocanonical books and occasional comparisons, and Brenton's Septuagint where the Greek Old Testament differs from the Hebrew.",
+      "This book is No. 9 of Lérins Fathers, from Lérins Press."
     ],
     "points": [
-      "A new introduction on the homilies and the question of their origin",
-      "Explanatory notes on the monastic life of Egypt and Syria",
-      "A glossary of names and terms",
-      "An index of the Scripture cited"
+      "A new introduction on Macarius, the authorship question, and the text",
+      "More than 1,200 new explanatory notes on people, Greek terms, and Scripture",
+      "A glossary of some 200 names and terms",
+      "English translations of the Greek, Latin, and Syriac phrases",
+      "An index of the Scripture cited",
+      "A doctrinal index arranged by theological topic"
     ],
     "alsoIn": [
       {
         "collection": "lerins-devotions",
         "part": "early"
+      }
+    ],
+    "backCover": "fifty-spiritual-homilies-back",
+    "gallery": [
+      {
+        "src": "aplus/fifty-spiritual-homilies/01-spread-01.webp",
+        "alt": "Interior sample spread showing typography and editorial apparatus"
+      },
+      {
+        "src": "aplus/fifty-spiritual-homilies/02-spread-02.webp",
+        "alt": "Interior sample spread showing annotated text and page layout"
       }
     ]
   },
