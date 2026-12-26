@@ -7765,9 +7765,12 @@
     ],
     "description": [
       "A documentary edition: the writers of the period speak in their own words, on race and slavery among other things, printed as written for study. Their views are their own.",
-      "In January 1773 Governor Thomas Hutchinson told the Massachusetts General Court that he knew \"of no line that can be drawn between the supreme authority of Parliament and the total independence of the colonies.\" The Anglican rector Samuel Seabury, as the Westchester Farmer, wrote against the Congress and its committees in 1774 and 1775. Thomas Bradbury Chandler weighed what a war would cost, and Joseph Galloway printed the Plan of Union the First Continental Congress struck from its minutes. Daniel Leonard, writing as Massachusettensis, made the case for Parliament and the Crown that John Adams answered as Novanglus. In 1776 Charles Inglis answered <i>Common Sense</i> in <i>The True Interest of America</i>, and Hutchinson went through the Declaration of Independence charge by charge in his <i>Strictures</i>.",
-      "Each piece is printed whole from its first printing or the edition of record. It faces the first volume of The Patriots in Their Own Words, where Dickinson, Hamilton, Adams and the Continental Congress make the other case, so that each pamphlet can be read beside the one that answers it.",
-      "This book is No. 45 of Lérins America."
+      "Six Loyalists, colonists who held to the King in the American Revolution, wrote the twelve pieces in this book, and each is printed whole. The first two are speeches that Thomas Hutchinson, the governor of Massachusetts, made to his legislature in January and February 1773. He told its two houses that he knew of no line between the supreme authority of Parliament and the total independence of the colonies.",
+      "Samuel Seabury, a clergyman in Westchester, New York, wrote four pamphlets against the Continental Congress between November 1774 and January 1775. He signed the first three \"A. W. Farmer\" and is often called the Westchester Farmer. He addressed them in turn to the farmers of the province, to the merchants of New York City, to Alexander Hamilton (who had answered him) and to the New York assembly. In <i>A Friendly Address to All Reasonable Americans</i> Thomas Bradbury Chandler, a rector in New Jersey, takes up the colonies' complaints one at a time and sets out what a war with Britain would bring.",
+      "Joseph Galloway of Pennsylvania sat in the Congress of 1774 and laid before it a plan for an American legislature joined to Parliament. He prints the plan in <i>A Candid Examination</i> and defends it in <i>A Reply to an Address</i>. Daniel Leonard, a lawyer of Taunton, wrote seventeen letters for a Boston newspaper from December 1774 to April 1775 under the name <i>Massachusettensis</i>. John Adams answered them as Novanglus, and Leonard's later letters reply to Adams.",
+      "In 1776 Charles Inglis, assistant to the rector of Trinity Church in New York, answered Thomas Paine's <i>Common Sense</i> in <i>The True Interest of America</i>. A crowd took the copies of the first printing and burned them. Hutchinson, by then in London, goes through the charges of the Declaration of Independence in his <i>Strictures</i>. In it he asks the delegates of Maryland, Virginia and the Carolinas how their constituents justify depriving more than a hundred thousand Africans of their rights to liberty and the pursuit of happiness.",
+      "The texts follow Boston, New York, Philadelphia and London printings of 1773 to 1776. The notes that Seabury, Chandler, Galloway and Inglis printed with their pamphlets are kept.",
+      "Volume 1 of The Patriots in Their Own Words has the other side, with Hamilton's two answers to Seabury and Adams's letters of Novanglus. This book is No. 45 of American Paperbacks."
     ],
     "contents": [
       {
@@ -7821,16 +7824,29 @@
       {
         "items": [
           "Glossary",
-          "Index"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on the authors and their fortunes in the war and after",
-      "A headnote to each piece naming the writing it answers",
-      "Notes on the people, places, offices, statutes and old words",
-      "Notes giving the page of the facing volume where a quoted opponent appears",
-      "A glossary and an index"
+      "A new introduction to six Loyalists of the American Revolution and their case",
+      "A headnote to each of the twelve pieces",
+      "More than 2,000 notes on the people, places, statutes, events and older words",
+      "A glossary of nearly 600 names and terms",
+      "English translations of the Latin and French phrases",
+      "An index of the Scripture cited"
+    ],
+    "backCover": "loyalist-pamphlets-back",
+    "gallery": [
+      {
+        "src": "aplus/loyalist-pamphlets/01-spread-01.webp",
+        "alt": "Pages 196 and 197, Thomas Bradbury Chandler's A Friendly Address, with his own long note and the editors' footnotes"
+      },
+      {
+        "src": "aplus/loyalist-pamphlets/02-spread-02.webp",
+        "alt": "Pages 436 and 437, Daniel Leonard's Massachusettensis, Letter XVII, with the editors' footnotes"
+      }
     ]
   },
   {
