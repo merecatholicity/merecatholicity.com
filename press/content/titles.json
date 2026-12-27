@@ -8459,7 +8459,7 @@
   {
     "slug": "be-always-sure-youre-right",
     "title": "Be Always Sure You’re Right, Then Go Ahead",
-    "subtitle": "Volume 2: Crockett, the Alamo, Kit Carson and the Overland Trail, 1810–1852",
+    "subtitle": "Volume 2: Crockett, the Alamo, Kit Carson and the Overland Trail, 1810–1856",
     "author": "David Crockett, Black Hawk, Kit Carson and Others",
     "format": "Paperback",
     "listed": "2026-11-27",
@@ -8480,9 +8480,15 @@
       "David Crockett’s Narrative of his life, Black Hawk’s own story, Travis’s letter from the Alamo, Kit Carson’s dictated memoir, and the pioneers of the Oregon Trail, the Donner Party and the California mines."
     ],
     "description": [
-      "This volume follows the frontier from the Wabash to the Pacific. It opens at Vincennes in 1810 with Tecumseh's warning to Governor William Henry Harrison, and at Chicago in 1812 with the evacuation of Fort Dearborn. At its centre is David Crockett's <i>Narrative</i> of 1834, by the mounted rifleman of the Creek War, bear hunter and congressman who lived by his title-page motto, \"Be always sure you're right, then go ahead!\" Black Hawk recounts his war of 1832 as he dictated it after his surrender. Texas speaks in Travis's letter from the Alamo, Sam Houston's report of San Jacinto and Rachel Plummer's narrative of her captivity among the Comanches.",
-      "Kit Carson tells his life as a trapper, guide and soldier, Jesse Applegate rides with the cow column of 1843 on the way to Oregon, Virginia Reed remembers the Donner Party, and Dame Shirley writes home from the gold diggings. Every piece is printed whole, from its first edition or the edition that first printed the author's own text, with the spelling and plain speech of the frontier kept.",
-      "This book is No. 51 of Lérins America."
+      "David Crockett, Black Hawk and Kit Carson tell their own lives, and William Barret Travis writes from the Alamo. With seven other writings, theirs follow the American frontier from a council at Vincennes in 1810 to the Oregon road, the Donner party and the California gold camps.",
+      "The <i>Narrative</i> of 1834 by David Crockett, familiarly called Davy, is printed whole. He is hired out at twelve to help drive cattle to Virginia, runs away from home, fights in the Creek War, hunts bears in West Tennessee and goes to Congress. \"Most of authors seek fame, but I seek for justice,\" he writes. He tells why he voted against the bill to remove the Indians beyond the Mississippi, and says that he will not wear a collar engraved \"MY DOG. ANDREW JACKSON.\" The motto on his title page, \"Be always sure you're right—THEN GO AHEAD!\", gives this book its name.",
+      "Black Hawk's <i>Life</i> follows the first edition of 1833. He told it in Sauk in 1833, the year after the Black Hawk War, and Antoine LeClaire put it into English. \"My reason teaches me that land cannot be sold,\" he says. He describes the corn planting and the crane dance at his village on Rock River, and the war of 1832, which ended at the mouth of the Bad Axe River on the Mississippi.",
+      "Two shorter pieces come from the years around the War of 1812. Tecumseh tells Governor William Henry Harrison that the Indians should hold their land as \"the common property of the whole.\" Juliette Kinzie tells of the attack on the garrison and families who marched out of Fort Dearborn at Chicago, as two women of her family remembered it.",
+      "From Texas in 1836 come William Barret Travis's letter from the Alamo, \"I shall never surrender or retreat,\" and Sam Houston's report of San Jacinto, where his army took the Mexican camp in \"about eighteen minutes.\" Rachel Plummer was seventeen when Comanche and other warriors attacked Fort Parker and carried her off. She wrote of her captivity among them, her ransom and her return to her father's house, twenty-one months after she was taken. Her narrative follows a reprint of 1926 made from a damaged copy, and some of her words may be lost.",
+      "Kit Carson dictated his story in 1856 or 1857. He traps beaver in the Rocky Mountains, guides John C. Frémont, slips through the lines of the Californians by night after the fight at San Pasqual, and tracks the Jicarilla Apache who had carried off a Mrs. White. Jesse Applegate follows a wagon train and its cattle through one day on the way to Oregon in 1843. Virginia Reed Murphy, who was twelve when she left Illinois in April 1846, recalls the winter of the Donner party. Louise Clappe, who signed herself Dame Shirley, writes to her sister from the mining camp of Rich Bar in 1851. The first two of the twenty-three Shirley Letters are here.",
+      "Each piece keeps the spelling of the printing it follows.",
+      "With writings by Juliette Magill Kinzie and Jesse Applegate.",
+      "This book is No. 51 of American Paperbacks."
     ],
     "contents": [
       {
@@ -8499,7 +8505,7 @@
         ]
       },
       {
-        "part": "Part II. 'Go Ahead'",
+        "part": "Part II. The Life of David Crockett",
         "items": [
           "A Narrative of the Life of David Crockett, of the State of Tennessee, written by himself (1834)"
         ]
@@ -8515,7 +8521,7 @@
         "items": [
           "To the People of Texas and All Americans in the World, William Barret Travis (24 February 1836)",
           "Report of the Battle of San Jacinto, Sam Houston (25 April 1836)",
-          "Narrative of the Capture and Sufferings of Mrs. Rachel Plummer, written by herself (1838)"
+          "Narrative of the Capture and Sufferings of Mrs. Rachel Plummer, written by herself (second edition, 1839)"
         ]
       },
       {
@@ -8530,15 +8536,29 @@
       {
         "items": [
           "Glossary",
-          "Index"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction setting each account in its place on the moving frontier",
-      "Notes on people, places, rifles, forts, trails, Indian nations and words",
-      "A glossary of frontier terms",
-      "An index of names and places"
+      "A new introduction with lives of Crockett, Black Hawk and Kit Carson",
+      "A headnote to each of the eleven pieces",
+      "More than 1,700 notes on people, places, battles, nations and old words",
+      "A glossary of some 1,400 names and terms",
+      "Translations of the Spanish, French, Latin and Sauk phrases",
+      "An index of the Scripture cited"
+    ],
+    "backCover": "be-always-sure-youre-right-back",
+    "gallery": [
+      {
+        "src": "aplus/be-always-sure-youre-right/01-spread-01.webp",
+        "alt": "Two pages of David Crockett's Narrative, on his first hunting in Lincoln County and the start of the Creek War, with the editors' notes"
+      },
+      {
+        "src": "aplus/be-always-sure-youre-right/02-spread-02.webp",
+        "alt": "Two pages of Virginia Reed Murphy's Across the Plains in the Donner Party, on her family's wagons, with the editors' notes"
+      }
     ]
   },
   {
