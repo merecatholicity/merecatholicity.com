@@ -8393,19 +8393,23 @@
       "note": "The Journals of Lewis and Clark, 1803–1806"
     },
     "lead": [
-      "The Journals of Lewis and Clark from Fort Mandan to the Pacific and the winter at Fort Clatsop, every entry whole, with Jefferson’s instructions of 1803 and Lewis’s letters home."
+      "The Journals of Lewis and Clark from Fort Mandan to the Pacific and the first weeks at Fort Clatsop, with Jefferson’s instructions of 1803 and Lewis’s letters home."
     ],
     "description": [
-      "In April 1805 a small company, with Sacagawea and her infant son, left the Mandan villages on the upper Missouri and turned west into country no American had mapped. Meriwether Lewis carries the story up the Missouri, around the Great Falls he called \"the grandest sight I ever beheld,\" and over the Great Divide to the Shoshone camp where Sacagawea met her brother. William Clark carries it on over the snows of the Bitterroots and down the Snake and the Columbia to the November morning he wrote of \"great joy in camp\" at the sight of the ocean. The captains wrote every evening, and their spelling is their own.",
-      "This volume prints the captains' journals from the original notebooks first published in 1904 and 1905, every entry whole for the days covered. It includes Lewis's journal from Fort Mandan to the Shoshones, Clark's from the Lemhi to the sea, and both captains through the first weeks at Fort Clatsop. Jefferson's instructions of 1803 open the book, with Lewis's letter from Fort Mandan and his report from St. Louis in September 1806.",
-      "This book is No. 50 of Lérins America."
+      "This book prints the journals of Meriwether Lewis and William Clark from Fort Mandan, 7 April 1805, to Fort Clatsop, 6 January 1806. They are Lewis's to 26 August and chiefly Clark's after that. The voyage up the Missouri in 1804, the winter at Fort Mandan, the entries after 6 January 1806 at Fort Clatsop and on the return, and Clark's own entries for 7 April to 26 August 1805 are not in it.",
+      "In April 1805 the two captains left Fort Mandan, the log fort on the Missouri where their party had spent the winter, and went west into a country, Lewis wrote, \"on which the foot of civilized man had never trodden.\" Their journals follow the party over the Rocky Mountains to the Pacific and to Fort Clatsop, its winter quarters near the mouth of the Columbia.",
+      "Thomas Jefferson's instructions to Lewis of 20 June 1803 open the book. \"The object of your mission is to explore the Missouri river,\" he wrote, and he wanted the most direct water route across the continent \"for the purposes of commerce.\" Lewis's letter to Jefferson from Fort Mandan, dated the day the party set out, is here too.",
+      "Lewis keeps the record to 26 August 1805. After some meetings with grizzly bears he writes, \"I find that the curiossity of our party is pretty well satisfyed with rispect to this anamal.\" He comes to the Great Falls of the Missouri, \"the grandest sight I ever beheld,\" and the men haul the canoes and baggage around them. The iron-framed boat he has brought from Harpers Ferry leaks and has to be given up. On 12 August he crosses the ridge at the head of the Missouri, and the next day he meets the Shoshones. Their chief, Cameahwait, turns out to be the brother of Sacagawea, who has come from Fort Mandan with her husband, the interpreter Toussaint Charbonneau, and their infant son.",
+      "From 27 August the daily record is Clark's. The party crosses the Bitterroot Mountains in snow and kills colts for food. \"I have been wet and as cold in every part as I ever was in my life,\" he writes. New canoes carry the party down the Clearwater, the Snake and the Columbia, and he notes the rapids and the villages where the party buys dogs and dried fish to eat. On 7 November he writes, \"Great joy in camp we are in view of the Ocian.\" When the captains ask where to spend the winter, he lists the men's opinions by name, with that of York, whom he held as a slave. At Fort Clatsop he records \"a bad Christmass diner\" of lean elk, spoiled fish and roots, and on 1 January 1806 Lewis takes up his daily journal again.",
+      "Lewis's letter to Jefferson from St. Louis, 23 September 1806, ends the book. It describes the route, and the fur trade that Lewis hoped the route would carry.",
+      "The text is that of <i>Original Journals of the Lewis and Clark Expedition</i>, edited by Reuben Gold Thwaites (New York, Dodd, Mead and Company, 1904 and 1905), without his notes. The entries printed are whole, with their tables of courses and distances, in the captains' own spelling. Five of their small drawings are in the text.",
+      "This is Volume 1 of The Frontier in Their Own Words and No. 50 of American Paperbacks. The later volumes of the set are by other writers and do not continue these journals."
     ],
     "contents": [
       {
         "items": [
           "Introduction",
-          "A Note on the Text",
-          "Map of the Route"
+          "A Note on the Text"
         ]
       },
       {
@@ -8444,16 +8448,32 @@
       {
         "items": [
           "Glossary",
-          "Index"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on the expedition and its journals",
-      "A note on the text",
-      "Notes on the people, nations, rivers, animals, plants, tools and words",
-      "A map of the route",
-      "A glossary of the captains' terms and an index"
+      "A new introduction with lives of both captains and the story of the notebooks",
+      "A headnote to each of the eight pieces",
+      "More than 1,600 notes on people, nations, places, animals, plants and old words",
+      "A glossary of some 900 names and terms",
+      "Translations of French, Latin, Shoshone, Chinook and other words and phrases"
+    ],
+    "backCover": "journals-of-lewis-and-clark-back",
+    "gallery": [
+      {
+        "src": "aplus/journals-of-lewis-and-clark/01-spread-01.webp",
+        "alt": "Meriwether Lewis describes the Great Falls of the Missouri, June 1805, with notes at the foot of the page"
+      },
+      {
+        "src": "aplus/journals-of-lewis-and-clark/02-spread-02.webp",
+        "alt": "Lewis among the Shoshones, August 1805, with his drawing of a tobacco pipe and the editors’ notes"
+      },
+      {
+        "src": "aplus/journals-of-lewis-and-clark/03-spread-03.webp",
+        "alt": "William Clark near the mouth of the Columbia, November 1805, with his drawing of a flat fish and notes"
+      }
     ]
   },
   {
