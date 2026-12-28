@@ -5439,9 +5439,13 @@
     ],
     "description": [
       "A documentary edition: the writers of the period speak in their own words, on race and slavery among other things, printed as written for study. Their views are their own.",
-      "In January 1830 a Senate debate became a contest over the nature of the Union, and Daniel Webster of Massachusetts answered Robert Y. Hayne of South Carolina. When a South Carolina convention declared the tariffs void in 1832, Andrew Jackson issued a proclamation against nullification, and Webster met John C. Calhoun over the Force Bill. In 1850 Webster supported Henry Clay's compromise measures and William H. Seward of New York opposed them, appealing to \"a higher law than the Constitution.\" In 1858 Seward and Abraham Lincoln each spoke of a contest over slavery that the country could not escape.",
-      "This volume prints in full Madison's <i>On Nullification</i>, Francis Lieber's <i>What Is Our Constitution</i>, Webster's <i>Second Reply to Hayne</i> and <i>The Constitution Not a Compact</i>, Jackson's proclamation, the Seventh of March speech, Seward's <i>The Irrepressible Conflict</i>, Lincoln's House Divided speech, Benjamin R. Curtis's <i>Executive Power</i> and Thaddeus Stevens's Lancaster speech of 1865 on Reconstruction. The texts follow <i>The Works of Daniel Webster</i>, Baker's <i>Works of William H. Seward</i> and other editions. It is matched with No. 27, <i>Calhoun · Stephens</i>, which prints the other side of each exchange.",
-      "This book is No. 18 of Lérins America, Volume 2 of The Union in Their Own Words."
+      "Daniel Webster, William H. Seward and their contemporaries argue whether a state may annul a law or leave the Union, and what should be done about slavery. The thirteen speeches, papers and pamphlets run from 1830 to 1865, and the last two turn to the President's war powers and Reconstruction. Four of the speeches are Webster's and two are Seward's.",
+      "In January 1830 Webster answers Robert Y. Hayne of South Carolina in the Senate and ends with \"Liberty and Union, now and for ever, one and inseparable!\" James Madison writes to Edward Everett on the same question that August. When South Carolina declares two tariffs void in 1832, President Andrew Jackson replies in a proclamation, drafted by Edward Livingston, that the Constitution \"forms a government, not a league.\" Webster answers John C. Calhoun's resolutions in February 1833. In a paper of 1835 and 1836 Madison returns to the doctrine that one state may nullify an act of Congress. \"A plainer contradiction in terms, or a more fatal inlet to anarchy, cannot be imagined,\" he writes.",
+      "On March 7, 1850, Webster speaks for a settlement between North and South, \"not as a Massachusetts man, nor as a Northern man, but as an American.\" On the return of fugitive slaves he says that \"the South, in my judgment, is right, and the North is wrong.\" Seward speaks four days later against the proposed compromise and says that \"there is a higher law than the Constitution.\" On April 1 Webster pays tribute to Calhoun, who had died the day before.",
+      "In June 1858 Abraham Lincoln tells the Republicans of Illinois, \"I believe this government cannot endure permanently half slave and half free.\" Four months later Seward calls the contest between slave labor and free labor \"an irrepressible conflict.\" In January 1861 Francis Lieber asks the law students of Columbia College whether they live under a league, a pact or a government. His lectures are printed with an address against secession that he wrote in 1851.",
+      "Benjamin R. Curtis, who had dissented in the Dred Scott case, writes in 1862 against Lincoln's proclamations on emancipation and martial law. In September 1865 Thaddeus Stevens argues for holding the defeated states as \"a conquered people,\" taking the estates of Confederates who were worth $10,000 or held more than two hundred acres, and giving forty acres to each adult male freedman.",
+      "Webster's speeches keep the notes of his <i>Works</i> (1851), edited by Edward Everett. Three of the four speeches follow Edwin P. Whipple's reprint of the text in the <i>Works</i>, and the tribute to Calhoun follows the <i>Works</i> directly. Printed with the speeches are resolutions and remarks of Calhoun, extracts from his speeches of 1816 and his report of 1819, and parts of a letter by William Ellery Channing. A note to the first speech gives part of a message of 1809 by Governor John Tyler of Virginia and the Virginia legislature's report and resolutions of 1810.",
+      "This is Volume 2 of The Union in Their Own Words. Its companion is <i>Calhoun · Stephens</i>, Volume 2 of The Confederacy in Their Own Words."
     ],
     "contents": [
       {
@@ -5486,15 +5490,33 @@
       {
         "items": [
           "Glossary",
-          "Index of Names"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on nullification, the slavery debates and Reconstruction",
-      "Explanatory notes on the persons, measures and events named",
-      "A glossary of names and terms",
-      "An index of names"
+      "A new introduction on nullification, the debates of 1850 and Reconstruction",
+      "A headnote to each piece on its date, its occasion and the printing it follows",
+      "More than 1,600 notes on people, places, laws, events and older words",
+      "A glossary of nearly 1,100 names and terms",
+      "English translations of the Latin and other foreign phrases",
+      "An index of Scripture"
+    ],
+    "backCover": "webster-seward-back",
+    "gallery": [
+      {
+        "src": "aplus/webster-seward/01-spread-webster-second-reply.webp",
+        "alt": "Two pages of Webster's Second Reply to Hayne, with the Editors' footnotes"
+      },
+      {
+        "src": "aplus/webster-seward/02-spread-seward-higher-law.webp",
+        "alt": "Seward's speech on freedom in the new territories, where he speaks of a higher law than the Constitution, with footnotes"
+      },
+      {
+        "src": "aplus/webster-seward/03-spread-lincoln-house-divided.webp",
+        "alt": "The opening of Lincoln's House Divided speech of 1858, with the Editors' footnotes"
+      }
     ]
   },
   {
