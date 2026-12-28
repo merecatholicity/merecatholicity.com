@@ -6708,9 +6708,11 @@
     ],
     "description": [
       "A documentary edition: the writers of the period speak in their own words, on race and slavery among other things, printed as written for study. Their views are their own.",
-      "George Michael Neese, a Shenandoah Valley man, joined Chew's Battery of horse artillery in December 1861 and served as a gunner from the Valley campaign of 1862 to the Wilderness and Petersburg, until he was taken prisoner in October 1864. Spencer Glasgow Welch, a physician of Newberry, South Carolina, served with the 13th South Carolina from the Seven Days to Appomattox. Ephraim Shelby Dodd, a young Kentuckian, rode with Terry's Texas Rangers through Tennessee in 1863. Taken by Union Home Guards and tried as a spy, he was sentenced to death in January 1864 and hanged.",
-      "This volume prints in full Neese's <i>Three Years in the Confederate Horse Artillery</i> (1911), a diary from the autumn of 1861 to his walk home from Point Lookout in 1865, Welch's <i>A Confederate Surgeon's Letters to His Wife</i> (1911), as his daughter selected them, and Dodd's diary from December 1862 to January 1, 1864, its last entries written in the prison at Knoxville. It is matched with No. 22, <i>Union Wartime Diaries and Letters</i>.",
-      "This book is No. 31 of Lérins America, Volume 6 of The Confederacy in Their Own Words."
+      "A Virginia gunner and a Texas cavalryman kept diaries in the Civil War, and a South Carolina surgeon wrote home to his wife. The gunner spent more than eight months as a prisoner, the surgeon was at Appomattox, and the cavalryman was hanged as a spy.",
+      "George Michael Neese of Shenandoah County, Virginia, joined Chew's Battery in December 1861. It was horse artillery, and it served with Turner Ashby in the Valley and later with J. E. B. Stuart. In May 1862 Neese was made first gunner. He knew nothing of gunnery, he writes, \"except that a gun in good health never shoots backward.\" At Brandy Station in June 1863 he fired his gun a hundred and sixty times, until it was \"burnt entirely out at the breach.\" He was captured on October 9, 1864, and held at Point Lookout, Maryland, until June 29, 1865. He writes of the Black sentinels on the wall there. His diary ends on July 4, 1865, the day he walked home over Massanutten Mountain with the blanket he had started with. The text is that of <i>Three Years in the Confederate Horse Artillery</i> (1911), with his own introduction and all twenty-nine chapters.",
+      "Spencer Glasgow Welch was a surgeon with the Thirteenth South Carolina in Lee's army. He wrote to his wife from May 1862 to May 1865. He tells her of an arm taken off by candlelight without chloroform at Second Manassas, of dying men for whom he had only morphine, and of men shot for desertion. After Gettysburg he writes that \"it is better for us all to be killed than conquered.\" He had slaves with him as servants, and in January 1864 he tells her that he gave one of them, Gabriel, \"a little thrashing.\" At the surrender he saw the men crowd around Lee, \"and every man was shedding tears.\" His daughter, Eloise Welch Wright, condensed and arranged the letters for <i>A Confederate Surgeon's Letters to His Wife</i> (1911).",
+      "Ephraim Shelby Dodd taught school near Austin before he joined the Eighth Texas Cavalry, called Terry's Texas Rangers. His diary runs from December 4, 1862, to January 1, 1864. The entries are short. They tell where he slept, who fed him, what horse he rode and which young ladies he called on in Tennessee and Georgia. In December 1863, cut off south of Knoxville, he passed himself off as a Yankee. Later that month Home Guards found him and his companions, who had hidden in the straw of a barn. At Christmas he writes from prison that he is \"freezing and starving by inches.\" He was hanged at Knoxville on January 8, 1864. The diary is printed whole from the pamphlet published at Austin in 1914.",
+      "This is Volume 6 of The Confederacy in Their Own Words and No. 31 of American Paperbacks. Its companion is <i>Union Wartime Diaries and Letters</i>, Volume 6 of The Union in Their Own Words."
     ],
     "contents": [
       {
@@ -6740,16 +6742,32 @@
       {
         "items": [
           "Glossary",
-          "Index of Names"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on the writers, their units and the making of the books",
-      "Notes on persons, places, battles and units",
-      "Notes on the record of Dodd's capture, trial and death",
-      "A glossary of names and terms",
-      "An index of names"
+      "A new introduction to a gunner, a surgeon and a Ranger at war, 1861 to 1865",
+      "A headnote to each of the three works",
+      "More than 1,300 notes on people, battles, regiments, places and older words",
+      "A glossary of nearly 1,000 names and terms",
+      "An index of Scripture"
+    ],
+    "backCover": "confederate-wartime-diaries-and-letters-back",
+    "gallery": [
+      {
+        "src": "aplus/confederate-wartime-diaries-and-letters/01-spread-capture.webp",
+        "alt": "Facing pages of Neese’s diary with notes, where the chapter A Prisoner of War opens on October 9, 1864"
+      },
+      {
+        "src": "aplus/confederate-wartime-diaries-and-letters/02-spread-manassas.webp",
+        "alt": "Facing pages of Welch’s letters from Second Manassas, with the editors’ notes"
+      },
+      {
+        "src": "aplus/confederate-wartime-diaries-and-letters/03-spread-dodd.webp",
+        "alt": "Facing pages of Dodd’s diary with the editors’ notes and the printed page numbers in the margin"
+      }
     ]
   },
   {
