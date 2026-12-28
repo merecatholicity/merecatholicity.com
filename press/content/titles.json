@@ -5876,9 +5876,10 @@
     ],
     "description": [
       "A documentary edition: the writers of the period speak in their own words, on race and slavery among other things, printed as written for study. Their views are their own.",
-      "Theodore Lyman, a Massachusetts naturalist, served on George G. Meade's staff at the headquarters of the Army of the Potomac from September 1863 to the end of the war, through the Wilderness, Cold Harbor, the siege of Petersburg and the pursuit to Appomattox. John Gardner Perry, a Boston medical student, became assistant surgeon of the 20th Massachusetts in 1863 and served with the Second Corps until August 1864. Sullivan Ballou, major of the 2nd Rhode Island, was mortally wounded at Bull Run on July 21, 1861, a week after he wrote to his wife.",
-      "This volume prints in full Lyman's <i>Meade's Headquarters, 1863 to 1865</i> (1922), his letters chiefly to his wife as George R. Agassiz selected and joined them, Perry's <i>Letters from a Surgeon of the Civil War</i> (1906), with Martha Derby Perry's introduction, and Ballou's letter of July 14, 1861 from its first known printing. It is matched with No. 31, <i>Confederate Wartime Diaries and Letters</i>.",
-      "This book is No. 22 of Lérins America, Volume 6 of The Union in Their Own Words."
+      "Theodore Lyman, a Massachusetts naturalist, served without pay on the staff of General George G. Meade from September 1863 to April 1865. George Custer, he tells his wife, \"looks like a circus rider gone mad!\" Ulysses S. Grant wears \"an expression as if he had determined to drive his head through a brick wall, and was about to do it.\" Lyman writes of the Wilderness, Cold Harbor and the siege of Petersburg. The day after the surrender he rode with Meade to call on Robert E. Lee. The text is that of <i>Meade's Headquarters</i> (1922), in which George R. Agassiz selected and joined the letters, with thirteen of Lyman's maps. There is no separate diary in the book. Passages of Lyman's journal are printed with his letters, among them his account of the mine at Petersburg.",
+      "John Gardner Perry was a medical student when he went to work in the military hospital at Fort Monroe in May 1862. In 1863 he became assistant surgeon of the Twentieth Massachusetts. That June, on the march north, his horse kicked him and broke his leg. \"It is gangrene and the leg must be amputated!\" a surgeon told him. He refused, and was back with the regiment that September. He writes of a captain murdered in camp, of men shot for desertion, and of operating day and night in the campaign of 1864. \"It seems to me I am quite callous to death now,\" he wrote that May. His wife, Martha Derby Perry, compiled <i>Letters from a Surgeon of the Civil War</i> (1906), and one chapter is her own account of the New York draft riot of July 1863.",
+      "Major Sullivan Ballou of the Second Rhode Island dated his letter from Washington on July 14, 1861. He tells his wife, Sarah, that if he dies she is to \"wait for me, for we shall meet again.\" He was mortally wounded at Bull Run a week later. The letter is printed whole from its first known printing, of 1868. No copy in his own hand is known, and his authorship has been disputed.",
+      "This is Volume 6 of The Union in Their Own Words and No. 22 of American Paperbacks. Its companion is <i>Confederate Wartime Diaries and Letters</i>, Volume 6 of The Confederacy in Their Own Words."
     ],
     "contents": [
       {
@@ -5908,15 +5909,33 @@
       {
         "items": [
           "Glossary",
-          "Index of Names"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on the writers, their units and the making of the books",
-      "Notes on persons, places, battles and units",
-      "Notes on the disputed authorship of Ballou's letter",
-      "A glossary of names and terms"
+      "A new introduction to Theodore Lyman, John Gardner Perry and Sullivan Ballou",
+      "A headnote to each of the three works",
+      "More than 1,600 notes on people, battles, regiments, places and older words",
+      "A glossary of some 900 names and terms",
+      "Translations of Lyman's French and other foreign phrases",
+      "An index of Scripture"
+    ],
+    "backCover": "union-wartime-diaries-and-letters-back",
+    "gallery": [
+      {
+        "src": "aplus/union-wartime-diaries-and-letters/01-spread-01.webp",
+        "alt": "Facing pages 142 and 143: Theodore Lyman on General Warren and the close of the fighting at Cold Harbor, June 1864, with passages from his journal and notes below the text"
+      },
+      {
+        "src": "aplus/union-wartime-diaries-and-letters/02-spread-02.webp",
+        "alt": "Facing pages 286 and 287: the opening of Lyman's last chapter, The End of the War, and his letter of March 2, 1865, from the headquarters of the Army of the Potomac, with notes on persons and places"
+      },
+      {
+        "src": "aplus/union-wartime-diaries-and-letters/03-spread-03.webp",
+        "alt": "Facing pages 372 and 373: John Gardner Perry's journey home with a broken leg, and the opening of the chapter on the New York riot of 1863 as Martha Derby Perry tells it, with notes"
+      }
     ]
   },
   {
