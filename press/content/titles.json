@@ -8752,9 +8752,12 @@
     ],
     "description": [
       "A documentary edition: the writers of the period speak in their own words, on race and slavery among other things, printed as written for study. Their views are their own.",
-      "Sarah Morgan of Baton Rouge began her diary in March 1862. She wrote through the fall of New Orleans, the shelling and occupation of Baton Rouge and her family's flight to the plantations, and from April 1863 in occupied New Orleans to the war's end. Her last entry, of June 15, 1865, begins, \"Our Confederacy has gone with one crash.\" Parthenia Antoinette Hague spent the war as a schoolteacher on a plantation near Eufaula, Alabama, and in <i>A Blockaded Family</i> of 1888 she tells how a Southern household met the blockade: how cloth was dyed and woven, how shoes, hats and buttons were made at home, and what stood in for coffee and tea. The one wrote day by day as the news came, the other remembered twenty years on.",
-      "This volume prints both books whole, <i>A Confederate Girl's Diary</i> from the Houghton Mifflin edition of 1913, the selection her son made from her notebooks, with her own notes, and <i>A Blockaded Family</i> from the Houghton, Mifflin edition of 1888.",
-      "This book is No. 54 of Lérins America."
+      "Two Confederate women tell of the war at home, one in a diary begun in Louisiana, the other in a memoir of an Alabama plantation.",
+      "Sarah Morgan, later Sarah Morgan Dawson, was a judge's daughter, nineteen years old when she began her diary in January 1862. The part printed here opens on 9 March. That spring Farragut's fleet took New Orleans and Federal gunboats came up the river to Baton Rouge. She ran from the shelling with the other women along the Greenwell road. In August she watched from the levee as the Confederate ram <i>Arkansas</i> burned, and that month Federal soldiers sacked her family's house. She took refuge on a plantation near Port Hudson, where a runaway horse left her unable to walk for months.",
+      "\"I don't believe in Secession, but I do in Liberty,\" she wrote in May 1862. By January 1863 she wrote, \"I confess myself a rebel, body and soul.\" One half brother held to the Union, and three brothers served the Confederacy. In April 1863, with food running out, she crossed Lake Pontchartrain with her mother and sister to occupied New Orleans, where they had to take the oath of allegiance to the United States. There, in February 1864, she learned that two of her brothers were dead. The last entry, of 15 June 1865, begins, \"Our Confederacy has gone with one crash.\"",
+      "She had marked the diary to be burned unread after her death. In the end she gave it to her son, Warrington Dawson, who published <i>A Confederate Girl's Diary</i> in 1913. He left out passages he thought too personal. The text here is that of the first edition, with her own notes and the words she added in 1896. His introduction, his notes and the pictures of 1913 are not printed.",
+      "Parthenia Antoinette Hague spent the war teaching school on a plantation near Eufaula, Alabama, where the blockade cut off nearly everything the household had bought from the North. \"Every household now became a miniature factory in itself,\" she writes. <i>A Blockaded Family</i>, published in 1888, tells how the women spun, wove and dyed their cloth, made shoes, hats and buttons, parched okra seeds for coffee and found their medicines in the woods. She describes the slaves, their work, a wedding, their hymns and barbecues, and defends the South's treatment of its Northern prisoners. One night in April 1865 she sits up late in dread of the Federal cavalry, which marches into Eufaula by another road. In the last chapter, when the trains run again, she goes home to Georgia past burned mills and bridges. The text is that of the first edition, with all fourteen chapters.",
+      "This is Volume 10 of The Confederacy in Their Own Words and No. 54 of American Paperbacks."
     ],
     "contents": [
       {
@@ -8782,14 +8785,33 @@
       {
         "items": [
           "Glossary",
-          "Index"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on the two writers and their country",
-      "Notes on the persons, places, military events, household arts and old words",
-      "A glossary and an index"
+      "A new introduction on Sarah Morgan, Parthenia Hague and their two books",
+      "A headnote to each of the two books",
+      "1,100 notes on people, battles, ships, household arts and older words",
+      "A glossary of some 700 names and terms",
+      "English translations of the French, Latin and other foreign phrases",
+      "An index of the Scripture cited"
+    ],
+    "backCover": "confederate-civilians-back",
+    "gallery": [
+      {
+        "src": "aplus/confederate-civilians/01-spread-01.webp",
+        "alt": "Pages 60 and 61, from A Confederate Girl’s Diary at Baton Rouge in June 1862, with notes on Vicksburg and on a report of British and French intervention"
+      },
+      {
+        "src": "aplus/confederate-civilians/02-spread-02.webp",
+        "alt": "Pages 288 and 289, from A Confederate Girl’s Diary in August 1863, with notes on a French phrase, Captain Lanier, Adonis and the Golden Fleece"
+      },
+      {
+        "src": "aplus/confederate-civilians/03-spread-03.webp",
+        "alt": "Pages 368 and 369, from Chapter VIII of A Blockaded Family on substitutes for coffee and tea, with notes on okra, sweet potatoes, holly and kerosene"
+      }
     ]
   },
   {
