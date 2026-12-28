@@ -3490,20 +3490,33 @@
       "The lives and sayings of the monks of the Egyptian desert in the fourth and fifth centuries, as gathered in Syriac in the seventh century and translated into English by E. A. Wallis Budge."
     ],
     "description": [
-      "The <i>Paradise of the Fathers</i> was compiled in Syriac in the seventh century by Enanisho, a monk of Beth Abhe in northern Mesopotamia, from Syriac versions of Greek works on the monks of the Egyptian desert. It opens with Athanasius’s <i>Life of Antony</i> and goes on to the <i>Lausiac History</i> of Palladius, the rule of the Pachomian monasteries and the <i>History of the Monks of Egypt</i> ascribed to Jerome, and it closes with the Sayings of the Fathers, the short words and stories of the elders. It shows the solitaries of Scetis and Nitria and the communities of Pachomius from the inside: their fasting, labour, prayer and silence, their struggles with demons and with themselves, and the counsel they gave to those who came to learn. Antony, Macarius, Pambo, Moses the Ethiopian and Evagrius are among those who appear in it.",
-      "This edition prints the <i>Paradise</i> in the translation from the Syriac of E. A. Wallis Budge, published in 1907 as <i>The Paradise or Garden of the Holy Fathers</i>, with the <i>Life of Antony</i> at its head.",
-      "It is No. 10 of Lérins Fathers."
+      "In the seventh century, the Mesopotamian monk Anan-Isho traveled to Jerusalem and the Egyptian desert of Scetis, then moved to Beth Abhe and compiled in Syriac a library of early Christian monastic writings. The compilation opens with the <i>Life of St. Anthony</i> attributed to Athanasius of Alexandria and the two books of Palladius's <i>Paradise</i> (<i>Lausiac History</i>), which preserve Syriac versions of Jerome's lives of Paul of Thebes and Malchus. Next come the <i>Rule of Pachomius at Tabenna</i> (the Syriac <i>Asketikon</i>) with Palladius's <i>Further Remarks</i>, and the <i>History of the Monks in Egypt</i> ascribed in the Syriac tradition to Jerome. The closing part gathers more than thirteen hundred sayings, questions, and answers of the Desert Fathers on fasting, manual labor, prayer, humility, obedience, and struggles with temptation. Alongside St. Anthony, the collection preserves counsels from Macarius the Egyptian, Arsenius, Poemen, Moses the Ethiopian, Mother Sarah, and other desert elders.",
+      "This edition prints E. A. Wallis Budge's English translation from the two-volume <i>The Paradise or Garden of the Holy Fathers</i> (London, Chatto and Windus, 1907), set together in one volume with Budge's preface, introduction, and footnotes. The 1907 page numbers from Palladius onward are preserved so readers can follow most of Budge's introduction references to both volumes. The editors' notes are set apart from Budge's to supply historical dates, monastic offices, doctrinal controversies, and patristic parallels. They quote cited Scripture in the King James Version, the Douay-Rheims Bible for deuterocanonical books, and Brenton's Septuagint where the Greek Old Testament differs from the Hebrew.",
+      "This book is No. 10 of Lérins Fathers, from Lérins Press."
     ],
     "points": [
-      "A new introduction on the <i>Paradise</i> and the monks of the desert",
-      "Explanatory notes on the monks, bishops, places and controversies",
-      "A glossary of names and terms",
-      "An index of the Scripture cited"
+      "A new introduction on the Desert Fathers and the Syriac collection",
+      "More than 1,100 explanatory notes on monks, places, terms, and Scripture",
+      "A glossary of some 150 names and terms",
+      "English translations of Greek, Syriac, Latin, and other terms",
+      "An index of the Scripture cited",
+      "A doctrinal index arranged by theological topic"
     ],
     "alsoIn": [
       {
         "collection": "lerins-devotions",
         "part": "early"
+      }
+    ],
+    "backCover": "the-paradise-of-the-holy-fathers-back",
+    "gallery": [
+      {
+        "src": "aplus/the-paradise-of-the-holy-fathers/01-spread-01.webp",
+        "alt": "Interior sample spread showing typography and editorial apparatus"
+      },
+      {
+        "src": "aplus/the-paradise-of-the-holy-fathers/02-spread-02.webp",
+        "alt": "Interior sample spread showing annotated text and page layout"
       }
     ]
   },
