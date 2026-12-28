@@ -6138,9 +6138,13 @@
     ],
     "description": [
       "A documentary edition: the writers of the period speak in their own words, on race and slavery among other things, printed as written for study. Their views are their own.",
-      "On 20 December 1860 a convention at Charleston took South Carolina out of the Union, and by 1 February 1861 six more states had followed. Their delegates met at Montgomery, adopted a provisional constitution and chose Jefferson Davis and Alexander H. Stephens as President and Vice President. After Fort Sumter and Lincoln's call for troops, Virginia, Arkansas, Tennessee and North Carolina seceded, and the government moved to Richmond. Davis was inaugurated again in February 1862, and the Confederate Congress adjourned for the last time on 18 March 1865.",
-      "This volume prints each piece whole from the editions of record, among them Richardson's <i>Messages and Papers of the Confederacy</i> and the <i>Official Records of the Union and Confederate Armies</i>. It prints the ordinances of secession, the declarations of causes of South Carolina, Mississippi, Georgia and Texas, each of which names slavery among its causes, the reports of the states' commissioners, the provisional and permanent constitutions, Stephens's Corner Stone Speech, and Davis's farewell to the Senate, inaugurals and messages to Congress. It is matched with No. 17, <i>Union State Papers</i>, piece facing piece.",
-      "This book is No. 26 of Lérins America, Volume 1 of The Confederacy in Their Own Words."
+      "The volume prints papers and speeches of secession and the Confederate government in thirty-five pieces, from December 1860 to March 1865. It opens with South Carolina's ordinance of secession of December 20, 1860, and closes with the last message of President Jefferson Davis to the Confederate Congress, sent on March 13, 1865. More than half of the pieces are Davis's.",
+      "First come the ordinances of secession of eleven states and the disputed acts of Missouri and Kentucky. South Carolina, Mississippi, Georgia and Texas also declared their causes for seceding. South Carolina's Declaration, drafted by Christopher G. Memminger, charges that the Northern states have \"denounced as sinful the institution of Slavery.\" South Carolina's Address to the slaveholding states, from a committee under Robert Barnwell Rhett, compares the South with the colonies under Parliament. \"Our position is thoroughly identified with the institution of slavery,\" says Mississippi. Robert Toombs wrote Georgia's declaration. Texas charges the North with \"the debasing doctrine of the equality of all men, irrespective of race or color.\"",
+      "Alabama and Louisiana sent commissioners to urge secession on other slaveholding states. Stephen F. Hale writes to Governor Beriah Magoffin of Kentucky, who answers him. David Clopton goes to Delaware and J. L. M. Curry to Maryland. George Williamson tells the Texas convention under O. M. Roberts that the slaveholding states share a determination \"to preserve African slavery.\"",
+      "Davis's farewell to the United States Senate is here, with both constitutions of the Confederacy, the provisional and the permanent. \"Personally I am not your enemy,\" Alexander H. Stephens writes to Abraham Lincoln in December 1860. In the Corner Stone Speech at Savannah, Vice President Stephens calls the question of slavery \"the immediate cause of the late rupture and present revolution.\"",
+      "\"All we ask is to be let alone,\" Davis tells Congress after Fort Sumter. The papers of 1861 include his first inaugural address and Toombs's instructions to the commissioners to Europe. John Forsyth, Martin J. Crawford and A. B. Roman, the Confederate commissioners in Washington, write to Secretary of State William H. Seward. Seward's answers are here, with the letters of Judge John A. Campbell, who carried messages between them, and the telegrams of P. G. T. Beauregard and L. P. Walker on Fort Sumter. Davis's wartime messages take up the blockade, conscription, paper money, the Emancipation Proclamation and the use of slaves as soldiers. Stephens, Campbell and Robert M. T. Hunter report on the Hampton Roads conference of February 1865.",
+      "The constitutions and most of Davis's papers are printed from James D. Richardson's <i>Messages and Papers of the Confederacy</i>, most of the ordinances from the <i>Official Records</i> (1900), the four declarations from the conventions' own printings of 1860 and 1861, and Stephens's speeches from Henry Cleveland's <i>Alexander H. Stephens, in Public and Private</i> (1866).",
+      "This is Volume 1 of The Confederacy in Their Own Words and No. 26 of American Paperbacks. Its companion is <i>Union State Papers</i>, Volume 1 of The Union in Their Own Words."
     ],
     "contents": [
       {
@@ -6203,7 +6207,7 @@
           "Messages, Veto and Papers of the First Session, with the Proclamation Convening Congress and the Commission to Vice President Stephens (Montgomery, 25 February to 19 April 1861)",
           "Instructions to the Special Commissioners to Europe, Yancey, Rost and Mann, by Robert Toombs (16 March 1861)",
           "Proclamation Inviting Applications for Letters of Marque and Reprisal (17 April 1861)",
-          "Message to the Provisional Congress, Second Session (29 April 1861)",
+          "Messages to the Provisional Congress, Second Session (29 April and 6 May 1861)",
           "Message on the Commissioners to Washington, with the Correspondence of Forsyth and Crawford with Seward, Seward’s Memorandum and Judge Campbell’s Letters (8 May 1861)",
           "Messages, Vetoes and Proclamations of May 1861, the Act Recognizing the Existence of War, the Instructions to Private Armed Vessels, and the Letter to President Lincoln of 6 July (Montgomery and Richmond, 9 May to 6 July 1861)",
           "Message to the Provisional Congress, Third Session, Richmond (20 July 1861)",
@@ -6227,15 +6231,27 @@
       {
         "items": [
           "Glossary",
-          "Index of Names"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on the conventions of 1860 and 1861 and the government",
-      "Explanatory notes on the persons, places, laws and events named",
-      "A glossary of names and terms",
-      "An index of names"
+      "A new introduction on secession, the Confederate government and these papers",
+      "A headnote to each of the pieces on secession and the Civil War",
+      "More than 2,000 notes on people, places, laws and events",
+      "A glossary of some 800 names and terms"
+    ],
+    "backCover": "confederate-state-papers-back",
+    "gallery": [
+      {
+        "src": "aplus/confederate-state-papers/01-spread-01.webp",
+        "alt": "Pages 148 and 149, Jefferson Davis’s farewell address to the United States Senate, with notes on Calhoun, Jackson and nullification"
+      },
+      {
+        "src": "aplus/confederate-state-papers/02-spread-02.webp",
+        "alt": "Pages 412 and 413, Davis’s message to Congress of 18 August 1862, with notes on the Seven Days, the confiscation act and General Butler at New Orleans"
+      }
     ]
   },
   {
