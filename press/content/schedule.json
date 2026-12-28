@@ -1228,7 +1228,8 @@
      "prepared": true
     },
     {
-     "slug": "old-times-there-are-not-forgotten-2"
+     "slug": "old-times-there-are-not-forgotten-2",
+     "prepared": true
     }
    ]
   },
@@ -1268,10 +1269,12 @@
    ],
    "paper": [
     {
-     "slug": "union-wartime-diaries-and-letters"
+     "slug": "union-wartime-diaries-and-letters",
+     "prepared": true
     },
     {
-     "slug": "confederate-wartime-diaries-and-letters"
+     "slug": "confederate-wartime-diaries-and-letters",
+     "prepared": true
     }
    ]
   },
@@ -1779,10 +1782,12 @@
    "week": "2028-05-29",
    "hardcover": [
     {
-     "slug": "union-wartime-diaries-and-letters"
+     "slug": "union-wartime-diaries-and-letters",
+     "prepared": true
     },
     {
-     "slug": "confederate-wartime-diaries-and-letters"
+     "slug": "confederate-wartime-diaries-and-letters",
+     "prepared": true
     }
    ],
    "paper": [
@@ -1922,7 +1927,8 @@
    ],
    "paper": [
     {
-     "slug": "the-conferences-of-john-cassian"
+     "slug": "the-conferences-of-john-cassian",
+     "prepared": true
     },
     {
      "slug": "the-canterbury-tales",
@@ -1934,7 +1940,8 @@
    "week": "2028-07-24",
    "hardcover": [
     {
-     "slug": "the-conferences-of-john-cassian"
+     "slug": "the-conferences-of-john-cassian",
+     "prepared": true
     },
     {
      "slug": "the-church-history-of-eusebius",
@@ -2328,7 +2335,7 @@
      "prepared": true
     },
     {
-     "slug": "old-times-there-are-not-forgotten-2"
+     "slug": "state-ratification-debates"
     }
    ],
    "paper": [
@@ -2346,10 +2353,10 @@
    "week": "2028-12-04",
    "hardcover": [
     {
-     "slug": "state-ratification-debates"
+     "slug": "westward-the-course-of-empire"
     },
     {
-     "slug": "westward-the-course-of-empire"
+     "slug": "god-shall-enlarge-japheth"
     }
    ],
    "paper": [
@@ -2367,10 +2374,10 @@
    "week": "2028-12-11",
    "hardcover": [
     {
-     "slug": "god-shall-enlarge-japheth"
+     "slug": "the-great-nation-of-futurity"
     },
     {
-     "slug": "the-great-nation-of-futurity"
+     "slug": "the-march-of-the-flag"
     }
    ],
    "paper": [
@@ -2387,9 +2394,6 @@
   {
    "week": "2028-12-18",
    "hardcover": [
-    {
-     "slug": "the-march-of-the-flag"
-    },
     {
      "slug": "times-of-refreshing"
     }
