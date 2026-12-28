@@ -10894,9 +10894,14 @@
     ],
     "description": [
       "A documentary edition: the writers of the period speak in their own words, on race and slavery among other things, printed as written for study. Their views are their own.",
-      "Robert E. Lee surrendered at Appomattox on 9 April 1865, and five days later John Wilkes Booth shot Abraham Lincoln. This reader follows what the defeated South said and did next. It opens on the charge that Richmond was behind the murder, with Booth’s letter and diary and Jefferson Davis’s answer. Lee counsels the young to stay at home and qualify themselves to vote, Alexander H. Stephens tells Congress he abides the decision of the sword, and Davis closes his history in 1881 holding secession right. Others went west and south: Jo Shelby’s men into Mexico, the Confederados to Brazil, Frank James to the stand at Gallatin and Cole Younger to Northfield. Then come the secret orders, from the Knights of the White Camelia to the Red Shirts of 1876.",
-      "The texts follow standard editions, among them the Official Records, the Ku Klux testimony printed by Congress in 1872, Benn Pitman’s volume on the conspiracy trial and the first editions of Pollard, Davis, Edwards and Younger. Pieces are printed whole or in full chapters with original spelling. Where the record leaves a question open, the notes compare the evidence with popular legend. The reader continues No. 74, <i>Where No Secrecy Is Necessary</i>.",
-      "This book is No. 75 of Lérins America."
+      "Robert E. Lee surrendered on 9 April 1865, and five days later John Wilkes Booth shot Abraham Lincoln. This volume, the first of two, has thirty-eight pieces written or spoken between 1864 and 1919. The longer works are given in selections.",
+      "The first part begins with the Dahlgren papers, said to have been found on a Union colonel killed in the cavalry raid on Richmond in March 1864. They say that \"once in the city it must be destroyed and Jeff. Davis and cabinet killed.\" Lee and General George G. Meade exchange letters about them. Jacob Thompson reports from Canada on what his Confederate agents had tried and what it had cost.",
+      "In a proclamation of May 1865 President Andrew Johnson charged that Jefferson Davis and others had procured the murder of Lincoln, and he offered a reward for Davis. It is printed with Booth's letter and diary, the testimony of two witnesses against Davis, the findings of the military commission, Dr. Samuel A. Mudd's sworn statement, John H. Surratt's lecture of 1870 and Davis's answer. Of the earlier plan to seize Lincoln, Booth wrote while he was hunted, \"For six months we had worked to capture. But our cause being almost lost, something decisive and great must be done.\"",
+      "In the second part Lee advises Southerners to stay in the country and \"qualify themselves to vote.\" Alexander H. Stephens, who had been Vice President of the Confederacy, is questioned by a committee of Congress. Edward A. Pollard writes that the South \"has thrown down the sword to take up the weapons of argument.\" Davis ends his history of 1881 by saying that the war showed secession \"to be impracticable, but this did not prove it to be wrong.\"",
+      "The third part opens with General James C. Veatch's report on the Indian nations that had fought as allies of the Confederacy, and with the truce that Stand Watie signed for the Confederate Cherokees. John N. Edwards tells how General Joseph O. Shelby's men sank their battle flag in the Rio Grande and rode on into Mexico. Ballard S. Dunn tells Southerners who thought of leaving how he chose land in Brazil for himself and his friends. Frank James takes the stand at his trial for murder at Gallatin, Missouri. N. A. Jennings tells of the capture of John Wesley Hardin, and Cole Younger of the raid on the bank at Northfield, Minnesota. \"He refused to be banished from his birthright,\" Edwards wrote of Jesse James in 1882, \"and when he was hunted he turned savagely about and hunted his hunters.\"",
+      "The last part opens with the constitution and ritual of the Knights of the White Camelia. Nathan Bedford Forrest talks of the Ku Klux Klan with a newspaper reporter and then writes to correct the report. Elias Hill, a black Baptist minister who could not walk, tells a committee of Congress how disguised men whipped him in 1871. President Ulysses S. Grant's messages and proclamations on the Klan and the rifle clubs follow. W. W. Ball remembers the Red Shirt campaign in South Carolina, and Henry Watterson tells how the presidential election of 1876 was settled.",
+      "With writings and testimony by Stephen D. Lee, Fitzhugh Lee, Benjamin F. Butler, Braxton Bragg, Judson Kilpatrick, James A. Seddon, Samuel Cooper, Thomas T. Crittenden, Mary Ann (Mrs. Charles J.) Williams, Benjamin Crowther, Alonzo W. Slayback, Sanford Conover, Lewis F. Bates, D. H. Cooper, W. P. Adair, P. P. Pitchlynn, J. William Jones, Walter L. Fleming and others.",
+      "This is No. 75 of American Paperbacks."
     ],
     "contents": [
       {
@@ -10923,7 +10928,7 @@
       {
         "part": "Part Two: The Defeated Speak, 1865–1906",
         "items": [
-          "Letters of 1865 and 1866, Robert E. Lee (to Grant, President Johnson, Letcher, Beauregard, Early and others)",
+          "Letters of 1865 to 1867, Robert E. Lee (to Grant, President Johnson, Letcher, Beauregard, Early and others)",
           "Letter Proposing a Memorial Day, Mrs. Charles J. Williams (1866)",
           "Testimony before the Joint Committee on Reconstruction, Alexander H. Stephens (1866)",
           "The Lost Cause, Edward A. Pollard (1866), the last chapter",
@@ -10966,15 +10971,26 @@
       {
         "items": [
           "Glossary",
-          "Index"
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction",
+      "A new introduction on Lincoln's murder, the defeat, the outlaws and the Klan",
       "A headnote to each piece",
-      "Notes on the people, places, words and events",
-      "A glossary of names and terms, and an index"
+      "More than 2,000 notes on people, places, battles, laws and older words",
+      "A glossary of names and terms and an index of the Scripture cited"
+    ],
+    "backCover": "old-times-there-are-not-forgotten-1-back",
+    "gallery": [
+      {
+        "src": "aplus/old-times-there-are-not-forgotten-1/01-spread-01.webp",
+        "alt": "Pages 188 and 189, Jefferson Davis on North Carolina after the war, from The Rise and Fall of the Confederate Government, with notes"
+      },
+      {
+        "src": "aplus/old-times-there-are-not-forgotten-1/02-spread-02.webp",
+        "alt": "Pages 228 and 229, General James C. Veatch's 1865 report on the Confederate Indian nations, with notes"
+      }
     ]
   },
   {
