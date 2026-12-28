@@ -5265,9 +5265,13 @@
     ],
     "description": [
       "A documentary edition: the writers of the period speak in their own words, on race and slavery among other things, printed as written for study. Their views are their own.",
-      "The Republican Party held its first national convention at Philadelphia in 1856, and its second, at Chicago in 1860, nominated Abraham Lincoln. Before his inauguration, under James Buchanan, seven states seceded, and Congress and a Peace Conference weighed amendments to the Constitution meant to hold the border states. After the firing on Fort Sumter Lincoln called out the militia, proclaimed a blockade and summoned Congress. On 1 January 1863 he proclaimed free the slaves in the states still in rebellion, and he was inaugurated again on 4 March 1865, with the Thirteenth Amendment before the states.",
-      "This volume prints each piece whole from editions of record, among them Richardson's <i>Messages and Papers of the Presidents</i> and McPherson's <i>Political History of the United States of America during the Great Rebellion</i>. It prints the Republican platforms of 1856 and 1860, Lincoln's Cooper Institute address, Buchanan's messages, the Crittenden Compromise and the Corwin amendment, the Constitution as amended to 1804, Lincoln's inaugurals, proclamations and annual messages, both Emancipation Proclamations, and the speeches of Unionists from Stephen A. Douglas to Andrew Johnson. It is matched with No. 26, <i>Confederate State Papers</i>.",
-      "This book is No. 17 of Lérins America, Volume 1 of The Union in Their Own Words."
+      "The volume prints the Constitution and thirty-five papers and speeches of the government at Washington, the Republican Party and Unionists of North and South, from 1856 to the last weeks of the Civil War. Nearly half are Abraham Lincoln's, among them his address at Cooper Institute, his annual messages to Congress, the Emancipation Proclamations and both inaugural addresses.",
+      "The Republican platforms of 1856 and 1860 come first. Both oppose slavery in the territories. \"Secession is neither more nor less than revolution,\" President James Buchanan tells Congress in December 1860, and he finds that Congress has no power to make war against a state. The Crittenden Compromise, offered by John J. Crittenden, and the proposal of the Washington Peace Conference would amend the Constitution to hold the Union together. John P. Hale tells the Senate that if some states cannot be satisfied, \"in God's name, let them go,\" and that \"the Union will be preserved nevertheless.\" The Corwin Amendment, which Thomas Corwin brought before the House, would have kept Congress from ever abolishing slavery in a state. The Constitution follows, with the twelve amendments in force in 1861.",
+      "Lincoln's First Inaugural Address ends on \"the better angels of our nature.\" William H. Seward tells the American ministers abroad to work against recognition of the Confederacy. After the attack on Fort Sumter Lincoln calls for 75,000 militia, blockades the Southern ports and permits the suspension of habeas corpus, and on July 4, 1861, he explains to Congress what he has done.",
+      "\"There can be no neutrals in this war,\" Stephen A. Douglas says at Chicago in his last public speech. Joseph Holt argues against the neutrality of his own state, Kentucky. Unionists at Wheeling set up a new state government for Virginia, and those of East Tennessee declare their grievances at Greeneville. Andrew Johnson of Tennessee tells the Senate that \"it is a war for the integrity of the Government.\"",
+      "On January 1, 1863, Lincoln proclaims emancipation as \"a fit and necessary war measure for suppressing said rebellion.\" His message on the Hampton Roads peace conference of 1865 includes letters and telegrams of Jefferson Davis, Ulysses S. Grant, Edwin M. Stanton, Thomas T. Eckert, the Confederate commissioners Alexander H. Stephens, R. M. T. Hunter and John A. Campbell, and others. The Thirteenth Amendment follows, and then the Second Inaugural Address, in which Lincoln asks his hearers to finish the work \"with malice toward none, with charity for all.\"",
+      "The papers of the two Presidents are printed chiefly from James D. Richardson's <i>Messages and Papers of the Presidents</i> (1897), the Constitution from George Ticknor Curtis's history of its making (1858), and the speeches of Hale and Johnson and Holt's letter from pamphlets of 1861.",
+      "This is Volume 1 of The Union in Their Own Words and No. 17 of American Paperbacks. Its companion is <i>Confederate State Papers</i>, Volume 1 of The Confederacy in Their Own Words."
     ],
     "contents": [
       {
@@ -5338,22 +5342,34 @@
           "Third Annual Message (8 December 1863)",
           "Fourth Annual Message (6 December 1864)",
           "Message to the House of Representatives on the Hampton Roads Conference, with the Correspondence (10 February 1865)",
-          "The Thirteenth Amendment (Joint Resolution Submitting It to the States), by the Thirty-Eighth Congress (31 January 1865)",
+          "The Thirteenth Amendment (Joint Resolution Submitting It to the States), by the Thirty-Eighth Congress (passed 31 January, signed 1 February 1865)",
           "Second Inaugural Address (Washington, 4 March 1865)"
         ]
       },
       {
         "items": [
           "Glossary",
-          "Index of Names"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on the election of 1860 and the government at Washington",
-      "Explanatory notes on the persons, places, laws and events named",
-      "A glossary of names and terms",
-      "An index of names"
+      "A new introduction on the crisis of 1860 and how the papers were received",
+      "A headnote to each paper, from the 1856 platform to Lincoln's Second Inaugural",
+      "More than 1,900 notes on people, places, laws and events",
+      "A glossary of some 700 names and terms"
+    ],
+    "backCover": "union-state-papers-back",
+    "gallery": [
+      {
+        "src": "aplus/union-state-papers/01-spread-buchanan-annual-message.webp",
+        "alt": "President Buchanan’s annual message of December 1860 on the danger to the Union, with notes, pages 48 and 49"
+      },
+      {
+        "src": "aplus/union-state-papers/02-spread-east-tennessee-declaration.webp",
+        "alt": "The East Tennessee declaration of June 1861 on the vote for secession, with notes, pages 316 and 317"
+      }
     ]
   },
   {
