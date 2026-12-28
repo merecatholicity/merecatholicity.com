@@ -6361,9 +6361,13 @@
     ],
     "description": [
       "A documentary edition: the writers of the period speak in their own words, on race and slavery among other things, printed as written for study. Their views are their own.",
-      "In January 1830 Robert Y. Hayne of South Carolina met Daniel Webster in the Senate over the nature of the Union, with Vice-President John C. Calhoun in the chair. In 1832 a South Carolina convention declared the tariffs void, and Calhoun, now a senator, opposed the Force Bill. He defended slavery and the slaveholding states' claim to equal rights in the territories until his death in 1850. Alexander H. Stephens of Georgia became Vice-President of the Confederacy, spoke against its suspension of habeas corpus in 1864, and in 1866 addressed the Georgia legislature on the restoration of the Union.",
-      "This volume prints in full Calhoun's <i>Disquisition on Government</i>, Hayne's speech of January 1830, the Fort Hill Address, the Ordinance of Nullification, Calhoun's speeches against the Force Bill, on the abolition petitions and on the Oregon bill, his speech of 4 March 1850, and Stephens's speeches of 1859, 1864 and 1866. The texts follow Crallé's <i>Works of John C. Calhoun</i>, the <i>State Papers on Nullification</i> and Cleveland's <i>Alexander H. Stephens, in Public and Private</i>. It is matched with No. 18, <i>Webster · Seward</i>, which prints the other side of each exchange.",
-      "This book is No. 27 of Lérins America, Volume 2 of The Confederacy in Their Own Words."
+      "Twelve speeches and papers from 1830 to 1866 on nullification, states' rights and slavery. Seven are by John C. Calhoun of South Carolina and three by Alexander H. Stephens of Georgia, Vice President of the Confederacy. The other two are Robert Y. Hayne's reply to Daniel Webster and South Carolina's Ordinance of Nullification. Calhoun, Hayne and Stephens defend slavery.",
+      "Calhoun wrote <i>A Disquisition on Government</i> in his last years. He argues that the right to vote does not keep a majority from ruling for its own gain. His remedy is a \"concurrent majority,\" which gives \"to each interest or portion of the community a negative on the others.\"",
+      "In January 1830 Hayne answers Daniel Webster in the Senate and calls South Carolina's doctrine \"the good old republican doctrine of '98.\" In the Fort Hill Address of July 1831 Calhoun, then Vice President, says that a state may interpose against an act of Congress that goes beyond the Constitution, whether the right is called \"State-right, veto, nullification, or by any other name.\" In November 1832 the Convention of South Carolina, with James Hamilton Jr. as its president, declares two tariff acts \"null, void, and no law.\" In February 1833 Calhoun speaks against the Force Bill, which was to enforce the tariff there, and then replies to Webster that the Constitution is a compact made by the states.",
+      "In 1837 Calhoun asks the Senate to refuse petitions against slavery and calls the relation of the two races in the slaveholding states \"a positive good.\" In 1848 he speaks against barring slavery from Oregon. Of the proposition that all men are born free and equal he says that, taken literally, \"there is not a word of truth in it.\" On March 4, 1850, James M. Mason reads to the Senate the speech that Calhoun is too ill to give. \"How can the Union be preserved?\" it asks.",
+      "Stephens leaves Congress in 1859 and tells the voters of his Georgia district that \"Subordination is the normal condition of the negro.\" In March 1864, as Vice President of the Confederacy, he speaks against its acts on conscription and habeas corpus. \"Without liberty, I would not turn upon my heel for independence,\" he says. In February 1866 he tells the Georgia legislature to accept the end of slavery as \"an irrevocable fact.\" He asks that the freed people be protected so that they may \"stand equal before the law,\" and says in the same speech that \"at this time this race among us is not equal to the Caucasian.\"",
+      "Calhoun's pieces follow his <i>Works</i>, edited by Richard K. Crallé, in printings of 1851 to 1870. Stephens's follow Henry Cleveland's collection of 1866, where the speech of 1864 is headed as reported by A. E. Marshall and revised by Stephens. Printed with the speeches are the resolutions that Calhoun offered in January 1833 and Thomas Jefferson's letter of 1820 to John Holmes on the Missouri question.",
+      "This is Volume 2 of The Confederacy in Their Own Words. Its companion is <i>Webster · Seward</i>, Volume 2 of The Union in Their Own Words."
     ],
     "contents": [
       {
@@ -6407,15 +6411,29 @@
       {
         "items": [
           "Glossary",
-          "Index of Names"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
       "A new introduction on nullification, the slavery debates and Reconstruction",
-      "Explanatory notes on the persons, measures and events named",
-      "A glossary of names and terms",
-      "An index of names"
+      "A headnote to each piece on its date, its occasion and the printing it follows",
+      "More than 1,300 notes on people, places, laws, events and older words",
+      "A glossary of some 1,000 names and terms",
+      "English translations of the Latin and other foreign phrases",
+      "An index of Scripture"
+    ],
+    "backCover": "calhoun-stephens-back",
+    "gallery": [
+      {
+        "src": "aplus/calhoun-stephens/01-spread-01.webp",
+        "alt": "Pages 86 and 87, the opening of Robert Y. Hayne's second speech in reply to Daniel Webster, with footnotes on Webster, Benton, Hayne and the public lands"
+      },
+      {
+        "src": "aplus/calhoun-stephens/02-spread-02.webp",
+        "alt": "Pages 268 and 269, John C. Calhoun's speech in reply to Webster on the Force Bill, with footnotes on Jackson, Poindexter and the tariff"
+      }
     ]
   },
   {
