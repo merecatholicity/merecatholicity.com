@@ -8606,16 +8606,22 @@
       "George Armstrong Custer’s My Life on the Plains, whole: the cavalry’s war on the southern Plains from the Hancock expedition of 1867 to the Washita and the winter campaign of 1868-1869."
     ],
     "description": [
-      "In 1867 Lieutenant Colonel George Armstrong Custer, lately a major general of the Civil War, rode west with the new Seventh Cavalry to the Plains of Kansas. He wrote the story for the readers of <i>The Galaxy</i>, and in 1874, two years before the Little Bighorn, the chapters came out as this book. Custer tells of the long marches and the blizzards, the buffalo herds, the wagon trains and stage stations under attack, the scouts he rode with, among them Wild Bill Hickok and California Joe, and the chiefs he met in council and in battle. The heart of the book is the winter campaign of 1868 and 1869: the march to the Washita, the dawn attack on Black Kettle's village, and the long pursuit that ended with the surrender of the Cheyennes. He gives at length his own views on the Plains nations, the treaties and the government's policy toward them.",
-      "This volume prints <i>My Life on the Plains</i> whole from the first book edition, published in New York in 1874, with Custer's spelling of names kept.",
-      "This book is No. 52 of Lérins America."
+      "A documentary edition: the writers of the period speak in their own words, on race and slavery among other things, printed as written for study. Their views are their own.",
+      "<i>My Life on the Plains</i> is George Armstrong Custer's own account of his campaigns from 1867 to 1869. It is printed here whole, all twenty chapters, from its first edition as a book, New York, 1874.",
+      "In the spring of 1867 Custer, who had been a major general in the Civil War at twenty-five, rode out on the Plains of Kansas as lieutenant colonel of the new Seventh Cavalry. He told the story of his campaigns on the Plains in <i>The Galaxy</i>, a New York magazine. In 1874, two years before he was killed at the Little Bighorn, the chapters came out as this book.",
+      "He begins with the country, its buffalo wallows, mirages and dry camps, and with the people who lived on it. \"To me Indian life, with its attendant ceremonies, mysteries, and forms, is a book of unceasing interest,\" he writes. He gives his opinion of the Indians, their agents and the government's policy at length, and argues that the army should have charge of the tribes.",
+      "The campaign of 1867 opens with General Hancock's council with the Cheyenne chiefs and a village found empty in the night. Custer shoots his own horse by accident while he hunts his first buffalo. Soldiers desert for the mines by the dozen. The guide Will Comstock reads the trail that leads to the bodies of Lieutenant Kidder and his men. Among the scouts are Wild Bill Hickok, with his two ivory-handled revolvers, and later California Joe.",
+      "He retells two fights in which he had no part. Captain Fetterman and all his command die near Fort Phil Kearny in December 1866. In September 1868 Major Forsyth and fifty scouts hold a small island in the Arickaree against what Custer gives as nearly nine hundred Cheyennes and Sioux. He also prints letters and orders of Grant, Sherman and Sheridan, letters of the agent Edward W. Wynkoop and the superintendent Thomas Murphy, and the army's list of the raids of 1868.",
+      "Then comes the winter campaign. The Seventh marches from Camp Supply in a snowstorm, steering by compass, and at dawn on 27 November 1868 it charges Black Kettle's village on the Washita while the band plays \"Garry Owen.\" Custer's report gave 103 warriors dead, and some of the women and a few children killed and wounded. In the book he defends the attack.",
+      "He goes back over the field with Sheridan, seizes the Kiowa chiefs Satanta and Lone Wolf, and rides with forty men to find the Arapahoes. In March 1869 he follows the Cheyennes into Texas, where two women taken from Kansas are captives. Instead of attacking, he takes three of their chiefs as hostages and says that the chiefs' lives will be forfeited unless the women are given up. The women are given up.",
+      "The spelling is that of 1874. The engravings of the first edition are not printed.",
+      "This is Volume 3 of The Frontier in Their Own Words and No. 52 of American Paperbacks. The earlier volumes are by other writers, and this book does not continue them."
     ],
     "contents": [
       {
         "items": [
           "Introduction",
-          "A Note on the Text",
-          "Map of the Southern Plains, 1867-1869"
+          "A Note on the Text"
         ]
       },
       {
@@ -8626,15 +8632,28 @@
       {
         "items": [
           "Glossary",
-          "Index"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on Custer's years on the Plains, his regiment and the book",
-      "Notes on the people, forts, rivers, regiments, weapons and treaties",
-      "A map of the southern Plains",
-      "A glossary of army and frontier terms and an index"
+      "A new introduction on Custer's life, his campaigns and the book's first readers",
+      "More than 1,100 notes on people, forts, battles, Indian nations and army terms",
+      "A glossary of some 600 names and terms",
+      "Translations of the French, Latin and other non-English phrases",
+      "An index of the Scripture cited"
+    ],
+    "backCover": "my-life-on-the-plains-back",
+    "gallery": [
+      {
+        "src": "aplus/my-life-on-the-plains/01-spread-01.webp",
+        "alt": "Two pages of Custer's My Life on the Plains, on the march into Fort Wallace and the shortage of rations there, with the editors' notes"
+      },
+      {
+        "src": "aplus/my-life-on-the-plains/02-spread-02.webp",
+        "alt": "Two pages of Custer's My Life on the Plains, on the Indian agents, the traders and the annuity goods, with the editors' notes"
+      }
     ]
   },
   {
