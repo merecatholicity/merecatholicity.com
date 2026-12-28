@@ -535,7 +535,7 @@ function home(cat: Catalogue, shown: number): TemplateResult {
               srcset="/american/brand/hero-pencil-480.webp 480w, /american/brand/hero-pencil-720.webp 720w, /american/brand/hero-pencil-960.webp 960w, /american/brand/hero-pencil-1280.webp 1280w, /american/brand/hero-pencil-1920.webp 1920w"
               sizes="(min-width: 1304px) 1240px, calc(100vw - 2 * clamp(16px, 4vw, 32px))" fetchpriority="high" decoding="async">
           </picture>
-          <video class="hero-video" data-film-base="/american/video/hero-v2/" muted playsinline preload="none"
+          <video class="hero-video" data-film-base="/american/video/hero-v3/" muted playsinline preload="none"
             disablepictureinpicture disableremoteplayback></video>
         </div>
         <h1 class="hero-name" tabindex="-1">${press.name}</h1>
