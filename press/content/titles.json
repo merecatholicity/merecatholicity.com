@@ -11075,9 +11075,14 @@
     ],
     "description": [
       "A documentary edition: the writers of the period speak in their own words, on race and slavery among other things, printed as written for study. Their views are their own.",
-      "Why did the South not rise again? Robert E. Lee writes in 1856 that slavery is a moral and political evil, Abraham Lincoln speaks at Springfield in 1857 on colonization, and the Confederate cabinet argues over arming the slaves. Charles W. Ramsdell and Frank L. Owsley argue the war’s causes in 1929 and 1930. The years after bring the freedmen’s laws, the convict lease and peonage, the bargain of 1877, the franchise conventions, Henry W. Grady’s New South, Booker T. Washington and the veterans at Gettysburg in 1913.",
-      "The federal record carries the story to the present: the Southern Manifesto, the House report of 1967 on the Klans, <i>Brandenburg v. Ohio</i>, the battle-flag licence plate before the Supreme Court, Charlottesville, the Charleston murders and the fight over the Army posts’ names. The texts follow their editions of record. The notes compare the record with legend, from the story of the Russian fleets to the history of the phrase “the South will rise again”.",
-      "This book is No. 76 of Lérins America."
+      "\"How far shall the South surrender its moral, social, and economic autonomy to the victorious principle of Union?\" twelve Southern writers asked in 1930. This volume, the second of two, has forty-two speeches, letters, court opinions, government papers and other writings, from 1856 to 2026, on why the South did not rise again. They treat the causes of the Civil War, Russia and the blockade, labor and the vote after emancipation, and the reunion of North and South. Some longer works are given in selections.",
+      "In 1856 Robert E. Lee writes to his wife that slavery is \"a moral and political evil in any country\" and \"a greater evil to the white than to the black race,\" and that its end must be left to Providence. Abraham Lincoln answers the Dred Scott decision. Late in the war General Howell Cobb writes to Richmond against arming the slaves. \"If slaves will make good soldiers our whole theory of slavery is wrong,\" he warns, \"but they won't make soldiers.\" Judah P. Benjamin, the Confederate Secretary of State, writes that \"if they are to fight for our freedom they are entitled to their own.\" Charles W. Ramsdell argues in 1929 that slavery \"had about reached its zenith by 1860,\" and Frank Lawrence Owsley in 1930 that the war was a conflict of industrial North and agrarian South.",
+      "Bayard Taylor reports from St. Petersburg on Russia's friendship for the Union, and naval orders say why Russian ships went to New York in 1863. Charles Francis Adams and Earl Russell exchange notes on the ironclad rams built for the Confederacy. John Wilkinson runs the blockade of Wilmington.",
+      "Mississippi passes its Black Code for the freedmen in 1865. Rebecca A. Felton attacks Georgia's convict leasing, Judge Thomas G. Jones explains peonage law to a grand jury, and a Georgia laborer tells how he was held to work for a debt. Stanley Matthews and Charles Foster, friends of Rutherford B. Hayes, write to Southern members of Congress in 1877 while the election is in dispute. Wade Hampton gives his case against Black political rule, and John B. Knox tells Alabama's convention of 1901 that it means \"to establish white supremacy in this State.\"",
+      "Henry W. Grady tells a New York dinner that the South \"has nothing for which to apologize.\" Booker T. Washington says at Atlanta, \"Cast down your bucket where you are.\" Joseph Wheeler, once a Confederate general, tells how he was made a United States general and sailed for Cuba. At Gettysburg in 1913 Bennett H. Young, commander of the United Confederate Veterans, calls for the Rebel Yell and says that \"the Union is indissoluble.\"",
+      "The last part, the federal record, has the Southern Manifesto of 1956 against school desegregation, read to the Senate by Walter F. George, reports of Congress on the Klans and the FBI, and the Homeland Security paper of 2009 on rightwing extremism. The Supreme Court rules on a Klan speech and a battle-flag license plate, and the Fourth Circuit on the Charleston church murders. Congress and President Trump speak on Charlottesville, and a Congressional Research Service report of 2026 treats the names of Army posts.",
+      "With writings by Andrew Hunter, J. H. Stringfellow, James M. Mason, Frances Butler Leigh, Andrew Johnson, Winfield S. Hancock, Rutherford B. Hayes, Basil L. Gildersleeve, Alfred B. Beers, Edwin E. Willis and Janet Napolitano, court opinions by Joseph McKenna, Edward D. White, Stephen Breyer and Samuel Alito, and others.",
+      "This is No. 76 of American Paperbacks."
     ],
     "contents": [
       {
@@ -11100,7 +11105,6 @@
         "part": "Part Two: Russia, the Powers and the Blockade, 1862–1877",
         "items": [
           "Despatches from St. Petersburg, Bayard Taylor (1862)",
-          "Instructions to the Commissioner to Russia, J. P. Benjamin, as Intercepted (1863)",
           "The Instructions to Rear-Admiral Lesovsky, the Russian Ministry of Marine (1863, printed 1930)",
           "The Laird Rams, Charles Francis Adams and Earl Russell (1863)",
           "Our Russian Visitors, Harper’s Weekly (1863)",
@@ -11162,15 +11166,26 @@
       {
         "items": [
           "Glossary",
-          "Index"
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction",
+      "A new introduction on the Civil War, Reconstruction and the New South",
       "A headnote to each piece",
-      "Notes on the people, places, words and events",
-      "A glossary of names and terms, and an index"
+      "More than 2,200 notes on people, places, laws, court cases and older words",
+      "A glossary of names and terms and an index of Scripture"
+    ],
+    "backCover": "old-times-there-are-not-forgotten-2-back",
+    "gallery": [
+      {
+        "src": "aplus/old-times-there-are-not-forgotten-2/01-spread-01.webp",
+        "alt": "Pages 132 and 133, John Wilkinson runs the blockade, from The Narrative of a Blockade-Runner, with notes"
+      },
+      {
+        "src": "aplus/old-times-there-are-not-forgotten-2/02-spread-02.webp",
+        "alt": "Pages 360 and 361, President McKinley's two speeches at Atlanta in December 1898, with notes"
+      }
     ]
   },
   {
