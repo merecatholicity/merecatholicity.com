@@ -11105,9 +11105,14 @@
     ],
     "description": [
       "A documentary edition: the writers of the period speak in their own words, on race and slavery among other things, printed as written for study. Their views are their own.",
-      "The reader meets Thomas J. Jackson keeping a Sunday school for the Black people of Lexington and rising in the night to pray before a battle, Robert E. Lee writing to his children and mourning his daughter Annie, and Leonidas Polk, Episcopal bishop of Louisiana, kneeling as a cadet at West Point in 1826 and taking up the sword in 1861. J. E. B. Stuart, D. H. Hill, John B. Gordon and Braxton Bragg follow, then the revival in the armies, and last the deaths of Jackson, Stuart, Polk and Lee.",
-      "Each man speaks first in his letters, orders and prayers. Then come those who knew him: wives and sisters, chaplains and staff officers, a surgeon, a man once enslaved at Arlington, two British officers, Ulysses S. Grant and Joshua L. Chamberlain. The selections come from their editions of record, among them Mary Anna Jackson’s <i>Memoirs</i> (1895), Robert E. Lee Jr.’s <i>Recollections and Letters</i> (1904), William M. Polk’s <i>Leonidas Polk, Bishop and General</i> (1893) and the Official Records. The famous stories are printed from the earliest witness, among them the last words “Let us cross over the river.” The book follows No. 28, <i>Confederate Generals</i>.",
-      "This book is No. 77 of Lérins America."
+      "The Christian faith and character of Thomas J. \"Stonewall\" Jackson, Robert E. Lee and Leonidas Polk are told here in their own letters and by people who knew them, before, during and after the Civil War. Polk was the Episcopal bishop of Louisiana who became a Confederate general. Wives, sons, chaplains, staff officers and opponents add their accounts. J. E. B. \"Jeb\" Stuart, D. H. Hill and John B. Gordon come next, with an account of Braxton Bragg's baptism. Most of the pieces are selections from longer works.",
+      "\"My preservation was entirely due, as was the glorious victory, to our God,\" Jackson wrote to his wife after Manassas. When a captain of artillery asked how he could be so cool under fire, Jackson answered, \"Captain, my religious belief teaches me to feel as safe in battle as in bed.\" His pastor tells of the Sunday school Jackson kept for the Black people of Lexington.",
+      "The first of Lee's letters here is to his daughter Annie, written in 1853, when he was superintendent of West Point. In March 1862 he wrote to her that \"it is plain we have not suffered enough, laboured enough, repented enough, to deserve success.\" Later letters tell of Annie's death and of the deed that freed his father-in-law's slaves. Wesley Norris, who had been one of those slaves, tells of running away in 1859 and of the whipping that he says Lee ordered.",
+      "Polk is followed from his conversion as a cadet to the founding of the University of the South, his commission in 1861 and his removal after Chickamauga. \"I feel like a man whose house is on fire, and who has left his business to put it out,\" he said shortly before he was killed in 1864.",
+      "The chaplains report on the revival in the camps at Fredericksburg, on the Rapidan and at Dalton. Whittier's \"Barbara Frietchie\" is printed with a staff officer's denial and the poet's reply. Charles A. Graves sets out to show that the letter calling duty \"the sublimest word in our language\" was never Lee's. Ulysses S. Grant and Joshua L. Chamberlain describe the surrender at Appomattox.",
+      "The last part tells how Jackson, Stuart, Polk and Lee died. Hunter McGuire, Jackson's surgeon, gives his last words as \"Let us cross over the river, and rest under the shade of the trees.\"",
+      "With writings by Captain Robert E. Lee, William M. Polk, Frances Devereux Polk, Jefferson Davis, Robert L. Dabney, Margaret J. Preston, J. William Jones, Charles T. Quintard, James Power Smith, William S. White, John D. Imboden, John Williamson Palmer, James R. Graham, Henry Kyd Douglas, Walter H. Taylor, A. L. Long, T. L. Broun, H. B. McClellan, John Esten Cooke, William W. Bennett, B. Tucker Lacy, Garnet Wolseley, Arthur J. L. Fremantle, John Russell Young, Augustus C. Hamlin, Wesley Norris, Charles A. Graves, Hunter McGuire, Charles P. McIlvaine, William Preston Johnston and others.",
+      "This is No. 77 of American Paperbacks. The battle reports of Jackson and the dispatches of Lee are in <i>The Confederacy in Their Own Words: Confederate Generals</i>."
     ],
     "contents": [
       {
@@ -11205,7 +11210,7 @@
       {
         "part": "Part Seven: The Deaths and Last Words, 1863–1870",
         "items": [
-          "His Last Battle, James Power Smith (1920)",
+          "Stonewall Jackson’s Last Battle, James Power Smith (1886)",
           "The Last Wound of General Jackson, Hunter McGuire (1866)",
           "In the Valley of the Shadow, Mary Anna Jackson (1895)",
           "Stonewall Jackson’s Dying Words, Margaret J. Preston (1895)",
@@ -11220,17 +11225,26 @@
       {
         "items": [
           "Glossary",
-          "Index of Scripture",
-          "Index of Names"
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction",
+      "A new introduction on the faith of Jackson, Lee and Polk, and on slavery",
       "A headnote to each piece",
-      "Notes on the people, places, words and events",
-      "Notes comparing first printings of famous stories with the record",
-      "A glossary of names and terms, an index of Scripture and an index of names"
+      "More than 1,800 notes on people, places, battles, churches and older words",
+      "A glossary of names and terms and an index of the Scripture cited"
+    ],
+    "backCover": "let-us-cross-over-the-river-back",
+    "gallery": [
+      {
+        "src": "aplus/let-us-cross-over-the-river/01-spread-01.webp",
+        "alt": "Pages 48 and 49, on Stonewall Jackson in winter quarters, with his letter on army chaplains and the Editors' footnotes"
+      },
+      {
+        "src": "aplus/let-us-cross-over-the-river/02-spread-02.webp",
+        "alt": "Pages 224 and 225, from The Forged Letter of General Robert E. Lee, with the author's notes and the Editors' footnotes"
+      }
     ]
   },
   {
