@@ -3536,15 +3536,41 @@
       "John Chrysostom’s dialogue in six books on the dignity and the dangers of the priesthood, written at Antioch before his ordination as priest in 386."
     ],
     "description": [
-      "John Chrysostom wrote this dialogue at Antioch before he was ordained priest there in 386. It tells how he and his friend Basil were sought for ordination as bishops, and how John encouraged Basil to accept, letting him think he would do the same, and then hid himself, so that Basil was ordained alone. In the dialogue John answers Basil’s reproach and explains why he judged himself unfit for so high an office. He sets the priesthood above every earthly office, because it is given by the Holy Spirit and has charge of souls. He writes of ambition and envy among the clergy, the care of widows and virgins, the labour of preaching, and the account the priest must give for every soul in his care. John became bishop of Constantinople in 398 and died in exile in 407.",
-      "This edition prints the six books in the translation of W. R. W. Stephens, published in the <i>Nicene and Post-Nicene Fathers</i>, First Series, in 1889. The translator’s notes are kept.",
-      "This book is No. 11 of Lérins Fathers."
+      "When rumor reached two young ascetics at Antioch in the 370s that local church leaders planned to seize and ordain them as bishops, John Chrysostom hid. He had let his friend Basil expect they would act together, and Basil submitted to consecration on a false report. When Basil confronted him in anger and grief, John answered across six books cast as a dialogue between the two friends.",
+      "John opens by recalling their shared schooling, his widowed mother’s plea that kept him at home, and his defense of well-intended stratagem (<i>oikonomia</i>) from Scripture, warfare and medicine. He argues that a pastor guides souls by persuasion rather than force, and places the priesthood among heavenly ordinances. He describes the Eucharistic sacrifice at the altar, the invocation of the Holy Spirit, baptism, binding and loosing sins, and anointing the sick. He also examines clerical elections, the hearing of church courts, and the care of enrolled widows, strangers, the sick and consecrated virgins.",
+      "John next turns to a bishop’s answerability before God and his need for Scripture and doctrinal argument against pagans, Jews, Manichaeans, Marcionites, Sabellians and Arians. He addresses public preaching before demanding crowds, warning against vanity and envy among clergy, and contrasts monastic solitude with urban episcopal trials. Near the close, he speaks of prayer for the living and the departed and describes angels standing about the altar at the Eucharist. The dialogue ends with John confessing his own dread of the office and promising to visit and comfort Basil.",
+      "This edition prints <i>On the Priesthood</i> (<i>De Sacerdotio</i>) in the English translation of the Rev. W. R. W. Stephens, with his Translator’s Introduction and 1889 notes. It follows pages 27 to 83 of <i>A Select Library of the Nicene and Post-Nicene Fathers of the Christian Church</i>, First Series, Vol. IX, edited by Philip Schaff (New York, The Christian Literature Company, 1889). The text comes from a later reprint with the same pagination.",
+      "Stephens’s notes stay with the text above the editors’ notes, while Schaff’s Preface and Prolegomena and the other works in the 1889 volume are omitted. The editors’ notes quote Scripture from the King James Version and the Douay-Rheims (and, once, the KJV Apocrypha) for deuterocanonical books, adding Sir Lancelot Brenton’s English Septuagint for Greek Old Testament readings and parallels. The Doctrinal Index locates direct doctrinal passages and indirect witnesses by topic. A short Works Cited section lists the modern scholarly works cited in the notes.",
+      "This book is No. 11 of Lérins Fathers, from Lérins Press."
     ],
     "points": [
-      "A new introduction on John Chrysostom and the dialogue",
-      "Explanatory notes on the persons, places and customs John names",
-      "A glossary of names and terms",
+      "A new introduction on Chrysostom, Antioch in the 370s and reception",
+      "More than 350 new notes on persons, customs, Greek terms and Scripture",
+      "A glossary of some 150 names and terms",
+      "English translations of the Greek and Latin phrases",
+      "A topical doctrinal index to the treatise",
       "An index of the Scripture cited"
+    ],
+    "backCover": "on-the-priesthood-back",
+    "gallery": [
+      {
+        "src": "aplus/on-the-priesthood/01-spread-01.webp",
+        "alt": "Interior sample spread showing typography and editorial apparatus"
+      },
+      {
+        "src": "aplus/on-the-priesthood/02-spread-02.webp",
+        "alt": "Interior sample spread showing annotated text and page layout"
+      }
+    ],
+    "authorities": [
+      {
+        "field": "Works Cited",
+        "scholars": [
+          "Timothy D. Barnes. <i>Constantine and Eusebius</i>. Cambridge, MA: Harvard University Press, 1981.",
+          "Bruce M. Metzger. <i>The Canon of the New Testament: Its Origin, Development, and Significance</i>. First edition. Oxford: Clarendon Press (Oxford University Press), 1987.",
+          "Gerbern S. Oegema, ed. <i>The Oxford Handbook of the Apocrypha</i>. First edition. New York: Oxford University Press, 2021."
+        ]
+      }
     ]
   },
   {
