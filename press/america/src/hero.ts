@@ -3,7 +3,7 @@
 // frame, an alpha mask of the words) is what paints first, and what stays for anyone who should not get
 // motion, or whose connection is too slow for it.
 //
-// The film is four plain MP4 files (static/american/video/hero-v2/: 142p, 284p, 426p and 568p, each the
+// The film is four plain MP4 files (static/american/video/hero-v3/: 142p, 284p, 426p and 568p, each the
 // whole five seconds, its index at the front so it plays as it arrives). The size is chosen once, from the
 // screen and the connection: never larger than the picture needs, a step down on a phone, and never one the
 // link cannot carry (the browser's own estimate of it, at half, against what each size really averages).
@@ -47,11 +47,11 @@ type Film = 'waiting' | 'loading' | 'playing' | 'ended' | 'still';
 interface Connection { saveData?: boolean; effectiveType?: string; downlink?: number; rtt?: number }
 const connection = (): Connection | undefined => (navigator as Navigator & { connection?: Connection }).connection;
 
-/** The sizes (static/american/video/hero-v2/<height>p.mp4), by height, the width at that height (the film is
+/** The sizes (static/american/video/hero-v3/<height>p.mp4), by height, the width at that height (the film is
     1920 x 568), and what each averages in kilobits a second (its bytes over its five seconds). */
 const HEIGHTS = [142, 284, 426, 568];
 const WIDTHS = [480, 960, 1440, 1920];
-const AVERAGE_KBPS = [111, 370, 772, 1268];
+const AVERAGE_KBPS = [121, 369, 831, 1283];
 const START_WITHIN_MS = 8_000;      // no frame by then: the connection is too slow
 const STALLS_ALLOWED = 2;           // lasting stalls (src/stall.ts) beyond this: too slow
 
