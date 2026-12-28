@@ -3762,20 +3762,36 @@
       "Four of John Cassian’s conferences with the monks of the Egyptian desert, on the goal of the monastic life, on discretion and on prayer, written at Marseilles in the 420s."
     ],
     "description": [
-      "John Cassian spent years with his friend Germanus among the monks of Egypt before he settled at Marseilles about 415 and founded monasteries there. In the 420s he wrote the <i>Conferences</i>, set out as conversations the two had held with the elders of the desert, and dedicated them in parts to bishops and monks of Gaul, among them Honoratus, founder of the monastery of Lérins. In the first two Abba Moses distinguishes the end of the monk, the kingdom of God, from his immediate goal, purity of heart, and names discretion as the virtue that guides all the rest. In the ninth and tenth Abba Isaac describes unceasing prayer as the aim of the monastic life and teaches the verse “O God, make speed to save me: O Lord, make haste to help me.” Benedict told his monks to read the <i>Conferences</i>.",
-      "This edition prints Conferences 1, 2, 9 and 10, on the goal of the monk, on discretion and on prayer, in the translation of Edgar C. S. Gibson, published in the <i>Nicene and Post-Nicene Fathers</i>, Second Series, in 1894. Gibson’s notes are kept.",
-      "This book is No. 13 of Lérins Fathers."
+      "This edition prints St. John Cassian’s Preface to the first ten books together with Conferences I, II, IX and X in full. Written in Latin in the 420s at Marseilles, the <i>Conferences</i> record dialogues with Egyptian desert elders whom Cassian and his companion Germanus visited in Scete.",
+      "In Conference I, Abbot Moses separates the monk’s final end, the kingdom of heaven, from his immediate mark (<i>skopos</i>), purity of heart, and teaches monks to test thoughts like good money-changers. In Conference II, he presents discretion (<i>discretio</i>) as the mother and guardian of the virtues, gained through humility and open counsel with experienced elders. In Conferences IX and X, Abbot Isaac teaches the four kinds of prayer, the Lord’s Prayer, fiery wordless prayer (<i>oratio ignita</i>) and tears. After the 399 Scete dispute over Bishop Theophilus’s festal letter against the Anthropomorphites, Abbot Isaac gives one verse to steady the mind. In Gibson’s translation, that formula from Ps 69:2 (KJV Ps 70:1) reads “O God, make speed to save me: O Lord, make haste to help me.”",
+      "This edition follows the English translation and notes of Edgar C. S. Gibson, later Bishop of Gloucester. The text comes from Volume XI of the Second Series of <i>A Select Library of the Nicene and Post-Nicene Fathers of the Christian Church</i>. Philip Schaff and Henry Wace edited that volume (New York, The Christian Literature Company, 1894, as reprinted by T. and T. Clark and Wm. B. Eerdmans). Gibson’s notes stay with the text above the editors’ notes. Gibson’s Prolegomena, the other twenty <i>Conferences</i>, <i>The Institutes</i>, <i>On the Incarnation</i>, Sulpitius Severus and Vincent of Lérins are omitted.",
+      "The editors’ notes supply historical dates, desert customs and patristic parallels, unpack Latin and Greek terms, and translate the Latin heading and opening paragraph of Conference II, chapter 23. They quote referenced passages of Scripture inline from the Douay-Rheims Bible and add King James Version psalm and verse crosswalks where numbering differs, with KJV wording where it diverges. Where Cassian follows the Greek, they also quote Brenton’s Septuagint. The Scripture index lists psalm references under King James Version numbering, and the doctrinal index gathers passages under theological topics (explicit treatments in roman and implicit passages in italic).",
+      "The introduction covers Cassian’s life in Bethlehem, Egypt, Constantinople and Marseilles. It traces Cassian’s reception from the <i>Rule of St. Benedict</i> and Cassiodorus through Eastern Orthodox, Roman Catholic, Anglican, Lutheran and Reformed readings.",
+      "This book is No. 13 of Lérins Fathers, from Lérins Press."
     ],
     "points": [
-      "A new introduction on Cassian, the desert and the four conferences",
-      "Explanatory notes on the monks, places and heresies the conferences name",
-      "A glossary of names and terms",
-      "An index of Scripture"
+      "A new introduction on the four Conferences, their setting and reception",
+      "More than 350 explanatory notes on monks, terms, customs and Scripture",
+      "A glossary of some 100 names and terms",
+      "English translations of the Latin and Greek phrases",
+      "An index of Scripture",
+      "A topical doctrinal index"
     ],
     "alsoIn": [
       {
         "collection": "lerins-devotions",
         "part": "early"
+      }
+    ],
+    "backCover": "the-conferences-of-john-cassian-back",
+    "gallery": [
+      {
+        "src": "aplus/the-conferences-of-john-cassian/01-spread-01.webp",
+        "alt": "Pages 2 and 3 of The Conferences of John Cassian showing the Preface with original footnotes and editorial notes"
+      },
+      {
+        "src": "aplus/the-conferences-of-john-cassian/02-spread-02.webp",
+        "alt": "Pages 106 and 107 showing Conference X on prayer and Abbot Sarapion with editorial notes"
       }
     ]
   },
