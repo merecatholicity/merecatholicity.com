@@ -1100,6 +1100,12 @@ body { font-size: 17px; line-height: 1.7; }
 .hero-tag { margin: calc(13.85% - 0.6em) 0 0; font-size: clamp(1.25rem, 2.7vw, 2.1rem); line-height: 1.2; color: var(--ink);
   grid-area: 1 / 1; align-self: start; text-align: center; }
 @media (max-width: 600px) { .hero-tag { grid-area: 2 / 1; margin: 8px 0 0; } }
+/* One-line company vision directly under the hero woodcut, above Featured reads. */
+.hero-lead {
+  margin: 18px 0 0; max-width: 72ch; font-size: clamp(0.98rem, 1.35vw, 1.14rem); line-height: 1.5;
+  color: var(--ink-soft); text-align: center; text-wrap: balance;
+}
+@media (max-width: 600px) { .hero-lead { margin-top: 14px; font-size: 0.96rem; } }
 .frieze {
   width: min(100%, 1240px); aspect-ratio: 2480 / 310; margin-top: 8px; background: var(--ink);
   -webkit-mask: url("/american/cuts/frieze.webp") center / 100% 100% no-repeat;

@@ -550,6 +550,7 @@ function home(cat: Catalogue, shown: number): TemplateResult {
         <h1 class="hero-name" tabindex="-1">${press.name}</h1>
         <p class="hero-tag">${press.tagline}</p>
       </div>
+      ${press.lead ? html`<p class="hero-lead">${press.lead}</p>` : nothing}
     </section>
     ${featured(cat)}
     ${menu(cat)}

@@ -4,6 +4,8 @@
 export interface Press {
   name: string;
   tagline: string;
+  /** Optional one-line company vision placed under the hero artwork on the home page. */
+  lead?: string;
   url: string;
   parent: { name: string; url: string };
   motto: { latin: string; english: string; source: string };
