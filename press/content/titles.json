@@ -5179,16 +5179,31 @@
       "Thomas Jefferson’s only full-length book, a survey of Virginia written in 1781, with his Summary View of 1774 and his First Inaugural Address of 1801."
     ],
     "description": [
-      "In 1780 François Barbé-Marbois, secretary of the French legation at Philadelphia, sent members of Congress a list of questions about their states. Thomas Jefferson, then governor of Virginia, answered his at length and enlarged the answers into <i>Notes on the State of Virginia</i>, printed privately in Paris in 1785. The <i>Notes</i> take the queries in turn: Virginia’s boundaries, rivers, mountains, plants and animals, its peoples, laws, constitution, religion and manners. In them Jefferson disputes the French naturalist Buffon’s claim that life degenerates in America, argues for religious liberty, proposes a plan of public schools, and writes at length on slavery and on the Native Americans.",
-      "It prints the <i>Notes</i> whole, in the London edition of 1787, the first he authorized, with his appendices, and after it <i>A Summary View of the Rights of British America</i> (1774), his first public statement of the colonies’ case, and his First Inaugural Address (1801).",
-      "This book is No. 10 of Lérins America."
+      "A documentary edition: the writers of the period speak in their own words, on race and slavery among other things, printed as written for study. Their views are their own.",
+      "<i>Notes on the State of Virginia</i> began as Thomas Jefferson's answers to twenty-two questions about the American states. François Barbé-Marbois, secretary of the French legation at Philadelphia, sent the questions to members of Congress in 1780, and the copy for Virginia reached Jefferson as governor. He sent his answers in December 1781, after he had left office. He kept adding to them, and in May 1785 he had two hundred copies printed at Paris without his name.",
+      "The <i>Notes</i> has twenty-three chapters, each called a Query, and begins with the state's boundaries, rivers, mountains and caves. Jefferson describes the Natural Bridge and tells how he opened a burial mound near the Rivanna. He sets the weights of American and European animals side by side to answer the naturalist Buffon, who held that animals were smaller in the New World. He prints the speech of the Mingo chief Logan as proof of the eloquence of the Indians.",
+      "The later queries turn to laws, religion, manners and trade. Of a legislature that held all the powers of government he writes, \"An elective despotism was not the government we fought for.\" On religion he writes, \"But it does me no injury for my neighbour to say there are twenty gods, or no god. It neither picks my pocket nor breaks my leg.\"",
+      "In Query XIV he sets out a bill for public schools. He also gives a plan to free all slaves born after the passing of an act and to settle them outside the state, and he advances, \"as a suspicion only,\" the opinion that Black people are inferior to whites in body and mind. In Query XVIII he writes of what slavery does to master and slave, and adds, \"Indeed I tremble for my country when I reflect that God is just.\"",
+      "Charles Thomson, secretary of Congress, wrote the first of the three appendices, his observations on the <i>Notes</i>. The other two are Jefferson's draft of a constitution for Virginia and the act for establishing religious freedom. Two shorter works come after them. In <i>A Summary View of the Rights of British America</i>, of 1774, Jefferson tells George III that \"kings are the servants, not the proprietors of the people.\" In the First Inaugural Address, of 4 March 1801, he says that \"every difference of opinion is not a difference of principle.\"",
+      "The <i>Notes</i> follows the printing of Prichard and Hall, Philadelphia, 1788, with its drawing of Madison's Cave and its page numbers. <i>A Summary View</i> has the text of the pamphlet printed by Clementina Rind at Williamsburg in 1774. The First Inaugural Address follows <i>The Writings of Thomas Jefferson</i>, edited by H. A. Washington, volume VIII, 1854.",
+      "This book is No. 10 of American Paperbacks."
     ],
     "points": [
-      "A new introduction on the book’s occasion and printing",
-      "Notes on the persons, places, authors and natural history Jefferson names",
-      "Notes on the law and politics of Virginia in his day",
-      "A glossary of names and old words",
-      "An index"
+      "A new introduction on how the book was written, printed and answered",
+      "More than 1,400 notes on people, places, tribes, plants, books and laws",
+      "A glossary of some 1,200 names and terms",
+      "English translations of the phrases in Latin, French and other languages"
+    ],
+    "backCover": "notes-on-the-state-of-virginia-back",
+    "gallery": [
+      {
+        "src": "aplus/notes-on-the-state-of-virginia/01-spread-01.webp",
+        "alt": "Pages 86 and 87, from Query VI, on the Count de Buffon and the genius of America, with notes at the foot"
+      },
+      {
+        "src": "aplus/notes-on-the-state-of-virginia/02-spread-02.webp",
+        "alt": "Pages 314 and 315, from A Summary View, on the acts of Parliament against American trade and manufactures, with notes at the foot"
+      }
     ]
   },
   {
