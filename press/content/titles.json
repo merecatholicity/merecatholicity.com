@@ -3902,16 +3902,30 @@
       "Gregory the Great’s book on the office of a bishop, who should take it, how he should live, how he should teach each kind of hearer and how he should keep watch on himself, written soon after he became pope in 590."
     ],
     "description": [
-      "Gregory had been prefect of Rome, a monk and the papal envoy at Constantinople before he was chosen bishop of Rome in 590. He had tried to avoid the office, and soon after he wrote the <i>Pastoral Rule</i> for a fellow bishop named John who had reproached him for it. Its four parts treat who should come to the government of souls and in what spirit, the life of the pastor, the manner of admonishing hearers of every condition, set out in contrasting pairs such as the poor and the rich, the joyful and the sad, servants and masters, and how the pastor should keep watch on himself lest his good work make him proud. “The government of souls is the art of arts,” Gregory writes, taking the thought from Gregory of Nazianzus. King Alfred translated the book into Old English about 890.",
-      "This edition prints the <i>Book of Pastoral Rule</i> in the translation of James Barmby, published in the <i>Nicene and Post-Nicene Fathers</i>, Second Series, in 1895. Barmby’s notes are kept.",
-      "This book is No. 16 of Lérins Fathers."
+      "Consecrated bishop of Rome on 3 September 590 after trying to avoid the office, St. Gregory the Great soon received a reproach from John, bishop of Ravenna, for fleeing pastoral care. <i>The Book of Pastoral Rule</i> (<i>Liber Regulae Pastoralis</i>), finished by early 591, is his reply, calling the government of souls the art of arts.",
+      "Part I examines who should enter office and what vices disqualify a candidate. Part II treats the pastor’s inward life and outward duty, pairing silence with speech, compassion with contemplation, and humility with discipline, and urging daily meditation on Scripture. Part III makes up about two thirds of the treatise, applying scriptural counsel to thirty-six contrasting pairs of hearers, including the poor and the rich, subjects and prelates, servants and masters, and the married and the single. Five closing chapters address preaching to mixed crowds, curing conflicting vices, withholding deep mysteries from weak souls, and preaching by deeds before words. Part IV warns successful preachers against pride (<i>elatio</i>), ending with Gregory’s request for John’s prayers.",
+      "This edition prints Gregory’s treatise whole in the English translation of the Rev. James Barmby, D.D., Vicar of Northallerton, with his Translator’s Introductory Note and footnotes. It follows Volume XII of the Second Series of <i>A Select Library of Nicene and Post-Nicene Fathers of the Christian Church</i>, edited by Philip Schaff and Henry Wace (New York, The Christian Literature Company, and Oxford and London, Parker and Company, 1895), Gregory’s part, pages xxxi to xxxii and 1 to 72, from a later plate reprint with the same pagination.",
+      "The editors’ notes are set apart from Barmby’s footnotes and unpack Latin, Greek, Hebrew and Aramaic terms. In the editors’ notes, cited Scripture passages are quoted from the Douay-Rheims Bible to match Gregory’s Latin Vulgate wording and psalm numbering, with King James Version references in brackets where numbering differs. The Doctrinal Index marks direct treatments in regular type and indirect passages in italic. The introduction surveys reception from the Greek translation of Anastasius of Antioch, the Frankish councils of 813, and King Alfred’s Old English version to Roman Catholic, Eastern Orthodox, Protestant and historical readings.",
+      "No. 16 of Lérins Fathers, from Lérins Press."
     ],
     "points": [
-      "A new introduction on Gregory and the book",
-      "Explanatory notes on the persons and writers Gregory names",
-      "Notes on the offices of the Church in his day",
-      "A glossary of names and terms",
-      "An index of Scripture"
+      "A new introduction on the treatise, its occasion and its reception",
+      "More than 450 explanatory notes on persons, offices, terms and Scripture",
+      "A glossary of some 200 names and terms",
+      "Translations of the Latin and Greek phrases",
+      "An index of Scripture",
+      "A Doctrinal Index grouping teachings and allusions by topic"
+    ],
+    "backCover": "the-book-of-pastoral-rule-back",
+    "gallery": [
+      {
+        "src": "aplus/the-book-of-pastoral-rule/01-spread-01.webp",
+        "alt": "Interior sample spread showing typography and editorial apparatus"
+      },
+      {
+        "src": "aplus/the-book-of-pastoral-rule/02-spread-02.webp",
+        "alt": "Interior sample spread showing annotated text and page layout"
+      }
     ]
   },
   {
