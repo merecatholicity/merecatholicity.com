@@ -19422,5 +19422,81 @@
         "part": "philosophers"
       }
     ]
+  },
+  {
+    "slug": "natural-law-constitutional-government",
+    "title": "The Natural Law Reader, Volume 4: Natural Law and Constitutional Government",
+    "subtitle": "From Magna Carta and Blackstone to the American Founding",
+    "author": "Montesquieu, William Blackstone, James Madison and James Wilson",
+    "format": "Paperback",
+    "listed": "2026-12-29",
+    "cover": "natural-law-constitutional-government",
+    "collection": {
+      "slug": "lerins-natural-law",
+      "no": 4,
+      "part": ""
+    },
+    "lead": [
+      "Follow natural law, common law, and natural rights into constitutional government, from Magna Carta, Montesquieu, and Blackstone to the Declaration of Independence, The Federalist, James Wilson, and Calder v. Bull."
+    ],
+    "description": [
+      "How did arguments from natural law, English common law, and natural rights enter constitutional charters and the debates of the American Founding? Volume 4 of <i>The Natural Law Reader</i> begins with the complete texts of Magna Carta (1215), the Petition of Right (1628), and the English Bill of Rights (1689), paired with extended selections from Montesquieu's <i>The Spirit of the Laws</i> and Sir William Blackstone's <i>Commentaries on the Laws of England</i> on divine law, natural law, common law, and parliamentary power.",
+      "Part III turns to America with Alexander Hamilton's <i>The Farmer Refuted</i>, the Virginia Declaration of Rights (1776), the Declaration of Independence (1776), the Massachusetts Declaration of Rights (1780), <i>The Federalist</i> Nos. 10, 43, 51, 78, and 84, James Wilson's <i>Lectures on Law</i> refuting Blackstone's command theory, and the Supreme Court's 1798 debate in <i>Calder v. Bull</i>. Without collapsing natural law into natural rights or reducing the Founders to medieval Thomists, the apparatus lets readers weigh every competing strand in the original texts.",
+      "This book is Volume 4 of The Natural Law Reader, No. 4 of Lérins Natural Law."
+    ],
+    "points": [
+      "Magna Carta (1215), Petition of Right (1628), and Bill of Rights (1689) whole",
+      "Montesquieu's Spirit of the Laws and Blackstone's Commentaries selections",
+      "Virginia Declaration, Declaration of Independence, and Federalist Nos. 10 to 84",
+      "James Wilson's Lectures on Law and the 1798 Supreme Court debate Calder v. Bull",
+      "Introductory essay, cross-references, and six-term natural law glossary"
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction: Charters, Common Law, and the Constitutional Settlement",
+          "A Note on the Text"
+        ]
+      },
+      {
+        "part": "Part I. English Constitutional Charters and Limits on the Crown",
+        "items": [
+          "Magna Carta (1215, Complete), King John and the Barons of England (1215)",
+          "The Petition of Right (1628, Complete), Parliament of England (1628)",
+          "The English Bill of Rights (1689, Complete), Parliament of England (1689)"
+        ]
+      },
+      {
+        "part": "Part II. Separation of Powers and the Common Law Tradition",
+        "items": [
+          "The Spirit of the Laws (Books I, II, III, VIII, XI, and XII Selections), Montesquieu (1748)",
+          "Commentaries on the Laws of England (Introduction §§ 2 to 3, Book I Chapters 1, 2, and 7), Sir William Blackstone (1765 to 1769)"
+        ]
+      },
+      {
+        "part": "Part III. Natural Law, Natural Rights, and the American Founding",
+        "items": [
+          "The Farmer Refuted (Natural Law Opening), Alexander Hamilton (1775)",
+          "The Virginia Declaration of Rights (1776, Complete), George Mason and the Virginia Convention (1776)",
+          "The Declaration of Independence (1776, Complete), Thomas Jefferson and the Continental Congress (1776)",
+          "Constitution of Massachusetts, Preamble and Declaration of Rights (1780, Complete), John Adams (1780)",
+          "The Federalist Papers (Nos. 10, 43, 51, 78, and 84, Complete), James Madison and Alexander Hamilton (1787 to 1788)",
+          "Lectures on Law (Part I, Chapters II through V), James Wilson (1790 to 1791)",
+          "Calder v. Bull, 3 U.S. 386 (1798, Complete Opinions), Supreme Court of the United States (1798)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary of Legal and Philosophical Terms",
+          "Works Cited"
+        ]
+      }
+    ],
+    "alsoIn": [
+      {
+        "collection": "lerins-america",
+        "part": "philosophers"
+      }
+    ]
   }
 ]
