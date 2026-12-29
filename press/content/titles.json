@@ -18089,7 +18089,6 @@
     "subtitle": "The Book of Formation, the Book of Concealed Mystery, and the Greater and Lesser Holy Assemblies",
     "author": "Isidor Kalisch and S. L. MacGregor Mathers, translators · Revised by the Editors of Lérins Press",
     "format": "Paperback",
-    "tbd": true,
     "listed": "2026-11-29",
     "cover": "kabbalah",
     "collection": {
@@ -18176,21 +18175,70 @@
       {
         "src": "aplus/kabbalah/02-spread-02.webp",
         "alt": "Pages 274 to 275 showing Babylonian Talmud Hagigah in Ancient Jewish Witnesses with editorial footnotes"
+      },
+      {
+        "src": "aplus/kabbalah/01-hero.webp",
+        "alt": "Front cover of Kabbalah Annotated Study Edition, Hidden Books No. 11, with the 1516 Augsburg Portae Lucis woodcut",
+        "caption": {
+          "headline": "Kabbalah",
+          "headline2": "Sefer Yetzirah, three Zohar tracts, Parts III and IV, and 1,541 notes",
+          "body": "The Sefer Yetzirah, the Hebrew Book of Formation, sets out creation through thirty-two paths of wisdom, ten numerical sefirot, and twenty-two letters. Centred in thirteenth-century Castile under the name of Rabbi Simeon ben Yochai, the Aramaic Zohar became the main work of medieval Jewish Kabbalah. This 423-page study edition in 7 x 10 in cream paperback and Kindle eBook across four parts and thirteen divisions prints Isidor Kalisch's 1877 Sefer Yetzirah revised against Hebrew beside his restored 1877 preface, notes, and glossary, and S. L. MacGregor Mathers's 1887 English of three Zohar tracts (Book of Concealed Mystery, Greater Holy Assembly, and Lesser Holy Assembly) revised against Zoharic Aramaic and Christian Knorr von Rosenroth's 1684 Latin, keeping Mathers's 1887 introduction labeled as his Hermetic frame while adding Part III (Ancient Jewish and Christian Witnesses) and Part IV (Christian Readers of Kabbalah from Pico and Reuchlin to Knorr von Rosenroth). Three distinct traditions remain separate throughout, never equating the sefirot with the Trinity or treating the Church Fathers as witnesses to the medieval Zohar."
+        }
+      },
+      {
+        "src": "aplus/kabbalah/02-on-the-page.webp",
+        "alt": "Pages 10, 93 and 335 showing Sefer Yetzirah Chapter I with inline Hebrew and margin page 14, Book of Concealed Mystery notes comparing Aramaic Zohar with Knorr von Rosenroth's 1684 Latin and Mathers's 1887 rendering, and upper [Tr.] translator notes over numbered notes on Kabbala Denudata",
+        "caption": {
+          "headline": "Revised Texts, Aramaic and Latin Checks, and 1,541 Notes",
+          "headline2": "1,453 editors' notes alongside 88 historical and translator footnotes",
+          "body": "The excerpts on pages 10, 93 and 335 show the revised texts and two-stream footnote apparatus across the 423-page volume. Part I prints Sefer Yetzirah Chapters I to VI in Isidor Kalisch's 1877 translation revised against the Hebrew with 440 rendered Hebrew spans and outer-margin 1877 page numbers (14 to 48), alongside Kalisch's 1877 Preface, Explanatory Notes and Glossary. Part II prints Book of Concealed Mystery, Greater Holy Assembly and Lesser Holy Assembly from the 1912 printing of S. L. MacGregor Mathers's 1887 version with outer-margin page numbers (43 to 341), logging 67 substantive revisions across Parts I and II against Hebrew, Mantua and Vilna Aramaic and Knorr von Rosenroth's 1684 Latin while keeping Rosenroth's parenthetical glosses and omitting Mathers's inline bracketed occult notes in both paperback and Kindle eBook. Across the volume, 88 upper symbol-marked footnotes preserve Kalisch's 2 preface notes, Mathers's 9 introduction notes and 77 [Tr.] notes, while 1,453 lower numbered editors' notes draw on Gershom Scholem, Aryeh Kaplan, Andrei A. Orlov, Loren T. Stuckenbruck, James H. Charlesworth and Jean Daniélou."
+        }
+      },
+      {
+        "src": "aplus/kabbalah/03-witnesses-and-readers.webp",
+        "alt": "Pages 281, 289 and 306 showing Babylonian Talmud Hagigah 14b on the four sages in Pardes, St. Augustine's On Christian Doctrine II.38 on the science of numbers, and Giovanni Pico della Mirandola's 1486 Kabbalistic Conclusions",
+        "caption": {
+          "headline": "Ancient Witnesses, Christian Readers and Reference Tables",
+          "headline2": "Part III witnesses, Part IV Christian Hebraists, historical strata guide, 320 glossary terms, 252 phrases and 935 Scripture entries",
+          "body": "Parts III and IV separate ancient comparative witnesses from Renaissance and early-modern Christian readers of Kabbalah. Part III gathers Mishnah Hagigah 2.1, Babylonian Talmud Hagigah 11b to 14b with the Four Who Entered Pardes and Sanhedrin 65b in Michael L. Rodkinson's translation (1899 to 1902), a formal-equivalence translation of Genesis Rabbah 1.1, comparative patristic extracts on Hebrew letters and biblical numbers from St. Jerome (Helmeted Prologue), St. Augustine (On Christian Doctrine II.16 and II.38) and St. John of Damascus (Orthodox Faith IV.17), and Pseudo-Dionysius's Mystical Theology and Divine Names selections (John Parker, 1897) as comparative apophatic theology, without treating the Fathers as witnesses to the Zohar. Part IV turns to Renaissance and early-modern Christian Hebraists in new formal-equivalence translations from the Latin of Giovanni Pico della Mirandola's Kabbalistic Conclusions (1486), Johann Reuchlin's De Verbo Mirifico (1494) and De Arte Cabalistica (1517), and Christian Knorr von Rosenroth's Kabbala Denudata (1677) and Adumbratio Kabbalae Christianae (1684), closing with a guide to the seven historical strata and three traditions, Works Cited, 320 glossary entries, 252 translated phrases and an index of Scripture with 935 entries across 1,747 places."
+        }
       }
     ],
     "authorities": [
       {
-        "field": "Works Cited",
+        "field": "Primary, Patristic, Historical and Lexical Editions",
         "scholars": [
-          "James H. Charlesworth, ed. <i>The Old Testament Pseudepigrapha, Volume 1: Apocalyptic Literature and Testaments</i>. Vol. 1 of 2. Garden City, New York: Doubleday and Company, 1983.",
-          "Jean Daniélou, trans. and ed. John A. Baker. <i>The Theology of Jewish Christianity</i>. First English edition, revised from the French edition of 1958 (<i>Théologie du judéo-christianisme</i>). London: Darton, Longman and Todd, 1964.",
-          "Stephen De Young. <i>The Religion of the Apostles: Orthodox Christianity in the First Century</i>. Chesterton, Indiana: Ancient Faith Publishing, 2021.",
-          "Aryeh Kaplan. <i>Sefer Yetzirah: The Book of Creation, In Theory and Practice</i>. Revised edition. York Beach, Maine: Red Wheel/Weiser, 1997.",
-          "Andrei A. Orlov. <i>The Enoch-Metatron Tradition</i>. Tübingen: Mohr Siebeck, 2005.",
-          "Andrei A. Orlov. <i>From Apocalypticism to Merkabah Mysticism: Studies in the Slavonic Pseudepigrapha</i>. Leiden and Boston: Brill, 2007.",
-          "Andrei A. Orlov. <i>Dark Mirrors: Azazel and Satanael in Early Jewish Demonology</i>. Albany: State University of New York Press, 2011.",
-          "Gershom Scholem, with a foreword by Robert Alter. <i>Major Trends in Jewish Mysticism</i>. Third revised edition. New York: Schocken Books, 1995.",
-          "Loren T. Stuckenbruck. <i>Angel Veneration and Christology: A Study in Early Judaism and in the Christology of the Apocalypse of John</i>. Tübingen: J. C. B. Mohr (Paul Siebeck), 1995."
+          "<i>The Ante-Nicene Fathers</i>, Vol. I (<i>The Apostolic Fathers, Justin Martyr, Irenaeus</i>, including St. Justin Martyr, <i>Dialogue with Trypho</i>, and St. Irenaeus, <i>Against Heresies</i>, trans. Alexander Roberts and W. H. Rambaut), ed. Alexander Roberts and James Donaldson. Buffalo: Christian Literature Publishing Company, 1885.",
+          "Brown, Francis, S. R. Driver, and Charles A. Briggs. <i>A Hebrew and English Lexicon of the Old Testament</i>. Oxford: Clarendon Press, 1906.",
+          "Gesenius, Wilhelm. <i>Gesenius' Hebrew Grammar</i>, as edited and enlarged by E. Kautzsch, 2nd English ed., rev. A. E. Cowley. Oxford: Clarendon Press, 1910.",
+          "<i>The Holy Bible</i> (King James Version, Oxford standard text). Oxford: T. Wright and W. Gill, 1769.",
+          "Jastrow, Marcus. <i>A Dictionary of the Targumim, the Talmud Babli and Yerushalmi, and the Midrashic Literature</i>, 2 vols. London: Luzac, and New York: G. P. Putnam's Sons, 1903.",
+          "Kalisch, Isidor, trans. <i>Sepher Yezirah: A Book on Creation, or the Jewish Metaphysics of Remote Antiquity, with English Translation, Preface, Explanatory Notes and Glossary</i>. New York: L. H. Frank and Company, 1877.",
+          "Knorr von Rosenroth, Christian, ed. and trans. <i>Kabbala Denudata, seu Doctrina Hebraeorum Transcendentalis et Metaphysica atque Theologica</i>, Tomus I (Sulzbach: Abraham Lichtenthaler, 1677 to 1678) and Tomus II (<i>Liber Sohar Restitutus</i>, with <i>Adumbratio Kabbalae Christianae</i>, Frankfurt am Main: J. D. Zunner, 1684).",
+          "Lewis, Charlton T., and Charles Short. <i>A Latin Dictionary</i>. Oxford: Clarendon Press, 1879.",
+          "Mathers, S. L. MacGregor, trans. <i>Kabbala Denudata: The Kabbalah Unveiled</i>. London: George Redway, 1887 (reprinted New York: Theosophical Publishing Company, 1912).",
+          "<i>Nicene and Post-Nicene Fathers</i>, First Series, Vol. II (St. Augustine, <i>On Christian Doctrine</i>, trans. J. F. Shaw), ed. Philip Schaff. Buffalo: Christian Literature Company, 1887.",
+          "<i>Nicene and Post-Nicene Fathers</i>, Second Series, Vols. IV, VI, and IX (St. Athanasius, <i>Four Discourses Against the Arians</i>, trans. John Henry Newman, rev. Archibald Robertson; St. Jerome, <i>Prefaces</i>, trans. W. H. Fremantle; St. John of Damascus, <i>Exposition of the Orthodox Faith</i>, trans. S. D. F. Salmond), ed. Philip Schaff and Henry Wace. New York: Christian Literature Company, 1892 to 1899.",
+          "Parker, John, trans. <i>The Works of Dionysius the Areopagite</i>, Part I (<i>Divine Names</i>, <i>Mystic Theology</i>, <i>Letters</i>). London: James Parker and Company, 1897.",
+          "Pico della Mirandola, Giovanni. <i>Conclusiones sive Theses DCCCC</i>. Rome: Eucharius Silber, 1486 (collated with the 1532 printing).",
+          "Reuchlin, Johann. <i>De Verbo Mirifico</i> (Basel, 1494, consulted in the Tübingen printing by Thomas Anshelm, 1514) and <i>De Arte Cabalistica</i> (Hagenau: Thomas Anshelm, 1517).",
+          "Rodkinson, Michael L., trans. <i>New Edition of the Babylonian Talmud</i>, Vol. VI (<i>Tractates Yoma and Hagiga</i>, 1899) and Vols. XV to XVI (<i>Tractate Sanhedrin</i>, 1902). New York: New Talmud Publishing Company, 1899 to 1902.",
+          "<i>Sefer Yetzirah</i> (Hebrew text, Warsaw edition). Warsaw, 1884.",
+          "<i>Sefer ha-Zohar</i> (Aramaic text, Mantua 1558 to 1560 and Vilna standard foliation: <i>Sifra di-Tzeniuta</i> II:176b to 179a, <i>Idra Rabba</i> III:127b to 145a, <i>Idra Zuta</i> III:287b to 296b)."
+        ]
+      },
+      {
+        "field": "Modern Scholarship",
+        "scholars": [
+          "Charlesworth, James H., ed. <i>The Old Testament Pseudepigrapha, Volume 1: Apocalyptic Literature and Testaments</i> (including Philip S. Alexander, \"3 (Hebrew Apocalypse of) Enoch,\" pp. 223 to 315, and H. E. Gaylord, \"3 (Greek Apocalypse of) Baruch,\" pp. 653 to 679). Vol. 1 of 2. Garden City, New York: Doubleday and Company, 1983.",
+          "Daniélou, Jean. <i>The Theology of Jewish Christianity</i>, trans. and ed. John A. Baker. First English edition, revised from the French edition of 1958 (<i>Théologie du judéo-christianisme</i>). London: Darton, Longman and Todd, 1964.",
+          "De Young, Stephen. <i>The Religion of the Apostles: Orthodox Christianity in the First Century</i>. Chesterton, Indiana: Ancient Faith Publishing, 2021.",
+          "Kaplan, Aryeh. <i>Sefer Yetzirah: The Book of Creation, In Theory and Practice</i>. Revised edition. York Beach, Maine: Red Wheel/Weiser, 1997.",
+          "Orlov, Andrei A. <i>Dark Mirrors: Azazel and Satanael in Early Jewish Demonology</i>. Albany: State University of New York Press, 2011.",
+          "Orlov, Andrei A. <i>The Enoch-Metatron Tradition</i>. Tübingen: Mohr Siebeck, 2005.",
+          "Orlov, Andrei A. <i>From Apocalypticism to Merkabah Mysticism: Studies in the Slavonic Pseudepigrapha</i>. Leiden and Boston: Brill, 2007.",
+          "Scholem, Gershom. <i>Major Trends in Jewish Mysticism</i>, with a foreword by Robert Alter. Third revised edition. New York: Schocken Books, 1995.",
+          "Stuckenbruck, Loren T. <i>Angel Veneration and Christology: A Study in Early Judaism and in the Christology of the Apocalypse of John</i>. Tübingen: J. C. B. Mohr (Paul Siebeck), 1995."
         ]
       }
     ]
