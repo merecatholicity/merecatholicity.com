@@ -19270,7 +19270,14 @@
         "collection": "lerins-america",
         "part": "philosophers"
       }
-    ]
+    ],
+    "set": {
+      "slug": "natural-law-reader",
+      "name": "The Natural Law Reader",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "The Ancient Foundations: Sophocles, Plato, Aristotle, Cicero, the Stoics, and Roman jurists"
+    }
   },
   {
     "slug": "natural-law-christian-inheritance",
@@ -19353,7 +19360,14 @@
         "collection": "lerins-america",
         "part": "philosophers"
       }
-    ]
+    ],
+    "set": {
+      "slug": "natural-law-reader",
+      "name": "The Natural Law Reader",
+      "no": 2,
+      "volume": "Volume 2",
+      "note": "The Christian Inheritance: Scripture, the Fathers, Augustine, Isidore, Gratian, Aquinas, and Hooker"
+    }
   },
   {
     "slug": "natural-law-rights-of-peoples",
@@ -19421,7 +19435,14 @@
         "collection": "lerins-america",
         "part": "philosophers"
       }
-    ]
+    ],
+    "set": {
+      "slug": "natural-law-reader",
+      "name": "The Natural Law Reader",
+      "no": 3,
+      "volume": "Volume 3",
+      "note": "Natural Law and the Rights of Peoples: Laws of Burgos, Las Casas, Vitoria, Suárez, Grotius, Pufendorf, Locke, and Vattel"
+    }
   },
   {
     "slug": "natural-law-constitutional-government",
@@ -19497,6 +19518,13 @@
         "collection": "lerins-america",
         "part": "philosophers"
       }
-    ]
+    ],
+    "set": {
+      "slug": "natural-law-reader",
+      "name": "The Natural Law Reader",
+      "no": 4,
+      "volume": "Volume 4",
+      "note": "Natural Law and Constitutional Government: Magna Carta, Bill of Rights, Montesquieu, Blackstone, Founding papers, Wilson, and Calder v. Bull"
+    }
   }
 ]
