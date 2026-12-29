@@ -1,7 +1,7 @@
 # All 20 records. The apex A/AAAA set and the www CNAME point at GitHub Pages;
 # audio and files -> R2; contact-api is the worker custom-domain placeholder;
 # press is the Lérins Press worker's route host; the MX/SPF/DMARC/DKIM set
-# belongs to Email Routing.
+# belongs to Email Routing; google_verification is Google Search Console.
 
 resource "cloudflare_dns_record" "pages_aaaa_8001" {
   comment         = null
@@ -242,7 +242,7 @@ resource "cloudflare_dns_record" "pages_a_109" {
 
 resource "cloudflare_dns_record" "dmarc" {
   comment         = null
-  content         = "\"v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s;\""
+  content         = "\"v=DMARC1; p=none;\""
   data            = null
   name            = "_dmarc.merecatholicity.com"
   priority        = null
@@ -288,18 +288,26 @@ resource "cloudflare_dns_record" "pages_a_108" {
   zone_id = var.zone_id
 }
 
-resource "cloudflare_dns_record" "dkim_wildcard" {
-  comment         = null
-  content         = "\"v=DKIM1; p=\""
-  data            = null
-  name            = "*._domainkey.merecatholicity.com"
-  priority        = null
-  private_routing = null
-  proxied         = false
-  settings = {
+data "cloudflare_dns_record" "google_verification" {
+  zone_id = var.zone_id
+  filter = {
+    type = "TXT"
+    content = {
+      contains = "google-site-verification="
+    }
   }
-  tags    = []
-  ttl     = 1
+}
+
+import {
+  to = cloudflare_dns_record.google_verification
+  id = "${var.zone_id}/${data.cloudflare_dns_record.google_verification.id}"
+}
+
+resource "cloudflare_dns_record" "google_verification" {
+  content = "\"google-site-verification=hXQnzwd7qhC9gbpqfELEyLtZytjQ08s1qsDAUG-eNQI\""
+  name    = "merecatholicity.com"
+  proxied = false
+  ttl     = 3600
   type    = "TXT"
   zone_id = var.zone_id
 }

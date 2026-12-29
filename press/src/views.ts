@@ -43,6 +43,7 @@ export const shelfName = (c: Collection, cat: Catalogue) =>
 export const THEMED: Record<string, string> = {
   "lerins-america": "america", "lerins-schoolhouse": "america",
   "lerins-reformation": "reformation",
+  "old-world-library": "classics",
   "lerins-classics": "classics", "miscellaneous": "classics",
   "lerins-chesterton": "classics", "lerins-macdonald": "classics",
 };
@@ -57,6 +58,7 @@ export const SHELF_ART: Record<string, string> = {
   "lerins-america": "america", "lerins-schoolhouse": "america",
   "lerins-chesterton": "chesterton",
   "lerins-macdonald": "macdonald",
+  "old-world-library": "classics",
   "lerins-classics": "classics", "miscellaneous": "classics",
   "lerins-hidden-books": "hidden",
   "lerins-sacred-music": "hidden",

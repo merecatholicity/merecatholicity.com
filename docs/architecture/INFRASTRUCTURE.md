@@ -119,6 +119,7 @@ on page one.)
 - **American Paperbacks is drawn wholly from its own folder (2026-12-20)** — `log/2026-12.md`
 - **The square and compass is out of American Paperbacks' films (2026-12-28)** — `log/2026-12.md`
 - **Old World Library goes live on oldworldlibrary.com (2026-12-29)** — `log/2026-12.md`
+- **All four zones shed parked-domain email lockouts and adopt Google verification TXTs (2026-12-29)** — `log/2026-12.md`
 
 ### Build system
 
