@@ -164,3 +164,13 @@ test('a join from American Paperbacks is kept under its own key, on the one list
   assert.notEqual(key['a@example.com'], key['b@example.com']);
   assert.ok(Object.values(key).every((k) => String(k) in CONSENT));
 });
+
+test('a join from Old World Library is kept under its own key, on the one list', async () => {
+  const owl = await post('/subscribe', 'owl@example.com', { origin: 'https://oldworldlibrary.com' });
+  const here = await post('/subscribe', 'press@example.com');
+  assert.equal(owl.body, here.body);
+  const key = Object.fromEntries(rows().map((r) => [r.email, r.consent]));
+  assert.equal(key['owl@example.com'], 'oldworld-2026-12');
+  assert.notEqual(key['owl@example.com'], key['press@example.com']);
+  assert.ok(Object.values(key).every((k) => String(k) in CONSENT));
+});

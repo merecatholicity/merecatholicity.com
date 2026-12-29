@@ -1,7 +1,8 @@
-// Lérins Press: one Worker, two domains. It serves dist/ (make build) at lerinspress.com,
-// and the America and Schoolhouse view of the same catalogue at americanpaperbacks.com: src/worker.ts
-// picks by the host. Deployed by .github/workflows/press.yml on a merge that touches press/. The DNS
-// records the routes need are Terraform's (terraform/lerins_press.tf, terraform/american_paperbacks.tf, terraform/dns.tf `press`).
+// Lérins Press: one Worker, three domains. It serves dist/ (make build) at lerinspress.com,
+// American Paperbacks at americanpaperbacks.com, and Old World Library at oldworldlibrary.com:
+// src/worker.ts picks by the host. Deployed by .github/workflows/press.yml on a merge that touches
+// press/. The DNS records the routes need are Terraform's (terraform/lerins_press.tf,
+// terraform/american_paperbacks.tf, terraform/old_world_library.tf, terraform/dns.tf `press`).
 // The routes are wrangler's. press.merecatholicity.com, the press's address before 2026-12-21, is
 // printed in the books and only redirects.
 {
@@ -24,7 +25,9 @@
     { "pattern": "www.lerinspress.com/*", "zone_name": "lerinspress.com" },
     { "pattern": "press.merecatholicity.com/*", "zone_name": "merecatholicity.com" },
     { "pattern": "americanpaperbacks.com/*", "zone_name": "americanpaperbacks.com" },
-    { "pattern": "www.americanpaperbacks.com/*", "zone_name": "americanpaperbacks.com" }
+    { "pattern": "www.americanpaperbacks.com/*", "zone_name": "americanpaperbacks.com" },
+    { "pattern": "oldworldlibrary.com/*", "zone_name": "oldworldlibrary.com" },
+    { "pattern": "www.oldworldlibrary.com/*", "zone_name": "oldworldlibrary.com" }
   ],
   "workers_dev": false,
   "preview_urls": false

@@ -16,7 +16,12 @@ AI_AGENTS = ('GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'ClaudeBot', 'Claude-Use
 
 class AiOpen(unittest.TestCase):
     def test_cloudflare_blocks_no_ai(self):
-        for name, zone in (('zone.tf', 'main'), ('american_paperbacks.tf', 'american_paperbacks')):
+        for name, zone in (
+            ('zone.tf', 'main'),
+            ('american_paperbacks.tf', 'american_paperbacks'),
+            ('lerins_press.tf', 'lerins_press'),
+            ('old_world_library.tf', 'old_world_library'),
+        ):
             with open(os.path.join(ROOT, 'terraform', name), encoding='utf-8') as f:
                 tf = f.read()
             block = re.search(r'resource "cloudflare_bot_management" "%s" \{(.*?)\n\}' % zone, tf, re.S).group(1)

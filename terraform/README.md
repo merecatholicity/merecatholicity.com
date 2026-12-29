@@ -147,7 +147,7 @@ reason is the provider, not a choice:
 
 ## Blast radius
 
-`americanpaperbacks.com` and `lerinspress.com` are zones of this project too, declared whole in their
+`americanpaperbacks.com`, `lerinspress.com`, and `oldworldlibrary.com` are zones of this project too, declared whole in their
 own files. The Cloudflare account is shared with four other zones — `adamschaefers.com`,
 `cypher2k1.net`, `enchant.games`, `trophybrowns.com` — and carries Turnstile
 widgets for two of them. Zone-scoped resources here are pinned to

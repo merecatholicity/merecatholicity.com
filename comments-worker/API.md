@@ -1146,7 +1146,8 @@ Origin passes.
 
 The allowed origins are `merecatholicity.com`, `www.merecatholicity.com`, `lerinspress.com`
 (Lérins Press's Correspondence page), `press.merecatholicity.com` (its address before
-2026-12-21) and `americanpaperbacks.com`, and `TURNSTILE_HOSTNAMES` names the same five. A
+2026-12-21), `americanpaperbacks.com`, and `oldworldlibrary.com`, and `TURNSTILE_HOSTNAMES`
+names the same six. A
 message from a storefront is subjected by its host (`lerinspress.com: message from …`), every
 other `merecatholicity.com: …`.
 
@@ -1159,7 +1160,7 @@ browser email field's shape, lower-cased), `consent=yes` (required on
 `subscribe` or `unsubscribe`, the door's own), and never `website` (honeypot →
 `{ok:true}`, nothing written). The **Origin must be a
 storefront's** (`LIST_SITES`: `lerinspress.com`, `press.merecatholicity.com`,
-`americanpaperbacks.com`); an absent Origin is refused here. Gates in
+`americanpaperbacks.com`, `oldworldlibrary.com`); an absent Origin is refused here. Gates in
 order: origin → `LIST_LIMIT` 5/60 s per IP → form parse → honeypot → address →
 consent → Turnstile (success, action, hostname). Then one statement on the D1
 `lerins-press-list`: an upsert that keeps the first `joined_at`, or a delete.

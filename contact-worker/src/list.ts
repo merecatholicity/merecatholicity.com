@@ -22,6 +22,7 @@ export const CONSENT: Record<string, string> = {
   'press-2026-11': 'Email me about new books and news from Lérins Press. Unsubscribe anytime.',
   'american-2026-12': 'Email me about new books and news from Lérins Press. Unsubscribe anytime.',
   'american-2026-12b': 'Email me about new books and news from American Paperbacks. Unsubscribe anytime.',
+  'oldworld-2026-12': 'Email me about new books and news from Old World Library. Unsubscribe anytime.',
 };
 /** The sites whose signup box posts here, each with the key its readers join under: one list, and
  *  the key says which storefront an address came from, so each can be written to apart. */
@@ -29,6 +30,7 @@ export const LIST_SITES: Record<string, string | undefined> = Object.assign(Obje
   'https://lerinspress.com': 'press-2026-11',
   'https://press.merecatholicity.com': 'press-2026-11',
   'https://americanpaperbacks.com': 'american-2026-12b',
+  'https://oldworldlibrary.com': 'oldworld-2026-12',
 });
 
 /** Every answer leaves no sooner than this after the request arrived. Turnstile's verify call
