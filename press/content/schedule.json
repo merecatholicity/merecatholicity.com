@@ -503,7 +503,8 @@
      "prepared": true
     },
     {
-     "slug": "the-holy-rule-of-st-benedict"
+     "slug": "the-holy-rule-of-st-benedict",
+     "prepared": true
     }
    ]
   },
@@ -1011,7 +1012,8 @@
    "week": "2027-09-20",
    "hardcover": [
     {
-     "slug": "the-holy-rule-of-st-benedict"
+     "slug": "the-holy-rule-of-st-benedict",
+     "prepared": true
     },
     {
      "slug": "the-dark-night-of-the-soul",
@@ -1066,7 +1068,8 @@
    ],
    "paper": [
     {
-     "slug": "st-patrick-his-writings-and-muirchus-life"
+     "slug": "st-patrick-his-writings-and-muirchus-life",
+     "prepared": true
     },
     {
      "slug": "northanger-abbey-persuasion",
@@ -1292,10 +1295,12 @@
    ],
    "paper": [
     {
-     "slug": "webster-seward"
+     "slug": "webster-seward",
+     "prepared": true
     },
     {
-     "slug": "calhoun-stephens"
+     "slug": "calhoun-stephens",
+     "prepared": true
     }
    ]
   },
@@ -1311,10 +1316,12 @@
    ],
    "paper": [
     {
-     "slug": "women-of-the-union"
+     "slug": "women-of-the-union",
+     "prepared": true
     },
     {
-     "slug": "women-of-the-confederacy"
+     "slug": "women-of-the-confederacy",
+     "prepared": true
     }
    ]
   },
@@ -1330,7 +1337,8 @@
    ],
    "paper": [
     {
-     "slug": "northern-religion-and-the-war"
+     "slug": "northern-religion-and-the-war",
+     "prepared": true
     },
     {
      "slug": "southern-religion-and-the-war"
@@ -1365,7 +1373,8 @@
      "prepared": true
     },
     {
-     "slug": "st-patrick-his-writings-and-muirchus-life"
+     "slug": "st-patrick-his-writings-and-muirchus-life",
+     "prepared": true
     }
    ],
    "paper": [
@@ -1803,10 +1812,12 @@
    "week": "2028-06-05",
    "hardcover": [
     {
-     "slug": "webster-seward"
+     "slug": "webster-seward",
+     "prepared": true
     },
     {
-     "slug": "calhoun-stephens"
+     "slug": "calhoun-stephens",
+     "prepared": true
     }
    ],
    "paper": [
@@ -1822,10 +1833,12 @@
    "week": "2028-06-12",
    "hardcover": [
     {
-     "slug": "women-of-the-union"
+     "slug": "women-of-the-union",
+     "prepared": true
     },
     {
-     "slug": "women-of-the-confederacy"
+     "slug": "women-of-the-confederacy",
+     "prepared": true
     }
    ],
    "paper": [
@@ -1841,7 +1854,8 @@
    "week": "2028-06-19",
    "hardcover": [
     {
-     "slug": "northern-religion-and-the-war"
+     "slug": "northern-religion-and-the-war",
+     "prepared": true
     },
     {
      "slug": "southern-religion-and-the-war"
