@@ -12,9 +12,9 @@
     "url": "https://lerinspress.com"
   },
   "about": [
-    "American Paperbacks prints the books, speeches, letters and state papers Americans wrote. William Bradford tells the story of Plymouth. Hamilton and Jefferson argue over the Constitution. Grant, Lee and the men who served under them give their own accounts of the war.",
-    "Where Americans disagreed, both sides are on the shelf: Patriots and Loyalists, Federalists and Anti-Federalists, the Union and the Confederacy.",
-    "The Schoolhouse shelf holds the old schoolbooks, Noah Webster's speller, McGuffey's readers and Ray's arithmetics, set large for the teacher at home.",
+    "American Paperbacks prints the books, speeches, letters, and state papers Americans wrote, whole and unedited, so readers can step out of present-day assumptions and meet earlier centuries face to face. William Bradford tells the story of Plymouth. Hamilton and Jefferson argue over the Constitution. Grant, Lee, and the men who served under them give their own accounts of the war.",
+    "Where Americans disagreed, both sides stand on the shelf: Patriots and Loyalists, Federalists and Anti-Federalists, the Union and the Confederacy. Two flagship study sets anchor the library. Manifest Destiny in Their Own Words gathers 199 whole texts from Genesis 9:27 to 2025 annotated strictly from contemporaneous sources and period dictionaries, and Philosophers of Freedom gathers the seventeen-volume canon of classical, Christian, and English political thought behind the Founding.",
+    "The Schoolhouse shelf holds the old schoolbooks, Noah Webster's speller, McGuffey's readers, and Ray's arithmetics, set large for the teacher at home.",
     "American Paperbacks is an imprint of Lérins Press."
   ],
   "privacy": [
@@ -52,7 +52,7 @@
       "tagline": "Colonists, founders, soldiers and pioneers in their own words",
       "accent": "#8f0d12",
       "about": [
-        "Settlers, revival preachers, Patriots, Loyalists, framers, frontiersmen, and Union and Confederate writers record American history. A final part prints the old books the founders read."
+        "Settlers, revival preachers, Patriots, Loyalists, framers, frontiersmen, and Union and Confederate writers record American history in their own words, without modern lecturing or hindsight verdicts. Two flagship study sets crown the shelf: Manifest Destiny in Their Own Words (four volumes, Antiquity to 2025) and Philosophers of Freedom (seventeen volumes of the classical, biblical, scholastic, and English works the founders read)."
       ]
     },
     {
@@ -68,10 +68,15 @@
     }
   ],
   "featured": [
-    "the-elementary-spelling-book",
-    "confederate-generals",
-    "let-us-cross-over-the-river",
+    "god-shall-enlarge-japheth",
+    "westward-the-course-of-empire",
+    "the-great-nation-of-futurity",
     "the-march-of-the-flag",
-    "philosophers-rebellion-to-tyrants-is-obedience-to-god"
+    "philosophers-law-is-the-master-whom-they-own",
+    "philosophers-to-the-unknown-god",
+    "philosophers-thy-kingdom-come",
+    "philosophers-rebellion-to-tyrants-is-obedience-to-god",
+    "philosophers-an-appeal-to-heaven",
+    "philosophers-where-no-secrecy-is-necessary"
   ]
 }

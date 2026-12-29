@@ -349,14 +349,19 @@
         {
           "slug": "destiny",
           "name": "Manifest Destiny in Their Own Words",
-          "tagline": "Our manifest destiny to overspread the continent"
+          "tagline": "Our manifest destiny to overspread the continent",
+          "about": [
+            "Four volumes gather 199 whole primary texts from Antiquity to 2025 to show how the men who built America understood their westward spread, from Noah's blessing of Japheth, the papal bulls, and the Puritan errand through the Founding, the Naturalization Act of 1790, Guadalupe Hidalgo, and Thind to the Moon and the stars.",
+            "Nothing is softened and no stones are cast. Rather than placing a modern commentator between the reader and the page, the notes let each century interpret itself through contemporaneous letters, statutes, Scripture, the Fathers, Noah Webster's 1828 American Dictionary, and Black's 1891 Dictionary of Law, so a reader can set aside present-day assumptions and step straight into the historical room."
+          ]
         },
         {
           "slug": "philosophers",
           "name": "Philosophers of Freedom",
           "tagline": "The Principles of Nature and Eternal Reason",
           "about": [
-            "In 1775 John Adams called the revolution's principles “the principles of Aristotle and Plato, of Livy and Cicero, and Sydney, Harrington, and Lock”, and Jefferson named such authors “the elementary books of public right”. Here are those books and the sources their authors drew on."
+            "In 1775 John Adams called the revolution's principles “the principles of Aristotle and Plato, of Livy and Cicero, and Sydney, Harrington, and Lock”, and Jefferson named such authors “the elementary books of public right”. These seventeen volumes gather that canon and the classical, biblical, patristic, scholastic, Protestant, and common-law works behind it, from Athens in 594 B.C. to the American lodges of the twentieth century.",
+            "Where possible the texts follow the exact translations the founders owned and marked, alongside new translations by the Editors for rare Latin and Spanish works. Hard passages stay whole, difficult philosophy is opened plainly, and every note distinguishes verifiable historical record from later lore without lecturing the reader."
           ]
         }
       ]
