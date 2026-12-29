@@ -106,3 +106,12 @@ jobs:
             000|403) echo "::notice::not readable from a runner ($code); verify from the dev box" ;;
             *) echo "::error::americanpaperbacks.com answered $code"; exit 1 ;;
           esac
+          # The third storefront answers from the same worker by its host: the Old World Library view,
+          # never the whole press. No answer at all (000) is a domain Terraform has not given its record yet.
+          code=$(curl -s -o /tmp/oldworld.html -w '%{http_code}' -A 'Mozilla/5.0' "https://oldworldlibrary.com/?probe=$GITHUB_RUN_ID" || true)
+          echo "oldworldlibrary.com answered $code"
+          case "$code" in
+            200) if grep -q '/collections/newman/' /tmp/oldworld.html; then echo "::error::oldworldlibrary.com serves the whole press"; exit 1; fi ;;
+            000|403) echo "::notice::not readable from a runner ($code); verify from the dev box" ;;
+            *) echo "::error::oldworldlibrary.com answered $code"; exit 1 ;;
+          esac

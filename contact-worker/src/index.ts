@@ -23,11 +23,11 @@ interface Env {
   LIST: { prepare(sql: string): { bind(...v: unknown[]): { run(): Promise<unknown> } } };
 }
 
-/* Lérins Press (press/) posts its Correspondence page here too (2026-11-12), and its second
-   storefront, American Paperbacks, from its own domain (2026-12-20). press.merecatholicity.com is
-   the press's address before lerinspress.com (2026-12-21). */
+/* Lérins Press (press/) posts its Correspondence page here too (2026-11-12), along with its
+   subdivision storefronts American Paperbacks (2026-12-20) and Old World Library (2026-12-29).
+   press.merecatholicity.com is the press's address before lerinspress.com (2026-12-21). */
 const DEFAULT_ORIGINS = ['https://merecatholicity.com', 'https://www.merecatholicity.com', 'https://lerinspress.com',
-  'https://press.merecatholicity.com', 'https://americanpaperbacks.com'];
+  'https://press.merecatholicity.com', 'https://americanpaperbacks.com', 'https://oldworldlibrary.com'];
 const DEFAULT_FROM = { email: 'contact-form@merecatholicity.com', name: 'merecatholicity.com contact form' };
 
 function allowedOrigins(env: Env): string[] {

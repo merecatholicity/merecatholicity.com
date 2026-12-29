@@ -385,9 +385,11 @@ books, and the worker answers its pages with a 301 to the same page. The read-ba
 Assets under `/assets/` are content-hashed and served immutable (`press/static/_headers`).
 
 The same worker serves `americanpaperbacks.com` (2026-12-20), the America and Schoolhouse books under
-their own look (`press/america/`). `make build` writes that site under `dist/_america/` (`scripts/mount.ts`), and the host decides
-which tree answers. The second zone, its route records, its HTTPS and its bot settings are
-`terraform/american_paperbacks.tf`, behind the Terraform gate like the rest. Pages on both hosts
+their own look (`press/america/`), and `oldworldlibrary.com` (2026-12-29), the Old World Library books
+under their own look (`press/oldworld/`). `make build` writes those sites under `dist/_america/` and
+`dist/_oldworld/` (`scripts/mount.ts`), and the host decides which tree answers. Their zones, route
+records, HTTPS and bot settings are `terraform/american_paperbacks.tf` and
+`terraform/old_world_library.tf`, behind the Terraform gate like the rest. Pages on all three hosts
 now count as Worker requests. The shared folders (covers, scripts, cards, art) do not.
 
 ## 3. The approval gate (Terraform)

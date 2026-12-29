@@ -40,6 +40,11 @@ test('a redirect never shows the folder, and www goes to the bare domain', async
   assert.equal(r.headers.get('Location'), '/titles/x/?a=1');
   const www = await ask('https://www.americanpaperbacks.com/about/?a=1');
   assert.deepEqual([www.status, www.headers.get('Location')], [301, 'https://americanpaperbacks.com/about/?a=1']);
+  const owl = await ask('https://oldworldlibrary.com/titles/x?a=1',
+    u => new Response(null, { status: 307, headers: { Location: `${u.pathname}/${u.search}` } }));
+  assert.equal(owl.headers.get('Location'), '/titles/x/?a=1');
+  const owlWww = await ask('https://www.oldworldlibrary.com/about/?a=1');
+  assert.deepEqual([owlWww.status, owlWww.headers.get('Location')], [301, 'https://oldworldlibrary.com/about/?a=1']);
   const press = await ask('https://www.lerinspress.com/about/?a=1');
   assert.deepEqual([press.status, press.headers.get('Location')], [301, 'https://lerinspress.com/about/?a=1']);
   const slash = await ask('https://lerinspress.com/titles/x?a=1',
@@ -50,6 +55,8 @@ test('a redirect never shows the folder, and www goes to the bare domain', async
 test("American Paperbacks' old shelf addresses go to its one page, and the press keeps its shelves", async () => {
   const r = await ask('https://americanpaperbacks.com/collections/america/');
   assert.deepEqual([r.status, r.headers.get('Location')], [301, 'https://americanpaperbacks.com/#books']);
+  const owl = await ask('https://oldworldlibrary.com/collections/oldworld/');
+  assert.deepEqual([owl.status, owl.headers.get('Location')], [301, 'https://oldworldlibrary.com/#books']);
   assert.equal(await path('https://lerinspress.com/collections/lerins/'), '/collections/lerins/');
 });
 
@@ -61,7 +68,7 @@ test("the press's old address, printed in the books, goes to the same page", asy
 });
 
 test('each domain of its own carries the headers merecatholicity.com sets on its zone', async () => {
-  for (const host of ['lerinspress.com', 'americanpaperbacks.com']) {
+  for (const host of ['lerinspress.com', 'americanpaperbacks.com', 'oldworldlibrary.com']) {
     const h = (await ask(`https://${host}/`)).headers;
     for (const k of ['Content-Security-Policy', 'Strict-Transport-Security', 'X-Frame-Options']) assert.ok(h.get(k), `${host} ${k}`);
   }
