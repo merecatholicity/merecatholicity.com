@@ -468,8 +468,17 @@ export const TINTS: Record<string, [string, string]> = {
   "union-generals": ["#5d82c6", "#183062"], // its Union blue
   "confederate-generals": ["#8a8d94", "#2c2e32"], // the Confederacy's grey ground
   "let-us-cross-over-the-river": ["#7f9152", "#2b391b"], // the trees over the grave
+  "god-shall-enlarge-japheth": ["#b88d4f", "#2b2419"], // dawn gold over the Atlantic
+  "westward-the-course-of-empire": ["#8f7b52", "#262d1e"], // Cumberland Gap pine and cliff
+  "the-great-nation-of-futurity": ["#b58756", "#33221a"], // western plains ochre
   "the-march-of-the-flag": ["#8d909b", "#2a2c35"], // the dust of the moon
+  "philosophers-law-is-the-master-whom-they-own": ["#7d8fb5", "#1b2a49"], // the Philosophers' navy ground
+  "philosophers-a-pattern-laid-up-in-heaven": ["#8c826d", "#1b2a49"], // the Philosophers' navy ground
+  "philosophers-to-the-unknown-god": ["#9a8762", "#1b2a49"], // the Philosophers' navy ground
+  "philosophers-thy-kingdom-come": ["#8e7b56", "#1b2a49"], // the Philosophers' navy ground
   "philosophers-rebellion-to-tyrants-is-obedience-to-god": ["#6c7fa6", "#1b2a49"], // the Philosophers' navy ground
+  "philosophers-an-appeal-to-heaven": ["#7a8ba8", "#1b2a49"], // the Philosophers' navy ground
+  "philosophers-where-no-secrecy-is-necessary": ["#788296", "#1c2438"], // the midnight navy of the lodge
   "the-founding-documents": ["#b0343a", "#541016"], // the red of its title
   "mcguffeys-primer-first-and-second-readers": ["#7d8f8a", "#2b3433"], // the Schoolhouse slate
   "common-sense-the-american-crisis": ["#5d7299", "#1f2c4d"], // the sky over the Delaware
