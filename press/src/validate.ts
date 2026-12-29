@@ -47,8 +47,10 @@ function validateCollections(cat: Catalogue): void {
   for (const t of cat.titles) {
     if (t.collection) {
       const c = collections.get(t.collection.slug);
-      if (!c) throw new Error(`${t.slug}: collection "${t.collection.slug}" does not exist`);
-      if (t.collection.part && !c.parts.some(p => p.slug === t.collection!.part))
+      if (!c) {
+        if (!(t.alsoIn?.some(a => collections.has(a.collection))))
+          throw new Error(`${t.slug}: collection "${t.collection.slug}" does not exist`);
+      } else if (t.collection.part && !c.parts.some(p => p.slug === t.collection!.part))
         throw new Error(`${t.slug}: collection "${t.collection.slug}" has no part "${t.collection.part}"`);
       // An unnumbered book (no `no`) heads its shelf and needs a part; never a 0.
       if (t.collection.no === undefined) {

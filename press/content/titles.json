@@ -19189,5 +19189,342 @@
       }
     ],
     "backCover": "book-of-common-prayer-1662-back"
+  },
+  {
+    "slug": "natural-law-ancient-foundations",
+    "title": "The Natural Law Reader, Volume 1: The Ancient Foundations",
+    "subtitle": "From Aristotle and Plato to Cicero and the Stoics",
+    "author": "Aristotle, Plato, Cicero and the Stoics",
+    "format": "Paperback",
+    "listed": "2026-12-29",
+    "cover": "natural-law-ancient-foundations",
+    "collection": {
+      "slug": "lerins-natural-law",
+      "no": 1,
+      "part": ""
+    },
+    "lead": [
+      "Follow the classical discovery of an objective moral order knowable by human reason, from Antigone, Plato, and Aristotle through Cicero's legal treatises to the Stoics and the Roman Digest."
+    ],
+    "description": [
+      "Is justice whatever the strongest ruler decrees, or does a moral order exist by nature that human reason can discover? Volume 1 of <i>The Natural Law Reader</i> opens in fifth-century Athens, where Antigone appeals to the unwritten statutes of heaven against King Creon's edict and Socrates answers Callicles and Thrasymachus on nature, convention, and the Good. Extended selections from Plato's <i>Gorgias</i> and <i>Republic</i> lead into Aristotle's <i>Nicomachean Ethics</i>, <i>Politics</i>, and <i>Rhetoric</i> on human flourishing, practical reason, natural justice, and political association.",
+      "Marcus Tullius Cicero receives sustained space as the bridge joining Greek philosophy, Roman jurisprudence, and later Christian thought, with <i>On the Commonwealth</i>, <i>On the Laws</i>, and Books I and III of <i>On Duties</i>. The volume closes with the Stoics (Cleanthes, Chrysippus, Seneca, Epictetus, and Marcus Aurelius) and the opening titles of the Roman <i>Digest</i> and <i>Institutes</i> defining <i>ius naturale</i>, <i>ius gentium</i>, and <i>ius civile</i>.",
+      "This book is Volume 1 of The Natural Law Reader, No. 1 of Lérins Natural Law."
+    ],
+    "points": [
+      "Introductory essay on classical natural law from Athens to Roman law",
+      "Author headnotes giving dates, context, and editions for each selection",
+      "Notes on Greek and Latin terms and cross-references across all four volumes",
+      "Six-term legal glossary separating natural law from natural rights",
+      "Clean division-cut primary texts with every omission openly marked"
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction: Reason, Nature, and Unwritten Law in Antiquity",
+          "A Note on the Text"
+        ]
+      },
+      {
+        "part": "Part I. Unwritten Law and the Greek Challenge",
+        "items": [
+          "Antigone (Lines 441 to 525, The Unwritten Laws), Sophocles (c. 441 B.C.)",
+          "Gorgias (481b to 509c, Socrates and Callicles), Plato (c. 380 B.C.)",
+          "The Republic (Books I, II, IV, VI, VII, and IX Selections), Plato (c. 375 B.C.)"
+        ]
+      },
+      {
+        "part": "Part II. Aristotle on Nature, Virtue, and the Political Good",
+        "items": [
+          "Nicomachean Ethics (Books I, II, V, VI, and X.6 to 9), Aristotle (c. 340 B.C.)",
+          "Politics (Books I, III, IV.1 to 11, and VII.1 to 3), Aristotle (c. 335 B.C.)",
+          "Rhetoric (Book I, Chapters 10, 13, and 15 on Universal Law), Aristotle (c. 335 B.C.)"
+        ]
+      },
+      {
+        "part": "Part III. Cicero, Bridge of the Natural Law Tradition",
+        "items": [
+          "On the Commonwealth (Books I, III, and VI.9 to 29), Marcus Tullius Cicero (54 to 51 B.C.)",
+          "On the Laws (Books I and II Whole, Book III.1 to 17), Marcus Tullius Cicero (c. 52 to 46 B.C.)",
+          "On Duties (Book I and Book III Whole), Marcus Tullius Cicero (44 B.C.)"
+        ]
+      },
+      {
+        "part": "Part IV. The Stoics and Roman Jurisprudence",
+        "items": [
+          "Hymn to Zeus and Fragments on Universal Law, Cleanthes and Chrysippus (c. 280 to 206 B.C.)",
+          "Moral Epistles (Letters 41, 47, 65, 76, 90, and 95), Seneca (c. A.D. 62 to 65)",
+          "Discourses and Meditations (Selections), Epictetus and Marcus Aurelius (c. A.D. 108 to 180)",
+          "Opening Titles on Justice and Law (Digest I.1, I.3 and Institutes I.1 to I.2), Roman Jurists (c. A.D. 160 to 533)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary of Legal and Philosophical Terms",
+          "Works Cited"
+        ]
+      }
+    ],
+    "alsoIn": [
+      {
+        "collection": "lerins-america",
+        "part": "philosophers"
+      }
+    ],
+    "set": {
+      "slug": "natural-law-reader",
+      "name": "The Natural Law Reader",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "The Ancient Foundations: Sophocles, Plato, Aristotle, Cicero, the Stoics, and Roman jurists"
+    }
+  },
+  {
+    "slug": "natural-law-christian-inheritance",
+    "title": "The Natural Law Reader, Volume 2: The Christian Inheritance",
+    "subtitle": "From Augustine and Gratian to Thomas Aquinas",
+    "author": "Augustine, Isidore of Seville, Gratian and Thomas Aquinas",
+    "format": "Paperback",
+    "listed": "2026-12-29",
+    "cover": "natural-law-christian-inheritance",
+    "collection": {
+      "slug": "lerins-natural-law",
+      "no": 2,
+      "part": ""
+    },
+    "lead": [
+      "Trace how Christian theology and medieval canon law received and reshaped natural law, anchored by St. Thomas Aquinas's complete Treatise on Law (Summa Theologiae I-II, Questions 90 to 97)."
+    ],
+    "description": [
+      "How did Christian theology and medieval canon law take up Greek philosophy and Roman jurisprudence without losing either revelation or reason? Volume 2 of <i>The Natural Law Reader</i> opens with Romans 1 to 2 and early witnesses in Tertullian, Lactantius (who preserved Cicero's definition of true law), and John Chrysostom. St. Augustine follows with Book I of <i>On Free Choice of the Will</i> and extended selections from <i>The City of God</i>, including Book XIX whole on earthly justice, kingdoms without justice, and the two cities.",
+      "Isidore of Seville's <i>Etymologies</i> (Book V on laws) and Gratian's <i>Decretum</i> (Distinctions 1 to 9) lead directly to the centerpiece of the volume: St. Thomas Aquinas's complete Treatise on Law (<i>Summa Theologiae</i> I-II, Questions 90 to 97, every article printed whole), paired with his questions on objective right, justice, property, and obedience (II-II, Questions 57, 58, 66, and 104). Book I of Richard Hooker's <i>Of the Laws of Ecclesiastical Polity</i> closes the volume, carrying Thomistic law into English constitutional thought.",
+      "This book is Volume 2 of The Natural Law Reader, No. 2 of Lérins Natural Law."
+    ],
+    "points": [
+      "Thomas Aquinas's Treatise on Law (Summa I-II, Questions 90 to 97) printed whole",
+      "Augustine on eternal law and the two cities, plus Isidore and Gratian",
+      "Book I of Richard Hooker's Laws of Ecclesiastical Polity printed whole",
+      "Introductory essay, author headnotes, and cross-references across the set",
+      "Glossary distinguishing eternal, divine, natural, and human law from rights"
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction: Eternal Law, Reason, and the Medieval Legal Order",
+          "A Note on the Text and Translations"
+        ]
+      },
+      {
+        "part": "Part I. Scripture and the Early Fathers on the Law Written in the Heart",
+        "items": [
+          "Epistle to the Romans (1:18 to 2:16), St. Paul the Apostle (c. A.D. 57)",
+          "Early Christian Witnesses (Tertullian, Lactantius, and John Chrysostom) (c. A.D. 197 to 392)"
+        ]
+      },
+      {
+        "part": "Part II. St. Augustine on Eternal Law and the Two Cities",
+        "items": [
+          "On Free Choice of the Will (Book I Whole and Book II.1 to 10), St. Augustine (A.D. 388 to 395)",
+          "The City of God (Books II, IV, V, XI, XIV Selections and Book XIX Whole), St. Augustine (A.D. 413 to 426)"
+        ]
+      },
+      {
+        "part": "Part III. Medieval Classification and Canon Law",
+        "items": [
+          "Etymologies (Book V, Chapters 1 to 27: On Laws), St. Isidore of Seville (c. A.D. 625)",
+          "Decretum (Prima Pars, Distinctions 1 to 9), Gratian of Bologna (c. A.D. 1140)"
+        ]
+      },
+      {
+        "part": "Part IV. St. Thomas Aquinas, The Centerpiece of Natural Law",
+        "items": [
+          "Summa Theologiae, I-II, Questions 90 to 97 (The Treatise on Law, Complete), St. Thomas Aquinas (A.D. 1271)",
+          "Summa Theologiae, II-II, Questions 57, 58, 66, and 104 (Right, Justice, Property, and Obedience), St. Thomas Aquinas (A.D. 1271 to 1272)"
+        ]
+      },
+      {
+        "part": "Part V. The Thomistic Bridge into English Law",
+        "items": [
+          "Of the Laws of Ecclesiastical Polity (Book I, Complete), Richard Hooker (1593)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary of Legal and Philosophical Terms",
+          "Works Cited"
+        ]
+      }
+    ],
+    "alsoIn": [
+      {
+        "collection": "lerins-america",
+        "part": "philosophers"
+      }
+    ],
+    "set": {
+      "slug": "natural-law-reader",
+      "name": "The Natural Law Reader",
+      "no": 2,
+      "volume": "Volume 2",
+      "note": "The Christian Inheritance: Scripture, the Fathers, Augustine, Isidore, Gratian, Aquinas, and Hooker"
+    }
+  },
+  {
+    "slug": "natural-law-rights-of-peoples",
+    "title": "The Natural Law Reader, Volume 3: Natural Law and the Rights of Peoples",
+    "subtitle": "From Vitoria and Suárez to Grotius, Pufendorf, Locke and Vattel",
+    "author": "Francisco de Vitoria, Francisco Suárez, Hugo Grotius and John Locke",
+    "format": "Paperback",
+    "listed": "2026-12-29",
+    "cover": "natural-law-rights-of-peoples",
+    "collection": {
+      "slug": "lerins-natural-law",
+      "no": 3,
+      "part": ""
+    },
+    "lead": [
+      "Watch natural law confront conquest, slavery, indigenous sovereignty, and international war in the Laws of Burgos, Las Casas, Vitoria, and Suárez, then follow Grotius, Pufendorf, Locke, and Vattel."
+    ],
+    "description": [
+      "Natural law was never merely a classroom abstraction. In the sixteenth century, European expansion forced Spanish theologians and jurists to confront conquest, slavery, indigenous sovereignty, and the limits of imperial power head-on. Volume 3 of <i>The Natural Law Reader</i> opens with the complete Laws of Burgos (1512), Bartolomé de las Casas's <i>A Short Account of the Destruction of the Indies</i>, Francisco de Vitoria's complete relections <i>On the American Indians</i> and <i>On Civil Power</i>, and extended selections from Francisco Suárez's <i>On Laws and God the Lawgiver</i>.",
+      "Part II follows the early modern jurists who adapted natural law for a divided Europe of sovereign states: Hugo Grotius's <i>On the Law of War and Peace</i>, Samuel Pufendorf's <i>On the Law of Nature and Nations</i>, John Locke's complete <i>Second Treatise of Government</i>, and Emer de Vattel's <i>The Law of Nations</i>. Notes and headnotes keep classical natural law clearly distinct from modern subjective natural rights so readers can follow both continuity and change.",
+      "This book is Volume 3 of The Natural Law Reader, No. 3 of Lérins Natural Law."
+    ],
+    "points": [
+      "Laws of Burgos (1512), Las Casas, and Vitoria's On the American Indians whole",
+      "Francisco Suárez's On Laws and God the Lawgiver (Books I to III selections)",
+      "Grotius, Pufendorf, Locke's complete Second Treatise, and Emer de Vattel",
+      "Notes tracking how subjective natural rights emerged beside natural law",
+      "Introductory essay, headnotes, cross-references, and six-term legal glossary"
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction: Conquest, Sovereignty, and the Emergence of Natural Rights",
+          "A Note on the Text and Translations"
+        ]
+      },
+      {
+        "part": "Part I. Conquest, Indigenous Sovereignty, and the School of Salamanca",
+        "items": [
+          "The Laws of Burgos (1512, Complete), Crown of Castile (1512)",
+          "A Short Account of the Destruction of the Indies (Complete), Bartolomé de las Casas (1552)",
+          "On the American Indians (De Indis, Complete), Francisco de Vitoria (1539)",
+          "On Civil Power (De Potestate Civili, Complete), Francisco de Vitoria (1528)",
+          "On Laws and God the Lawgiver (De Legibus, Books I, II, and III Selections), Francisco Suárez (1612)"
+        ]
+      },
+      {
+        "part": "Part II. Early Modern Jurisprudence, Natural Rights, and the Law of Nations",
+        "items": [
+          "On the Law of War and Peace (Prolegomena, Book I.1 to 2, Book II.2), Hugo Grotius (1625)",
+          "On the Law of Nature and Nations (Books I, II, III, and VII Selections), Samuel Pufendorf (1672)",
+          "Second Treatise of Government (Complete), John Locke (1689)",
+          "The Law of Nations (Preliminaries, Book I.1 to 4, Book II.1 to 4), Emer de Vattel (1758)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary of Legal and Philosophical Terms",
+          "Works Cited"
+        ]
+      }
+    ],
+    "alsoIn": [
+      {
+        "collection": "lerins-america",
+        "part": "philosophers"
+      }
+    ],
+    "set": {
+      "slug": "natural-law-reader",
+      "name": "The Natural Law Reader",
+      "no": 3,
+      "volume": "Volume 3",
+      "note": "Natural Law and the Rights of Peoples: Laws of Burgos, Las Casas, Vitoria, Suárez, Grotius, Pufendorf, Locke, and Vattel"
+    }
+  },
+  {
+    "slug": "natural-law-constitutional-government",
+    "title": "The Natural Law Reader, Volume 4: Natural Law and Constitutional Government",
+    "subtitle": "From Magna Carta and Blackstone to the American Founding",
+    "author": "Montesquieu, William Blackstone, James Madison and James Wilson",
+    "format": "Paperback",
+    "listed": "2026-12-29",
+    "cover": "natural-law-constitutional-government",
+    "collection": {
+      "slug": "lerins-natural-law",
+      "no": 4,
+      "part": ""
+    },
+    "lead": [
+      "Follow natural law, common law, and natural rights into constitutional government, from Magna Carta, Montesquieu, and Blackstone to the Declaration of Independence, The Federalist, James Wilson, and Calder v. Bull."
+    ],
+    "description": [
+      "How did arguments from natural law, English common law, and natural rights enter constitutional charters and the debates of the American Founding? Volume 4 of <i>The Natural Law Reader</i> begins with the complete texts of Magna Carta (1215), the Petition of Right (1628), and the English Bill of Rights (1689), paired with extended selections from Montesquieu's <i>The Spirit of the Laws</i> and Sir William Blackstone's <i>Commentaries on the Laws of England</i> on divine law, natural law, common law, and parliamentary power.",
+      "Part III turns to America with Alexander Hamilton's <i>The Farmer Refuted</i>, the Virginia Declaration of Rights (1776), the Declaration of Independence (1776), the Massachusetts Declaration of Rights (1780), <i>The Federalist</i> Nos. 10, 43, 51, 78, and 84, James Wilson's <i>Lectures on Law</i> refuting Blackstone's command theory, and the Supreme Court's 1798 debate in <i>Calder v. Bull</i>. Without collapsing natural law into natural rights or reducing the Founders to medieval Thomists, the apparatus lets readers weigh every competing strand in the original texts.",
+      "This book is Volume 4 of The Natural Law Reader, No. 4 of Lérins Natural Law."
+    ],
+    "points": [
+      "Magna Carta (1215), Petition of Right (1628), and Bill of Rights (1689) whole",
+      "Montesquieu's Spirit of the Laws and Blackstone's Commentaries selections",
+      "Virginia Declaration, Declaration of Independence, and Federalist Nos. 10 to 84",
+      "James Wilson's Lectures on Law and the 1798 Supreme Court debate Calder v. Bull",
+      "Introductory essay, cross-references, and six-term natural law glossary"
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction: Charters, Common Law, and the Constitutional Settlement",
+          "A Note on the Text"
+        ]
+      },
+      {
+        "part": "Part I. English Constitutional Charters and Limits on the Crown",
+        "items": [
+          "Magna Carta (1215, Complete), King John and the Barons of England (1215)",
+          "The Petition of Right (1628, Complete), Parliament of England (1628)",
+          "The English Bill of Rights (1689, Complete), Parliament of England (1689)"
+        ]
+      },
+      {
+        "part": "Part II. Separation of Powers and the Common Law Tradition",
+        "items": [
+          "The Spirit of the Laws (Books I, II, III, VIII, XI, and XII Selections), Montesquieu (1748)",
+          "Commentaries on the Laws of England (Introduction §§ 2 to 3, Book I Chapters 1, 2, and 7), Sir William Blackstone (1765 to 1769)"
+        ]
+      },
+      {
+        "part": "Part III. Natural Law, Natural Rights, and the American Founding",
+        "items": [
+          "The Farmer Refuted (Natural Law Opening), Alexander Hamilton (1775)",
+          "The Virginia Declaration of Rights (1776, Complete), George Mason and the Virginia Convention (1776)",
+          "The Declaration of Independence (1776, Complete), Thomas Jefferson and the Continental Congress (1776)",
+          "Constitution of Massachusetts, Preamble and Declaration of Rights (1780, Complete), John Adams (1780)",
+          "The Federalist Papers (Nos. 10, 43, 51, 78, and 84, Complete), James Madison and Alexander Hamilton (1787 to 1788)",
+          "Lectures on Law (Part I, Chapters II through V), James Wilson (1790 to 1791)",
+          "Calder v. Bull, 3 U.S. 386 (1798, Complete Opinions), Supreme Court of the United States (1798)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary of Legal and Philosophical Terms",
+          "Works Cited"
+        ]
+      }
+    ],
+    "alsoIn": [
+      {
+        "collection": "lerins-america",
+        "part": "philosophers"
+      }
+    ],
+    "set": {
+      "slug": "natural-law-reader",
+      "name": "The Natural Law Reader",
+      "no": 4,
+      "volume": "Volume 4",
+      "note": "Natural Law and Constitutional Government: Magna Carta, Bill of Rights, Montesquieu, Blackstone, Founding papers, Wilson, and Calder v. Bull"
+    }
   }
 ]

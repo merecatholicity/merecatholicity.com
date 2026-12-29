@@ -113,7 +113,9 @@ export const sectionsThrough = (cat: Catalogue, id: string): number =>
   sections(cat).findIndex(x => x.id === id || x.slots.some(s => s.part !== undefined && partId(x.c, s.part) === id)) + 1;
 
 /** The section a book stands in. */
-const sectionOf = (t: Title, cat: Catalogue) => sections(cat).find(x => x.c.slug === t.collection?.slug && x.slots.some(s => s.t === t && s.part === t.collection!.part));
+const sectionOf = (t: Title, cat: Catalogue) =>
+  sections(cat).find(x => x.c.slug === t.collection?.slug && x.slots.some(s => s.t === t && s.part === t.collection!.part))
+  ?? sections(cat).find(x => x.slots.some(s => s.t === t));
 
 /** A title's Contents groups' ids: "contents-" and the group's name in words (cut at a word near
  *  48 letters), a second of one name numbered; none for a group without a name. */
@@ -727,6 +729,8 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
         ${c ? html`<p class="book-series"><a href="/#${at?.id ?? "books"}">${seriesLine(t, cat)}</a>${
           partName(t, cat) ? html`<span>${partName(t, cat)}</span>` : nothing}${
           vols.length > 1 ? html`<span><a class="book-series-set" href="#complete-set">${t.set!.volume} of ${vols.length}</a></span>` : nothing}</p>`
+          : at ? html`<p class="book-series"><a href="/#${at.id}">${at.name}</a>${
+            vols.length > 1 ? html`<span><a class="book-series-set" href="#complete-set">${t.set!.name}, ${t.set!.volume} of ${vols.length}</a></span>` : nothing}</p>`
           : vols.length > 1 ? html`<p class="book-series"><a class="book-series-set" href="#complete-set">${t.set!.name}, ${t.set!.volume} of ${vols.length}</a></p>` : nothing}
         <h1 tabindex="-1">${t.title}</h1>
         ${t.subtitle ? html`<p class="book-sub">${t.subtitle}</p>` : nothing}
