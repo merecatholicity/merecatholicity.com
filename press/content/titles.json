@@ -1125,8 +1125,37 @@
       {
         "src": "aplus/newman-loss-and-gain/02-spread-02.webp",
         "alt": "Interior sample spread showing annotated text and page layout"
+      },
+      {
+        "src": "aplus/newman-loss-and-gain/01-hero.webp",
+        "alt": "Front cover of Loss and Gain by John Henry Newman, with Magdalen Tower and Bridge, Oxford",
+        "caption": {
+          "headline": "Loss and Gain",
+          "headline2": "The first of John Henry Newman's two novels",
+          "body": "In the summer of 1847, in Rome, John Henry Newman was sent a novel written against the Oxford men who had lately become Catholics. He answered it with a tale of his own. Loss and Gain appeared in London in 1848 without its author's name. This edition prints the sixth edition of 1874, the first to bear Newman's name, with its Dedication to Charles W. Russell, President of Maynooth, both Advertisements and Newman's own two footnotes."
+        }
+      },
+      {
+        "src": "aplus/newman-loss-and-gain/02-oxford-from-hinksey-hill.webp",
+        "alt": "Watercolour of Oxford's towers seen across harvest fields from Hinksey Hill, about 1840",
+        "caption": {
+          "headline": "Charles Reding at Oxford",
+          "headline2": "The opinions of the University in the 1840s",
+          "body": "Charles Reding, the only son of a country clergyman, goes up to Oxford in the 1840s. At breakfasts and dinners, on country walks and in a tutor's lecture he hears the opinions of the University of his day, from Evangelicals, High Churchmen, liberals and men of no party at all. The tale follows him through his undergraduate years, the death of his father, a Long Vacation reading party, months at home with his mother and sisters, and his degree examination."
+        }
+      },
+      {
+        "src": "aplus/newman-loss-and-gain/03-san-gregorio-vasi.webp",
+        "alt": "Vasi's engraving of the church and monastery of San Gregorio on the Celian Hill in Rome",
+        "caption": {
+          "headline": "London and the Passionists",
+          "headline2": "More than 1,600 notes on people, places, customs and writings",
+          "body": "The road leads to a London lodging, where callers of every persuasion come to Reding's door, and to the Passionist house where he is received into the Catholic Church. The editors' notes explain the people, colleges, offices, customs and books the tale takes for granted, and they are set apart from Newman's own. The edition adds an introduction, a glossary of some 600 names and terms, translations of the Latin, Greek and other phrases, and an index of Scripture."
+        }
       }
-    ]
+    ],
+    "hardcover": "https://www.amazon.com/dp/B0HY5JNB28",
+    "released": "2026-12-28"
   },
   {
     "slug": "newman-discourses",
@@ -1408,8 +1437,37 @@
       {
         "src": "aplus/newman-callista/02-spread-02.webp",
         "alt": "Pages 306 and 307 of Callista, from the chapter Torres Vedras, with the Editors' notes at the foot"
+      },
+      {
+        "src": "aplus/newman-callista/01-hero.webp",
+        "alt": "Front cover of Callista by John Henry Newman, with Gérôme's Christian Martyrs' Last Prayer",
+        "caption": {
+          "headline": "Callista",
+          "headline2": "John Henry Newman's second novel, set in Roman Africa",
+          "body": "In the year 250 the emperor Decius orders the people of the empire to sacrifice to the gods. At Sicca Veneria, a Roman colony in the hills south-west of Carthage, the Church has all but died out. Agellius, a young Christian who farms outside the walls, comes into the city to ask for the hand of Callista, a Greek who models and paints images for the temples with her brother Aristo. She refuses him."
+        }
+      },
+      {
+        "src": "aplus/newman-callista/02-locust-swarm.webp",
+        "alt": "A swarm of locusts over a farm, with a man beating them off, from a natural history of 1884",
+        "caption": {
+          "headline": "The Locusts Come to Sicca",
+          "headline2": "Famine, pestilence and a mob in the streets",
+          "body": "A plague of locusts strips the country. Famine and pestilence follow, and a mob goes through the streets calling for the Christians to be thrown to the lions. Callista goes out to the farm to warn Agellius and finds a priest there in his place. They talk of his faith, which she does not accept, and he gives her a small roll with the Gospel of St. Luke. When the mob comes she is taken and put in prison."
+        }
+      },
+      {
+        "src": "aplus/newman-callista/03-diana-or-christ.webp",
+        "alt": "Edwin Long's painting of a young woman before Diana's altar, a box of incense held out to her",
+        "caption": {
+          "headline": "A Few Grains of Incense",
+          "headline2": "More than 1,400 notes on people, places, gods and customs",
+          "body": "Callista will not burn incense to save her life, and she will not say that she is a Christian. This edition prints the tale as Newman later revised it, from the Longmans, Green, and Co. impression of 1901, with his dedication, preface, postscripts and footnotes. The editors add an introduction on the tale and its setting in Roman Africa, a glossary of some 900 names and terms, translations of the Latin and other foreign phrases, and an index of Scripture."
+        }
       }
-    ]
+    ],
+    "hardcover": "https://www.amazon.com/dp/B0HY58W2CZ",
+    "released": "2026-12-28"
   },
   {
     "slug": "newman-occasions",

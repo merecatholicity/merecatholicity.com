@@ -476,6 +476,21 @@ test('validateCatalogue rejects unlinked multi-volume books, bad set metadata, a
     assert.throws(() => validateCatalogue(c), /marked out without a hardcover Amazon link/);
   }
 
+  // Released and still in Amazon's review (owner, 2026-12-28): `awaiting` stands for the link to come
+  {
+    const c = withMedia(structuredClone(valid));
+    c.schedule!.weeks[0]!.hardcover = [{ slug: 'v1', out: true, awaiting: true }];
+    validateCatalogue(c);
+    assert.match(flat(page({ kind: 'schedule' }, c)).replace(/\s+/g, ' '), /Work, Volume I<\/a> <span class="sched-done">✓ Released/);
+    applyRelease(c, { slug: 'v1', hardcover: 'B0HVGNHTX1', date: '2026-12-11' });
+    assert.equal(c.schedule!.weeks[0]!.hardcover[0]!.awaiting, undefined);
+    c.schedule!.weeks[0]!.hardcover[0]!.awaiting = true;
+    assert.throws(() => validateCatalogue(c), /is marked awaiting/);
+    c.schedule!.weeks[0]!.paper = [{ slug: 'v2', awaiting: true }];
+    c.schedule!.weeks[0]!.hardcover = [];
+    assert.throws(() => validateCatalogue(c), /is marked awaiting/);
+  }
+
   // Schedule prepared: true without backCover or without a -spread- gallery image
   {
     const c = structuredClone(valid);
