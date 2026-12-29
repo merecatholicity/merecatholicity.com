@@ -956,6 +956,7 @@ export function page(route: Route, cat: Catalogue, shown = FIRST_SECTIONS): Temp
     ${route.kind === "home" ? nothing : signup(true)}
     <footer class="colophon">
       <p class="colophon-art"><span class="colophon-name" data-film="/american/films/mark.mp4" data-film-w="1560" data-pencil>${press.name}</span></p>
+      ${press.lead ? html`<p class="colophon-lead">${press.lead}</p>` : nothing}
       <nav class="colophon-links" aria-label="Footer">${links()}<button
         type="button" class="colophon-search" data-search>Search</button></nav>
     </footer>`;
