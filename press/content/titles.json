@@ -6989,9 +6989,12 @@
     ],
     "description": [
       "A documentary edition: the writers of the period speak in their own words, on race and slavery among other things, printed as written for study. Their views are their own.",
-      "Mary Boykin Chesnut, daughter of a governor of South Carolina, was the wife of James Chesnut Jr., who left the United States Senate in 1860 and served as an aide to P. G. T. Beauregard at Fort Sumter and to Jefferson Davis in Richmond. She kept her journal in each place. Phoebe Yates Pember, widowed in 1861, was a matron at Chimborazo Hospital in Richmond from 1862 to the fall of the city. Julia Gardiner Tyler, a New Yorker who married President John Tyler, wrote from Virginia in 1853. Marie Ravenel de la Coste of Savannah served as a hospital nurse, and Margaret Junkin Preston was Thomas J. Jackson's sister-in-law.",
-      "This volume prints in full <i>A Diary from Dixie</i>, from November 1860 to August 1865, in the edition of 1905, Pember's <i>A Southern Woman's Story</i> (1879), La Coste's <i>Somebody's Darling</i>, Tyler's letter of 1853 answering the Stafford House Address of British women against American slavery, and Preston's <i>Hymn to the National Flag</i>. It is matched with No. 24, <i>Women of the Union</i>.",
-      "This book is No. 33 of Lérins America, Volume 8 of The Confederacy in Their Own Words."
+      "Five women of the Confederacy write of slavery and the Civil War in a diary, a hospital memoir, a letter and two poems.",
+      "Mary Boykin Chesnut of Camden, South Carolina, was the wife of James Chesnut, Jr., who left the United States Senate in November 1860 and was later an aide to Jefferson Davis. <i>A Diary from Dixie</i> runs from Lincoln's election to August 1865. The text is the shortened one that Isabella D. Martin and Myrta Lockett Avary published in 1905 from her revision of the 1880s. Chesnut was in Charleston when the guns opened on Fort Sumter. \"I sprang out of bed, and on my knees prostrate I prayed as I never prayed before.\" At Montgomery in March 1861 she saw an enslaved woman sold at auction. \"I was walking and felt faint, seasick.\" That June she writes, \"Slavery has to go, of course, and joy go with it.\" In May 1865 she drove home past burned houses. \"This is Sherman's track,\" she writes. \"It is hard not to curse him.\"",
+      "Phoebe Yates Pember, a widow born in Charleston, became a matron at Chimborazo Hospital in Richmond in December 1862 and stayed until the end of the war. In <i>A Southern Woman's Story</i> (1879) she makes chicken soup, and a patient tells her, \"My mammy's soup was not like that.\" She writes of quarrels with the staff over the whiskey, and of a young soldier who lived only as long as she kept her finger on a cut artery. When Richmond had fallen, a gang came for the whiskey in her pantry, and she faced them with a pistol.",
+      "Julia Gardiner Tyler, the wife of former President John Tyler, wrote her letter to the Duchess of Sutherland in January 1853 from Sherwood Forest, their plantation in Virginia. It answers an address against slavery, adopted at a meeting in London in November 1852, which more than half a million women of Great Britain and Ireland signed. She defends slavery and tells them that the golden rule of life is \"for each to attend to his own business, and let his neighbor's alone!\"",
+      "Marie Ravenel de la Coste of Savannah wrote \"Somebody's Darling\" after visits to the wounded in the hospitals of the city. Its young soldier is buried without a name. Margaret Junkin Preston of Lexington, Virginia, a sister-in-law of Stonewall Jackson, wrote the \"Hymn to the National Flag,\" addressed to the Confederacy's banner of 1863. It ends in a prayer that begins, \"Strike Thou for us! King of armies!\"",
+      "This is Volume 8 of The Confederacy in Their Own Words and No. 33 of American Paperbacks. Its companion is <i>Women of the Union</i>, Volume 8 of The Union in Their Own Words."
     ],
     "contents": [
       {
@@ -7023,15 +7026,29 @@
       {
         "items": [
           "Glossary",
-          "Index of Names"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on the writers and how each text came to print",
-      "Notes on the persons, places and events the writers name",
-      "A glossary of names and terms",
-      "An index of names"
+      "A new introduction to Chesnut, Pember, Tyler, La Coste and Preston",
+      "A headnote to each of the five pieces",
+      "More than 2,700 notes on people, places, battles, books and older words",
+      "A glossary of nearly 1,600 names and terms",
+      "Translations of French, Latin and other foreign words and phrases",
+      "An index of Scripture"
+    ],
+    "backCover": "women-of-the-confederacy-back",
+    "gallery": [
+      {
+        "src": "aplus/women-of-the-confederacy/01-spread-01.webp",
+        "alt": "Pages 72 and 73, Mary Boykin Chesnut's A Diary from Dixie in Richmond, where President Davis talks of a long war, with notes at the foot"
+      },
+      {
+        "src": "aplus/women-of-the-confederacy/02-spread-02.webp",
+        "alt": "Pages 334 and 335 of A Diary from Dixie, where the chapter on Columbia opens in July 1864, with notes on the people and the war news at the foot"
+      }
     ]
   },
   {
