@@ -14573,17 +14573,94 @@
       "Annotated Study Edition of Shakespeare’s four major tragedies, combining Elizabethan glosses, Scripture echoes, and critical commentary from Bloom, Pearce, Chesterton, and Girard."
     ],
     "description": [
-      "William Shakespeare wrote his four major tragedies between about 1600 and 1606 for the Globe theatre on the south bank of the Thames. This Annotated Study Edition prints <i>Hamlet</i>, <i>Othello</i>, <i>King Lear</i> and <i>Macbeth</i> whole in one 7 by 10 volume, pairing clear Elizabethan word glosses with sustained literary and Christian commentary.",
-      "Footnotes trace Shakespeare's quotations and echoes of the Bible and the Apocrypha alongside the Book of Common Prayer, Elizabethan religious history and the moral architecture of each tragedy. Critical notes draw on Harold Bloom for character and dramatic craft, Joseph Pearce and G. K. Chesterton for the Christian world inside the plays, and René Girard for mimetic rivalry and vengeance, attributing each reading by name and presenting disputed confessional questions fairly.",
-      "The text follows W. G. Clark and W. Aldis Wright's act and scene divisions and main readings, with Folio variants and modernized spelling.",
-      "This book is No. 8 of Lérins Classics."
+      "William Shakespeare wrote <i>Hamlet</i>, <i>Othello</i>, <i>King Lear</i> and <i>Macbeth</i> between about 1600 and 1606 for the Lord Chamberlain's Men and the King's Men at the Globe playhouse in London. This Annotated Study Edition prints all four plays whole in one volume. It pairs Elizabethan glosses and Scripture echoes with readings from Harold Bloom, Joseph Pearce, the Ignatius essayists, G. K. Chesterton and René Girard.",
+      "In <i>Hamlet</i>, a murdered king's ghost confronts a prince schooled at Wittenberg with purgatory, vengeance and providence. <i>Othello</i> follows a Moorish general in Venetian service who marries Desdemona secretly, only to have his marriage undone on Cyprus by his ensign's envy and slander. A king divides Britain for flattery in <i>King Lear</i> and learns human need beside the houseless poor in a storm. In <i>Macbeth</i>, a Scottish thane and general murders his king after meeting three witches on a heath, and each crime breeds another.",
+      "The plays follow a modern received text based on W. G. Clark and W. Aldis Wright's act and scene divisions and main readings, combined with selected First Folio readings of 1623. Scene headings and character lists come from the older editorial tradition, with modernized spelling. <i>Hamlet</i> prints the standard conflated text combining passages from the Second Quarto of 1604 to 1605 and the First Folio.",
+      "Every note is the editors', numbered from 1 in each act. The notes define Elizabethan words and stage usages. They trace quotations and echoes of Scripture in the King James Version and the King James Apocrypha. Where a line turns on another version, they cite the Latin Vulgate, 1582 Rheims New Testament, Douay-Rheims Bible, Great Bible, Coverdale's Psalter, Greek Septuagint or 1559 Book of Common Prayer. The critical notes set Harold Bloom's readings of character and craft beside Joseph Pearce, the Ignatius Critical Editions essayists, G. K. Chesterton and René Girard. Protestant and non-confessional counter-readings appear where scholars divide.",
+      "The introduction covers Shakespeare's life, Elizabethan and early Jacobean England, the four tragedies, the critical voices cited in the notes and the history of the text. A Works Cited list closes the volume.",
+      "This book is No. 8 of Lérins Classics, from Lérins Press."
     ],
     "points": [
-      "A study introduction on Shakespeare, Elizabethan faith and the four tragedies",
-      "Headnotes before each play on its sources, drama and Christian questions",
-      "Footnotes tracing King James Bible and Apocrypha echoes across every act",
-      "Literary and Christian readings citing Bloom, Pearce, Chesterton and Girard",
-      "A glossary of Elizabethan terms, a Scripture index and Works Cited"
+      "A study introduction on Shakespeare and his religious era",
+      "Four play headnotes on sources and critical reception",
+      "More than 1,600 notes on Elizabethan words, Scripture and named critics",
+      "A glossary of some 400 names, terms, places and documents",
+      "English translations of Latin, French, Italian and other phrases",
+      "An index of Scripture"
+    ],
+    "authorities": [
+      {
+        "field": "Primary, Patristic and Historical Editions",
+        "scholars": [
+          "Aquinas, Thomas. <i>Summa Theologica</i> (1265 to 1274).",
+          "Augustine of Hippo. <i>The City of God</i> (413 to 426).",
+          "Belleforest, François de. <i>Histoires tragiques</i>, Vol. V. Paris, 1570.",
+          "<i>Biblia Sacra iuxta Vulgatam Clementinam</i> (Latin Vulgate). Rome, 1592.",
+          "<i>The Bishops’ Bible</i> (<i>The Holie Bible</i>). London: Richard Jugge, 1568.",
+          "Boethius. <i>The Consolation of Philosophy</i> (c. 524).",
+          "<i>The Book of Common Prayer</i> (1559, with Miles Coverdale’s 1539 Great Bible Psalter, retained in the 1662 edition).",
+          "<i>The Books of Homilies</i> (<i>Certain Sermons or Homilies Appointed to Be Read in Churches</i>, 1547 and 1571).",
+          "Calvin, John. <i>Institutes of the Christian Religion</i> (final Latin edition, Geneva, 1559).",
+          "<i>Canons and Decrees of the Council of Trent</i> (1545 to 1563).",
+          "Chesterton, G. K. <i>The Everlasting Man</i>. London: Hodder and Stoughton, 1925 (public domain).",
+          "Cicero, Marcus Tullius. <i>De Officiis</i> and philosophical treatises.",
+          "<i>The Douay-Rheims Bible</i> (<i>The New Testament of Jesus Christ</i>, Rheims, 1582, and <i>The Holie Bible</i>, Douay, 1609 to 1610, revised by Richard Challoner, 1749 to 1752).",
+          "<i>The Geneva Bible</i> (<i>The Bible and Holy Scriptures Conteyned in the Olde and Newe Testament</i>). Geneva: Rowland Hall, 1560.",
+          "Giraldi, Giovanni Battista (Cinthio). <i>Hecatommithi</i>. Mondovì, 1565.",
+          "<i>The Great Bible</i> (ed. Miles Coverdale). London: Richard Grafton and Edward Whitchurch, 1539.",
+          "Hakluyt, Richard. <i>The Principal Navigations, Voyages, Traffiques and Discoveries of the English Nation</i>. London, 1589 (expanded 1598 to 1600).",
+          "Harsnett, Samuel. <i>A Declaration of Egregious Popish Impostures</i>. London: James Roberts, 1603.",
+          "Heywood, John. <i>A Dialogue Containing the Number in Effect of All the Proverbs in the English Tongue</i>. London, 1546.",
+          "Holinshed, Raphael. <i>Chronicles of England, Scotland, and Ireland</i>. London, 1577 (expanded edition, 1587).",
+          "Hooker, Richard. <i>Of the Laws of Ecclesiastical Polity</i> (Books I to V). London, 1593 to 1597.",
+          "James VI and I. <i>Daemonologie</i> (Edinburgh, 1597) and <i>Basilikon Doron</i> (Edinburgh, 1599).",
+          "<i>The King James Bible</i> (Authorized Version, 1611, Benjamin Blayney standard text, Oxford, 1769).",
+          "Lavater, Ludwig. <i>Of Ghostes and Spirites Walking by Nyght</i>, trans. Robert Harrison. London, 1572.",
+          "Lucretius. <i>De Rerum Natura</i>.",
+          "Montaigne, Michel de. <i>Essayes</i>, trans. John Florio. London, 1603.",
+          "Ovid. <i>Metamorphoses</i> and <i>Fasti</i>.",
+          "Pliny the Elder. <i>The Historie of the World</i> (<i>Natural History</i>), trans. Philemon Holland. London, 1601.",
+          "Plutarch. <i>The Lives of the Noble Grecians and Romans</i>, trans. Thomas North. London, 1579.",
+          "Saxo Grammaticus. <i>Gesta Danorum</i> (c. 1200, first printed Paris, 1514).",
+          "Seneca the Younger. <i>Agamemnon</i>, <i>Medea</i>, <i>Hercules Furens</i> and <i>Epistulae Morales</i>.",
+          "Sidney, Sir Philip. <i>The Countess of Pembroke’s Arcadia</i>. London, 1590.",
+          "Spenser, Edmund. <i>The Faerie Queene</i>. London, 1590 and 1596.",
+          "Swete, Henry Barclay, ed. <i>The Old Testament in Greek according to the Septuagint</i>. Cambridge: Cambridge University Press, 1887 to 1894.",
+          "Tacitus. <i>Annals</i>.",
+          "<i>The Thirty-Nine Articles of Religion</i> (1563 and 1571).",
+          "<i>The True Chronicle History of King Leir</i>. London, 1605.",
+          "Virgil. <i>Aeneid</i> and <i>Eclogues</i>.",
+          "Critical essays cited in the notes by Virginia Bemis, Paul A. Cantor, Robert Carballo, Scott F. Crider, Crystal Downing, Anthony Esolen, Robert C. Evans, Gene Fendt, Kenneth J. E. Graham, Hildegard Hammerschmidt-Hummel, Michael Hanke, Richard Harp, Constance Jordan, Regis Martin, Peter Milward, Andrew Moran, Ian Munro, Jim Scott Orrick, Lee Oser, Jack Trotter and R. V. Young appear inside the four Ignatius Critical Editions edited by Joseph Pearce listed under Modern Scholarship below.",
+          "Chesterton, G. K. <i>Collected Pre-1930 Essays and Apologetics (Heretics, Orthodoxy, All Things Considered, Tremendous Trifles, What's Wrong with the World, The Everlasting Man, The Outline of Sanity, The Thing)</i>. pre-1930 US public domain editions (Lérins Chesterton Nos. 1 to 4). London: John Lane / Methuen / Hodder and Stoughton / Sheed and Ward, 1929.",
+          "King James Translators. <i>The Apocrypha (King James Version, 1611/1769)</i>. Lérins collated 1611/1769 base text. London: Robert Barker, 1611."
+        ]
+      },
+      {
+        "field": "Modern Scholarship",
+        "scholars": [
+          "Bloom, Harold. <i>Shakespeare: The Invention of the Human</i>. 1999 paperback printing (pagination identical to 1998 hardcover). New York: Riverhead Books, 1998.",
+          "Chesterton, G. K. (ed. Dorothy Collins; intro. John Sullivan). <i>Chesterton on Shakespeare</i>. 1st US ed. Chester Springs, PA: Dufour Editions, 1971.",
+          "Chesterton, G. K. (ed. Dale Ahlquist). <i>The Soul of Wit: G. K. Chesterton on William Shakespeare</i>. 1st ed. Mineola, NY: Dover Publications, 2012.",
+          "Girard, René. <i>A Theater of Envy: William Shakespeare</i>. 1st ed. New York: Oxford University Press, 1991.",
+          "Pearce, Joseph, ed. <i>Hamlet (Ignatius Critical Editions)</i>. Ignatius Critical Editions. San Francisco: Ignatius Press, 2008.",
+          "Pearce, Joseph, ed. <i>The Tragedy of King Lear (Ignatius Critical Editions)</i>. Ignatius Critical Editions. San Francisco: Ignatius Press, 2008.",
+          "Pearce, Joseph. <i>The Quest for Shakespeare: The Bard of Avon and the Church of Rome</i>. 1st ed. San Francisco: Ignatius Press, 2008.",
+          "Pearce, Joseph, ed. <i>Macbeth (Ignatius Critical Editions)</i>. Ignatius Critical Editions. San Francisco: Ignatius Press, 2010.",
+          "Pearce, Joseph. <i>Through Shakespeare's Eyes: Seeing the Catholic Presence in the Plays</i>. 1st ed. San Francisco: Ignatius Press, 2010.",
+          "Pearce, Joseph, ed. <i>Othello, The Moor of Venice (Ignatius Critical Editions)</i>. Ignatius Critical Editions. San Francisco: Ignatius Press, 2014."
+        ]
+      }
+    ],
+    "backCover": "hamlet-othello-king-lear-macbeth-back",
+    "gallery": [
+      {
+        "src": "aplus/hamlet-othello-king-lear-macbeth/01-spread-01.webp",
+        "alt": "Interior sample spread showing typography and editorial apparatus"
+      },
+      {
+        "src": "aplus/hamlet-othello-king-lear-macbeth/02-spread-02.webp",
+        "alt": "Interior sample spread showing annotated text and page layout"
+      }
     ]
   },
   {
