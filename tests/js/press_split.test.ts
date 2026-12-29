@@ -26,17 +26,28 @@ test("American Paperbacks imports nothing of the press's but the books' shapes",
     assert.ok(to.startsWith('america/') || to === 'src/types.ts' || (to === 'src/look.ts' && typeOnly), `${f} imports ${to}`);
 });
 
-test("the press imports nothing of American Paperbacks'", () => {
-  for (const f of [...code('src'), 'scripts/cards.ts']) for (const [to] of imports(f))
-    assert.ok(!to.startsWith('america/'), `${f} imports ${to}`);
+test("Old World Library imports nothing of the press's or America's but the books' shapes", () => {
+  const files = code('oldworld');
+  assert.ok(files.length > 15);
+  for (const f of files) for (const [to, typeOnly] of imports(f))
+    assert.ok(to.startsWith('oldworld/') || to === 'src/types.ts' || (to === 'src/look.ts' && typeOnly), `${f} imports ${to}`);
 });
 
-test('each names its own pictures, and every one American Paperbacks names is there', () => {
+test("the press imports nothing of American Paperbacks' or Old World Library's", () => {
+  for (const f of [...code('src'), 'scripts/cards.ts']) for (const [to] of imports(f))
+    assert.ok(!to.startsWith('america/') && !to.startsWith('oldworld/'), `${f} imports ${to}`);
+});
+
+test('each names its own pictures, and every one American Paperbacks or Old World Library names is there', () => {
   for (const f of code('america')) assert.doesNotMatch(read(f), /(?<!\/american)\/(art|brand)\//, f);
-  for (const f of code('src')) assert.doesNotMatch(read(f), /\/american\//, f);
+  for (const f of code('oldworld')) assert.doesNotMatch(read(f), /(?<!\/oldworld)\/(art|brand)\//, f);
+  for (const f of code('src')) assert.doesNotMatch(read(f), /\/(american|oldworld)\//, f);
   const own = join(press, 'america/static');
   for (const f of code('america'))
     for (const m of read(f).matchAll(/\/american\/(?:art|brand)\/[a-z0-9-]+\.(?:webp|jpg|svg)/g)) assert.ok(existsSync(join(own, m[0])), `${f}: ${m[0]}`);
+  const ownOld = join(press, 'oldworld/static');
+  for (const f of code('oldworld'))
+    for (const m of read(f).matchAll(/\/oldworld\/(?:art|brand|cuts)\/[a-z0-9-]+\.(?:webp|jpg|svg)/g)) assert.ok(existsSync(join(ownOld, m[0])), `${f}: ${m[0]}`);
 });
 
 test('light or dark is settled before the first paint, by the reader, else by their device', async () => {
@@ -59,4 +70,8 @@ test('light or dark is settled before the first paint, by the reader, else by th
   assert.deepEqual(open('light', true), ['light', LIGHT]);
   assert.deepEqual(open('dark', false), ['dark', DARK]);
   assert.deepEqual(open('refused', true), ['dark', DARK]);
+
+  const owlCss = read('oldworld/src/site.css');
+  const owlVars = (sel: string) => [...owlCss.slice(owlCss.indexOf(sel)).split('}')[0].matchAll(/(--[a-z0-9-]+):/g)].map(m => m[1]);
+  assert.deepEqual(owlVars(':root {'), owlVars(':root[data-mode="dark"], .press-lightbox {'));
 });

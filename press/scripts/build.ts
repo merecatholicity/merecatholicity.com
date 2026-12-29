@@ -22,7 +22,7 @@ import { validateCatalogue } from "../src/validate.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const VIEW = process.argv[2];
-if (VIEW && VIEW !== "america") throw new Error(`no site "${VIEW}"`);
+if (VIEW && VIEW !== "america" && VIEW !== "oldworld") throw new Error(`no site "${VIEW}"`);
 const OUT = VIEW ? `dist-${VIEW}` : "dist";
 const DIST = join(ROOT, OUT);
 const read = (p: string) => readFileSync(join(ROOT, p), "utf8");

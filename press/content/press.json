@@ -166,7 +166,8 @@
     "natural-law-ancient-foundations",
     "natural-law-christian-inheritance",
     "natural-law-rights-of-peoples",
-    "natural-law-constitutional-government"
+    "natural-law-constitutional-government",
+    "baptism-world-before-the-cross"
   ],
   "originals": {
     "slug": "miscellaneous",
@@ -584,6 +585,49 @@
         "Each volume prints complete foundational documents where they fit and extended selections cut at the authors’ own book, chapter, or question divisions where works are too large for one binding, with every omission marked. Historical introductions, headnotes, cross-references between authors, and a glossary distinguishing eternal law, natural law, divine law, human law, the law of nations, and natural rights accompany the primary texts."
       ],
       "parts": []
+    },
+    {
+      "slug": "old-world-library",
+      "name": "Old World Library",
+      "short": "Old World",
+      "tagline": "Antiquity, myth, empire, and the baptism of the Old World",
+      "accent": "#d4a954",
+      "about": [
+        "Old World Library gathers the founding epics, myths, histories, chronicles, and romances of the pre-Christian world and medieval Christendom into uniform, collector-grade study editions. From the Rigveda, the Avesta, Gilgamesh, Homer, and the Eddas through Livy, Tacitus, Julian the Apostate, and Gibbon to Beowulf, the Heliand, the Rule of St. Benedict, Chrétien de Troyes, and the fairy tales of the North, every volume lets the ancients speak without modern scolding.",
+        "Headlined by the five-volume documentary reader The Baptism of the Old World: From the Steppe to the Grail, the library pairs primary texts with Latin Vulgate and Septuagint witnesses, ancient-language philology, patristic and Newmanian synthesis, folklore notes, and direct debate with Nietzsche, Evola, Girard, Taylor, Chesterton, and Tolkien. Old World Library is a subdivision of Lérins Press."
+      ],
+      "parts": [
+        {
+          "slug": "baptism-of-the-old-world",
+          "name": "The Baptism of the Old World",
+          "tagline": "Five documentary volumes from the Indo-European steppe and Rome to the Grail"
+        },
+        {
+          "slug": "indo-european-inheritance",
+          "name": "The Indo-European Inheritance",
+          "tagline": "Eddas, sagas, Beowulf, the Heliand, Celtic cycles, the Rigveda, and the Avesta"
+        },
+        {
+          "slug": "classical-world",
+          "name": "The Classical World",
+          "tagline": "Greek myth, philosophy, Roman history, empire, and the fall of Rome"
+        },
+        {
+          "slug": "ancient-near-east",
+          "name": "Ancient Near East and Mysteries",
+          "tagline": "Mesopotamia, Egypt, Isis, Julian the Apostate, Lucian, and the late antique cosmos"
+        },
+        {
+          "slug": "chivalry-and-enchantment",
+          "name": "Chivalry, Monks, and Enchantment",
+          "tagline": "Medieval epics, Arthurian romance, Benedictine keepers, saints, Joan of Arc, and fairy tales"
+        },
+        {
+          "slug": "great-interpreters",
+          "name": "The Great Interpreters",
+          "tagline": "Classic diagnoses of myth, religion, and the rise and fall of civilizations"
+        }
+      ]
     }
   ],
   "privacy": [

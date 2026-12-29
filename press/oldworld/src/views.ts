@@ -1,0 +1,767 @@
+// Every page of Old World Library as lit-html templates: Illuminated Folio & Forged Bronze.
+import { html, nothing, type TemplateResult } from "lit";
+import { keyed } from "lit/directives/keyed.js";
+import { isSpreadSrc, saleLink, type Catalogue, type Collection, type Part, type Route, type ScheduleItem, type ScheduleWeek, type Title } from "../../src/types.ts";
+
+export const collectionOf = (t: Title, cat: Catalogue): Collection | undefined =>
+  t.collection && cat.press.collections.find(c => c.slug === t.collection!.slug);
+
+export function seriesLine(t: Title, cat: Catalogue): string | undefined {
+  const c = collectionOf(t, cat);
+  if (!c) return undefined;
+  return t.collection!.no === undefined ? c.name : `${c.name}, No. ${t.collection!.no}`;
+}
+
+export function setOf(t: Title, cat: Catalogue): Title[] {
+  if (!t.set) return [];
+  const vols = cat.titles
+    .filter(x => x.set?.slug === t.set!.slug)
+    .sort((a, b) => a.set!.no - b.set!.no || (a.collection?.no ?? 0) - (b.collection?.no ?? 0));
+  return vols.length > 1 ? vols : [];
+}
+
+export const themeOf = (_route: Route): string | undefined => undefined;
+export const artOf = (_route: Route): string | undefined => undefined;
+
+export const shelves = (cat: Catalogue): Collection[] => [...cat.press.collections,
+  ...(cat.titles.some(t => !t.collection) ? [cat.press.originals] : [])];
+
+export interface Slot { t: Title; c: Collection; part?: string }
+
+export function placesOf(t: Title, cat: Catalogue): Slot[] {
+  const own = collectionOf(t, cat);
+  const slots: Slot[] = own ? [{ t, c: own, part: t.collection!.part }]
+    : t.collection ? [] : [{ t, c: cat.press.originals }];
+  for (const a of t.alsoIn ?? []) {
+    const c = cat.press.collections.find(x => x.slug === a.collection);
+    if (c && !slots.some(s => s.c === c && s.part === a.part)) slots.push({ t, c, part: a.part });
+  }
+  return slots;
+}
+
+const partRank = (s: Slot) => {
+  const i = s.c.parts.findIndex(p => p.slug === s.part);
+  return i < 0 ? s.c.parts.length : i;
+};
+
+const inCollection = (c: Collection, cat: Catalogue): Slot[] => cat.titles
+  .flatMap(t => placesOf(t, cat).filter(s => s.c === c))
+  .sort((a, b) => c === cat.press.originals
+    ? b.t.listed.localeCompare(a.t.listed)
+    : partRank(a) - partRank(b)
+      || (a.t.collection?.slug === c.slug ? 0 : 1) - (b.t.collection?.slug === c.slug ? 0 : 1)
+      || (a.t.collection?.no ?? 0) - (b.t.collection?.no ?? 0));
+
+const shortSlug = (c: Collection) => c.slug.replace(/^lerins-/, "");
+export const collectionId = shortSlug;
+export const partId = (c: Collection, part: string) => `${shortSlug(c)}-${part}`;
+
+export interface Section { id: string; name: string; short: string; roman: string; tagline?: string; c: Collection; partSlug: string; slots: Slot[] }
+
+const SHORT: Record<string, string> = {
+  "baptism-of-the-old-world": "The Baptism Reader",
+  "indo-european-inheritance": "Indo-European",
+  "classical-world": "Classical World",
+  "ancient-near-east": "Near East & Mysteries",
+  "chivalry-and-enchantment": "Chivalry & Magic",
+  "great-interpreters": "Great Interpreters",
+};
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+
+const SPLIT = "old-world-library";
+
+export const sections = (cat: Catalogue): Section[] => shelves(cat).flatMap(c => {
+  const all = inCollection(c, cat);
+  return c.slug !== SPLIT ? [{ id: collectionId(c), name: c.name, short: c.short, roman: "", tagline: c.tagline, c, partSlug: c.slug, slots: all }]
+    : c.parts.map((p, idx) => ({
+      id: partId(c, p.slug),
+      name: p.name,
+      short: SHORT[p.slug] ?? p.name,
+      roman: ROMAN[idx] ?? String(idx + 1),
+      tagline: p.tagline,
+      c,
+      partSlug: p.slug,
+      slots: all.filter(s => s.part === p.slug),
+    }));
+}).filter(x => x.slots.length);
+
+export const FIRST_SECTIONS = 2;
+
+export const sectionsThrough = (cat: Catalogue, id: string): number =>
+  sections(cat).findIndex(x => x.id === id || x.slots.some(s => s.part !== undefined && partId(x.c, s.part) === id)) + 1;
+
+const sectionOf = (t: Title, cat: Catalogue) =>
+  sections(cat).find(x => x.c.slug === t.collection?.slug && x.slots.some(s => s.t === t && s.part === t.collection!.part))
+  ?? sections(cat).find(x => x.slots.some(s => s.t === t));
+
+export function contentsIds(t: Title): (string | undefined)[] {
+  const seen = new Set<string>();
+  return (t.contents ?? []).map((g, i) => {
+    if (!g.part) return undefined;
+    let slug = g.part.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      .replace(/['\u2019]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const cut = slug.lastIndexOf("-", 48);
+    if (slug.length > 48) slug = slug.slice(0, cut > 0 ? cut : 48);
+    const base = `contents-${slug || i + 1}`;
+    let id = base;
+    for (let n = 2; seen.has(id); n++) id = `${base}-${n}`;
+    seen.add(id);
+    return id;
+  });
+}
+
+export const nav = { go(path: string, replace = false) { if (replace) location.replace(path); else location.assign(path); } };
+
+export function pathOf(route: Route): string {
+  switch (route.kind) {
+    case "home": return "/";
+    case "about": return "/about/";
+    case "contact": return "/contact/";
+    case "privacy": return "/privacy/";
+    case "terms": return "/terms/";
+    case "schedule": return "/schedule/";
+    case "title": return `/titles/${route.title.slug}/`;
+    default: return "/404.html";
+  }
+}
+
+export function routeOf(path: string, cat: Catalogue): Route {
+  const p = path.replace(/index\.html$/, "").replace(/\/?$/, "/");
+  if (p === "/") return { kind: "home" };
+  if (p === "/about/") return { kind: "about" };
+  if (p === "/contact/") return { kind: "contact" };
+  if (p === "/privacy/") return { kind: "privacy" };
+  if (p === "/terms/") return { kind: "terms" };
+  if (p === "/schedule/" && cat.schedule) return { kind: "schedule" };
+  const m = /^\/titles\/([a-z0-9-]+)\/$/.exec(p);
+  const title = m ? cat.titles.find(t => t.slug === m[1]) : undefined;
+  return title ? { kind: "title", title } : { kind: "missing" };
+}
+
+interface Image { src: string; width: number; height: number; alt: string }
+
+export interface Meta {
+  title: string;
+  description: string;
+  path: string;
+  image: Image;
+  book?: Title;
+}
+
+const OG_IMAGE: Image = { src: "/oldworld/brand/og-lockup.jpg", width: 1200, height: 630,
+  alt: "Old World Library, antique bronze world tree, column and sword crest, from the steppe to the Grail" };
+const cardImage = (t: Title, press: string): Image => t.card
+  ? { src: t.card, width: 1200, height: 630, alt: `The cover of ${t.title} beside its title, from ${press}` }
+  : { src: `/covers/${t.cover}.jpg`, width: 800, height: 1199, alt: `Cover of ${t.title}` };
+
+export function metaOf(route: Route, cat: Catalogue): Meta {
+  const { press } = cat;
+  switch (route.kind) {
+    case "home":
+      return { title: `${press.name} · ${press.tagline}`, description: press.about[0], path: "/", image: OG_IMAGE };
+    case "about":
+      return { title: `About · ${press.name}`, description: press.about[0], path: "/about/", image: OG_IMAGE };
+    case "contact":
+      return { title: `Correspondence · ${press.name}`, description: press.about[0], path: "/contact/", image: OG_IMAGE };
+    case "privacy":
+      return { title: `Privacy policy · ${press.name}`, description: press.privacy[0], path: "/privacy/", image: OG_IMAGE };
+    case "terms":
+      return { title: `Terms of use · ${press.name}`, description: press.terms[0], path: "/terms/", image: OG_IMAGE };
+    case "schedule":
+      return { title: `Release schedule · ${press.name}`, description: `Upcoming releases of ${press.name}.`, path: "/schedule/", image: OG_IMAGE };
+    case "title": {
+      const t = route.title;
+      const c = collectionOf(t, cat);
+      return { title: `${t.title} · ${press.name}`,
+        description: t.lead.join(" ") || (c ? `${seriesLine(t, cat)}. ${c.tagline}.` : press.tagline),
+        path: pathOf(route), image: cardImage(t, press.name), book: t };
+    }
+    default:
+      return { title: `No such page · ${press.name}`, description: press.tagline, path: "/404.html", image: OG_IMAGE };
+  }
+}
+
+export const prose = (s: string): unknown[] =>
+  s.split(/(<i>[^<]*<\/i>)/).filter(Boolean).map(part => {
+    const m = /^<i>([^<]*)<\/i>$/.exec(part);
+    return m ? html`<i>${m[1]}</i>` : part;
+  });
+
+export const plainText = (s: string) => s.replace(/<\/?i>/g, "");
+
+export function headTags(meta: Meta, cat: Catalogue): [string, string, string][] {
+  const abs = (p: string) => new URL(p, cat.press.url + "/").href;
+  const tags: [string, string, string][] = [
+    ["name", "description", meta.description],
+    ["property", "og:site_name", cat.press.name],
+    ["property", "og:type", meta.book ? "book" : "website"],
+    ["property", "og:locale", "en_US"],
+    ["property", "og:title", meta.title],
+    ["property", "og:description", meta.description],
+    ["property", "og:url", abs(meta.path)],
+    ["property", "og:image", abs(meta.image.src)],
+    ["property", "og:image:width", String(meta.image.width)],
+    ["property", "og:image:height", String(meta.image.height)],
+    ["property", "og:image:alt", meta.image.alt],
+    ["name", "twitter:card", "summary_large_image"],
+    ["name", "twitter:title", meta.title],
+    ["name", "twitter:description", meta.description],
+    ["name", "twitter:image", abs(meta.image.src)],
+    ["name", "twitter:image:alt", meta.image.alt],
+  ];
+  if (meta.book) tags.push(["property", "book:author", meta.book.author]);
+  return tags;
+}
+
+export function jsonLd(route: Route, cat: Catalogue): object {
+  const { press } = cat;
+  const abs = (p: string) => new URL(p, press.url + "/").href;
+  const org = {
+    "@type": "Organization", "@id": abs("/#press"), name: press.name, url: abs("/"),
+    logo: abs("/oldworld/brand/crest-400.webp"), slogan: press.tagline,
+    parentOrganization: { "@type": "Organization", name: press.parent.name, url: press.parent.url },
+    sameAs: [press.parent.url, ...press.social.map(s => s.url)],
+  };
+  if (route.kind !== "title") return { "@context": "https://schema.org", ...org };
+  const t = route.title;
+  const vols = setOf(t, cat);
+  const edition = (bookFormat: string, url: string) =>
+    ({ "@type": "Book", bookFormat: `https://schema.org/${bookFormat}`, url, publisher: { "@id": org["@id"] } });
+  return {
+    "@context": "https://schema.org",
+    "@graph": [org, {
+      "@type": "Book", "@id": abs(pathOf(route)) + "#book", url: abs(pathOf(route)),
+      name: t.title, ...(t.subtitle ? { alternativeHeadline: t.subtitle } : {}),
+      ...(t.author ? { author: { "@type": "Person", name: t.author } } : {}), publisher: { "@id": org["@id"] },
+      image: abs(`/covers/${t.cover}.jpg`), inLanguage: "en",
+      ...(t.description.length ? { description: plainText(t.description.join(" ")) } : {}),
+      ...(vols.length > 1 ? {
+        position: t.set!.no,
+        isPartOf: {
+          "@type": "BookSeries",
+          name: t.set!.name,
+          numberOfItems: vols.length,
+          hasPart: vols.map(v => ({
+            "@type": "Book",
+            position: v.set!.no,
+            name: v.title,
+            url: abs(`/titles/${v.slug}/`),
+          })),
+        },
+      } : {}),
+      ...(saleLink(t) ? {
+        workExample: [...(t.amazon ? [edition("Paperback", t.amazon)] : []),
+          ...(t.hardcover ? [edition("Hardcover", t.hardcover)] : []),
+          ...(t.kindle ? [edition("EBook", t.kindle)] : [])],
+        sameAs: [...new Set([t.amazon, t.hardcover, t.kindle].filter((u): u is string => !!u))],
+      } : {}),
+    }],
+  };
+}
+
+const coverPicture = (slug: string, alt: string, size: [number, number] | undefined, sizes: string, eager = false, high = eager) => {
+  const [w, h] = size ?? [1000, 1510];
+  return html`<picture class="cover">
+  <source type="image/webp" sizes=${sizes}
+    srcset="/covers/${slug}-360.webp 360w, /covers/${slug}-480.webp 480w, /covers/${slug}.webp 1000w">
+  <img src="/covers/${slug}.jpg" width=${w} height=${h} sizes=${sizes}
+    style="aspect-ratio: ${w} / ${h}" alt=${alt}
+    loading=${eager ? "eager" : "lazy"} fetchpriority=${high ? "high" : "auto"} decoding="async">
+</picture>`;
+};
+
+const cover = (t: Pick<Title, "cover" | "title" | "coverSize">, sizes: string, eager = false, high = eager) =>
+  coverPicture(t.cover, `Cover of ${t.title}`, t.coverSize, sizes, eager, high);
+
+const soon = (short = false) => html`<span class=${short ? "soon soon-small" : "soon"}>Coming soon</span>`;
+const avail = () => html`<span class="soon soon-small avail">Available now</span>`;
+const paperback = (t: Title) => html`<a class="btn btn-paper" href=${t.amazon} rel="noopener"
+  target="_blank"><span>Paperback on Amazon<span class="sr"> of ${t.title}</span></span></a>`;
+const hardcover = (t: Title) => html`<a class="btn btn-hard" href=${t.hardcover} rel="noopener" target="_blank"><span>Hardcover
+    on Amazon<span class="sr"> of ${t.title}</span></span></a>`;
+const kindle = (t: Title) => html`<a class="btn btn-kindle" href=${t.kindle} rel="noopener" target="_blank"><span>Kindle on
+    Amazon<span class="sr"> edition of ${t.title}</span></span></a>`;
+const buy = (t: Title) => !saleLink(t) ? soon() : html`
+  ${t.amazon ? paperback(t) : nothing}
+  ${t.hardcover ? hardcover(t) : nothing}
+  ${t.kindle ? kindle(t) : nothing}`;
+const firstBuy = (t: Title) => t.amazon ? paperback(t) : t.hardcover ? hardcover(t) : t.kindle ? kindle(t) : soon();
+
+const CUTS: Record<string, string> = {
+  "baptism-of-the-old-world": "cut-baptism",
+  "indo-european-inheritance": "cut-indo-european",
+  "classical-world": "cut-classical",
+  "ancient-near-east": "cut-near-east",
+  "chivalry-and-enchantment": "cut-chivalry",
+  "great-interpreters": "cut-interpreters",
+};
+
+const cut = (x: Section) => {
+  const name = CUTS[x.partSlug];
+  return name ? html`<li class="cut" aria-hidden="true"><img src="/oldworld/cuts/${name}.webp" width="320" height="320" alt="" loading="lazy" decoding="async"></li>` : nothing;
+};
+
+const card = ({ t, c }: Slot) => html`<li class="card">
+  <a class="card-link" href="/titles/${t.slug}/">
+    ${cover(t, "(max-width: 600px) 45vw, 230px")}
+    ${t.collection?.slug === c.slug && t.collection.no !== undefined ? html`<span class="card-no">No. ${t.collection.no}</span>`
+      : html`<span class="card-no card-cross">Lérins Pillar</span>`}
+    <span class="card-title">${t.title}</span>
+    ${t.subtitle ? html`<span class="card-sub">${t.subtitle}</span>` : nothing}
+    ${t.author ? html`<span class="card-author">${t.author}</span>` : nothing}
+  </a>
+  ${saleLink(t) ? html`<p class="card-buy">${avail()}</p>` : nothing}
+</li>`;
+const run = (slots: Slot[], end: unknown = nothing) => html`<ul class="shelf">${slots.map(card)}${end}</ul>`;
+
+const anchor = (id: string, name: string) => html`<a class="anchor" href="#${id}"
+  aria-label="Copy link to ${name}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path
+  d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></a>`;
+
+const section = (x: Section) => html`<section class="collection" aria-labelledby=${x.id}>
+  <div class="shelf-head-wrap">
+    ${x.roman ? html`<p class="shelf-roman">Shelf ${x.roman}</p>` : nothing}
+    <div class="head-line head-line-c"><h2 class="collection-head" id=${x.id}>${x.name}</h2>${anchor(x.id, x.name)}</div>
+    ${x.tagline ? html`<p class="collection-tag">${x.tagline}</p>` : nothing}
+  </div>
+  ${run(x.slots, cut(x))}
+</section>`;
+
+const searchButton = (cls: string) => html`<button class=${cls} type="button" data-search aria-label="Search books"
+  aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+  stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><span
+  class="search-btn-text">Search</span><kbd aria-hidden="true">/</kbd></button>`;
+
+const modeButton = () => html`<button class="mode-btn" type="button" data-mode-switch aria-label="Switch between obsidian dark and parchment light"
+  ><svg class="mode-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path
+  d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg><svg
+  class="mode-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z"/></svg></button>`;
+
+/** Sticky Chronicle Ribbon: engraved shelf stops with a burnished bronze reading rule. */
+function menu(cat: Catalogue): TemplateResult {
+  const stops = [{ id: "featured", short: "Featured" }, ...sections(cat)];
+  return html`<nav class="filter" id="books" aria-label="Shelves">
+    <div class="chronicle"><ul class="chips">
+      ${stops.map(x => html`<li><a href="#${x.id}">${x.short}</a></li>`)}
+    </ul></div>
+    ${searchButton("search-btn search-btn-bar")}
+  </nav>`;
+}
+
+/** Illuminated shelf color tints for featured carousel cards. */
+export const TINTS: Record<string, [string, string]> = {
+  "baptism-world-before-the-cross": ["#8c5b2b", "#171419"],
+  "baptism-clash-of-worlds": ["#8c2d2d", "#181316"],
+  "baptism-fall-and-the-keepers": ["#946b32", "#1a1715"],
+  "baptism-of-the-north": ["#3d6658", "#131b18"],
+  "baptism-chivalry-magic-and-the-grail": ["#8c2a30", "#161419"],
+  "elder-and-younger-eddas": ["#3f6359", "#131c19"],
+  "beowulf-heroic-poems": ["#755e36", "#161c1a"],
+  "heliand-and-waltharius": ["#476959", "#141c19"],
+  "the-avesta-ancient-iran": ["#3c5f85", "#131926"],
+  "julian-against-the-galileans": ["#7a3038", "#1c1418"],
+  "benedict-and-keepers-of-the-west": ["#5b6e45", "#171c15"],
+  "twain-personal-recollections-joan-of-arc": ["#853232", "#1a1816"],
+};
+const arrow = (d: string) => html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d=${d}></path></svg>`;
+
+function featured(cat: Catalogue): TemplateResult {
+  const raw = cat.press.featured.map(s => cat.titles.find(t => t.slug === s)).filter((t): t is Title => !!t);
+  const items = [
+    ...raw.filter(t => t.slug.startsWith("baptism-")),
+    ...raw.filter(t => !t.slug.startsWith("baptism-")),
+  ];
+  if (!items.length) return html``;
+  const n = items.length;
+  return html`<section class="featured" id="featured" aria-roledescription="carousel" aria-labelledby="featured-head">
+    <h2 class="rule-head" id="featured-head"><span>Featured Reader and Pillars</span></h2>
+    <div class="featured-track" tabindex="0" aria-live="off">
+      ${items.map((t, i) => {
+        const href = `/titles/${t.slug}/`;
+        const c = collectionOf(t, cat);
+        const [lit, deep] = TINTS[t.slug] ?? ["#7a5c32", "#17151a"];
+        return html`<article class="slide" style=${`--lit:${lit};--deep:${deep}`} aria-roledescription="slide" aria-label="${i + 1} of ${n}: ${t.title}">
+          <a class="slide-cover" href=${href} tabindex="-1" aria-hidden="true">
+            ${cover(t, "(max-width: 720px) 34vw, 290px", i === 0)}</a>
+          <div class="slide-text">
+            <p class="slide-kicker">${[t.set ? `${t.set.name} · ${t.set.volume}` : (c ? seriesLine(t, cat) : ""),
+              saleLink(t) ? "Available now" : "Flagship Edition"].filter(Boolean).join(" · ")}</p>
+            <h3 class="slide-title"><a href=${href}>${t.title}</a></h3>
+            ${t.subtitle ? html`<p class="slide-sub">${t.subtitle}</p>` : nothing}
+            ${t.author ? html`<p class="slide-author">${t.author}</p>` : nothing}
+            ${t.lead[0] ? html`<p class="slide-lead">${t.lead[0]}</p>` : nothing}
+            <p class="slide-actions">${firstBuy(t)}<a class="slide-more" href=${href}>Examine this edition</a></p>
+          </div>
+        </article>`;
+      })}
+    </div>
+    <div class="featured-nav">
+      <button type="button" class="featured-step" data-step="-1" aria-label="Previous book">${arrow("M15 5l-7 7 7 7")}</button>
+      <span class="featured-dots">${items.map((t, i) => html`<button type="button" class="featured-dot"
+        data-to=${i} aria-label="Show ${t.title}" aria-current=${i === 0 ? "true" : nothing}></button>`)}</span>
+      <button type="button" class="featured-step" data-step="1" aria-label="Next book">${arrow("M9 5l7 7-7 7")}</button>
+    </div>
+  </section>`;
+}
+
+function home(cat: Catalogue, shown: number): TemplateResult {
+  const { press } = cat;
+  const all = sections(cat);
+  return html`
+    <section class="hero">
+      <div class="hero-crest-wrap">
+        <img class="hero-crest" src="/oldworld/brand/crest-400.webp" width="148" height="148" alt="Old World Library crest: rooted world tree, classical column, and broadsword" fetchpriority="high" decoding="async">
+      </div>
+      <p class="hero-imprint">A Subdivision of <a href=${press.parent.url}>${press.parent.name}</a></p>
+      <h1 class="hero-name" tabindex="-1">${press.name}</h1>
+      <div class="hero-ornament" aria-hidden="true"><span></span><i></i><span></span></div>
+      <p class="hero-tag">${press.tagline}</p>
+      ${press.lead ? html`<p class="hero-lead">${press.lead}</p>` : nothing}
+      <figure class="hero-frieze">
+        <img src="/oldworld/brand/hero-frieze.webp" width="1536" height="440" alt="Engraved bronze panoramic frieze from Mesopotamian ziggurat and Greek columns to Viking longship, Benedictine abbey, and knightly Grail spire" fetchpriority="high" decoding="async">
+      </figure>
+      <div class="hero-pillars" aria-label="Editorial pillars">
+        <span>Let the ancients speak</span>
+        <span>Let the mystics teach</span>
+        <span>Let the warriors do battle</span>
+      </div>
+    </section>
+    ${featured(cat)}
+    ${menu(cat)}
+    ${all.slice(0, shown).map(section)}
+    ${shown < all.length ? html`<p class="more" aria-hidden="true"></p>` : nothing}
+    ${signup()}
+    <figure class="epigraph">
+      <blockquote>“In a higher world it is otherwise, but here below to live is to change, and to be perfect is to have changed often.”</blockquote>
+      <figcaption>John Henry Newman, <cite>An Essay on the Development of Christian Doctrine</cite>, 1845</figcaption>
+    </figure>`;
+}
+
+function copyLink(e: Event) {
+  const button = e.currentTarget as HTMLButtonElement;
+  const done = (word: string) => {
+    button.textContent = word;
+    setTimeout(() => { button.textContent = "Copy link"; }, 2000);
+  };
+  navigator.clipboard?.writeText(button.dataset.url ?? location.href)
+    .then(() => done("Copied"), () => done("Could not copy"));
+}
+
+function share(t: Title, cat: Catalogue): TemplateResult {
+  const url = new URL(`/titles/${t.slug}/`, cat.press.url + "/").href;
+  const text = t.subtitle ? `${t.title}: ${t.subtitle}` : t.title;
+  const q = encodeURIComponent;
+  const body = t.lead[0] ? `${t.lead[0]}\n\n${url}` : url;
+  return html`<div class="share" role="group" aria-label="Share this book">
+    <span class="share-label">Share</span>
+    <a href="https://x.com/intent/post?text=${q(text)}&url=${q(url)}" rel="noopener" target="_blank">X</a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u=${q(url)}" rel="noopener" target="_blank">Facebook</a>
+    <a href="mailto:?subject=${q(text)}&body=${q(body)}">Email</a>
+    <button type="button" data-url=${url} @click=${copyLink}>Copy link</button>
+  </div>`;
+}
+
+const partOf = (t: Title, cat: Catalogue) =>
+  collectionOf(t, cat)?.parts.find(p => p.slug === t.collection!.part);
+const partName = (t: Title, cat: Catalogue) => partOf(t, cat)?.name;
+
+const partWords = (p: Part | undefined) => p?.about?.length ? html`<aside class="part-words"
+  aria-label="About ${p.name}"><p class="part-words-name">${p.name}</p>${
+  p.about.map(x => html`<p>${x}</p>`)}</aside>` : nothing;
+
+function volumeSet(t: Title, vols: Title[]): TemplateResult | typeof nothing {
+  if (vols.length < 2) return nothing;
+  const many = vols.length > 5;
+  const outCount = vols.filter(v => !!saleLink(v)).length;
+  return html`<section class="book-set" aria-labelledby="complete-set">
+    <div class="book-set-head">
+      <h2 class="book-set-title" id="complete-set">${t.set!.name}, all ${vols.length} volumes</h2>
+      <p class="book-set-status">${outCount === vols.length
+        ? html`<span class="book-set-avail">All ${vols.length} volumes available</span>`
+        : outCount > 0 ? html`${t.set!.volume} of ${vols.length}, <span class="book-set-avail">${outCount} available now</span>`
+        : `${t.set!.volume} of ${vols.length}`}</p>
+    </div>
+    <ol class=${many ? "book-set-list book-set-many" : "book-set-list"}>
+      ${vols.map(v => {
+        const here = v.slug === t.slug;
+        const onSale = !!saleLink(v);
+        const volWord = many ? v.set!.volume.replace(/^Volume\s+/i, "Vol. ") : v.set!.volume;
+        const label = v.set!.note || v.subtitle || v.title;
+        return html`<li>
+          <a class="book-set-item" href="/titles/${v.slug}/" aria-current=${here ? "page" : nothing}>
+            ${cover(v, many ? "64px" : "56px", false, false)}
+            <span class="book-set-meta">
+              <span class="book-set-vol">${volWord}${here
+                ? html` <span class="book-set-tag">This volume</span>`
+                : onSale ? html` <span class="book-set-live">· Available</span>` : nothing}</span>
+              <span class="book-set-name">${label}</span>
+            </span>
+          </a>
+        </li>`;
+      })}
+    </ol>
+  </section>`;
+}
+
+type GalleryItem = NonNullable<Title["gallery"]>[number];
+const isSpread = (g: GalleryItem) => isSpreadSrc(g.src);
+const plateLabel = (g: GalleryItem) => isSpread(g) ? "Inside the book" : g.caption?.headline ?? "From the publisher";
+
+function titlePage(t: Title, cat: Catalogue): TemplateResult {
+  const c = collectionOf(t, cat);
+  const vols = setOf(t, cat);
+  const at = sectionOf(t, cat);
+  const ids = contentsIds(t);
+  const plates = t.gallery ?? [];
+  const slides = ["Front cover", ...(t.backCover ? ["Back cover"] : []), ...plates.map(plateLabel)];
+  const firstSpread = plates.findIndex(isSpread);
+  const inside = firstSpread < 0 ? -1 : firstSpread + (t.backCover ? 2 : 1);
+  return html`
+    <nav class="back" aria-label="Back">
+      <a href="/#books">Back to All Books</a>
+      ${at ? html`<a href="/#${at.id}">Back to ${at.short}</a>` : nothing}
+    </nav>
+    <article class="book">
+      <div class="book-cover">${keyed(t.slug, slides.length > 1 ? html`<div class="cover-stage">
+        <div class="cover-track" tabindex="0" role="region" aria-label="Book images">
+          <button type="button" class="cover-zoom cover-slide"
+            data-cover-panel="front" data-cover-label="Front cover"
+            data-zoom-src="/covers/${t.cover}.webp"
+            data-zoom-hd=${t.coverHd ? `/covers/${t.cover}-hd.webp` : nothing}
+            data-zoom-alt="Front cover of ${t.title}" data-zoom-caption="Front cover"
+            aria-label="Zoom front cover of ${t.title}">${cover(t, "(max-width: 720px) min(70vw, 260px), 340px", true)}</button>${t.backCover ? html`
+          <button type="button" class="cover-zoom cover-slide cover-zoom-back"
+            data-cover-panel="back" data-cover-label="Back cover"
+            data-zoom-src="/covers/${t.backCover}.webp"
+            data-zoom-hd=${t.backCoverHd ? `/covers/${t.backCover}-hd.webp` : nothing}
+            data-zoom-alt="Back cover of ${t.title}" data-zoom-caption="Back cover"
+            aria-label="Zoom back cover of ${t.title}">${coverPicture(t.backCover, `Back cover of ${t.title}`,
+              t.backCoverSize ?? t.coverSize, "(max-width: 720px) min(70vw, 260px), 340px", false, false)}</button>` : nothing}${
+          plates.map(g => html`
+          <button type="button" class="cover-zoom cover-slide cover-plate"
+            data-cover-panel=${isSpread(g) ? "spread" : "plate"} data-cover-label=${plateLabel(g)}
+            data-zoom-src="/${g.src}" data-zoom-hd=${g.hd ? `/${g.hd}` : nothing} data-zoom-alt=${g.alt} data-zoom-caption=${g.alt}
+            data-zoom-head=${g.caption?.headline ?? nothing} data-zoom-dek=${g.caption?.headline2 ?? nothing}
+            data-zoom-body=${g.caption?.body ?? nothing}
+            aria-label="Zoom: ${g.alt}"><img src="/${g.src}" alt=${g.alt} width=${g.width ?? nothing} height=${g.height ?? nothing}
+            loading="lazy" decoding="async"></button>`)}
+        </div>${inside >= 0 ? html`
+        <span class="look-inside-wrap"><button type="button" class="look-inside" data-cover-look=${inside}
+          aria-label="Look inside ${t.title}">Look inside</button></span>` : nothing}
+        <button type="button" class="cover-arrow cover-prev" data-cover-step="-1" aria-label="Previous image">‹</button>
+        <button type="button" class="cover-arrow cover-next" data-cover-step="1" aria-label="Next image">›</button>
+      </div>
+      <div class="cover-switcher" role="group" aria-label="Book images">${slides.length === 2 && t.backCover ? html`
+        <div class="cover-pills">
+          <button type="button" class="cover-pill" data-cover-go="0" aria-pressed="true"><span class="cover-dot" aria-hidden="true"></span><span>Front</span></button>
+          <button type="button" class="cover-pill" data-cover-go="1" aria-pressed="false"><span class="cover-dot" aria-hidden="true"></span><span>Back</span></button>
+        </div>` : html`
+        <div class="cover-dots">${slides.map((label, i) => html`<button type="button" class="cover-dotbtn" data-cover-go=${i}
+          aria-label=${label} aria-pressed=${i === 0 ? "true" : "false"}></button>`)}</div>`}
+        <span class="cover-count" aria-live="polite">1 / ${slides.length}</span>
+        <button type="button" class="cover-zoom-btn" data-cover-zoom="active" aria-label="Zoom the image shown">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/><path d="M11 8v6M8 11h6"/></svg>
+          <span>Zoom</span>
+        </button>
+      </div>${slides.length > 2 ? html`<p class="cover-label" aria-hidden="true">Front cover</p>` : nothing}` : html`<button type="button" class="cover-zoom"
+        data-zoom-src="/covers/${t.cover}.webp"
+        data-zoom-hd=${t.coverHd ? `/covers/${t.cover}-hd.webp` : nothing}
+        data-zoom-alt="Front cover of ${t.title}" data-zoom-caption="Front cover"
+        aria-label="Zoom front cover of ${t.title}">${cover(t, "(max-width: 720px) min(70vw, 260px), 340px", true)}</button><p class="cover-hint">Click cover to zoom</p>`)}${partWords(partOf(t, cat))}</div>
+      <div class="book-text">
+        ${c ? html`<p class="book-series"><a href="/#${at?.id ?? "books"}">${seriesLine(t, cat)}</a>${
+          partName(t, cat) ? html`<span> · ${partName(t, cat)}</span>` : nothing}${
+          vols.length > 1 ? html`<span> · <a class="book-series-set" href="#complete-set">${t.set!.volume} of ${vols.length}</a></span>` : nothing}</p>`
+          : at ? html`<p class="book-series"><a href="/#${at.id}">${at.name}</a></p>` : nothing}
+        <h1 tabindex="-1">${t.title}</h1>
+        ${t.subtitle ? html`<p class="book-sub">${t.subtitle}</p>` : nothing}
+        ${t.author ? html`<p class="book-by">${t.author}</p>` : nothing}
+        ${!t.lead.length || t.description[0]?.startsWith(t.lead[0]) ? nothing
+          : html`<div class="book-lead">${t.lead.map(p => html`<p>${p}</p>`)}</div>`}
+        <p class="actions">${buy(t)}</p>
+        ${share(t, cat)}
+        ${volumeSet(t, vols)}
+        ${t.description.length ? html`<div class="book-desc">${t.points?.length ? html`<ul class="book-points">${
+          t.points.map(p => html`<li>${prose(p)}</li>`)}</ul>` : nothing}${t.description.map(p => html`<p>${prose(p)}</p>`)}</div>`
+          : nothing}
+        ${t.authorities?.length ? html`<details class="book-authorities">
+          <summary>Selected Works Cited</summary>
+          <div class="book-authorities-list">${t.authorities.map(g => html`
+            <div class="book-authorities-group">
+              <h3>${g.field}</h3>
+              <ul>${g.scholars.map(w => html`<li>${prose(w)}</li>`)}</ul>
+            </div>`)}
+          </div>
+          <p class="book-authorities-note">Published editions and studies cited in the introductions and notes. Citation implies no endorsement or affiliation.</p>
+        </details>` : nothing}
+        ${t.contents?.length ? html`<section class="book-toc" aria-labelledby="toc-head">
+          <h2 id="toc-head">Contents</h2>
+          ${t.contents.map((g, i) => html`${g.part ? html`<div class="head-line head-line-toc"><h3 id=${ids[i]!}>${
+            g.part}</h3>${anchor(ids[i]!, g.part)}</div>` : nothing}
+            <ul>${g.items.map(it => html`<li>${it}</li>`)}</ul>`)}
+        </section>` : nothing}
+      </div>
+    </article>`;
+}
+
+const siteLinked = (p: string) => p.split("merecatholicity.com").map((part, i) =>
+  i ? html`<a href="https://merecatholicity.com/">merecatholicity.com</a>${part}` : part);
+
+function about(cat: Catalogue): TemplateResult {
+  const { press } = cat;
+  return html`
+    <article class="prose">
+      <h1 tabindex="-1">About ${press.name}</h1>
+      ${press.about.map(p => html`<p>${siteLinked(p)}</p>`)}
+      <blockquote class="motto"><p>${press.motto.english}</p><cite>${press.motto.source}</cite></blockquote>
+      <p class="about-close"><a href="/#books">Explore the six shelves of ${press.name}</a></p>
+    </article>`;
+}
+
+function missing(): TemplateResult {
+  return html`<article class="prose">
+    <h1 tabindex="-1">No such page</h1>
+    <p><a href="/">Return to Old World Library</a></p>
+  </article>`;
+}
+
+const contact = () => html`<article class="prose contact">
+  <h1 tabindex="-1">Correspondence</h1>
+  <p>A question about an edition, a textual correction, or a word for the editors.</p>
+  <form id="press-contact" action="https://contact-api.merecatholicity.com/" method="POST">
+    <div class="contact-row">
+      <label>Name<input type="text" name="name" maxlength="200" autocomplete="name"></label>
+      <label>Email, if you want a reply<input type="email" name="email" maxlength="200" autocomplete="email"></label>
+    </div>
+    <label>Message<textarea name="message" maxlength="5000" rows="8" required></textarea></label>
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="contact-ts"></div>
+    <div class="contact-foot">
+      <button type="submit" class="btn btn-send">Send</button>
+      <p class="contact-status" role="status"></p>
+    </div>
+  </form>
+</article>`;
+
+const signup = (away = false) => html`<section class="signup" aria-labelledby="signup-head"
+  data-away=${away ? "" : nothing}>
+  <button type="button" class="signup-close" aria-label="Close">×</button>
+  <h2 class="rule-head" id="signup-head"><span>Dispatches from the Library</span></h2>
+  <div class="signup-card">
+    <form id="press-list" class="signup-form" action="https://contact-api.merecatholicity.com/subscribe" method="POST">
+      <div class="signup-row">
+        <label class="sr" for="signup-email">Email address</label>
+        <input id="signup-email" type="email" name="email" required maxlength="254" autocomplete="email"
+          inputmode="email" placeholder="Your email address">
+        <button type="submit" class="btn btn-paper">Subscribe</button>
+      </div>
+      <label class="signup-consent">
+        <input type="checkbox" name="consent" value="yes" required>
+        <span>Email me about new books and news from Old World Library. Unsubscribe anytime.
+          <a href="/privacy/">Privacy</a></span>
+      </label>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="contact-ts"></div>
+      <p class="contact-status" role="status"></p>
+    </form>
+    <details class="signup-leave">
+      <summary>Unsubscribe</summary>
+      <form id="press-unlist" class="signup-form" action="https://contact-api.merecatholicity.com/unsubscribe" method="POST">
+        <div class="signup-row">
+          <label class="sr" for="unlist-email">Email address to remove from the list</label>
+          <input id="unlist-email" type="email" name="email" required maxlength="254" autocomplete="email"
+            inputmode="email" placeholder="Email address to remove">
+          <button type="submit" class="btn btn-quiet">Unsubscribe</button>
+        </div>
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="contact-ts"></div>
+        <p class="contact-status" role="status"></p>
+      </form>
+    </details>
+  </div>
+</section>`;
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const dayOf = (iso: string) => { const [y, m, d] = iso.split("-").map(Number); return { y, m, d }; };
+export const weekName = (iso: string) => { const { m, d } = dayOf(iso); return `${MONTHS[m - 1].slice(0, 3)} ${d}`; };
+const monthName = (iso: string) => { const { y, m } = dayOf(iso); return `${MONTHS[m - 1]} ${y}`; };
+const longDate = (iso: string) => { const { y, m, d } = dayOf(iso); return `${MONTHS[m - 1]} ${d}, ${y}`; };
+
+function schedulePage(cat: Catalogue): TemplateResult {
+  const s = cat.schedule!;
+  const bySlug = new Map(cat.titles.map(t => [t.slug, t]));
+  const lane = (items: ScheduleItem[], fmt: "hardcover" | "paper") => items.length ? html`<ul class="sched-list">
+    ${items.map(it => {
+      const t = bySlug.get(it.slug)!;
+      const out = it.out || (!it.volume && !!(fmt === "hardcover" ? t.hardcover : (t.amazon || t.kindle)));
+      const prepared = !out && !!it.prepared;
+      return html`<li class=${out ? "sched-out" : prepared ? "sched-prepared" : nothing}><a href="/titles/${t.slug}/">${t.title}</a>${
+        it.volume ? html`<span class="sched-vol">, ${it.volume}</span>` : nothing}${
+        out ? html` <span class="sched-done">✓ Released</span>`
+          : prepared ? html` <span class="sched-prep">✓ Prepared</span>` : nothing}</li>`;
+    })}</ul>` : html`<p class="sched-none">None this week</p>`;
+  const months: ScheduleWeek[][] = [];
+  for (const w of s.weeks) {
+    const last = months[months.length - 1];
+    if (last && last[0].week.slice(0, 7) === w.week.slice(0, 7)) last.push(w); else months.push([w]);
+  }
+  return html`<article class="prose schedule">
+    <h1 tabindex="-1">Release schedule</h1>
+    <p class="sched-meta"><span>Revised ${longDate(s.revised)}</span></p>
+    ${months.map(ws => html`<section class="sched-month" aria-labelledby="m-${ws[0].week.slice(0, 7)}">
+      <h2 id="m-${ws[0].week.slice(0, 7)}">${monthName(ws[0].week)}</h2>
+      ${ws.map(w => html`<div class="sched-week" id="w-${w.week}" data-week=${w.week}>
+        <h3 class="sched-date">Week of ${weekName(w.week)}</h3>
+        <div class="sched-lane"><h4>Hardcover</h4>${lane(w.hardcover, "hardcover")}</div>
+        <div class="sched-lane"><h4>Paperback and Kindle</h4>${lane(w.paper, "paper")}</div>
+      </div>`)}
+    </section>`)}
+  </article>`;
+}
+
+const plain = (title: string, paras: string[]) => html`<article class="prose legal">
+  <h1 tabindex="-1">${title}</h1>
+  ${paras.map(p => html`<p>${p}</p>`)}
+</article>`;
+
+export function page(route: Route, cat: Catalogue, shown = FIRST_SECTIONS): TemplateResult {
+  const { press } = cat;
+  const body = route.kind === "home" ? home(cat, shown)
+    : route.kind === "title" ? titlePage(route.title, cat)
+    : route.kind === "about" ? about(cat)
+    : route.kind === "contact" ? contact()
+    : route.kind === "privacy" ? plain("Privacy policy", press.privacy)
+    : route.kind === "terms" ? plain("Terms of use", press.terms)
+    : route.kind === "schedule" ? schedulePage(cat)
+    : missing();
+  const here = (...k: Route["kind"][]) => k.includes(route.kind) ? "page" : nothing;
+  const links = () => html`
+    <a href="/" aria-current=${here("home")}>Library</a>
+    <a href="/about/" aria-current=${here("about")}>About</a>
+    <a href="/contact/" aria-current=${here("contact")}>Contact</a>`;
+  return html`
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <a class="brand" href="/">
+        <img class="brand-crest" src="/oldworld/brand/crest-144.webp" width="44" height="44" alt="" decoding="async">
+        <span class="brand-text">
+          <span class="brand-name">${press.name}</span>
+          <span class="brand-tag">${press.tagline}</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Site">${links()}
+        ${searchButton("search-btn search-btn-top")}
+        ${modeButton()}
+      </nav>
+    </header>
+    <main id="main">${body}</main>
+    ${route.kind === "home" ? nothing : signup(true)}
+    <footer class="colophon">
+      <img class="colophon-crest" src="/oldworld/brand/crest-144.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
+      <p class="colophon-name">${press.name}</p>
+      <p class="colophon-parent">A Subdivision of <a href=${press.parent.url}>${press.parent.name}</a></p>
+      ${press.lead ? html`<p class="colophon-lead">${press.lead}</p>` : nothing}
+      <nav class="colophon-links" aria-label="Footer">${links()}<button
+        type="button" class="colophon-search" data-search>Search</button></nav>
+    </footer>`;
+}

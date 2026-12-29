@@ -19,6 +19,7 @@ const PORT = Number(process.env.PORT ?? 8090);
 const ALL = [
   { name: "press", view: [] as string[], dist: "dist", port: PORT },
   { name: "america", view: ["america"], dist: "dist-america", port: PORT + 100 },
+  { name: "oldworld", view: ["oldworld"], dist: "dist-oldworld", port: PORT + 200 },
 ];
 const only = process.argv[2];
 const SITES = only ? ALL.filter(s => s.name === only) : ALL;
@@ -70,7 +71,7 @@ for (const site of SITES) createServer((req, res) => {
 
 /** What each site is drawn from: the books are both's, and everything else its own (america/ is
  *  American Paperbacks' whole look), so a save rebuilds only the site it can change. */
-const OWN: Record<string, string[]> = { press: ["content", "src", "static"], america: ["content", "america"] };
+const OWN: Record<string, string[]> = { press: ["content", "src", "static"], america: ["content", "america"], oldworld: ["content", "oldworld"] };
 for (const site of SITES) {
   let timer: NodeJS.Timeout | undefined;
   let running = false;
