@@ -7,6 +7,7 @@ import type { Catalogue, Collection, Press } from "./types.ts";
 /** That site's folder in dist/ (scripts/mount.ts), where src/worker.ts finds that host's pages:
  *  an address of neither site. */
 export const MOUNT = "/_america";
+export const MOUNT_OLDWORLD = "/_oldworld";
 
 /** A second site's own words, whole: what press.json is to the press. */
 export interface Site extends Omit<Press, "collections" | "recommended" | "affiliate" | "home"> {

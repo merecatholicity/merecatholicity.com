@@ -6,34 +6,45 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { MOUNT } from "../src/cut.ts";
+import { MOUNT, MOUNT_OLDWORLD } from "../src/cut.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const FROM = join(ROOT, "dist-america"), DIST = join(ROOT, "dist"), TO = join(DIST, MOUNT);
-/** The folders both hosts read at one address, which wrangler.jsonc's run_worker_first leaves out. A
- *  name there holds one file for both, so american/ is that site's own pictures, under a name the press
- *  never uses, and the press's art/ and brand/ are names that site never uses. */
-const SHARED = new Set(["assets", "cards", "covers", "aplus", "american"]);
+const DIST = join(ROOT, "dist");
+/** The folders hosts read at one address, which wrangler.jsonc's run_worker_first leaves out. */
+const SHARED = new Set(["assets", "cards", "covers", "aplus", "american", "oldworld"]);
 const PRESS_ONLY = new Set(["art", "brand"]);
 
 const walk = (d: string): string[] => readdirSync(d).flatMap(f => {
   const p = join(d, f);
-  return statSync(p).isDirectory() ? walk(p) : [relative(FROM, p)];
+  return statSync(p).isDirectory() ? walk(p) : [relative(d, p)];
 });
 
-rmSync(TO, { recursive: true, force: true });
-let pages = 0, added = 0;
-for (const f of walk(FROM)) {
-  if (f === "_headers") continue;
-  if (PRESS_ONLY.has(f.split("/")[0])) throw new Error(`${f}: that folder is the press's (put it under american/)`);
-  const shared = SHARED.has(f.split("/")[0]);
-  const to = join(shared ? DIST : TO, f);
-  if (shared && existsSync(to)) {
-    if (!readFileSync(to).equals(readFileSync(join(FROM, f)))) throw new Error(`${f}: the two sites hold different files of this name`);
-    continue;
+const walkRel = (base: string, d: string = base): string[] => readdirSync(d).flatMap(f => {
+  const p = join(d, f);
+  return statSync(p).isDirectory() ? walkRel(base, p) : [relative(base, p)];
+});
+
+function mountView(label: string, fromDir: string, mountPath: string, assetFolder: string) {
+  const FROM = join(ROOT, fromDir), TO = join(DIST, mountPath);
+  if (!existsSync(FROM)) return;
+  rmSync(TO, { recursive: true, force: true });
+  let pages = 0, added = 0;
+  for (const f of walkRel(FROM)) {
+    if (f === "_headers") continue;
+    if (PRESS_ONLY.has(f.split("/")[0])) throw new Error(`${f}: that folder is the press's (put it under ${assetFolder}/)`);
+    const shared = SHARED.has(f.split("/")[0]);
+    const to = join(shared ? DIST : TO, f);
+    if (shared && existsSync(to)) {
+      if (!readFileSync(to).equals(readFileSync(join(FROM, f)))) throw new Error(`${f}: two sites hold different files of this name`);
+      continue;
+    }
+    mkdirSync(dirname(to), { recursive: true });
+    cpSync(join(FROM, f), to);
+    if (shared) added++; else pages++;
   }
-  mkdirSync(dirname(to), { recursive: true });
-  cpSync(join(FROM, f), to);
-  if (shared) added++; else pages++;
+  console.log(`mounted ${label} at dist${mountPath}/: ${pages} files, and ${added} more beside the press's`);
 }
-console.log(`mounted American Paperbacks at dist${MOUNT}/: ${pages} files, and ${added} more beside the press's`);
+
+void walk;
+mountView("American Paperbacks", "dist-america", MOUNT, "american");
+mountView("Old World Library", "dist-oldworld", MOUNT_OLDWORLD, "oldworld");

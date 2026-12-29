@@ -23,7 +23,7 @@
 PORT ?= 8090
 export PORT
 
-.PHONY: run america build check release cover backcover placeholders brand deploy dry-run clean
+.PHONY: run america oldworld build check release cover backcover placeholders brand deploy dry-run clean
 
 node_modules/.package-lock.json: package.json package-lock.json
 	npm ci --no-audit --no-fund
@@ -32,6 +32,7 @@ node_modules/.package-lock.json: package.json package-lock.json
 build: node_modules/.package-lock.json
 	node scripts/build.ts
 	node scripts/build.ts america
+	node scripts/build.ts oldworld
 	node scripts/mount.ts
 
 run: build
@@ -40,6 +41,10 @@ run: build
 america: node_modules/.package-lock.json
 	node scripts/build.ts america
 	node scripts/serve.ts america
+
+oldworld: node_modules/.package-lock.json
+	node scripts/build.ts oldworld
+	node scripts/serve.ts oldworld
 
 check: node_modules/.package-lock.json
 	npx tsc -p tsconfig.json

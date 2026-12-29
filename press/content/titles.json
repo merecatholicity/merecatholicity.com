@@ -1007,6 +1007,12 @@
           "body": "In his first chapter Newman describes how a living idea enters the mind, is tested by trial and by other opinions, and unfolds its aspects in the course of time. He then proposes seven notes of a genuine development: preservation of type, continuity of principles, power of assimilation, logical sequence, anticipation of its future, conservative action upon its past, and chronic vigour. The rest of the Essay applies them to history."
         }
       }
+    ],
+    "alsoIn": [
+      {
+        "collection": "old-world-library",
+        "part": "great-interpreters"
+      }
     ]
   },
   {
@@ -1467,7 +1473,13 @@
       }
     ],
     "hardcover": "https://www.amazon.com/dp/B0HY58W2CZ",
-    "released": "2026-12-28"
+    "released": "2026-12-28",
+    "alsoIn": [
+      {
+        "collection": "old-world-library",
+        "part": "great-interpreters"
+      }
+    ]
   },
   {
     "slug": "newman-occasions",
@@ -2602,6 +2614,12 @@
           "body": "Orthodoxy was Chesterton's answer to the critics of Heretics. He tells how he came to the Christian creed through the madman who has lost everything except his reason, the ethics of fairyland and the paradoxes of Christianity. It is printed in an American printing dated 1908. The volume adds a glossary of some 600 names and terms, English translations of the Latin, French, Greek and other phrases, and an index of Scripture."
         }
       }
+    ],
+    "alsoIn": [
+      {
+        "collection": "old-world-library",
+        "part": "great-interpreters"
+      }
     ]
   },
   {
@@ -2649,6 +2667,12 @@
       {
         "src": "aplus/the-everlasting-man-and-the-thing/02-spread-02.webp",
         "alt": "Pages 380 and 381 of The Thing, The Early Bird in History, on the rehabilitation of St. Joan, with notes on Gordon, Dreyfus, Savonarola and Regulus"
+      }
+    ],
+    "alsoIn": [
+      {
+        "collection": "old-world-library",
+        "part": "great-interpreters"
       }
     ]
   },
@@ -3800,6 +3824,12 @@
       {
         "src": "aplus/the-city-of-god/02-spread-02.webp",
         "alt": "Interior sample spread showing annotated text and page layout"
+      }
+    ],
+    "alsoIn": [
+      {
+        "collection": "old-world-library",
+        "part": "classical-world"
       }
     ]
   },
@@ -14298,6 +14328,12 @@
         "src": "aplus/the-iliad/02-spread-02.webp",
         "alt": "Pages 196 and 197, Book XII of the Iliad, where Hector and the Trojans leave their chariots at the Achaean trench, with the editors' notes at the foot"
       }
+    ],
+    "alsoIn": [
+      {
+        "collection": "old-world-library",
+        "part": "classical-world"
+      }
     ]
   },
   {
@@ -14340,6 +14376,12 @@
         "src": "aplus/the-odyssey/02-spread-02.webp",
         "alt": "Pages 184 and 185 of The Odyssey, Book XII, where Circe warns Ulysses of the Sirens and the Wanderers, with Butler's notes and the editors' notes"
       }
+    ],
+    "alsoIn": [
+      {
+        "collection": "old-world-library",
+        "part": "classical-world"
+      }
     ]
   },
   {
@@ -14381,6 +14423,12 @@
         "src": "aplus/the-republic/02-spread-02.webp",
         "alt": "Pages 340 and 341, Book IX, on the desires that wake in sleep and the rise of the tyrannical man, with the editors' notes"
       }
+    ],
+    "alsoIn": [
+      {
+        "collection": "old-world-library",
+        "part": "classical-world"
+      }
     ]
   },
   {
@@ -14419,6 +14467,12 @@
       {
         "src": "aplus/meditations/02-spread-02.webp",
         "alt": "Interior sample spread showing annotated text and page layout"
+      }
+    ],
+    "alsoIn": [
+      {
+        "collection": "old-world-library",
+        "part": "classical-world"
       }
     ]
   },
@@ -14463,6 +14517,12 @@
       {
         "src": "aplus/the-divine-comedy/02-paradiso-spread-02.webp",
         "alt": "Two facing pages of the Paradiso, Canto XXXIII, in Longfellow’s translation, with the lines numbered and the Editors’ notes at the foot"
+      }
+    ],
+    "alsoIn": [
+      {
+        "collection": "old-world-library",
+        "part": "chivalry-and-enchantment"
       }
     ]
   },
@@ -14819,6 +14879,12 @@
           "Vincent of Lérins. <i>The Commonitory</i>. Translated by C. A. Heurtley.",
           "Virgil. <i>The Aeneid</i>. Translated by John Dryden."
         ]
+      }
+    ],
+    "alsoIn": [
+      {
+        "collection": "old-world-library",
+        "part": "chivalry-and-enchantment"
       }
     ]
   },
@@ -19526,5 +19592,2115 @@
       "volume": "Volume 4",
       "note": "Natural Law and Constitutional Government: Magna Carta, Bill of Rights, Montesquieu, Blackstone, Founding papers, Wilson, and Calder v. Bull"
     }
+  },
+  {
+    "slug": "baptism-world-before-the-cross",
+    "title": "The Baptism of the Old World, Volume 1: The World Before the Cross",
+    "subtitle": "Sacred Hymns, Heroic Epics, and Mythic Laws of the Pre-Christian World",
+    "author": "Vedic, Iranian, Greek, Roman, Norse, and Celtic Sources",
+    "lead": [
+      "Enter the religious and heroic world Christianity met: sacred hymns, blood-feud codes, dragon-slaying myths, and archaic kingship from India and Iran to Greece, Rome, Ireland, and the Viking North."
+    ],
+    "description": [
+      "Before anyone can argue over what Christianity did to the ancient world, they have to read the ancient world on its own terms. Volume 1 of <i>The Baptism of the Old World</i> gathers the foundational sacred and heroic texts of pre-Christian antiquity in clean division-cut selections, moving from the <i>Rigveda</i>, the Zoroastrian <i>Avesta</i>, and <i>Enuma Elish</i> through Hesiod, the Homeric and Orphic Hymns, and Tacitus's <i>Germania</i> to the Norse <i>Eddas</i>, the Irish <i>Táin Bó Cúailnge</i>, and the Welsh <i>Mabinogion</i>.",
+      "Every selection opens with a sharp historical headnote distinguishing ancient ritual hymns from later medieval literary reconstructions. Footnotes trace shared Indo-European concepts of sky-father, oath, sacrifice, cosmic order, and heroic fame while putting Nietzsche, Evola, Dumézil, Girard, Chesterton, and John Henry Newman directly into conversation over what this world achieved and where its tragic limits lay.",
+      "This book is Volume 1 of The Baptism of the Old World, No. 1 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 1,
+      "part": "baptism-of-the-old-world"
+    },
+    "points": [
+      "Primary texts from Vedic, Iranian, Mesopotamian, Greek, Norse, and Celtic worlds",
+      "Headnotes separating archaic ritual texts from medieval Christian-era epics",
+      "Philological notes tracking Indo-European roots from dyēus to kleos and wyrd",
+      "Vulgate, Septuagint, and patristic parallels across ancient myth and kingship",
+      "Live interpretive debate engaging Newman, Chesterton, Girard, Nietzsche, and Evola"
+    ],
+    "set": {
+      "slug": "baptism-of-the-old-world",
+      "name": "The Baptism of the Old World",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "The World Before the Cross: Indo-European, Classical, and Near Eastern sacred and heroic sources"
+    },
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Text"
+        ]
+      },
+      {
+        "part": "Part I. The Eastern Horizon: India, Iran, and Mesopotamia",
+        "items": [
+          "Hymns to Indra, Agni, Varuna, and Creation, Rigveda",
+          "The Gathas and Hymns to Ahura Mazda and Mithra, The Avesta",
+          "The Creation Epic (Tablets I to VII Selections), Enuma Elish"
+        ]
+      },
+      {
+        "part": "Part II. The Mediterranean Heroic and Mystery World",
+        "items": [
+          "Theogony and Works and Days (Selections), Hesiod",
+          "Hymn to Demeter and Hymn to Apollo, Homeric Hymns",
+          "Orphic Hymns and Fragments on Dionysus and the Cosmos"
+        ]
+      },
+      {
+        "part": "Part III. The Northern and Celtic Inheritance",
+        "items": [
+          "Germania (Complete), Tacitus",
+          "Völuspá, Hávamál, and Gylfaginning (Selections), Elder and Younger Eddas",
+          "The Cattle Raid of Cooley and Bricriu's Feast (Selections), Irish Ulster Cycle",
+          "Pwyll Prince of Dyfed and Branwen Daughter of Llyr, The Mabinogion"
+        ]
+      },
+      {
+        "items": [
+          "Glossary of Ancient and Mythic Terms",
+          "Works Cited"
+        ]
+      }
+    ],
+    "cover": "baptism-world-before-the-cross",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "baptism-clash-of-worlds",
+    "title": "The Baptism of the Old World, Volume 2: The Clash of Worlds",
+    "subtitle": "Pagan Critics and Christian Apologists Face to Face in the Roman Empire",
+    "author": "Celsus, Julian, Justin Martyr, Tertullian, and Augustine",
+    "lead": [
+      "Read the real Roman argument over Christianity unedited: Pliny, Lucian, Celsus, Porphyry, and Emperor Julian the Apostate set directly beside Justin Martyr, Tertullian, Lactantius, and Augustine."
+    ],
+    "description": [
+      "Modern arguments against Christianity are rarely new. Almost every charge made today against Christian ethics, scripture, miracles, and political loyalty was already pressed with razor precision by Roman governors, satirists, philosophers, and an emperor. Volume 2 of <i>The Baptism of the Old World</i> puts both sides in the same room: Pliny's correspondence with Trajan, Lucian's satire of Christian martyrs, Celsus's aristocratic assault preserved in Origen, Porphyry's philosophical critique, and Julian the Apostate's <i>Against the Galileans</i>.",
+      "Standing directly opposite them are the earliest Christian answers: Justin Martyr on the seeds of the Logos in pagan philosophy, Tertullian's defiant <i>Apology</i>, Minucius Felix's seaside dialogue <i>Octavius</i>, Lactantius on pagan law and justice, and Augustine's dismantling of Roman civil theology in <i>The City of God</i>. Notes apply John Henry Newman's principles of assimilation alongside Girard and Nietzsche.",
+      "This book is Volume 2 of The Baptism of the Old World, No. 2 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 2,
+      "part": "baptism-of-the-old-world"
+    },
+    "points": [
+      "Pagan prosecutors and Christian apologists printed side by side in dialogue",
+      "Includes Pliny, Lucian, Celsus, Porphyry, and Julian's Against the Galileans",
+      "Answered by Justin Martyr, Tertullian, Minucius Felix, Lactantius, and Augustine",
+      "Septuagint and Vulgate citations verified beside Greek and Latin philological notes",
+      "Notes engage Newman, Nietzsche, Girard, Dodds, and Peter Brown on conversion"
+    ],
+    "set": {
+      "slug": "baptism-of-the-old-world",
+      "name": "The Baptism of the Old World",
+      "no": 2,
+      "volume": "Volume 2",
+      "note": "The Clash of Worlds: Celsus, Porphyry, Julian, and Lucian beside Justin, Tertullian, and Augustine"
+    },
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Text"
+        ]
+      },
+      {
+        "part": "Part I. The Roman State and the Satirists",
+        "items": [
+          "Letters on the Christians (X.96 to 97), Pliny the Younger and Emperor Trajan",
+          "The Passing of Peregrinus, Lucian of Samosata",
+          "Octavius (Complete Debate of Caecilius and Octavius), Minucius Felix"
+        ]
+      },
+      {
+        "part": "Part II. The Philosophers Strike Back",
+        "items": [
+          "The True Doctrine (Preserved in Origen's Against Celsus, Selections), Celsus",
+          "Fragments Against the Christians, Porphyry of Tyre",
+          "Against the Galileans and Hymn to King Helios, Emperor Julian"
+        ]
+      },
+      {
+        "part": "Part III. The Christian Answer and Assimilation",
+        "items": [
+          "First and Second Apologies (Selections on the Logos), Justin Martyr",
+          "Apology (Selections on Empire and Blood), Tertullian",
+          "Divine Institutes (Selections on Rome and Wisdom), Lactantius",
+          "The City of God (Books II, IV, and VIII on Roman Gods and Plato), St. Augustine"
+        ]
+      },
+      {
+        "items": [
+          "Glossary of Ancient and Mythic Terms",
+          "Works Cited"
+        ]
+      }
+    ],
+    "cover": "baptism-clash-of-worlds",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "baptism-fall-and-the-keepers",
+    "title": "The Baptism of the Old World, Volume 3: The Fall and the Keepers",
+    "subtitle": "The Collapse of Rome and the Benedictine Monks Who Saved Western Civilization",
+    "author": "Livy, Ammianus, Zosimus, Gibbon, Augustine, and St. Benedict",
+    "lead": [
+      "Test the great paradox of Rome's fall: pagan historians and Gibbon blame Christianity, yet balanced Benedictine monks kept Western learning, law, and letters alive while extreme sects vanished."
+    ],
+    "description": [
+      "When Alaric sacked Rome in 410, pagan senators blamed the new faith for abandoning the altars that made the city invincible, an indictment Zosimus recorded in Greek and Edward Gibbon sharpened thirteen centuries later. Volume 3 of <i>The Baptism of the Old World</i> lays out the full dossier: Polybius and Livy on the civic discipline that built Rome, Ammianus Marcellinus on the disaster at Adrianople, Zosimus's bitter pagan autopsy, and Gibbon's sharpest chapters on empire and religion.",
+      "Beside them stand Augustine's monumental reply in <i>The City of God</i> and the greatest historical irony of late antiquity. The desert ascetics so often accused of hating the world did not destroy Western civilization, instead, the balanced monastic order of St. Benedict, Cassiodorus, and Gregory the Great preserved classical libraries, cleared forests, and rebuilt Europe while extreme world-hating sects burned out and disappeared.",
+      "This book is Volume 3 of The Baptism of the Old World, No. 3 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 3,
+      "part": "baptism-of-the-old-world"
+    },
+    "points": [
+      "Traces Roman virtue and decay through Polybius, Livy, Ammianus, Zosimus, and Gibbon",
+      "Pairs pagan autopsies of Rome's sack with Augustine's reply in The City of God",
+      "Prints the Rule of St. Benedict alongside Cassiodorus and Gregory the Great",
+      "Explores why balanced Benedictines survived while extreme ascetic sects died out",
+      "Notes engage Newman's Historical Sketches, Christopher Dawson, Spengler, and Girard"
+    ],
+    "set": {
+      "slug": "baptism-of-the-old-world",
+      "name": "The Baptism of the Old World",
+      "no": 3,
+      "volume": "Volume 3",
+      "note": "The Fall and the Keepers: Roman collapse in Livy, Zosimus, Gibbon, and Augustine beside St. Benedict"
+    },
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Text"
+        ]
+      },
+      {
+        "part": "Part I. The Virtue and Decay of Rome",
+        "items": [
+          "On the Roman Constitution and Discipline (Book VI), Polybius",
+          "Preface and the Founding Virtue of Rome (Book I Selections), Livy",
+          "The Gothic Crisis and the Battle of Adrianople (Book XXXI), Ammianus Marcellinus"
+        ]
+      },
+      {
+        "part": "Part II. The Indictment of Christianity",
+        "items": [
+          "New History: On Constantine, Gratian, and the Sack of Rome, Zosimus",
+          "The Decline and Fall of the Roman Empire (Chapters XV, XVI, and General Observations), Edward Gibbon"
+        ]
+      },
+      {
+        "part": "Part III. The City of God and the Keepers",
+        "items": [
+          "The City of God (Books I, V, and XIX on Empire, Glory, and Peace), St. Augustine",
+          "The Rule of St. Benedict (Complete), St. Benedict of Nursia",
+          "Institutions of Divine and Secular Learning (Selections), Cassiodorus",
+          "Pastoral Letters on Rome in Ruins, Pope St. Gregory the Great"
+        ]
+      },
+      {
+        "items": [
+          "Glossary of Ancient and Mythic Terms",
+          "Works Cited"
+        ]
+      }
+    ],
+    "cover": "baptism-fall-and-the-keepers",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "baptism-of-the-north",
+    "title": "The Baptism of the Old World, Volume 4: The Baptism of the North",
+    "subtitle": "How the Franks, Saxons, Celts, and Norsemen Received the Warrior Christ",
+    "author": "Gregory of Tours, Bede, Boniface, Beowulf, and the Heliand",
+    "lead": [
+      "Watch the warrior peoples of Europe actually meet Christ: Clovis's battle oath, Boniface's axe at Donar's Oak, Pope Gregory's temple letter, The Dream of the Rood, and the Old Saxon Heliand."
+    ],
+    "description": [
+      "Christianity did not conquer northern Europe by erasing the Franks, Saxons, Celts, and Norsemen into pale Romans. Volume 4 of <i>The Baptism of the Old World</i> brings together the astonishing primary texts of that encounter: Gregory of Tours on Clovis's vow at Tolbiac, Willibald's account of St. Boniface felling Donar's Oak, and Bede's preservation of Pope Gregory the Great's famous instruction to consecrate pagan temples and feast days rather than destroy them.",
+      "Beside the chronicles stand the heroic poems where Germanic warrior culture and the Gospel fused: <i>The Dream of the Rood</i> (where Christ strips for battle like a young hero mounting the Cross), the ninth-century Old Saxon <i>Heliand</i> (retelling the Gospels with Christ as a Germanic chieftain and his apostles as loyal thanes), <i>Waltharius</i>, key passages of <i>Beowulf</i>, and Snorri's conversion sagas of the Norwegian kings.",
+      "This book is Volume 4 of The Baptism of the Old World, No. 4 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 4,
+      "part": "baptism-of-the-old-world"
+    },
+    "points": [
+      "Primary conversion chronicles of Franks, Anglo-Saxons, Germans, and Norsemen",
+      "Features Pope Gregory's letter on baptizing pagan temples rather than razing them",
+      "Includes The Dream of the Rood, Waltharius, and Christ the ring-giver in The Heliand",
+      "Vulgate Scripture and Old English, Old Saxon, and Old Norse philological notes",
+      "Notes weigh Newman's assimilative power against Tolkien, Murphy, Fletcher, and Evola"
+    ],
+    "set": {
+      "slug": "baptism-of-the-old-world",
+      "name": "The Baptism of the Old World",
+      "no": 4,
+      "volume": "Volume 4",
+      "note": "The Baptism of the North: Gregory of Tours, Bede, Boniface, Heliand, Waltharius, and Beowulf"
+    },
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Text"
+        ]
+      },
+      {
+        "part": "Part I. Chronicles of Conversion",
+        "items": [
+          "The Baptism of Clovis and the Franks (History of the Franks, Book II), Gregory of Tours",
+          "Gregory's Letter to Mellitus and the Conversion of Northumbria (Ecclesiastical History), Venerable Bede",
+          "The Felling of Donar's Oak (Life of St. Boniface), Willibald"
+        ]
+      },
+      {
+        "part": "Part II. Christ as Hero and Ring-Giver",
+        "items": [
+          "The Dream of the Rood (Complete, with Old English Glosses)",
+          "The Heliand: The Old Saxon Gospel of the Warrior Christ (Selections)",
+          "Waltharius: Heroic Latin Epic of the Germanic Migration (Selections)",
+          "Beowulf: Wyrd, Feud, and the Ruler of Heaven (Key Passages)"
+        ]
+      },
+      {
+        "part": "Part III. The Conversion of the Viking North",
+        "items": [
+          "Olaf Tryggvason and St. Olaf at Stiklestad (Heimskringla Selections), Snorri Sturluson",
+          "The Conversion of Iceland at the Althing (Njál's Saga and Íslendingabók)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary of Ancient and Mythic Terms",
+          "Works Cited"
+        ]
+      }
+    ],
+    "cover": "baptism-of-the-north",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "baptism-chivalry-magic-and-the-grail",
+    "title": "The Baptism of the Old World, Volume 5: Chivalry, Magic, and the Grail",
+    "subtitle": "Monk-Knights, Arthurian Romance, Folk Enchantment, and the Trial of Joan of Arc",
+    "author": "St. Bernard, Chrétien de Troyes, Ramon Llull, and Medieval Sources",
+    "lead": [
+      "Face the exact medieval clash between warrior honor and monastic purity: Bernard's Templars, Chrétien's Lancelot, the Grail Quest, medieval charms and relics, and Joan of Arc's trial."
+    ],
+    "description": [
+      "Can a monk also be a warrior, and does chivalry crown the heroic code or shatter it? Volume 5 of <i>The Baptism of the Old World</i> puts the sharpest medieval witnesses on the table together: St. Bernard of Clairvaux's <i>In Praise of the New Knighthood</i> and the Rule of the Knights Templar, Chrétien de Troyes's passionate courtly <i>Lancelot</i> and <i>Perceval</i>, and the stark Cistercian reply in <i>The Quest of the Holy Grail</i>, where virgin Galahad achieves what Lancelot cannot.",
+      "Ramon Llull's <i>Book of the Order of Chivalry</i> defines the consecrated knight, while medieval charms, relic translations, and healing-stone lore open the enchanted borderland where folk magic and Catholic devotion met. The volume closes with extracts from the trial of Joan of Arc, where peasant mysticism, fairy-tree folklore, and martial courage collided with university inquisitors.",
+      "This book is Volume 5 of The Baptism of the Old World, No. 5 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 5,
+      "part": "baptism-of-the-old-world"
+    },
+    "points": [
+      "Prints St. Bernard's In Praise of the New Knighthood and the Templar Rule",
+      "Sets Chrétien de Troyes's courtly Lancelot beside the Cistercian Grail Quest",
+      "Includes Ramon Llull's Order of Chivalry and medieval folk charms and relic texts",
+      "Closes with Joan of Arc's testimony on voices, saints, banners, and battle",
+      "Notes stage the full debate between Evola, Girard, Chesterton, Tolkien, and Lewis"
+    ],
+    "set": {
+      "slug": "baptism-of-the-old-world",
+      "name": "The Baptism of the Old World",
+      "no": 5,
+      "volume": "Volume 5",
+      "note": "Chivalry, Magic, and the Grail: Bernard, Templars, Chrétien, the Grail Quest, relics, and Joan of Arc"
+    },
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Text"
+        ]
+      },
+      {
+        "part": "Part I. The Monk-Warrior Paradox",
+        "items": [
+          "In Praise of the New Knighthood (De Laude Novae Militiae, Complete), St. Bernard of Clairvaux",
+          "The Primitive Rule of the Knights Templar (Selections)",
+          "The Book of the Order of Chivalry (Caxton Translation), Ramon Llull"
+        ]
+      },
+      {
+        "part": "Part II. Camelot and the Clash of Heroic Ideals",
+        "items": [
+          "Lancelot, the Knight of the Cart (Key Episodes), Chrétien de Troyes",
+          "Perceval, the Story of the Grail (The Grail Castle), Chrétien de Troyes",
+          "The Quest of the Holy Grail (Galahad and the Judgment of Lancelot), Vulgate Cycle"
+        ]
+      },
+      {
+        "part": "Part III. The Enchanted Cosmos: Relics, Charms, and the Maid",
+        "items": [
+          "Field Blessings, Healing Stones, and Medieval Charms (Anglo-Saxon and Latin Texts)",
+          "Relics, Miracles, and Dragons (Selections from The Golden Legend), Jacobus de Voragine",
+          "Testimony on the Fairy Tree, the Voices, and the Banner (Trial of 1431), St. Joan of Arc"
+        ]
+      },
+      {
+        "items": [
+          "Glossary of Ancient and Mythic Terms",
+          "Works Cited"
+        ]
+      }
+    ],
+    "cover": "baptism-chivalry-magic-and-the-grail",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "elder-and-younger-eddas",
+    "title": "The Elder and Younger Eddas",
+    "subtitle": "The Poetic Edda of Sæmund and the Prose Edda of Snorri Sturluson",
+    "author": "Snorri Sturluson and Norse Skalds",
+    "lead": [
+      "The complete mythic and heroic canon of the Norse North in one annotated volume, pairing the ancient lays of the Poetic Edda with Snorri Sturluson's thirteenth-century Prose Edda."
+    ],
+    "description": [
+      "From the cosmogony of <i>Völuspá</i> and Odin's nine nights on Yggdrasil in <i>Hávamál</i> to the dragon-slaying tragedy of Sigurd and the twilight of the gods at Ragnarök, the two <i>Eddas</i> are the supreme surviving monument of northern European mythology. This edition unites the ancient anonymous poems of the <i>Elder Edda</i> with Snorri Sturluson's thirteenth-century handbook of myth and poetic diction, the <i>Younger Edda</i>.",
+      "Rather than flattening these texts into either modern neopagan scripture or quaint folklore, the apparatus illuminates the Old Norse vocabulary, tracks Indo-European cognates back to the steppe, and explains how a Christian Icelandic chieftain preserved the ancestral gods without losing either his ancestors or his faith.",
+      "This book is No. 6 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 6,
+      "part": "indo-european-inheritance"
+    },
+    "points": [
+      "Combines the Elder (Poetic) Edda and Snorri's Younger (Prose) Edda together",
+      "Old Norse philological notes on wyrd, siðr, troth, ragnarök, and skaldic kennings",
+      "Distinguishes pre-Christian oral memory from Snorri's Christian Icelandic framing",
+      "Traces comparative Indo-European parallels across Vedic, Greek, and Celtic myth",
+      "Engages Dumézil, Turville-Petre, Tolkien, Newman, and modern pagan readings"
+    ],
+    "cover": "elder-and-younger-eddas",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "beowulf-heroic-poems",
+    "title": "Beowulf and the Old English Heroic Poems",
+    "subtitle": "With The Fight at Finnsburg, The Battle of Maldon, and The Dream of the Rood",
+    "author": "Old English Poets",
+    "lead": [
+      "The greatest Old English epic paired with the shorter masterpieces of Anglo-Saxon war and faith, read through Tolkien's defense of the monsters, Old English philology, and Girard's feud razor."
+    ],
+    "description": [
+      "<i>Beowulf</i> stands at the exact hinge of European history: a poem soaked in Germanic ring-giving, vengeance, monsters, and pagan funeral pyres, composed by a Christian English poet who looks back on the heroic age with both fierce admiration and tragic sorrow. Pairing <i>Beowulf</i> with <i>The Fight at Finnsburg</i>, <i>The Battle of Maldon</i>, and <i>The Dream of the Rood</i> displays the entire arc of the Anglo-Saxon warrior imagination.",
+      "Guided by Old English philology, Vulgate Scripture echoes, J. R. R. Tolkien's landmark essay, and René Girard's diagnosis of endless blood-feud, the notes show why <i>Beowulf</i> ends with a dead king, a cursed hoard, and a people awaiting ruin, and how <i>The Dream of the Rood</i> redirects that same martial courage onto the Cross.",
+      "This book is No. 7 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 7,
+      "part": "indo-european-inheritance"
+    },
+    "points": [
+      "Complete Beowulf paired with Finnsburg, Battle of Maldon, and Dream of the Rood",
+      "Old English lexical notes on wyrd, lof, dom, comitatus, and heroic compounding",
+      "Vulgate Scripture parallels tracing Cain, the giants, and the Flood in Beowulf",
+      "Engages Tolkien's Monsters and the Critics alongside Girard on the heroic feud",
+      "Explores how a Christian poet mourned and honored his pagan ancestors"
+    ],
+    "cover": "beowulf-heroic-poems",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "heliand-and-waltharius",
+    "title": "The Heliand and Waltharius",
+    "subtitle": "The Old Saxon Warrior Gospel and the Latin Epic of Walter of Aquitaine",
+    "author": "Old Saxon and Carolingian Poets",
+    "lead": [
+      "Two astonishing ninth-century witnesses to the baptism of Germanic Europe: the Old Saxon Gospel retelling Christ as a mighty ring-giver, paired with the Virgilian Latin epic of Walter of Aquitaine."
+    ],
+    "description": [
+      "Within a generation of Charlemagne's brutal Saxon wars, an anonymous poet translated the four Gospels into nearly six thousand lines of Old Saxon alliterative verse. In <i>The Heliand</i>, Nazareth becomes a hill-fort, Christ is the mighty Chieftain and Ring-Giver of Heaven, his disciples are loyal sword-thanes, and Peter hacks off Malchus's ear with the fury of an epic warrior.",
+      "Beside it stands <i>Waltharius</i>, a Carolingian monastery epic written in Virgilian Latin hexameters that sings of Walter of Aquitaine fleeing Attila's court with Hildegund and fighting twelve champions in a mountain pass. Together, these two rarely paired works offer the clearest proof in European literature of how early medieval Christendom assimilated heroic warrior culture.",
+      "This book is No. 8 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 8,
+      "part": "indo-european-inheritance"
+    },
+    "points": [
+      "Fresh formal-equivalence editions of both ninth-century Germanic masterpieces",
+      "The Heliand recasts the Gospels in Old Saxon alliterative heroic verse",
+      "Waltharius blends Virgil's hexameter with Attila, Hagen, and Germanic blood-oaths",
+      "Vulgate parallels and Old Saxon lexical notes on drohtin and heroic verse",
+      "Engages Newman's assimilative power, G. Ronald Murphy, and pagan-Christian debate"
+    ],
+    "cover": "heliand-and-waltharius",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "saga-of-the-volsungs",
+    "title": "The Saga of the Volsungs and Heroic Sagas of the North",
+    "subtitle": "Völsunga Saga, Hrólfs Saga Kraka, and the Saga of Hervör and Heidrek",
+    "author": "Icelandic Saga Writers",
+    "lead": [
+      "The legendary sagas that inspired Wagner and Tolkien: Sigurd and the dragon Fafnir, King Hrolf Kraki's twelve champions and bear-warrior Bodvar Bjarki, and the cursed sword Tyrfing."
+    ],
+    "description": [
+      "Before Wagner's <i>Ring</i> and Tolkien's <i>Middle-earth</i>, there were the Icelandic <i>fornaldarsögur</i>, the sagas of ancient times. This volume gathers the three greatest: <i>The Saga of the Volsungs</i> (Sigurd slaying the dragon Fafnir, the cursed gold of Andvari, and the fatal pride of Brynhild), <i>The Saga of King Hrolf Kraki</i> (featuring the twelve champions and the bear-warrior Bodvar Bjarki, direct kin to <i>Beowulf</i>), and <i>The Saga of Hervör and Heidrek</i> (the fearless shield-maiden raising her dead father's ghost to claim the cursed sword Tyrfing).",
+      "Annotations track the Indo-European dragon-slayer motif, Norse battle-frenzy, and the deadly mechanics of cursed treasure and broken oaths.",
+      "This book is No. 9 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 9,
+      "part": "indo-european-inheritance"
+    },
+    "points": [
+      "Unites the three greatest legendary heroic sagas of the Old Norse North",
+      "Traces Sigurd, Brynhild, Bodvar Bjarki, and the shield-maiden Hervör",
+      "Notes connect Hrolf Kraki's hall directly to Beowulf and Arthurian court structure",
+      "Old Norse philology on berserkers, shape-shifting, oaths, and cursed hoards",
+      "Engages Tolkien, Dumézil, Watkins, and Girard on dragon-slaying and vengeance"
+    ],
+    "cover": "saga-of-the-volsungs",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "heimskringla-norse-kings",
+    "title": "Heimskringla: The Sagas of the Norse Kings",
+    "subtitle": "From the Mythic Ynglings and Harald Fairhair to Olaf Tryggvason and St. Olaf",
+    "author": "Snorri Sturluson",
+    "lead": [
+      "Snorri Sturluson's sweeping royal chronicle of Norway, from the mythic kings descended from Odin and Freyr to the fierce Viking monarchs who brought the Cross north by sword and law."
+    ],
+    "description": [
+      "<i>Heimskringla</i>, named from its opening words meaning the orb of the world, is the supreme prose epic of medieval Scandinavia. Beginning with <i>Ynglinga Saga</i>, where Odin appears as a migrating Asian chieftain and lawgiver, Snorri Sturluson traces four centuries of Viking ship-battles, blood-feuds, royal feasts, and political intrigue down to the dramatic martyrdom of St. Olaf at Stiklestad in 1030.",
+      "Annotated for readers exploring how pre-Christian sacral kingship collided with Christendom, this edition unpacks Snorri's skaldic verses, Viking law assemblies, and the paradox of warrior-saints who carried the Cross on their shields.",
+      "This book is No. 10 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 10,
+      "part": "indo-european-inheritance"
+    },
+    "points": [
+      "Snorri's masterwork tracing Norse kingship from Ynglinga Saga to Magnus Erlingsson",
+      "Captures the dramatic conversion of Norway under Olaf Tryggvason and St. Olaf",
+      "Headnotes explain skaldic court poetry, Viking sea-warfare, and sacral kingship",
+      "Old Norse legal and ritual notes on blót, ting assemblies, and royal succession",
+      "Examines how Christian kingship inherited and transformed pagan sacral rule"
+    ],
+    "cover": "heimskringla-norse-kings",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "njals-and-egils-sagas",
+    "title": "Njál's Saga and Egil's Saga",
+    "subtitle": "Blood-Feud, Law, Witchcraft, and Conversion in the Icelandic Free State",
+    "author": "Icelandic Saga Writers",
+    "lead": [
+      "The two towering Icelandic family sagas in one study edition: Egil's fierce Viking poetry and rune-magic beside Burnt Njál's tragic legal duel against escalating blood-feud."
+    ],
+    "description": [
+      "No literature on earth strips heroic honor down to the bone more cleanly than the Icelandic family sagas. <i>Egil's Saga</i> follows the brooding, half-troll warrior-poet Egil Skallagrimsson across Viking raids, royal vendettas, and runic curses, <i>Njál's Saga</i> watches a wise, peace-loving lawyer try to halt a spiral of honor-killings that burns his entire household alive even as Christianity arrives at the Althing.",
+      "Paired together with legal, folkloric, and Girardian annotations, these two sagas expose both the magnetic grandeur of Norse honor and the relentless tragedy of a society without a brake on vengeance.",
+      "This book is No. 11 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 11,
+      "part": "indo-european-inheritance"
+    },
+    "points": [
+      "Pairs the two greatest Sagas of Icelanders in classic public-domain translations",
+      "Illuminates the Icelandic Althing, wergild compensation, and outlawry law",
+      "Notes track rune-carving, curses, ghost-lore, and the 1000 AD conversion",
+      "Tests René Girard's mimetic escalation directly against Njál's unstoppable feud",
+      "Maps, genealogical charts, and glossary of Icelandic legal and poetic terms"
+    ],
+    "cover": "njals-and-egils-sagas",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "tain-bo-cuailnge-irish-cycle",
+    "title": "The Táin Bó Cúailnge and the Irish Mythological Cycle",
+    "subtitle": "Cú Chulainn, the Ulster Cycle, Bricriu's Feast, and the Book of Invasions",
+    "author": "Medieval Irish Monastic Scribes",
+    "lead": [
+      "The Iliad of Celtic Ireland: Cú Chulainn's battle-frenzy defending Ulster, the beheading game of Bricriu's Feast that birthed Sir Gawain, and the Tuatha Dé Danann."
+    ],
+    "description": [
+      "Standing beside the <i>Iliad</i> as Europe's oldest vernacular heroic epic outside Greece, the <i>Táin Bó Cúailnge</i> (The Cattle Raid of Cooley) tells of the teenage warrior Cú Chulainn holding the frontier of Ulster single-handed against Queen Medb's armies. Accompanying it are <i>Bricriu's Feast</i> (the direct source of the beheading game in <i>Sir Gawain and the Green Knight</i>) and selections from the Mythological Cycle and <i>Lebor Gabála Érenn</i>.",
+      "Every tale survived only because medieval Irish monks copied them onto vellum. The notes explore that extraordinary cultural synthesis, unpacking Celtic taboos, sacral kingship, otherworld cauldrons, and the shared Bronze Age warrior ethos stretching from Ireland to Troy.",
+      "This book is No. 12 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 12,
+      "part": "indo-european-inheritance"
+    },
+    "points": [
+      "Complete Táin Bó Cúailnge alongside Bricriu's Feast and core Mythological Cycle tales",
+      "Traces the Celtic beheading game from Bricriu's Feast straight to Gawain",
+      "Explains how Irish Christian monks preserved pagan heroes beside biblical history",
+      "Philological notes on geis (taboo), ríastrad (warp-spasm), and Celtic kingship",
+      "Connects Irish cattle-raid heroism to Homer's Iliad and Indo-European warfare"
+    ],
+    "cover": "tain-bo-cuailnge-irish-cycle",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "mabinogion-welsh-tradition",
+    "title": "The Mabinogion and Welsh Bardic Tradition",
+    "subtitle": "The Four Branches, Culhwch and Olwen, and the Earliest Arthurian Tales",
+    "author": "Medieval Welsh Bards",
+    "lead": [
+      "Enter the oldest British fairyland: Pwyll's pact with the Lord of Annwfn, Bran the Blessed's cauldron of rebirth, and Culhwch and Olwen's wild pre-French King Arthur."
+    ],
+    "description": [
+      "Before French poets dressed King Arthur in twelfth-century tournament armor, Welsh bards sang of an older, stranger Britain. In <i>The Mabinogion</i>, princes trade places with the King of the Otherworld, Bran the Blessed wades across the Irish Sea carrying a cauldron that revives the slain, magicians weave a woman out of oak and meadowsweet flowers, and Arthur hunts a monstrous enchanted boar across Wales.",
+      "Printing Lady Charlotte Guest's classic translation alongside <i>The Spoils of Annwfn</i>, the apparatus corrects Victorian euphemisms from the Middle Welsh, traces the Celtic roots of the Fisher King and the Grail, and explores how fairy-tale enchantment survived inside medieval Christian Wales.",
+      "This book is No. 13 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 13,
+      "part": "indo-european-inheritance"
+    },
+    "points": [
+      "Complete Four Branches of the Mabinogi, Culhwch and Olwen, and Arthurian romances",
+      "Includes The Spoils of Annwfn, earliest Welsh poem of Arthur's otherworld raid",
+      "Notes trace Bran's cauldron and wounded king straight to the medieval Holy Grail",
+      "Illuminates Middle Welsh sovereignty goddesses, shape-shifting, and fairy mounds",
+      "Tests Lady Guest's classic Victorian prose against modern Celtic philology"
+    ],
+    "cover": "mabinogion-welsh-tradition",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "hymns-of-the-rigveda",
+    "title": "The Hymns of the Rigveda",
+    "subtitle": "The Oldest Surviving Monument of Indo-European Sacred Verse",
+    "author": "Vedic Rishis",
+    "lead": [
+      "The oldest continuous religious poetry in any Indo-European tongue: sacrificial hymns to Fire, the Thunderer Indra, Sky-Father Dyaus, cosmic order Rta, and the primordial sacrifice."
+    ],
+    "description": [
+      "Composed more than three millennia ago on the plains of the Punjab, the <i>Rigveda</i> is the earliest surviving window into the Indo-European sacred imagination. Its hymns invoke Dyaus Pitar (cognate with Greek Zeus and Roman Jupiter), celebrate Indra slaying the chaos-serpent Vritra to release the waters, pour libations of Soma into the sacred fire Agni, and ponder cosmic order (<i>rta</i>) and the mystery of creation before being and non-being.",
+      "Annotated with Sanskrit philology, Indo-European comparative parallels, and thoughtful engagement with Eliade, Dumézil, Watkins, and Newman's view of primal natural religion, this edition sets the <i>Rigveda</i> cleanly in its historical world without confusing ancient Vedic sacrifice with modern Western Hinduism.",
+      "This book is No. 14 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 14,
+      "part": "indo-european-inheritance"
+    },
+    "points": [
+      "Presents the Vedic hymns as the eastern anchor of Indo-European comparative religion",
+      "Sanskrit lexical notes on Dyaus Pitar, Rta, Agni, Soma, Indra, and Purusha",
+      "Maps direct linguistic cognates linking Vedic gods to Zeus, Jupiter, and Thor",
+      "Compares Vedic fire-sacrifice and creation hymns with Genesis and the Septuagint",
+      "Engages Dumézil, M. L. West, Calvert Watkins, Eliade, and Newman on primal religion"
+    ],
+    "cover": "hymns-of-the-rigveda",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "the-avesta-ancient-iran",
+    "title": "The Avesta: Sacred Books of Ancient Iran",
+    "subtitle": "The Gathas of Zarathustra, the Yashts, and the Vendidad",
+    "author": "Zarathustra and the Magi",
+    "lead": [
+      "The sacred scripture of ancient Persia: Zarathustra's Gathas, the warrior hymns to Mithra, cosmic war between light and darkness, and the Iranian world that met Israel under Cyrus."
+    ],
+    "description": [
+      "Standing directly between Vedic India and the biblical Near East, the <i>Avesta</i> preserves the religious revolution of ancient Iran. In the archaic <i>Gathas</i> attributed to Zarathustra, history ceases to be an endless wheel and becomes a moral battleground between Ahura Mazda (Lord Wisdom) and the Lie, culminating in final judgment, cosmic renewal, and the resurrection of the dead.",
+      "This study edition pairs the <i>Gathas</i> with the majestic Indo-European hymns (<i>Yashts</i>) to Mithra and the Fravashis and selections from the <i>Vendidad</i>. Notes separate genuine Iranian parallels with Isaiah, Daniel, and the Dead Sea Scrolls from loose internet claims, while contrasting the real historical Zarathustra with Nietzsche's famous literary mask.",
+      "This book is No. 15 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 15,
+      "part": "indo-european-inheritance"
+    },
+    "points": [
+      "Gathers the Gathas of Zarathustra, key Yashts (including Mithra), and Vendidad",
+      "Traces Avestan cognates to Vedic Sanskrit (Asha/Rta, Ahura/Asura, Haoma/Soma)",
+      "Tests the exact historical debate over Zoroastrian influence on Second Temple Judaism",
+      "Septuagint and Qumran cross-references on angels, judgment, and resurrection",
+      "Engages Mary Boyce, Norman Cohn, Nietzsche's Zarathustra, and Newman's development"
+    ],
+    "cover": "the-avesta-ancient-iran",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "upanishads-and-bhagavad-gita",
+    "title": "The Principal Upanishads and the Bhagavad Gita",
+    "subtitle": "Warrior Duty, Cosmic Order, and the Metaphysical Turn of Ancient India",
+    "author": "Ancient Indian Sages and Vyasa",
+    "lead": [
+      "Watch Indo-European India turn inward from bronze-age sacrifice to pure metaphysics and warrior detachment: the Principal Upanishads paired with Krishna's battlefield counsel to Arjuna."
+    ],
+    "description": [
+      "Nowhere does the eastern branch of the Indo-European mind reach higher metaphysical altitude than in the <i>Upanishads</i> and the <i>Bhagavad Gita</i>. As the <i>Upanishads</i> shift from outward fire-sacrifice to the mystery of <i>Brahman</i> and <i>Atman</i>, the <i>Gita</i> stops time on the battlefield of Kurukshetra, where the warrior prince Arjuna lowers his bow rather than slay his kinsmen and receives Krishna's stark teaching on warrior duty, detachment, and divine sovereignty.",
+      "Annotated with Sanskrit philology and direct comparisons to Greek Platonism, Christian mysticism, and Traditionalist readings by Guénon and Evola, this edition lets Western readers encounter ancient Indian thought without either New Age distortion or dismissal.",
+      "This book is No. 16 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 16,
+      "part": "indo-european-inheritance"
+    },
+    "points": [
+      "Prints the classic Principal Upanishads alongside the complete Bhagavad Gita",
+      "Sanskrit lexical notes on Brahman, Atman, dharma, karma, yoga, and kshatriya",
+      "Explores Arjuna's crisis of kinship and battle beside Homer and medieval chivalry",
+      "Compares Indian metaphysics with Plato, Plotinus, and patristic apophatic theology",
+      "Engages René Guénon, Julius Evola, Mircea Eliade, and Chesterton on East and West"
+    ],
+    "cover": "upanishads-and-bhagavad-gita",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "kalevala-and-northern-myths",
+    "title": "The Kalevala and Myths of the Slavic and Baltic North",
+    "subtitle": "Finnic Song-Magic, Perun and Veles, and Europe's Last Pagan Frontier",
+    "author": "Elias Lönnrot and Slavic-Baltic Chronicles",
+    "lead": [
+      "Explore the northern and eastern frontier where paganism endured until 1400: the shamanic song-duels of Finland's Kalevala beside the Slavic thunder-god Perun and Baltic myth."
+    ],
+    "description": [
+      "While Rome fell in the fifth century, the forests of the Baltic and Slavic North kept their sacred oak groves, thunder-gods, and folk songs alive until the threshold of the Renaissance. This volume anchors that frontier with the complete Finnish <i>Kalevala</i>, whose singing wizards, magic mill (the Sampo), and tragic hero Kullervo directly inspired J. R. R. Tolkien's <i>Silmarillion</i>.",
+      "Appended primary sources from the <i>Russian Primary Chronicle</i> and Baltic historical witnesses document the clash of Perun and Veles, the baptism of Kievan Rus under Prince Vladimir, and the survival of archaic folk cosmology on Europe's eastern rim.",
+      "This book is No. 17 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 17,
+      "part": "indo-european-inheritance"
+    },
+    "points": [
+      "Complete Kalevala paired with primary Slavic and Baltic mythic chronicle sources",
+      "Illuminates the dualism of thunder-god Perun and underworld trickster Veles",
+      "Traces how the Kalevala directly shaped Tolkien's Silmarillion and Túrin Turambar",
+      "Notes cover Europe's last official conversion in Lithuania (1387) and Kievan Rus",
+      "Separates genuine medieval chronicle witnesses from 19th-century romantic compilation"
+    ],
+    "cover": "kalevala-and-northern-myths",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "hesiod-and-the-hymns",
+    "title": "Hesiod, the Homeric Hymns, and the Orphic Hymns",
+    "subtitle": "Theogony, Works and Days, the Mystery Hymns, and Greek Creation Myth",
+    "author": "Hesiod and Ancient Greek Poets",
+    "lead": [
+      "The bedrock of Greek myth and cult: Hesiod's war of Olympians and Titans, the Five Ages from Gold to Iron, the Homeric Hymn to Demeter, and the mystical Orphic Hymns."
+    ],
+    "description": [
+      "Beside Homer stands Hesiod, the Boeotian farmer-poet who first organized the genealogy of the Greek gods in the <i>Theogony</i> and traced humanity's descent from the Golden Age to the harsh Age of Iron in <i>Works and Days</i>. Paired with the <i>Homeric Hymns</i> (including the foundational <i>Hymn to Demeter</i> behind the Eleusinian Mysteries) and the ritual <i>Orphic Hymns</i>, this volume preserves the living cultic backbone of archaic Greece.",
+      "Annotations trace Near Eastern parallels in Hittite and Babylonian succession myths, explain Greek sacrificial vocabulary, and show how early Christian writers engaged Orphic and Eleusinian imagery.",
+      "This book is No. 18 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 18,
+      "part": "classical-world"
+    },
+    "points": [
+      "Complete Theogony, Works and Days, Homeric Hymns, and selected Orphic Hymns",
+      "Greek lexical notes on chaos, dike, hubris, daimon, and mystery initiation",
+      "Illuminates the Hymn to Demeter as our primary witness to the Eleusinian rites",
+      "Compares Hesiod's Prometheus, Pandora, and Flood with Genesis and Near Eastern myth",
+      "Engages Walter Burkert, M. L. West, and patristic readings of Greek myth"
+    ],
+    "cover": "hesiod-and-the-hymns",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "apollodorus-and-pausanias",
+    "title": "The Library of Apollodorus and Pausanias on Greek Religion",
+    "subtitle": "The Complete Handbook of Greek Myth and Sacred Shrines of Ancient Greece",
+    "author": "Apollodorus and Pausanias",
+    "lead": [
+      "The only complete ancient encyclopedia of Greek mythology paired with Pausanias's second-century field guide to Greece's surviving temples, sacred groves, relics, and local cults."
+    ],
+    "description": [
+      "For every hero from Heracles, Perseus, and Jason to the House of Atreus and the fall of Troy, the <i>Library</i> attributed to Apollodorus is antiquity's cleanest surviving handbook. Paired beside it are the religious heartlands of Pausanias's <i>Description of Greece</i>, written by a pious second-century traveler who walked from shrine to shrine recording ancient wooden statues, hero-tombs, blood-libations, and dying oracles.",
+      "Together they expose what real paganism looked like on the ground: local, concrete, bound to specific springs, caves, and ancestral bones.",
+      "This book is No. 19 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 19,
+      "part": "classical-world"
+    },
+    "points": [
+      "Complete Library of Apollodorus paired with Pausanias's religious shrine accounts",
+      "Maps actual Greek hero-cults, bone relics, oracles, and archaic local rituals",
+      "Shows the vast difference between poets' myths and real lived Greek shrine worship",
+      "Greek philological notes on heroon, temenos, xoana (wooden idols), and mythos",
+      "Engages Walter Burkert, Robin Lane Fox, and patristic critiques of pagan shrines"
+    ],
+    "cover": "apollodorus-and-pausanias",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "herodotus-the-histories",
+    "title": "The Histories of Herodotus",
+    "subtitle": "The Persian Wars, Scythian Steppe Tribes, Egypt, and the Clash of East and West",
+    "author": "Herodotus of Halicarnassus",
+    "lead": [
+      "The father of history charts the collision between free Greek city-states and the Persian Empire while recording the strange customs, gods, and warfare of Egypt, Babylon, and the Scythian steppe."
+    ],
+    "description": [
+      "No writer of antiquity has wider eyes than Herodotus. Setting out to preserve the great deeds of both Greeks and barbarians from fading into time, he roams from Egyptian pyramids and Babylonian walls to the horse-riding Scythian warriors of the Eurasian steppe before converging on the desperate Greek stands at Marathon, Thermopylae, Salamis, and Plataea.",
+      "Annotated with archaeology, Indo-European ethnography on the Scythians and Persians, and Greek historical context, this edition preserves both Herodotus's wonder at human custom and his stern archaic sense of divine fate.",
+      "This book is No. 20 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 20,
+      "part": "classical-world"
+    },
+    "points": [
+      "Complete nine books of Herodotus from Croesus and Egypt to Thermopylae and Salamis",
+      "Highlights Herodotus's eyewitness ethnography of Scythian steppe warriors",
+      "Explores divine nemesis, Delphic oracles, and the clash of kingship versus polis",
+      "Maps of Marathon, Thermopylae, Salamis, and the Persian satrapies",
+      "Cross-references Avestan Persian religion, Egyptian cult, and Old Testament empire"
+    ],
+    "cover": "herodotus-the-histories",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "thucydides-peloponnesian-war",
+    "title": "The History of the Peloponnesian War",
+    "subtitle": "Empire, Plague, Civic Collapse, and the Melian Dialogue",
+    "author": "Thucydides",
+    "lead": [
+      "The coldest, sharpest political autopsy ever written: Athens and Sparta tearing the Greek world apart across twenty-seven years of plague, faction, imperial hubris, and brutal realism."
+    ],
+    "description": [
+      "Thucydides wrote his history not as entertainment for an afternoon, he declared, but as a possession for all time. Watching Athens and Sparta grind the Greek world to powder, he strips away slogans to expose fear, honor, and interest: Pericles's soaring Funeral Oration followed at once by the plague that dissolved law and religion, the nightmare of civil war in Corcyra where words lost their meanings, and the cold power-logic of the Melian Dialogue.",
+      "Annotated for readers studying how high civilizations destroy themselves from within, the notes set Thucydides directly beside Nietzsche, Girard, and the Roman historians who inherited his grim clarity.",
+      "This book is No. 21 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 21,
+      "part": "classical-world"
+    },
+    "points": [
+      "Complete eight books of Thucydides in Richard Crawley's brisk classic translation",
+      "Deep commentary on Pericles's Funeral Oration, the Corcyrean stasis, and Melos",
+      "Greek lexical notes on stasis (civil breakdown), pleonexia, honor, and necessity",
+      "Engages Nietzsche's praise of Thucydides alongside Girard's mimetic rivalry",
+      "Cross-references Plato, Aristotle, Polybius, and the rise and fall of empires"
+    ],
+    "cover": "thucydides-peloponnesian-war",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "xenophon-anabasis-and-hellenica",
+    "title": "Anabasis and Hellenica",
+    "subtitle": "The March of the Ten Thousand and the Twilight of Greek Supremacy",
+    "author": "Xenophon of Athens",
+    "lead": [
+      "The greatest military survival memoir of antiquity: ten thousand Greek mercenaries stranded in the heart of Persia fighting their way home through snow, mountain tribes, and omens."
+    ],
+    "description": [
+      "When the Persian prince Cyrus fell at Cunaxa in 401 BC, ten thousand Greek mercenaries found themselves stranded deep inside enemy Mesopotamia with their generals treacherously murdered. Elected commander overnight, Socrates's aristocratic pupil Xenophon led them across frozen Armenian mountains and hostile mountain tribes until the vanguard crested a ridge shouting <i>Thalatta! Thalatta!</i> (The sea! The sea!).",
+      "Paired with <i>Hellenica</i>, which picks up where Thucydides breaks off, Xenophon gives an unmatched soldier's-eye portrait of ancient courage, practical sacrificial piety, and old-world leadership under fire.",
+      "This book is No. 22 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 22,
+      "part": "classical-world"
+    },
+    "points": [
+      "Unites Xenophon's complete Anabasis with key books of his Hellenica",
+      "Illuminates practical Greek soldier religion: sacrifices, omens, and oaths on march",
+      "Explores Xenophon's Spartan-admiring ideal of aristocratic command and endurance",
+      "Maps the Ten Thousand's 1,500-mile retreat from Cunaxa to the Black Sea",
+      "Shows how the Anabasis proved Persia's vulnerability to Alexander the Great"
+    ],
+    "cover": "xenophon-anabasis-and-hellenica",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "plato-timaeus-and-phaedo",
+    "title": "Timaeus, Phaedo, and the Platonic Myths",
+    "subtitle": "The Demiurge, Atlantis, the Immortal Soul, and the Cosmos of Antiquity",
+    "author": "Plato",
+    "lead": [
+      "Plato's cosmological and mythic crown jewels: the Demiurge fashioning the universe, the original account of Atlantis, and Socrates's serene final conversation before drinking hemlock."
+    ],
+    "description": [
+      "For a thousand years after Rome fell, the Latin West knew Plato above all through one dialogue: the <i>Timaeus</i>, where a divine Craftsman orders the cosmos according to eternal mathematical harmony and Critias tells the primordial legend of sunken Atlantis. Paired with the <i>Phaedo</i>, Socrates's luminous death-cell argument for the immortality of the soul, these works formed the metaphysical backbone of late antiquity and early Christendom.",
+      "Annotated with Greek philosophy, Septuagint and patristic parallels (Justin, Origen, Augustine), and medieval reception, this volume shows why the Fathers saw Plato as the pagan thinker closest to the threshold of the Gospel.",
+      "This book is No. 23 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 23,
+      "part": "classical-world"
+    },
+    "points": [
+      "Prints Timaeus, Phaedo, and the Atlantis fragment Critias together in one volume",
+      "Greek lexical notes on demiourgos, logos, psyche, kosmos, and anamnesis",
+      "Explains why Timaeus was the chief Platonic dialogue preserved in medieval Europe",
+      "Compares Plato's Demiurge with Septuagint Genesis and patristic creation theology",
+      "Engages Augustine, Boethius, Justin Martyr, and C. S. Lewis's Discarded Image"
+    ],
+    "cover": "plato-timaeus-and-phaedo",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "aristotle-ethics-politics-metaphysics",
+    "title": "Nicomachean Ethics, Politics, and Metaphysics",
+    "subtitle": "Virtue, Magnanimity, the Natural Polis, and First Philosophy",
+    "author": "Aristotle",
+    "lead": [
+      "The three pillars of Aristotle that reshaped Christendom: heroic virtue and the great-souled man, the natural hierarchy of household and city, and the Unmoved Mover."
+    ],
+    "description": [
+      "When Aristotle re-entered Western Europe in the twelfth and thirteenth centuries, he handed medieval Christendom the missing philosophical counterweight to world-denying rigorism. In the <i>Nicomachean Ethics</i>, virtue is moderation, courage, and greatness of soul (<i>megalopsychia</i>), in the <i>Politics</i>, man is by nature a political animal rooted in household, village, and balanced constitution, in the <i>Metaphysics</i>, all motion bends toward the Unmoved Mover.",
+      "Annotated on how Thomas Aquinas baptized Aristotle without surrendering the Gospel, this edition gives readers the complete Aristotelian spine of classical and medieval order.",
+      "This book is No. 24 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 24,
+      "part": "classical-world"
+    },
+    "points": [
+      "Brings Nicomachean Ethics, Politics, and key books of Metaphysics into one edition",
+      "Greek lexical notes on arete, megalopsychia (magnanimity), phronesis, and polis",
+      "Explores Aristotle's great-souled aristocrat beside Christian humility and Aquinas",
+      "Shows how Thomas Aquinas assimilated Aristotle to temper extreme rigorism",
+      "Cross-references Cicero, Augustine, Aquinas, and The Natural Law Reader"
+    ],
+    "cover": "aristotle-ethics-politics-metaphysics",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "polybius-the-histories",
+    "title": "The Histories of Polybius",
+    "subtitle": "How Rome Conquered the Mediterranean in Fifty-Three Years",
+    "author": "Polybius of Megalopolis",
+    "lead": [
+      "A Greek statesman carried to Rome as a hostage explains how Rome crushed Hannibal and mastered the known world through military discipline, mixed government, and reverent awe of the gods."
+    ],
+    "description": [
+      "How did a single Italian city bring nearly the whole inhabited world under its rule in just fifty-three years? Brought to Rome as a Greek political hostage, Polybius befriended Scipio Aemilianus, watched Carthage burn, and answered that question in Book VI with one of antiquity's sharpest analyses of power: Rome prevailed through its balanced constitution, its iron legionary discipline, and its deeply rooted ancestral religion that made a Roman's oath unbreakable.",
+      "Annotated for students of empire and constitutional decay, Polybius remains the indispensable starting point for understanding why republics rise and why they rot.",
+      "This book is No. 25 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 25,
+      "part": "classical-world"
+    },
+    "points": [
+      "Complete surviving books and major fragments of Polybius's universal history",
+      "Deep commentary on Book VI: the cycle of regimes (anacyclosis) and Roman religion",
+      "Explores Polybius's famous argument that fear of the gods held Roman oaths intact",
+      "Chronicles the First and Second Punic Wars, Cannae, Scipio Africanus, and Zama",
+      "Connects Polybius directly to Cicero, Machiavelli, Spengler, and the Founders"
+    ],
+    "cover": "polybius-the-histories",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "livy-history-of-rome-1",
+    "title": "The History of Rome, Volume 1: Books I to VIII",
+    "subtitle": "From Aeneas, Romulus, and King Numa to the Early Republic and Samnite Wars",
+    "author": "Titus Livius (Livy)",
+    "lead": [
+      "The mythic and heroic birth of Rome: Romulus and Remus, King Numa's religious ordinances, the oath of Brutus, Horatius holding the bridge, Cincinnatus, and the Gallic sack of 390 BC."
+    ],
+    "description": [
+      "Writing under Augustus while fearing Rome could bear neither its vices nor their cure, Livy set out to hold up the mirror of early Roman virtue. Volume 1 spans the legends that forged the Roman soul: the wolf-suckled twins Romulus and Remus, King Numa establishing sacred calendars and priesthoods, Lucretia and the expulsion of the kings, Horatius holding the Tiber bridge alone, Cincinnatus returning to his plow, and Rome rising from the ashes of the Gallic sack.",
+      "Annotated on early Roman religion, Indo-European founding myths (Dumézil), and St. Augustine's sharp dialogue with Livy in <i>The City of God</i>.",
+      "This book is Volume 1 of Livy's History of Rome, No. 26 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 26,
+      "part": "classical-world"
+    },
+    "points": [
+      "Complete Books I to VIII of Livy's Ab Urbe Condita in classic English prose",
+      "Notes examine King Numa's archaic Roman religion, augury, and sacred law",
+      "Illuminates early Roman exempla of pietas, gravitas, and self-sacrifice",
+      "Traces how Augustine in City of God answered Livy's moral legend of Rome",
+      "Maps early Latium, the Seven Hills, and the expanding Roman frontier"
+    ],
+    "set": {
+      "slug": "livy-history-of-rome",
+      "name": "Livy's History of Rome",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "Books I to VIII: Founding of Rome, the Seven Kings, early Republic, and the Gallic sack"
+    },
+    "cover": "livy-history-of-rome-1",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "livy-history-of-rome-2",
+    "title": "The History of Rome, Volume 2: Books IX to XXVI",
+    "subtitle": "Hannibal Crosses the Alps, the Catastrophe at Cannae, and Rome's Refusal to Yield",
+    "author": "Titus Livius (Livy)",
+    "lead": [
+      "Rome's supreme hour of trial: Hannibal leading war elephants over the snowbound Alps, the slaughter of fifty thousand Romans at Cannae, and a Senate that refused even to mention peace."
+    ],
+    "description": [
+      "No episode in ancient history better reveals the iron spine of republican Rome than the Second Punic War. Volume 2 of Livy follows Hannibal's audacious march across the frozen Alps, the ambushes at Trebia and Lake Trasimene, and the catastrophic encirclement at Cannae where Rome lost a fifth of its fighting men in a single afternoon, yet thanked the surviving consul for not despairing of the Republic.",
+      "Annotated on Carthaginian religion, Roman emergency sacrifices, and Archimedes's war engines at Syracuse.",
+      "This book is Volume 2 of Livy's History of Rome, No. 27 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 27,
+      "part": "classical-world"
+    },
+    "points": [
+      "Complete surviving Books IX to XXVI covering the Samnite and Second Punic Wars",
+      "Captures Hannibal's Alpine crossing, Trasimene, Cannae, and Syracuse",
+      "Notes track Roman panic-rituals, Sibylline Books consultations, and civic endurance",
+      "Compares Livy's dramatic narrative directly with Polybius's military analysis",
+      "Explores why Rome's aristocratic cohesion survived disasters that broke other empires"
+    ],
+    "set": {
+      "slug": "livy-history-of-rome",
+      "name": "Livy's History of Rome",
+      "no": 2,
+      "volume": "Volume 2",
+      "note": "Books IX to XXVI: Samnite Wars, Hannibal crossing the Alps, Cannae, and the siege of Syracuse"
+    },
+    "cover": "livy-history-of-rome-2",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "livy-history-of-rome-3",
+    "title": "The History of Rome, Volume 3: Books XXVII to XXXVI",
+    "subtitle": "Scipio Africanus, the Fall of Carthage, and Rome Enters the Greek East",
+    "author": "Titus Livius (Livy)",
+    "lead": [
+      "The turning of the tide: Scipio Africanus carries war to Africa, meets Hannibal face to face at Zama, and leads Roman legions east into Macedon and Greece."
+    ],
+    "description": [
+      "Having stared annihilation in the face, Rome strikes back across the entire Mediterranean. Volume 3 of Livy follows the rise of the charismatic young Scipio Africanus, his decisive duel with Hannibal on the plains of Zama, and the Roman legions crossing the Adriatic to humble Macedon and Syria.",
+      "Even at the height of triumph, Livy notices the hairline cracks: the importation of the Asiatic Mother Goddess Cybele into Rome, fierce debates over luxury laws, and the temptation of unchecked imperial mastery.",
+      "This book is Volume 3 of Livy's History of Rome, No. 28 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 28,
+      "part": "classical-world"
+    },
+    "points": [
+      "Complete Books XXVII to XXXVI from the Battle of the Metaurus to Thermopylae",
+      "Chronicles Scipio Africanus's campaigns in Spain and Africa culminating at Zama",
+      "Tracks the arrival of Magna Mater (Cybele) in Rome and foreign cults entering Italy",
+      "Covers the Macedonian wars and Flamininus proclaiming the freedom of Greece",
+      "Notes trace the first signs of Eastern wealth eroding old Roman simplicity"
+    ],
+    "set": {
+      "slug": "livy-history-of-rome",
+      "name": "Livy's History of Rome",
+      "no": 3,
+      "volume": "Volume 3",
+      "note": "Books XXVII to XXXVI: Metaurus, Scipio at Zama, Philip V of Macedon, and Antiochus"
+    },
+    "cover": "livy-history-of-rome-3",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "livy-history-of-rome-4",
+    "title": "The History of Rome, Volume 4: Books XXXVII to XLV",
+    "subtitle": "Cato the Elder, the Bacchanalia Crisis, and the Conquest of Macedon",
+    "author": "Titus Livius (Livy)",
+    "lead": [
+      "The final surviving books of Livy: Rome shatters the Seleucids and Macedon, Cato the Elder fights Eastern decadence, and the Senate crushes the nocturnal Bacchanalia cult."
+    ],
+    "description": [
+      "In Livy's closing surviving books, Rome becomes undisputed master of the Mediterranean by crushing Antiochus at Magnesia and King Perseus at Pydna. Yet the most gripping pages take place inside Rome itself: Cato the Elder fighting a losing battle against Greek luxury, the bitter exile of Scipio Africanus, and the Senate's ruthless 186 BC crackdown on the secret nocturnal mysteries of Bacchus.",
+      "Annotated on Roman religious policing, foreign mystery cults, and the fatal price of world empire.",
+      "This book is Volume 4 of Livy's History of Rome, No. 29 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 29,
+      "part": "classical-world"
+    },
+    "points": [
+      "Complete final surviving Books XXXVII to XLV plus summaries of the lost books",
+      "Features Livy's famous Book XXXIX chronicle of the 186 BC Bacchanalia suppression",
+      "Covers Cato the Elder's censorship, the deaths of Hannibal and Scipio, and Pydna",
+      "Notes compare the Roman crackdown on Dionysian cults with later Christian trials",
+      "Explores how conquering the Hellenistic East transformed Roman morals and religion"
+    ],
+    "set": {
+      "slug": "livy-history-of-rome",
+      "name": "Livy's History of Rome",
+      "no": 4,
+      "volume": "Volume 4",
+      "note": "Books XXXVII to XLV: Magnesia, Cato the Censor, the Bacchanalia crackdown, and Pydna"
+    },
+    "cover": "livy-history-of-rome-4",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "caesar-and-sallust",
+    "title": "The War in Gaul, the Civil War, and Sallust's Catiline and Jugurtha",
+    "subtitle": "Celtic Druids, Germanic Tribes, the Rubicon, and the Rot of the Late Republic",
+    "author": "Julius Caesar and Sallust",
+    "lead": [
+      "Two eyewitness titans of Rome's dying Republic: Caesar's firsthand dispatches on Celtic Druids, Britain, Alesia, and the Rubicon paired with Sallust's searing portraits of senatorial decay."
+    ],
+    "description": [
+      "Few pairings expose the birth of imperial Europe more sharply than Julius Caesar and his partisan historian Sallust. Caesar's razor-clean dispatches give us our earliest eyewitness account of Celtic Druids, human sacrifice, ancient Britain, Germanic customs, and the towering siege of Alesia before turning the legions south across the Rubicon to shatter the Roman Senate.",
+      "Beside him, Sallust dissects the moral rot that made Caesar inevitable: bribed senators, bankrupt aristocrats, and the conspiracy of Catiline. Notes connect Sallust directly to St. Augustine's critique of Roman lust for domination.",
+      "This book is No. 30 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 30,
+      "part": "classical-world"
+    },
+    "points": [
+      "Complete Gallic War, Civil War, Conspiracy of Catiline, and Jugurthine War",
+      "Highlights Caesar's crucial Book VI ethnography of Celtic Druids and German gods",
+      "Covers Vercingetorix at Alesia, the crossing of the Rubicon, and Pharsalus",
+      "Sallust's stark analysis of how wealth and ambition hollowed out the Senate",
+      "Notes trace how Augustine drew heavily on Sallust throughout The City of God"
+    ],
+    "cover": "caesar-and-sallust",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "plutarch-parallel-lives-1",
+    "title": "Plutarch's Parallel Lives, Volume 1: Greeks and Early Romans",
+    "subtitle": "Theseus, Romulus, Lycurgus, Numa, Solon, Pericles, and Alexander the Great",
+    "author": "Plutarch of Chaeronea",
+    "lead": [
+      "The character-forming biographical bible of Western civilization: Lycurgus's Sparta, King Numa's imageless Roman temples, Solon, Themistocles, Pericles, and Alexander the Great."
+    ],
+    "description": [
+      "Priest of Apollo at Delphi and moralist to the Roman Empire, Plutarch paired famous Greeks with famous Romans not merely to recount battles, but to lay bare the souls of great men. Volume 1 runs from the mythic founders Theseus and Romulus through Lycurgus's iron Spartan discipline, King Numa's striking ban on graven divine images in early Rome, Themistocles, Pericles, and Alexander.",
+      "Annotated on classical virtue, Delphic religion, and why Plutarch remained the favorite character book of Montaigne, Shakespeare, and the founders of Western republics.",
+      "This book is Volume 1 of Plutarch's Parallel Lives, No. 31 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 31,
+      "part": "classical-world"
+    },
+    "points": [
+      "First half of Plutarch's Parallel Lives in the classic Dryden-Clough translation",
+      "Features Life of Numa on early Rome's 170 years without graven images of the gods",
+      "Illuminates Spartan education (Lycurgus), Athenian statecraft, and Alexander",
+      "Notes trace Shakespeare's and the American Founders' deep debt to Plutarch",
+      "Greek and Roman religious glosses by a Delphic priest who knew pagan cult firsthand"
+    ],
+    "set": {
+      "slug": "plutarch-parallel-lives",
+      "name": "Plutarch's Parallel Lives",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "Volume 1: Lawgivers, kings, and heroes from Theseus and Romulus through Pericles and Alexander"
+    },
+    "cover": "plutarch-parallel-lives-1",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "plutarch-parallel-lives-2",
+    "title": "Plutarch's Parallel Lives, Volume 2: Fall of the Republic and Empire",
+    "subtitle": "Marius, Sulla, Pompey, Caesar, Cato the Younger, Cicero, Brutus, and Antony",
+    "author": "Plutarch of Chaeronea",
+    "lead": [
+      "The greatest political drama in history told through its actors: Marius and Sulla's proscriptions, Caesar and Pompey, Cato's Stoic suicide, Cicero's severed hands, Brutus, and Antony."
+    ],
+    "description": [
+      "Volume 2 of <i>Plutarch's Parallel Lives</i> enters the storm that shattered the Roman Republic. Here stride Marius and Sulla, Pompey the Great, Julius Caesar, Cato the Younger choosing death over submission, Cicero defending a dying constitution, Brutus haunted by his evil genius at Philippi, and Mark Antony losing the world at Actium.",
+      "Every life is annotated on Roman political institutions, omens and prodigies, and the timeless human drama that Shakespeare lifted straight onto the English stage.",
+      "This book is Volume 2 of Plutarch's Parallel Lives, No. 32 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 32,
+      "part": "classical-world"
+    },
+    "points": [
+      "Second half of Plutarch's Parallel Lives completing the full Dryden-Clough canon",
+      "Primary source for Shakespeare's Julius Caesar, Antony and Cleopatra, and Coriolanus",
+      "Traces the death of Roman republican liberty from the Gracchi to Actium",
+      "Notes examine omens, fate, Stoic suicide, and Caesar's deification",
+      "Connects Plutarch's Roman tragedy directly to Caesar, Sallust, and Tacitus"
+    ],
+    "set": {
+      "slug": "plutarch-parallel-lives",
+      "name": "Plutarch's Parallel Lives",
+      "no": 2,
+      "volume": "Volume 2",
+      "note": "Volume 2: Marius, Sulla, Caesar, Cato, Cicero, Brutus, Antony, and the fall of the Republic"
+    },
+    "cover": "plutarch-parallel-lives-2",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "tacitus-agricola-and-germania",
+    "title": "Agricola and Germania",
+    "subtitle": "Roman Britain, Calgacus's Speech, and the Classic Ethnography of the Germanic Tribes",
+    "author": "Publius Cornelius Tacitus",
+    "lead": [
+      "The single most famous Roman window onto the pre-Christian North: Tacitus's biting portrait of Germanic warrior loyalty, sacred groves, and strict marriage beside the conquest of Britain."
+    ],
+    "description": [
+      "Writing in AD 98 as Rome grew soft under emperors and informers, Tacitus turned his piercing gaze north of the Rhine and across the Scottish highlands. In <i>Agricola</i>, the Caledonian chieftain Calgacus delivers antiquity's most famous indictment of empire, in <i>Germania</i>, Tacitus records the warrior bands, sacred groves, wooden lots, strict marital fidelity, and ancestral gods of the unconquered Germanic tribes.",
+      "Every chapter is annotated with archaeology, Old Norse and Old English parallels (Woden, Thor, Tyr, the <i>comitatus</i>), and honest historical care separating eyewitness ethnography from Tacitus's Roman rhetoric.",
+      "This book is No. 33 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 33,
+      "part": "classical-world"
+    },
+    "points": [
+      "Complete texts of both Agricola and Germania with detailed historical apparatus",
+      "Unpacks Tacitus on Woden, Donar, Tyr, Nerthus, sacred groves, and human sacrifice",
+      "Illuminates the Germanic comitatus (war-band) linking directly to Beowulf and sagas",
+      "Examines Calgacus's indictment: they make a desert and call it peace",
+      "Distinguishes genuine first-century Germanic customs from Roman moral satire"
+    ],
+    "cover": "tacitus-agricola-and-germania",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "tacitus-annals-and-histories",
+    "title": "The Annals and Histories of Tacitus",
+    "subtitle": "Tiberius, Nero, the Fire of Rome, Boudica, Arminius, and the Year of Four Emperors",
+    "author": "Publius Cornelius Tacitus",
+    "lead": [
+      "The darkest, most brilliant political history of the Roman Empire: Arminius's victory at Teutoburg, Boudica's revolt, Nero burning Christians after the Great Fire, and the fall of Jerusalem."
+    ],
+    "description": [
+      "No historian wrote with darker acid than Tacitus. Moving from the death of Augustus through the paranoid terror of Tiberius, the madness of Nero, and the civil war of AD 69, the <i>Annals</i> and <i>Histories</i> strip the Roman Principate of every polite illusion.",
+      "Here stand Germanicus burying Varus's bleached bones in the Teutoburg Forest, Queen Boudica burning London, Nero scapegoating Christians as human torches after Rome burns (<i>Annals</i> XV.44), and Titus closing in on the Temple of Jerusalem. Notes cross-reference Josephus, Pliny, and Roman inscriptions.",
+      "This book is No. 34 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 34,
+      "part": "classical-world"
+    },
+    "points": [
+      "Complete surviving books of both the Annals and the Histories of Tacitus",
+      "Deep commentary on Annals XV.44, the earliest Roman historian's notice of Christ",
+      "Chronicles Arminius and Teutoburg Forest, Boudica's revolt, and Titus in Judea",
+      "Latin lexical notes on Tacitus's acid irony, principatus, libertas, and servitium",
+      "Cross-references Suetonius, Josephus, Pliny, and Gibbon on imperial autocracy"
+    ],
+    "cover": "tacitus-annals-and-histories",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "suetonius-twelve-caesars",
+    "title": "The Twelve Caesars",
+    "subtitle": "Imperial Biographies from Julius Caesar and Augustus to Nero and Domitian",
+    "author": "Gaius Suetonius Tranquillus",
+    "lead": [
+      "The unvarnished palace dossier of Rome's first twelve rulers: omens, horoscopes, private vices, administrative genius, and Claudius's fateful notice of 'Chrestus' in Rome."
+    ],
+    "description": [
+      "Keeper of the imperial archives under Emperor Hadrian, Suetonius had access to letters, edicts, and palace gossip nobody else could touch. Across twelve vivid biographies from Julius Caesar and Augustus to Caligula, Claudius, Nero, Vespasian, and Domitian, he catalogs both statecraft and monstrous excess without blinking.",
+      "Annotated on imperial cult, Roman omens, and key historical intersections with Acts of the Apostles and the early Church (including Claudius's expulsion of Jews over 'Chrestus').",
+      "This book is No. 35 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 35,
+      "part": "classical-world"
+    },
+    "points": [
+      "Complete Lives of all twelve Caesars from Julius Caesar to Domitian",
+      "Notes examine Claudius 25.4 ('Chrestus') and Nero 16 on early Christians in Rome",
+      "Tracks Roman imperial omens, comets, augury, astrology, and ruler deification",
+      "Contrasts Suetonius's palace archive access with Tacitus's senatorial politics",
+      "Illuminates the exact imperial world of the New Testament and Apostolic Fathers"
+    ],
+    "cover": "suetonius-twelve-caesars",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "virgil-the-aeneid",
+    "title": "The Aeneid",
+    "subtitle": "Troy Burning, the Underworld of Book VI, and the Sacred Founding of Rome",
+    "author": "Publius Vergilius Maro (Virgil)",
+    "lead": [
+      "The founding epic of Rome and the single pagan poem medieval Christendom loved above all others: Aeneas carrying his father and household gods from burning Troy to Italy."
+    ],
+    "description": [
+      "Commissioned at the dawn of Augustus's empire, <i>The Aeneid</i> fused Homeric heroism with Roman destiny. Bearing his aged father Anchises and his household gods out of burning Troy, Aeneas sacrifices private passion with Dido, descends into the shadowy Underworld of Book VI to behold the future glories of Rome, and fights a bloody Italian war to found an imperium without end.",
+      "Annotated on Roman <i>pietas</i>, Book VI's impact on medieval visions of the afterlife, St. Augustine's complex love of Virgil, and why Dante chose a pagan Roman to guide him through Hell and Purgatory.",
+      "This book is No. 36 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 36,
+      "part": "classical-world"
+    },
+    "points": [
+      "Complete twelve books of The Aeneid with Latin philological and religious notes",
+      "Deep commentary on Book VI (the Underworld) and its vast legacy in Dante's Inferno",
+      "Explores Roman pietas (duty to gods, father, and destiny) beside Homeric glory",
+      "Traces Augustine's tears over Dido and medieval readings of Virgil as pagan prophet",
+      "Cross-references Homer, Livy, Waltharius, and C. S. Lewis's Preface to Paradise Lost"
+    ],
+    "cover": "virgil-the-aeneid",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "ovid-metamorphoses-and-fasti",
+    "title": "Metamorphoses and Fasti",
+    "subtitle": "The Great Treasury of Classical Myth and the Sacred Calendar of Ancient Rome",
+    "author": "Publius Ovidius Naso (Ovid)",
+    "lead": [
+      "Two sides of ancient Roman myth side by side: the dazzling poetic encyclopedia of Metamorphoses paired with Fasti, Ovid's irreplaceable month-by-month guide to Roman festivals and rites."
+    ],
+    "description": [
+      "No classical poet gave more images to European literature, painting, and Shakespeare than Ovid. In the <i>Metamorphoses</i>, he weaves more than two hundred fifty myths of transformation from Chaos and the Flood to the apotheosis of Julius Caesar. Paired beside it, the <i>Fasti</i> walks month by month through Rome's actual religious calendar, explaining archaic wolf-festivals, ghost-placation nights, temple foundations, and star-risings.",
+      "Annotated to distinguish Ovid's sophisticated Augustan wit from the genuine archaic Roman rituals preserved inside his verse.",
+      "This book is No. 37 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 37,
+      "part": "classical-world"
+    },
+    "points": [
+      "Pairs the complete Metamorphoses with Ovid's Fasti on the Roman religious calendar",
+      "Fasti preserves priceless details of Lupercalia, Lemuria, Vestals, and archaic rites",
+      "Traces Ovid's creation and flood narratives beside Hesiod, Gilgamesh, and Genesis",
+      "Shows how medieval Christendom read Ovid allegorically in art and poetry",
+      "Latin mythological notes distinguish literary poetic invention from real temple cult"
+    ],
+    "cover": "ovid-metamorphoses-and-fasti",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "cicero-gods-and-divination",
+    "title": "On the Nature of the Gods, On Divination, and Tusculan Disputations",
+    "subtitle": "Roman Theology, Augury, Omens, and the Immortality of the Soul",
+    "author": "Marcus Tullius Cicero",
+    "lead": [
+      "How did educated Romans actually think about their own gods, omens, and augury? Cicero stages the great three-way clash between Epicurean, Stoic, and Skeptic in his own villa."
+    ],
+    "description": [
+      "Writing in the feverish months between Caesar's dictatorship and his own assassination, Cicero put the entire religious crisis of late republican Rome into dramatic dialogue. In <i>On the Nature of the Gods</i> and <i>On Divination</i>, Epicureans, Stoics, and Academic Skeptics dissect whether the gods care for mankind, whether lightning and entrails reveal fate, and whether a Roman statesman must keep ancestral ceremonies even when philosophy doubts them.",
+      "Every major Latin Church Father mined these exact treatises. Notes trace Cicero's technical vocabulary directly into Minucius Felix, Lactantius, and Augustine.",
+      "This book is No. 38 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 38,
+      "part": "classical-world"
+    },
+    "points": [
+      "Complete texts of De Natura Deorum, De Divinatione, and Tusculan Disputations",
+      "Exposes how Roman augurs balanced philosophical skepticism with civic piety",
+      "Primary source heavily quoted by Minucius Felix, Lactantius, and St. Augustine",
+      "Latin philosophical and ritual notes on religio, superstitio, auspicia, and fatum",
+      "Shows the intellectual emptiness of late paganism just before Christ's birth"
+    ],
+    "cover": "cicero-gods-and-divination",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "lucretius-on-the-nature-of-things",
+    "title": "On the Nature of Things",
+    "subtitle": "Atoms, the Void, and Antiquity's Fiercest Poetic Assault on Religion",
+    "author": "Titus Lucretius Carus",
+    "lead": [
+      "Before modern scientific materialism existed, a first-century Roman poet turned Epicurean atoms into thunderous verse to banish fear of the gods, hell, and sacrifice forever."
+    ],
+    "description": [
+      "Long before Darwin or modern atheism, Lucretius looked at the sacrifice of Iphigenia and declared war on religious terror. In six books of surging Latin verse, he argues that nothing exists except indivisible atoms falling through infinite void, that the soul dissolves at death like smoke, and that peace lies in accepting a godless universe.",
+      "Rediscovered in a German monastery in 1417, <i>On the Nature of Things</i> became one of the quiet detonators of modern materialism. Notes test Lucretius beside Lactantius, Charles Taylor, and René Girard.",
+      "This book is No. 39 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 39,
+      "part": "classical-world"
+    },
+    "points": [
+      "Complete six books of De Rerum Natura in vivid classic English translation",
+      "Examines Lucretius's indictment of human sacrifice at Aulis",
+      "Traces how Poggio's 1417 rediscovery of Lucretius helped ignite modern secularism",
+      "Latin lexical notes on religio, primordia, clinamen (swerve), and mortal soul",
+      "Engages Charles Taylor's Secular Age, Girard on sacrifice, and Lactantius's reply"
+    ],
+    "cover": "lucretius-on-the-nature-of-things",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "seneca-and-epictetus",
+    "title": "Moral Letters and the Discourses of Epictetus",
+    "subtitle": "Imperial Stoicism from Nero's Senator and a Phrygian Freedman",
+    "author": "Seneca the Younger and Epictetus",
+    "lead": [
+      "Two opposite poles of Roman society forged by the same iron discipline: Nero's billionaire minister Seneca and the crippled former slave Epictetus on mastering fear, fate, and death."
+    ],
+    "description": [
+      "At the exact moment St. Paul was writing his Epistles, Stoicism was training Roman senators and former slaves alike to stand unshaken before tyrants, exile, and execution. Pairing Seneca's intimate, razor-sharp <i>Moral Letters</i> with Epictetus's blunt classroom <i>Discourses</i> and <i>Manual</i>, this volume captures Roman Stoicism at its highest pitch.",
+      "Notes trace the remarkable verbal echoes between Seneca and Paul alongside the deep fault line dividing Stoic self-mastery from Christian repentance and grace.",
+      "This book is No. 40 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 40,
+      "part": "classical-world"
+    },
+    "points": [
+      "Pairs Seneca's Moral Letters to Lucilius with Epictetus's Discourses and Manual",
+      "Greek and Latin lexical notes on prohairesis, logos, apatheia, virtus, and fatum",
+      "Explores why early Christians admired Seneca and even forged letters to St. Paul",
+      "Contrasts Stoic self-sufficiency and suicide with Christian grace and humility",
+      "Cross-references Marcus Aurelius, St. Paul in Acts 17, and St. Augustine"
+    ],
+    "cover": "seneca-and-epictetus",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "ammianus-marcellinus-later-roman-empire",
+    "title": "The Later Roman Empire",
+    "subtitle": "Res Gestae: Julian the Apostate, Persian Sieges, Huns, and the Disaster of Adrianople",
+    "author": "Ammianus Marcellinus",
+    "lead": [
+      "The eyewitness masterpiece of fourth-century collapse: a Greek soldier writing in Latin chronicles the siege of Amida, Emperor Julian's doomed Persian march, the Huns, and Adrianople."
+    ],
+    "description": [
+      "A former imperial staff officer who barely escaped alive from the Persian sack of Amida, Ammianus Marcellinus picked up Roman history where Tacitus left off. His surviving books cover twenty-five shattering years (AD 353 to 378): the brilliant, doomed pagan revival of his hero Emperor Julian, vicious treason trials and witchcraft panics in Antioch, the sudden eruption of the Huns from the steppe, and the annihilation of Emperor Valens and the Eastern field army by the Goths at Adrianople.",
+      "Annotated on late Roman warfare, pagan-Christian coexistence, and why Gibbon lamented leaving Ammianus behind as an accurate and faithful guide.",
+      "This book is No. 41 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 41,
+      "part": "classical-world"
+    },
+    "points": [
+      "Complete surviving Books XIV to XXXI covering AD 353 to the disaster at Adrianople",
+      "Eyewitness account of Emperor Julian's pagan revival and fatal Persian campaign",
+      "Includes antiquity's most vivid portrait of the nomadic Huns and Gothic migrations",
+      "Notes track the grim transformation of the late imperial army, bureaucracy, and taxes",
+      "Essential companion to Zosimus, Gibbon, Julian, and Augustine's City of God"
+    ],
+    "cover": "ammianus-marcellinus-later-roman-empire",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "zosimus-new-history",
+    "title": "New History",
+    "subtitle": "The Pagan Indictment of Constantine and the Fall of the Roman Empire",
+    "author": "Zosimus",
+    "lead": [
+      "Writing around 500 AD as a defiant pagan inside Christian Constantinople, Zosimus reversed Polybius to explain how Rome lost its empire in fifty-three years by forsaking the ancestral gods."
+    ],
+    "description": [
+      "Five centuries after Polybius asked how Rome conquered the world, a retired pagan treasury official in Constantinople wrote the dark mirror image. In <i>New History</i>, Zosimus argues that Constantine's conversion, the neglect of the ancient Secular Games, and Theodosius's closing of the temples stripped Rome of divine protection and delivered the West into the hands of Alaric and the Goths.",
+      "Unabridged and unbowdlerized, this edition lets Zosimus make his full pagan case while the notes set his evidence directly beside Ammianus, Augustine's <i>City of God</i>, and modern scholarship on the fall of the West.",
+      "This book is No. 42 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 42,
+      "part": "classical-world"
+    },
+    "points": [
+      "Complete six books of Zosimus's New History from Augustus to Alaric's sack of 410",
+      "Preserves the sharpest surviving pagan case against Constantine and Theodosius",
+      "Recounts the neglected Secular Games, Altar of Victory, and Stilicho",
+      "Tests Zosimus's thesis against Augustine, Gibbon, and modern archaeology",
+      "Greek lexical and historical commentary weighing Zosimus's sources"
+    ],
+    "cover": "zosimus-new-history",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "gibbon-decline-and-fall-1",
+    "title": "The Decline and Fall of the Roman Empire, Volume 1: From the Antonines to Julian",
+    "subtitle": "Imperial Peace, the Crisis of the Third Century, Constantine, and the Pagan Revival",
+    "author": "Edward Gibbon",
+    "lead": [
+      "The opening movement of the greatest historical prose work in English: from the golden age of Marcus Aurelius through Gibbon's explosive Chapters XV and XVI on the rise of Christianity to Julian."
+    ],
+    "description": [
+      "Sitting amid the barefoot friars singing vespers in the ruins of the Roman Capitol, Edward Gibbon conceived the supreme historical monument of the English language. Volume 1 of this three-volume study edition sweeps from the gilded peace of the Antonines through the military anarchy of the third century, Diocletian's fortress state, Constantine's revolution, the Arian wars of Athanasius, and the meteoric pagan revival of Emperor Julian.",
+      "Gibbon's celebrated and provocative Chapters XV and XVI on the rise of Christianity stand uncut, answered in the apparatus by John Henry Newman's <i>Grammar of Assent</i> and modern late-antique scholarship.",
+      "This book is Volume 1 of Gibbon's Decline and Fall of the Roman Empire, No. 43 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 43,
+      "part": "classical-world"
+    },
+    "points": [
+      "Covers Gibbon's narrative from the Antonines through Constantine and Emperor Julian",
+      "Prints the famous Chapters XV and XVI on Christianity with full critical commentary",
+      "Notes engage John Henry Newman's direct reply to Gibbon's five secondary causes",
+      "Cross-references Tacitus, Eusebius, Athanasius, Ammianus, and Zosimus",
+      "Preserves Gibbon's original footnotes clearly set apart from Editors' notes"
+    ],
+    "set": {
+      "slug": "gibbon-decline-and-fall",
+      "name": "Gibbon's Decline and Fall of the Roman Empire",
+      "no": 1,
+      "volume": "Volume 1",
+      "note": "Volume 1: Antonine zenith, Third-Century Crisis, Chapters XV-XVI, Constantine, and Julian"
+    },
+    "cover": "gibbon-decline-and-fall-1",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "gibbon-decline-and-fall-2",
+    "title": "The Decline and Fall of the Roman Empire, Volume 2: The Fall of the West and Justinian",
+    "subtitle": "Alaric, Attila, Monasticism, the Sack of Rome, and the Reconquest of Belisarius",
+    "author": "Edward Gibbon",
+    "lead": [
+      "The shattering of Western Rome: Goths, Vandals, and Attila the Hun pouring across the Rhine, Gibbon's acid chapter on monasticism, and Justinian's desperate bid to restore the empire."
+    ],
+    "description": [
+      "Volume 2 watches the Western Roman Empire come apart at the seams: the Gothic victory at Adrianople, Alaric marching into Rome, Attila riding out of the Hungarian plain, and the Vandals sailing from Carthage to strip the Capitol. At the heart of this volume sits Gibbon's famous verdict on the 'triumph of barbarism and religion' alongside his withering portrait of desert monasticism.",
+      "The apparatus sets Gibbon's Enlightenment irony squarely against Peter Brown, Bryan Ward-Perkins, and the historical paradox that Benedictine monks preserved the very classical civilization Gibbon loved.",
+      "This book is Volume 2 of Gibbon's Decline and Fall of the Roman Empire, No. 44 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 44,
+      "part": "classical-world"
+    },
+    "points": [
+      "Chronicles Adrianople, Alaric's sack of 410, Attila, Genseric, and 476",
+      "Includes Gibbon's General Observations on the Fall of the Roman Empire in the West",
+      "Tests Gibbon's hostility toward monks against the actual Benedictine rescue of Europe",
+      "Covers Justinian's legal code, Hagia Sophia, and Belisarius's Gothic wars",
+      "Engages Augustine, Peter Brown, Bryan Ward-Perkins, and Christopher Dawson"
+    ],
+    "set": {
+      "slug": "gibbon-decline-and-fall",
+      "name": "Gibbon's Decline and Fall of the Roman Empire",
+      "no": 2,
+      "volume": "Volume 2",
+      "note": "Volume 2: Adrianople, Alaric, Attila, monasticism, the fall of 476, and Justinian"
+    },
+    "cover": "gibbon-decline-and-fall-2",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "gibbon-decline-and-fall-3",
+    "title": "The Decline and Fall of the Roman Empire, Volume 3: Byzantium, Islam, and the Crusades",
+    "subtitle": "Heraclius, the Arab Conquests, Charlemagne, the Crusades, and 1453",
+    "author": "Edward Gibbon",
+    "lead": [
+      "The final thousand years of Rome's eastern empire: the Arab conquests, Charles Martel at Tours, Charlemagne crowned emperor, the Crusades, and the final breach of Constantinople in 1453."
+    ],
+    "description": [
+      "Where lesser historians stop in 476, Gibbon follows the Roman Empire for another thousand years across the Bosporus. Volume 3 spans the titanic Persian war of Heraclius, the lightning explosion of Islam out of Arabia, Greek fire defending the Golden Horn, Charlemagne reviving Western empire on Christmas Day 800, the clash of Crusaders and Byzantines, and Emperor Constantine XI dying in the breach as Ottoman cannons shatter the walls of Constantinople in 1453.",
+      "Annotated to correct Gibbon's famous bias against Byzantium while preserving the unmatched sweep of his closing chapters.",
+      "This book is Volume 3 of Gibbon's Decline and Fall of the Roman Empire, No. 45 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 45,
+      "part": "classical-world"
+    },
+    "points": [
+      "Covers Heraclius, the rise of Islam, the sieges of Constantinople, and Charlemagne",
+      "Chronicles the Norman adventures, the Crusades, the Latin sack of 1204, and 1453",
+      "Updates Gibbon's eighteenth-century view of Byzantium with modern scholarship",
+      "Contrasts Christian assimilative conversion in Europe with Islamic imperial conquest",
+      "Closes Gibbon's arc back on the ruins of Rome where his history began"
+    ],
+    "set": {
+      "slug": "gibbon-decline-and-fall",
+      "name": "Gibbon's Decline and Fall of the Roman Empire",
+      "no": 3,
+      "volume": "Volume 3",
+      "note": "Volume 3: Heraclius, the rise of Islam, Charlemagne, the Crusades, and 1453"
+    },
+    "cover": "gibbon-decline-and-fall-3",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "gilgamesh-and-mesopotamia",
+    "title": "The Epic of Gilgamesh and Mesopotamian Creation Myths",
+    "subtitle": "Gilgamesh, Enuma Elish, Atrahasis, the Descent of Ishtar, and Hammurabi's Code",
+    "author": "Ancient Sumerian and Babylonian Scribes",
+    "lead": [
+      "Read the clay-tablet epics of Sumer and Babylon beside Genesis: Gilgamesh's quest for immortality, Utnapishtim's flood, Marduk slaying Tiamat, and the laws of Hammurabi."
+    ],
+    "description": [
+      "Long before Homer sang of Troy, Babylonian scribes pressed cuneiform reeds into wet clay to tell of Gilgamesh, two-thirds god and one-third man, broken by the death of his wild friend Enkidu and wandering to the edge of the world to hear Utnapishtim recount the Great Flood. Paired with <i>Enuma Elish</i>, <i>The Descent of Ishtar</i>, and <i>The Code of Hammurabi</i>, these texts reveal the oldest civilized cosmos in human history.",
+      "Modern Assyriological notes mark where post-1930 tablet discoveries restore missing lines, while biblical and patristic notes show both the uncanny echoes of Genesis and the sharp theological chasm separating Israel's Creator from Babylon's warring gods.",
+      "This book is No. 46 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 46,
+      "part": "ancient-near-east"
+    },
+    "points": [
+      "Gathers Gilgamesh, Enuma Elish, Descent of Ishtar, and Hammurabi's Code together",
+      "Notes update pre-1930 translations where newer Akkadian tablets filled gaps",
+      "Septuagint and Vulgate Genesis comparisons distinguish parallels from divergences",
+      "Explores Enkidu's fall from wilderness innocence and the serpent stealing immortality",
+      "Bridges Lérins Hidden Books (1 Enoch) with the oldest surviving human literature"
+    ],
+    "cover": "gilgamesh-and-mesopotamia",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "egyptian-book-of-the-dead",
+    "title": "The Egyptian Book of the Dead and Pyramid Texts",
+    "subtitle": "Spells of Going Forth by Day, the Weighing of the Heart, and the Osiris Mysteries",
+    "author": "Ancient Egyptian Priests",
+    "lead": [
+      "Enter the sacred funerary magic of ancient Egypt: the Papyrus of Ani, the weighing of the heart against Ma'at's feather, early Pyramid Texts, and the Osiris myth."
+    ],
+    "description": [
+      "No ancient civilization poured more genius into conquering death than Egypt. From the oldest carved spells of the <i>Pyramid Texts</i> to the illuminated funerary papyri of the <i>Book of the Dead</i> (literally, <i>The Spells of Going Forth by Day</i>), Egyptian priests mapped every demon-gate, password, amulet, and judgment hall standing between the deceased and eternal life in the Field of Reeds.",
+      "Using Budge's historic public-domain text as baseline while correcting its Victorian errors through modern Egyptology (Jan Assmann and contemporary grammar), the notes examine Egyptian magic (<i>heka</i>), divine kingship, and the real similarities and differences between Osiris and the Christian Resurrection.",
+      "This book is No. 47 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 47,
+      "part": "ancient-near-east"
+    },
+    "points": [
+      "Prints the classic Papyrus of Ani Book of the Dead beside Pyramid Text selections",
+      "Notes correct Budge's outdated Victorian Egyptology with modern philology",
+      "Examines Egyptian heka (sacred magic), amulets, names of power, and judgment",
+      "Tests claims linking the dying-and-rising Osiris myth to early Christianity",
+      "Connects Egyptian wisdom and Exodus imagery via Septuagint and patristic witnesses"
+    ],
+    "cover": "egyptian-book-of-the-dead",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "apuleius-golden-ass",
+    "title": "The Golden Ass",
+    "subtitle": "Metamorphoses, Witchcraft, Cupid and Psyche, and the Mysteries of Isis",
+    "author": "Apuleius of Madaura",
+    "lead": [
+      "The only complete Roman novel to survive from antiquity: a bawdy, terrifying tour of Thessalian witchcraft, Cupid and Psyche, and the fullest eyewitness account of Isis initiation."
+    ],
+    "description": [
+      "Transformed into a donkey by a botched witch's ointment in Thessaly, young Lucius stumbles through bandit caves, haunted mills, cruel masters, and the enchanting fable of <i>Cupid and Psyche</i> before the goddess Isis appears to him in blinding moonlight on a Greek beach and restores him to human form as her initiate.",
+      "Written by a second-century North African Platonist and magician whom St. Augustine later debated at length in <i>The City of God</i>, <i>The Golden Ass</i> is our richest surviving primary window into Roman folk magic and the Hellenistic mystery cults that competed directly with the early Church.",
+      "This book is No. 48 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 48,
+      "part": "ancient-near-east"
+    },
+    "points": [
+      "Complete Metamorphoses of Apuleius with Cupid and Psyche and Book XI Isis rites",
+      "Latin lexical notes on magia, curiositas, fortuna, and mystery-cult initiation",
+      "Illuminates the exact pagan religious world St. Augustine knew in North Africa",
+      "Traces Augustine's direct commentary on Apuleius in The City of God",
+      "Engages Walter Burkert, C. S. Lewis (Till We Have Faces), and Franz Cumont"
+    ],
+    "cover": "apuleius-golden-ass",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "julian-against-the-galileans",
+    "title": "Against the Galileans and Philosophical Orations",
+    "subtitle": "The Last Pagan Emperor's Assault on Christianity and Hymns to the Gods",
+    "author": "Emperor Julian",
+    "lead": [
+      "Read the last pagan Roman emperor in his own fierce words: his devastating treatise Against the Galileans alongside his Neoplatonic hymns to King Helios and the Mother of the Gods."
+    ],
+    "description": [
+      "Raised a Christian prince after Constantine's sons slaughtered his family, Julian seized the imperial purple in 361 and staked his reign on restoring the temples of Greece and Rome. In <i>Against the Galileans</i>, preserved through St. Cyril of Alexandria's massive refutation, Julian attacks the Christian departure from both Hebrew law and ancestral ethnic gods with the sharp pen of a trained philosopher who knew the Scriptures by heart.",
+      "Paired with his <i>Hymn to King Helios</i>, <i>Hymn to the Mother of the Gods</i>, and letters trying to organize a pagan priesthood that could rival Christian charity, this volume reveals why late antique paganism had already been permanently altered by the faith it fought.",
+      "This book is No. 49 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 49,
+      "part": "ancient-near-east"
+    },
+    "points": [
+      "Prints Against the Galileans beside Julian's key pagan orations and temple letters",
+      "Greek philological notes on Julian's Neoplatonic theology and ethnic-gods argument",
+      "Pairs Julian's critique with Cyril of Alexandria's point-by-point Greek rebuttal",
+      "Explores why Julian tried to imitate Christian charity and monastic discipline",
+      "Engages Newman, Gibbon, Ammianus Marcellinus, and modern neo-pagan revivals"
+    ],
+    "cover": "julian-against-the-galileans",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "lucian-of-samosata",
+    "title": "The Works of Lucian of Samosata",
+    "subtitle": "Satires of the Gods, False Prophets, Charlatans, and Early Christians",
+    "author": "Lucian of Samosata",
+    "lead": [
+      "The sharpest satirist of the ancient world skewers Olympian gods, snake-oracle fraudsters, Stoic hypocrites, and gullible Christian martyrs in one wickedly funny, indispensable volume."
+    ],
+    "description": [
+      "Before anyone romanticizes the Roman Empire as an age of pure untroubled piety, they should read Lucian of Samosata. Writing in sparkling second-century Greek, Lucian turns his razor on everyone: bickering Olympian gods, pretentious philosophers, the real-life cult swindler Alexander of Abonoteichus with his puppet serpent god, and the self-immolating Cynic Peregrinus who briefly exploited the generosity of naive Christian congregations.",
+      "Annotated for readers studying the spiritual crisis of the Roman Empire, Lucian's satires expose the skepticism and credulity that made the second-century Mediterranean ripe for a deeper faith.",
+      "This book is No. 50 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 50,
+      "part": "ancient-near-east"
+    },
+    "points": [
+      "Includes Dialogues of the Gods, True History, Alexander, and Peregrinus",
+      "Shows how an educated second-century Syrian outsider saw early Christians",
+      "Exposes the flourishing market of pagan oracles, magicians, and wonder-workers",
+      "Greek lexical notes unpack Lucian's Attic wit and philosophical parody",
+      "Contrasts Lucian's late-pagan cynicism with Apuleius's hunger for initiation"
+    ],
+    "cover": "lucian-of-samosata",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "pliny-letters-and-trajan",
+    "title": "The Letters of Pliny the Younger and the Trajan Correspondence",
+    "subtitle": "Vesuvius, Roman Aristocratic Life, and the Earliest Imperial Ruling on Christians",
+    "author": "Pliny the Younger",
+    "lead": [
+      "The eyewitness chronicle of the eruption of Vesuvius, Roman ghost stories, senatorial life, and the famous Book X exchange with Emperor Trajan on interrogating Christians in Bithynia."
+    ],
+    "description": [
+      "No collection of letters brings the daily texture of high imperial Rome closer than Pliny the Younger's. Across ten books he describes watching Mount Vesuvius bury Pompeii, buying estates, debating ghosts in haunted Athenian houses, and governing the province of Bithynia under Emperor Trajan.",
+      "Book X holds one of the most famous documents in Western history: Pliny's puzzled inquiry to Trajan about how to try Christians who gather before dawn to sing hymns to Christ as to a god and empty the local pagan temples, paired with Trajan's cool administrative reply. Notes trace Roman law, pagan temple economics, and Tertullian's blistering counter-argument.",
+      "This book is No. 51 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 51,
+      "part": "ancient-near-east"
+    },
+    "points": [
+      "Complete Letters of Pliny including Book X official dispatches to Emperor Trajan",
+      "Detailed historical and legal commentary on Letters X.96 and X.97 on Christians",
+      "Includes Pliny's eyewitness account of Vesuvius and his famous Athenian ghost story",
+      "Latin administrative and legal notes on Roman provincial governance and temples",
+      "Connects Pliny's testimony directly to Tertullian's sharp legal reply in Apology"
+    ],
+    "cover": "pliny-letters-and-trajan",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "boethius-consolation-of-philosophy",
+    "title": "The Consolation of Philosophy",
+    "subtitle": "The Last Roman Senator's Prison Dialogue on Fortune, Fate, and Providence",
+    "author": "Anicius Manlius Severinus Boethius",
+    "lead": [
+      "Written in an Ostrogothic prison cell awaiting execution in 524, Boethius's dialogue with Lady Philosophy became the single most influential bridge carrying classical wisdom into medieval Europe."
+    ],
+    "description": [
+      "Imprisoned in Pavia on treason charges by the Arian Ostrogothic king Theodoric, the Roman consul and scholar Boethius composed a dialogue in alternating prose and lyric verse between himself and towering Lady Philosophy. Without quoting the Bible once, Boethius asks why the wicked prosper, how the Wheel of Fortune turns, and how human freedom survives inside God's timeless eternity.",
+      "Translated by King Alfred into Old English and by Chaucer into Middle English, <i>The Consolation of Philosophy</i> became the textbook of medieval kings and poets. Notes trace its Neoplatonic cosmos, its harmony with Boethius's Christian theological tracts, and its central role in C. S. Lewis's <i>The Discarded Image</i>.",
+      "This book is No. 52 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 52,
+      "part": "ancient-near-east"
+    },
+    "points": [
+      "Complete prose and verse of Boethius's masterpiece on Fortune, Fate, and Providence",
+      "Latin lexical notes on fortuna, fatum, providentia, and Platonic-Aristotelian roots",
+      "Explores why a Christian senator wrote his dying book in pure classical philosophy",
+      "Traces its massive legacy through King Alfred, Chaucer, Dante, and C. S. Lewis",
+      "Sets Boethius beside Augustine and St. Benedict at the exact hinge of the West"
+    ],
+    "cover": "boethius-consolation-of-philosophy",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "song-of-roland-and-cid",
+    "title": "The Song of Roland and The Poem of the Cid",
+    "subtitle": "The Founding Chivalric Epics of Frankish Christendom and the Reconquista",
+    "author": "Medieval French and Castilian Poets",
+    "lead": [
+      "The two supreme epics of fighting Christendom side by side: Roland's fatal last stand at Roncevaux Pass with his relic-hilted sword Durendal, and Rodrigo Díaz carving out Valencia."
+    ],
+    "description": [
+      "In <i>The Song of Roland</i>, Charlemagne's rearguard fights to the last man in the Pyrenees pass of Roncevaux, where Roland refuses out of fierce knightly pride to blow his ivory horn until too late, Archbishop Turpin rides into battle blessing the dying with bloodied spear, and the sword Durendal holds sacred relics in its golden hilt. Beside it stands <i>The Poem of the Cid</i>, the stark, earthy Castilian epic of an exiled knight winning back his honor and taking Valencia from the Moors.",
+      "Paired together, these two epics reveal the raw martial engine of medieval Europe: feudal loyalty, relic-charged warfare, heroic pride, and the forging of France and Spain.",
+      "This book is No. 53 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 53,
+      "part": "chivalry-and-enchantment"
+    },
+    "points": [
+      "Unites the two founding martial epics of medieval France and Spain in one edition",
+      "Notes examine Roland's tragic pride (démesure), Archbishop Turpin, and sword relics",
+      "Contrasts Roland's mythic crusade ethos with the Cid's gritty frontier realism",
+      "Vulgate Scripture echoes, feudal oath law, and Old French and Castilian glosses",
+      "Engages Maurice Keen, Richard Kaeuper, Hilaire Belloc, and Girard on holy war"
+    ],
+    "cover": "song-of-roland-and-cid",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "the-nibelungenlied",
+    "title": "The Nibelungenlied",
+    "subtitle": "Siegfried, Kriemhild, Hagen, and the Blood-Feud Beneath Medieval Chivalry",
+    "author": "The Nibelungen Poet",
+    "lead": [
+      "The dark masterpiece of medieval Germany: knights go to Mass in Worms by morning and burn an entire royal hall to the ground in archaic blood-vengeance by night."
+    ],
+    "description": [
+      "Written around 1200 in southern Germany, <i>The Nibelungenlied</i> dresses the ancient Migration Age legend of Siegfried and the Burgundian kings in the silk, tournaments, and cathedral Masses of high medieval chivalry. Yet the veneer cracks apart with terrifying force: after Hagen murders Siegfried by a forest spring, Queen Kriemhild nurses her hatred for twenty-six years until the Burgundians march east to Attila's hall and every hero dies in a burning bloodbath.",
+      "Annotated alongside the Norse <i>Völsunga Saga</i> and René Girard's theory of vengeance, this edition reveals how thinly medieval courtly manners sometimes covered the archaic Germanic code of doom.",
+      "This book is No. 54 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 54,
+      "part": "chivalry-and-enchantment"
+    },
+    "points": [
+      "Complete Nibelungenlied in clean, readable classic English translation",
+      "Compares Siegfried, Brunhild, and Hagen with the older Norse Völsunga Saga",
+      "Explores the chilling collision between Christian courtly ritual and pagan feud",
+      "Middle High German lexical notes on triuwe (loyalty), êre (honor), and fate",
+      "Engages Girard's escalating violence, Tolkien, Wagner, and medieval chivalry scholars"
+    ],
+    "cover": "the-nibelungenlied",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "chretien-arthurian-romances",
+    "title": "The Five Arthurian Romances",
+    "subtitle": "Erec and Enide, Cligés, Yvain, Lancelot, and Perceval the Story of the Grail",
+    "author": "Chrétien de Troyes",
+    "lead": [
+      "The twelfth-century French genius who invented Lancelot, Camelot, and the Grail: all five surviving Arthurian romances together, annotated on their Celtic mythic roots and medieval clash."
+    ],
+    "description": [
+      "Working at the glittering court of Marie de Champagne in the late twelfth century, Chrétien de Troyes took ancient Welsh and Breton tales and forged the single most enduring mythic world of medieval Europe. Here appear for the first time Lancelot the Knight of the Cart, the bleeding lance and shining Grail of <i>Perceval</i>, Yvain's grateful lion, and the high-wire tension between martial prowess, romantic devotion, and Christian conscience.",
+      "The notes trace Chrétien's debt to Celtic otherworld myth, examine why later Cistercian monks rewrote his world to condemn Lancelot and crown Galahad, and bring C. S. Lewis, Chesterton, and Julius Evola directly into the argument.",
+      "This book is No. 55 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 55,
+      "part": "chivalry-and-enchantment"
+    },
+    "points": [
+      "Gathers all five surviving Arthurian romances of Chrétien de Troyes in one volume",
+      "Traces Celtic otherworld motifs: the Fisher King, the Grail, and the Land of Gorre",
+      "Unpacks Lancelot's hesitation before the cart as a heroic code of daring and shame",
+      "Contrasts Chrétien's chivalric ethos with the later monastic Cistercian Grail Quest",
+      "Engages C. S. Lewis (Allegory of Love), Chesterton, Evola, and Loomis"
+    ],
+    "cover": "chretien-arthurian-romances",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "gawain-and-pearl-romances",
+    "title": "Sir Gawain and the Green Knight, Pearl, and Medieval Romances",
+    "subtitle": "The Gawain-Poet's Masterpieces with Sir Orfeo and the Fairy Realm",
+    "author": "The Gawain-Poet and Middle English Romancers",
+    "lead": [
+      "The pinnacle of English medieval enchantment: a giant green knight riding into Arthur's Christmas feast, the bereaved father's vision of Pearl, and Orpheus rescuing his queen from the Fairy King."
+    ],
+    "description": [
+      "On New Year's Day at Camelot, a giant rider dressed wholly in emerald green bursts through the hall doors bearing a holly bough and a gleaming battle-axe, challenging Arthur's knights to an ancient Celtic beheading game. Riding out through winter wilderness with the Virgin Mary painted inside his pentangle shield, Sir Gawain faces a test where courtesy, chastity, magic talismans, and confession collide.",
+      "Paired with the same poet's shimmering dream-vision <i>Pearl</i> and the haunting Middle English <i>Sir Orfeo</i> (which retells Orpheus and Eurydice as a knight rescuing his queen from the Fairy King's crystalline underworld), this volume captures medieval Christian enchantment at its absolute summit.",
+      "This book is No. 56 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 56,
+      "part": "chivalry-and-enchantment"
+    },
+    "points": [
+      "Combines Sir Gawain and the Green Knight, Pearl, and Sir Orfeo in one study edition",
+      "Illuminates the pentangle on Gawain's shield and the image of Mary inside it",
+      "Traces the Green Knight's beheading game back to the Irish tale Bricriu's Feast",
+      "Explores Sir Orfeo's breathtaking baptism of Greek myth into Celtic fairy lore",
+      "Engages Tolkien's Gawain lecture, C. S. Lewis, and medieval sacramental enchantment"
+    ],
+    "cover": "gawain-and-pearl-romances",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "malory-le-morte-darthur",
+    "title": "Le Morte d'Arthur",
+    "subtitle": "The Complete Chronicles of King Arthur, the Round Table, and the Fall of Camelot",
+    "author": "Sir Thomas Malory",
+    "lead": [
+      "Written in prison during the Wars of the Roses, Malory's sprawling masterpiece gathers the entire rise, Grail quest, betrayal, and ruin of King Arthur's Round Table."
+    ],
+    "description": [
+      "Composed by a knight-prisoner while England tore itself apart in the Wars of the Roses, Sir Thomas Malory's <i>Le Morte d'Arthur</i> is the great English summation of medieval chivalry. From Uther Pendragon and Merlin's enchantments through Excalibur, Tristan and Isolde, the Quest of the Holy Grail, and the catastrophic war between Arthur and Lancelot, Malory refuses to flatten his knights into cardboard saints.",
+      "Annotated for readers wrestling with why Camelot falls, the apparatus shows how Malory holds together fierce martial brotherhood, erotic tragedy, monastic penance, and the undying legend of the Once and Future King.",
+      "This book is No. 57 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 57,
+      "part": "chivalry-and-enchantment"
+    },
+    "points": [
+      "Complete twenty-one books of Malory's Le Morte d'Arthur from Caxton's edition",
+      "Notes trace how Malory condensed the vast French Vulgate Cycle into English prose",
+      "Explores Lancelot's split loyalty between earthly love, Arthur, and the Grail",
+      "Examines Camelot's collapse through Girard's mimetic rivalry and tragic honor",
+      "Glossary of late medieval armor, heraldry, chivalric oaths, and archaic English"
+    ],
+    "cover": "malory-le-morte-darthur",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "the-golden-legend",
+    "title": "The Golden Legend",
+    "subtitle": "Medieval Lives of the Saints, Miracles, Relics, Dragons, and Sacred Lore",
+    "author": "Jacobus de Voragine",
+    "lead": [
+      "The bestselling book of the Middle Ages after the Bible: St. George and the dragon, St. Christopher, St. Nicholas, desert hermits, exorcisms, relics, and the enchanted Catholic cosmos."
+    ],
+    "description": [
+      "If you want to know what medieval people actually imagined when they looked up at a cathedral window or walked to a local shrine, read <i>The Golden Legend</i>. Compiled around 1260 by the Dominican archbishop Jacobus de Voragine and translated into English by William Caxton, it was copied in more manuscripts than almost any book in Europe except Scripture.",
+      "Here St. George rides down the dragon, St. Margaret bursts from the belly of the beast, demons bargain with hermits, relics heal the sick, and the liturgical year pulses with visible supernatural power. Notes treat this enchanted world with historical seriousness through Peter Brown, Valerie Flint, and Newman's account of popular piety.",
+      "This book is No. 58 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 58,
+      "part": "chivalry-and-enchantment"
+    },
+    "points": [
+      "Presents the great medieval saints' lives in Caxton's luminous English prose",
+      "Includes St. George, St. Christopher, St. Anthony, St. Patrick, and St. Brendan",
+      "Notes trace how Christian saints' legends baptized ancient dragon and hero motifs",
+      "Illuminates medieval relics, sacred shrines, healing lore, and calendar feasts",
+      "Engages Peter Brown (Cult of the Saints), Eamon Duffy, Valerie Flint, and Chesterton"
+    ],
+    "cover": "the-golden-legend",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "benedict-and-keepers-of-the-west",
+    "title": "The Rule of St. Benedict and the Monks Who Kept the West",
+    "subtitle": "Benedict, Cassian, Cassiodorus, and the Balanced Order That Outlasted Rome",
+    "author": "St. Benedict, Cassian, and Cassiodorus",
+    "lead": [
+      "How Roman discipline survived the barbarian storm: St. Benedict's complete Rule paired with Gregory's miracle-filled Life of Benedict, Cassian, and Cassiodorus's monastic library charter."
+    ],
+    "description": [
+      "Critics who blame Christian asceticism for weakening Europe run straight into the brickwork of Monte Cassino. When imperial administration collapsed across the West, extreme world-hating sects burned themselves out and vanished. It was St. Benedict's balanced, remarkably humane Rule, joining prayer, manual labor, hospitality, and Roman order, that cleared forests, copied Virgil and Tacitus by candlelight, and laid the bedrock of medieval Europe.",
+      "Pairing the complete <i>Rule of St. Benedict</i> with Pope Gregory the Great's miracle-laden biography of Benedict, John Cassian on discernment, and Cassiodorus's blueprint for monastic scriptoria, this edition features John Henry Newman's celebrated essays on Benedictine civilization in the notes.",
+      "This book is No. 59 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 59,
+      "part": "chivalry-and-enchantment"
+    },
+    "points": [
+      "Complete Rule of St. Benedict paired with Gregory's Life of Benedict and Cassiodorus",
+      "Explores the irony that monastics preserved classical Rome's books and agriculture",
+      "Contrasts Benedictine stability and moderation with extreme ascetic sects that died",
+      "Latin lexical notes on stabilitas, conversatio morum, discretio, and Roman law echoes",
+      "Engages Newman's Mission of St. Benedict, Christopher Dawson, and Peter Brown"
+    ],
+    "cover": "benedict-and-keepers-of-the-west",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "twain-personal-recollections-joan-of-arc",
+    "title": "Personal Recollections of Joan of Arc",
+    "subtitle": "Mark Twain's Masterpiece of Peasant Mysticism, Fairy Lore, and Chivalric Courage",
+    "author": "Mark Twain",
+    "lead": [
+      "The book America's greatest skeptic spent twelve years researching and called the finest thing he ever wrote: a spellbound tribute to the peasant girl who lifted the siege of Orleans."
+    ],
+    "description": [
+      "Mark Twain spent twelve years combing the French trial records before writing <i>Personal Recollections of Joan of Arc</i>, and he told his friends it was worth all his other books combined. Opening beneath the haunted Fairy Tree of Domrémy where village children still sang to the elves, Twain follows an illiterate seventeen-year-old peasant girl who dons white armor, rallies a broken kingdom, breaks the siege of Orleans, crowns her king at Reims, and outduels sixty university theologians at her heresy trial.",
+      "Annotated directly against the 1431 Latin and French trial records, this edition explores why Joan of Arc became the ultimate modern test case for fairy tale, military genius, and genuine holiness.",
+      "This book is No. 60 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 60,
+      "part": "chivalry-and-enchantment"
+    },
+    "points": [
+      "Complete 1896 text of Twain's historical novel narrated by Joan's page Louis de Conte",
+      "Notes cross-check Twain's scenes against the real 1431 Rouen trial transcripts",
+      "Explores Domrémy's Fairy Tree where folk enchantment and heavenly voices met",
+      "Examines why a modern skeptic bowed in awe before medieval Catholic heroism",
+      "Engages Chesterton, Péguy, and medieval trial records on mysticism and war"
+    ],
+    "cover": "twain-personal-recollections-joan-of-arc",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "grimm-and-norse-fairy-tales",
+    "title": "Fairy Tales of the North: Grimm and the Norse Folk Cycles",
+    "subtitle": "Uncut Household Tales of the Brothers Grimm and Popular Tales from the Norse",
+    "author": "Brothers Grimm, Asbjørnsen, and Moe",
+    "lead": [
+      "Uncut, un-Disneyfied northern fairy tales from the Brothers Grimm and Norway's Asbjørnsen and Moe, read as surviving shards of ancient myth, enchantment, and peasant wisdom."
+    ],
+    "description": [
+      "Long before modern children's books sanded off their teeth, European fairy tales carried the living embers of ancient myth, dark forests, blood oaths, iron charms, and sudden grace. This edition brings together uncut selections from the Brothers Grimm's <i>Household Tales</i> and Asbjørnsen and Moe's <i>Popular Tales from the Norse</i>, from <i>East o' the Sun and West o' the Moon</i> and <i>The Juniper Tree</i> to cunning giants and enchanted castles.",
+      "Guided by J. R. R. Tolkien's <i>On Fairy-Stories</i>, G. K. Chesterton's <i>Ethics of Elfland</i>, and Jacob Grimm's own comparative mythology, the notes reveal how folk storytelling preserved the enchanted imagination of the Old World inside Christendom.",
+      "This book is No. 61 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 61,
+      "part": "chivalry-and-enchantment"
+    },
+    "points": [
+      "Uncut classic translations of key Grimm Household Tales and Norwegian troll tales",
+      "Notes trace surviving Odinic, dragon, and Indo-European motifs beneath folk plots",
+      "Engages Tolkien's On Fairy-Stories and Chesterton's Ethics of Elfland directly",
+      "Examines how Christian peasants wove angels, curses, and trolls into one cosmos",
+      "Includes Jacob Grimm's philological notes on folklore and ancestral memory"
+    ],
+    "cover": "grimm-and-norse-fairy-tales",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "celtic-fairy-and-folk-tales",
+    "title": "Celtic Fairy and Folk Tales: Yeats and the Island Cycles",
+    "subtitle": "Irish, Scottish, and Breton Lore of the Sidhe, Changelings, Saints, and Healing Wells",
+    "author": "W. B. Yeats, Joseph Jacobs, and Folk Collectors",
+    "lead": [
+      "Where Catholic holy wells sit ten paces from fairy thorn-trees: W. B. Yeats and Joseph Jacobs's finest Celtic folk tales, annotated on the surviving supernatural cosmos of the Atlantic edge."
+    ],
+    "description": [
+      "Along the misty western edge of Ireland, Scotland, and Brittany, the veil between the visible and invisible worlds never fully closed. Collected by a young W. B. Yeats and the folklorist Joseph Jacobs, these tales tell of the <i>Sidhe</i> riding out of hollow hills on Samhain eve, village priests battling pookas, holy wells that heal by saint and charm alike, and ancient kings sleeping beneath the heather.",
+      "Annotated on the fascinating borderland where pre-Christian Celtic cosmology survived inside peasant Catholicism, this edition shows why the Atlantic rim remained Europe's living reservoir of magic and wonder.",
+      "This book is No. 62 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 62,
+      "part": "chivalry-and-enchantment"
+    },
+    "points": [
+      "Gathers Yeats's Irish Peasantry folklore beside Joseph Jacobs's Celtic Fairy Tales",
+      "Explores the Sidhe (fallen angels or diminished gods), banshees, and healing wells",
+      "Notes trace how Irish and Scottish folklore merged pagan hills with Catholic shrines",
+      "Engages Yeats's own introductions beside Tolkien, Chesterton, and Valerie Flint",
+      "Distinguishes authentic rural oral collection from Victorian literary invention"
+    ],
+    "cover": "celtic-fairy-and-folk-tales",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "frazer-the-golden-bough",
+    "title": "The Golden Bough",
+    "subtitle": "A Study in Magic and Religion, with Critical Notes on Comparative Myth",
+    "author": "Sir James George Frazer",
+    "lead": [
+      "The monumental Victorian classic that put sacred kingship, dying-and-rising gods, and sympathetic magic at the center of modern debates over religion, read with sharp critical notes."
+    ],
+    "description": [
+      "Opening in the sacred grove of Diana at Lake Nemi, where a runaway slave-priest prowls day and night with drawn sword waiting for the challenger who will break a bough from the sacred tree and slay him, Sir James George Frazer's <i>The Golden Bough</i> swept across the world's myths, taboos, rain-charms, scapegoats, and vegetation gods.",
+      "Modern scholarship has dismantled Frazer's neat evolutionary ladder from magic to religion to science, yet his vast anthology of archaic ritual still shapes almost every internet debate about paganism and Christianity. This edition prints Frazer whole while testing his claims against real ancient witnesses, Chesterton, Girard, and modern anthropology.",
+      "This book is No. 63 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 63,
+      "part": "great-interpreters"
+    },
+    "points": [
+      "Complete 1922 edition of Frazer's landmark work on magic, taboo, and sacred kings",
+      "Notes clearly separate genuine ancient sources from Frazer's Victorian theories",
+      "Tests Frazer's dying-and-rising god thesis against Jonathan Z. Smith and Burkert",
+      "Pairs Frazer directly with Chesterton's The Everlasting Man and Girard's scapegoat",
+      "Explores Frazer's lasting influence on Eliot's Waste Land and modern myth criticism"
+    ],
+    "cover": "frazer-the-golden-bough",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "nietzsche-tragedy-morals-antichrist",
+    "title": "The Birth of Tragedy, On the Genealogy of Morals, and The Antichrist",
+    "subtitle": "Friedrich Nietzsche's Three Great Indictments of Christianity and Modernity",
+    "author": "Friedrich Nietzsche",
+    "lead": [
+      "Face the philosopher who started the modern war over Christianity and European heroism: three complete works unedited, answered in the notes by René Girard, Chesterton, and Newman."
+    ],
+    "description": [
+      "Every contemporary argument pitting pagan heroic vitality against Christian humility walks in Friedrich Nietzsche's footprints. This volume gathers the three works where Nietzsche built his full indictment: <i>The Birth of Tragedy</i> (Apollo, Dionysus, and archaic Greek grandeur), <i>On the Genealogy of Morals</i> (master morality versus slave revolt), and <i>The Antichrist</i> (his blazing final attack on Paul, priests, and the Cross).",
+      "Rather than shielding readers from Nietzsche or caricaturing him, the apparatus takes his deepest insights seriously, checks his classical philology against actual Greek and Latin texts, and stages the fierce counter-argument of René Girard, G. K. Chesterton, and John Henry Newman.",
+      "This book is No. 64 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 64,
+      "part": "great-interpreters"
+    },
+    "points": [
+      "Unites Birth of Tragedy, Genealogy of Morals, and The Antichrist in one volume",
+      "Prints Nietzsche's full case for aristocratic heroic ethics without censoring a line",
+      "Notes engage René Girard's 'Nietzscheism in reverse' on victims and scapegoats",
+      "Tests Nietzsche's philological claims against real Greek, Roman, and biblical texts",
+      "Brings Chesterton, Newman, Charles Taylor, and Julius Evola into direct dialogue"
+    ],
+    "cover": "nietzsche-tragedy-morals-antichrist",
+    "listed": "2026-12-29"
+  },
+  {
+    "slug": "spengler-decline-of-the-west",
+    "title": "The Decline of the West",
+    "subtitle": "Form, Actuality, and the Life-Cycles of High Cultures (Abridged Study Edition)",
+    "author": "Oswald Spengler",
+    "lead": [
+      "Oswald Spengler's seismic diagnosis of how vigorous heroic cultures harden into rootless megacities and Caesarism, read beside Augustine, Gibbon, Christopher Dawson, and Charles Taylor."
+    ],
+    "description": [
+      "Published in the wreckage of 1918, Oswald Spengler's <i>The Decline of the West</i> shattered linear Victorian optimism by arguing that high cultures are living organisms passing through spring, summer, autumn, and winter. From the mythic spring of Homer and medieval cathedrals, every civilization hardens into money-ruled metropolises, intellectual exhaustion, and the return of raw Caesarism.",
+      "Set in a clean, chapter-preserved study abridgment with every omission marked, this edition tests Spengler's breathtaking historical sweep against Augustine's <i>City of God</i>, Christopher Dawson, René Girard, and John Henry Newman's vision of a faith that outlives empires.",
+      "This book is No. 65 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 65,
+      "part": "great-interpreters"
+    },
+    "points": [
+      "Clean division-cut study edition of Atkinson's classic 1926 and 1928 translation",
+      "Explains Spengler's Apollonian, Magian, and Faustian soul-types and culture-winter",
+      "Tests Spengler's organic determinism against Newman's living development of faith",
+      "Compares Spengler's Caesarism with Polybius, Tacitus, Gibbon, and Augustine",
+      "Engages Christopher Dawson, Evola, Girard, and Charles Taylor on Western crisis"
+    ],
+    "cover": "spengler-decline-of-the-west",
+    "listed": "2026-12-29"
   }
 ]

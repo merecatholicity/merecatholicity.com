@@ -22,12 +22,15 @@ test('the host picks the storefront', async () => {
   assert.equal(await path('https://lerinspress.com/titles/x/'), '/titles/x/');
   assert.equal(await path('https://americanpaperbacks.com/titles/x/'), '/_america/titles/x/');
   assert.equal(await path('https://americanpaperbacks.com/'), '/_america/');
+  assert.equal(await path('https://oldworldlibrary.com/titles/x/'), '/_oldworld/titles/x/');
+  assert.equal(await path('https://oldworldlibrary.com/'), '/_oldworld/');
 });
 
 test("the view's folder is no address on either host", async () => {
-  for (const p of ['/_america', '/_america/', '/_america/titles/x/']) {
+  for (const p of ['/_america', '/_america/', '/_america/titles/x/', '/_oldworld', '/_oldworld/', '/_oldworld/titles/x/']) {
     assert.equal(await path('https://lerinspress.com' + p), '/no-such-page');
     assert.equal(await path('https://americanpaperbacks.com' + p), '/_america/no-such-page');
+    assert.equal(await path('https://oldworldlibrary.com' + p), '/_oldworld/no-such-page');
   }
 });
 
