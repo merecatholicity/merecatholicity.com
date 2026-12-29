@@ -5712,9 +5712,14 @@
     ],
     "description": [
       "A documentary edition: the writers of the period speak in their own words, on race and slavery among other things, printed as written for study. Their views are their own.",
-      "Abraham Lincoln governed from Washington from the special session of Congress of July 4, 1861 until his death on April 15, 1865. In 1862 he urged gradual, compensated emancipation on Congress and the border states. He suspended the writ of habeas corpus, and the arrest of Clement L. Vallandigham in 1863 drew protests from Democrats in New York and Ohio. In July 1864 he declined to sign the Wade-Davis bill and answered the Confederate agents at Niagara Falls with a paper beginning \"To whom it may concern,\" and that November he was reelected.",
-      "This volume prints Lincoln's special messages, vetoes, proclamations and orders, his letters to governors, generals and public men, and his speeches in chronological order from July 1861 to his last public address of April 11, 1865. Among them are the letter to Horace Greeley, the Corning letter on arrests, the Gettysburg Address and the Proclamation of Amnesty and Reconstruction. Each piece is whole, from Richardson's <i>Messages and Papers of the Presidents</i>, Nicolay and Hay's <i>Abraham Lincoln: Complete Works</i> and McPherson's <i>Political History</i>, less the papers No. 17 prints. It is matched with No. 29, <i>The Official Papers of Jefferson Davis</i>.",
-      "This book is No. 20 of Lérins America, Volume 4 of The Union in Their Own Words."
+      "Abraham Lincoln's papers as President run here from July 1861 to his last public address, on 11 April 1865. They are messages to Congress, vetoes, proclamations, orders, letters, speeches and memoranda, arranged by year. Some of the orders and notices are signed by Edwin M. Stanton, William H. Seward, Gideon Welles and others of his government.",
+      "In 1862 Lincoln asked Congress to aid any state that would adopt \"gradual abolishment of slavery,\" and he told the border states' members of Congress that if the war went on long it would end slavery there \"by mere friction and abrasion.\" In August he urged a committee of free Black men to lead a colony in Central America. \"It is better for us both, therefore, to be separated,\" he said. Eight days later he wrote to Horace Greeley, \"My paramount object in this struggle is to save the Union, and is not either to save or to destroy slavery.\"",
+      "That September he made persons \"guilty of any disloyal practice affording aid and comfort to rebels\" subject to martial law. The arrest of Clement L. Vallandigham in 1863 drew protests from Democrats at Albany and in Ohio, and their letters, signed by Erastus Corning and Matthew Birchard, are printed with Lincoln's replies. \"Must I shoot a simple-minded soldier boy who deserts,\" he asked Corning, \"while I must not touch a hair of a wily agitator who induces him to desert?\" He refused Governor Horatio Seymour's request to suspend the draft in New York. His order of 30 July 1863 promises Black soldiers taken prisoner the same protection as white soldiers. It says that \"for every soldier of the United States killed in violation of the laws of war a rebel soldier shall be executed.\"",
+      "When he gave Joseph Hooker the Army of the Potomac, he wrote him a letter that lists Hooker's faults. To George G. Meade he wrote, \"Your golden opportunity is gone,\" and never sent the letter. The Gettysburg Address is here, with its call for \"a new birth of freedom,\" and so is the letter to Mrs. Bixby.",
+      "The papers of 1864 include the reasons he gave for not signing the Wade-Davis bill on Reconstruction, and the paper for the Confederates at Niagara Falls addressed \"To whom it may concern.\" To A. G. Hodges of Kentucky he wrote, \"If slavery is not wrong, nothing is wrong.\" On 23 August he set down that \"it seems exceedingly probable that this administration will not be reëlected.\"",
+      "In February 1865 he drafted a message asking Congress for four hundred million dollars to pay the slave states for their slaves if the fighting stopped. His Cabinet disapproved it, and he put it away. In his last address he said that he would prefer the vote to be given to some Black men, \"the very intelligent\" and \"those who serve our cause as soldiers.\"",
+      "His two inaugural addresses, his message to Congress of 4 July 1861, his annual messages and the Emancipation Proclamations are in <i>Union State Papers</i>, Volume 1 of the set.",
+      "This is Volume 4 of The Union in Their Own Words and No. 20 of American Paperbacks. Its companion is <i>The Official Papers of Jefferson Davis</i>, Volume 4 of The Confederacy in Their Own Words."
     ],
     "contents": [
       {
@@ -5821,15 +5826,29 @@
       {
         "items": [
           "Glossary",
-          "Index of Names"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on Lincoln's presidency and the Congress",
-      "Notes on persons, places, acts of Congress and military events",
-      "A glossary of names and terms",
-      "An index of names"
+      "A new introduction on Lincoln, his presidency and the papers",
+      "A headnote to each of the seventy pieces",
+      "More than 1,500 notes on people, places, laws, battles and older words",
+      "A glossary of some 900 names and terms",
+      "Translations of Latin and French words and phrases",
+      "An index of Scripture"
+    ],
+    "backCover": "the-official-papers-of-abraham-lincoln-back",
+    "gallery": [
+      {
+        "src": "aplus/the-official-papers-of-abraham-lincoln/01-spread-01.webp",
+        "alt": "Pages 174 and 175, Lincoln's reply of September 1862 to a committee from the religious denominations of Chicago on a proclamation of emancipation, with the Editors' notes"
+      },
+      {
+        "src": "aplus/the-official-papers-of-abraham-lincoln/02-spread-02.webp",
+        "alt": "Pages 480 and 481, Lincoln's speech at the Sanitary Fair in Philadelphia in June 1864 on when the war is to end, with the Editors' notes"
+      }
     ]
   },
   {
