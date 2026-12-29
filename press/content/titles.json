@@ -6090,9 +6090,14 @@
     ],
     "description": [
       "A documentary edition: the writers of the period speak in their own words, on race and slavery among other things, printed as written for study. Their views are their own.",
-      "Elizabeth Keckley, born enslaved in Virginia, bought her freedom and became Mary Todd Lincoln's dressmaker in Washington. Louisa May Alcott nursed at the Union Hotel Hospital in Georgetown in the winter of 1862, and Katharine Prescott Wormeley served on the Sanitary Commission's hospital transports. Harriet Beecher Stowe wrote her reply to the women of Britain in November 1862, and Julia Ward Howe wrote her hymn in Washington in 1861. Charlotte Forten taught freed people on St. Helena Island, and Susie King Taylor, born enslaved in Georgia, served with the 1st South Carolina Volunteers.",
-      "This volume prints in full Keckley's <i>Behind the Scenes</i> (1868), Alcott's <i>Hospital Sketches</i> (1863), Wormeley's <i>The Other Side of War</i> (1889), Stowe's <i>Reply</i> and Howe's <i>Battle Hymn of the Republic</i> from the <i>Atlantic Monthly</i>, Forten's <i>Life on the Sea Islands</i> (1864) and Taylor's <i>Reminiscences of My Life in Camp</i> (1902). It is matched with No. 33, <i>Women of the Confederacy</i>.",
-      "This book is No. 24 of Lérins America, Volume 8 of The Union in Their Own Words."
+      "Seven women of the Union side write of slavery and the Civil War in memoirs, hospital sketches, letters, essays and a hymn.",
+      "Elizabeth Keckley was born in slavery in Virginia, bought her freedom in 1855 and in 1861 became Mary Lincoln's dressmaker. <i>Behind the Scenes</i> (1868) tells of her years in slavery and in the White House. When a schoolmaster ordered her to undress for a whipping, she answered, \"Nobody has a right to whip me but my own master, and nobody shall do so if I can prevent it.\" He tied her hands and flogged her. At the White House she helped to dress the body of Willie, the Lincolns' young son, and Mary Lincoln sent for her on the night the President was shot. The appendix prints letters that Mary Lincoln wrote to her in 1867 and 1868.",
+      "Louisa May Alcott, who later wrote <i>Little Women</i>, nursed the wounded of Fredericksburg at an army hospital in Georgetown until typhoid pneumonia sent her home. Told to wash the men just brought in, she writes, \"If she had requested me to shave them all, or dance a hornpipe on the stove funnel, I should have been less staggered.\" The text is that of the first edition of <i>Hospital Sketches</i> (1863).",
+      "Katharine Prescott Wormeley's letters, published as <i>The Other Side of War</i> (1889), come from the hospital boats of the United States Sanitary Commission in the Peninsular Campaign of 1862. She wrote that May that \"no one can tell how sweet it is to be the drop of comfort to so much agony.\" Arnold A. Rand, William P. Shreve and Henry Stone signed the book's prefatory note for the Loyal Legion, a society of Union officers.",
+      "Harriet Beecher Stowe, the author of <i>Uncle Tom's Cabin</i>, answered an address against slavery from the women of Britain. Her <i>Reply</i> of November 1862 asks them, \"Sisters, what have <i>you</i> done, and what do you mean to do?\" Julia Ward Howe says that she woke before dawn in Washington in November 1861 and wrote the \"Battle Hymn of the Republic\" in the half dark. <i>The Atlantic Monthly</i> printed its five stanzas in February 1862.",
+      "Charlotte Forten, a Black teacher from Philadelphia, taught freed children on St. Helena Island, South Carolina. Her \"Life on the Sea Islands\" (1864) says of them, \"I never before saw children so eager to learn.\" The poet John Greenleaf Whittier wrote the letter at its head.",
+      "Susie King Taylor, born in slavery in Georgia, was laundress, nurse and teacher to the First South Carolina Volunteers. \"I gave my services willingly for four years and three months without receiving a dollar,\" she writes in her <i>Reminiscences</i> (1902). Thomas Wentworth Higginson, who had commanded the regiment, wrote the introduction to her book, and C. T. Trowbridge, the regiment's last commander, wrote the letter that follows it.",
+      "This is Volume 8 of The Union in Their Own Words and No. 24 of American Paperbacks. Its companion is <i>Women of the Confederacy</i>, Volume 8 of The Confederacy in Their Own Words."
     ],
     "contents": [
       {
@@ -6131,15 +6136,29 @@
       {
         "items": [
           "Glossary",
-          "Index of Names"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on the writers and how each text came to print",
-      "Notes on the persons, places and events the writers name",
-      "A glossary of names and terms",
-      "An index of names"
+      "A new introduction to Alcott, Stowe, Keckley and four more Civil War writers",
+      "A headnote to each of the seven works",
+      "Nearly 1,600 notes on people, places, battles, books and older words",
+      "A glossary of some 1,200 names and terms",
+      "Translations of French, Latin and Italian words and phrases",
+      "An index of Scripture"
+    ],
+    "backCover": "women-of-the-union-back",
+    "gallery": [
+      {
+        "src": "aplus/women-of-the-union/01-spread-01.webp",
+        "alt": "Pages 34 and 35, where Keckley's Behind the Scenes turns to her introduction to Mrs. Lincoln, with notes at the foot"
+      },
+      {
+        "src": "aplus/women-of-the-union/02-spread-02.webp",
+        "alt": "Pages 468 and 469 of Susie King Taylor's Reminiscences, where the chapter on her childhood begins, with notes at the foot"
+      }
     ]
   },
   {
