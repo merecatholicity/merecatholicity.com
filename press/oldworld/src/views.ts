@@ -59,12 +59,12 @@ export const partId = (c: Collection, part: string) => `${shortSlug(c)}-${part}`
 export interface Section { id: string; name: string; short: string; roman: string; tagline?: string; c: Collection; partSlug: string; slots: Slot[] }
 
 const SHORT: Record<string, string> = {
-  "baptism-of-the-old-world": "The Baptism Reader",
+  "baptism-of-the-old-world": "Baptism Reader",
   "indo-european-inheritance": "Indo-European",
-  "classical-world": "Classical World",
-  "ancient-near-east": "Near East & Mysteries",
-  "chivalry-and-enchantment": "Chivalry & Magic",
-  "great-interpreters": "Great Interpreters",
+  "classical-world": "Classical",
+  "ancient-near-east": "Near East",
+  "chivalry-and-enchantment": "Chivalry",
+  "great-interpreters": "Interpreters",
 };
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
@@ -305,7 +305,7 @@ const card = ({ t, c }: Slot) => html`<li class="card">
   <a class="card-link" href="/titles/${t.slug}/">
     ${cover(t, "(max-width: 600px) 45vw, 230px")}
     ${t.collection?.slug === c.slug && t.collection.no !== undefined ? html`<span class="card-no">No. ${t.collection.no}</span>`
-      : html`<span class="card-no card-cross">Lérins Pillar</span>`}
+      : html`<span class="card-no card-cross">Lérins Press</span>`}
     <span class="card-title">${t.title}</span>
     ${t.subtitle ? html`<span class="card-sub">${t.subtitle}</span>` : nothing}
     ${t.author ? html`<span class="card-author">${t.author}</span>` : nothing}
@@ -320,7 +320,6 @@ const anchor = (id: string, name: string) => html`<a class="anchor" href="#${id}
 
 const section = (x: Section) => html`<section class="collection" aria-labelledby=${x.id}>
   <div class="shelf-head-wrap">
-    ${x.roman ? html`<p class="shelf-roman">Shelf ${x.roman}</p>` : nothing}
     <div class="head-line head-line-c"><h2 class="collection-head" id=${x.id}>${x.name}</h2>${anchor(x.id, x.name)}</div>
     ${x.tagline ? html`<p class="collection-tag">${x.tagline}</p>` : nothing}
   </div>
@@ -332,7 +331,7 @@ const searchButton = (cls: string) => html`<button class=${cls} type="button" da
   stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><span
   class="search-btn-text">Search</span><kbd aria-hidden="true">/</kbd></button>`;
 
-const modeButton = () => html`<button class="mode-btn" type="button" data-mode-switch aria-label="Switch between obsidian dark and parchment light"
+const modeButton = () => html`<button class="mode-btn" type="button" data-mode-switch aria-label="Switch between dark and light theme"
   ><svg class="mode-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path
   d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg><svg
   class="mode-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z"/></svg></button>`;
@@ -374,7 +373,7 @@ function featured(cat: Catalogue): TemplateResult {
   if (!items.length) return html``;
   const n = items.length;
   return html`<section class="featured" id="featured" aria-roledescription="carousel" aria-labelledby="featured-head">
-    <h2 class="rule-head" id="featured-head"><span>Featured Reader and Pillars</span></h2>
+    <h2 class="rule-head" id="featured-head"><span>Featured editions</span></h2>
     <div class="featured-track" tabindex="0" aria-live="off">
       ${items.map((t, i) => {
         const href = `/titles/${t.slug}/`;
@@ -385,12 +384,12 @@ function featured(cat: Catalogue): TemplateResult {
             ${cover(t, "(max-width: 720px) 34vw, 290px", i === 0)}</a>
           <div class="slide-text">
             <p class="slide-kicker">${[t.set ? `${t.set.name} · ${t.set.volume}` : (c ? seriesLine(t, cat) : ""),
-              saleLink(t) ? "Available now" : "Flagship Edition"].filter(Boolean).join(" · ")}</p>
+              saleLink(t) ? "Available now" : ""].filter(Boolean).join(" · ")}</p>
             <h3 class="slide-title"><a href=${href}>${t.title}</a></h3>
             ${t.subtitle ? html`<p class="slide-sub">${t.subtitle}</p>` : nothing}
             ${t.author ? html`<p class="slide-author">${t.author}</p>` : nothing}
             ${t.lead[0] ? html`<p class="slide-lead">${t.lead[0]}</p>` : nothing}
-            <p class="slide-actions">${firstBuy(t)}<a class="slide-more" href=${href}>Examine this edition</a></p>
+            <p class="slide-actions">${firstBuy(t)}<a class="slide-more" href=${href}>About this book</a></p>
           </div>
         </article>`;
       })}
@@ -409,22 +408,12 @@ function home(cat: Catalogue, shown: number): TemplateResult {
   const all = sections(cat);
   return html`
     <section class="hero">
-      <div class="hero-crest-wrap">
-        <img class="hero-crest" src="/oldworld/brand/crest-400.webp" width="148" height="148" alt="Old World Library crest: rooted world tree, classical column, and broadsword" fetchpriority="high" decoding="async">
-      </div>
-      <p class="hero-imprint">A Subdivision of <a href=${press.parent.url}>${press.parent.name}</a></p>
       <h1 class="hero-name" tabindex="-1">${press.name}</h1>
-      <div class="hero-ornament" aria-hidden="true"><span></span><i></i><span></span></div>
       <p class="hero-tag">${press.tagline}</p>
       ${press.lead ? html`<p class="hero-lead">${press.lead}</p>` : nothing}
       <figure class="hero-frieze">
-        <img src="/oldworld/brand/hero-frieze.webp" width="1536" height="440" alt="Engraved bronze panoramic frieze from Mesopotamian ziggurat and Greek columns to Viking longship, Benedictine abbey, and knightly Grail spire" fetchpriority="high" decoding="async">
+        <img src="/oldworld/brand/hero-frieze.webp" width="1536" height="440" alt="Engraved frieze spanning antiquity and medieval Christendom" fetchpriority="high" decoding="async">
       </figure>
-      <div class="hero-pillars" aria-label="Editorial pillars">
-        <span>Let the ancients speak</span>
-        <span>Let the mystics teach</span>
-        <span>Let the warriors do battle</span>
-      </div>
     </section>
     ${featured(cat)}
     ${menu(cat)}
@@ -518,7 +507,7 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
   const inside = firstSpread < 0 ? -1 : firstSpread + (t.backCover ? 2 : 1);
   return html`
     <nav class="back" aria-label="Back">
-      <a href="/#books">Back to All Books</a>
+      <a href="/#books">Back to all books</a>
       ${at ? html`<a href="/#${at.id}">Back to ${at.short}</a>` : nothing}
     </nav>
     <article class="book">
@@ -585,7 +574,7 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
           t.points.map(p => html`<li>${prose(p)}</li>`)}</ul>` : nothing}${t.description.map(p => html`<p>${prose(p)}</p>`)}</div>`
           : nothing}
         ${t.authorities?.length ? html`<details class="book-authorities">
-          <summary>Selected Works Cited</summary>
+          <summary>Selected works cited</summary>
           <div class="book-authorities-list">${t.authorities.map(g => html`
             <div class="book-authorities-group">
               <h3>${g.field}</h3>
@@ -614,7 +603,7 @@ function about(cat: Catalogue): TemplateResult {
       <h1 tabindex="-1">About ${press.name}</h1>
       ${press.about.map(p => html`<p>${siteLinked(p)}</p>`)}
       <blockquote class="motto"><p>${press.motto.english}</p><cite>${press.motto.source}</cite></blockquote>
-      <p class="about-close"><a href="/#books">Explore the six shelves of ${press.name}</a></p>
+      <p class="about-close"><a href="/#books">Browse the catalogue</a></p>
     </article>`;
 }
 
@@ -646,7 +635,7 @@ const contact = () => html`<article class="prose contact">
 const signup = (away = false) => html`<section class="signup" aria-labelledby="signup-head"
   data-away=${away ? "" : nothing}>
   <button type="button" class="signup-close" aria-label="Close">×</button>
-  <h2 class="rule-head" id="signup-head"><span>Dispatches from the Library</span></h2>
+  <h2 class="rule-head" id="signup-head"><span>New books by email</span></h2>
   <div class="signup-card">
     <form id="press-list" class="signup-form" action="https://contact-api.merecatholicity.com/subscribe" method="POST">
       <div class="signup-row">
@@ -736,7 +725,7 @@ export function page(route: Route, cat: Catalogue, shown = FIRST_SECTIONS): Temp
     : missing();
   const here = (...k: Route["kind"][]) => k.includes(route.kind) ? "page" : nothing;
   const links = () => html`
-    <a href="/" aria-current=${here("home")}>Library</a>
+    <a href="/" aria-current=${here("home")}>Books</a>
     <a href="/about/" aria-current=${here("about")}>About</a>
     <a href="/contact/" aria-current=${here("contact")}>Contact</a>`;
   return html`
@@ -759,7 +748,7 @@ export function page(route: Route, cat: Catalogue, shown = FIRST_SECTIONS): Temp
     <footer class="colophon">
       <img class="colophon-crest" src="/oldworld/brand/crest-144.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
       <p class="colophon-name">${press.name}</p>
-      <p class="colophon-parent">A Subdivision of <a href=${press.parent.url}>${press.parent.name}</a></p>
+      <p class="colophon-parent">An imprint of <a href=${press.parent.url}>${press.parent.name}</a></p>
       ${press.lead ? html`<p class="colophon-lead">${press.lead}</p>` : nothing}
       <nav class="colophon-links" aria-label="Footer">${links()}<button
         type="button" class="colophon-search" data-search>Search</button></nav>

@@ -2,7 +2,7 @@
   "url": "https://oldworldlibrary.com",
   "name": "Old World Library",
   "tagline": "From the Steppe to the Grail",
-  "lead": "The epics, myths, histories, chronicles, and romances of antiquity and Christendom, whole and unbowdlerized, with ancient-language philology, Vulgate and Septuagint witnesses, and live debate.",
+  "lead": "Editions of the epics, myths, histories, chronicles, and romances of antiquity and medieval Christendom, printed whole with philological and historical notes.",
   "motto": {
     "latin": "",
     "english": "In a higher world it is otherwise, but here below to live is to change, and to be perfect is to have changed often.",
@@ -13,8 +13,8 @@
     "url": "https://lerinspress.com"
   },
   "about": [
-    "Old World Library puts the founding epics, myths, histories, chronicles, and romances of the pre-Christian world and medieval Christendom into uniform, collector-grade study editions. From the Rigveda, the Avesta, Gilgamesh, Homer, and the Eddas through Livy, Tacitus, Julian the Apostate, and Gibbon to Beowulf, the Heliand, the Rule of St. Benedict, Chrétien de Troyes, and the fairy tales of the North, every volume lets the ancients speak without modern scolding.",
-    "Headlining the library is the five-volume documentary reader The Baptism of the Old World: From the Steppe to the Grail, which sets pre-Christian sacred texts, Roman critics, pagan autopsies of Rome's fall, Benedictine keepers, Germanic conversion epics, and Arthurian chivalry face to face. Every edition draws on Latin Vulgate and Septuagint biblical witnesses, ancient-language lexicons, historical-critical specialists, John Henry Newman's principle of assimilative power, and direct debate with Nietzsche, Evola, Girard, Taylor, Chesterton, and Tolkien.",
+    "Old World Library publishes annotated editions of the epics, myths, histories, chronicles, and romances of antiquity and medieval Christendom. The catalogue moves from the Rigveda, the Avesta, Gilgamesh, Homer, and the Eddas through Livy, Tacitus, Julian the Apostate, and the Rule of St. Benedict to Beowulf, the Heliand, Chrétien de Troyes, northern European folk tales, and Gibbon.",
+    "At the head of the series stands the five-volume documentary reader The Baptism of the Old World: From the Steppe to the Grail, pairing pre-Christian sacred and heroic texts with Roman critics, patristic replies, monastic chronicles, and chivalric romances. Notes draw on the Latin Vulgate and Septuagint, ancient-language lexicons, historical scholarship, and John Henry Newman's account of doctrinal development.",
     "Old World Library is an imprint of Lérins Press."
   ],
   "privacy": [
@@ -52,7 +52,7 @@
       "tagline": "Antiquity, myth, empire, and the baptism of the Old World",
       "accent": "#d4a954",
       "about": [
-        "Six shelves spanning the ancient and medieval world, headlined by the five-volume documentary reader The Baptism of the Old World: From the Steppe to the Grail."
+        "Annotated editions spanning the ancient and medieval world, headed by the five-volume documentary reader The Baptism of the Old World: From the Steppe to the Grail."
       ]
     }
   ],
