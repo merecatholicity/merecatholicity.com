@@ -3854,20 +3854,35 @@
       "The rule for monks written by Benedict of Nursia at Monte Cassino in the sixth century, with the account of his life in the second book of the Dialogues of Gregory the Great."
     ],
     "description": [
-      "Benedict of Nursia left his studies at Rome for a hermit’s life at Subiaco and later founded the monastery of Monte Cassino, where he died about 547. He wrote the <i>Rule</i> there, drawing on earlier monastic writings, among them the Rule of the Master, Cassian and Basil. It orders a common life of prayer, work and reading under an abbot who holds the place of Christ in the monastery, with moderation in food, sleep and discipline, and it treats obedience, silence and humility, the Divine Office by day and night, the correction of faults, the reception of guests and the choice of an abbot. It opens, “Listen, O my son, to the precepts of thy master, and incline the ear of thy heart,” and in its last chapter calls itself a rule for beginners.",
-      "This edition prints the <i>Rule</i> in the translation of Boniface Verheyen, a monk of St. Benedict’s Abbey in Atchison, Kansas, in the edition of 1949. With it is the account of Benedict’s life in the second book of Gregory the Great’s <i>Dialogues</i>, from the English translation of 1608 as edited by Edmund G. Gardner in 1911.",
-      "This book is No. 15 of Lérins Fathers."
+      "At Monte Cassino in the second quarter of the sixth century, St. Benedict of Nursia wrote his <i>Rule</i> in a Prologue and seventy-three chapters for monks living in community under an abbot. Calling the monastery a school of the Lord’s service, he arranges the monk’s day around the eight daily offices of prayer, spiritual reading and manual labor. He sets out twelve degrees of humility, graded discipline, hospitality to guests, a year-long novitiate, and a written vow of stability, conversion of morals and obedience. More than fifty years later, amid Lombard raids and siege in 593 and 594, St. Gregory the Great recorded Benedict’s life and miracles in the second book of his <i>Dialogues</i>. Drawn from four of Benedict’s disciples, its opening paragraph and thirty-eight chapters follow him from Rome to his cave at Subiaco and his monastery at Monte Cassino. They recount his rebuke of the Ostrogothic king Totila, his last night with his sister Scholastica, his vision of the world under one sunbeam, and his death.",
+      "This edition prints <i>The Holy Rule of St. Benedict</i> in the translation of Boniface Verheyen, O.S.B., of St. Benedict’s Abbey, Atchison, Kansas (first published 1902, 1949 edition). <i>The Life of St. Benedict</i> prints Book II of <i>The Dialogues of Saint Gregory</i> in P. W.’s English translation (imprint Paris, 1608), edited with notes by Edmund G. Gardner (London, Philip Lee Warner, 1911). Gardner’s 1911 notes and the edition’s Scripture footnotes print with the <i>Life</i>, and the 1911 page numbers (pages 51 to 101) are marked in the text so his cross-references can be followed.",
+      "The editors’ notes are set apart from the 1911 edition’s notes. They explain persons, places, monastic offices, liturgical hours, Latin and other foreign terms, historical dates and patristic parallels. Cited Scripture passages are quoted from the Douay-Rheims Bible, with King James Version book, psalm or verse references in brackets where naming or numbering differs. The Doctrinal Index gathers passages of both works under doctrinal headings, marking explicit treatments in regular type and implicit passages in italic.",
+      "The introduction covers the lives of Benedict and Gregory, sixth-century Italy, the contents of both works and the history of the texts. It also surveys their reception across Roman Catholic, Eastern Orthodox, Anglican, Lutheran, Reformed and modern historical readings.",
+      "No. 15 of Lérins Fathers, from Lérins Press."
     ],
     "points": [
-      "A new introduction on Benedict, the <i>Rule</i> and the <i>Life</i>",
-      "Explanatory notes on the persons, places, offices and customs they name",
-      "A glossary of names and terms",
-      "An index of Scripture"
+      "A new introduction on the Rule, Gregory’s Life and their reception",
+      "More than 400 explanatory notes on people, monastic terms and Scripture",
+      "A glossary of some 150 names and terms",
+      "Translations of Latin, Greek, Italian, German, Hebrew and Aramaic phrases",
+      "An index of Scripture",
+      "A Doctrinal Index grouping teachings and allusions by topic"
     ],
     "alsoIn": [
       {
         "collection": "lerins-devotions",
         "part": "early"
+      }
+    ],
+    "backCover": "the-holy-rule-of-st-benedict-back",
+    "gallery": [
+      {
+        "src": "aplus/the-holy-rule-of-st-benedict/01-spread-01.webp",
+        "alt": "Facing pages from the Prologue of the Holy Rule of St. Benedict with footnotes on Psalm numbering and patristic usage"
+      },
+      {
+        "src": "aplus/the-holy-rule-of-st-benedict/02-spread-02.webp",
+        "alt": "Facing pages from Gregory the Great's Life of St. Benedict (Chapters Two and Three) with editorial footnotes"
       }
     ]
   },
