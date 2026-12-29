@@ -17415,7 +17415,6 @@
     "subtitle": "The Sefer ha-Yashar, a Hebrew Retelling of Genesis to Judges, in the English Translation of 1840",
     "author": "Moses Samuel (1840), translator · Revised by the Editors of Lérins Press",
     "format": "Paperback",
-    "tbd": true,
     "listed": "2026-11-29",
     "cover": "book-of-jasher",
     "collection": {
@@ -17486,7 +17485,7 @@
         "scholars": [
           "<i>The Ante-Nicene Fathers</i>, Vols. I to IX, ed. Alexander Roberts and James Donaldson. Buffalo: Christian Literature Publishing Company, 1885 to 1887.",
           "Bauer, Walter, and Frederick William Danker, rev. <i>A Greek-English Lexicon of the New Testament and Other Early Christian Literature</i> (BDAG, 3rd ed.). Chicago: University of Chicago Press, 2000.",
-          "<i>The Book of Jasher, Referred to in Joshua and Second Samuel, Faithfully Translated from the Original Hebrew into English</i> (attributed to Moses Samuel of Liverpool). New York: M. M. Noah and A. S. Gould, 1840 (first issue; reset and reprinted by J. H. Parry, Salt Lake City, 1887).",
+          "<i>The Book of Jasher, Referred to in Joshua and Second Samuel, Faithfully Translated from the Original Hebrew into English</i> (attributed to Moses Samuel of Liverpool). New York: M. M. Noah and A. S. Gould, 1840 (first issue, reset and reprinted by J. H. Parry, Salt Lake City, 1887).",
           "Brown, Francis, S. R. Driver, and Charles A. Briggs. <i>A Hebrew and English Lexicon of the Old Testament</i> (BDB). Oxford: Clarendon Press, 1906.",
           "Friedlander, Gerald, trans. <i>Pirkê de Rabbi Eliezer</i> (cited as Friedlander 1916). London: Kegan Paul, Trench, Trubner and Co., 1916.",
           "Gesenius, Wilhelm, E. Kautzsch, and A. E. Cowley. <i>Gesenius' Hebrew Grammar</i> (GKC, 2nd English ed.). Oxford: Clarendon Press, 1910.",
@@ -17511,12 +17510,12 @@
       {
         "field": "Modern Scholarship",
         "scholars": [
-          "Gary A. Anderson. <i>The Genesis of Perfection: Adam and Eve in Jewish and Christian Imagination</i>. First edition. Louisville, Kentucky: Westminster John Knox Press, 2001.",
-          "James H. Charlesworth, ed. <i>The Old Testament Pseudepigrapha, Volume 2: Expansions of the \"Old Testament\" and Legends, Wisdom and Philosophical Literature, Prayers, Psalms, and Odes, Fragments of Lost Judeo-Hellenistic Works</i>. Vol. 2 of 2, First Edition. Garden City, New York: Doubleday and Company, 1985.",
-          "Jean Daniélou, trans. and ed. John A. Baker. <i>The Theology of Jewish Christianity</i>. First English edition: a revised and rearranged translation of the French edition of 1958 (Théologie du judéo-christianisme). London: Darton, Longman and Todd, 1964.",
-          "James L. Kugel. <i>Traditions of the Bible: A Guide to the Bible As It Was at the Start of the Common Era</i>. Revised edition of <i>The Bible As It Was</i> (1997). Cambridge, Massachusetts, and London: Harvard University Press, 1998.",
-          "James C. VanderKam, edited by Sidnie White Crawford. <i>Jubilees: A Commentary on the Book of Jubilees (vol. 1: Chapters 1-21; vol. 2: Chapters 22-50)</i>. first edition; both volumes in one file. Minneapolis: Fortress Press (an imprint of 1517 Media), 2018.",
-          "N. T. Wright. <i>The New Testament and the People of God (Christian Origins and the Question of God, Volume One)</i>. First edition. London: SPCK (Society for Promoting Christian Knowledge), 1992."
+          "Anderson, Gary A. <i>The Genesis of Perfection: Adam and Eve in Jewish and Christian Imagination</i>. Louisville, Kentucky: Westminster John Knox Press, 2001.",
+          "Charlesworth, James H., ed. <i>The Old Testament Pseudepigrapha</i>, Vol. 2: <i>Expansions of the \"Old Testament\" and Legends, Wisdom and Philosophical Literature, Prayers, Psalms, and Odes, Fragments of Lost Judeo-Hellenistic Works</i>. Garden City, New York: Doubleday and Company, 1985.",
+          "Daniélou, Jean. <i>The Theology of Jewish Christianity</i>, trans. and ed. John A. Baker. London: Darton, Longman and Todd, 1964.",
+          "Kugel, James L. <i>Traditions of the Bible: A Guide to the Bible As It Was at the Start of the Common Era</i>. Cambridge, Massachusetts, and London: Harvard University Press, 1998.",
+          "VanderKam, James C. <i>Jubilees: A Commentary on the Book of Jubilees</i>, 2 vols., ed. Sidnie White Crawford. Minneapolis: Fortress Press, 2018.",
+          "Wright, N. T. <i>The New Testament and the People of God</i> (Christian Origins and the Question of God, Vol. 1). London: SPCK, 1992."
         ]
       }
     ],
@@ -17529,6 +17528,33 @@
       {
         "src": "aplus/book-of-jasher/02-spread-02.webp",
         "alt": "Facing pages 316 and 317 of The Book of Jasher showing Moses in the Cushite campaign under King Kikianus, with the 1840 footnotes and editorial and translation notes"
+      },
+      {
+        "src": "aplus/book-of-jasher/01-hero.webp",
+        "alt": "Front cover of The Book of Jasher Annotated Study Edition, Hidden Books No. 9, featuring John Martin's Joshua Commanding the Sun to Stand Still upon Gibeon (1816)",
+        "caption": {
+          "headline": "The Book of Jasher",
+          "headline2": "Venice 1625 Sefer ha-Yashar, 1840 prefaces, Part III witnesses, and 1,276 notes",
+          "body": "Twice Scripture names a book of Jasher, in Joshua 10:13 over Gibeon and in 2 Samuel 1:18 before David's lament for Saul and Jonathan, an ancient Israelite work now lost. Printed at Venice in 1625, the medieval Hebrew Sefer ha-Yashar retells Genesis to Judges in ninety-one chapters with stories of blind Lamech slaying Cain, Enoch's ascent, Nimrod wearing Adam's garments, Abraham in the fiery furnace, the wars of Jacob's sons, and Moses in Cush. This 486-page study edition across six divisions prints the five 1840 New York first-issue prefaces verbatim, revises the 1840 translation attributed to Moses Samuel of Liverpool against the Venice 1625 and traditional Hebrew texts, and adds Part III, The Ancient Jewish and Christian Witnesses."
+        }
+      },
+      {
+        "src": "aplus/book-of-jasher/02-on-the-page.webp",
+        "alt": "Pages 35, 50 and 70 showing revised Jasher Chapter II text on Lamech and Cain, [Tr.] and [Text] notes against Venice 1625 fol. 17b, and a [Fathers] note on Abraham in Ur Kasdim",
+        "caption": {
+          "headline": "Revised Translation, Hebrew Variants and 1,276 Notes",
+          "headline2": "1,154 editors' notes alongside 113 historical 1840 notes and 9 Part III [Tr.] notes",
+          "body": "The excerpts on pages 35, 50 and 70 show the revised text and two-stream footnote apparatus across the 486-page volume. Part I prints the five 1840 New York first-issue front-matter documents verbatim while Part II revises Chapters I to XCI against the Venice 1625 Hebrew edition and traditional Hebrew text, logging 57 substantive revisions and keeping the 1840 italics in Chapters I to X. Across the volume, 122 upper-stream footnotes preserve all 113 historical 1840 notes and 9 Part III [Tr.] notes, while 1,154 lower numbered notes separate [Text] Hebrew restorations, [Tr.] translation changes, [Fathers] patristic parallels, and [Editors] commentary, citing James L. Kugel, James C. VanderKam, James H. Charlesworth, and Gary A. Anderson."
+        }
+      },
+      {
+        "src": "aplus/book-of-jasher/03-ancient-witnesses.webp",
+        "alt": "Pages 391, 394 and 397 showing St. Theodoret of Cyrus's Questions on Kings II.4, St. Jerome's Hebrew Questions on Genesis 11:28, and Pirkei de-Rabbi Eliezer chapter 26",
+        "caption": {
+          "headline": "Ancient Witnesses, Seven-Works Guide and Reference Tables",
+          "headline2": "Four-chapter Part III dossier, comparative guide, 473 glossary terms, 233 phrases and 1,282 Scripture entries",
+          "body": "Part III, The Ancient Jewish and Christian Witnesses, gathers primary texts on the lost biblical Book of Jasher and early traditions of Abraham. Chapter 1 prints Joshua 10:12 to 14 and 2 Samuel 1:17 to 27 in the King James Version, and Chapter 2 pairs Babylonian Talmud Avodah Zarah 25a (Michael L. Rodkinson, 1903) with Flavius Josephus's Antiquities of the Jews V.1.17 (William Whiston, 1737), noting that Josephus cites temple records without naming Jasher himself (an identification added in Whiston's omitted footnote). Chapter 3 presents new formal-equivalence translations from the Greek of St. Theodoret of Cyrus (Questions on Joshua 14 and Questions on Kings II.4) alongside St. Augustine's City of God XVIII.38 (Marcus Dods, 1871). Chapter 4 sets new translations from the Latin of St. Jerome's Hebrew Questions on Genesis 11:28 and 12:4 beside Pirkei de-Rabbi Eliezer chapter 26 (Gerald Friedlander, 1916), followed by a guide distinguishing the seven works called Jasher, 28 Works Cited entries, 473 glossary terms, 233 translated phrases, and an index of Scripture with 1,282 entries."
+        }
       }
     ]
   },
