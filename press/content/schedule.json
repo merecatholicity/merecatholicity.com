@@ -157,11 +157,13 @@
    "paper": [
     {
      "slug": "morning-and-evening",
-     "out": true
+     "out": true,
+     "awaiting": true
     },
     {
      "slug": "the-imitation-of-christ-journaling-edition",
-     "out": true
+     "out": true,
+     "awaiting": true
     }
    ]
   },

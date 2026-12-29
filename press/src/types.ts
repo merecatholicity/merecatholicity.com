@@ -194,8 +194,9 @@ export interface Title {
  *  press's planning and nothing else): the title's slug, a volume's own words ("Volume 1",
  *  "Morning") when the title is a set, and `out` once that format is on sale. */
 /** A title in a lane: `out` once that format is on sale, `prepared` while it is built and ready to
- *  upload but not yet out (the page's grey "✓ Prepared", owner 2026-12-16). */
-export interface ScheduleItem { slug: string; volume?: string; out?: boolean; prepared?: boolean }
+ *  upload but not yet out (the page's grey "✓ Prepared", owner 2026-12-16), `awaiting` beside `out`
+ *  while Amazon has the released book in review and its link is still to come (owner, 2026-12-28). */
+export interface ScheduleItem { slug: string; volume?: string; out?: boolean; prepared?: boolean; awaiting?: boolean }
 
 /** A week of the schedule, from its Monday: the hardcover lane and the paper lane (a paperback
  *  and its Kindle edition, released together). */
