@@ -19354,5 +19354,73 @@
         "part": "philosophers"
       }
     ]
+  },
+  {
+    "slug": "natural-law-rights-of-peoples",
+    "title": "The Natural Law Reader, Volume 3: Natural Law and the Rights of Peoples",
+    "subtitle": "From Vitoria and Suárez to Grotius, Pufendorf, Locke and Vattel",
+    "author": "Francisco de Vitoria, Francisco Suárez, Hugo Grotius and John Locke",
+    "format": "Paperback",
+    "listed": "2026-12-29",
+    "cover": "natural-law-rights-of-peoples",
+    "collection": {
+      "slug": "lerins-natural-law",
+      "no": 3,
+      "part": ""
+    },
+    "lead": [
+      "Watch natural law confront conquest, slavery, indigenous sovereignty, and international war in the Laws of Burgos, Las Casas, Vitoria, and Suárez, then follow Grotius, Pufendorf, Locke, and Vattel."
+    ],
+    "description": [
+      "Natural law was never merely a classroom abstraction. In the sixteenth century, European expansion forced Spanish theologians and jurists to confront conquest, slavery, indigenous sovereignty, and the limits of imperial power head-on. Volume 3 of <i>The Natural Law Reader</i> opens with the complete Laws of Burgos (1512), Bartolomé de las Casas's <i>A Short Account of the Destruction of the Indies</i>, Francisco de Vitoria's complete relections <i>On the American Indians</i> and <i>On Civil Power</i>, and extended selections from Francisco Suárez's <i>On Laws and God the Lawgiver</i>.",
+      "Part II follows the early modern jurists who adapted natural law for a divided Europe of sovereign states: Hugo Grotius's <i>On the Law of War and Peace</i>, Samuel Pufendorf's <i>On the Law of Nature and Nations</i>, John Locke's complete <i>Second Treatise of Government</i>, and Emer de Vattel's <i>The Law of Nations</i>. Notes and headnotes keep classical natural law clearly distinct from modern subjective natural rights so readers can follow both continuity and change.",
+      "This book is Volume 3 of The Natural Law Reader, No. 3 of Lérins Natural Law."
+    ],
+    "points": [
+      "Laws of Burgos (1512), Las Casas, and Vitoria's On the American Indians whole",
+      "Francisco Suárez's On Laws and God the Lawgiver (Books I to III selections)",
+      "Grotius, Pufendorf, Locke's complete Second Treatise, and Emer de Vattel",
+      "Notes tracking how subjective natural rights emerged beside natural law",
+      "Introductory essay, headnotes, cross-references, and six-term legal glossary"
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction: Conquest, Sovereignty, and the Emergence of Natural Rights",
+          "A Note on the Text and Translations"
+        ]
+      },
+      {
+        "part": "Part I. Conquest, Indigenous Sovereignty, and the School of Salamanca",
+        "items": [
+          "The Laws of Burgos (1512, Complete), Crown of Castile (1512)",
+          "A Short Account of the Destruction of the Indies (Complete), Bartolomé de las Casas (1552)",
+          "On the American Indians (De Indis, Complete), Francisco de Vitoria (1539)",
+          "On Civil Power (De Potestate Civili, Complete), Francisco de Vitoria (1528)",
+          "On Laws and God the Lawgiver (De Legibus, Books I, II, and III Selections), Francisco Suárez (1612)"
+        ]
+      },
+      {
+        "part": "Part II. Early Modern Jurisprudence, Natural Rights, and the Law of Nations",
+        "items": [
+          "On the Law of War and Peace (Prolegomena, Book I.1 to 2, Book II.2), Hugo Grotius (1625)",
+          "On the Law of Nature and Nations (Books I, II, III, and VII Selections), Samuel Pufendorf (1672)",
+          "Second Treatise of Government (Complete), John Locke (1689)",
+          "The Law of Nations (Preliminaries, Book I.1 to 4, Book II.1 to 4), Emer de Vattel (1758)"
+        ]
+      },
+      {
+        "items": [
+          "Glossary of Legal and Philosophical Terms",
+          "Works Cited"
+        ]
+      }
+    ],
+    "alsoIn": [
+      {
+        "collection": "lerins-america",
+        "part": "philosophers"
+      }
+    ]
   }
 ]
