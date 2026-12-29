@@ -5812,9 +5812,13 @@
     ],
     "description": [
       "A documentary edition: the writers of the period speak in their own words, on race and slavery among other things, printed as written for study. Their views are their own.",
-      "When James Buchanan appointed 4 January 1861 a national fast day, ministers in New York, Brooklyn and Lexington preached on secession. Charles Hodge at Princeton and Robert J. Breckinridge at Danville argued against it in their reviews. In May 1861 the Old School General Assembly adopted the Spring Resolutions, pledging the church to uphold the Federal Government, and the Southern presbyteries withdrew. The Episcopal General Convention met at New York in 1862, and the Methodist General Conference sent an address to the President in 1864. Henry Highland Garnet preached in the Hall of the House of Representatives in February 1865.",
-      "This volume prints in full, from their editions of record, fast day sermons of 1861 by Breckinridge, Henry Ward Beecher and William Adams, Hodge's <i>The State of the Country</i>, Tayler Lewis on biblical servitude, Archbishop John Hughes's letter to Bishop Lynch, the acts of the Presbyterian, Episcopal and Methodist bodies with Lincoln's reply, sermons by Horace Bushnell and George B. Cheever, Garnet's <i>Memorial Discourse</i>, and Matthew Simpson, Phillips Brooks and Sabato Morais on Lincoln's death. It is matched with No. 30, <i>Southern Religion and the War</i>, part for part.",
-      "This book is No. 21 of Lérins America, Volume 5 of The Union in Their Own Words."
+      "Twenty sermons, articles, letters and church papers from the Union side of the Civil War, Protestant, Catholic and Jewish, run from the national fast of 4 January 1861 to the burial of Abraham Lincoln.",
+      "On the fast day South Carolina was the only state that had seceded. Robert J. Breckinridge, a professor of theology at Danville, urged Kentucky to stay in the Union. Henry Ward Beecher refused to lay slavery on the South alone. \"The whole nation is guilty,\" he said in Brooklyn. William Adams in New York took Paul's charge to pray for all in authority, and went on to speak of slavery. The <i>Princeton Review</i> for January 1861 printed Charles Hodge's article, which says that \"slaveholding is not a crime,\" and that to deny slaves instruction, marriage and property \"is as great a sin as though they were freemen.\" Hodge called secession \"a breach of faith.\"",
+      "Tayler Lewis, a professor of Greek, called the defense of American slavery from the Bible \"rank sacrilege.\" John Hughes, Archbishop of New York, answered the Bishop of Charleston on the right to secede. Daniel Alexander Payne, a bishop of the African Methodist Episcopal Church, greeted those about to be freed in the District of Columbia with \"welcome to our Churches, welcome to our homesteads, welcome to our social circles.\" George Barton Ide asked the Baptists for preachers and teachers for the freed people.",
+      "In May 1861 the Old School Presbyterian Assembly adopted Gardiner Spring's resolutions for the Federal Government. Hodge and others protested that the Assembly had no right \"to decide the political question\" of a citizen's allegiance. In 1862 the Episcopal bishops wrote of \"a stupendous rebellion\" in a pastoral letter signed by Charles Pettit McIlvaine. The Methodists reported on slavery and the war in 1864, and Lincoln replied to their address that their church \"sends more soldiers to the field, more nurses to the hospitals, and more prayers to heaven than any.\"",
+      "After the defeat at Bull Run Horace Bushnell told Hartford, \"We have never been a properly loyal people.\" George B. Cheever called for immediate emancipation, and Hughes spoke for a draft. On 12 February 1865 Henry Highland Garnet, born a slave in Maryland, preached in the hall of the House of Representatives. \"Emancipate, Enfranchise, Educate,\" he told the nation. James McCune Smith's sketch of his life prints Garnet's Address to the Slaves of 1843, with its call, \"Let your motto be resistance!\"",
+      "After Lincoln's death Sabato Morais spoke in his Philadelphia synagogue at the hour of the funeral in Washington. Phillips Brooks preached while the coffin lay in Independence Hall. \"I charge this murder where it belongs, on Slavery,\" he said. Matthew Simpson spoke at the grave in Springfield.",
+      "This is Volume 5 of The Union in Their Own Words and No. 21 of American Paperbacks. Its companion is <i>Southern Religion and the War</i>, Volume 5 of The Confederacy in Their Own Words."
     ],
     "contents": [
       {
@@ -5850,7 +5854,7 @@
       {
         "part": "Part Four. The Churches Declare",
         "items": [
-          "The Spring Resolutions as Adopted, with the Protests, the Dissents, and the Answer to the Protests, by the General Assembly of the Presbyterian Church in the U.S.A., Old School, with the protests of Charles Hodge and others (May and June 1861)",
+          "The Spring Resolutions as Adopted, with the Protests, the Dissents, and the Answer to the Protests, by the General Assembly of the Presbyterian Church in the U.S.A., Old School, with the protests of Charles Hodge and others (May 1861)",
           "Pastoral Letter of the Bishops of the Protestant Episcopal Church in the United States of America to the Clergy and Laity of the Same, by the House of Bishops (17 October 1862)",
           "Report on Slavery and the Minority Report; Reports Nos. I, II and III of the Committee on the State of the Country, with the Address of the General Conference to President Lincoln and President Lincoln’s Reply, by the General Conference of the Methodist Episcopal Church and Abraham Lincoln (May 1864)",
           "Popular Government by Divine Right, by Horace Bushnell (24 November 1864)"
@@ -5876,15 +5880,29 @@
       {
         "items": [
           "Glossary",
-          "Index of Names"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on the Northern churches from secession to 1865",
-      "Notes on the persons, places, Scripture texts and church bodies named",
-      "A glossary of names and terms",
-      "An index of names"
+      "A new introduction on the Northern churches and the Civil War of 1861 to 1865",
+      "A headnote to each of the twenty pieces",
+      "Nearly 1,800 notes on people, places, churches, books and older words",
+      "A glossary of some 1,200 names and terms",
+      "Translations of Latin, Greek and French words and phrases",
+      "An index of Scripture"
+    ],
+    "backCover": "northern-religion-and-the-war-back",
+    "gallery": [
+      {
+        "src": "aplus/northern-religion-and-the-war/01-spread-01.webp",
+        "alt": "Pages 114 and 115, Charles Hodge's The State of the Country on secession, with the editors' notes"
+      },
+      {
+        "src": "aplus/northern-religion-and-the-war/02-spread-02.webp",
+        "alt": "Pages 318 and 319, the Methodist General Conference's Report on Slavery of 1864, with the editors' notes"
+      }
     ]
   },
   {
