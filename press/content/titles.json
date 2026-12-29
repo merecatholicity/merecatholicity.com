@@ -12602,31 +12602,40 @@
       "part": "heirs"
     },
     "lead": [
-      "C. H. Spurgeon’s readings for every morning and evening of the year, Morning by Morning of 1865 and Evening by Evening of 1868, in one volume."
+      "C. H. Spurgeon’s Morning by Morning (1865) and Evening by Evening (1868), printed whole in one volume."
     ],
     "description": [
-      "The text is Spurgeon's own wording, neither shortened nor modernized, with the King James texts he set at the head of every reading.",
-      "In December 1865 Charles Haddon Spurgeon, pastor of the Metropolitan Tabernacle in London, signed the preface to <i>Morning by Morning</i>, a reading for every morning of the year, each a page of meditation under a text of Scripture. He wrote it for the private devotions of believers and for the households that met for prayer at the start of the day. <i>Evening by Evening</i> followed in 1868 on the same plan, a reading for every evening, for which he chose unusual texts and neglected subjects.",
-      "The readings follow the year. The first morning is on Joshua's \"fruit of the land of Canaan\", the last evening on \"The harvest is past\" (Jeremiah 8:20), with the Passion in the spring mornings, the harvest fields in the August evenings and Christmas in December. Many readings close with a line of prayer or a verse of a hymn. They draw on <i>The Pilgrim's Progress</i>, the Puritans and the hymns of Watts, Charles Wesley and Cowper, and they set out the doctrines of grace as the Particular Baptists held them.",
-      "Each book keeps its preface, the hymns Spurgeon chose for family worship with their metres and tunes, and its Index of texts. The text follows two London printings by Passmore and Alabaster, Spurgeon's own publishers, and it marks their page numbers, which the Indexes cite. The editors' notes are printed as footnotes, apart from Spurgeon's text.",
+      "This single volume prints Spurgeon's full, unmodernized text of both books, with the King James verses he placed at the head of every reading.",
+      "In December 1865 Charles Haddon Spurgeon, pastor of London's Metropolitan Tabernacle, signed the preface to <i>Morning by Morning</i>, offering a page of meditation on Scripture for every morning of the year in private devotion or family worship. Three years later he added <i>Evening by Evening</i> for the close of the day, choosing unusual texts and neglected subjects.",
+      "The readings follow the calendar from Joshua's \"fruit of the land of Canaan\" on 1 January to Jeremiah's \"The harvest is past\" on 31 December, walking through the Passion in spring, harvest in August and Christmas in December. Spurgeon draws constantly on <i>The Pilgrim's Progress</i>, the Puritans and the hymns of Watts, Charles Wesley and Cowper, preaching the doctrines of grace held by the Particular Baptists.",
+      "<i>Morning by Morning</i> appears first and <i>Evening by Evening</i> second, each with its preface, its hymns for family worship with their metres and tunes, and its Index of texts. The text follows Passmore and Alabaster's London editions, keeping their page numbers in the outer margin so both Indexes work directly. Editors' footnotes sit beneath Spurgeon's text.",
       "This book is No. 9 of Lérins Reformation."
     ],
     "points": [
-      "A new introduction on Spurgeon's life and the making of the two books",
-      "More than 900 notes on the old words, persons, places and quotations in the text",
-      "A glossary of the names and terms",
-      "English translations of the Latin, Hebrew and other words in the text",
-      "A new index of Scripture in the readings and the notes"
+      "A new introduction on Spurgeon's life and the making of both books",
+      "More than 900 notes on persons, places, quotations and older wording",
+      "A glossary of names and terms",
+      "English translations of Latin, Hebrew and other phrases in the text",
+      "A new index of Scripture in the readings and notes"
     ],
     "backCover": "morning-and-evening-back",
     "gallery": [
       {
         "src": "aplus/morning-and-evening/01-spread-01.webp",
-        "alt": "Interior sample spread showing typography and editorial apparatus"
+        "alt": "Open spread of Morning by Morning readings for May 5 to May 7 with footnotes"
       },
       {
         "src": "aplus/morning-and-evening/02-spread-02.webp",
-        "alt": "Interior sample spread showing annotated text and page layout"
+        "alt": "Open spread of Hymns for Morning Worship showing metres and Union Tune Book numbers"
+      },
+      {
+        "src": "aplus/morning-and-evening/01-study-table.webp",
+        "alt": "Morning and Evening 7 by 10 paperback on a walnut desk beside black tea and reading glasses",
+        "caption": {
+          "headline": "Morning and Evening, Daily Readings",
+          "headline2": "C. H. Spurgeon’s 1865 and 1868 devotionals in one 7 by 10 volume",
+          "body": "Charles Haddon Spurgeon published Morning by Morning in 1865 and Evening by Evening in 1868 while pastoring London’s Metropolitan Tabernacle. This 697-page paperback prints both books whole on cream paper, keeping Spurgeon’s unmodernized wording and his King James heading verses. Each book carries its preface, its family hymns with metres and tunes, and Spurgeon’s Index of texts."
+        }
       }
     ],
     "alsoIn": [
