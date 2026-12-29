@@ -146,6 +146,29 @@
    "week": "2026-12-28",
    "hardcover": [
     {
+     "slug": "newman-loss-and-gain",
+     "out": true
+    },
+    {
+     "slug": "newman-callista",
+     "out": true
+    }
+   ],
+   "paper": [
+    {
+     "slug": "morning-and-evening",
+     "out": true
+    },
+    {
+     "slug": "the-imitation-of-christ-journaling-edition",
+     "out": true
+    }
+   ]
+  },
+  {
+   "week": "2027-01-04",
+   "hardcover": [
+    {
      "slug": "newman-parochial1",
      "prepared": true
     },
@@ -166,7 +189,7 @@
    ]
   },
   {
-   "week": "2027-01-04",
+   "week": "2027-01-11",
    "hardcover": [
     {
      "slug": "newman-parochial3",
@@ -179,17 +202,17 @@
    ],
    "paper": [
     {
-     "slug": "morning-and-evening",
+     "slug": "the-apostolic-fathers",
      "prepared": true
     },
     {
-     "slug": "the-apostolic-fathers",
+     "slug": "book-of-jubilees",
      "prepared": true
     }
    ]
   },
   {
-   "week": "2027-01-11",
+   "week": "2027-01-18",
    "hardcover": [
     {
      "slug": "newman-parochial5",
@@ -202,17 +225,17 @@
    ],
    "paper": [
     {
-     "slug": "book-of-jubilees",
+     "slug": "testaments-of-the-twelve-patriarchs",
      "prepared": true
     },
     {
-     "slug": "testaments-of-the-twelve-patriarchs",
+     "slug": "sibylline-oracles",
      "prepared": true
     }
    ]
   },
   {
-   "week": "2027-01-18",
+   "week": "2027-01-25",
    "hardcover": [
     {
      "slug": "newman-parochial7",
@@ -225,34 +248,11 @@
    ],
    "paper": [
     {
-     "slug": "sibylline-oracles",
-     "prepared": true
-    },
-    {
      "slug": "the-practice-of-the-presence-of-god",
      "prepared": true
-    }
-   ]
-  },
-  {
-   "week": "2027-01-25",
-   "hardcover": [
-    {
-     "slug": "newman-justification",
-     "prepared": true
     },
-    {
-     "slug": "newman-subjects",
-     "prepared": true
-    }
-   ],
-   "paper": [
     {
      "slug": "on-the-incarnation-of-the-word",
-     "prepared": true
-    },
-    {
-     "slug": "the-imitation-of-christ-journaling-edition",
      "prepared": true
     }
    ]
@@ -261,11 +261,11 @@
    "week": "2027-02-01",
    "hardcover": [
     {
-     "slug": "newman-loss-and-gain",
+     "slug": "newman-justification",
      "prepared": true
     },
     {
-     "slug": "newman-discourses",
+     "slug": "newman-subjects",
      "prepared": true
     }
    ],
@@ -284,11 +284,11 @@
    "week": "2027-02-08",
    "hardcover": [
     {
-     "slug": "newman-sermon-notes",
+     "slug": "newman-discourses",
      "prepared": true
     },
     {
-     "slug": "newman-anglicans1",
+     "slug": "newman-sermon-notes",
      "prepared": true
     }
    ],
@@ -307,11 +307,11 @@
    "week": "2027-02-15",
    "hardcover": [
     {
-     "slug": "newman-present-position",
+     "slug": "newman-anglicans1",
      "prepared": true
     },
     {
-     "slug": "newman-callista",
+     "slug": "newman-present-position",
      "prepared": true
     }
    ],
@@ -1108,7 +1108,8 @@
      "prepared": true
     },
     {
-     "slug": "the-book-of-pastoral-rule"
+     "slug": "the-book-of-pastoral-rule",
+     "prepared": true
     }
    ],
    "paper": [
@@ -1308,7 +1309,8 @@
    "week": "2027-12-20",
    "hardcover": [
     {
-     "slug": "the-farewell-address"
+     "slug": "the-farewell-address",
+     "prepared": true
     },
     {
      "slug": "hamilton-and-jefferson-on-the-constitution"
@@ -1341,7 +1343,8 @@
      "prepared": true
     },
     {
-     "slug": "southern-religion-and-the-war"
+     "slug": "southern-religion-and-the-war",
+     "prepared": true
     }
    ]
   },
@@ -1358,10 +1361,12 @@
    ],
    "paper": [
     {
-     "slug": "the-official-papers-of-abraham-lincoln"
+     "slug": "the-official-papers-of-abraham-lincoln",
+     "prepared": true
     },
     {
-     "slug": "the-official-papers-of-jefferson-davis"
+     "slug": "the-official-papers-of-jefferson-davis",
+     "prepared": true
     }
    ]
   },
@@ -1720,7 +1725,8 @@
      "slug": "philosophers-truly-men"
     },
     {
-     "slug": "the-farewell-address"
+     "slug": "the-farewell-address",
+     "prepared": true
     }
    ]
   },
@@ -1858,7 +1864,8 @@
      "prepared": true
     },
     {
-     "slug": "southern-religion-and-the-war"
+     "slug": "southern-religion-and-the-war",
+     "prepared": true
     }
    ],
    "paper": [
@@ -1874,10 +1881,12 @@
    "week": "2028-06-26",
    "hardcover": [
     {
-     "slug": "the-official-papers-of-abraham-lincoln"
+     "slug": "the-official-papers-of-abraham-lincoln",
+     "prepared": true
     },
     {
-     "slug": "the-official-papers-of-jefferson-davis"
+     "slug": "the-official-papers-of-jefferson-davis",
+     "prepared": true
     }
    ],
    "paper": [
@@ -2442,7 +2451,8 @@
    "hardcover": [],
    "paper": [
     {
-     "slug": "the-book-of-pastoral-rule"
+     "slug": "the-book-of-pastoral-rule",
+     "prepared": true
     },
     {
      "slug": "the-dialogues-of-st-gregory-the-great"
