@@ -4002,15 +4002,30 @@
       "Gregory the Great’s four books of conversation with his deacon Peter on the holy men of Italy, their miracles and the life of the soul after death, written about 593 to 594."
     ],
     "description": [
-      "Gregory the Great, bishop of Rome from 590 to 604, tells in the prologue how his deacon Peter found him worn down by the business of his office and asked to hear of the holy men of Italy. The four books, written about 593 to 594, are his answer. The first tells of bishops, abbots and priests of the Italian Church, many known to Gregory through witnesses he names. The second is given wholly to Benedict of Nursia and is the only early account of his life. The third gathers further lives, among them martyrs of the Lombard invasions, and the fourth turns to the soul, its life after death, the visions of the dying, and the help that prayer and the offering of the Mass can bring to the dead. From them Gregory is known in the Eastern Church as Gregory the Dialogist.",
-      "This edition prints the <i>Dialogues</i> in the English translation published in 1608 by a translator who signed himself P. W., as edited by Edmund G. Gardner in 1911, whose text follows the 1608 edition word for word with the spelling modernized.",
-      "This book is No. 17 of Lérins Fathers."
+      "Written in 593 and 594 amid Lombard raids across Italy, the four books of the <i>Dialogues</i> (<i>Dialogi de vita et miraculis patrum Italicorum et de aeternitate animarum</i>) cast St. Gregory the Great in conversation with his deacon Peter. In the prologue Peter finds Gregory withdrawn from worldly business in a solitary place. From this work the Eastern Church knows Gregory as Gregory the Dialogist.",
+      "Book I recounts abbots, bishops and priests across central Italy, asking at its close whether virtue counts above miracles. Book II is devoted wholly to St. Benedict of Nursia (spelled “Bennet” in this translation). It follows him from his youth, Subiaco and Monte Cassino to the visit of the Ostrogothic king Totila (“Totilas” in the text), Benedict’s sister Scholastica, his <i>Rule</i> and his death. Book III gathers further bishops, confessors and martyrs across Italy, Visigothic Spain and North Africa, including Paulinus of Nola, Popes John I and Agapitus I, and Prince Hermigildus. Book IV turns to the immortality of the soul, deathbed visions, waiting places outside heaven, purifying fire, hell, dreams and church burial. It also treats the Eucharistic offering for the departed, including the thirty daily offerings for the monk Justus.",
+      "This edition prints the four books in the 1608 English translation signed P. W. (later identified as Philip Woodward). It follows the re-edition with an introduction and notes by Edmund G. Gardner (London, Philip Lee Warner, 1911, pages xix to xxvi, 3 to 258, and notes on pages 259 to 276). It omits G. F. Hill’s list of illustrations, notes and plates, Gardner’s index, and the 1911 edition’s front leaves, contents lists, running titles and closing end-lines. The text is set from a modern transcription of Gardner’s 1911 edition, checked at passages of doubt across some 40 of the 1911 printed pages, with the 1911 spellings “Bennet” and “Totilas” restored in Gregory’s text. Gardner’s introduction and editorial notes, the Scripture footnotes and one reference to Gregory’s <i>Homilia</i> 15 print with the text, and the 1911 page numbers are kept so his page references can be followed.",
+      "The editors’ notes stand below the 1911 edition’s footnotes. Their Scripture quotations follow the Douay-Rheims Bible to match Gregory’s Latin Vulgate wording and psalm numbering, with King James Version references in brackets where naming or numbering differs. The Doctrinal Index marks direct treatments in regular type and indirect passages in italic. The introduction covers sixth-century Italy, Gregory’s scriptural method, and later reception. It follows the book through Pope Zachary’s Greek translation, Bishop Werferth’s Old English version, Dante, modern authorship debates, and Roman Catholic, Eastern Orthodox, Protestant and historical readings.",
+      "No. 17 of Lérins Fathers, from Lérins Press."
     ],
     "points": [
-      "A new introduction on Gregory and the <i>Dialogues</i>",
-      "Explanatory notes on the persons, places, monasteries and events of Italy",
-      "A glossary of names and terms",
-      "An index of Scripture"
+      "A new introduction on the four books, their setting and reception",
+      "More than 600 explanatory notes on persons, places, terms and Scripture",
+      "A glossary of some 350 names and terms",
+      "Translations of the Latin, Greek and other foreign phrases",
+      "An index of Scripture",
+      "A Doctrinal Index grouping teachings and allusions by topic"
+    ],
+    "backCover": "the-dialogues-of-st-gregory-the-great-back",
+    "gallery": [
+      {
+        "src": "aplus/the-dialogues-of-st-gregory-the-great/01-spread-01.webp",
+        "alt": "Pages 56 to 57 of Book II (Life of St. Bennet, Chapter One on Subiaco and Romanus) showing Gardner's footnotes and the editors' numbered notes"
+      },
+      {
+        "src": "aplus/the-dialogues-of-st-gregory-the-great/02-spread-02.webp",
+        "alt": "Pages 220 to 221 of Book IV (Eternity of Men's Souls, Chapters Thirty-one and Thirty-two) showing Gardner's footnotes and the editors' numbered notes"
+      }
     ]
   },
   {
