@@ -15,7 +15,7 @@
     "Lérins is a small island off the coast of Cannes. Early in the fifth century Honoratus founded a monastery there, and it became a school for the Church in Gaul. Bishops came out of it, Hilary of Arles, Eucherius of Lyon, Lupus of Troyes and Caesarius of Arles among them, and so did books.",
     "One of its monks, Vincent, wrote a short book in 434 for telling the faith of the Church from the novelties pressed on it. He gave a plain rule for knowing true doctrine from heresy: hold to what has been believed everywhere, always, and by all. That rule is the basis of the Mere Catholicity Project, and it is why this house takes its name from the island where he wrote it.",
     "Lérins Press is the publishing arm of merecatholicity.com, a research library, web application and online community given to the common faith of the first millennium: the Scriptures, the Creed, and the seven councils the whole Church received before the great schisms. The press exists to serve that work. It gives the texts the library keeps free a durable printed form, and it brings annotated editions of out-of-print and hard-to-find works to readers on every side of the divisions the project seeks to bridge.",
-    "The books are retypeset from public-domain sources and carefully annotated, set for reading rather than display, and given professional covers. They are priced to be affordable, and every copy sold supports the free library and the community built around it. Many of the works read online at merecatholicity.com link here for their print and Kindle editions.",
+    "The books are retypeset from public-domain sources and annotated, set for reading rather than display, and given professional covers. They are priced to be affordable, and every copy sold supports the free library and the community built around it. Many of the works read online at merecatholicity.com link here for their print and Kindle editions.",
     "The catalogue runs from the Apostolic Fathers and the great monastic rules through Newman’s Anglican and Catholic years, the great books from Homer to Faulkner, the schoolbooks of the old Republic, and the documents of the American founding and its wars, each printed whole."
   ],
   "social": [],
@@ -191,11 +191,11 @@
       "parts": [
         {
           "slug": "anglican",
-          "name": "The Anglican years, 1826–1845"
+          "name": "The Anglican years, 1826 to 1845"
         },
         {
           "slug": "catholic",
-          "name": "The Catholic years, 1848–1885"
+          "name": "The Catholic years, 1848 to 1885"
         },
         {
           "slug": "collected",
@@ -268,15 +268,15 @@
         },
         {
           "slug": "reformers",
-          "name": "The Reformers, 1517–1559"
+          "name": "The Reformers, 1517 to 1559"
         },
         {
           "slug": "puritans",
-          "name": "The Puritans, 1597–1704"
+          "name": "The Puritans, 1597 to 1704"
         },
         {
           "slug": "heirs",
-          "name": "The Puritans’ heir, 1865–1890"
+          "name": "The Puritans’ heir, 1865 to 1890"
         }
       ]
     },
@@ -292,12 +292,12 @@
       "parts": [
         {
           "slug": "colonies",
-          "name": "The Colonies, 1607–1697",
+          "name": "The Colonies, 1607 to 1697",
           "tagline": "As one small candle may light a thousand"
         },
         {
           "slug": "awakening",
-          "name": "The Great Awakening, 1737–1758",
+          "name": "The Great Awakening, 1737 to 1758",
           "tagline": "From the revival at Northampton to the treatises of Stockbridge"
         },
         {
@@ -312,17 +312,17 @@
         },
         {
           "slug": "founding",
-          "name": "The Founding and the Republic, 1771–1799",
+          "name": "The Founding and the Republic, 1771 to 1799",
           "tagline": "From Common Sense to the Farewell Address"
         },
         {
           "slug": "revival",
-          "name": "The Second Great Awakening, 1797–1847",
+          "name": "The Second Great Awakening, 1797 to 1847",
           "tagline": "Cane Ridge, Finney and the Reformed answer"
         },
         {
           "slug": "tocqueville",
-          "name": "Tocqueville’s America, 1831–1840",
+          "name": "Tocqueville’s America, 1831 to 1840",
           "tagline": "Nothing struck me more forcibly than the general equality of condition among the people"
         },
         {
@@ -447,8 +447,8 @@
       "about": [
         "The books of the King James Apocrypha were set between the Testaments in 1611. Among them are Tobit, Judith, Wisdom, Sirach, Baruch and the Maccabees, received as Holy Scripture by Catholic and Orthodox Christians and read in Anglican and Lutheran churches. The King James Apocrypha presents all fourteen books in the standard 1769 King James text and 1611 order, with the original 1611 translators’ preface, chapter summaries and marginal notes restored.",
         "Beside the books of the Bible the ancient world kept others, books under the names of Enoch and the patriarchs, gospels and acts of the apostles outside the New Testament, the legends of Adam and of the Queen of Sheba, the writings of the Jewish mystics, and the teachings of early sects answered by the Fathers. Some remain in an ancient Church’s Bible to this day. Some are quoted in the New Testament and by the Fathers. Others were disputed or condemned. Their old name, apocrypha, means hidden.",
-        "These writings have too often been surrounded by sensational claims of forbidden knowledge and suppressed scriptures, or left solely to expensive specialist monographs. Lérins Hidden Books presents them instead as annotated documentary study editions. The texts and their historical witnesses speak for themselves, distinguishing books received as Scripture from ancient religious literature, medieval retellings and rejected teachings, while considering Jewish writings within their own tradition.",
-        "Each work is printed whole as far as it survives, or in the named recensions, surviving fragments and foundational tracts identified on its contents page. Across Nos. 1 to 12, historic public-domain translations from 1840 to 1928 are revised into clear contemporary English on a formal-equivalence standard and checked against ancient manuscripts and modern discoveries. Substantive departures and the original translators’ readings are recorded in the notes alongside primary patristic testimony, historical introductions and modern scholarship."
+        "These writings have too often been surrounded by sensational claims of forbidden knowledge and suppressed scriptures, or left solely to expensive specialist monographs. Lérins Hidden Books presents them instead as annotated documentary study editions. The texts and their historical witnesses speak for themselves. They distinguish books received as Scripture from ancient religious literature, medieval retellings and rejected teachings, while considering Jewish writings within their own tradition.",
+        "Each work is printed whole as far as it survives, or in the named recensions, surviving fragments and principal tracts identified on its contents page. Across Nos. 1 to 12, historic public-domain translations from 1840 to 1928 are revised into clear contemporary English on a formal-equivalence standard and checked against ancient manuscripts and modern discoveries. Substantive departures and the original translators’ readings are recorded in the notes alongside primary patristic testimony, historical introductions and modern scholarship."
       ],
       "parts": [
         {
