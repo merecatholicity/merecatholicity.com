@@ -141,11 +141,6 @@ import {
   id = "2b270ffb21b7f98a39960abb6bf953ae/09036ec54ba850dd4e981de525d459c2"
 }
 
-import {
-  to = cloudflare_dns_record.dkim_wildcard
-  id = "2b270ffb21b7f98a39960abb6bf953ae/ecf784731eaabb4b0cf7474601ade1f0"
-}
-
 ############################  rulesets  ############################
 
 # The response-header transform rule: CSP-Report-Only, Permissions-Policy

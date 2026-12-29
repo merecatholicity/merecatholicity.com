@@ -44,6 +44,30 @@ resource "cloudflare_dns_record" "lerins_press" {
   zone_id  = cloudflare_zone.lerins_press.id
 }
 
+data "cloudflare_dns_record" "lerins_press_google_verification" {
+  zone_id = data.cloudflare_zone.lerins_press.zone_id
+  filter = {
+    type = "TXT"
+    content = {
+      contains = "google-site-verification="
+    }
+  }
+}
+
+import {
+  to = cloudflare_dns_record.lerins_press_google_verification
+  id = "${data.cloudflare_zone.lerins_press.zone_id}/${data.cloudflare_dns_record.lerins_press_google_verification.id}"
+}
+
+resource "cloudflare_dns_record" "lerins_press_google_verification" {
+  content = "\"google-site-verification=yquemunccTWJwRmtvH6oeJcJiTtp0aDAdbCG0nIzK0A\""
+  name    = "lerinspress.com"
+  proxied = false
+  ttl     = 3600
+  type    = "TXT"
+  zone_id = cloudflare_zone.lerins_press.id
+}
+
 # The same bot settings as the main zone (zone.tf): AI crawlers are welcome, and the whole object is
 # sent because the API replaces it whole.
 resource "cloudflare_bot_management" "lerins_press" {

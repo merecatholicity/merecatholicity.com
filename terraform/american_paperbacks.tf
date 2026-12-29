@@ -43,6 +43,30 @@ resource "cloudflare_dns_record" "american_paperbacks" {
   zone_id  = cloudflare_zone.american_paperbacks.id
 }
 
+data "cloudflare_dns_record" "american_paperbacks_google_verification" {
+  zone_id = data.cloudflare_zone.american_paperbacks.zone_id
+  filter = {
+    type = "TXT"
+    content = {
+      contains = "google-site-verification="
+    }
+  }
+}
+
+import {
+  to = cloudflare_dns_record.american_paperbacks_google_verification
+  id = "${data.cloudflare_zone.american_paperbacks.zone_id}/${data.cloudflare_dns_record.american_paperbacks_google_verification.id}"
+}
+
+resource "cloudflare_dns_record" "american_paperbacks_google_verification" {
+  content = "\"google-site-verification=GkE3BhYS4Ng0ESKuc6k5ABIbj40XbHp1A8CYggngiPQ\""
+  name    = "americanpaperbacks.com"
+  proxied = false
+  ttl     = 3600
+  type    = "TXT"
+  zone_id = cloudflare_zone.american_paperbacks.id
+}
+
 # The same bot settings as the main zone (zone.tf): AI crawlers are welcome, and the whole object is
 # sent because the API replaces it whole.
 resource "cloudflare_bot_management" "american_paperbacks" {

@@ -43,6 +43,30 @@ resource "cloudflare_dns_record" "old_world_library" {
   zone_id  = cloudflare_zone.old_world_library.id
 }
 
+data "cloudflare_dns_record" "old_world_library_google_verification" {
+  zone_id = data.cloudflare_zone.old_world_library.zone_id
+  filter = {
+    type = "TXT"
+    content = {
+      contains = "google-site-verification="
+    }
+  }
+}
+
+import {
+  to = cloudflare_dns_record.old_world_library_google_verification
+  id = "${data.cloudflare_zone.old_world_library.zone_id}/${data.cloudflare_dns_record.old_world_library_google_verification.id}"
+}
+
+resource "cloudflare_dns_record" "old_world_library_google_verification" {
+  content = "\"google-site-verification=Nq2lNlf8VF1uYaR1TPtOSpEGAMT1r-YGXhEAf4qmh3A\""
+  name    = "oldworldlibrary.com"
+  proxied = false
+  ttl     = 3600
+  type    = "TXT"
+  zone_id = cloudflare_zone.old_world_library.id
+}
+
 # The same bot settings as the main zone (zone.tf): AI crawlers are welcome, and the whole object is
 # sent because the API replaces it whole.
 resource "cloudflare_bot_management" "old_world_library" {
