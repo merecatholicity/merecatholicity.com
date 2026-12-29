@@ -7399,9 +7399,10 @@
       "Before a single settler landed at Jamestown or Plymouth, sixteen centuries of Scripture, papal bulls, Viking sagas, Columbus's prophecies, Tudor planting tracts, and Puritan sermons turned westward movement into a calling."
     ],
     "description": [
-      "Before a single English settler landed at Jamestown or Plymouth, Europe already carried a sixteen-hundred-year conviction about moving west, and it began with one verse in Genesis 9:27, God shall enlarge Japheth. People argue today about Columbus, the Doctrine of Discovery, and the Puritans from third-hand summaries without reading the papers that built the Atlantic world. Read in order from Antiquity to 1702, these fifty-five uncut texts show how a biblical blessing became an empire. Josephus settles Japheth's sons to Spain, St. Augustine reads the verse as the calling of the West, medieval chroniclers watch power move toward the setting sun, popes divide the uncharted ocean between Portugal and Castile, Columbus compiles his <i>Book of Prophecies</i> to prove God sent him across the water, Tudor lawyers answer the papal bulls in tracts scarcely reprinted since 1583, and Winthrop and Cotton Mather claim New England as a city upon a hill.",
-      "Every piece stands whole from its period printing, from the <i>Saga of Eric the Red</i>, <i>Romanus Pontifex</i> (1455), <i>Inter Caetera</i> (1493), and Tordesillas to George Peckham (1583), Robert Gray (1609), the Mayflower Compact, La Salle's act of possession (1682), and Mather's <i>Magnalia</i> (1702). No modern commentator stands between you and the page. The notes draw strictly on Scripture, the Fathers, contemporaneous letters, and Noah Webster's 1828 dictionary so you can step straight into the mind that crossed the Atlantic.",
-      "This book is No. 35 of Lérins America, Volume 1 of Manifest Destiny in Their Own Words.",
+      "In May 1493, nearly nine weeks after Christopher Columbus reached Lisbon with news of Atlantic islands, Pope Alexander VI drew a pole-to-pole line in <i>Inter Caetera</i> granting Castile and León unheld islands and mainlands west and south of it. For two centuries, Catholic and Protestant crowns, navigators, jurists, poets and preachers argued over who held the New World, by what right and to what end. None used the phrase \"manifest destiny\", yet their bulls, charters, sermons and letters shaped what Americans inherited.",
+      "More than fifty texts and selections open in Genesis 9 and 10, where Noah pronounces \"God shall enlarge Japheth, and he shall dwell in the tents of Shem\" beside the curse on Canaan. Readings of Noah's blessing follow in Josephus, Justin Martyr, Irenaeus and Augustine (<i>Reply to Faustus</i> XII.24, four chapters of <i>The City of God</i> XVI), with Seneca's <i>Medea</i> chorus on lands beyond Thule and Otto of Freising's <i>The Two Cities</i> prologue on westward empire. <i>The Saga of Eric the Red</i> and two papal letters on Gardar lead into Nicholas V's <i>Romanus Pontifex</i> (1455), Toscanelli, four Columbus pieces (1492 to 1503), Alexander VI's <i>Inter Caetera</i> and <i>Dudum siquidem</i>, Book I of Peter Martyr's <i>De Orbe Novo</i> and the Treaty of Tordesillas of Ferdinand and Isabella with John II of Portugal (1494). Henry VII's Cabot patent and the Cabot letters (Pasqualigo, Soncino, Ayala) join <i>Mundus Novus</i> (attributed to Vespucci), Chapter IX of Waldseemüller and Ringmann naming America (1507), the <i>Requerimiento</i> by Palacios Rubios for Ferdinand and Juana (1513), Robert Thorne, Coronado, Cartier (attributed) and Jean Ribault (translated by Thomas Hacket).",
+      "Elizabethan and Jacobean writers answer Spain in Richard Hakluyt's <i>Divers Voyages</i> epistle and four chapters of <i>Discourse of Western Planting</i>, selections from George Peckham, James I's First Charter of Virginia (1606), Michael Drayton's two poems, Robert Gray and Walter Ralegh's chapter on Noah's sons in <i>The History of the World</i>. Early settlements speak in the Mayflower Compact (1620) of its passengers, Robert Cushman (attributed), John Donne, John Cotton's <i>God's Promise to His Plantation</i>, John Winthrop's <i>A Model of Christian Charity</i> (\"a citty upon a hill\"), selections from William Bradford, John Smith, Samuel de Champlain and Paul Le Jeune, and George Herbert's <i>The Church Militant</i> on religion moving west. Later decades close with chapters from Edward Johnson, Michael Wigglesworth, Samuel Danforth (\"errand into the wilderness\"), William Penn (1681), La Salle's 1682 Louisiana act by Jacques de la Métairie, Samuel Sewall's two epistles to <i>Phaenomena quaedam Apocalyptica</i> and Cotton Mather's General Introduction to <i>Magnalia Christi Americana</i> (1702).",
+      "Each piece follows a printed edition of 1582 to 1928, keeping its printing's spelling and usage with the long s modernized, and retains more than 250 source notes apart from the editors' own, which cite primary sources, Scripture, the Fathers, Noah Webster (1828) and Henry Campbell Black (1891). This is Volume 1 of Manifest Destiny in Their Own Words, four volumes from antiquity to 1989, and No. 35 of American Paperbacks.",
       "Historical primary-source edition for study and reference. The texts appear as originally written and reflect the views of their authors and era, not those of the publisher."
     ],
     "contents": [
@@ -7498,16 +7499,29 @@
       {
         "items": [
           "Glossary",
-          "Index of Names"
+          "Foreign Phrases Translated",
+          "Scripture Index"
         ]
       }
     ],
     "points": [
-      "A new introduction tracing westward expansion from Genesis 9:27 to 1702",
-      "Headnotes giving the date, occasion, audience and printing of each piece",
-      "Cross-reference notes linking Scripture, the Fathers and period texts",
-      "Period word senses from Noah Webster (1828) and Black's Law (1891)",
-      "A glossary of period terms, translated phrases and a Scripture index"
+      "A new introduction tracing westward expansion from Genesis 9 to 1702",
+      "A chapter headnote giving date, context and edition followed",
+      "More than 3,000 notes on people, places, laws, Scripture and older words",
+      "A glossary of some 2,000 names and period terms",
+      "Translations of Latin, Greek, French, Spanish and other phrases",
+      "An index of Scripture"
+    ],
+    "backCover": "god-shall-enlarge-japheth-back",
+    "gallery": [
+      {
+        "src": "aplus/god-shall-enlarge-japheth/01-spread-01.webp",
+        "alt": "Interior spread of Columbus's Journal Prologue (pages 94 and 95) with historical and Webster 1828 footnotes"
+      },
+      {
+        "src": "aplus/god-shall-enlarge-japheth/02-spread-02.webp",
+        "alt": "Interior spread of Samuel Danforth's Errand into the Wilderness (pages 490 and 491) with Scripture and period notes"
+      }
     ]
   },
   {
