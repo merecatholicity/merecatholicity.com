@@ -294,57 +294,90 @@
         {
           "slug": "colonies",
           "name": "The Colonies, 1607 to 1697",
-          "tagline": "As one small candle may light a thousand"
+          "tagline": "As one small candle may light a thousand",
+          "about": [
+            "Forget the storybook colonial summaries and read the men and women who survived the first century of English North America. Captain John Smith writes from Jamestown, Governor William Bradford records Plymouth from Scrooby to 1646, and John Winthrop, Mary Rowlandson, Cotton Mather, and Salem's own court records lay out the seventeenth century whole and unedited."
+          ]
         },
         {
           "slug": "awakening",
           "name": "The Great Awakening, 1737 to 1758",
-          "tagline": "From the revival at Northampton to the treatises of Stockbridge"
+          "tagline": "From the revival at Northampton to the treatises of Stockbridge",
+          "about": [
+            "Between 1737 and 1758 an open-air revival split colonial churches in two and produced the sharpest theology written in early America. Jonathan Edwards, George Whitefield, and David Brainerd speak directly from Northampton, Stockbridge, Georgia, and the frontier woods without a modern commentator standing between you and the page."
+          ]
         },
         {
           "slug": "patriots",
           "name": "The Patriots in Their Own Words",
-          "tagline": "We cannot be HAPPY, without being FREE"
+          "tagline": "We cannot be HAPPY, without being FREE",
+          "about": [
+            "Before independence was settled, colonial lawyers, preachers, and freezing teenage soldiers argued and fought for the American cause across pamphlets, fast-day sermons, and battlefield diaries. Each volume prints the Patriot record whole and faces its matched Loyalist companion volume across the same years."
+          ]
         },
         {
           "slug": "loyalists",
           "name": "The Loyalists in Their Own Words",
-          "tagline": "If I must be enslaved, let it be by a KING at least"
+          "tagline": "If I must be enslaved, let it be by a KING at least",
+          "about": [
+            "Thousands of American colonists risked mob fire, prison, and exile to argue and fight for King George III, yet modern textbooks rarely let them speak at length. These three volumes print the Loyalist pamphlets, Anglican and Methodist sermons, and soldiers' narratives whole beside their matched Patriot companions."
+          ]
         },
         {
           "slug": "founding",
           "name": "The Founding and the Republic, 1771 to 1799",
-          "tagline": "From Common Sense to the Farewell Address"
+          "tagline": "From Common Sense to the Farewell Address",
+          "about": [
+            "Everyone quotes one stray line from Franklin, Paine, Jefferson, Madison, Hamilton, or Washington to win modern arguments while skipping the full debates that built the Republic. From 1771 to 1799 these eleven volumes put the state papers, the Convention notes, The Federalist, Brutus and the Federal Farmer, and the state ratification battles on the table whole."
+          ]
         },
         {
           "slug": "revival",
           "name": "The Second Great Awakening, 1797 to 1847",
-          "tagline": "Cane Ridge, Finney and the Reformed answer"
+          "tagline": "Cane Ridge, Finney and the Reformed answer",
+          "about": [
+            "Between 1797 and 1847 American Protestantism argued fiercely over whether revivals fall unbidden like rain or can be engineered with camp meetings and an anxious seat. Eastern pastors, Cane Ridge witnesses, Charles Finney, and the Princeton theologians who answered him all speak in their own words."
+          ]
         },
         {
           "slug": "tocqueville",
           "name": "Tocqueville’s America, 1831 to 1840",
-          "tagline": "Nothing struck me more forcibly than the general equality of condition among the people"
+          "tagline": "Nothing struck me more forcibly than the general equality of condition among the people",
+          "about": [
+            "In 1831 two young French magistrates crossed nine months of muddy American roads from Newport and Quebec to New Orleans to study prisons and ended up writing the sharpest anatomy of American democracy ever printed. Both volumes pair Democracy in America whole with Tocqueville's field notebooks, letters, and Gustave de Beaumont's drawings and essays."
+          ]
         },
         {
           "slug": "frontier",
           "name": "The Frontier in Their Own Words",
-          "tagline": "From Fort Mandan to the Washita"
+          "tagline": "From Fort Mandan to the Washita",
+          "about": [
+            "Before westerns turned the borderlands into movie myth, Meriwether Lewis, William Clark, Davy Crockett, Black Hawk, Kit Carson, Donner Party survivors, and George Armstrong Custer put the raw American frontier from 1805 to 1874 onto paper in their own words."
+          ]
         },
         {
           "slug": "union",
           "name": "The Union in Their Own Words",
-          "tagline": "Northern state papers, debates, dispatches, sermons, diaries and memoirs"
+          "tagline": "Northern state papers, debates, dispatches, sermons, diaries and memoirs",
+          "about": [
+            "Modern arguments over Lincoln, habeas corpus, emancipation, Sherman's march, and Reconstruction usually trade clipped quotes instead of reading the whole wartime record. Ten volumes print the Union's state papers, constitutional debates, generals' dispatches, sermons, diaries, and women's memoirs whole beside their matched Confederate companions."
+          ]
         },
         {
           "slug": "confederacy",
           "name": "The Confederacy in Their Own Words",
-          "tagline": "Confederate state papers, speeches, dispatches, letters, sermons and postwar reflections"
+          "tagline": "Confederate state papers, speeches, dispatches, letters, sermons and postwar reflections",
+          "about": [
+            "Neither stone-casting nor Lost Cause mythology survives contact with the uncut primary sources. Eleven volumes print Confederate state papers, Calhoun and Stephens, generals' dispatches, Jefferson Davis, Southern sermons, diaries, women's memoirs, and secession debates whole beside their matched Union companions so the reader sees the period face to face."
+          ]
         },
         {
           "slug": "civil-war-companions",
           "name": "Civil War Reader Companions",
-          "tagline": "Secret orders, the assassination, the postwar South and Confederate faith"
+          "tagline": "Secret orders, the assassination, the postwar South and Confederate faith",
+          "about": [
+            "Three companion volumes take up the chapters of the Civil War and Reconstruction that rarely fit inside standard textbook summaries, printing firsthand Southern accounts of war, postwar defeat, and Stonewall Jackson's faith whole without modern editorializing."
+          ]
         },
         {
           "slug": "destiny",
