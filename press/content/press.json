@@ -162,7 +162,11 @@
     "the-official-papers-of-jefferson-davis",
     "philosophers-to-the-unknown-god",
     "philosophers-thy-kingdom-come",
-    "philosophers-rebellion-to-tyrants-is-obedience-to-god"
+    "philosophers-rebellion-to-tyrants-is-obedience-to-god",
+    "natural-law-ancient-foundations",
+    "natural-law-christian-inheritance",
+    "natural-law-rights-of-peoples",
+    "natural-law-constitutional-government"
   ],
   "originals": {
     "slug": "miscellaneous",
@@ -566,6 +570,18 @@
       "about": [
         "This collection prints the Catechism of the Council of Trent, St. Philaret’s Longer Catechism of the Eastern Orthodox Church, the Lutheran Book of Concord, the Westminster Standards, the Three Forms of Unity, the American Book of Common Prayer of 1928, and the Church of England’s of 1662.",
         "Every volume is a hardcover on white paper, illustrated throughout with art, icons, woodcuts and architecture from its own tradition, under a plain front in that tradition’s color with a gold emblem. St. Philaret’s Catechism, the Westminster Standards and the Three Forms of Unity print in premium color at 6 x 9 inches. The Catechism of Trent, the Book of Concord and the 1928 and 1662 Books of Common Prayer print in black ink with grayscale period plates. Each work is printed in its original form. Where a church that still holds it prints a later revision, a brief note names the church and the year, as the PCA and OPC do for the Westminster Standards."
+      ],
+      "parts": []
+    },
+    {
+      "slug": "lerins-natural-law",
+      "name": "Natural Law",
+      "short": "Natural Law",
+      "tagline": "From Aristotle to the American Founding",
+      "accent": "#7a5c32",
+      "about": [
+        "Across four chronological volumes, The Natural Law Reader traces the Western conviction that a real moral order exists independently of the commands of rulers and is knowable by human reason. The set moves from Sophocles, Plato, Aristotle, Cicero, the Stoics, and the Roman jurists through Augustine, Isidore of Seville, Gratian, Thomas Aquinas, and Richard Hooker to the Laws of Burgos, Las Casas, Vitoria, Suárez, Grotius, Pufendorf, Locke, and Vattel, ending with Magna Carta, the English Bill of Rights, Montesquieu, Blackstone, the American founding papers, James Wilson, and Calder v. Bull.",
+        "Each volume prints complete foundational documents where they fit and extended selections cut at the authors’ own book, chapter, or question divisions where works are too large for one binding, with every omission marked. Historical introductions, headnotes, cross-references between authors, and a glossary distinguishing eternal law, natural law, divine law, human law, the law of nations, and natural rights accompany the primary texts."
       ],
       "parts": []
     }

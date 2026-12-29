@@ -32,17 +32,20 @@ const flat = (v: unknown): string => v === nothing || v === undefined || v === n
     : String(v);
 const footer = (c: Catalogue, draw = page) => /<footer[\s\S]*<\/footer>/.exec(flat(draw({ kind: 'about' }, c)))![0];
 
+const inCut = (t: Catalogue['titles'][number]) =>
+  kept.includes(t.collection?.slug ?? '') || (t.alsoIn?.some(a => kept.includes(a.collection)) ?? false);
+
 test('the cut holds only its collections, and stands on its own', () => {
   validateCatalogue(cat);
   assert.deepEqual(shelves(cat).map(c => c.slug), ['lerins-america', 'lerins-schoolhouse']);
-  assert.equal(cat.titles.length, whole.titles.filter(t => kept.includes(t.collection?.slug ?? '')).length);
+  assert.equal(cat.titles.length, whole.titles.filter(inCut).length);
   assert.ok(cat.press.featured.length > 1 && cat.press.home!.length > 1);
   assert.equal(JSON.stringify(whole), before, 'the press keeps its own catalogue whole');
 });
 
 test("another shelf's pages are no pages here", () => {
   for (const t of whole.titles) {
-    const mine = kept.includes(t.collection?.slug ?? '');
+    const mine = inCut(t);
     assert.equal(routeOf(`/titles/${t.slug}/`, cat).kind, mine ? 'title' : 'missing', t.slug);
   }
   assert.equal(routeOf('/collections/newman/', cat).kind, 'missing');

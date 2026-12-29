@@ -25,11 +25,13 @@ export function cutCatalogue(cat: Catalogue, site: Site): Catalogue {
     return { ...own, parts: c.parts };
   });
   const kept = new Set(collections.map(c => c.slug));
-  const titles = cat.titles.filter(t => t.collection && kept.has(t.collection.slug)).map(t => {
-    const { alsoIn, ...rest } = t;
-    const also = alsoIn?.filter(a => kept.has(a.collection));
-    return also?.length ? { ...rest, alsoIn: also } : rest;
-  });
+  const titles = cat.titles
+    .filter(t => (t.collection && kept.has(t.collection.slug)) || (t.alsoIn?.some(a => kept.has(a.collection)) ?? false))
+    .map(t => {
+      const { alsoIn, ...rest } = t;
+      const also = alsoIn?.filter(a => kept.has(a.collection));
+      return also?.length ? { ...rest, alsoIn: also } : rest;
+    });
   const here = new Set(titles.map(t => t.slug));
   for (const slug of site.featured)
     if (!here.has(slug)) throw new Error(`site: featured "${slug}" is no title of its collections`);
