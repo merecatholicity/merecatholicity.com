@@ -17800,7 +17800,6 @@
     "subtitle": "The Glory of Kings: The Queen of Sheba, King Solomon, Menyelek and the Ark of the Covenant",
     "author": "Sir E. A. Wallis Budge, translator · Revised by the Editors of Lérins Press",
     "format": "Paperback",
-    "tbd": true,
     "listed": "2026-11-29",
     "cover": "kebra-nagast",
     "collection": {
@@ -17866,16 +17865,39 @@
     ],
     "authorities": [
       {
-        "field": "Works Cited",
+        "field": "Primary, Patristic and Historical Editions",
         "scholars": [
-          "George W. E. Nickelsburg; Klaus Baltzer (ed.). <i>1 Enoch 1: A Commentary on the Book of 1 Enoch, Chapters 1–36; 81–108</i>. 1st. Minneapolis: Fortress Press, 2001.",
-          "Sebastian Brock, intro. and trans. <i>St Ephrem the Syrian, Hymns on Paradise</i>. First edition (translation copyright 1990). The volume also translates Section II of Ephrem's Commentary on Genesis. Crestwood, New York: St Vladimir's Seminary Press, 1990.",
-          "Jean Daniélou, trans. and ed. John A. Baker. <i>The Theology of Jewish Christianity</i>. First English edition: a revised and rearranged translation of the French edition of 1958 (Théologie du judéo-christianisme). London: Darton, Longman and Todd, 1964.",
-          "David Allan Hubbard. <i>The Literary Sources of the Kebra Nagast</i>. Typescript PhD thesis, supervised by Edward Ullendorff. St Andrews: University of St Andrews (St Mary's College), unpublished PhD thesis; St Andrews Research Repository, hdl.handle.net/10023/544, 1956.",
-          "Bruce M. Metzger. <i>The Early Versions of the New Testament: Their Origin, Transmission, and Limitations</i>. first edition (1977), digitally printed reprint. Oxford: Clarendon Press (Oxford University Press), 1977.",
-          "David W. Phillipson. <i>Foundations of an African Civilisation: Aksum and the Northern Horn, 1000 BC – AD 1300</i>. First edition. Woodbridge, Suffolk and Rochester, NY: James Currey (Boydell and Brewer), 2012.",
-          "Edward Ullendorff. <i>Ethiopia and the Bible</i>. First edition. London: Oxford University Press (for the British Academy), 1968.",
-          "James C. VanderKam, edited by Sidnie White Crawford. <i>Jubilees: A Commentary on the Book of Jubilees (vol. 1: Chapters 1-21; vol. 2: Chapters 22-50)</i>. first edition; both volumes in one file. Minneapolis: Fortress Press (an imprint of 1517 Media), 2018."
+          "Allies, Mary H., trans. <i>St. John Damascene on Holy Images, Followed by Three Sermons on the Assumption</i>. London: Thomas Baker, 1898.",
+          "<i>The Ante-Nicene Fathers</i>, Vol. I (<i>The Apostolic Fathers, Justin Martyr, Irenaeus</i>, including St. Irenaeus, <i>Against Heresies</i>, trans. Alexander Roberts and W. H. Rambaut), ed. Alexander Roberts and James Donaldson. Buffalo: Christian Literature Publishing Company, 1885.",
+          "Aquinas, St. Thomas. <i>Catena Aurea: Commentary on the Four Gospels, Collected out of the Works of the Fathers</i>, Vol. I (<i>St. Matthew</i>, trans. Mark Pattison). Oxford: John Henry Parker, 1841.",
+          "Bezold, Carl, ed. and trans. <i>Kebra Nagast: Die Herrlichkeit der Könige</i> (critical Geʽez text with Arabic variants and German translation). Abhandlungen der philosophisch-philologischen Klasse der Königlich Bayerischen Akademie der Wissenschaften, Vol. 23, Part 1. Munich: G. Franz, 1905.",
+          "Budge, Sir E. A. Wallis, trans. <i>The Book of the Saints of the Ethiopian Church: A Translation of the Ethiopic Synaxarium</i>, 4 vols. Cambridge: Cambridge University Press, 1928.",
+          "Budge, Sir E. A. Wallis, trans. <i>The Queen of Sheba and Her Only Son Menyelek: A Complete Translation of the Kebra Nagast</i>. First edition. London, Liverpool, and Boston: The Medici Society, 1922.",
+          "Cosmas Indicopleustes. <i>The Christian Topography of Cosmas, an Egyptian Monk</i>, trans. and ed. J. W. McCrindle. London: Hakluyt Society, 1897.",
+          "Dillmann, August. <i>Ethiopic Grammar</i>, 2nd ed., enlarged by Carl Bezold, trans. James A. Crichton. London: Williams and Norgate, 1907.",
+          "Dillmann, August. <i>Lexicon Linguae Aethiopicae</i>. Leipzig: T. O. Weigel, 1865.",
+          "<i>The Holy Bible</i> (King James Version, Oxford standard text). Oxford: T. Wright and W. Gill, 1769.",
+          "Josephus, Flavius. <i>The Works of Flavius Josephus</i>, trans. William Whiston. London, 1737.",
+          "Lambdin, Thomas O. <i>Introduction to Classical Ethiopic (Geʽez)</i>. Harvard Semitic Studies 24. Missoula, Montana: Scholars Press, 1978.",
+          "Lane, Edward William. <i>An Arabic-English Lexicon</i>, 8 vols. London: Williams and Norgate, 1863 to 1893.",
+          "Leslau, Wolf. <i>Comparative Dictionary of Geʽez (Classical Ethiopic)</i>. Wiesbaden: Otto Harrassowitz, 1991.",
+          "<i>Nicene and Post-Nicene Fathers</i>, First Series, Vol. X (St. John Chrysostom, <i>Homilies on the Gospel of St. Matthew</i>, trans. George Prevost, rev. M. B. Riddle), ed. Philip Schaff. New York: Christian Literature Company, 1888.",
+          "<i>Nicene and Post-Nicene Fathers</i>, Second Series, Vols. I to IV and XIV (Eusebius, <i>Church History</i>, trans. Arthur Cushman McGiffert; Socrates Scholasticus, trans. A. C. Zenos; Sozomen, trans. Chester D. Hartranft; Theodoret of Cyrus, trans. Blomfield Jackson; St. Athanasius, <i>Apology to the Emperor Constantius</i>, trans. Miles Atkinson and Archibald Robertson; <i>The Seven Ecumenical Councils</i>, ed. Henry R. Percival), ed. Philip Schaff and Henry Wace. New York: Christian Literature Company, 1890 to 1900.",
+          "Procopius of Caesarea. <i>History of the Wars</i>, Vol. I (Books I and II), trans. H. B. Dewing. Loeb Classical Library. London: William Heinemann, and New York: Macmillan, 1914.",
+          "Wright, William. <i>A Grammar of the Arabic Language</i>, 3rd ed., rev. W. Robertson Smith and M. J. de Goeje, 2 vols. Cambridge: Cambridge University Press, 1896 to 1898."
+        ]
+      },
+      {
+        "field": "Modern Scholarship",
+        "scholars": [
+          "Brock, Sebastian, intro. and trans. <i>St Ephrem the Syrian, Hymns on Paradise</i>. Crestwood, New York: St Vladimir's Seminary Press, 1990.",
+          "Daniélou, Jean. <i>The Theology of Jewish Christianity</i>, trans. and ed. John A. Baker. London: Darton, Longman and Todd, 1964.",
+          "Hubbard, David Allan. <i>The Literary Sources of the Kebra Nagast</i>. PhD thesis, St Mary's College, University of St Andrews, 1956.",
+          "Metzger, Bruce M. <i>The Early Versions of the New Testament: Their Origin, Transmission, and Limitations</i> (with \"Limitations of Ethiopic in Representing Greek\" by Josef Hofmann, pp. 240 to 256). Oxford: Clarendon Press, 1977.",
+          "Nickelsburg, George W. E. <i>1 Enoch 1: A Commentary on the Book of 1 Enoch, Chapters 1 to 36 and 81 to 108</i>, ed. Klaus Baltzer. Minneapolis: Fortress Press, 2001.",
+          "Phillipson, David W. <i>Foundations of an African Civilisation: Aksum and the Northern Horn, 1000 BC to AD 1300</i>. Woodbridge, Suffolk, and Rochester, New York: James Currey, 2012.",
+          "Ullendorff, Edward. <i>Ethiopia and the Bible</i>. The Schweich Lectures of the British Academy, 1967. London: Oxford University Press, 1968.",
+          "VanderKam, James C. <i>Jubilees: A Commentary on the Book of Jubilees</i>, 2 vols., ed. Sidnie White Crawford. Minneapolis: Fortress Press, 2018."
         ]
       }
     ],
@@ -17888,6 +17910,33 @@
       {
         "src": "aplus/kebra-nagast/02-spread-02.webp",
         "alt": "Pages 238 and 239 showing Part II Section I with Josephus and St. John Chrysostom on the Queen of Sheba and editors' notes"
+      },
+      {
+        "src": "aplus/kebra-nagast/01-hero.webp",
+        "alt": "Front cover of The Kebra Nagast Annotated Study Edition, Hidden Books No. 10, with Konrad Witz's The Queen of Sheba before King Solomon (c. 1435)",
+        "caption": {
+          "headline": "The Kebra Nagast",
+          "headline2": "1922 preface and text, Part II witnesses, and 1,446 notes",
+          "body": "The First Book of Kings tells how the Queen of Sheba visited Solomon in Jerusalem and returned to her own land. Ethiopia's fourteenth-century Kebra Nagast, the Glory of Kings, tells what followed in Ethiopian tradition. Queen Makeda bore Solomon a son, Menyelek, who visited his father and carried the Ark of the Covenant back to Aksum, where the Ethiopian Orthodox Church holds it rests today. This 383-page study edition across nine divisions prints Sir E. A. Wallis Budge's 1922 Medici Society preface and historical introduction verbatim, revises all 117 chapters and the colophon against Carl Bezold's 1905 critical Geʽez text, and adds Part II, The Testimony of the Ancient Church and the Ethiopian Tradition."
+        }
+      },
+      {
+        "src": "aplus/kebra-nagast/02-on-the-page.webp",
+        "alt": "Pages 80, 127 and 191 showing revised Kebra Nagast Chapter 26 text on Solomon and Zion, Budge's 1922 footnote over a [Text] note on Bezold's 1905 Geʽez manuscripts, and a [Fathers] note on the burning bush",
+        "caption": {
+          "headline": "Revised Translation, Ge'ez Variants and 1,446 Notes",
+          "headline2": "1,137 editors' notes alongside 309 original 1922 Budge footnotes",
+          "body": "The excerpts on pages 80, 127 and 191 show the revised text and two-stream footnote apparatus across the 383-page volume. Part I prints the Opening Title, Chapters 1 to 117, and the Colophon from Sir E. A. Wallis Budge's 1922 Medici Society first edition (never the 1932 revision), with 229 outer-margin 1922 page numbers in print and 43 Level II and III revisions against Carl Bezold's 1905 critical Geʽez edition. Across Budge's restored 1922 front matter and Part I, 309 upper-stream footnotes preserve all original 1922 notes verbatim, while 1,137 lower numbered notes separate 8 [Text] manuscript readings, 35 [Tr.] Geʽez translation changes, 118 [Fathers] patristic parallels, and 976 [Editors] notes. Those notes draw on David Allan Hubbard, Bruce M. Metzger, James C. VanderKam, George W. E. Nickelsburg, and Sebastian Brock."
+        }
+      },
+      {
+        "src": "aplus/kebra-nagast/03-ancient-witnesses.webp",
+        "alt": "Pages 260, 289 and 292 showing Socrates Scholasticus HE I.19 on Frumentius and Athanasius, Procopius Wars I.20 on King Hellestheaeus and Justinian, and the Ethiopian Synaxarium commemoration of Abba Salama",
+        "caption": {
+          "headline": "Seven Part II Witness Sections and Reference Tables",
+          "headline2": "Ancient Jewish, patristic, Byzantine and Ethiopian texts, comparative guide, 433 glossary terms, 196 phrases and 1,307 Scripture entries",
+          "body": "Part II, The Testimony of the Ancient Church and the Ethiopian Tradition, gathers historical translations across seven sections. Section I prints Flavius Josephus (Antiquities VIII.6.5 to 6, Whiston 1737), St. John Chrysostom (Homilies XLIII and LXIV on Matthew), and the 1841 Oxford Catena Aurea on Matthew 12:41 to 42, followed in Section II by Mary-as-Ark passages from St. John of Damascus (Allies 1898). Section III gathers St. Irenaeus, Eusebius, St. Athanasius (Apology to Constantius 31), Socrates Scholasticus (I.19), Sozomen (II.24), and Theodoret (I.23) on Ethiopia's conversion. Sections IV and V print the 325 Nicene Creed, the Synodal Letter, and patristic accounts of St. Helena and the True Cross, and Section VI adds sixth-century witnesses to King Kaleb in Cosmas Indicopleustes (Christian Topography II, McCrindle 1897) and Procopius (Wars I.19 to 20, Dewing 1914). Section VII closes with five commemorations from Budge's 1928 Ethiopian Synaxarium before a comparative structure guide, Works Cited, 433 glossary terms, 196 translated phrases, and an index of Scripture with 1,307 entries."
+        }
       }
     ]
   },
