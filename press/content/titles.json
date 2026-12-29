@@ -5344,17 +5344,31 @@
       "part": "founding"
     },
     "lead": [
-      "The papers in which Washington’s Secretary of the Treasury and his Secretary of State disputed the meaning of the Constitution, from 1790 to 1793."
+      "The papers in which Washington’s Secretary of the Treasury and his Secretary of State disputed the powers of the new government, from 1790 to 1793."
     ],
     "description": [
-      "In Washington's first administration Alexander Hamilton, at the Treasury, and Thomas Jefferson, at the State Department, came to stand for two readings of the new Constitution. Hamilton proposed that the national government assume the states' war debts, charter a national bank and encourage manufactures. Jefferson held that the government had only the powers the Constitution gave it in words, and feared a moneyed interest tied to the government. Their dispute gave rise to the first American parties.",
-      "This edition collects in chronological order Hamilton's <i>First Report on the Public Credit</i> (1790), the opinions of Jefferson and Hamilton for Washington on the constitutionality of a national bank (February 1791), Hamilton's <i>Report on Manufactures</i> (1791), and letters of both men on the course of the republic in 1792 and 1793. The reports and the opinions are printed whole, from the texts submitted, with a selection of the letters.",
-      "This book is No. 15 of Lérins America."
+      "Thomas Jefferson's and Alexander Hamilton's opinions on the national bank are printed here whole, with two of Hamilton's reports to Congress and seven letters the two men wrote in 1792 and 1793 to George Washington, James Madison and Edward Carrington. In February 1791 Washington had ten days to sign a bill for a national bank or send it back. He asked for opinions in writing. Jefferson, the Secretary of State, told him that the Constitution gave Congress no power to pass it. Hamilton, the Secretary of the Treasury, answered that it did, and Washington signed.",
+      "Jefferson argues that taxes can be collected and money borrowed without a bank, and that the Constitution allows only those means \"without which the grant of power would be nugatory.\" Hamilton argues that every power given to a government brings with it a right to all the means \"requisite and fairly applicable\" to its ends, unless the Constitution forbids them or they are immoral or contrary to \"the essential ends of political society.\"",
+      "In the First Report on the Public Credit, of January 1790, Hamilton asks Congress to pay the war debt to whoever now holds the certificates and to take over the war debts of the states. In the Report on Manufactures, of December 1791, he answers the case for leaving industry alone and proposes duties, bounties and other aids to American makers.",
+      "In the letters Jefferson warns Washington of a design to bring in a monarchy. Hamilton answers the charges one by one in his Objections and Answers, and writes to Carrington that Madison, working with Jefferson, leads a faction against him. Both men beg Washington not to retire at the end of his first term. In the last letter, of July 1793, Jefferson asks Madison to take up his pen against Hamilton's newspaper defense of American neutrality, signed Pacificus.",
+      "The eleven papers are printed in the order of their dates. The text follows <i>The Works of Alexander Hamilton</i>, edited by Henry Cabot Lodge, and <i>The Works of Thomas Jefferson</i>, edited by Paul Leicester Ford, each in its own Federal Edition of 1904. The schedules to the First Report are not in Lodge's edition and are not printed.",
+      "This book is No. 15 of American Paperbacks."
     ],
     "points": [
-      "A new introduction on the first administration and the rise of parties",
-      "Notes on the persons, measures and events the papers name",
-      "Notes on the economics the papers assume and the clauses they dispute"
+      "A new introduction on the war debts, the bank and the quarrel in the cabinet",
+      "More than 800 notes on people, events, laws, finance and the clauses in dispute",
+      "A glossary of some 500 names and terms"
+    ],
+    "backCover": "hamilton-and-jefferson-on-the-constitution-back",
+    "gallery": [
+      {
+        "src": "aplus/hamilton-and-jefferson-on-the-constitution/01-spread-01.webp",
+        "alt": "Pages 52 and 53, Jefferson’s Opinion on the Bank, with notes on the Tenth Amendment and the powers of Congress"
+      },
+      {
+        "src": "aplus/hamilton-and-jefferson-on-the-constitution/02-spread-02.webp",
+        "alt": "Pages 158 and 159, Hamilton’s Report on Manufactures, with notes on premium societies, drawbacks and molasses"
+      }
     ]
   },
   {
