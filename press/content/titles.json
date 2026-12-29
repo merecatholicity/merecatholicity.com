@@ -6763,9 +6763,13 @@
     ],
     "description": [
       "A documentary edition: the writers of the period speak in their own words, on race and slavery among other things, printed as written for study. Their views are their own.",
-      "In November 1860 Southern preachers spoke to the crisis of the Union, Robert Lewis Dabney at Hampden Sidney, James Henley Thornwell at Columbia and Benjamin Morgan Palmer at New Orleans. In 1861 Thornwell and Palmer argued for secession in the <i>Southern Presbyterian Review</i>. After the Spring Resolutions the Southern presbyteries withdrew and met at Augusta in 1861 as the Presbyterian Church in the Confederate States of America. The Southern Baptist Convention met at Savannah, and the Episcopal dioceses held their General Council at Augusta in 1862. Thomas J. Jackson died in 1863, and Bishop Leonidas Polk, a general, was killed in Georgia in 1864.",
-      "This volume prints in full, from the editions of record, the sermons of November 1860, Thornwell's <i>The State of the Country</i> and Palmer's reply to Breckinridge. It includes Thornwell, Bishop Augustin Verot and Joseph Ruggles Wilson on slaveholding and Scripture, the Presbyterian Assembly's <i>Address to All the Churches</i>, the Southern Baptist reports and the Episcopal bishops' Pastoral Letter. With them are sermons by Bishop Stephen Elliott, Maximilian J. Michelbacher and others, Dabney on Jackson, and Elliott at Polk's burial. It is matched with No. 21, <i>Northern Religion and the War</i>, part for part.",
-      "This book is No. 30 of Lérins America, Volume 5 of The Confederacy in Their Own Words."
+      "Twenty-two sermons, articles, letters and church papers by Southern ministers, bishops and church bodies, Protestant, Catholic and Jewish, speak on slavery, secession and the Civil War. The earliest was preached in Charleston in 1850, and the latest in Savannah on a fast day after the fall of Atlanta in 1864.",
+      "Before the election of 1860 Robert Lewis Dabney warned in Virginia that bloodshed would teach North and South in the end that they were \"contending mainly for a misunderstanding of each other.\" After it Benjamin Morgan Palmer told New Orleans that the South's trust from Providence was \"to preserve and transmit our existing system of domestic servitude.\" James Henley Thornwell argued in the <i>Southern Presbyterian Review</i> that South Carolina was right to secede, and closed with a plea \"to save the country from war.\"",
+      "Thornwell, Bishop Augustin Verot of Florida and Joseph Ruggles Wilson, the father of Woodrow Wilson, defended slavery from the Bible. Thornwell had preached in 1850 at the dedication of a Charleston church built for Black worshippers, most of them slaves, and said there that \"the Negro is of one blood with ourselves.\" Verot called the African trade \"this worst of piracies,\" and said that slave families \"ought never to be separated, when once established.\"",
+      "The Presbyterian Assembly at Augusta told the churches of the world, \"in our ecclesiastical capacity, we are neither the friends nor the foes of slavery,\" and then argued that slavery is no sin. The Southern Baptists, with Richard Fuller at the head of their committee, declared for the Confederacy in 1861. The Episcopal bishops wrote that the slaves \"are a sacred trust committed to us, as a people.\" In April 1863 ninety-six ministers protested against the Emancipation Proclamation.",
+      "Bishop Stephen Elliott gave thanks for the victory at Manassas. Henry Holcombe Tucker told the Georgia legislature that God was the cause of the war. In his Richmond synagogue Maximilian J. Michelbacher answered those who blamed the Jews for high prices, and said, \"the cry against the Jew is a false one.\" Bishop George Foster Pierce asked Georgia to protect the marriages of slaves and to let them learn to read.",
+      "After Stonewall Jackson's death in 1863 Dabney, once his chief of staff, preached that \"he is the bravest man, who is the best Christian.\" Elliott buried Leonidas Polk, a bishop and a general, killed by a cannon shot in Georgia in June 1864.",
+      "This is Volume 5 of The Confederacy in Their Own Words and No. 30 of American Paperbacks. Its companion is <i>Northern Religion and the War</i>, Volume 5 of The Union in Their Own Words."
     ],
     "contents": [
       {
@@ -6829,15 +6833,29 @@
       {
         "items": [
           "Glossary",
-          "Index of Names"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on the Southern churches from secession to 1864",
-      "Notes on the persons, places, Scripture texts and church bodies named",
-      "A glossary of names and terms",
-      "An index of names"
+      "A new introduction on the Southern churches, slavery and the Civil War",
+      "A headnote to each of the twenty-two pieces",
+      "Nearly 2,200 notes on people, places, churches, books and older words",
+      "A glossary of some 1,200 names and terms",
+      "Translations of Latin, Greek, Hebrew, French and German words and phrases",
+      "An index of Scripture"
+    ],
+    "backCover": "southern-religion-and-the-war-back",
+    "gallery": [
+      {
+        "src": "aplus/southern-religion-and-the-war/01-spread-01.webp",
+        "alt": "Pages 70 and 71, from Robert Lewis Dabney’s sermon The Christian’s Best Motive for Patriotism, with footnotes on Psalm 122, the election campaign of 1860 and Thucydides"
+      },
+      {
+        "src": "aplus/southern-religion-and-the-war/02-spread-02.webp",
+        "alt": "Pages 310 and 311, the Southern Baptist report adopted at Savannah in May 1861, with footnotes on Fort Sumter, the Confederate constitution and the commissioners sent to Washington"
+      }
     ]
   },
   {
