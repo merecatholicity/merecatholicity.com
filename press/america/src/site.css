@@ -667,6 +667,10 @@ p { overflow-wrap: break-word; }
   display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
 }
 .colophon-name { margin: 6px 0 0; font: 500 0.95rem var(--font-caps); color: var(--gold); }
+.colophon-lead {
+  margin: 8px 0 6px; max-width: 66ch; font: 0.94rem/1.5 var(--font-serif);
+  color: var(--muted); text-align: center; text-wrap: balance;
+}
 .colophon-links { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font: 0.85rem var(--font-sans); }
 .colophon-links a, .colophon-search { display: inline-flex; align-items: center; min-height: 24px; color: var(--faint); text-decoration: none; }
 .colophon-search { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
