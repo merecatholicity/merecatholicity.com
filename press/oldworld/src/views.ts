@@ -156,13 +156,14 @@ const cardImage = (t: Title, press: string): Image => t.card
 
 export function metaOf(route: Route, cat: Catalogue): Meta {
   const { press } = cat;
+  const aboutLead = plainText(press.about[0]);
   switch (route.kind) {
     case "home":
-      return { title: `${press.name} · ${press.tagline}`, description: press.about[0], path: "/", image: OG_IMAGE };
+      return { title: `${press.name} · ${press.tagline}`, description: aboutLead, path: "/", image: OG_IMAGE };
     case "about":
-      return { title: `About · ${press.name}`, description: press.about[0], path: "/about/", image: OG_IMAGE };
+      return { title: `About · ${press.name}`, description: aboutLead, path: "/about/", image: OG_IMAGE };
     case "contact":
-      return { title: `Correspondence · ${press.name}`, description: press.about[0], path: "/contact/", image: OG_IMAGE };
+      return { title: `Correspondence · ${press.name}`, description: aboutLead, path: "/contact/", image: OG_IMAGE };
     case "privacy":
       return { title: `Privacy policy · ${press.name}`, description: press.privacy[0], path: "/privacy/", image: OG_IMAGE };
     case "terms":
@@ -414,6 +415,10 @@ function home(cat: Catalogue, shown: number): TemplateResult {
       <figure class="hero-frieze">
         <img src="/oldworld/brand/hero-frieze.webp" width="1536" height="440" alt="Engraved frieze spanning antiquity and medieval Christendom" fetchpriority="high" decoding="async">
       </figure>
+      ${press.pitch?.length ? html`<div class="hero-pitch">
+        ${press.pitch.map(p => html`<p>${prose(p)}</p>`)}
+        <p class="hero-pitch-more"><a href="/about/">About Old World Library</a></p>
+      </div>` : nothing}
     </section>
     ${featured(cat)}
     ${menu(cat)}
@@ -593,8 +598,10 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
     </article>`;
 }
 
-const siteLinked = (p: string) => p.split("merecatholicity.com").map((part, i) =>
-  i ? html`<a href="https://merecatholicity.com/">merecatholicity.com</a>${part}` : part);
+const siteLinked = (p: string) => prose(p).flatMap(part => typeof part === "string"
+  ? part.split("merecatholicity.com").map((seg, i) =>
+    i ? html`<a href="https://merecatholicity.com/">merecatholicity.com</a>${seg}` : seg)
+  : part);
 
 function about(cat: Catalogue): TemplateResult {
   const { press } = cat;
