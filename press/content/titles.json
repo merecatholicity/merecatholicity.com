@@ -4261,15 +4261,30 @@
       "The Gospel of Luke expounded verse by verse in a chain of passages from the Latin and Greek Fathers, the third part of the Catena Aurea compiled by Thomas Aquinas in the 1260s."
     ],
     "description": [
-      "The chain on Luke is the third part of the <i>Catena Aurea</i>, which Thomas Aquinas began for Pope Urban IV and finished for Cardinal Annibaldo degli Annibaldi about 1268. Ambrose’s <i>Exposition of the Gospel of Luke</i>, Bede’s commentary and Theophylact carry the larger part of it, with Chrysostom, Augustine, Gregory the Great, Origen and Basil after them. The chain covers the passages only Luke gives, among them the annunciations to Zacharias and to Mary, the Magnificat, the Good Samaritan, the prodigal son and the walk to Emmaus.",
-      "This edition prints the chain on Luke in the Oxford translation edited by John Henry Newman and published by John Henry Parker in 1843. It opens with Thomas’s prologue on Isaiah 50.",
-      "It is No. 21 of Lérins Fathers."
+      "St. Thomas Aquinas’s <i>Catena Aurea</i> on St. Luke is a continuous passage-by-passage commentary on the third Gospel, compiled at Rome between 1265 and 1268 for Cardinal Annibaldo degli Annibaldi. Later tradition named the work the “Golden Chain.” Opening with his Preface to the Gospel on Isaiah 50:3 and 4, Aquinas gathers more than 3,600 attributed extracts from Greek and Latin Church Fathers and medieval writers. Bede, Ambrose of Milan, Theophylact of Ohrid, John Chrysostom, Cyril of Alexandria and Augustine supply most of the extracts. After them come Gregory the Great, Origen, Basil of Caesarea, Greek catena extracts under the label Greek Expositor, Gregory of Nyssa, Titus of Bostra, Eusebius of Caesarea, the <i>Gloss</i> and Athanasius.",
+      "Aquinas weaves literal, doctrinal and spiritual readings across twenty-four chapters covering the annunciations to Zacharias and Mary, the Magnificat, the Good Samaritan, the prodigal son and the road to Emmaus. Later Christian traditions divide over passages Aquinas compiles, including Christ’s growth in wisdom in Luke 2, the sinful woman in Luke 7 and Theophylact’s remark on prayers for the dead in Luke 12. They also divide over the rich man and Lazarus in Luke 16, the Pharisee and publican in Luke 18, and the Last Supper and Peter’s faith in Luke 22.",
+      "This edition prints Thomas Dudley Ryder’s English translation under the general editorship of John Henry Newman. It follows Volume III of <i>Catena Aurea: Commentary on the Four Gospels</i>, issued in two parts by John Henry Parker (Oxford) and J. G. F. and J. Rivington (London) in 1843. Alongside Aquinas’s Preface and twenty-four chapters, it prints the May 6, 1841 Advertisement, the 1843 Preface on the Greek catenae supplied by Ryder and signed J. H. N. by Newman, and the edition’s footnotes. The Gospel passages at the head of each section follow the King James Version as printed at Oxford, with verse-range headings added for reference. Period British spellings, the original Greek words and one Hebrew word in a Chapter 1 footnote are kept.",
+      "Set apart from the 1843 footnotes, the editors’ notes quote Scripture allusions inline, chiefly from the Douay-Rheims Bible (and from the Septuagint where Greek Fathers follow it), noting King James numbering where it differs. The Doctrinal Index groups passages by topic, setting direct treatments in regular type and indirect witnesses in italic.",
+      "This book is No. 21 of Lérins Fathers, from Lérins Press."
     ],
     "points": [
-      "A new introduction on Thomas Aquinas and the <i>Catena Aurea</i>",
-      "Notes on the Fathers and later writers Thomas cites",
-      "Notes on the councils and heresies they name and Scripture they quote",
-      "A glossary of names and terms"
+      "A new introduction on Aquinas, his sources and the Oxford text",
+      "More than 2,100 notes on Fathers, councils, heresies, terms and Scripture",
+      "A glossary of some 350 names, places, events, writings and terms",
+      "Translations of Latin and Greek phrases, one Hebrew and one Aramaic word",
+      "A Doctrinal Index of patristic teachings by topic",
+      "An index of Scripture"
+    ],
+    "backCover": "catena-aurea-on-st-luke-back",
+    "gallery": [
+      {
+        "src": "aplus/catena-aurea-on-st-luke/01-spread-01.webp",
+        "alt": "Interior sample spread showing typography and editorial apparatus"
+      },
+      {
+        "src": "aplus/catena-aurea-on-st-luke/02-spread-02.webp",
+        "alt": "Interior sample spread showing annotated text and page layout"
+      }
     ]
   },
   {
