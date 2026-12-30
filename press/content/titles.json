@@ -4211,15 +4211,30 @@
       "The Gospel of Mark expounded verse by verse in a chain of passages from the Latin and Greek Fathers, compiled by Thomas Aquinas in the 1260s and dedicated to Cardinal Annibaldo degli Annibaldi."
     ],
     "description": [
-      "After presenting his chain on Matthew to Pope Urban IV, Thomas Aquinas carried the <i>Catena Aurea</i> through the other Gospels and dedicated them to Cardinal Annibaldo degli Annibaldi. For these later volumes, he says, he had expositions of the Greek Doctors translated into Latin. Few of the Fathers wrote on Mark, and the chain on Mark is the shortest of the four. Thomas leans most on Bede, on Theophylact, the eleventh-century archbishop of Ohrid, and on a commentary then ascribed to Jerome, with Chrysostom and Augustine after them.",
-      "This edition prints the chain on Mark in the Oxford translation edited by John Henry Newman and published by John Henry Parker in 1842, with Thomas’s prologue on Isaiah 49.",
-      "This book is No. 20 of Lérins Fathers."
+      "St. Thomas Aquinas’s <i>Catena Aurea</i> on St. Mark is a continuous passage-by-passage commentary on the second Gospel, compiled at Rome between 1265 and 1268 and dedicated to Cardinal Annibaldo degli Annibaldi. Later tradition named the work the “Golden Chain.” Opening with his Preface to the Gospel on Isaiah 49:5 and 6, Aquinas gathers more than 1,400 attributed extracts from Greek and Latin Church Fathers and medieval writers. He draws most heavily on Bede, Theophylact of Ohrid, the seventh-century Latin commentary transmitted under Jerome’s name and the Greek catena assigned to Victor of Antioch. He also draws on John Chrysostom, Augustine, the <i>Gloss</i>, Gregory the Great and Origen.",
+      "Aquinas arranges literal and allegorical readings under short Gospel passages. Where patristic and medieval writers offer different readings of contested passages, Aquinas sets their extracts side by side. These include blasphemy against the Holy Ghost in Mark 3, marriage and divorce in Mark 10, the Son’s knowledge of the final hour in Mark 13 and the Last Supper in Mark 14. The commentary closes with Mark 16:9 to 20 as received Gospel text.",
+      "This edition prints John Dobree Dalgairns’s English translation under the general editorship of John Henry Newman. It follows Volume II of <i>Catena Aurea: Commentary on the Four Gospels</i>, published by John Henry Parker (Oxford) and J. G. F. and J. Rivington (London) in 1842. Alongside Aquinas’s Preface to the Gospel and sixteen chapters, it prints the May 6, 1841 Advertisement, the Preface signed J. H. N. and the 1842 footnotes and marginal readings. The Gospel passages at the head of each section follow the King James Version as printed in Oxford, with verse-range headings added for reference. Period British spellings and the original Greek and Hebrew words are kept.",
+      "The introduction covers Aquinas’s life, his patristic sources, medieval misattributions, later Christian debates on contested passages and the history of the 1842 Oxford text. Set apart from the 1842 footnotes, the editors’ notes quote Scripture allusions inline from the Douay-Rheims Bible and supply King James references where numbering differs, usually in brackets. A Doctrinal Index groups passages by doctrinal topic, separating direct treatments from indirect passages.",
+      "This book is No. 20 of Lérins Fathers, from Lérins Press."
     ],
     "points": [
-      "A new introduction on Thomas Aquinas and the <i>Catena Aurea</i>",
-      "Notes on the Fathers and later writers Thomas cites",
-      "Notes on the councils and heresies they name and Scripture they quote",
-      "A glossary of names and terms"
+      "A new introduction on Aquinas, his method and the Oxford text",
+      "More than 1,300 notes on Fathers, councils, heresies, terms and Scripture",
+      "A glossary of some 200 names and terms",
+      "English translations of Latin, Greek, Hebrew and Aramaic phrases",
+      "A Doctrinal Index of patristic teachings by topic",
+      "An index of Scripture"
+    ],
+    "backCover": "catena-aurea-on-st-mark-back",
+    "gallery": [
+      {
+        "src": "aplus/catena-aurea-on-st-mark/01-spread-01.webp",
+        "alt": "Two facing pages of Chapter 1 showing patristic commentary on Mark 1:2 to 3 with textual and Scripture footnotes"
+      },
+      {
+        "src": "aplus/catena-aurea-on-st-mark/02-spread-02.webp",
+        "alt": "Two facing pages of Chapter 9 on the Transfiguration showing extracts from Chrysostom, Bede, and Theophylact with footnotes"
+      }
     ]
   },
   {
