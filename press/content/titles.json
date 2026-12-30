@@ -22144,5 +22144,33 @@
       "Engages Karen Louise Jolly, Valerie Flint, Duffy, and Keith Thomas"
     ],
     "listed": "2026-12-29"
+  },
+  {
+    "slug": "hildegard-physica-and-scivias",
+    "title": "Physica and Scivias",
+    "subtitle": "Visions, Healing Stones, Plants, and the Greening Cosmos",
+    "author": "St. Hildegard of Bingen",
+    "cover": "hildegard-physica-and-scivias",
+    "listed": "2026-12-29",
+    "lead": [
+      "Selections from St. Hildegard of Bingen's Physica and Scivias, freshly translated into English from J.-P. Migne's Patrologia Latina Vol. 197 (1855) with lexical and historical notes."
+    ],
+    "description": [
+      "In a twelfth-century Rhineland cloister, a Benedictine abbess, composer, exorcist, and Doctor of the Church prescribes jasper against fever and emerald for failing breath. Across the nine books of <i>Physica</i>, St. Hildegard of Bingen reads plants, rivers, gems, and beasts as bearers of <i>viriditas</i>, the greening life poured into matter by its Creator. Beside that herbal and lapidary stands <i>Scivias</i>, where fiery tongues, a cosmic egg, and angelic choirs bind medieval medicine directly to apocalyptic vision.",
+      "This edition offers fresh formal-equivalence English translations by the Editors from the Latin text of J.-P. Migne's <i>Patrologia Latina</i> Vol. 197 (1855), cross-checked against modern scholarship. Notes draw on Barbara Newman's <i>Sister of Wisdom</i> on <i>Sophia</i> and <i>viriditas</i> alongside Alexander Schmemann on sacramental cosmology. Owen Barfield's <i>Saving the Appearances</i> and Eamon Duffy trace pre-Reformation participatory consciousness across stone lore, liturgy, and cosmos.",
+      "This book is No. 73 of Old World Library."
+    ],
+    "collection": {
+      "slug": "old-world-library",
+      "no": 73,
+      "part": "chivalry-and-enchantment"
+    },
+    "points": [
+      "Pairs selections from Physica with Hildegard's cosmic visions in Scivias",
+      "Fresh English translation from Migne's Patrologia Latina Vol. 197 (1855)",
+      "Traces jasper, emerald, herbs, and viriditas in twelfth-century healing",
+      "Latin lexical notes on viriditas, sapientia, and medieval natural lore",
+      "Notes engage Barbara Newman, Owen Barfield, Eamon Duffy, and Schmemann"
+    ]
   }
 ]
