@@ -23,6 +23,9 @@ export interface Press {
    *  forecast's top third (the titles that make about 80% of its sales) plus each shelf's best where the top third
    *  has none, so every collection is shown; each shelf then offers its own page for the rest. Absent, it shows all. */
   home?: string[];
+  /** Titles a storefront keeps (their own pages, their set's volume list, search) but leaves off its shelves, by slug:
+   *  Old World Library shelves The Natural Law Reader Vols. 1 and 2 only, while Vols. 1 and 2 still list Vols. 3 and 4. */
+  unlisted?: string[];
   /** Originals, the last shelf: every title in no collection (the press's own books).
    *  Shaped as a collection so the filter and its page treat it as one, but it has no numbers
    *  and no series line. */
