@@ -14802,6 +14802,12 @@
         "src": "aplus/hamlet-othello-king-lear-macbeth/02-spread-02.webp",
         "alt": "Interior sample spread showing annotated text and page layout"
       }
+    ],
+    "alsoIn": [
+      {
+        "collection": "old-world-library",
+        "part": "chivalry-and-enchantment"
+      }
     ]
   },
   {
@@ -14874,6 +14880,12 @@
       {
         "src": "aplus/romeo-and-juliet-julius-caesar-the-merchant-of-venice/02-spread-02.webp",
         "alt": "Interior sample spread showing annotated text and page layout"
+      }
+    ],
+    "alsoIn": [
+      {
+        "collection": "old-world-library",
+        "part": "chivalry-and-enchantment"
       }
     ]
   },
@@ -14950,6 +14962,12 @@
       {
         "src": "aplus/a-midsummer-nights-dream-twelfth-night-much-ado-about-nothing-the-tempest/02-spread-02.webp",
         "alt": "Interior sample spread showing annotated text and page layout"
+      }
+    ],
+    "alsoIn": [
+      {
+        "collection": "old-world-library",
+        "part": "chivalry-and-enchantment"
       }
     ]
   },
