@@ -138,3 +138,19 @@ test('mobile lightbox handles two-finger pinch-zoom, touch pan, and double-tap n
   assert.ok(lb.includes('if (zoom > MIN_ZOOM)'), 'single-finger pan works for touch as well as mouse');
   assert.ok(lb.includes('gesturestart'), 'iOS Safari legacy gesture events are prevented on the dialog');
 });
+
+test('desktop click-and-drag panning after wheel zoom works across press, america, and oldworld without native image drag', () => {
+  for (const [label, lbRel, cssRel] of [
+    ['press', 'src/lightbox.ts', 'src/press.css'],
+    ['america', 'america/src/lightbox.ts', 'america/src/site.css'],
+    ['oldworld', 'oldworld/src/lightbox.ts', 'oldworld/src/site.css'],
+  ]) {
+    const lsrc = readFileSync(join(root, lbRel), 'utf8');
+    const csrc = readFileSync(join(root, cssRel), 'utf8');
+    assert.ok(lsrc.includes('draggable="false"'), `${label}: lb-img disables native HTML5 drag`);
+    assert.ok(lsrc.includes('dialog.addEventListener("dragstart", e => e.preventDefault())'), `${label}: dragstart prevented on dialog`);
+    assert.ok(lsrc.includes('if (e.pointerType !== "mouse")'), `${label}: touch activePointers never polluted by mouse pointers`);
+    assert.ok(/\.lb-img \{[^}]*-webkit-user-drag:\s*none;/.test(csrc), `${label}: CSS sets -webkit-user-drag: none on .lb-img`);
+    assert.ok(csrc.includes('.press-lightbox.is-panning .lb-img'), `${label}: CSS styles desktop grab/grabbing pan cursor`);
+  }
+});

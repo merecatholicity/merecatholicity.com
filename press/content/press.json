@@ -453,42 +453,42 @@
       "slug": "old-world-library",
       "name": "Old World Library",
       "short": "Old World",
-      "tagline": "Antiquity, myth, empire, and the baptism of the Old World",
+      "tagline": "Antiquity, myth, empire, and the making of Christendom",
       "accent": "#d4a954",
       "about": [
-        "Old World Library publishes annotated editions of the epics, myths, histories, chronicles, and romances of antiquity and medieval Christendom. The catalogue moves from the Rigveda, the Avesta, Gilgamesh, Homer, and the Eddas through Livy, Tacitus, Julian the Apostate, and the Rule of St. Benedict to Beowulf, the Heliand, Chrétien de Troyes, northern European folk tales, and Gibbon.",
-        "At the head of the series stands the five-volume documentary reader The Baptism of the Old World: From the Steppe to the Grail, pairing pre-Christian sacred and heroic texts with Roman critics, patristic replies, monastic chronicles, and chivalric romances. Notes draw on the Latin Vulgate and Septuagint, ancient-language lexicons, historical scholarship, and John Henry Newman's account of doctrinal development. Old World Library is an imprint of Lérins Press."
+        "Old World Library publishes ancient and medieval texts with introductions and notes. Its pagan and classical volumes include the Rigveda, the Avesta, Gilgamesh, Homer, Livy, Tacitus, and Julian the Apostate. Its medieval and later volumes carry the Rule of St. Benedict, Beowulf, the Heliand, the Eddas, Chrétien de Troyes, northern European folk tales, and Gibbon.",
+        "The five-volume anthology The Old World Reader: From Paganism to Christendom opens the series. It puts pagan epics and Roman critics beside patristic replies, Benedictine chronicles, and medieval romances. Scripture citations use the Latin Vulgate and Greek Septuagint, and lexical notes draw on Greek, Latin, Old Norse, Old English, and Sanskrit lexicons. The introductions test John Henry Newman's Essay on the Development of Christian Doctrine against the sources. Old World Library is an imprint of Lérins Press."
       ],
       "parts": [
         {
           "slug": "baptism-of-the-old-world",
-          "name": "The Baptism of the Old World",
-          "tagline": "Five documentary volumes from the Indo-European steppe and Rome to medieval Christendom"
+          "name": "The Old World Reader: From Paganism to Christendom",
+          "tagline": "Five volumes of pagan epics, Roman critics, Church Fathers, northern sagas, and medieval romances"
         },
         {
           "slug": "indo-european-inheritance",
-          "name": "The Indo-European Inheritance",
+          "name": "The Indo-European inheritance",
           "tagline": "Eddas, sagas, Beowulf, the Heliand, Celtic cycles, the Rigveda, and the Avesta"
         },
         {
           "slug": "classical-world",
-          "name": "The Classical World",
-          "tagline": "Greek myth, philosophy, Roman history, empire, and the fall of Rome"
+          "name": "The classical world",
+          "tagline": "Homer, Greek myth and philosophy, Herodotus, Thucydides, Livy, Tacitus, and the fall of Rome"
         },
         {
           "slug": "ancient-near-east",
-          "name": "Ancient Near East and Late Antiquity",
+          "name": "Ancient Near East and late antiquity",
           "tagline": "Mesopotamia, Egypt, Apuleius, Julian the Apostate, Lucian, Pliny, and Boethius"
         },
         {
           "slug": "chivalry-and-enchantment",
-          "name": "Chivalry, Monks, and Folklore",
+          "name": "Romance, monks, and the enchanted world",
           "tagline": "Medieval epics, Arthurian romance, Benedictine monasticism, saints, and folk tales"
         },
         {
           "slug": "great-interpreters",
-          "name": "Modern Interpreters",
-          "tagline": "Classic modern studies of myth, religion, and historical decline"
+          "name": "Modern interpreters",
+          "tagline": "Newman, Chesterton, Nietzsche, Spengler, Frazer, Jacob Grimm, Belloc, and Cumont"
         }
       ]
     },

@@ -387,7 +387,7 @@ writeFileSync(join(DIST, "rss.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <channel>
   <title>${esc(press.name)}</title>
   <link>${abs("/")}</link>
-  <description>${esc(press.tagline)}</description>
+  <description>${esc(press.tagline || press.lead || press.name)}</description>
   <language>en</language>
   <lastBuildDate>${rfc822(onSale[0]?.released ?? newest)}</lastBuildDate>
   <atom:link href="${abs("/rss.xml")}" rel="self" type="application/rss+xml"/>
