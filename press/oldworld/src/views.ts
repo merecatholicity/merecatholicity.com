@@ -45,6 +45,7 @@ const partRank = (s: Slot) => {
 };
 
 const inCollection = (c: Collection, cat: Catalogue): Slot[] => cat.titles
+  .filter(t => !cat.press.unlisted?.includes(t.slug))
   .flatMap(t => placesOf(t, cat).filter(s => s.c === c))
   .sort((a, b) => c === cat.press.originals
     ? b.t.listed.localeCompare(a.t.listed)
@@ -307,7 +308,9 @@ const cut = (x: Section) => {
 const card = ({ t, c }: Slot) => html`<li class="card">
   <a class="card-link" href="/titles/${t.slug}/">
     ${cover(t, "(max-width: 600px) 45vw, 230px")}
-    ${t.collection?.slug === c.slug && t.collection.no !== undefined ? html`<span class="card-no">No. ${t.collection.no}</span>`
+    ${t.collection?.slug !== c.slug ? html`<span class="card-no card-cross">Lérins Press</span>`
+      : c.slug !== SPLIT ? html`<span class="card-no card-cross">${t.collection.no !== undefined ? `${c.short}, No. ${t.collection.no}` : c.short}</span>`
+      : t.collection.no !== undefined ? html`<span class="card-no">No. ${t.collection.no}</span>`
       : html`<span class="card-no card-cross">Lérins Press</span>`}
     <span class="card-title">${t.title}</span>
     ${t.subtitle ? html`<span class="card-sub">${t.subtitle}</span>` : nothing}
