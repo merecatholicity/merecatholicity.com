@@ -20083,8 +20083,8 @@
       "Primary chronicles and heroic verse documenting the conversion of northern Europe, from Gregory of Tours, Bede, and Willibald to The Dream of the Rood, The Heliand, and Waltharius."
     ],
     "description": [
-      "When St. Boniface raised an axe against Donar's sacred oak in Hesse, northern Europe stood between ancestral blood-feuds and the Gospel. Missionaries and poets answered that clash not only by baptizing Clovis and Olaf, but by recasting Christ as a chieftain in Old Saxon and Old English verse. These pages pair the conversion chronicles of Gregory of Tours, Bede, and Willibald with <i>The Dream of the Rood</i>, the <i>Heliand</i>, <i>Waltharius</i>, selections from <i>Beowulf</i> on Scyld's funeral and Grendel, and Snorri Sturluson's sagas.",
-      "Historic translations by Ernest Brehaut (Gregory of Tours) and George W. Robinson (Willibald) join Bede's account of Northumbria and fresh formal-equivalence selections from the <i>Heliand</i> and <i>Waltharius</i>. Notes compare Old Saxon and Old English heroic diction with Vulgate parallels. James C. Russell's <i>The Germanization of Early Medieval Christianity</i> supplies the test case on northern syncretism. Notes weigh Russell's thesis against Richard Fletcher on conversion history, G. Ronald Murphy on the <i>Heliand</i>, J. R. R. Tolkien on northern myth, and John Henry Newman on assimilation.",
+      "St. Boniface raised an axe against Donar's sacred oak in Hesse, and King Valdemar and Bishop Absalon breached Arkona to burn the four-headed idol of Svantevit. Across that northern frontier, pagan cults and warrior oaths collided with the Gospel. These pages pair Gregory of Tours, Bede, Willibald, and Snorri Sturluson with <i>The Dream of the Rood</i>, the <i>Heliand</i>, <i>Waltharius</i>, and <i>Beowulf</i>. Six frontier chronicles complete the record through Adam of Bremen on Uppsala, Thietmar of Merseburg on Rethra, Cosmas of Prague on Bohemia, <i>The Primary Chronicle</i> on Vladimir of Kiev, Helmold of Bosau on the Wends, and Saxo Grammaticus Book XIV.",
+      "Historic translations by Ernest Brehaut, George W. Robinson, and Samuel Hazzard Cross stand beside fresh formal-equivalence renderings of the <i>Heliand</i>, <i>Waltharius</i>, and MGH Latin chronicles. The notes test James C. Russell's <i>The Germanization of Early Medieval Christianity</i> against Richard Fletcher, G. Ronald Murphy, J. R. R. Tolkien, and John Henry Newman. Rather than forcing one verdict onto every encounter, the commentary judges each case across preservation, transformation, rejection, genuine novelty, and coercion or rupture.",
       "This book is Volume 4 of The Baptism of the Old World, No. 4 of Old World Library."
     ],
     "collection": {
@@ -20093,11 +20093,11 @@
       "part": "baptism-of-the-old-world"
     },
     "points": [
-      "Conversion histories of Franks, Saxons, Germans, and Norsemen in translation",
-      "Includes Gregory's letter to Mellitus and Willibald's Life of St. Boniface",
+      "Conversion histories of Franks, Saxons, Norsemen, Slavs, and Baltic peoples",
+      "Includes Gregory's letter to Mellitus, Willibald's Boniface, and Heimskringla",
+      "Selections from Adam, Thietmar, Cosmas, Primary Chronicle, Helmold, and Saxo",
       "Prints The Dream of the Rood, The Heliand, Waltharius, and Beowulf selections",
-      "Old English, Old Saxon, and Old Norse glosses beside Vulgate parallels",
-      "Tests Russell's Germanization thesis against Murphy, Tolkien, and Newman"
+      "Applies the Five-Mode Conversion approach across Russell, Fletcher, and Newman"
     ],
     "set": {
       "slug": "baptism-of-the-old-world",
@@ -20135,6 +20135,17 @@
         "items": [
           "Olaf Tryggvason and St. Olaf at Stiklestad (Heimskringla Selections), Snorri Sturluson",
           "The Conversion of Iceland at the Althing (Njál's Saga and Íslendingabók)"
+        ]
+      },
+      {
+        "part": "Part IV. Chronicles of the Slavic and Baltic Frontier",
+        "items": [
+          "The Temple at Uppsala and the Northern Mission (Gesta Hammaburgensis Ecclesiae Pontificum, Book IV), Adam of Bremen",
+          "Rethra, Svarožič, and Slavic Resistance (Chronicon Selections), Thietmar of Merseburg",
+          "Perun, Volos, and the Conversion of Prince Vladimir of Kiev (The Primary Chronicle, Cross 1930)",
+          "Libuše, Přemysl, and Early Bohemian Christendom (Chronica Boemorum Selections), Cosmas of Prague",
+          "Wendish Paganism and the Frontier Mission (Chronica Slavorum Selections), Helmold of Bosau",
+          "King Valdemar, Bishop Absalon, and the Fall of Arkona (Gesta Danorum, Book XIV), Saxo Grammaticus"
         ]
       },
       {
@@ -20537,8 +20548,8 @@
       "The Finnish Kalevala in nineteenth-century English translation paired with primary Slavic and Baltic chronicle witnesses on Perun, Veles, and northern European conversion."
     ],
     "description": [
-      "In 988, Prince Vladimir cast the wooden idol of thunder-god Perun into the Dnieper River, while Lithuania remained unbaptized until 1387. Across the northeastern forest belt, oral singers still chanted how the old sage Väinämöinen sang rivals into swamps, forged the mysterious Sampo, and wept over Kullervo's doom. Here Finnish rune-songs meet the earliest Slavic and Baltic conversion chronicles.",
-      "This edition pairs Elias Lönnrot's <i>Kalevala</i>, in the translations of John Martin Crawford (1888) and W. F. Kirby (1907), with excerpts from the <i>Russian Primary Chronicle</i> and W. R. S. Ralston's folk collections. Notes draw on J. R. R. Tolkien on Finnic poetic myth, M. L. West on Baltic-Slavic comparative philology, and Mircea Eliade on sacred cosmology.",
+      "In 988, Prince Vladimir cast the wooden idol of thunder-god Perun into the Dnieper River, while Lithuania remained unbaptized until 1387. Across the northeastern forest belt, oral singers still chanted how old Väinämöinen sang rivals into swamps, forged the Sampo, and wept over Kullervo's doom. This volume pairs the Finnish oral epic with Baltic and Slavic mythic folklore, complementing the medieval Latin frontier chronicles gathered in No. 74, <i>Chronicles of the Northern Frontier</i>.",
+      "Elias Lönnrot's <i>Kalevala</i> appears in the translations of John Martin Crawford (1888) and W. F. Kirby (1907), alongside W. R. S. Ralston's Slavic folk collections, Baltic <i>dainas</i>, and brief mythic excerpts from the <i>Primary Chronicle</i>. Notes draw on J. R. R. Tolkien on Finnic poetic myth, M. L. West on Baltic-Slavic comparative philology, and Mircea Eliade on sacred cosmology.",
       "This book is No. 17 of Old World Library."
     ],
     "collection": {
@@ -20547,10 +20558,10 @@
       "part": "indo-european-inheritance"
     },
     "points": [
-      "The Finnish Kalevala paired with primary Slavic and Baltic chronicle sources",
-      "Kalevala (Crawford 1888, Kirby 1907) and the Russian Primary Chronicle",
-      "Examines Slavic Perun and Veles and the 1387 baptism of Lithuania",
-      "Separates medieval chronicles from nineteenth-century romantic folklore",
+      "The Finnish Kalevala paired with Baltic folk cycles and Slavic myth",
+      "Kalevala (Crawford 1888, Kirby 1907) and Ralston's Russian Folk-Tales",
+      "Examines Perun, Veles, and Baltic folk songs beside Primary Chronicle motifs",
+      "Pairs with No. 74 (Chronicles of the Northern Frontier) on Shelf II",
       "Engages Tolkien, M. L. West, and Eliade on Finnic myth, philology, and cosmos"
     ],
     "cover": "kalevala-and-northern-myths",
@@ -22185,6 +22196,70 @@
       "Traces jasper, emerald, herbs, and viriditas in twelfth-century healing",
       "Latin lexical notes on viriditas, sapientia, and medieval natural lore",
       "Notes engage Barbara Newman, Owen Barfield, Eamon Duffy, and Schmemann"
+    ]
+  },
+  {
+    "slug": "chronicles-of-the-northern-frontier",
+    "title": "Chronicles of the Northern Frontier",
+    "subtitle": "Pagan Slavs, Vikings, and the Conversion of the North",
+    "author": "Adam of Bremen, Saxo Grammaticus, and Others",
+    "format": "Paperback",
+    "listed": "2026-12-29",
+    "cover": "chronicles-of-the-northern-frontier",
+    "collection": {
+      "slug": "old-world-library",
+      "no": 74,
+      "part": "indo-european-inheritance"
+    },
+    "lead": [
+      "Six primary medieval chronicles of the Slavic, Baltic, and Norse frontier by Adam of Bremen, Thietmar of Merseburg, Cosmas of Prague, Helmold of Bosau, Saxo Grammaticus, and The Primary Chronicle, with lexical, scriptural, and historical notes."
+    ],
+    "description": [
+      "In 1168, Bishop Absalon and King Valdemar I breached the cliff fortress at Arkona, dragged down the four-faced wooden idol of Svantevit, and chopped it up for campfires. Earlier chroniclers walked past Uppsala's blood-soaked sacred grove and watched pagan priests consult the war-oracle horse at Rethra. In Kiev, Prince Vladimir sent envoys to Hagia Sophia before choosing Byzantine baptism for Rus'. Together these six medieval chronicles preserve the eyewitness record of pagan Slavs, Vikings, Bohemians, and the conversion of the North.",
+      "This volume pairs Samuel Hazzard Cross's 1930 translation of <i>The Primary Chronicle</i> with fresh translations from the Monumenta Germaniae Historica Latin texts of Adam, Thietmar, Cosmas, and Helmold. Book XIV of Saxo Grammaticus's <i>Gesta Danorum</i> appears alongside earlier northern heroic selections. Annotations apply a Five-Mode Conversion approach weighing preservation, transformation, rejection, Christian novelty, and open reckoning with sword-point coercion. Notes cross-check the Latin Vulgate, the Greek Septuagint, and medieval Latin and Old Norse lexicons alongside Richard Fletcher, Peter Brown, Christopher Dawson, John Henry Newman, Robert Bartlett, and Eric Christiansen.",
+      "This book is No. 74 of Old World Library."
+    ],
+    "points": [
+      "Gathers Adam of Bremen, Thietmar, Cosmas, Helmold, Saxo, and Primary Chronicle",
+      "Eyewitness records of Uppsala, Rethra's oracle, Kiev, and Arkona in 1168",
+      "Fresh MGH Latin translations paired with Cross's 1930 Primary Chronicle",
+      "Applies the Five-Mode Conversion approach with Vulgate and Septuagint notes",
+      "Engages Fletcher, Peter Brown, Dawson, Newman, Bartlett, and Christiansen"
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "A Note on the Text"
+        ]
+      },
+      {
+        "part": "Part I. Uppsala, Rethra, and the North",
+        "items": [
+          "Gesta Hammaburgensis Ecclesiae Pontificum, Book IV (Uppsala and the Northern Missions), Adam of Bremen",
+          "Chronicon (Rethra, Svarožič, and Ottonian Frontier Kingship), Thietmar of Merseburg"
+        ]
+      },
+      {
+        "part": "Part II. Kiev and Bohemia",
+        "items": [
+          "The Primary Chronicle (Perun, Volos, Varangian Kingship, and the Baptism of Rus', Cross 1930), Samuel Hazzard Cross trans.",
+          "Chronica Boemorum (Libuše, Přemysl, and Early Czech Christendom), Cosmas of Prague"
+        ]
+      },
+      {
+        "part": "Part III. The Baltic Crusade and the Fall of Arkona",
+        "items": [
+          "Chronica Slavorum (Wendish Paganism, Svantevit, and Frontier Settlement), Helmold of Bosau",
+          "Gesta Danorum, Book XIV and Earlier Heroic Books (The 1168 Siege of Arkona and Northern Kingship), Saxo Grammaticus"
+        ]
+      },
+      {
+        "items": [
+          "Glossary of Ancient and Mythic Terms",
+          "Works Cited"
+        ]
+      }
     ]
   }
 ]
