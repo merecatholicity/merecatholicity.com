@@ -7563,9 +7563,10 @@
       "Everyone argues online over what the Founders meant by We the People, the 1790 Naturalization Act, and John Adams's Saxon Great Seal, yet almost nobody has read those forty founding sermons, letters, treaties, and statutes whole and in order."
     ],
     "description": [
-      "Ask ten people today who the American Founders thought We the People were, and you get ten cable-news shouting matches. People quote one stray sentence from Benjamin Franklin or the 1790 Naturalization Act online while almost nobody reads the full documents in the order the founding generation lived them. Open this book and watch a colonial Puritan errand turn into a continental Republic across forty complete texts. Cotton Mather and Jonathan Edwards expect the last age of the world to dawn in America, and Franklin writes in 1751 on the peopling of the continent. In August 1776 John Adams writes home describing the Great Seal proposals, Moses crossing the Red Sea on one side and the Saxon chiefs Hengist and Horsa on the other. In 1783 Ezra Stiles preaches Genesis 9:27 straight onto the new United States. Seven years later the First Congress passes the Naturalization Act of 1790, followed by John Jay's <i>Federalist</i> No. 2, Washington's Farewell Address, Jefferson buying Louisiana, and the Monroe Doctrine closing the hemisphere to Europe.",
-      "Every sermon, letter, treaty, and statute appears uncut from its early printing, from Berkeley, Crèvecoeur, Filson's Daniel Boone, the Northwest Ordinance, and Pope Pius VI's Baltimore bull (1789) through the Naturalization Acts of 1790, 1795, and 1798 to Monroe in 1823. Annotated strictly from contemporaneous sources, Webster's 1828 dictionary, and Black's 1891 <i>Dictionary of Law</i>, it puts you in the room in 1776 and 1790 to hear the Founders speak for themselves.",
-      "This book is No. 36 of Lérins America, Volume 2 of Manifest Destiny in Their Own Words.",
+      "On 14 August 1776, while British troops massed on Staten Island, John Adams wrote to Abigail Adams describing the Great Seal proposals, Pierre Eugène Du Simitière's shields of European nations, Benjamin Franklin's Moses dividing the Red Sea, Thomas Jefferson's Israelites paired with the Saxon chiefs Hengist and Horsa, and Adams's Choice of Hercules. Together these forty texts show how eighteenth-century ministers, poets, founders and diplomats defined American peoplehood, land title, continental borders and hemispheric policy in their own words.",
+      "Colonial and Revolutionary pieces run from Cotton Mather's <i>Theopolis Americana</i> (1710, with Samuel Sewall's verses), George Berkeley's westward poem and excerpts from Jonathan Edwards's <i>A History of the Work of Redemption</i> (Period III, Part V, head III) and <i>Some Thoughts Concerning the Present Revival</i> (Part II, Section II) through all twenty-four sections of Franklin's 1751 <i>Observations</i>, Adams's 1755 Webb letter, Nathaniel Ames's 1758 essay and Jonathan Mayhew's 1759 Quebec discourse (Discourse II). They continue in Hugh Henry Brackenridge and Philip Freneau's 1772 <i>Rising Glory of America</i>, the Continental Congress's Declaration of Independence, Timothy Dwight's <i>Columbia</i> and attributed <i>America</i> (1780), J. Hector St. John de Crèvecoeur's Letter III (\"What is an American\"), Ezra Stiles's 1783 sermon on Genesis 9:27 and the 1783 Treaty of Paris.",
+      "The republic's frame and western reach unfold in John Filson's 1784 <i>Adventures of Col. Daniel Boon</i>, Freneau's emigration poem, the Confederation Congress's Northwest Ordinance (1787), Book IX of Joel Barlow's <i>Vision of Columbus</i>, the Federal Convention's Constitution, the First Congress's Bill of Rights, John Jay's <i>Federalist</i>, No. 2, Jedidiah Morse's Western Territory chapter and Pope Pius VI's 1789 apostolic brief erecting the See of Baltimore. The First, Third and Fifth Congresses' Naturalization Acts (1790, 1795, 1798) join Dwight's <i>Greenfield Hill</i> Part VII, George Washington's Farewell Address, Jefferson's 1801 letter to Monroe on Virginia's removal resolution, John Quincy Adams's 1802 Plymouth Oration on land title, Jefferson's 1803 western-expedition message and the Louisiana Purchase Treaty, closing with Meriwether Lewis's 7 April 1805 Fort Mandan journal, Jefferson's 1809 \"empire for liberty\" and 1823 hemispheric letters, Adams's 1811 continental-nation letter, 1819 Adams-Onís Treaty and \"proper dominion\" diary entry, and James Monroe's 1823 Message.",
+      "Each piece follows an early printing of 1710 to 1914, a United States government publication, an engrossed parchment or the enrolled Joint Resolution of 1789, keeping its original spelling with the long s modernized where present (and modern spelling in Crèvecoeur, <i>The Federalist</i> and John Quincy Adams's 1802 oration), and retains more than 100 original author and edition notes apart from the editors' own, which cite primary sources, Scripture, the Church Fathers, Noah Webster's 1828 dictionary and Black's 1891 <i>Dictionary of Law</i>. This is Volume 2 of Manifest Destiny in Their Own Words, four volumes from antiquity to 1989, and No. 36 of American Paperbacks.",
       "Historical primary-source edition for study and reference. The texts appear as originally written and reflect the views of their authors and era, not those of the publisher."
     ],
     "contents": [
@@ -7643,16 +7644,29 @@
       {
         "items": [
           "Glossary",
-          "Index of Names"
+          "Foreign Phrases Translated",
+          "Scripture Index"
         ]
       }
     ],
     "points": [
-      "A new introduction from the colonial errand to the Monroe Doctrine",
-      "Headnotes giving the date, occasion, audience and printing of each piece",
-      "Cross-reference notes tying founders, preachers and statutes together",
-      "Period word senses from Noah Webster (1828) and Black's Law (1891)",
-      "A glossary of period terms, translated phrases and a Scripture index"
+      "A new introduction on the colonial errand, the founding and the early republic",
+      "Historical headnotes giving the date, occasion and printing of each text",
+      "More than 2,700 notes on people, places, laws, Scripture and older words",
+      "A glossary of some 2,400 names and period terms",
+      "Translations of Latin, Greek, French, Spanish, Hebrew and other phrases",
+      "An index of Scripture"
+    ],
+    "backCover": "westward-the-course-of-empire-back",
+    "gallery": [
+      {
+        "src": "aplus/westward-the-course-of-empire/01-spread-01.webp",
+        "alt": "Interior sample spread showing typography and editorial apparatus"
+      },
+      {
+        "src": "aplus/westward-the-course-of-empire/02-spread-02.webp",
+        "alt": "Interior sample spread showing annotated text and page layout"
+      }
     ]
   },
   {
