@@ -19610,6 +19610,10 @@
       {
         "collection": "lerins-america",
         "part": "philosophers"
+      },
+      {
+        "collection": "old-world-library",
+        "part": "classical-world"
       }
     ],
     "set": {
@@ -19700,6 +19704,10 @@
       {
         "collection": "lerins-america",
         "part": "philosophers"
+      },
+      {
+        "collection": "old-world-library",
+        "part": "classical-world"
       }
     ],
     "set": {
@@ -19775,6 +19783,10 @@
       {
         "collection": "lerins-america",
         "part": "philosophers"
+      },
+      {
+        "collection": "old-world-library",
+        "part": "classical-world"
       }
     ],
     "set": {
@@ -19858,6 +19870,10 @@
       {
         "collection": "lerins-america",
         "part": "philosophers"
+      },
+      {
+        "collection": "old-world-library",
+        "part": "classical-world"
       }
     ],
     "set": {
@@ -19870,16 +19886,16 @@
   },
   {
     "slug": "baptism-world-before-the-cross",
-    "title": "The Baptism of the Old World, Volume 1: The World Before the Cross",
-    "subtitle": "Sacred Hymns, Myth, Cult, and Heroic Verse of the Pre-Christian World",
+    "title": "The Old World Reader: From Paganism to Christendom, Volume 1",
+    "subtitle": "The World Before the Cross: Ancient Pagan Myth, Norse Eddas, Rigveda, Avesta, Hesiod, Tacitus, and Pre-Christian Religion",
     "author": "Vedic, Iranian, Greek, Roman, Norse, and Celtic Sources",
     "lead": [
       "Sacred hymns, cosmogonies, and heroic texts from Vedic India, Iran, Mesopotamia, Greece, Rome, Scandinavia, Ireland, and Wales in English translations."
     ],
     "description": [
-      "Before missionaries reached northern Europe or Athens, priests and bards chanted hymns to sky-fathers, fire, and fate across two continents. At stake is what ancient peoples actually believed about sacrifice, oath, and fate before the Cross arrived. The eastern and Mediterranean chapters move from Vedic hymns, the Zoroastrian <i>Avesta</i>, and <i>Enuma Elish</i> to Hesiod, the Homeric Hymns, and Orphic fragments. Northern chapters print Tacitus's <i>Germania</i> beside selections from the Norse <i>Eddas</i>, the Irish <i>Táin Bó Cúailnge</i>, and the Welsh <i>Mabinogion</i>.",
-      "Historic translations include Ralph T. H. Griffith (<i>Rigveda</i>), James Darmesteter and L. H. Mills (<i>Avesta</i>), L. W. King (<i>Enuma Elish</i>), and Hugh G. Evelyn-White (Hesiod and the Homeric Hymns). Northern selections follow Joseph Dunn (<i>Táin Bó Cúailnge</i>) and Lady Charlotte Guest (<i>Mabinogion</i>). Headnotes separate archaic cult hymns from medieval monastic epics, while footnotes pair Sanskrit, Old Norse, and Old English terms with Vulgate, Septuagint, and patristic parallels. M. L. West, Calvert Watkins, and Georges Dumézil are weighed on Indo-European myth and diction. John Henry Newman's account of natural religion is tested against Karl Barth's rejection of natural theology.",
-      "This book is Volume 1 of The Baptism of the Old World, No. 1 of Old World Library."
+      "Before missionaries reached northern Europe or Athens, priests and bards chanted hymns to sky-fathers, fire, and fate across two continents. The eastern and Mediterranean chapters move from Vedic hymns, the Zoroastrian <i>Avesta</i>, and <i>Enuma Elish</i> to Hesiod, the Homeric Hymns, and Orphic fragments. Northern chapters print Tacitus's <i>Germania</i> beside selections from the Norse <i>Eddas</i>, the Irish <i>Táin Bó Cúailnge</i>, and the Welsh <i>Mabinogion</i>.",
+      "Translations include Ralph T. H. Griffith (<i>Rigveda</i>), James Darmesteter and L. H. Mills (<i>Avesta</i>), L. W. King (<i>Enuma Elish</i>), and Hugh G. Evelyn-White (Hesiod and the Homeric Hymns). Northern selections follow Joseph Dunn (<i>Táin Bó Cúailnge</i>) and Lady Charlotte Guest (<i>Mabinogion</i>). Headnotes separate archaic cult hymns from medieval monastic epics, while footnotes pair Sanskrit, Old Norse, and Old English terms with Vulgate, Septuagint, and patristic parallels. M. L. West, Calvert Watkins, and Georges Dumézil are weighed on Indo-European myth and diction, alongside John Henry Newman and Karl Barth on natural religion.",
+      "Volume 1 of The Old World Reader: From Paganism to Christendom, No. 1 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -19895,10 +19911,10 @@
     ],
     "set": {
       "slug": "baptism-of-the-old-world",
-      "name": "The Baptism of the Old World",
+      "name": "The Old World Reader: From Paganism to Christendom",
       "no": 1,
       "volume": "Volume 1",
-      "note": "Indo-European, Mediterranean, and Near Eastern sacred and heroic sources before the Cross"
+      "note": "The World Before the Cross"
     },
     "contents": [
       {
@@ -19944,16 +19960,16 @@
   },
   {
     "slug": "baptism-clash-of-worlds",
-    "title": "The Baptism of the Old World, Volume 2: The Clash of Worlds",
-    "subtitle": "Pagan Critics and Christian Apologists in the Roman Empire",
+    "title": "The Old World Reader: From Paganism to Christendom, Volume 2",
+    "subtitle": "Clash of Worlds: Pagan Critics and Early Christian Apologists of the Roman Empire, Celsus, Julian, Justin, and Augustine",
     "author": "Celsus, Julian, Justin Martyr, Tertullian, and Augustine",
     "lead": [
       "Roman pagan polemics by Pliny, Lucian, Celsus, Porphyry, and Emperor Julian paired beside the Christian apologies of Justin Martyr, Tertullian, Minucius Felix, Lactantius, and Augustine."
     ],
     "description": [
-      "Roman governors interrogated Christians in provincial courts, Platonist philosophers ridiculed the Incarnation, and Emperor Julian worked to revive the old cults. Volume 2 of <i>The Baptism of the Old World</i> opens with those attacks, beginning with Pliny the Younger's correspondence with Trajan on provincial trials and Lucian's <i>Passing of Peregrinus</i>. The dossier continues with Celsus's <i>True Doctrine</i> as preserved in Origen, Porphyry's fragments, and Emperor Julian's <i>Against the Galileans</i>. Opposite them stand Justin Martyr on the Logos, Minucius Felix's <i>Octavius</i>, Tertullian's <i>Apology</i>, Lactantius's <i>Divine Institutes</i>, and Books II, IV, and VIII of Augustine's <i>City of God</i>.",
-      "Public-domain English translations of the Roman, Greek, and patristic texts carry footnotes tracing Greek and Latin philosophical terms beside Septuagint and Vulgate citations. St. Irenaeus, St. Maximus the Confessor, Hans Urs von Balthasar, and John Henry Newman frame the patristic theology of cosmic Christology and doctrinal assimilation. Karl Barth, Friedrich Nietzsche, Peter Brown, and E. R. Dodds supply the counter-arguments on natural theology, anti-Christian polemic, and late antique religious conversion.",
-      "This book is Volume 2 of The Baptism of the Old World, No. 2 of Old World Library."
+      "Roman governors interrogated Christians in provincial courts, Platonist philosophers ridiculed the Incarnation, and Emperor Julian worked to revive the old cults. The pagan polemics open with Pliny the Younger's correspondence with Trajan on provincial trials and Lucian's <i>Passing of Peregrinus</i>. They continue with Celsus's <i>True Doctrine</i> as preserved in Origen, Porphyry's fragments, and Emperor Julian's <i>Against the Galileans</i>. Opposite them stand Justin Martyr on the Logos, Minucius Felix's <i>Octavius</i>, Tertullian's <i>Apology</i>, Lactantius's <i>Divine Institutes</i>, and Books II, IV, and VIII of Augustine's <i>City of God</i>.",
+      "Public-domain English translations of the Roman, Greek, and patristic texts carry footnotes tracing Greek and Latin philosophical terms beside Septuagint and Vulgate citations. St. Irenaeus, St. Maximus the Confessor, Hans Urs von Balthasar, and John Henry Newman supply the patristic theology of cosmic Christology and doctrinal assimilation. Karl Barth, Friedrich Nietzsche, Peter Brown, and E. R. Dodds supply the counter-arguments on natural theology, anti-Christian polemic, and late antique conversion.",
+      "Volume 2 of The Old World Reader: From Paganism to Christendom, No. 2 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -19969,10 +19985,10 @@
     ],
     "set": {
       "slug": "baptism-of-the-old-world",
-      "name": "The Baptism of the Old World",
+      "name": "The Old World Reader: From Paganism to Christendom",
       "no": 2,
       "volume": "Volume 2",
-      "note": "Celsus, Porphyry, Julian, and Lucian paired with Justin, Tertullian, Lactantius, and Augustine"
+      "note": "Clash of Worlds"
     },
     "contents": [
       {
@@ -20018,16 +20034,16 @@
   },
   {
     "slug": "baptism-fall-and-the-keepers",
-    "title": "The Baptism of the Old World, Volume 3: The Fall and the Keepers",
-    "subtitle": "The Collapse of Rome and the Benedictine Preservation of Letters",
+    "title": "The Old World Reader: From Paganism to Christendom, Volume 3",
+    "subtitle": "After Rome Fell: Primary Sources on the Fall of Rome, Livy, Gibbon, Augustine, and the Monks Who Saved Western Civilization",
     "author": "Livy, Ammianus, Zosimus, Gibbon, Augustine, and St. Benedict",
     "lead": [
-      "Ancient and modern diagnoses of Rome's fall in Polybius, Livy, Ammianus, Zosimus, and Gibbon paired with Augustine's The City of God and the Rule of St. Benedict."
+      "Ancient diagnoses of Rome's fall in Polybius, Livy, Ammianus, and Zosimus paired with Edward Gibbon, Augustine's The City of God, and the Rule of St. Benedict."
     ],
     "description": [
-      "When Alaric's Goths sacked Rome in 410, pagan senators blamed Christianity for weakening the empire's civic virtue and abandoning its ancestral altars. Zosimus pressed that indictment in Greek, and Edward Gibbon renewed the verdict on Rome's collapse in chapters XXXI and XXXVIII of <i>The Decline and Fall of the Roman Empire</i>. Polybius, Livy, Ammianus Marcellinus on Adrianople, Zosimus, and Gibbon trace Rome's rise and ruin. Opposite them stand Books I, V, and XIX of Augustine's <i>City of God</i>, the complete <i>Rule of St. Benedict</i>, Cassiodorus's <i>Institutions</i>, and Gregory the Great's pastoral letters.",
-      "Classic English translations of the Greek, Latin, and Enlightenment texts come with notes on Roman civic religion and monastic scriptoria. Fr. James V. Schall tracks Augustine's break with classical political religion, while John Henry Newman's <i>Historical Sketches</i> and Christopher Dawson examine Benedictine survival. Bryan Ward-Perkins and Oswald Spengler are weighed against them on material collapse and civilizational decline.",
-      "This book is Volume 3 of The Baptism of the Old World, No. 3 of Old World Library."
+      "When Alaric's Goths sacked Rome in 410, pagan senators blamed Christianity for weakening the empire's civic virtue and abandoning its ancestral altars. Zosimus pressed that indictment in Greek, and Edward Gibbon renewed the verdict on Rome's collapse in chapters XXXI and XXXVIII of <i>The Decline and Fall of the Roman Empire</i>. Polybius, Livy, Ammianus Marcellinus on Adrianople, Zosimus, and Gibbon trace Rome's rise and ruin. Opposite them stand Books I, V, and XIX of Augustine's <i>City of God</i>, the <i>Rule of St. Benedict</i>, Cassiodorus's <i>Institutions</i>, and Gregory the Great's pastoral letters.",
+      "English translations of the Greek, Latin, and Enlightenment texts carry notes on Roman civic religion and monastic scriptoria. Fr. James V. Schall tracks Augustine's break with classical political religion, while John Henry Newman's <i>Historical Sketches</i> and Christopher Dawson examine Benedictine survival. Bryan Ward-Perkins and Oswald Spengler are weighed against them on material collapse and civilizational decline.",
+      "Volume 3 of The Old World Reader: From Paganism to Christendom, No. 3 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20037,16 +20053,16 @@
     "points": [
       "Roman decline in Polybius, Livy, Ammianus Marcellinus, Zosimus, and Gibbon",
       "Pairs Zosimus and Gibbon with Augustine's Books I, V, and XIX of City of God",
-      "Prints the complete Rule of St. Benedict with Cassiodorus and Gregory the Great",
+      "Prints the Rule of St. Benedict with Cassiodorus and Gregory the Great",
       "Contrasts Benedict's balanced rule with severer Western ascetic experiments",
-      "Notes draw on Newman, Dawson, Schall, and Bryan Ward-Perkins"
+      "Weighs Newman, Dawson, Schall, and Bryan Ward-Perkins on collapse"
     ],
     "set": {
       "slug": "baptism-of-the-old-world",
-      "name": "The Baptism of the Old World",
+      "name": "The Old World Reader: From Paganism to Christendom",
       "no": 3,
       "volume": "Volume 3",
-      "note": "Roman collapse in Polybius, Livy, Zosimus, and Gibbon beside Augustine, Benedict, and Cassiodorus"
+      "note": "After Rome Fell"
     },
     "contents": [
       {
@@ -20091,16 +20107,16 @@
   },
   {
     "slug": "baptism-of-the-north",
-    "title": "The Baptism of the Old World, Volume 4: The Baptism of the North",
-    "subtitle": "Chronicles and Heroic Verse of Northern Conversion",
+    "title": "The Old World Reader: From Paganism to Christendom, Volume 4",
+    "subtitle": "The Conversion of the North: Vikings, Saxons, Slavs, Beowulf, Bede, the Heliand, and the Making of Medieval Northern Europe",
     "author": "Gregory of Tours, Bede, Boniface, Beowulf, and the Heliand",
     "lead": [
-      "Primary chronicles and heroic verse documenting the conversion of northern Europe, from Gregory of Tours, Bede, and Willibald to The Dream of the Rood, The Heliand, and Waltharius."
+      "Chronicles and heroic verse on the conversion of northern Europe, from Gregory of Tours, Bede, and Willibald to The Dream of the Rood, The Heliand, and Waltharius."
     ],
     "description": [
-      "St. Boniface raised an axe against Donar's sacred oak in Hesse, and King Valdemar and Bishop Absalon breached Arkona to burn the four-headed idol of Svantevit. Across that northern frontier, pagan cults and warrior oaths collided with the Gospel. These pages pair Gregory of Tours, Bede, Willibald, and Snorri Sturluson with <i>The Dream of the Rood</i>, the <i>Heliand</i>, <i>Waltharius</i>, and <i>Beowulf</i>. Six frontier chronicles complete the record through Adam of Bremen on Uppsala, Thietmar of Merseburg on Rethra, Cosmas of Prague on Bohemia, <i>The Primary Chronicle</i> on Vladimir of Kiev, Helmold of Bosau on the Wends, and Saxo Grammaticus Book XIV.",
-      "Historic translations by Ernest Brehaut, George W. Robinson, and Samuel Hazzard Cross stand beside fresh formal-equivalence renderings of the <i>Heliand</i>, <i>Waltharius</i>, and MGH Latin chronicles. The notes test James C. Russell's <i>The Germanization of Early Medieval Christianity</i> against Richard Fletcher, G. Ronald Murphy, J. R. R. Tolkien, and John Henry Newman. Rather than forcing one verdict onto every encounter, the commentary judges each case across preservation, transformation, rejection, genuine novelty, and coercion or rupture.",
-      "This book is Volume 4 of The Baptism of the Old World, No. 4 of Old World Library."
+      "St. Boniface raised an axe against Donar's sacred oak in Hesse, and King Valdemar and Bishop Absalon breached Arkona to burn the four-headed idol of Svantevit. Across that northern frontier, pagan cults and warrior oaths collided with the Gospel. Conversion narratives pair Gregory of Tours, Bede, Willibald, and Snorri Sturluson with <i>The Dream of the Rood</i>, the <i>Heliand</i>, <i>Waltharius</i>, and <i>Beowulf</i>. Six frontier chronicles cover Uppsala, Rethra, Bohemia, Vladimir of Kiev, the Wends, and Arkona in Adam of Bremen, Thietmar of Merseburg, Cosmas of Prague, <i>The Primary Chronicle</i>, Helmold of Bosau, and Saxo Grammaticus Book XIV.",
+      "Translations by Ernest Brehaut, George W. Robinson, and Samuel Hazzard Cross stand beside new English renderings of the <i>Heliand</i>, <i>Waltharius</i>, and MGH Latin chronicles. The notes test James C. Russell's <i>The Germanization of Early Medieval Christianity</i> against Richard Fletcher, G. Ronald Murphy, J. R. R. Tolkien, and John Henry Newman. The commentary weighs preservation, transformation, rejection, Christian novelty, and coercion in each chronicle.",
+      "Volume 4 of The Old World Reader: From Paganism to Christendom, No. 4 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20110,16 +20126,16 @@
     "points": [
       "Conversion histories of Franks, Saxons, Norsemen, Slavs, and Baltic peoples",
       "Includes Gregory's letter to Mellitus, Willibald's Boniface, and Heimskringla",
-      "Selections from Adam, Thietmar, Cosmas, Primary Chronicle, Helmold, and Saxo",
+      "Adam of Bremen, Thietmar, Cosmas, Primary Chronicle, Helmold, and Saxo",
       "Prints The Dream of the Rood, The Heliand, Waltharius, and Beowulf selections",
-      "Applies the Five-Mode Conversion approach across Russell, Fletcher, and Newman"
+      "Weighs preservation, transformation, rejection, novelty, and coercion"
     ],
     "set": {
       "slug": "baptism-of-the-old-world",
-      "name": "The Baptism of the Old World",
+      "name": "The Old World Reader: From Paganism to Christendom",
       "no": 4,
       "volume": "Volume 4",
-      "note": "Gregory of Tours, Bede, Willibald, The Dream of the Rood, The Heliand, Waltharius, and Snorri"
+      "note": "The Conversion of the North"
     },
     "contents": [
       {
@@ -20175,16 +20191,16 @@
   },
   {
     "slug": "baptism-chivalry-magic-and-the-grail",
-    "title": "The Baptism of the Old World, Volume 5: Chivalry, Magic, and the Grail",
-    "subtitle": "Monk-Knights, Arthurian Romance, Folk Enchantment, and the Trial of Joan of Arc",
+    "title": "The Old World Reader: From Paganism to Christendom, Volume 5",
+    "subtitle": "Romance, Magic, and the Grail: Knights Templar, Arthurian Legend, Saints, Relics, Folk Magic, and the Trial of Joan of Arc",
     "author": "St. Bernard, Chrétien de Troyes, Ramon Llull, and Medieval Sources",
     "lead": [
-      "Medieval texts on chivalry, the Grail legend, folk charms, and Joan of Arc, from St. Bernard and Chrétien de Troyes to Ramon Llull and the Rouen trial record."
+      "Medieval texts on knighthood, Arthurian romance, the Grail legend, relics, folk charms, and Joan of Arc, from St. Bernard and Chrétien de Troyes to Ramon Llull and the Rouen trial record."
     ],
     "description": [
       "Medieval Christendom tried to consecrate the warrior's sword while bringing courtly romance and peasant folk custom under Christian order. St. Bernard preached a monastic order of fighting Templars, Ramon Llull codified the knight's vigil, and Chrétien de Troyes sent Lancelot and Perceval through trials of shame, love, and the Grail. Alongside chivalry, villagers recited Anglo-Saxon and Latin charms, hagiographers gathered miracles in <i>The Golden Legend</i>, and St. Joan of Arc answered judges at Rouen over her voices and the Fairy Tree.",
-      "Texts follow William Caxton's 1484 Ramon Llull, W. W. Comfort's <i>Lancelot</i> beside English versions of <i>Perceval</i> and <i>The Quest of the Holy Grail</i>, and St. Bernard's Templar writings. Part III uses Oswald Cockayne's <i>Leechdoms</i>, Jacobus de Voragine's <i>Golden Legend</i>, and T. Douglas Murray's 1431 Joan of Arc trial extracts. Rachel Fulton Brown, Joseph Ratzinger, Richard Kaeuper, and C. S. Lewis frame Marian devotion and chivalry. René Girard is tested on mimetic violence in Arthurian romance, while Valentin Tomberg is set against Julius Evola on Grail symbolism. Keith Thomas, Eamon Duffy, Valerie Flint, and Alexandra Walsham anchor the four-way debate on medieval magic and disenchantment.",
-      "This book is Volume 5 of The Baptism of the Old World, No. 5 of Old World Library."
+      "Texts follow William Caxton's 1484 Ramon Llull, W. W. Comfort's <i>Lancelot</i> beside English versions of <i>Perceval</i> and <i>The Quest of the Holy Grail</i>, and St. Bernard's Templar writings. Part III uses Oswald Cockayne's <i>Leechdoms</i>, Jacobus de Voragine's <i>Golden Legend</i>, and T. Douglas Murray's 1431 Joan of Arc trial extracts. Rachel Fulton Brown, Joseph Ratzinger, Richard Kaeuper, and C. S. Lewis examine Marian devotion and chivalry. René Girard is tested on mimetic violence in Arthurian romance, while Valentin Tomberg is set against Julius Evola on Grail symbolism. Keith Thomas, Eamon Duffy, Valerie Flint, and Alexandra Walsham represent the four main positions on medieval magic and disenchantment.",
+      "Volume 5 of The Old World Reader: From Paganism to Christendom, No. 5 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20200,10 +20216,10 @@
     ],
     "set": {
       "slug": "baptism-of-the-old-world",
-      "name": "The Baptism of the Old World",
+      "name": "The Old World Reader: From Paganism to Christendom",
       "no": 5,
       "volume": "Volume 5",
-      "note": "Bernard, Templars, Chrétien de Troyes, the Grail Quest, Ramon Llull, charms, and Joan of Arc"
+      "note": "Romance, Magic, and the Grail"
     },
     "contents": [
       {
@@ -20252,12 +20268,12 @@
     "subtitle": "The Poetic Edda and the Prose Edda of Snorri Sturluson",
     "author": "Snorri Sturluson and Norse Skalds",
     "lead": [
-      "The mythological poems of the Elder Edda paired with Snorri Sturluson's thirteenth-century Prose Edda, in English translations checked against Old Norse."
+      "The mythological poems of the Elder Edda paired with Snorri Sturluson's thirteenth-century Prose Edda in English translations."
     ],
     "description": [
       "Before Iceland converted to Christianity, Norse poets sang of a cosmos shaped from a slain giant, doomed to burn at Ragnarök, and bound by oaths that even the gods cannot break. In the <i>Elder Edda</i>, Odin hangs nine nights on the world tree for runic wisdom, Loki mocks the gods in hall, and Sigurd wins a cursed hoard. Snorri Sturluson's thirteenth-century <i>Prose Edda</i> retells those myths as a manual for court poets after Iceland's baptism.",
-      "The text pairs the <i>Elder Edda</i> with Snorri's <i>Prose Edda</i> in the translations of Olive Bray, Benjamin Thorpe, and I. A. Blackwell, checked against Geir T. Zoëga's Old Icelandic dictionary. Headnotes gloss Old Norse terms for fate, oath, and skaldic kennings, and separate pre-Christian oral verse from Snorri's Christian prologue. Commentary weighs Gabriel Turville-Petre on Northern cult and skaldic poetry alongside Georges Dumézil on Indo-European myth.",
-      "This book is No. 6 of Old World Library."
+      "Olive Bray, Benjamin Thorpe, and I. A. Blackwell translate the <i>Elder Edda</i> and Snorri's <i>Prose Edda</i>, checked against Geir T. Zoëga's Old Icelandic dictionary. Headnotes gloss Old Norse terms for fate, oath, and skaldic kennings, and separate pre-Christian oral verse from Snorri's Christian prologue. Gabriel Turville-Petre on Northern cult and skaldic poetry stands beside Georges Dumézil on Indo-European myth.",
+      "No. 6 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20265,8 +20281,8 @@
       "part": "indo-european-inheritance"
     },
     "points": [
-      "Unites the Poetic Edda with Snorri Sturluson's Younger Edda in one volume",
-      "Prints the Bray, Thorpe, and Blackwell translations checked against Old Norse",
+      "Unites the Poetic Edda with Snorri Sturluson's Younger Edda",
+      "Prints the translations of Olive Bray, Benjamin Thorpe, and I. A. Blackwell",
       "Lexical notes on urðr, siðr, eiðr, ragnarök, and skaldic kennings",
       "Separates pre-Christian oral tradition from Snorri's Christian framing",
       "Commentary on Eddic cosmology, euhemerism, and Indo-European parallels"
@@ -20280,12 +20296,12 @@
     "subtitle": "With The Fight at Finnsburg, The Battle of Maldon, and The Dream of the Rood",
     "author": "Old English Poets",
     "lead": [
-      "The Old English epic Beowulf paired with The Fight at Finnsburg, The Battle of Maldon, and The Dream of the Rood, checked against Old English."
+      "The Old English epic Beowulf paired with The Fight at Finnsburg, The Battle of Maldon, and The Dream of the Rood."
     ],
     "description": [
       "When Grendel stalks Heorot by night and devours Hrothgar's thanes, young Beowulf crosses the sea to fight him bare-handed and later dies facing a dragon alone. Through those pagan northern halls, a Christian English poet asks whether courage, treasure, and blood-feud can outlast mortality. Alongside <i>Beowulf</i> stand <i>The Fight at Finnsburg</i>, <i>The Battle of Maldon</i>, and <i>The Dream of the Rood</i>, where the Cross speaks of Christ's Passion as battle.",
-      "The poems appear in the translations of Francis B. Gummere and J. Lesslie Hall, checked against Bosworth and Toller. Notes examine Old English heroic diction and trace Vulgate echoes of Cain, the giants, and the Flood in the poet's framing of Grendel. Commentary weighs J. R. R. Tolkien on the monsters as emblems of mortal doom alongside René Girard on cycles of reciprocal vengeance.",
-      "This book is No. 7 of Old World Library."
+      "Francis B. Gummere and J. Lesslie Hall's translations are checked against Bosworth and Toller. Notes examine Old English heroic diction and trace Vulgate echoes of Cain, the giants, and the Flood in the poet's framing of Grendel. J. R. R. Tolkien on the monsters as emblems of mortal doom stands beside René Girard on cycles of reciprocal vengeance.",
+      "No. 7 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20293,8 +20309,8 @@
       "part": "indo-european-inheritance"
     },
     "points": [
-      "Complete Beowulf with Finnsburg, Battle of Maldon, and Dream of the Rood",
-      "Uses Gummere and Hall translations checked against Bosworth and Toller",
+      "Beowulf with The Fight at Finnsburg, The Battle of Maldon, and Dream of the Rood",
+      "Uses the translations of Francis B. Gummere and J. Lesslie Hall",
       "Old English lexical notes on wyrd, lof, dom, comitatus, and compounds",
       "Vulgate parallels trace Cain, the giants, and the Flood inside Beowulf",
       "Apparatus weighs Tolkien on the monsters and Girard on reciprocal feud"
@@ -20308,12 +20324,12 @@
     "subtitle": "The Old Saxon Gospel Poem and the Latin Epic of Walter of Aquitaine",
     "author": "Old Saxon and Carolingian Poets",
     "lead": [
-      "The ninth-century Old Saxon Gospel poem The Heliand paired with the Carolingian Latin epic Waltharius in new formal-equivalence translations by the Editors."
+      "The ninth-century Old Saxon Gospel poem The Heliand paired with the Carolingian Latin epic Waltharius in new English translations by the Editors."
     ],
     "description": [
       "Within a generation of Charlemagne's Saxon wars, an anonymous poet recast the four Gospels into nearly six thousand lines of Old Saxon alliterative verse. In <i>The Heliand</i>, Christ enters as a generous chieftain and the apostles stand beside him as sworn retainers in a northern mead-hall. Paired with it is the ninth-century monastic poem <i>Waltharius</i>, which turns a Migration-era feud of Walter of Aquitaine, Hildegund, and Hagen at Attila's court into Virgilian Latin hexameters.",
-      "The Editors provide new formal-equivalence translations from Eduard Sievers and Otto Behaghel's Old Saxon text and Jacob Grimm and Karl Strecker's Latin edition. Footnotes compare both poems directly with the Vulgate Gospels and classical Latin epic. Commentary tests James C. Russell's <i>The Germanization of Early Medieval Christianity</i> against G. Ronald Murphy's <i>The Saxon Savior</i> on Saxon catechesis and John Henry Newman's account of Christian assimilation.",
-      "This book is No. 8 of Old World Library."
+      "The Editors provide close English translations from Eduard Sievers and Otto Behaghel's Old Saxon text and Jacob Grimm and Karl Strecker's Latin edition. Footnotes compare both poems directly with the Vulgate Gospels and classical Latin epic. Commentary tests James C. Russell's <i>The Germanization of Early Medieval Christianity</i> against G. Ronald Murphy's <i>The Saxon Savior</i> on Saxon catechesis and John Henry Newman's account of Christian assimilation.",
+      "No. 8 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20321,7 +20337,7 @@
       "part": "indo-european-inheritance"
     },
     "points": [
-      "New formal-equivalence English translations of The Heliand and Waltharius",
+      "New English translations of The Heliand and Waltharius",
       "Based on the Sievers and Behaghel Old Saxon text and Strecker's Latin",
       "The Heliand recasts the four Gospels in Old Saxon alliterative verse",
       "Waltharius blends Virgilian hexameters with Germanic oath and feud stories",
@@ -20341,7 +20357,7 @@
     "description": [
       "Icelandic saga-tellers followed Sigurd as he slays the dragon Fafnir, wakes Brynhild behind walls of flame, and perishes in a web of broken oaths. Beside <i>Völsunga saga</i>, King Hrolf Kraki and the bear-skinned warrior Bodvar Bjarki fall in a final hall-defense in <i>Hrólfs saga kraka</i>. In <i>Hervarar saga</i>, the shield-maiden Hervör calls her dead father from his grave-mound to claim the cursed sword Tyrfing.",
       "<i>Völsunga saga</i> follows Eiríkr Magnússon and William Morris's 1870 translation, paired with prose versions of <i>Hrólfs saga kraka</i> and <i>Hervarar saga</i> from Carl Christian Rafn's 1829 Old Norse edition. Notes trace Bodvar Bjarki's kinship with the Scyldings of <i>Beowulf</i> and gloss Old Norse terms for battle-frenzy, shape-changing, and cursed hoards. Commentary engages Calvert Watkins on Indo-European dragon-slaying formulas and J. R. R. Tolkien on northern heroic legend.",
-      "This book is No. 9 of Old World Library."
+      "No. 9 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20349,7 +20365,7 @@
       "part": "indo-european-inheritance"
     },
     "points": [
-      "Unites Völsunga Saga, Hrólfs Saga Kraka, and Hervör and Heidrek in one book",
+      "Unites Völsunga Saga, Hrólfs Saga Kraka, and Hervör and Heidrek",
       "Prints Magnússon and Morris's Völsunga Saga beside Rafn's Old Norse editions",
       "Links King Hrolf Kraki's champions and Bodvar Bjarki to Beowulf's Scyldings",
       "Old Norse notes on berserkers, shape-changing, oaths, and cursed hoards",
@@ -20369,7 +20385,7 @@
     "description": [
       "Harald Fairhair vows not to cut his hair until he rules Norway from end to end. Olaf Tryggvason smashes pagan temple idols and forces reluctant jarls to accept baptism, before Olaf Haraldsson falls at Stiklestad in 1030 to become Norway's patron saint. Across sixteen royal sagas, Snorri Sturluson traces the violent making of Christian kingship out of the mythic Yngling line down to 1177.",
       "The chronicle prints Samuel Laing's translation as revised by Rasmus B. Anderson (1889), checked against Finnur Jónsson's Old Norse text. Headnotes explain Snorri's use of older skaldic court verses and gloss Old Norse legal terms for the <i>thing</i> assembly and sacrificial <i>blót</i>. Commentary pairs Gabriel Turville-Petre on pre-Christian sacral kingship and skaldic verse with Richard Fletcher on the conversion of Northern Europe.",
-      "This book is No. 10 of Old World Library."
+      "No. 10 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20378,7 +20394,7 @@
     },
     "points": [
       "Snorri Sturluson's royal chronicle from Ynglinga Saga to Magnus Erlingsson",
-      "Prints Samuel Laing's translation checked against Finnur Jónsson's Old Norse",
+      "Prints Samuel Laing's translation revised by Rasmus B. Anderson (1889)",
       "Covers the conversion of Norway under Olaf Tryggvason and St. Olaf Haraldsson",
       "Legal and ritual notes on blót sacrifices, thing assemblies, and succession",
       "Examines skaldic court poetry alongside Gabriel Turville-Petre and Fletcher"
@@ -20396,8 +20412,8 @@
     ],
     "description": [
       "A farmhand's insult in tenth-century Iceland could end fifty years later with a family barred inside a burning timber hall. In <i>Njál's Saga</i>, a patient lawyer watches his kinsmen's honor codes defeat every court settlement until the Althing adopts Christianity in 1000. Beside him stands <i>Egil's Saga</i>, whose warrior-poet fights Norwegian kings, raids England, and turns private grief into skaldic verse.",
-      "This edition pairs George Webbe Dasent's 1861 <i>Njál's Saga</i> with W. C. Green's 1893 <i>Egil's Saga</i>, alongside notes on wergild settlements, outlawry, and skaldic meter. Commentary draws on Gabriel Turville-Petre and Hilda Ellis Davidson on the Icelandic legal assembly and conversion, and René Girard on blood-feud escalation.",
-      "This book is No. 11 of Old World Library."
+      "George Webbe Dasent's 1861 <i>Njál's Saga</i> stands beside W. C. Green's 1893 <i>Egil's Saga</i>, with notes on wergild settlements, outlawry, and skaldic meter. Gabriel Turville-Petre and Hilda Ellis Davidson supply context on the Icelandic legal assembly and conversion, alongside René Girard on blood-feud escalation.",
+      "No. 11 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20408,7 +20424,7 @@
       "Pairs Dasent's Story of Burnt Njal (1861) with Green's Egil's Saga (1893)",
       "Explains the Icelandic Althing, wergild compensation, and outlawry procedure",
       "Philological notes on skaldic verse, runic inscriptions, and the conversion",
-      "Notes draw on Turville-Petre, Ellis Davidson, and Girard on law and feud",
+      "Engages Turville-Petre, Ellis Davidson, and Girard on law and feud",
       "Includes family genealogies and a glossary of Old Norse legal and poetic terms"
     ],
     "cover": "njals-and-egils-sagas",
@@ -20424,8 +20440,8 @@
     ],
     "description": [
       "One stolen brown bull sends Queen Medb's Connacht army across Ireland while a single teenaged warrior, Cú Chulainn, holds the river fords alone in battle-frenzy. Before him, the warriors of <i>Bricriu's Feast</i> turn a banquet into a duel over the champion's portion and wager their heads on a stranger's ax. Centuries later, Irish monastic scribes copied these pagan cattle raids alongside Noah's flood in <i>Lebor Gabála Érenn</i>.",
-      "The text prints Joseph Dunn's 1914 <i>Táin Bó Cúailnge</i>, George Henderson's 1899 <i>Bricriu's Feast</i>, and selections from the Mythological Cycle and <i>Lebor Gabála Érenn</i>. Notes explain Old Irish terms such as <i>geis</i> and <i>ríastrad</i>. Commentary draws on Calvert Watkins and M. L. West on Indo-European heroic formulas, René Girard on mimetic rivalry in <i>Bricriu's Feast</i>, and Richard Fletcher on Irish monastic preservation.",
-      "This book is No. 12 of Old World Library."
+      "Joseph Dunn's 1914 <i>Táin Bó Cúailnge</i> pairs with George Henderson's 1899 <i>Bricriu's Feast</i> and selections from the Mythological Cycle and <i>Lebor Gabála Érenn</i>. Notes explain Old Irish terms such as <i>geis</i> and <i>ríastrad</i>. Calvert Watkins and M. L. West supply Indo-European heroic parallels, René Girard examines mimetic rivalry in <i>Bricriu's Feast</i>, and Richard Fletcher traces Irish monastic preservation.",
+      "No. 12 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20448,12 +20464,12 @@
     "subtitle": "The Four Branches, Culhwch and Olwen, and the Earliest Arthurian Tales",
     "author": "Medieval Welsh Bards",
     "lead": [
-      "The medieval Welsh tales of The Mabinogion in Lady Charlotte Guest's translation, paired with Preiddeu Annwfn and Taliesin selections checked against Middle Welsh."
+      "The medieval Welsh tales of The Mabinogion in Lady Charlotte Guest's translation, paired with Preiddeu Annwfn and Taliesin selections."
     ],
     "description": [
       "A prince rides out hunting in Dyfed and trades places for a year with the lord of the underworld, while a giant king wades across the Irish Sea carrying a cauldron that revives the slain. From the Four Branches of the Mabinogi to <i>Culhwch and Olwen</i>, these Welsh tales move from courtly honor to sudden magic, brutal feuds, and the earliest British legends of Arthur's band.",
-      "This volume prints Lady Charlotte Guest's translation (1849, revised 1877) alongside W. F. Skene's versions of <i>Preiddeu Annwfn</i> and Taliesin poems, restoring passages Guest softened from the Middle Welsh. Notes draw on Roger Sherman Loomis on Welsh myth and sovereignty motifs, and J. R. R. Tolkien (<i>On Fairy-Stories</i>) and C. S. Lewis on medieval enchantment.",
-      "This book is No. 13 of Old World Library."
+      "Lady Charlotte Guest's translation (1849, revised 1877) stands alongside W. F. Skene's versions of <i>Preiddeu Annwfn</i> and Taliesin poems, with passages restored from the Middle Welsh where Guest softened them. Roger Sherman Loomis examines Welsh myth and sovereignty motifs, alongside J. R. R. Tolkien (<i>On Fairy-Stories</i>) and C. S. Lewis on medieval enchantment.",
+      "No. 13 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20465,7 +20481,7 @@
       "Pairs Lady Charlotte Guest's translation with W. F. Skene's Preiddeu Annwfn",
       "Corrects Victorian omissions in Guest's text against Middle Welsh",
       "Traces Welsh motifs of the cauldron and wounded king in Arthurian romance",
-      "Draws on Loomis on sovereignty myth and Tolkien and Lewis on enchantment"
+      "Engages Loomis on sovereignty myth and Tolkien and Lewis on enchantment"
     ],
     "cover": "mabinogion-welsh-tradition",
     "listed": "2026-12-29"
@@ -20480,8 +20496,8 @@
     ],
     "description": [
       "On the ancient plains of the Punjab, Vedic priests poured butter onto sacred fire and pressed <i>soma</i> while chanting hymns to Dawn, Storm, and Sky-Father. Poets called on Indra to split the serpent Vritra, asked whether the gods themselves know how creation began, and sang of the cosmos formed from Purusha's sacrifice. These hymns show Indo-European prayer and ritual at the root of Indian religion.",
-      "These selections print Ralph T. H. Griffith's 1889 to 1892 translation of hymns to Agni, Indra, Varuna, Dyaus Pitar, Soma, and Purusha, checked against Monier Monier-Williams's Sanskrit dictionary. Notes gloss Vedic terms such as <i>rta</i> and <i>soma</i> alongside Near Eastern and biblical creation parallels. Commentary engages M. L. West and Calvert Watkins on Indo-European poetic formulas, Georges Dumézil on Vedic divine functions, and John Henry Newman on natural religion and sacrifice.",
-      "This book is No. 14 of Old World Library."
+      "Ralph T. H. Griffith's 1889 to 1892 translation covers hymns to Agni, Indra, Varuna, Dyaus Pitar, Soma, and Purusha, checked against Monier Monier-Williams's Sanskrit dictionary. Notes gloss Vedic terms such as <i>rta</i> and <i>soma</i> alongside Near Eastern and biblical creation parallels. M. L. West and Calvert Watkins examine Indo-European poetic formulas, beside Georges Dumézil on Vedic divine functions and John Henry Newman on natural religion.",
+      "No. 14 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20490,7 +20506,7 @@
     },
     "points": [
       "Selected hymns in Ralph T. H. Griffith's Rigveda translation (1889 to 1892)",
-      "Sanskrit lexical notes checked against Monier-Williams's dictionary",
+      "Sanskrit lexical notes on Vedic ritual terms and divine names",
       "Examines Dyaus Pitar, Rta, Agni, Soma, Indra, and the Purusha hymn",
       "Maps Indo-European cognates to Greek, Latin, and Germanic divine names",
       "Apparatus pairs Vedic ritual with Near Eastern, Greek, and biblical texts"
@@ -20507,9 +20523,9 @@
       "The Gathas of Zarathustra, key Yashts including the hymn to Mithra, and selections from the Vendidad in the Sacred Books of the East translations."
     ],
     "description": [
-      "Amid cattle-raids in ancient Iran, Zarathustra proclaimed a cosmic war between Truth (<i>Asha</i>) and the Lie (<i>Druj</i>), urging hearers to choose sides before a final ordeal by fire. Beside his archaic <i>Gathas</i> stand the <i>Yashts</i> to Mithra and the guardian <i>Fravashis</i>, and the purity code of the <i>Vendidad</i>. Together these texts test whether Persian dualism and judgment shaped Second Temple Judaism.",
+      "Amid cattle-raids in ancient Iran, Zarathustra proclaimed a cosmic war between Truth (<i>Asha</i>) and the Lie (<i>Druj</i>) and called hearers to choose sides before a final ordeal by fire. Beside his archaic <i>Gathas</i> stand the <i>Yashts</i> to Mithra and the guardian <i>Fravashis</i>, and the purity code of the <i>Vendidad</i>. These texts show the Iranian dualism and judgment doctrines often compared with Second Temple Judaism.",
       "The texts follow the <i>Sacred Books of the East</i> translations by James Darmesteter and L. H. Mills (1880 to 1887). Notes track Avestan cognates to Vedic Sanskrit (<i>asha</i> and <i>rta</i>, <i>ahura</i> and <i>asura</i>, <i>haoma</i> and <i>soma</i>) alongside Septuagint and Qumran eschatological parallels. Commentary pairs Mary Boyce on Zoroastrian liturgy with Norman Cohn on Iranian and Jewish apocalyptic, while separating the historical Zarathustra from Friedrich Nietzsche's <i>Thus Spoke Zarathustra</i>.",
-      "This book is No. 15 of Old World Library."
+      "No. 15 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20535,9 +20551,9 @@
       "The Principal Upanishads in F. Max Müller's translation paired with the Bhagavad Gita in K. T. Telang's translation from the Sacred Books of the East."
     ],
     "description": [
-      "On the battlefield of Kurukshetra, facing his own kinsmen and teachers in battle array, the archer Arjuna drops his bow in horror and refuses to fight. Krishna answers by unveiling a universe where the eternal self neither kills nor dies, urging him to act without attachment to the fruits of war. Around that crisis stand the <i>Upanishads</i>, where forest sages leave Vedic fire-altars behind to ask what deathless reality (<i>Brahman</i>) underlies breath, speech, and the hidden self (<i>Atman</i>).",
+      "On the battlefield of Kurukshetra, the archer Arjuna faces his own kinsmen and teachers in battle array, drops his bow, and refuses to fight. Krishna answers that the eternal self neither kills nor dies and commands Arjuna to act without attachment to the fruits of war. Around that crisis stand the <i>Upanishads</i>, where forest sages leave Vedic fire-altars behind to ask what deathless reality (<i>Brahman</i>) underlies breath, speech, and the hidden self (<i>Atman</i>).",
       "The Principal Upanishads appear in F. Max Müller's 1879 and 1884 translations alongside K. T. Telang's 1882 <i>Bhagavad Gita</i> from the <i>Sacred Books of the East</i>. Notes gloss Sanskrit terms such as <i>dharma</i>, <i>karma</i>, and <i>yoga</i> and trace Greek parallels in Plato and Plotinus. Commentary pairs Mircea Eliade on the inward turn of Vedic sacrifice with René Guénon and G. K. Chesterton on metaphysical unity, personal agency, and moral duty.",
-      "This book is No. 16 of Old World Library."
+      "No. 16 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20549,7 +20565,7 @@
       "Sanskrit lexical notes on Brahman, Atman, dharma, karma, yoga, and kshatriya",
       "Examines the shift from Vedic fire-sacrifice to Upanishadic metaphysics",
       "Compares Arjuna's warrior duty with Greek Platonism and patristic theology",
-      "Apparatus covers Upanishadic ontology, Kurukshetra, and modern critics"
+      "Apparatus covers Upanishadic ontology, Kurukshetra, and later critics"
     ],
     "cover": "upanishads-and-bhagavad-gita",
     "listed": "2026-12-29"
@@ -20560,12 +20576,12 @@
     "subtitle": "Finnish Oral Epic, Slavic and Baltic Chronicles, and the Northern Conversions",
     "author": "Elias Lönnrot and Slavic-Baltic Chronicles",
     "lead": [
-      "The Finnish Kalevala in nineteenth-century English translation paired with primary Slavic and Baltic chronicle witnesses on Perun, Veles, and northern European conversion."
+      "The Finnish Kalevala in nineteenth-century English translation paired with Slavic and Baltic chronicle witnesses on Perun, Veles, and northern European conversion."
     ],
     "description": [
-      "In 988, Prince Vladimir cast the wooden idol of thunder-god Perun into the Dnieper River, while Lithuania remained unbaptized until 1387. Across the northeastern forest belt, oral singers still chanted how old Väinämöinen sang rivals into swamps, forged the Sampo, and wept over Kullervo's doom. This volume pairs the Finnish oral epic with Baltic and Slavic mythic folklore, complementing the medieval Latin frontier chronicles gathered in No. 74, <i>Chronicles of the Northern Frontier</i>.",
-      "Elias Lönnrot's <i>Kalevala</i> appears in the translations of John Martin Crawford (1888) and W. F. Kirby (1907), alongside W. R. S. Ralston's Slavic folk collections, Baltic <i>dainas</i>, and brief mythic excerpts from the <i>Primary Chronicle</i>. Notes draw on J. R. R. Tolkien on Finnic poetic myth, M. L. West on Baltic-Slavic comparative philology, and Mircea Eliade on sacred cosmology.",
-      "This book is No. 17 of Old World Library."
+      "In 988, Prince Vladimir cast the wooden idol of thunder-god Perun into the Dnieper River, while Lithuania remained unbaptized until 1387. Across the northeastern forest belt, oral singers chanted how old Väinämöinen sang rivals into swamps, forged the Sampo, and wept over Kullervo's doom. Here the Finnish oral epic stands beside Baltic and Slavic mythic folklore and complements the medieval Latin frontier chronicles in No. 74, <i>Chronicles of the Northern Frontier</i>.",
+      "Elias Lönnrot's <i>Kalevala</i> appears in the translations of John Martin Crawford (1888) and W. F. Kirby (1907), alongside W. R. S. Ralston's Slavic folk collections, Baltic <i>dainas</i>, and brief mythic excerpts from the <i>Primary Chronicle</i>. J. R. R. Tolkien on Finnic poetic myth, M. L. West on Baltic-Slavic comparative philology, and Mircea Eliade on sacred cosmology inform the apparatus.",
+      "No. 17 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20576,7 +20592,7 @@
       "The Finnish Kalevala paired with Baltic folk cycles and Slavic myth",
       "Kalevala (Crawford 1888, Kirby 1907) and Ralston's Russian Folk-Tales",
       "Examines Perun, Veles, and Baltic folk songs beside Primary Chronicle motifs",
-      "Pairs with No. 74 (Chronicles of the Northern Frontier) on Shelf II",
+      "Pairs with No. 74 (Chronicles of the Northern Frontier)",
       "Engages Tolkien, M. L. West, and Eliade on Finnic myth, philology, and cosmos"
     ],
     "cover": "kalevala-and-northern-myths",
@@ -20593,7 +20609,7 @@
     "description": [
       "On Mount Helicon, Hesiod claimed the Muses called him from herding sheep to sing how the Olympian gods seized rule from older Titans in blood and ambush. In <i>Works and Days</i>, he warns his brother Perses that Zeus punishes crooked judges and traces mankind's descent from gold to iron. The <i>Homeric Hymns</i> and <i>Orphic Hymns</i> enter Greece's shrines, from Demeter's grief at Eleusis to midnight initiations.",
       "Hugh G. Evelyn-White's 1914 translation renders Hesiod and the <i>Homeric Hymns</i>, paired with Thomas Taylor's 1792 and 1824 <i>Orphic Hymns</i>. Notes define Greek ritual terms and pair M. L. West on Near Eastern succession myths with Walter Burkert on Eleusinian mystery initiation. Commentary also examines Clement of Alexandria and Justin Martyr on how early Christian apologists read Greek myth and Orphic poetry.",
-      "This book is No. 18 of Old World Library."
+      "No. 18 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20620,8 +20636,8 @@
     ],
     "description": [
       "Walking from sanctuary to sanctuary in second-century Greece, Pausanias recorded archaic wooden statues, hero-tombs, oracle caves, and blood-libations that Homer never mentioned. Set beside his temple eyewitness accounts, the <i>Library</i> attributed to Apollodorus preserves the bare mythic plot from chaos and Heracles's labors to the fall of Troy.",
-      "The text pairs Sir James George Frazer's 1921 Loeb translation of Apollodorus with selections from Pausanias by W. H. S. Jones and Frazer (1898 to 1918), distinguishing local cult from literary myth. Notes draw on Walter Burkert (<i>Greek Religion</i>) and M. L. West on archaic Greek cult, and E. R. Dodds and Sir James Frazer on Pausanias's sanctuaries.",
-      "This book is No. 19 of Old World Library."
+      "Sir James George Frazer's 1921 Loeb translation of Apollodorus stands beside selections from Pausanias by W. H. S. Jones and Frazer (1898 to 1918). Footnotes separate local shrine cult from literary myth. Walter Burkert (<i>Greek Religion</i>) and M. L. West supply comparative study of archaic Greek cult, beside E. R. Dodds and Frazer on Pausanias's sanctuaries.",
+      "No. 19 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20633,7 +20649,7 @@
       "Pausanias on temples, sanctuaries, and cults in Jones's and Frazer's versions",
       "Notes on hero-cults, bone relics, oracles, and local Greek shrine practices",
       "Greek lexical glosses on heroon, temenos, xoanon, and mythos",
-      "Notes draw on Burkert, M. L. West, Dodds, and Frazer on Greek cult and shrines"
+      "Engages Burkert, M. L. West, Dodds, and Frazer on Greek cult and shrines"
     ],
     "cover": "apollodorus-and-pausanias",
     "listed": "2026-12-29"
@@ -20648,8 +20664,8 @@
     ],
     "description": [
       "King Croesus trusted a Delphic riddle and marched across the Halys River to destroy a great empire, only to watch his own kingdom burn. Seeking how Greeks and Persians first came to blows, Herodotus interviewed priests in Egypt, watched Scythian horsemen on the steppe, and tracked Xerxes's bridges to Marathon, Thermopylae, and Salamis.",
-      "Based on the translations of George Rawlinson and A. D. Godley, the edition annotates Greek city-states, Persian satrapies, and Near Eastern parallels. Commentary draws on Walter Burkert on archaic sanctuaries and oracles, Fr. James V. Schall on classical political order, and St. Augustine's historical critique of pagan empire.",
-      "This book is No. 20 of Old World Library."
+      "George Rawlinson and A. D. Godley's translations carry notes on Greek city-states, Persian satrapies, and Near Eastern parallels. Walter Burkert examines archaic sanctuaries and oracles, Fr. James V. Schall addresses classical political order, and St. Augustine provides a historical critique of pagan empire.",
+      "No. 20 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20676,8 +20692,8 @@
     ],
     "description": [
       "When plague struck overcrowded Athens and civil war tore Corcyra apart, men abandoned oaths, altered the meanings of political words, and told Melos that the strong do what they can. Exiled after failing to save Amphipolis, the Athenian general Thucydides watched a twenty-seven-year war strip away civic restraint until Syracuse swallowed Athens's fleet and army.",
-      "Printed in Richard Crawley's 1874 English translation, the eight surviving books include notes on Greek political vocabulary and military strategy. Commentary draws on Fr. James V. Schall on classical realism and political theology, René Girard on civil <i>stasis</i>, and Friedrich Nietzsche on Greek <i>agon</i>.",
-      "This book is No. 21 of Old World Library."
+      "Richard Crawley's 1874 English translation of the eight surviving books includes notes on Greek political vocabulary and military strategy. Fr. James V. Schall on classical realism and political theology, René Girard on civil <i>stasis</i>, and Friedrich Nietzsche on Greek <i>agon</i> inform the commentary.",
+      "No. 21 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20700,12 +20716,12 @@
     "subtitle": "The March of the Ten Thousand and Greek History, 411 to 362 BC",
     "author": "Xenophon of Athens",
     "lead": [
-      "Xenophon's Anabasis and Hellenica, chronicling the retreat of the Ten Thousand from Mesopotamia and Greek affairs from 411 to 362 BC, translated by H. G. Dakyns."
+      "Xenophon's Anabasis and Hellenica on the retreat of the Ten Thousand from Mesopotamia and Greek affairs from 411 to 362 BC, translated by H. G. Dakyns."
     ],
     "description": [
       "Stranded deep inside Mesopotamia in 401 BC with their Persian patron dead and their generals murdered under truce, ten thousand Greek mercenaries voted to fight their way home over snow-choked Armenian mountains. Xenophon, an Athenian soldier who had questioned Socrates, led their rearguard to the Black Sea, then later recorded Greece's bitter wars from 411 to Mantinea.",
-      "Both the <i>Anabasis</i> and selections from the <i>Hellenica</i> appear in H. G. Dakyns's 1890 to 1897 translation, with notes tracking the march route and Spartan and Theban politics. Commentary draws on Fr. James V. Schall on Socratic political virtue and Walter Burkert on Greek divination and sacrifice on campaign.",
-      "This book is No. 22 of Old World Library."
+      "H. G. Dakyns's 1890 to 1897 translation of the <i>Anabasis</i> and selections from the <i>Hellenica</i> includes notes tracking the march route and Spartan and Theban politics. Fr. James V. Schall examines Socratic political virtue, while Walter Burkert supplies context on Greek divination and sacrifice on campaign.",
+      "No. 22 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20728,12 +20744,12 @@
     "subtitle": "The Demiurge, Atlantis, the Immortal Soul, and the Cosmos of Antiquity",
     "author": "Plato",
     "lead": [
-      "Plato's Timaeus, Phaedo, and the Atlantis fragment of the Critias, examining creation, the immortality of the soul, and ancient cosmology, in Benjamin Jowett's 1892 translation."
+      "Plato's Timaeus, Phaedo, and the Atlantis fragment of the Critias on creation, the immortality of the soul, and ancient cosmology, in Benjamin Jowett's 1892 translation."
     ],
     "description": [
-      "In an Athenian prison cell before drinking hemlock, Socrates argues to weeping friends that the soul outlives the body and faces judgment after death. In the <i>Timaeus</i>, Plato shifts from the dying sage to creation, showing a divine Maker shaping time and matter after an eternal pattern while Critias recalls sunken Atlantis. For centuries these two dialogues gave the Latin West its clearest non-biblical account of creation and immortality.",
+      "In an Athenian prison cell before drinking hemlock, Socrates argues to weeping friends that the soul outlives the body and faces judgment after death. In the <i>Timaeus</i>, Plato turns from the dying sage to creation, as a divine Maker shapes time and matter after an eternal pattern while Critias recalls sunken Atlantis. For centuries these two dialogues gave the Latin West its clearest non-biblical account of creation and immortality.",
       "Printed in Benjamin Jowett's 1892 translation, the texts include notes on Greek terms such as <i>demiourgos</i>, <i>logos</i>, and <i>anamnesis</i> beside Septuagint Genesis. Commentary pairs Justin Martyr and St. Augustine on Plato's Maker and creation with Origen and Boethius on the immortality of the soul and cosmic harmony.",
-      "This book is No. 23 of Old World Library."
+      "No. 23 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20759,9 +20775,9 @@
       "Aristotle's Nicomachean Ethics, Politics, and selected books of the Metaphysics on virtue, the polis, and first philosophy, in the translations of Chase, Jowett, and Ross."
     ],
     "description": [
-      "What makes a human life go well, why do cities tear themselves apart in faction, and what must stand behind a changing world as its unmoved first cause? Aristotle refuses to leave happiness in the clouds of Platonic forms, rooting virtue in habit, practical wisdom, and friendship inside a real polis of households, laws, and citizens. Together, the <i>Nicomachean Ethics</i>, the <i>Politics</i>, and the core books of the <i>Metaphysics</i> test whether pagan nobility and natural philosophy can bear the weight of civic life.",
+      "Aristotle refuses to leave happiness in the world of separated Platonic forms. He grounds virtue in habit, practical wisdom, and friendship inside a real polis of households, laws, and citizens. The <i>Nicomachean Ethics</i>, the <i>Politics</i>, and the core books of the <i>Metaphysics</i> test whether pagan nobility and natural philosophy can sustain civic life.",
       "The works follow the translations of D. P. Chase, Benjamin Jowett, and W. D. Ross, with Greek lexical notes on <i>arete</i>, <i>phronesis</i>, <i>eudaimonia</i>, and <i>megalopsychia</i>. Commentary engages Cicero on civic friendship and natural law, St. Augustine on pagan virtue and the earthly city, and St. Thomas Aquinas on magnanimity, Christian humility, and the Unmoved Mover.",
-      "This book is No. 24 of Old World Library."
+      "No. 24 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20769,7 +20785,7 @@
       "part": "classical-world"
     },
     "points": [
-      "Nicomachean Ethics, Politics, and key books of Metaphysics in one volume",
+      "Nicomachean Ethics, Politics, and selected books of the Metaphysics",
       "Translations by D. P. Chase, Benjamin Jowett, and W. D. Ross",
       "Greek lexical notes on arete, megalopsychia, phronesis, eudaimonia, and polis",
       "Analysis of Aristotelian magnanimity beside Christian humility in Aquinas",
@@ -20787,9 +20803,9 @@
       "Polybius's surviving Histories on the rise of Rome from 220 to 167 BC, the Punic Wars, and the Roman constitution, translated by Evelyn S. Shuckburgh."
     ],
     "description": [
-      "Carried off to Rome as a Greek political hostage in 167 BC, Polybius stood beside Scipio Aemilianus as Carthage burned and asked how one Italian city mastered the Mediterranean in fifty-three years. His answer moves from Hannibal's Alpine ambush at Cannae to Book VI, where Rome's mixed constitution, harsh military discipline, and fear of the gods hold a republic together.",
-      "The surviving books and fragments follow Evelyn S. Shuckburgh's 1889 translation, with tactical comparisons to Livy. Notes draw on Fr. James V. Schall on the mixed constitution and civic religion, and St. Augustine (<i>The City of God</i>) and Oswald Spengler on imperial cycles.",
-      "This book is No. 25 of Old World Library."
+      "Carried off to Rome as a Greek political hostage in 167 BC, Polybius stood beside Scipio Aemilianus as Carthage burned and asked how one Italian city mastered the Mediterranean in fifty-three years. His narrative moves from Hannibal's march over the Alps, the ambush at Lake Trasimene, and the slaughter at Cannae to Book VI. There Rome's mixed constitution, harsh military discipline, and fear of the gods held the republic intact.",
+      "Evelyn S. Shuckburgh's 1889 translation of the surviving books and fragments includes tactical comparisons with Livy. Fr. James V. Schall examines the mixed constitution and civic religion, alongside St. Augustine (<i>The City of God</i>) and Oswald Spengler on imperial cycles.",
+      "No. 25 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20797,7 +20813,7 @@
       "part": "classical-world"
     },
     "points": [
-      "Surviving books and major fragments of Polybius in Evelyn Shuckburgh's version",
+      "Surviving books and fragments of Polybius in Evelyn Shuckburgh's version",
       "Accounts of the First and Second Punic Wars, Cannae, Scipio, and Zama",
       "Book VI analysis of the mixed constitution, regime cycles, and army discipline",
       "Notes on Polybius's account of Roman ancestral religion and sacred oaths",
@@ -20816,8 +20832,8 @@
     ],
     "description": [
       "Before Rome ruled a province, it survived a twin fratricide, King Numa's sacred calendar, the rape of Lucretia, and a Gallic sack that left the city in ashes in 390 BC. In Livy's opening eight books, Roman farmers leave the plow to take dictatorial command, execute their own rebellious sons under military law, and fight their way through the Latin and Samnite wars.",
-      "Printed in Canon Roberts's 1912 Everyman translation, Volume 1 annotates early priesthoods, augury, and founding traditions. Commentary draws on St. Augustine (<i>The City of God</i>) on Roman civic virtue, Georges Dumézil on archaic Roman cult, and Fr. James V. Schall on early republican law.",
-      "This book is Volume 1 of Livy's History of Rome, No. 26 of Old World Library."
+      "Canon Roberts's 1912 Everyman translation of Volume 1 annotates early priesthoods, augury, and founding traditions. St. Augustine (<i>The City of God</i>) on Roman civic virtue, Georges Dumézil on archaic Roman cult, and Fr. James V. Schall on early republican law shape the commentary.",
+      "Volume 1 of Livy's History of Rome, No. 26 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20836,7 +20852,7 @@
       "name": "Livy's History of Rome",
       "no": 1,
       "volume": "Volume 1",
-      "note": "Books I to VIII: Founding of Rome, the seven kings, early Republic, and the Gallic sack"
+      "note": "Books I to VIII on the founding of Rome, the seven kings, early Republic, and the Gallic sack"
     },
     "cover": "livy-history-of-rome-1",
     "listed": "2026-12-29"
@@ -20847,12 +20863,12 @@
     "subtitle": "Hannibal's Invasion of Italy, Cannae, and the Siege of Syracuse",
     "author": "Titus Livius (Livy)",
     "lead": [
-      "Books IX to XXVI of Livy's History of Rome, covering the Samnite Wars, Hannibal's crossing of the Alps, the defeat at Cannae, and the siege of Syracuse, by Canon Roberts."
+      "Books IX to XXVI of Livy's History of Rome on the Samnite Wars, Hannibal's crossing of the Alps, the defeat at Cannae, and the siege of Syracuse, by Canon Roberts."
     ],
     "description": [
       "At Cannae in 216 BC, Hannibal encircled a Roman army and killed nearly fifty thousand men in a single afternoon, yet the Senate refused to ransom prisoners or speak of peace. Books IX to XXVI follow Rome from the Samnite cliffs and Lake Trasimene to Fabius the Delayer, desperate Sibylline sacrifices, and Archimedes's machines defending Syracuse.",
-      "Translated by Canon Roberts (1912), the text carries notes on Carthaginian religion and Roman emergency rites. Commentary draws on Polybius and St. Augustine on Punic War discipline, Fr. James V. Schall on Roman political piety, and Georges Dumézil on prodigies and vows.",
-      "This book is Volume 2 of Livy's History of Rome, No. 27 of Old World Library."
+      "Canon Roberts's 1912 translation carries notes on Carthaginian religion and Roman emergency rites. Polybius and St. Augustine inform the notes on Punic War discipline, Fr. James V. Schall examines Roman political piety, and Georges Dumézil traces prodigies and vows.",
+      "Volume 2 of Livy's History of Rome, No. 27 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20871,7 +20887,7 @@
       "name": "Livy's History of Rome",
       "no": 2,
       "volume": "Volume 2",
-      "note": "Books IX to XXVI: Samnite Wars, Hannibal crossing the Alps, Cannae, and the siege of Syracuse"
+      "note": "Books IX to XXVI on the Samnite Wars, Hannibal crossing the Alps, Cannae, and the siege of Syracuse"
     },
     "cover": "livy-history-of-rome-2",
     "listed": "2026-12-29"
@@ -20882,12 +20898,12 @@
     "subtitle": "Scipio Africanus, Zama, and Rome's Wars in Greece and Asia",
     "author": "Titus Livius (Livy)",
     "lead": [
-      "Books XXVII to XXXVI of Livy's History of Rome, chronicling Scipio Africanus's defeat of Hannibal at Zama and Rome's wars in Macedon and Greece, translated by Canon Roberts."
+      "Books XXVII to XXXVI of Livy's History of Rome on Scipio Africanus's defeat of Hannibal at Zama and Rome's wars in Macedon and Greece, translated by Canon Roberts."
     ],
     "description": [
       "A severed head thrown into Hannibal's camp told Carthage that Hasdrubal's relief army had been destroyed at the Metaurus. Now young Scipio Africanus carried the war to Spain and Africa, defeated Hannibal at Zama, and led Roman legions across the Adriatic against Philip V of Macedon and Antiochus III of Syria.",
-      "Printed in Canon Roberts's 1912 translation, Books XXVII to XXXVI include notes on the arrival of Cybele in Rome and sumptuary debates. Commentary draws on Polybius on Macedonian diplomacy, St. Augustine on imperial ambition, and Walter Burkert on the suppression of the Bacchanalia.",
-      "This book is Volume 3 of Livy's History of Rome, No. 28 of Old World Library."
+      "Canon Roberts's 1912 translation of Books XXVII to XXXVI includes notes on sumptuary debates and bringing Cybele, the Magna Mater, from Pessinus to Rome in Book XXIX. Polybius supplies background on Macedonian diplomacy, St. Augustine examines imperial ambition, and Walter Burkert traces Eastern cults entering Rome.",
+      "Volume 3 of Livy's History of Rome, No. 28 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20906,7 +20922,7 @@
       "name": "Livy's History of Rome",
       "no": 3,
       "volume": "Volume 3",
-      "note": "Books XXVII to XXXVI: Metaurus, Scipio at Zama, Philip V of Macedon, and Antiochus"
+      "note": "Books XXVII to XXXVI on Metaurus, Scipio at Zama, Philip V of Macedon, and Antiochus"
     },
     "cover": "livy-history-of-rome-3",
     "listed": "2026-12-29"
@@ -20917,12 +20933,12 @@
     "subtitle": "Cato the Elder, the Bacchanalia Crisis, and the Conquest of Macedon",
     "author": "Titus Livius (Livy)",
     "lead": [
-      "Books XXXVII to XLV of Livy's History of Rome with summaries of the lost books, covering Magnesia, Pydna, Cato's censorship, and the Bacchanalia affair, by Canon Roberts."
+      "Books XXXVII to XLV of Livy's History of Rome with summaries of the lost books on Magnesia, Pydna, Cato's censorship, and the Bacchanalia affair, by Canon Roberts."
     ],
     "description": [
       "Conquest in Greece and Asia poured gold, statues, and mystery cults into Rome faster than old republican laws could contain them. Livy's final books (XXXVII to XLV) pair the victories at Magnesia and Pydna with Cato's censorship, Scipio's bitter exile, and the 186 BC Bacchanalia purge.",
-      "Translated by Canon Roberts (1912) alongside the ancient Periochae summaries of the lost books, the text annotates Roman religious policing. Notes draw on Polybius and St. Augustine on eastern conquest and luxury, and Oswald Spengler and Christopher Dawson on republican decline.",
-      "This book is Volume 4 of Livy's History of Rome, No. 29 of Old World Library."
+      "Canon Roberts's 1912 translation appears alongside the ancient Periochae summaries of the lost books and notes on Roman religious policing. Polybius and St. Augustine assess eastern conquest and luxury, while Oswald Spengler and Christopher Dawson examine republican decline.",
+      "Volume 4 of Livy's History of Rome, No. 29 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20941,7 +20957,7 @@
       "name": "Livy's History of Rome",
       "no": 4,
       "volume": "Volume 4",
-      "note": "Books XXXVII to XLV: Magnesia, Cato the Censor, the Bacchanalia suppression, and Pydna"
+      "note": "Books XXXVII to XLV on Magnesia, Cato the Censor, the Bacchanalia suppression, and Pydna"
     },
     "cover": "livy-history-of-rome-4",
     "listed": "2026-12-29"
@@ -20955,9 +20971,9 @@
       "Julius Caesar's Gallic War and Civil War paired with Sallust's Conspiracy of Catiline and Jugurthine War, in the English translations of W. A. McDevitte and John C. Rolfe."
     ],
     "description": [
-      "When Julius Caesar rode across the Rubicon in 49 BC, he left behind burnt Gaulish hillforts, Druids presiding over wicker sacrifices, and a senate already hollowed out by debt and murder. Sallust's two sharp histories expose that rot from inside, tracing Catiline's conspiracy and Jugurtha's bribes to prove that Rome's worst enemy was its own lust for domination.",
-      "Presented in the translations of W. A. McDevitte and John C. Rolfe, the volume annotates Roman military campaigns and late republican politics. Notes draw on St. Augustine (<i>The City of God</i>) on Sallust's diagnosis of ambition, Fr. James V. Schall on republican collapse, and Christopher Dawson on Roman Gaul.",
-      "This book is No. 30 of Old World Library."
+      "When Julius Caesar rode across the Rubicon in 49 BC, he left behind burnt Gaulish hillforts, Druids presiding over wicker sacrifices, and a senate hollowed out by debt and murder. Sallust's two histories expose that rot from inside. They follow Catiline's conspiracy and Jugurtha's bribes to show how lust for domination hollowed out the late Republic.",
+      "W. A. McDevitte and John C. Rolfe's translations carry notes on Roman military campaigns and late republican politics. St. Augustine (<i>The City of God</i>) weighs Sallust's diagnosis of ambition, alongside Fr. James V. Schall on republican collapse and Christopher Dawson on Roman Gaul.",
+      "No. 30 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -20983,9 +20999,9 @@
       "The first half of Plutarch's Parallel Lives, from Theseus and Romulus through Lycurgus, Numa, Pericles, and Alexander the Great, in the Dryden-Clough translation."
     ],
     "description": [
-      "A single blush, a sharp joke, or how a statesman handles failure reveals character better than a pitched battle, Plutarch argued. In this first volume, the priest of Delphi sets Theseus beside Romulus, Lycurgus beside King Numa's Rome without cult statues, and Solon and Pericles beside Alexander the Great.",
-      "Printed in the seventeenth-century Dryden translation revised by Arthur Hugh Clough (1859), the text carries notes on Delphic ritual and Spartan law. Commentary draws on Fr. James V. Schall on classical statecraft, St. Augustine on Roman heroes, and Friedrich Nietzsche on Spartan and Greek greatness.",
-      "This book is Volume 1 of Plutarch's Parallel Lives, No. 31 of Old World Library."
+      "A single blush, a jest, or how a statesman handles failure reveals character better than a pitched battle, Plutarch argued. The priest of Delphi sets Theseus beside Romulus, Lycurgus beside King Numa's Rome without cult statues, and Solon and Pericles beside Alexander the Great.",
+      "The seventeenth-century Dryden translation revised by Arthur Hugh Clough (1859) carries notes on Delphic ritual and Spartan law. Fr. James V. Schall on classical statecraft, St. Augustine on Roman heroes, and Friedrich Nietzsche on Spartan and Greek greatness inform the biographical notes.",
+      "Volume 1 of Plutarch's Parallel Lives, No. 31 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21004,7 +21020,7 @@
       "name": "Plutarch's Parallel Lives",
       "no": 1,
       "volume": "Volume 1",
-      "note": "Volume 1: Lawgivers, kings, and statesmen from Theseus and Romulus through Pericles and Alexander"
+      "note": "Lawgivers, kings, and statesmen from Theseus and Romulus through Pericles and Alexander"
     },
     "cover": "plutarch-parallel-lives-1",
     "listed": "2026-12-29"
@@ -21015,12 +21031,12 @@
     "subtitle": "Marius, Sulla, Pompey, Caesar, Cato the Younger, Cicero, Brutus, and Antony",
     "author": "Plutarch of Chaeronea",
     "lead": [
-      "The second half of Plutarch's Parallel Lives, following Marius, Sulla, Pompey, Caesar, Cato the Younger, Cicero, Brutus, and Antony, in the Dryden-Clough translation."
+      "The second half of Plutarch's Parallel Lives on Marius, Sulla, Pompey, Caesar, Cato the Younger, Cicero, Brutus, and Antony, in the Dryden-Clough translation."
     ],
     "description": [
       "Inside two generations, Rome's leading statesmen tore down the Republic with street mobs, death lists, and private legions. Plutarch's second volume watches Marius and Sulla soak Rome in blood, Julius Caesar cross the Rubicon, Cato tear open his own wound at Utica, and Mark Antony ruin an empire at Actium.",
-      "Presented in Arthur Hugh Clough's 1859 revision of the Dryden translation, the text identifies Roman offices, omens, and passages adapted by Shakespeare. Notes draw on St. Augustine on late republican ambition, Fr. James V. Schall on civic liberty, and Oswald Spengler on the passage to Caesarism.",
-      "This book is Volume 2 of Plutarch's Parallel Lives, No. 32 of Old World Library."
+      "Arthur Hugh Clough's 1859 revision of the Dryden translation identifies Roman offices, omens, and passages adapted by Shakespeare. St. Augustine on late republican ambition, Fr. James V. Schall on civic liberty, and Oswald Spengler on the passage to Caesarism enter the commentary.",
+      "Volume 2 of Plutarch's Parallel Lives, No. 32 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21031,7 +21047,7 @@
       "Second half of Plutarch's Parallel Lives in the Dryden-Clough translation",
       "Lives of the Gracchi, Marius, Sulla, Crassus, Pompey, and Julius Caesar",
       "Biographies of Cato the Younger, Cicero, Marcus Brutus, and Mark Antony",
-      "Primary narrative source for Shakespeare's Roman tragedies",
+      "Narrative source for Shakespeare's Roman tragedies",
       "Engages St. Augustine, Schall, and Spengler on liberty, ambition, and Caesarism"
     ],
     "set": {
@@ -21039,7 +21055,7 @@
       "name": "Plutarch's Parallel Lives",
       "no": 2,
       "volume": "Volume 2",
-      "note": "Volume 2: Marius, Sulla, Caesar, Cato, Cicero, Brutus, Antony, and the fall of the Republic"
+      "note": "Marius, Sulla, Caesar, Cato, Cicero, Brutus, Antony, and the fall of the Republic"
     },
     "cover": "plutarch-parallel-lives-2",
     "listed": "2026-12-29"
@@ -21054,8 +21070,8 @@
     ],
     "description": [
       "After Domitian's reign of terror ended, the Roman historian Tacitus turned in AD 98 to the empire's untamed northern frontier. In the <i>Agricola</i>, he follows his father-in-law's campaigns across Britain and gives the Caledonian chieftain Calgacus his speech against Roman conquest. In the <i>Germania</i>, he catalogs the war-bands, marriage customs, sacred groves, lot-casting, and gods of the Germanic tribes beyond the Rhine.",
-      "Printed in Alfred John Church and William Jackson Brodribb's 1877 translation, both texts carry notes linking Tacitus's <i>comitatus</i> and Germanic deities to archaeology, <i>Beowulf</i>, and Old Norse literature. Commentary separates Roman moralizing rhetoric from eyewitness ethnography. Christopher Krebs's <i>A Most Dangerous Book</i> guides the notes on how the <i>Germania</i> was read and misused in modern European politics.",
-      "This book is No. 33 of Old World Library."
+      "Alfred John Church and William Jackson Brodribb's 1877 translation carries notes linking Tacitus's <i>comitatus</i> and Germanic deities to archaeology, <i>Beowulf</i>, and Old Norse literature. Commentary separates Roman moralizing rhetoric from eyewitness ethnography. Christopher Krebs's <i>A Most Dangerous Book</i> guides the notes on how the <i>Germania</i> was read and misused in nineteenth- and twentieth-century European politics.",
+      "No. 33 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21063,11 +21079,11 @@
       "part": "classical-world"
     },
     "points": [
-      "Complete texts of Agricola and Germania in Church and Brodribb's translation",
+      "Agricola and Germania in Church and Brodribb's translation",
       "Agricola's campaigns in Britain and the Caledonian speech of Calgacus",
       "Germania on sacred groves, lot-casting, war-bands, and Germanic deities",
       "Notes comparing Tacitus with archaeology, Beowulf, and Old Norse literature",
-      "Traces modern European reception of the Germania via Christopher Krebs"
+      "Traces European reception of the Germania via Christopher Krebs"
     ],
     "cover": "tacitus-agricola-and-germania",
     "listed": "2026-12-29"
@@ -21078,12 +21094,12 @@
     "subtitle": "Tiberius, Nero, the Fire of Rome, Boudica, Arminius, and the Year of Four Emperors",
     "author": "Publius Cornelius Tacitus",
     "lead": [
-      "Tacitus's Annals and Histories, covering the Julio-Claudian emperors from Tiberius to Nero and the civil wars of AD 69, translated by Church and Brodribb."
+      "Tacitus's Annals and Histories on the Julio-Claudian emperors from Tiberius to Nero and the civil wars of AD 69, translated by Church and Brodribb."
     ],
     "description": [
       "After the Great Fire of Rome in AD 64, Emperor Nero wrapped Christians in animal skins to be torn by dogs and burned them as torches in his gardens. Tacitus watched Rome sink from Tiberius's paranoia and Arminius's Teutoburg ambush to Boudica's revolt and four emperors fighting for the throne in a single year.",
-      "Following the 1876 translation of Alfred John Church and William Jackson Brodribb, the notes explain Tacitus's Latin political vocabulary and imperial inscriptions. Commentary draws on Fr. James V. Schall on imperial autocracy, Robin Lane Fox on Roman religion, and Tertullian and Eusebius on the Neronian persecution.",
-      "This book is No. 34 of Old World Library."
+      "Alfred John Church and William Jackson Brodribb's 1876 translation carries notes explaining Tacitus's Latin political vocabulary and imperial inscriptions. Fr. James V. Schall addresses imperial autocracy, Robin Lane Fox examines Roman religion, and Tertullian and Eusebius supply early Christian witnesses on the Neronian persecution.",
+      "No. 34 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21109,9 +21125,9 @@
       "Suetonius's twelve imperial biographies from Julius Caesar to Domitian, in Alexander Thomson and J. C. Rolfe's English translation, with notes on Roman administration, omens, and early Christianity."
     ],
     "description": [
-      "As Hadrian's palace archivist, Suetonius had access to imperial letters, gossip, omens, and police decrees that senatorial historians left out. From Julius Caesar's baldness and Augustus's last words to Caligula's madness, Claudius expelling Jews over \"Chrestus,\" and Nero's flight in disguise, twelve portraits show absolute power stripped of ceremony.",
-      "Printed in the English translation of Alexander Thomson and J. C. Rolfe, this edition places Suetonius's Christian notices beside Tacitus and Acts. Notes draw on Robin Lane Fox on the imperial cult and omens, St. Augustine on Caesarean power, and Peter Brown on Roman patronage.",
-      "This book is No. 35 of Old World Library."
+      "As Hadrian's palace archivist, Suetonius had access to imperial letters, gossip, omens, and police decrees that senatorial historians left out. From Julius Caesar's baldness and Augustus's last words to Caligula's madness, Claudius expelling Jews over \"Chrestus,\" and Nero's flight in disguise, twelve portraits record the private habits, cruelties, and decrees of Rome's rulers.",
+      "Alexander Thomson and J. C. Rolfe's English translation sets Suetonius's Christian notices beside Tacitus and Acts. Robin Lane Fox on the imperial cult and omens, St. Augustine on Caesarean power, and Peter Brown on Roman patronage guide the notes.",
+      "No. 35 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21119,7 +21135,7 @@
       "part": "classical-world"
     },
     "points": [
-      "Complete Lives of the twelve Caesars from Julius Caesar to Domitian",
+      "Lives of the twelve Caesars from Julius Caesar to Domitian",
       "Based on Alexander Thomson and J. C. Rolfe's English translation",
       "Notes examine Claudius 25.4 on 'Chrestus' and Nero 16 on Christians",
       "Traces Roman imperial cult, augury, astrology, and ruler deification",
@@ -21138,8 +21154,8 @@
     ],
     "description": [
       "Carrying his aged father from burning Troy while his wife is lost in the dark, Aeneas sails into exile under orders to build a second city in Italy. To keep faith with Rome's destiny he abandons Dido to her pyre at Carthage, descends into Hades to face unborn Caesars, and slays Turnus in single combat. Virgil weighs the human price of empire against private grief across twelve books.",
-      "This edition pairs J. W. Mackail's prose with John Dryden's 1697 verse translation, tracing Virgil's debt to Homer and Roman temple ritual. Commentary pairs St. Augustine's grief over Dido in the <i>Confessions</i> with Dante Alighieri's choice of Virgil as guide in the <i>Divine Comedy</i> and C. S. Lewis's criticism of secondary epic.",
-      "This book is No. 36 of Old World Library."
+      "J. W. Mackail's prose stands beside John Dryden's 1697 verse translation, with notes on Virgil's debt to Homer and Roman temple ritual. St. Augustine's grief over Dido in the <i>Confessions</i> appears alongside Dante Alighieri's choice of Virgil as guide in the <i>Divine Comedy</i> and C. S. Lewis on secondary epic.",
+      "No. 36 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21147,7 +21163,7 @@
       "part": "classical-world"
     },
     "points": [
-      "Complete twelve books of The Aeneid with philological and religious notes",
+      "The twelve books of The Aeneid with philological and religious notes",
       "Includes J. W. Mackail's prose beside John Dryden's 1697 verse translation",
       "Commentary on Book VI and its influence on Dante's Inferno and Purgatory",
       "Examines Roman pietas toward gods, family, and fate beside Homeric epic",
@@ -21166,8 +21182,8 @@
     ],
     "description": [
       "Every February, Roman priests ran half-naked through the streets at the Lupercalia, and every May householders threw black beans behind their backs to appease ancestral ghosts. Ovid pairs more than two hundred and fifty Greek myths of bodily transformation in the <i>Metamorphoses</i> with Rome's sacred calendar of feasts, temples, and star-risings in the <i>Fasti</i>.",
-      "Using the translations of Brookes More, Henry T. Riley, and Sir James Frazer, the notes separate Augustan poetic invention from Roman temple cult. Commentary draws on Walter Burkert and Georges Dumézil on the Roman liturgical calendar in the <i>Fasti</i>, and C. S. Lewis (<i>The Discarded Image</i>) on medieval reception of Ovid.",
-      "This book is No. 37 of Old World Library."
+      "The translations of Brookes More, Henry T. Riley, and Sir James Frazer carry notes separating Augustan poetic invention from Roman temple cult. Walter Burkert and Georges Dumézil supply comparative notes on the Roman liturgical calendar in the <i>Fasti</i>, beside C. S. Lewis (<i>The Discarded Image</i>) on medieval reception of Ovid.",
+      "No. 37 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21194,8 +21210,8 @@
     ],
     "description": [
       "As Caesar's dictatorship ended the Roman Republic in 45 BC, Cicero sat leading statesmen down to ask whether augurs could predict the future or whether the gods cared for mortals at all. In three late dialogues, Epicurean, Stoic, and Academic Skeptic speakers test civic religion, divine providence, and the fear of death.",
-      "Printed in the translations of C. D. Yonge and W. A. Falconer, <i>On the Nature of the Gods</i>, <i>On Divination</i>, and <i>Tusculan Disputations</i> gave the Latin Fathers arguments against polytheism. Notes draw on St. Augustine (<i>The City of God</i>) and Lactantius on Cicero's critique of augury, and John Henry Newman and Fr. James V. Schall on natural religion.",
-      "This book is No. 38 of Old World Library."
+      "The translations of C. D. Yonge and W. A. Falconer present <i>On the Nature of the Gods</i>, <i>On Divination</i>, and <i>Tusculan Disputations</i>, works that gave the Latin Fathers arguments against polytheism. St. Augustine (<i>The City of God</i>) and Lactantius engage Cicero's critique of augury, alongside John Henry Newman and Fr. James V. Schall on natural religion.",
+      "No. 38 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21203,7 +21219,7 @@
       "part": "classical-world"
     },
     "points": [
-      "Complete texts of De Natura Deorum, De Divinatione, and Tusculan Disputations",
+      "De Natura Deorum, De Divinatione, and Tusculan Disputations",
       "Uses C. D. Yonge and W. A. Falconer's English translations",
       "Examines Epicurean, Stoic, and Academic Skeptic debates on Roman religion",
       "Traces Cicero's terms religio, superstitio, auspicia, and fatum in Latin",
@@ -21221,9 +21237,9 @@
       "Lucretius's six-book Latin didactic poem expounding Epicurean atomism, mortality of the soul, and freedom from fear of the gods, in William Ellery Leonard's verse translation."
     ],
     "description": [
-      "At Aulis, a terrified Greek king drags his own virgin daughter Iphigenia to the altar so the gods will send fair winds for Troy. Titus Lucretius Carus opens <i>On the Nature of Things</i> at that bloodied altar to indict religious terror. In fierce Latin verse he argues that only atoms and void exist, leaving the soul to scatter like smoke at death. Rediscovered in a German monastery in 1417, his poem armed early modern materialism.",
-      "Printed in William Ellery Leonard's English verse translation, the text carries notes on Latin terms including <i>religio</i>, <i>primordia</i>, and <i>clinamen</i>, alongside Poggio Bracciolini's 1417 manuscript recovery. Commentary weighs Lactantius's Christian refutation of Epicurean atomism, René Girard on Iphigenia and sacred violence, and Charles Taylor on ancient materialism in modern secularity.",
-      "This book is No. 39 of Old World Library."
+      "At Aulis, a terrified Greek king drags his own virgin daughter Iphigenia to the altar so the gods will send fair winds for Troy. Titus Lucretius Carus opens <i>On the Nature of Things</i> at that bloodied altar to indict religious terror. In Latin hexameter verse he argues that only atoms and void exist and that the soul scatters like smoke at death. Rediscovered in a German monastery in 1417, his poem armed Renaissance and Enlightenment materialism.",
+      "William Ellery Leonard's English verse translation carries notes on Latin terms including <i>religio</i>, <i>primordia</i>, and <i>clinamen</i>, alongside Poggio Bracciolini's 1417 manuscript recovery. Commentary weighs Lactantius's Christian refutation of Epicurean atomism, René Girard on Iphigenia and sacred violence, and Charles Taylor on ancient materialism and secularity.",
+      "No. 39 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21231,7 +21247,7 @@
       "part": "classical-world"
     },
     "points": [
-      "Complete six books of De Rerum Natura in William Ellery Leonard's translation",
+      "The six books of De Rerum Natura in William Ellery Leonard's translation",
       "Presents Epicurean physics of indivisible atoms, void, and atomic swerve",
       "Examines Lucretius's condemnation of the sacrifice of Iphigenia at Aulis",
       "Latin lexical notes on religio, primordia, clinamen, and the mortal soul",
@@ -21246,12 +21262,12 @@
     "subtitle": "Imperial Stoicism from Nero's Senator and a Phrygian Freedman",
     "author": "Seneca the Younger and Epictetus",
     "lead": [
-      "Roman Stoic ethics from two social extremes, pairing Seneca's Moral Letters to Lucilius with the Discourses and Manual of Epictetus, in the translations of Richard M. Gummere and George Long."
+      "Seneca's Moral Letters to Lucilius paired with the Discourses and Manual of Epictetus, in the translations of Richard M. Gummere and George Long."
     ],
     "description": [
-      "One author was Nero's billionaire tutor, ordered to open his own veins in AD 65. The other was a crippled Phrygian slave who taught students how to stay free inside an emperor's prison. Together, Seneca's <i>Moral Letters</i> and Epictetus's <i>Discourses</i> test whether human reason alone can master anger, grief, and fear.",
-      "Based on the translations of Richard M. Gummere and George Long, the notes trace Greek and Latin Stoic terms alongside the forged correspondence between Seneca and St. Paul. Commentary draws on St. Augustine and Tertullian on Stoic providence and passion, John Henry Newman on conscience, and Charles Taylor on ancient moral inwardness.",
-      "This book is No. 40 of Old World Library."
+      "One author was Nero's wealthy tutor and senator, ordered to open his own veins in AD 65. The other was a crippled Phrygian slave who taught students how to stay free inside an emperor's prison. Seneca's <i>Moral Letters</i> and Epictetus's <i>Discourses</i> test whether human reason alone can master anger, grief, and fear.",
+      "Richard M. Gummere and George Long's translations include notes tracing Greek and Latin Stoic terms alongside the forged correspondence between Seneca and St. Paul. St. Augustine and Tertullian test Stoic providence and passion, beside John Henry Newman on conscience and Charles Taylor on ancient moral inwardness.",
+      "No. 40 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21279,7 +21295,7 @@
     "description": [
       "Trapped inside the burning Mesopotamian fortress of Amida in 359, a Greek staff officer slipped out under cover of night as Persian troops breached the walls. Ammianus Marcellinus lived to write Rome's last great Latin history across the years 353 to 378. He takes the reader through Emperor Julian's doomed Persian campaign, treason and magic trials in Antioch, the arrival of the Huns, and the Gothic destruction of Valens's army at Adrianople.",
       "Printed in C. D. Yonge's 1862 translation, the history carries notes on fourth-century siege warfare, late Roman taxation, and pagan-Christian coexistence. Commentary cross-references Emperor Julian's own writings and Zosimus as pagan witnesses alongside St. Augustine's <i>City of God</i> and Edward Gibbon's reliance on Ammianus.",
-      "This book is No. 41 of Old World Library."
+      "No. 41 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21287,7 +21303,7 @@
       "part": "classical-world"
     },
     "points": [
-      "Complete surviving Books XIV to XXXI covering AD 353 to 378",
+      "Surviving Books XIV to XXXI covering AD 353 to 378",
       "Printed in C. D. Yonge's 1862 translation of the Latin Res Gestae",
       "Eyewitness record of the siege of Amida and Emperor Julian in Persia",
       "Contains Rome's earliest detailed ethnography of the Huns and Goths",
@@ -21305,9 +21321,9 @@
       "Zosimus's early sixth-century Greek history attributing Rome's decline to the abandonment of traditional pagan rites under Constantine and Theodosius, in the 1814 London translation."
     ],
     "description": [
-      "Why did an empire that mastered the Mediterranean unravel in fifty-three years? A retired Byzantine treasury official named Zosimus gave a bitter pagan answer around 500 AD, blaming Rome's ruin on Constantine's baptism, the neglected Secular Games, and Theodosius's closure of the temples. Across six Greek books ending on the eve of Alaric's sack of Rome in 410, <i>New History</i> reads as a pagan prosecution of Christian empire.",
+      "Around 500 AD, the retired Byzantine treasury official Zosimus traced Rome's fall from Augustus to Alaric's sack of 410 AD and blamed Christian emperors for abandoning the ancestral rites. Across six Greek books, he indicts Constantine's baptism, the neglected Secular Games, and Theodosius's closure of the temples. <i>New History</i> survives as a late-antique pagan prosecution of Christian empire.",
       "Printed in the 1814 English translation of Green and Chaplin, the text identifies Zosimus's debt to lost fourth-century historians Eunapius and Olympiodorus. Commentary checks his polemic against Ammianus Marcellinus on Julian and Adrianople, sets his charge beside St. Augustine's defense in <i>The City of God</i>, and traces his influence on Edward Gibbon.",
-      "This book is No. 42 of Old World Library."
+      "No. 42 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21330,12 +21346,12 @@
     "subtitle": "Imperial Peace, the Crisis of the Third Century, Constantine, and the Pagan Revival",
     "author": "Edward Gibbon",
     "lead": [
-      "The first volume of Edward Gibbon's history in J. B. Bury's edition, covering the Antonines, the third-century crisis, Constantine, Julian, and Chapters XV and XVI on early Christianity."
+      "The first volume of Edward Gibbon's history in J. B. Bury's edition on the Antonines, the third-century crisis, Constantine, Julian, and Chapters XV and XVI on early Christianity."
     ],
     "description": [
-      "Listening to bare-footed friars sing vespers among the ruined temples of Rome's Capitoline Hill in 1764, Edward Gibbon resolved to trace how the ancient world passed into Christendom. Volume 1 moves from the Antonine peace through barracks emperors and Diocletian's reorganization to Constantine's conversion, St. Athanasius's Nicene struggle, and Emperor Julian's pagan revival. Its notorious Chapters XV and XVI challenge readers to weigh whether secondary causes alone explain the early Church's triumph.",
-      "Edited from J. B. Bury's 1896 text with Gibbon's footnotes kept separate from the editors' apparatus, this volume checks Gibbon against Tacitus and Ammianus Marcellinus on imperial rule. Notes also pair Eusebius of Caesarea and St. Athanasius on early Church history with John Henry Newman's <i>Grammar of Assent</i> answering Gibbon's five causes.",
-      "This book is Volume 1 of Gibbon's Decline and Fall of the Roman Empire, No. 43 of Old World Library."
+      "Listening to bare-footed friars sing vespers among the ruined temples of Rome's Capitoline Hill in 1764, Edward Gibbon resolved to trace how the ancient world passed into Christendom. Volume 1 moves from the Antonine peace through barracks emperors and Diocletian's reorganization to Constantine's conversion, St. Athanasius's Nicene struggle, and Emperor Julian's pagan revival. In Chapters XV and XVI, Gibbon argues that five secondary causes explain the early Church's triumph.",
+      "Edited from J. B. Bury's 1896 text with Gibbon's footnotes kept separate from the editors' apparatus, the commentary checks Gibbon against Tacitus and Ammianus Marcellinus on imperial rule. Notes also pair Eusebius of Caesarea and St. Athanasius on early Church history with John Henry Newman's <i>Grammar of Assent</i> answering Gibbon's five causes.",
+      "Volume 1 of Gibbon's Decline and Fall of the Roman Empire, No. 43 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21365,12 +21381,12 @@
     "subtitle": "Alaric, Attila, Monasticism, the Sack of Rome, and the Reconquest of Belisarius",
     "author": "Edward Gibbon",
     "lead": [
-      "The second volume of Gibbon's history in J. B. Bury's edition, covering the Gothic and Hunnic invasions, the fall of the West, monasticism, and the reign of Justinian."
+      "The second volume of Edward Gibbon's history in J. B. Bury's edition on the Gothic and Hunnic invasions, the fall of the West, monasticism, and the reign of Justinian."
     ],
     "description": [
       "When Gothic horsemen shattered a Roman field army at Adrianople and Alaric's warriors breached Rome's gates in 410, contemporaries wondered whether the world itself was ending. Volume 2 tracks the Western collapse through Attila, Genseric's Vandals, and 476, then turns east to Justinian's code, Hagia Sophia, and Belisarius's Italian campaigns. It closes with Gibbon's attack on desert monasticism and his <i>General Observations on the Fall of the Roman Empire in the West</i>.",
       "Edited from J. B. Bury's 1896 text with Gibbon's footnotes kept distinct from the editors' notes, the apparatus tests Gibbon's Enlightenment verdict against later scholarship. Commentary pairs St. Augustine on the 410 sack and Christopher Dawson on monastic preservation of classical learning with Peter Brown and Bryan Ward-Perkins on late antique transformation versus material collapse.",
-      "This book is Volume 2 of Gibbon's Decline and Fall of the Roman Empire, No. 44 of Old World Library."
+      "Volume 2 of Gibbon's Decline and Fall of the Roman Empire, No. 44 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21400,12 +21416,12 @@
     "subtitle": "Heraclius, the Arab Conquests, Charlemagne, the Crusades, and 1453",
     "author": "Edward Gibbon",
     "lead": [
-      "The final volume of Gibbon's history in J. B. Bury's edition, spanning Heraclius, the rise of Islam, Charlemagne, the Crusades, and the fall of Constantinople in 1453."
+      "The final volume of Edward Gibbon's history in J. B. Bury's edition on Heraclius, the rise of Islam, Charlemagne, the Crusades, and the fall of Constantinople in 1453."
     ],
     "description": [
       "In 622, while Byzantium and Persia exhausted each other in bitter religious war, an Arab prophet fled to Medina and launched armies that soon swept from Syria to Spain. Gibbon's final volume follows Heraclius, the coronation of Charlemagne, the Crusades, the Latin sack of 1204, and Constantinople's fall in 1453 before returning to the ruins of Rome.",
-      "Printed in J. B. Bury's edition with Gibbon's original footnotes preserved, the volume tracks his debts to Tacitus and Petrarch. Commentary draws on Christopher Dawson and Peter Brown on Byzantium and medieval Christendom, and John Henry Newman (<i>Historical Sketches</i>) on monastic preservation and the Crusades.",
-      "This book is Volume 3 of Gibbon's Decline and Fall of the Roman Empire, No. 45 of Old World Library."
+      "J. B. Bury's edition preserves Gibbon's original footnotes and tracks his debts to Tacitus and Petrarch. Christopher Dawson and Peter Brown address Byzantium and medieval Christendom, while John Henry Newman (<i>Historical Sketches</i>) examines monastic preservation and the Crusades.",
+      "Volume 3 of Gibbon's Decline and Fall of the Roman Empire, No. 45 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21435,12 +21451,12 @@
     "subtitle": "Gilgamesh, Enuma Elish, Atrahasis, the Descent of Ishtar, and Hammurabi's Code",
     "author": "Ancient Sumerian and Babylonian Scribes",
     "lead": [
-      "Cuneiform epics and law codes of Sumer and Babylon, including Gilgamesh, Enuma Elish, the Descent of Ishtar, and Hammurabi's Code, translated by R. Campbell Thompson, L. W. King, and R. F. Harper."
+      "Gilgamesh, Enuma Elish, the Descent of Ishtar, and Hammurabi's Code from Sumer and Babylon, translated by R. Campbell Thompson, L. W. King, and R. F. Harper."
     ],
     "description": [
       "Terrified by the death of his friend Enkidu, King Gilgamesh crosses the waters of death to find Utnapishtim, only to watch a serpent steal the plant of youth while he bathes. Pressed into clay tablets millennia before Homer, these Mesopotamian epics ask why mortal kings fail at immortality while gods flood the earth and hand Hammurabi his stone code.",
-      "Printed in the early twentieth-century translations of R. Campbell Thompson, L. W. King, Morris Jastrow, and R. F. Harper, the volume adds tablet restorations filling earlier lacunae. Notes draw on Stephanie Dalley on Akkadian myth and cuneiform tablets, Septuagint Genesis scholarship, and M. L. West on Near Eastern poetic parallels.",
-      "This book is No. 46 of Old World Library."
+      "The early twentieth-century translations of R. Campbell Thompson, L. W. King, Morris Jastrow, and R. F. Harper are supplemented with tablet restorations filling earlier lacunae. Stephanie Dalley on Akkadian myth and cuneiform tablets, Septuagint Genesis scholarship, and M. L. West on Near Eastern poetic parallels guide the notes.",
+      "No. 46 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21467,8 +21483,8 @@
     ],
     "description": [
       "Inside the hall of Osiris, the dead scribe Ani watched his heart sit on a balance scale against the single ostrich feather of Ma'at while a monster waited beneath. Pyramid spells and illuminated New Kingdom papyrus rolls equipped Egyptians with gate passwords, amulets, and forty-two denials of sin to survive the underworld.",
-      "Pairing E. A. Wallis Budge's <i>Book of the Dead</i> with Samuel Mercer's Pyramid Texts selections, the commentary updates nineteenth-century philology using Raymond Faulkner and James P. Allen. Notes draw on Jan Assmann (<i>The Mind of Egypt</i>) on <i>ma'at</i> and funerary judgment, Septuagint Exodus scholarship, and Mircea Eliade on sacred kingship.",
-      "This book is No. 47 of Old World Library."
+      "E. A. Wallis Budge's <i>Book of the Dead</i> pairs with Samuel Mercer's Pyramid Texts selections, with nineteenth-century philology updated from Raymond Faulkner and James P. Allen. Jan Assmann (<i>The Mind of Egypt</i>) on <i>ma'at</i> and funerary judgment, Septuagint Exodus scholarship, and Mircea Eliade on sacred kingship inform the apparatus.",
+      "No. 47 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21494,9 +21510,9 @@
       "Apuleius's second-century Latin novel following Lucius's transformation into an ass, the tale of Cupid and Psyche, and his initiation into the mysteries of Isis, in William Adlington and Stephen Gaselee's translation."
     ],
     "description": [
-      "One reckless experiment with a Thessalian witch's ointment turns the young traveler Lucius into a donkey, yet leaves him with his human mind intact. Across eleven books of the only Latin novel to survive complete from antiquity, Lucius passes through bandit caves, cruel masters, and the inset myth of <i>Cupid and Psyche</i>. His ordeal ends on the shore at Cenchreae, where the goddess Isis restores his human form and admits him to her mystery cult.",
-      "Printed in William Adlington's 1566 prose as revised by Stephen Gaselee, the text carries Latin lexical notes on Roman folk magic, Middle Platonism, and Hellenistic initiation. St. Augustine engages Apuleius in <i>The City of God</i>, alongside Walter Burkert and Franz Cumont on ancient mystery religions and C. S. Lewis's <i>Till We Have Faces</i> on the Psyche myth. Valentin Tomberg and Julius Evola are weighed as modern Hermetic and Traditionalist readers of Lucius's initiation.",
-      "This book is No. 48 of Old World Library."
+      "One reckless experiment with a Thessalian witch's ointment turns the young traveler Lucius into a donkey, yet leaves him with his human mind intact. Across eleven books of the only Latin novel to survive from antiquity, Lucius passes through bandit caves, cruel masters, and the inset myth of <i>Cupid and Psyche</i>. His ordeal ends on the shore at Cenchreae, where the goddess Isis restores his human form and admits him to her mystery cult.",
+      "William Adlington's 1566 prose as revised by Stephen Gaselee carries Latin lexical notes on Roman folk magic, Middle Platonism, and Hellenistic initiation. St. Augustine engages Apuleius in <i>The City of God</i>, alongside Walter Burkert and Franz Cumont on ancient mystery religions and C. S. Lewis's <i>Till We Have Faces</i> on the Psyche myth. Valentin Tomberg and Julius Evola are weighed as twentieth-century Hermetic and Traditionalist readers of Lucius's initiation.",
+      "No. 48 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21504,7 +21520,7 @@
       "part": "ancient-near-east"
     },
     "points": [
-      "Complete eleven books of The Golden Ass including Cupid and Psyche",
+      "The eleven books of The Golden Ass including Cupid and Psyche",
       "Uses William Adlington's 1566 English translation revised by Stephen Gaselee",
       "Contains the fullest surviving account of Isis mystery initiation in Book XI",
       "Latin lexical notes on magia, curiositas, fortuna, and mystery cult",
@@ -21522,9 +21538,9 @@
       "Emperor Julian's anti-Christian polemic Against the Galileans paired with his Neoplatonic hymns and temple letters, in Wilmer Cave Wright's English translation."
     ],
     "description": [
-      "Baptized in infancy and trained as a church reader while his cousin Constantius murdered his family, Emperor Julian threw off Christianity in 361 and tried to rebuild the pagan temples before dying on Persian spears. His lost attack <i>Against the Galileans</i> survives inside Bishop Cyril's line-by-line reply, revealing a ruler who knew Scripture well enough to argue against it.",
-      "Printed in Wilmer Cave Wright's translation alongside Julian's hymns and priestly letters, the edition examines his attempt to imitate Christian charity. Notes draw on St. Cyril of Alexandria's preserved replies, Peter Brown and E. R. Dodds on late antique paganism, and John Henry Newman on patristic assimilation.",
-      "This book is No. 49 of Old World Library."
+      "Baptized in infancy and trained as a church reader while his cousin Constantius murdered his family, Emperor Julian threw off Christianity in 361 and tried to rebuild the pagan temples before dying on Persian spears. His lost attack <i>Against the Galileans</i> survives inside Bishop Cyril's line-by-line reply and shows a ruler who knew Scripture well enough to argue against it.",
+      "Wilmer Cave Wright's translation pairs <i>Against the Galileans</i> with Julian's hymns and priestly letters and examines his attempt to imitate Christian charity. St. Cyril of Alexandria's preserved replies, Peter Brown and E. R. Dodds on late antique paganism, and John Henry Newman on patristic assimilation supply the commentary.",
+      "No. 49 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21550,9 +21566,9 @@
       "Second-century Greek satires by Lucian of Samosata on the Olympian gods, philosophical schools, oracle fraudsters, and early Christians, in H. W. and F. G. Fowler's Oxford translation."
     ],
     "description": [
-      "Lucian of Samosata watched a snake-puppet oracle take sealed questions in Asia Minor and a Cynic impostor fleece Christians in Palestine before leaping onto an Olympic pyre. In razor-sharp Greek satire, he mocked philosophers brawling over dinner, religious charlatans, and second-century credulity.",
-      "Printed in H. W. and F. G. Fowler's 1905 Oxford translation, this selection includes <i>Dialogues of the Gods</i>, <i>True History</i>, <i>Alexander</i>, and <i>Peregrinus</i>. Notes draw on E. R. Dodds and Robin Lane Fox on second-century oracles and religious satire, and Origen and Tertullian on early Christian communities.",
-      "This book is No. 50 of Old World Library."
+      "Lucian of Samosata watched a snake-puppet oracle take sealed questions in Asia Minor and a Cynic impostor fleece Christians in Palestine before leaping onto an Olympic pyre. In Greek satire, he mocked philosophers brawling over dinner, religious charlatans, and second-century credulity.",
+      "H. W. and F. G. Fowler's 1905 Oxford translation gathers <i>Dialogues of the Gods</i>, <i>True History</i>, <i>Alexander</i>, and <i>Peregrinus</i>. E. R. Dodds and Robin Lane Fox provide context on second-century oracles and religious satire, alongside Origen and Tertullian on early Christian communities.",
+      "No. 50 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21579,8 +21595,8 @@
     ],
     "description": [
       "When ash rained on the Bay of Naples in AD 79, Pliny the Younger stayed with his books while his uncle sailed straight into Vesuvius and died on the beach. Decades later, as governor of Bithynia, the same polite senator tortured two Christian deaconesses, sent suspects to execution, and asked Emperor Trajan whether the name itself was a crime.",
-      "Printed in the Melmoth and Hutchinson English text (1915), Books I to X cover both Pliny's private letters and the Trajan correspondence. Notes draw on Tertullian's critique of Trajan's rescript, and Robin Lane Fox and Peter Brown on Roman provincial governance and early Christian worship.",
-      "This book is No. 51 of Old World Library."
+      "The Melmoth and Hutchinson English text (1915) covers Books I to X from Pliny's private letters to the Trajan correspondence. Tertullian's critique of Trajan's rescript stands beside Robin Lane Fox and Peter Brown on Roman provincial governance and early Christian worship.",
+      "No. 51 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21607,8 +21623,8 @@
     ],
     "description": [
       "Stripped of his consulship and awaiting torture and execution in a Pavia cell under the Ostrogothic king Theodoric, Boethius invented a conversation with Lady Philosophy while guards waited outside. Without citing a verse of Scripture, he asks why tyrants prosper, what false fortune can never take away, and how God's timeless foreknowledge leaves human choice free.",
-      "Printed in the H. F. Stewart and E. K. Rand text (1918), the edition annotates Boethius's Latin terms and Christian tractates. Notes draw on C. S. Lewis (<i>The Discarded Image</i>) on Boethius's medieval legacy, and St. Augustine and King Alfred's Old English rendering of fate (<i>wyrd</i>) and providence.",
-      "This book is No. 52 of Old World Library."
+      "The H. F. Stewart and E. K. Rand text (1918) carries annotations on Boethius's Latin terms and Christian tractates. C. S. Lewis (<i>The Discarded Image</i>) traces Boethius's medieval legacy, beside St. Augustine and King Alfred's Old English rendering of fate (<i>wyrd</i>) and providence.",
+      "No. 52 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21628,15 +21644,15 @@
   {
     "slug": "song-of-roland-and-cid",
     "title": "The Song of Roland and The Poem of the Cid",
-    "subtitle": "The Founding Chivalric Epics of Frankish Christendom and the Reconquista",
+    "subtitle": "The Founding Heroic Epics of Frankish Christendom and the Reconquista",
     "author": "Medieval French and Castilian Poets",
     "lead": [
       "The Old French Song of Roland in C. K. Scott Moncrieff's translation paired with the Castilian Poem of the Cid in John Ormsby's prose and verse, with historical and philological notes."
     ],
     "description": [
-      "Trapped at Roncevaux, Count Roland refuses to blow his ivory horn until his temples burst and Archbishop Turpin blesses the fallen. Across the Pyrenees, the Castilian knight Rodrigo Díaz de Vivar rides into exile under King Alfonso VI, winning back land and honor through border war and royal courts. Together, <i>The Song of Roland</i> and <i>The Poem of the Cid</i> pit suicidal Frankish pride against shrewd Castilian law.",
-      "Printed in Charles Scott Moncrieff's 1919 translation of <i>Roland</i> and John Ormsby's 1879 translation of the <i>Cid</i>, the two epics carry glosses on Old French and Castilian feudal oaths. Notes trace Vulgate Scripture echoes and sword-relic devotion alongside Maurice Keen on chivalry and Richard Kaeuper on knightly violence and Christian conscience.",
-      "This book is No. 53 of Old World Library."
+      "Trapped at Roncevaux, Count Roland refuses to blow his ivory horn until his temples burst and Archbishop Turpin blesses the fallen. Across the Pyrenees, the Castilian knight Rodrigo Díaz de Vivar rides into exile under King Alfonso VI and wins back land and honor through border war and royal courts. <i>The Song of Roland</i> and <i>The Poem of the Cid</i> pit Frankish pride against Castilian law.",
+      "Charles Scott Moncrieff's 1919 translation of <i>Roland</i> stands beside John Ormsby's 1879 translation of the <i>Cid</i>, with glosses on Old French and Castilian feudal oaths. Notes trace Vulgate Scripture echoes and sword-relic devotion alongside Maurice Keen on chivalry and Richard Kaeuper on knightly violence and Christian conscience.",
+      "No. 53 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21659,12 +21675,12 @@
     "subtitle": "Siegfried, Kriemhild, and the Destruction of the Burgundians",
     "author": "The Nibelungen Poet",
     "lead": [
-      "The Middle High German epic of Siegfried, Kriemhild, Hagen, and the fall of the Burgundians at Etzel's court, in Daniel Bussier Shumway's 1909 English prose checked against Karl Bartsch's critical text."
+      "The Middle High German epic of Siegfried, Kriemhild, Hagen, and the fall of the Burgundians at Etzel's court, in Daniel Bussier Shumway's 1909 English prose."
     ],
     "description": [
       "Beneath the cathedral Masses and tournaments of a twelfth-century German court, older Germanic blood-feuds still wait to burn. After Hagen murders the dragon-slayer Siegfried at a forest spring, Queen Kriemhild bides her time for twenty-six years before luring her own brothers east to Etzel's hall. What begins as a Christian chivalric epic closes in fire, broken oaths, and mutual slaughter.",
-      "This edition prints Daniel Bussier Shumway's 1909 English prose checked against Karl Bartsch's Middle High German critical text. Notes examine Middle High German terms such as <i>triuwe</i> and <i>êre</i> alongside pagan analogues in the Norse <i>Völsunga Saga</i> and <i>Poetic Edda</i>. René Girard's theory of mimetic vengeance illuminates the escalating feud, while J. R. R. Tolkien and modern German critics frame the poem's nineteenth- and twentieth-century reception.",
-      "This book is No. 54 of Old World Library."
+      "Daniel Bussier Shumway's 1909 English prose is checked against Karl Bartsch's Middle High German critical text. Notes examine Middle High German terms such as <i>triuwe</i> and <i>êre</i> alongside pagan analogues in the Norse <i>Völsunga Saga</i> and <i>Poetic Edda</i>. René Girard's theory of mimetic vengeance tracks the escalating feud, while J. R. R. Tolkien and German critics trace the poem's nineteenth- and twentieth-century reception.",
+      "No. 54 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21672,7 +21688,7 @@
       "part": "chivalry-and-enchantment"
     },
     "points": [
-      "Complete Nibelungenlied in Shumway's 1909 prose checked against Bartsch",
+      "The Nibelungenlied in Daniel Bussier Shumway's 1909 prose",
       "Compares Siegfried, Brunhild, and Hagen with the Old Norse Völsunga Saga",
       "Examines the tension between Christian courtly ritual and Germanic blood-feud",
       "Middle High German notes on triuwe (loyalty), êre (honor), and kinship",
@@ -21687,12 +21703,12 @@
     "subtitle": "Erec and Enide, Cligés, Yvain, Lancelot, and Perceval, or the Story of the Grail",
     "author": "Chrétien de Troyes",
     "lead": [
-      "The five surviving Arthurian verse romances of Chrétien de Troyes, written in twelfth-century Champagne, uniting William Wistar Comfort's 1914 prose translations for the first four romances with an English translation of Perceval."
+      "The five surviving Arthurian verse romances of Chrétien de Troyes in twelfth-century Champagne, in William Wistar Comfort's 1914 prose with an English translation of Perceval."
     ],
     "description": [
-      "At the courts of twelfth-century Champagne and Flanders, Chrétien de Troyes turned Arthurian legend into Europe's defining school of chivalric romance. His five surviving poems follow the marriage trials of <i>Erec and Enide</i>, the Byzantine intrigue of <i>Cligés</i>, and the lion-guarded knighthood of <i>Yvain</i>. They culminate in <i>Lancelot</i> crossing the sword-bridge in shame and the unfinished procession of the bleeding lance and Grail in <i>Perceval</i>.",
-      "Joining William Wistar Comfort's 1914 English prose for the first four romances with a complete English text of <i>Perceval</i>, this edition traces Chrétien's Welsh and Breton sources alongside twelfth-century theology. Roger Sherman Loomis illuminates the Celtic background, while notes examine why Cistercian prose writers rewrote Chrétien's world in the <i>Queste del Saint Graal</i>. Rachel Fulton Brown, Richard Kaeuper, René Girard, and C. S. Lewis frame Marian devotion, chivalric violence, and courtly love.",
-      "This book is No. 55 of Old World Library."
+      "At the courts of twelfth-century Champagne and Flanders, Chrétien de Troyes established European chivalric romance. His five surviving poems follow the marriage trials of <i>Erec and Enide</i>, the Byzantine intrigue of <i>Cligés</i>, and the lion-guarded knighthood of <i>Yvain</i>. In <i>Lancelot</i>, the knight crosses the sword-bridge in shame, and <i>Perceval</i> breaks off amid the unfinished procession of the bleeding lance and Grail.",
+      "William Wistar Comfort's 1914 English prose for the first four romances joins an English text of <i>Perceval</i>, with notes on Chrétien's Welsh and Breton sources and twelfth-century theology. Roger Sherman Loomis traces the Celtic background, alongside notes on why Cistercian prose writers rewrote Chrétien's world in the <i>Queste del Saint Graal</i>. Rachel Fulton Brown, Richard Kaeuper, René Girard, and C. S. Lewis examine Marian devotion, chivalric violence, and courtly love.",
+      "No. 55 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21700,7 +21716,7 @@
       "part": "chivalry-and-enchantment"
     },
     "points": [
-      "Gathers Erec and Enide, Cligés, Yvain, Lancelot, and Perceval in one volume",
+      "Gathers Erec and Enide, Cligés, Yvain, Lancelot, and Perceval",
       "Traces Celtic motifs behind the Fisher King, the Grail, and the Land of Gorre",
       "Examines Lancelot's cart episode and the code of courtly devotion and shame",
       "Contrasts Chrétien's Grail procession with the later Cistercian Queste",
@@ -21715,12 +21731,12 @@
     "subtitle": "The Gawain-Poet's Works and the Breton Lay of Sir Orfeo",
     "author": "The Gawain-Poet and Middle English Romancers",
     "lead": [
-      "The fourteenth-century Gawain-poet's Sir Gawain and the Green Knight and Pearl alongside the Middle English Sir Orfeo, in the translations of Jessie L. Weston (1898), Israel Gollancz (1891), and Edith Rickert (1908) checked against Tolkien and Gordon's critical text."
+      "The fourteenth-century Gawain-poet's Sir Gawain and the Green Knight and Pearl alongside Sir Orfeo, in the translations of Jessie L. Weston, Israel Gollancz, and Edith Rickert."
     ],
     "description": [
       "At Arthur's New Year feast, a giant green rider offers his neck to the axe if the striker will take a return blow a year and a day later. Setting out with the Virgin Mary painted inside his pentangle shield, Sir Gawain faces winter wastes, a host's seductive wife, and the fear of death. Alongside his trial stand <i>Pearl</i>, a grieving father's vision of his lost daughter, and <i>Sir Orfeo</i>, where a harper wins his queen back from the Fairy King.",
-      "The poems use the translations of Jessie L. Weston (1898), Israel Gollancz (1891), and Edith Rickert (1908), checked against the Tolkien and Gordon Middle English text. Notes trace Northwest Midlands dialect terms and the Irish beheading game in <i>Bricriu's Feast</i>. Commentary engages J. R. R. Tolkien on <i>Gawain</i>'s moral test and <i>Pearl</i>'s elegy alongside C. S. Lewis on medieval romance convention.",
-      "This book is No. 56 of Old World Library."
+      "Jessie L. Weston (1898), Israel Gollancz (1891), and Edith Rickert (1908) supply the translations, checked against the Tolkien and Gordon Middle English text. Notes trace Northwest Midlands dialect terms and the Irish beheading game in <i>Bricriu's Feast</i>. Commentary engages J. R. R. Tolkien on <i>Gawain</i>'s moral test and <i>Pearl</i>'s elegy alongside C. S. Lewis on medieval romance convention.",
+      "No. 56 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21728,7 +21744,7 @@
       "part": "chivalry-and-enchantment"
     },
     "points": [
-      "Prints Sir Gawain and the Green Knight, Pearl, and Sir Orfeo in one volume",
+      "Prints Sir Gawain and the Green Knight, Pearl, and Sir Orfeo",
       "Examines the pentangle on Gawain's shield and the image of Mary within it",
       "Traces the Green Knight's beheading challenge to the Irish Bricriu's Feast",
       "Notes follow Sir Orfeo's reshaping of Orpheus and Eurydice into fairy lore",
@@ -21747,8 +21763,8 @@
     ],
     "description": [
       "Locked in a London prison during the Wars of the Roses, Sir Thomas Malory watched English knights betray their oaths while he retold the downfall of Camelot. From Excalibur and the Grail Quest to Lancelot's fatal rescue of Guinevere from the stake, twenty-one books turn courtly romance into a tragedy of divided loyalty and late-life penance.",
-      "Printed in A. W. Pollard's 1900 modernized-spelling text from Caxton's 1485 edition, this volume traces Malory's compression of the French Vulgate Cycle. Notes draw on Maurice Keen and Richard Kaeuper on late medieval chivalry, René Girard on Arthurian feud, and C. S. Lewis on Malory's prose tragedy.",
-      "This book is No. 57 of Old World Library."
+      "A. W. Pollard's 1900 modernized-spelling text from Caxton's 1485 edition carries notes on Malory's compression of the French Vulgate Cycle. Maurice Keen and Richard Kaeuper examine late medieval chivalry, alongside René Girard on Arthurian feud and C. S. Lewis on Malory's prose tragedy.",
+      "No. 57 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21774,9 +21790,9 @@
       "Jacobus de Voragine's thirteenth-century compilation of saints' lives and liturgical feasts, in William Caxton's 1483 English translation edited by F. S. Ellis, with historical and hagiographical notes."
     ],
     "description": [
-      "For three centuries before the Reformation, few books shaped European imagination like Jacobus de Voragine's <i>Legenda Aurea</i>. Translated by William Caxton in 1483, its calendar of saints gave parishes St. George slaying the dragon, St. Christopher carrying Christ, and St. Patrick confronting druids. These pages follow martyrs, desert Fathers, St. Margaret, St. Nicholas, and St. Brendan through the Christian year.",
-      "Printed from F. S. Ellis's 1900 Temple Classics edition of Caxton's prose, the text carries notes distinguishing canonical history from popular hagiography and classical dragon motifs. Peter Brown's <i>The Cult of the Saints</i> and Andrew Greeley guide commentary on relics and pilgrimage shrines. Keith Thomas, Eamon Duffy, Valerie Flint, and Alexandra Walsham anchor the four-way historiography of medieval magic and popular devotion.",
-      "This book is No. 58 of Old World Library."
+      "For three centuries before the Reformation, few books shaped European imagination like Jacobus de Voragine's <i>Legenda Aurea</i>. Translated by William Caxton in 1483, its calendar of saints gave parishes St. George slaying the dragon, St. Christopher carrying Christ, and St. Patrick confronting druids. The compilation follows martyrs, desert Fathers, St. Margaret, St. Nicholas, and St. Brendan through the Christian year.",
+      "F. S. Ellis's 1900 Temple Classics edition of Caxton's prose carries notes distinguishing canonical history from popular hagiography and classical dragon motifs. Peter Brown's <i>The Cult of the Saints</i> and Andrew Greeley inform the notes on relics and pilgrimage shrines, alongside Keith Thomas, Eamon Duffy, Valerie Flint, and Alexandra Walsham on medieval popular devotion.",
+      "No. 58 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21784,7 +21800,7 @@
       "part": "chivalry-and-enchantment"
     },
     "points": [
-      "Major lives and feasts in William Caxton's prose edited by F. S. Ellis",
+      "Saints' lives and feasts in William Caxton's prose edited by F. S. Ellis",
       "Includes St. George, St. Christopher, St. Anthony, St. Patrick, and St. Brendan",
       "Traces how hagiography adapted classical and northern dragon and hero motifs",
       "Notes explain medieval relics, pilgrimage shrines, and calendar customs",
@@ -21803,8 +21819,8 @@
     ],
     "description": [
       "As Roman civic administration collapsed across sixth-century Italy, St. Benedict wrote a short Latin rule at Monte Cassino that outlasted the empire itself. In contrast to the severe solitary feats of early Syrian ascetics, Benedict prescribed a measured common life of choral prayer, manual labor, reading, hospitality, and obedience under an abbot. Through that stability, monastic scriptoria copied and saved the classical Latin and biblical inheritance of the West.",
-      "Classic English translations pair the complete <i>Rule</i> with Pope St. Gregory the Great's <i>Life of St. Benedict</i> (<i>Dialogues</i>, Book II), John Cassian's conferences on prayer, and Cassiodorus's <i>Institutions</i> for Vivarium. Lexical notes trace Roman legal echoes in <i>stabilitas</i>, <i>conversatio morum</i>, and <i>discretio</i>. Fr. James V. Schall examines monasticism and political order, while John Henry Newman's <i>Historical Sketches</i> and Christopher Dawson trace Benedictine education and cultural survival.",
-      "This book is No. 59 of Old World Library."
+      "English translations pair the <i>Rule</i> with Pope St. Gregory the Great's <i>Life of St. Benedict</i> (<i>Dialogues</i>, Book II), John Cassian's conferences on prayer, and Cassiodorus's <i>Institutions</i> for Vivarium. Lexical notes trace Roman legal echoes in <i>stabilitas</i>, <i>conversatio morum</i>, and <i>discretio</i>. Fr. James V. Schall examines monasticism and political order, while John Henry Newman's <i>Historical Sketches</i> and Christopher Dawson trace Benedictine education and cultural survival.",
+      "No. 59 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21816,7 +21832,7 @@
       "Examines how monastic scriptoria preserved classical Latin and biblical texts",
       "Contrasts Benedictine moderation and stability with rigorist asceticism",
       "Latin lexical notes on stabilitas, conversatio morum, and discretio",
-      "Notes draw on Fr. James V. Schall, Newman's Historical Sketches, and Dawson"
+      "Engages Fr. James V. Schall, Newman's Historical Sketches, and Dawson"
     ],
     "cover": "benedict-and-keepers-of-the-west",
     "listed": "2026-12-29"
@@ -21830,9 +21846,9 @@
       "Mark Twain's 1896 historical novel of Joan of Arc from Domrémy and the siege of Orleans to the Rouen trial, annotated against the 1431 Latin and French transcripts."
     ],
     "description": [
-      "At nineteen, an illiterate peasant girl who had broken the siege of Orleans stood alone before university doctors in Rouen, answering traps about her voices and a childhood Fairy Tree. Mark Twain spent twelve years reading trial transcripts to tell Joan's story through her page, Louis de Conte, calling it the best book he ever wrote.",
-      "Printed from the 1896 first edition, the notes test Twain's scenes against the 1431 condemnation trial and 1456 rehabilitation testimonies. Commentary draws on G. K. Chesterton on enchantment and chivalry, Rachel Fulton Brown on medieval Marian devotion, and Andrew Greeley on the Catholic imagination.",
-      "This book is No. 60 of Old World Library."
+      "At nineteen, an illiterate peasant girl who had broken the siege of Orleans stood alone before university doctors in Rouen to answer traps about her voices and a childhood Fairy Tree. Mark Twain spent twelve years reading trial transcripts to tell Joan's story through her page, Louis de Conte. Twain called it the best book he ever wrote.",
+      "The 1896 first-edition text carries notes testing Twain's scenes against the 1431 condemnation trial and 1456 rehabilitation testimonies. G. K. Chesterton on enchantment and chivalry, Rachel Fulton Brown on medieval Marian devotion, and Andrew Greeley on the Catholic imagination guide the commentary.",
+      "No. 60 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21858,9 +21874,9 @@
       "A selection of the Brothers Grimm's Household Tales in Margaret Hunt's 1884 translation and Asbjørnsen and Moe's Norwegian tales in George Webbe Dasent's 1859 English version."
     ],
     "description": [
-      "A stepmother buries a murdered boy under a juniper tree until a singing bird drops a millstone on her head. In Norway, a girl crosses the world east of the sun to free her prince from trolls. Before later nurseries softened them, the tales gathered by the Brothers Grimm and Asbjørnsen and Moe confronted cruelty, oaths, and mercy head-on. Here older Germanic motifs survive alongside Christian prayers and moral judgments.",
+      "A stepmother buries a murdered boy under a juniper tree until a singing bird drops a millstone on her head. In Norway, a girl crosses the world east of the sun to free her prince from trolls. Before later nurseries softened them, the tales gathered by the Brothers Grimm and Asbjørnsen and Moe did not spare cruelty, broken oaths, or sudden mercy. Older Germanic motifs survive alongside Christian prayers and moral judgments.",
       "Printed in Margaret Hunt's 1884 Grimm translation and George Webbe Dasent's 1859 Norse version, the selection includes <i>The Juniper Tree</i>, <i>Hansel and Gretel</i>, and <i>East o' the Sun and West o' the Moon</i>. Notes examine how pre-Christian motifs endured within Christian Europe. Commentary engages Jacob Grimm on Germanic folk memory, J. R. R. Tolkien's <i>On Fairy-Stories</i> on enchantment, and G. K. Chesterton's <i>Orthodoxy</i> on the ethics of elfland.",
-      "This book is No. 61 of Old World Library."
+      "No. 61 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21872,7 +21888,7 @@
       "Includes The Juniper Tree, East o' the Sun, and Norwegian troll cycles",
       "Notes trace older Germanic and Indo-European motifs inside oral folktales",
       "Engages Tolkien's On Fairy-Stories and Chesterton's Ethics of Elfland",
-      "Draws on Jacob Grimm's philology on folk memory inside Christian Europe"
+      "Jacob Grimm's philology on folk memory inside Christian Europe"
     ],
     "cover": "grimm-and-norse-fairy-tales",
     "listed": "2026-12-29"
@@ -21886,9 +21902,9 @@
       "Irish, Scottish, and Breton folk tales collected by W. B. Yeats (1888) and Joseph Jacobs (1892 to 1894), annotated on the Sidhe, saints' legends, healing wells, and oral sources."
     ],
     "description": [
-      "On Samhain eve along Ireland's western coast, villagers bolt their doors against the <i>Sidhe</i>, guard cradles from changelings, and carry the sick to holy wells named for local saints. From cottages, turf fires, and Breton harbors, W. B. Yeats and Joseph Jacobs gathered stories where fairy hills and village Catholicism stood side by side. Readers meet pookas, banshees, and Celtic heroes in living rural voices.",
-      "This edition pairs Yeats's <i>Fairy and Folk Tales of the Irish Peasantry</i> (1888) with Jacobs's <i>Celtic Fairy Tales</i> (1892 and 1894), keeping their introductions and field notes from Croker, Campbell, and Hyde. Commentary separates oral transcripts from Victorian literary retellings. Notes also set Yeats's occult readings beside J. R. R. Tolkien on fairy-story craft and Valerie Flint on early medieval magic and holy wells.",
-      "This book is No. 62 of Old World Library."
+      "On Samhain eve along Ireland's western coast, villagers bolt their doors against the <i>Sidhe</i>, guard cradles from changelings, and carry the sick to holy wells named for local saints. From cottages, turf fires, and Breton harbors, W. B. Yeats and Joseph Jacobs gathered tales of pookas, banshees, and Celtic heroes where fairy hills and village Catholicism stood side by side.",
+      "Yeats's <i>Fairy and Folk Tales of the Irish Peasantry</i> (1888) pairs with Jacobs's <i>Celtic Fairy Tales</i> (1892 and 1894) and retains their introductions and field notes from Croker, Campbell, and Hyde. Commentary separates oral transcripts from Victorian literary retellings. Notes also set Yeats's occult readings beside J. R. R. Tolkien on fairy-story craft and Valerie Flint on early medieval magic and holy wells.",
+      "No. 62 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21911,12 +21927,12 @@
     "subtitle": "A Study in Magic and Religion, with Critical Notes on Comparative Myth",
     "author": "Sir James George Frazer",
     "lead": [
-      "Sir James George Frazer's 1922 study of sacred kingship, taboo, sympathetic magic, and fertility cults, annotated against ancient primary witnesses, G. K. Chesterton, and twentieth-century anthropology."
+      "Sir James George Frazer's 1922 study of sacred kingship, taboo, sympathetic magic, and fertility cults, annotated against ancient witnesses, G. K. Chesterton, and twentieth-century anthropology."
     ],
     "description": [
-      "Beside Lake Nemi in Italy, a fugitive slave guards a sacred oak with a drawn sword, waiting for the next runaway to kill him and inherit Diana's priesthood. From that grim rite, Sir James George Frazer built a survey of royal taboos, scapegoats, and fertility cults that shaped T. S. Eliot's <i>The Waste Land</i>. Do his claims about dying-and-rising gods hold up against the ancient sources themselves?",
-      "Printed in Frazer's 1922 one-volume abridged edition, the text carries notes checking his classical and Near Eastern citations against primary witnesses. Commentary tests Frazer's dying-and-rising god thesis against Jonathan Z. Smith and Walter Burkert on ancient ritual. Notes also pair René Girard on scapegoat violence with G. K. Chesterton's <i>The Everlasting Man</i> on the gulf between fertility myth and the Gospels.",
-      "This book is No. 63 of Old World Library."
+      "Beside Lake Nemi in Italy, a fugitive slave guards a sacred oak with a drawn sword until the next runaway kills him and inherits Diana's priesthood. From that Italian rite, Sir James George Frazer built a survey of royal taboos, scapegoats, and fertility cults that shaped T. S. Eliot's <i>The Waste Land</i>. The commentary tests Frazer's claims about dying-and-rising gods against the ancient sources.",
+      "Frazer's 1922 one-volume abridged edition carries notes checking his classical and Near Eastern citations against the original texts. Commentary tests Frazer's dying-and-rising god thesis against Jonathan Z. Smith and Walter Burkert on ancient ritual, while pairing René Girard on scapegoat violence with G. K. Chesterton's <i>The Everlasting Man</i>.",
+      "No. 63 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21925,7 +21941,7 @@
     },
     "points": [
       "Text of Frazer's 1922 one-volume edition on magic, taboo, and kingship",
-      "Notes separate Frazer's primary citations from his evolutionary theories",
+      "Notes separate Frazer's ancient citations from his evolutionary theories",
       "Tests the dying-and-rising god claim against Jonathan Z. Smith and Burkert",
       "Engages G. K. Chesterton's The Everlasting Man and René Girard on scapegoats",
       "Traces Frazer's influence on T. S. Eliot's The Waste Land and myth criticism"
@@ -21939,12 +21955,12 @@
     "subtitle": "Three Works on Greek Tragedy, Morality, and the Critique of Christianity",
     "author": "Friedrich Nietzsche",
     "lead": [
-      "Three major works by Friedrich Nietzsche, The Birth of Tragedy (1872), On the Genealogy of Morals (1887), and The Antichrist (1895), in the translations of William A. Haussmann, Horace B. Samuel, and H. L. Mencken with philological and theological notes."
+      "Friedrich Nietzsche's The Birth of Tragedy (1872), On the Genealogy of Morals (1887), and The Antichrist (1895), in the translations of William A. Haussmann, Horace B. Samuel, and H. L. Mencken."
     ],
     "description": [
-      "Friedrich Nietzsche attacked Christianity not for failing its own moral standards, but for inventing slave morality and turning Europe away from tragic strength. <i>The Birth of Tragedy</i> (1872) contrasts Apollonian order with Dionysian ecstasy in Attic drama, while <i>On the Genealogy of Morals</i> (1887) dissects <i>ressentiment</i> and the ascetic ideal. In <i>The Antichrist</i> (1895), Nietzsche mounts his sharpest polemic against St. Paul, the Gospels, and ecclesiastical history.",
-      "Printed whole in the translations of William A. Haussmann (1909), Horace B. Samuel (1913), and H. L. Mencken (1920), the texts carry notes checking Nietzsche's Greek, Latin, and biblical claims against primary sources. Commentary sets his polemic directly against Catholic critics of modernity, including Pope St. Pius X, G. K. Chesterton, and John Henry Newman, and against René Girard on scapegoating and <i>ressentiment</i>.",
-      "This book is No. 64 of Old World Library."
+      "Friedrich Nietzsche attacked Christianity for inventing slave morality and turning Europe away from tragic strength. <i>The Birth of Tragedy</i> (1872) contrasts Apollonian order with Dionysian ecstasy in Attic drama, while <i>On the Genealogy of Morals</i> (1887) dissects <i>ressentiment</i> and the ascetic ideal. In <i>The Antichrist</i> (1895), Nietzsche attacks St. Paul, the Gospels, and ecclesiastical history.",
+      "William A. Haussmann (1909), Horace B. Samuel (1913), and H. L. Mencken (1920) supply the translations, annotated where Nietzsche cites Greek, Latin, and biblical sources. Pope St. Pius X, G. K. Chesterton, John Henry Newman, and René Girard on scapegoating and <i>ressentiment</i> answer his polemic.",
+      "No. 64 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21953,8 +21969,8 @@
     },
     "points": [
       "Translations by Haussmann (1909), Samuel (1913), and Mencken (1920)",
-      "Prints all three works whole from tragedy and genealogy to The Antichrist",
-      "Checks Nietzsche's Greek, Latin, and biblical claims against primary texts",
+      "The Birth of Tragedy, On the Genealogy of Morals, and The Antichrist",
+      "Checks Nietzsche's Greek, Latin, and biblical claims against the sources",
       "Engages René Girard on scapegoats, ressentiment, and Christian defense",
       "Tests Nietzsche against Pius X, Chesterton, Newman, and René Girard"
     ],
@@ -21971,8 +21987,8 @@
     ],
     "description": [
       "In the wreckage of the First World War, Oswald Spengler published <i>The Decline of the West</i> (1918 and 1922) to challenge every linear theory of European progress. Spengler argues that high cultures, whether Classical Apollonian, Near Eastern Magian, or Western Faustian, pass like living organisms from religious youth through artistic maturity into sterile urban Civilization. That trajectory ends in financial abstraction, world-cities, and late Caesarism.",
-      "Printed from Charles Francis Atkinson's English translation (1926 and 1928), this edition abridges the two volumes at Spengler's own chapter and section divisions with omitted sections marked in place. Notes examine the assumptions behind his biological determinism. Polybius, Edward Gibbon, and St. Augustine's <i>City of God</i> supply competing accounts of Roman decline. Christopher Dawson and John Henry Newman challenge Spengler's closed cycles, while Fr. James V. Schall traces his twentieth-century anti-modernist reception.",
-      "This book is No. 65 of Old World Library."
+      "Charles Francis Atkinson's English translation (1926 and 1928) is abridged at Spengler's own chapter and section divisions with omitted sections marked in place. Notes examine the assumptions behind his biological determinism. Polybius, Edward Gibbon, and St. Augustine's <i>City of God</i> supply competing accounts of Roman decline. Christopher Dawson and John Henry Newman challenge Spengler's closed cycles, while Fr. James V. Schall traces his twentieth-century anti-modernist reception.",
+      "No. 65 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21999,9 +22015,9 @@
       "Friedrich Nietzsche's Thus Spake Zarathustra (1883 to 1885) and Beyond Good and Evil (1886), in the translations of Thomas Common and Helen Zimmern, annotated beside classical, biblical, and anti-modernist critics."
     ],
     "description": [
-      "Descending from ten years in a mountain cave, Zarathustra enters a crowded market square and announces the death of God. The townsfolk shrug and turn to watch a tightrope walker instead. Across <i>Thus Spoke Zarathustra</i> and <i>Beyond Good and Evil</i>, Friedrich Nietzsche asks whether modern Europe has traded tragic greatness for the Last Man.",
-      "Printed complete in Thomas Common's 1909 translation of <i>Zarathustra</i> and Helen Zimmern's 1909 translation of <i>Beyond Good and Evil</i>, this edition checks Nietzsche's biblical parodies against the Latin Vulgate. Notes test his master morality against René Girard on scapegoats, G. K. Chesterton on sanity, and Pope St. Pius X and John Henry Newman on dogma.",
-      "This book is No. 66 of Old World Library."
+      "Descending from ten years in a mountain cave, Zarathustra enters a crowded market square and announces the death of God. The townsfolk shrug and turn to watch a tightrope walker instead. Across <i>Thus Spoke Zarathustra</i> and <i>Beyond Good and Evil</i>, Friedrich Nietzsche asks whether Europe has traded tragic greatness for the Last Man.",
+      "Thomas Common's 1909 translation of <i>Zarathustra</i> pairs with Helen Zimmern's 1909 translation of <i>Beyond Good and Evil</i>, with notes checking Nietzsche's biblical parodies against the Latin Vulgate. René Girard on scapegoats, G. K. Chesterton on sanity, and Pope St. Pius X and John Henry Newman on dogma test his master morality.",
+      "No. 66 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -22010,7 +22026,7 @@
     },
     "points": [
       "Translations by Thomas Common (1909) and Helen Zimmern (1909)",
-      "Prints both books complete from the Prologue to What Is Noble",
+      "Thus Spoke Zarathustra and Beyond Good and Evil from Prologue to What Is Noble",
       "Checks Zarathustra's scriptural parodies against the Vulgate",
       "Engages René Girard on scapegoats, envy, and Christian inversion",
       "Sets Nietzsche beside Pope St. Pius X, Chesterton, and Newman"
@@ -22024,12 +22040,12 @@
     "author": "Pope St. Pius X",
     "cover": "pius-x-against-modernism",
     "lead": [
-      "Six major anti-modernist documents of Pope St. Pius X from 1903 to 1910, printed complete in pre-1930 English translations with historical, theological, and philosophical notes."
+      "Six anti-modernist documents of Pope St. Pius X from 1903 to 1910 in pre-1930 English translations with historical, theological, and philosophical notes."
     ],
     "description": [
-      "In September 1907, Pope St. Pius X issued an encyclical accusing a network of Catholic scholars of reducing revelation to private religious feeling and Scripture to shifting symbols. Reading <i>Pascendi Dominici Gregis</i> alongside his separation encyclical to France and the 1910 Oath forces a direct question on any modern reader. Can historic Christian dogma survive if history, philosophy, and the state answer only to secular autonomy?",
-      "Printed complete from pre-1930 official English translations checked against the Latin originals, these six texts span <i>E Supremi</i> (1903), <i>Vehementer Nos</i> (1906), <i>Lamentabili Sane Exitu</i>, <i>Pascendi</i>, <i>Notre Charge Apostolique</i>, and <i>Sacrorum Antistitum</i>. Notes distinguish John Henry Newman's account of genuine doctrinal development from modernist immanence, pairing Pius X with St. Thomas Aquinas on realism, Christopher Dawson on European culture, and Fr. James V. Schall.",
-      "This book is No. 67 of Old World Library."
+      "In September 1907, Pope St. Pius X issued an encyclical accusing a network of Catholic scholars of reducing revelation to private religious feeling and Scripture to shifting symbols. Reading <i>Pascendi Dominici Gregis</i> beside his separation encyclical to France and the 1910 Oath exposes the clash between historic Christian dogma and the claim that history, philosophy, and the state answer only to secular autonomy.",
+      "Pre-1930 official English translations follow the Latin originals of <i>E Supremi</i> (1903), <i>Vehementer Nos</i> (1906), <i>Lamentabili Sane Exitu</i>, <i>Pascendi</i>, <i>Notre Charge Apostolique</i>, and <i>Sacrorum Antistitum</i>. Notes distinguish John Henry Newman's account of doctrinal development from modernist immanence. St. Thomas Aquinas on realism, Christopher Dawson on European culture, and Fr. James V. Schall supply the theological and philosophical commentary.",
+      "No. 67 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -22037,7 +22053,7 @@
       "part": "great-interpreters"
     },
     "points": [
-      "Prints all six anti-modernist documents from 1903 to 1910 complete",
+      "Prints the six anti-modernist documents from 1903 to 1910",
       "Includes E Supremi, Vehementer Nos, Lamentabili, and Pascendi",
       "Includes Notre Charge Apostolique and the Oath Against Modernism",
       "Separates Newman's doctrinal development from modernist vitalism",
@@ -22052,12 +22068,12 @@
     "author": "Hilaire Belloc",
     "cover": "belloc-europe-and-the-faith",
     "lead": [
-      "Hilaire Belloc's Europe and the Faith (1920) and Survivals and New Arrivals (1929), printed complete with historical notes testing his account of Rome, the barbarian transition, and post-Christian Europe."
+      "Hilaire Belloc's Europe and the Faith (1920) and Survivals and New Arrivals (1929), with historical notes testing his account of Rome, the barbarian transition, and post-Christian Europe."
     ],
     "description": [
-      "Europe did not watch the Roman Empire collapse beneath Teutonic invaders, Hilaire Belloc argued in 1920, because the provinces never ceased to be Roman until the Reformation fractured Christendom. Nine years later he looked across London and Paris to diagnose the modern nationalism, secularism, and scientific materialism filling the void. Both books press one question: whether Western civilization can survive the loss of the faith that made it.",
-      "Printed complete from the 1920 Paulist Press edition of <i>Europe and the Faith</i> and the 1929 Sheed and Ward edition of <i>Survivals and New Arrivals</i>, this volume tests Belloc's boldest historical claims. Notes set his Roman continuity thesis beside Bryan Ward-Perkins and Peter Heather on institutional collapse, Peter Brown and Richard Fletcher on conversion, and John Henry Newman on doctrinal continuity.",
-      "This book is No. 68 of Old World Library."
+      "Europe did not watch the Roman Empire collapse beneath Teutonic invaders, Hilaire Belloc argued in 1920, because the provinces never ceased to be Roman until the Reformation fractured Christendom. Nine years later he looked across London and Paris to diagnose the nationalism, secularism, and scientific materialism filling the void. Belloc argues that Europe grew out of the Catholic faith and cannot survive its loss.",
+      "The 1920 Paulist Press text of <i>Europe and the Faith</i> and the 1929 Sheed and Ward text of <i>Survivals and New Arrivals</i> carry notes testing Belloc's historical claims. Bryan Ward-Perkins and Peter Heather address institutional collapse, Peter Brown and Richard Fletcher examine conversion, and John Henry Newman tracks doctrinal continuity.",
+      "No. 68 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -22065,9 +22081,9 @@
       "part": "great-interpreters"
     },
     "points": [
-      "Prints Europe and the Faith (1920) and Survivals (1929) complete",
+      "Europe and the Faith (1920) and Survivals and New Arrivals (1929)",
       "Argues Rome did not fall in 476 but changed from within",
-      "Maps modern post-Christian ideologies in Survivals and New Arrivals",
+      "Maps post-Christian ideologies in Survivals and New Arrivals",
       "Tests Belloc's thesis against Ward-Perkins, Heather, and Brown",
       "Places Belloc beside Richard Fletcher and John Henry Newman"
     ],
@@ -22080,12 +22096,12 @@
     "author": "Jacob Grimm",
     "cover": "grimm-teutonic-mythology",
     "lead": [
-      "Selected chapters from Jacob Grimm's Deutsche Mythologie in James Steven Stallybrass's 1882 to 1888 translation, annotated against Old Norse and Old English lexicons and modern conversion scholarship."
+      "Selected chapters from Jacob Grimm's Deutsche Mythologie in James Steven Stallybrass's 1882 to 1888 translation, annotated against Old Norse and Old English lexicons and conversion scholarship."
     ],
     "description": [
-      "Long after bonfires were lit and oaths were sworn in German villages, Jacob Grimm listened to peasant proverbs, plant names, and fairy tales to reconstruct the lost pantheon of Woden, Donar, and Frigg. His nineteenth-century detective work still shapes how readers imagine northern Europe's pagan past. Yet every surviving medieval witness comes through Christian scribes, forcing the question of where pagan survival ends and Christian baptism begins.",
+      "Long after bonfires were lit and oaths were sworn in German villages, Jacob Grimm listened to peasant proverbs, plant names, and fairy tales to reconstruct the lost pantheon of Woden, Donar, and Frigg. His nineteenth-century work still shapes how readers imagine northern Europe's pagan past. Because every surviving medieval witness comes through Christian scribes, readers must separate pre-Christian custom from Christian redaction.",
       "Drawn from James Steven Stallybrass's four-volume English translation (1882 to 1888), these selected chapters follow Grimm's own chapter divisions with omissions marked. Notes check his Germanic etymologies against standard Old Norse and Old English lexicons. They test his pagan-survival claims against Valerie Flint, Karen Louise Jolly, and Eamon Duffy on medieval belief, beside Richard Fletcher on northern conversion.",
-      "This book is No. 69 of Old World Library."
+      "No. 69 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -22097,7 +22113,7 @@
       "Covers Woden, Donar, sacred trees, elves, giants, and spells",
       "Checks Grimm's Old Norse and Old English etymologies against lexicons",
       "Tests Grimm's pagan survivals against Flint, Jolly, and Duffy",
-      "Separates modern philology from medieval Christian redactions"
+      "Separates Grimm's philology from medieval Christian redactions"
     ],
     "listed": "2026-12-29"
   },
@@ -22108,12 +22124,12 @@
     "author": "Franz Cumont",
     "cover": "cumont-oriental-religions-mithra",
     "lead": [
-      "Franz Cumont's The Mysteries of Mithra (1903) and The Oriental Religions in Roman Paganism (1911), annotated against modern archaeological discoveries, patristic witnesses, and the mystery-cult debate."
+      "Franz Cumont's The Mysteries of Mithra (1903) and The Oriental Religions in Roman Paganism (1911), annotated against archaeological discoveries, patristic witnesses, and the mystery-cult debate."
     ],
     "description": [
-      "Beneath Roman barracks from the Danube to Hadrian's Wall, soldiers gathered in windowless underground vaults around carved reliefs of a Persian god slaying a bull. Franz Cumont argued that Eastern mystery cults of Mithras, Isis, and Cybele transformed Roman paganism and once rivaled Christianity for the soul of the empire. Modern excavations now force a sharper question about what those initiations really offered and why they vanished.",
-      "Printed from Thomas J. McCormack's 1903 translation of <i>The Mysteries of Mithra</i> and the 1911 Open Court edition of <i>The Oriental Religions in Roman Paganism</i>, this edition pairs Cumont's classic surveys with modern corrections. Notes check his Iranian continuity thesis against Walter Burkert and Robin Lane Fox on ancient mystery cults, and compare pagan initiation rites with Justin Martyr, Tertullian, and Firmicus Maternus.",
-      "This book is No. 70 of Old World Library."
+      "Beneath Roman barracks from the Danube to Hadrian's Wall, soldiers gathered in windowless underground vaults around carved reliefs of a Persian god slaying a bull. Franz Cumont argued that Eastern mystery cults of Mithras, Isis, and Cybele transformed Roman paganism and once rivaled Christianity for the soul of the empire. Recent excavations of Mithraea across the frontier revise his account of who joined those cults and why they ended.",
+      "Thomas J. McCormack's 1903 translation of <i>The Mysteries of Mithra</i> and the 1911 Open Court edition of <i>The Oriental Religions in Roman Paganism</i> pair Cumont's two surveys with archaeological corrections. Notes test his Iranian continuity thesis against Walter Burkert and Robin Lane Fox on ancient mystery cults, and compare pagan initiation rites with Justin Martyr, Tertullian, and Firmicus Maternus.",
+      "No. 70 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -22123,7 +22139,7 @@
     "points": [
       "Translations by Thomas J. McCormack (1903) and Open Court (1911)",
       "Prints both studies of Mithras, Isis, Cybele, and Sol Invictus",
-      "Updates Cumont's Iranian thesis with modern Roman archaeology",
+      "Updates Cumont's Iranian thesis with Roman archaeology",
       "Compares mystery initiation with Justin Martyr, Tertullian, and Firmicus",
       "Engages Walter Burkert and Robin Lane Fox on late pagan worship"
     ],
@@ -22136,12 +22152,12 @@
     "author": "Jessie L. Weston",
     "cover": "weston-from-ritual-to-romance",
     "lead": [
-      "Jessie L. Weston's From Ritual to Romance (1920), printed complete with historical and literary notes testing her fertility-ritual theory of the Holy Grail against medieval romance and modern scholarship."
+      "Jessie L. Weston's From Ritual to Romance (1920), with historical and literary notes testing her fertility-ritual theory of the Holy Grail against medieval romance and later scholarship."
     ],
     "description": [
       "A wounded Fisher King waits in a blighted kingdom until a wandering knight asks the right question before a bleeding lance and a glowing vessel. In 1920, Jessie L. Weston proposed that Chrétien de Troyes and Wolfram von Eschenbach did not invent those symbols out of Christian devotion or Celtic legend alone, but veiled surviving pagan fertility initiations. Two years later, T. S. Eliot built <i>The Waste Land</i> directly on her pages.",
-      "Printed complete from the 1920 Cambridge University Press edition, this volume pairs Weston's argument with the medieval romances and ancient mystery texts she cites. Notes test her ritual-origin hypothesis against Roger Sherman Loomis on Celtic transmission, Walter Burkert on ancient mystery cults, and Eamon Duffy on late medieval eucharistic devotion.",
-      "This book is No. 71 of Old World Library."
+      "Taken from the 1920 Cambridge University Press edition, the text pairs Weston's argument with the medieval romances and ancient mystery sources she cites. Notes test her ritual-origin hypothesis against Roger Sherman Loomis on Celtic transmission, Walter Burkert on ancient mystery cults, and Eamon Duffy on late medieval eucharistic devotion.",
+      "No. 71 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -22149,7 +22165,7 @@
       "part": "great-interpreters"
     },
     "points": [
-      "Prints the complete 1920 Cambridge University Press edition",
+      "Text of the 1920 Cambridge University Press edition",
       "Traces the Fisher King, Bleeding Lance, and Waste Land motifs",
       "Explains how Weston's book shaped T. S. Eliot's The Waste Land",
       "Tests her fertility-cult thesis against Chrétien and Wolfram",
@@ -22164,12 +22180,12 @@
     "author": "Old English Sources",
     "cover": "anglo-saxon-charms-and-leechdoms",
     "lead": [
-      "The Old English metrical charms, field blessings, Bald's Leechbook, and the Lacnunga from Oswald Cockayne's Leechdoms, Wortcunning, and Starcraft of Early England (1864 to 1866), checked against the Old English originals."
+      "The Old English metrical charms, field blessings, Bald's Leechbook, and the Lacnunga from Oswald Cockayne's Leechdoms, Wortcunning, and Starcraft of Early England (1864 to 1866)."
     ],
     "description": [
-      "At dawn in tenth-century England, a farmer cuts four turfs from a barren field and brings them to church for four Masses. Returning to the plow, he invokes Christ, Mary, and Mother Earth together. Across <i>Bald's Leechbook</i>, the <i>Lacnunga</i>, and the <i>Nine Herbs Charm</i>, Anglo-Saxon healers join herb lore, Woden, and Gospel blessings.",
+      "At dawn in tenth-century England, a farmer cuts four turfs from a barren field and brings them to church for four Masses. Returning to the plow, he invokes Christ, Mary, and Mother Earth in the same prayer. Across <i>Bald's Leechbook</i>, the <i>Lacnunga</i>, and the <i>Nine Herbs Charm</i>, Anglo-Saxon healers join herb lore, Woden, and Gospel blessings.",
       "Selected from Oswald Cockayne's <i>Leechdoms, Wortcunning, and Starcraft of Early England</i> (1864 to 1866) and checked against the Old English manuscripts, these texts verify botanical and ritual words through standard Old English lexicons. Notes enter the debate over medieval folk religion alongside Karen Louise Jolly on Saxon charms, Valerie Flint on early medieval magic, Eamon Duffy on liturgical blessings, and Keith Thomas.",
-      "This book is No. 72 of Old World Library."
+      "No. 72 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -22178,7 +22194,7 @@
     },
     "points": [
       "Includes Æcerbot, the Nine Herbs Charm, Bald's Leechbook, and Lacnunga",
-      "Based on Cockayne's 1864 to 1866 text checked against Old English",
+      "Based on Oswald Cockayne's 1864 to 1866 English and Old English edition",
       "Verifies botanical and charm terms against Bosworth-Toller lexicons",
       "Traces how Masses and Gospel blessings met older folk remedies",
       "Engages Karen Louise Jolly, Valerie Flint, Duffy, and Keith Thomas"
@@ -22197,8 +22213,8 @@
     ],
     "description": [
       "In a twelfth-century Rhineland cloister, a Benedictine abbess, composer, exorcist, and Doctor of the Church prescribes jasper against fever and emerald for failing breath. Across the nine books of <i>Physica</i>, St. Hildegard of Bingen reads plants, rivers, gems, and beasts as bearers of <i>viriditas</i>, the greening life poured into matter by its Creator. Beside that herbal and lapidary stands <i>Scivias</i>, where fiery tongues, a cosmic egg, and angelic choirs bind medieval medicine directly to apocalyptic vision.",
-      "This edition offers fresh formal-equivalence English translations by the Editors from the Latin text of J.-P. Migne's <i>Patrologia Latina</i> Vol. 197 (1855), cross-checked against modern scholarship. Notes draw on Barbara Newman's <i>Sister of Wisdom</i> on <i>Sophia</i> and <i>viriditas</i> alongside Alexander Schmemann on sacramental cosmology. Owen Barfield's <i>Saving the Appearances</i> and Eamon Duffy trace pre-Reformation participatory consciousness across stone lore, liturgy, and cosmos.",
-      "This book is No. 73 of Old World Library."
+      "New English translations by the Editors follow J.-P. Migne's Latin text in <i>Patrologia Latina</i> Vol. 197 (1855). Barbara Newman's <i>Sister of Wisdom</i> on <i>Sophia</i> and <i>viriditas</i> stands alongside Alexander Schmemann on sacramental cosmology. Owen Barfield's <i>Saving the Appearances</i> and Eamon Duffy trace pre-Reformation participatory consciousness across stone lore, liturgy, and cosmos.",
+      "No. 73 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -22227,18 +22243,18 @@
       "part": "indo-european-inheritance"
     },
     "lead": [
-      "Six primary medieval chronicles of the Slavic, Baltic, and Norse frontier by Adam of Bremen, Thietmar of Merseburg, Cosmas of Prague, Helmold of Bosau, Saxo Grammaticus, and The Primary Chronicle, with lexical, scriptural, and historical notes."
+      "Six medieval chronicles of the Slavic, Baltic, and Norse frontier by Adam of Bremen, Thietmar of Merseburg, Cosmas of Prague, Helmold of Bosau, Saxo Grammaticus, and The Primary Chronicle."
     ],
     "description": [
-      "In 1168, Bishop Absalon and King Valdemar I breached the cliff fortress at Arkona, dragged down the four-faced wooden idol of Svantevit, and chopped it up for campfires. Earlier chroniclers walked past Uppsala's blood-soaked sacred grove and watched pagan priests consult the war-oracle horse at Rethra. In Kiev, Prince Vladimir sent envoys to Hagia Sophia before choosing Byzantine baptism for Rus'. Together these six medieval chronicles preserve the eyewitness record of pagan Slavs, Vikings, Bohemians, and the conversion of the North.",
-      "This volume pairs Samuel Hazzard Cross's 1930 translation of <i>The Primary Chronicle</i> with fresh translations from the Monumenta Germaniae Historica Latin texts of Adam, Thietmar, Cosmas, and Helmold. Book XIV of Saxo Grammaticus's <i>Gesta Danorum</i> appears alongside earlier northern heroic selections. Annotations apply a Five-Mode Conversion approach weighing preservation, transformation, rejection, Christian novelty, and open reckoning with sword-point coercion. Notes cross-check the Latin Vulgate, the Greek Septuagint, and medieval Latin and Old Norse lexicons alongside Richard Fletcher, Peter Brown, Christopher Dawson, John Henry Newman, Robert Bartlett, and Eric Christiansen.",
-      "This book is No. 74 of Old World Library."
+      "In 1168, Bishop Absalon and King Valdemar I breached the cliff fortress at Arkona, dragged down the four-faced wooden idol of Svantevit, and chopped it up for campfires. Earlier chroniclers walked past Uppsala's blood-soaked sacred grove and watched pagan priests consult the war-oracle horse at Rethra. In Kiev, Prince Vladimir sent envoys to Hagia Sophia before choosing Byzantine baptism for Rus'. These six medieval chronicles preserve eyewitness accounts of pagan Slavs, Vikings, Bohemians, and the conversion of the North.",
+      "Samuel Hazzard Cross's 1930 translation of <i>The Primary Chronicle</i> pairs with new translations from the Monumenta Germaniae Historica Latin texts of Adam, Thietmar, Cosmas, and Helmold. Book XIV of Saxo Grammaticus's <i>Gesta Danorum</i> appears alongside earlier northern heroic selections. The commentary weighs preservation, transformation, rejection, Christian novelty, and sword-point coercion across each encounter. Notes check the Latin Vulgate, the Greek Septuagint, and medieval Latin and Old Norse lexicons alongside Richard Fletcher, Peter Brown, Christopher Dawson, John Henry Newman, Robert Bartlett, and Eric Christiansen.",
+      "No. 74 of Old World Library."
     ],
     "points": [
-      "Gathers Adam of Bremen, Thietmar, Cosmas, Helmold, Saxo, and Primary Chronicle",
+      "Adam of Bremen, Thietmar, Cosmas, Helmold, Saxo, and The Primary Chronicle",
       "Eyewitness records of Uppsala, Rethra's oracle, Kiev, and Arkona in 1168",
-      "Fresh MGH Latin translations paired with Cross's 1930 Primary Chronicle",
-      "Applies the Five-Mode Conversion approach with Vulgate and Septuagint notes",
+      "MGH Latin translations paired with Samuel Hazzard Cross's Primary Chronicle",
+      "Weighs preservation, transformation, novelty, and coercion with Vulgate notes",
       "Engages Fletcher, Peter Brown, Dawson, Newman, Bartlett, and Christiansen"
     ],
     "contents": [

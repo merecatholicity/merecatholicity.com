@@ -634,7 +634,7 @@ function ensureDialog(): DialogParts {
   dialog.setAttribute("aria-label", "Image viewer");
   dialog.innerHTML = `<button type="button" class="lb-close" data-lb-close aria-label="Close">×</button>
 <button type="button" class="lb-nav lb-prev" data-lb-step="-1" aria-label="Previous image">‹</button>
-<figure class="lb-frame"><img class="lb-img" alt="" decoding="async"><figcaption class="lb-text" id="lb-text" hidden>
+<figure class="lb-frame"><img class="lb-img" alt="" decoding="async" draggable="false"><figcaption class="lb-text" id="lb-text" hidden>
   <p class="lb-head"></p><p class="lb-dek"></p><p class="lb-body"></p>
 </figcaption></figure>
 <button type="button" class="lb-nav lb-next" data-lb-step="1" aria-label="Next image">›</button>
@@ -776,9 +776,11 @@ function ensureDialog(): DialogParts {
     }
   });
 
-  // Prevent iOS Safari legacy gesture events from scaling the dialog chrome instead of the image.
+  // Prevent iOS Safari legacy gesture events from scaling the dialog chrome instead of the image,
+  // and prevent native browser image drag-and-drop from hijacking desktop click-and-drag panning.
   dialog.addEventListener("gesturestart", e => e.preventDefault());
   dialog.addEventListener("gesturechange", e => e.preventDefault());
+  dialog.addEventListener("dragstart", e => e.preventDefault());
 
   function beginPinch(): void {
     if (activePointers.size !== 2) return;
@@ -808,23 +810,25 @@ function ensureDialog(): DialogParts {
     const target = e.target as Element | null;
     // The words scroll natively under a finger: no swipe, pull, or pinch starts on controls/text.
     if (target?.closest("button, .lb-zoom-rail, .lb-foot, .lb-text")) return;
-    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    // Two-finger pinch-zoom anchored directly between the fingertips.
-    if (activePointers.size === 2) {
-      if (drag?.moved && drag.axis !== "pan") {
-        img.style.transform = "";
-        dialog.style.removeProperty("--drag");
+    if (e.pointerType !== "mouse") {
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      // Two-finger pinch-zoom anchored directly between the fingertips.
+      if (activePointers.size === 2) {
+        if (drag?.moved && drag.axis !== "pan") {
+          img.style.transform = "";
+          dialog.style.removeProperty("--drag");
+        }
+        drag = null;
+        lastTap = null;
+        beginPinch();
+        return;
       }
-      drag = null;
-      lastTap = null;
-      beginPinch();
-      return;
+      if (activePointers.size > 2) return;
     }
-    if (activePointers.size > 2) return;
     if (!e.isPrimary || (e.pointerType === "mouse" && e.button !== 0)) return;
     // Pan when zoomed in (both desktop mouse and mobile touch).
     if (zoom > MIN_ZOOM) {
-      if (e.pointerType === "mouse" && !target?.closest(".lb-img")) return;
+      if (e.pointerType === "mouse") e.preventDefault();
       drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, axis: "pan", panStartX: panX, panStartY: panY, moved: false };
       return;
     }
@@ -858,16 +862,17 @@ function ensureDialog(): DialogParts {
       syncZoomUI();
       return;
     }
-    if (!drag || e.pointerId !== drag.id || activePointers.size > 1) return;
+    if (!drag || e.pointerId !== drag.id || (e.pointerType !== "mouse" && activePointers.size > 1)) return;
     const dx = e.clientX - drag.x;
     const dy = e.clientY - drag.y;
     if (drag.axis === "pan") {
-      if (!drag.moved && Math.hypot(dx, dy) <= 4) return;
+      if (!drag.moved && Math.hypot(dx, dy) <= 3) return;
       if (!drag.moved) {
         drag.moved = true;
         dialog.classList.add("is-panning");
         try { dialog.setPointerCapture(e.pointerId); } catch { /* ignore */ }
       }
+      e.preventDefault();
       panX = drag.panStartX + dx;
       panY = drag.panStartY + dy;
       clampPan();

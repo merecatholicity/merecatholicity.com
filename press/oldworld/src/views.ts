@@ -50,6 +50,7 @@ const inCollection = (c: Collection, cat: Catalogue): Slot[] => cat.titles
     ? b.t.listed.localeCompare(a.t.listed)
     : partRank(a) - partRank(b)
       || (a.t.collection?.slug === c.slug ? 0 : 1) - (b.t.collection?.slug === c.slug ? 0 : 1)
+      || (a.t.collection?.slug ?? "").localeCompare(b.t.collection?.slug ?? "")
       || (a.t.collection?.no ?? 0) - (b.t.collection?.no ?? 0));
 
 const shortSlug = (c: Collection) => c.slug.replace(/^lerins-/, "");
@@ -59,11 +60,11 @@ export const partId = (c: Collection, part: string) => `${shortSlug(c)}-${part}`
 export interface Section { id: string; name: string; short: string; roman: string; tagline?: string; c: Collection; partSlug: string; slots: Slot[] }
 
 const SHORT: Record<string, string> = {
-  "baptism-of-the-old-world": "Baptism Reader",
+  "baptism-of-the-old-world": "Old World Reader",
   "indo-european-inheritance": "Indo-European",
   "classical-world": "Classical",
   "ancient-near-east": "Near East",
-  "chivalry-and-enchantment": "Chivalry",
+  "chivalry-and-enchantment": "Romance",
   "great-interpreters": "Interpreters",
 };
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
@@ -149,7 +150,7 @@ export interface Meta {
 }
 
 const OG_IMAGE: Image = { src: "/oldworld/brand/og-lockup.jpg", width: 1200, height: 630,
-  alt: "Old World Library, antique bronze world tree, column and sword crest, from the steppe to the Grail" };
+  alt: "Old World Library, fifth-century BC Athenian silver owl tetradrachm emblem on obsidian" };
 const cardImage = (t: Title, press: string): Image => t.card
   ? { src: t.card, width: 1200, height: 630, alt: `The cover of ${t.title} beside its title, from ${press}` }
   : { src: `/covers/${t.cover}.jpg`, width: 800, height: 1199, alt: `Cover of ${t.title}` };
@@ -157,13 +158,14 @@ const cardImage = (t: Title, press: string): Image => t.card
 export function metaOf(route: Route, cat: Catalogue): Meta {
   const { press } = cat;
   const aboutLead = plainText(press.about[0]);
+  const fallbackDesc = press.tagline || press.lead || aboutLead;
   switch (route.kind) {
     case "home":
-      return { title: `${press.name} · ${press.tagline}`, description: aboutLead, path: "/", image: OG_IMAGE };
+      return { title: press.tagline ? `${press.name} · ${press.tagline}` : press.name, description: aboutLead, path: "/", image: OG_IMAGE };
     case "about":
       return { title: `About · ${press.name}`, description: aboutLead, path: "/about/", image: OG_IMAGE };
     case "contact":
-      return { title: `Correspondence · ${press.name}`, description: aboutLead, path: "/contact/", image: OG_IMAGE };
+      return { title: `Contact · ${press.name}`, description: aboutLead, path: "/contact/", image: OG_IMAGE };
     case "privacy":
       return { title: `Privacy policy · ${press.name}`, description: press.privacy[0], path: "/privacy/", image: OG_IMAGE };
     case "terms":
@@ -174,11 +176,11 @@ export function metaOf(route: Route, cat: Catalogue): Meta {
       const t = route.title;
       const c = collectionOf(t, cat);
       return { title: `${t.title} · ${press.name}`,
-        description: t.lead.join(" ") || (c ? `${seriesLine(t, cat)}. ${c.tagline}.` : press.tagline),
+        description: t.lead.join(" ") || (c ? `${seriesLine(t, cat)}. ${c.tagline}.` : fallbackDesc),
         path: pathOf(route), image: cardImage(t, press.name), book: t };
     }
     default:
-      return { title: `No such page · ${press.name}`, description: press.tagline, path: "/404.html", image: OG_IMAGE };
+      return { title: `No such page · ${press.name}`, description: fallbackDesc, path: "/404.html", image: OG_IMAGE };
   }
 }
 
@@ -219,7 +221,7 @@ export function jsonLd(route: Route, cat: Catalogue): object {
   const abs = (p: string) => new URL(p, press.url + "/").href;
   const org = {
     "@type": "Organization", "@id": abs("/#press"), name: press.name, url: abs("/"),
-    logo: abs("/oldworld/brand/crest-400.webp"), slogan: press.tagline,
+    logo: abs("/oldworld/brand/crest-400.webp"), ...(press.tagline ? { slogan: press.tagline } : {}),
     parentOrganization: { "@type": "Organization", name: press.parent.name, url: press.parent.url },
     sameAs: [press.parent.url, ...press.social.map(s => s.url)],
   };
@@ -350,27 +352,15 @@ function menu(cat: Catalogue): TemplateResult {
 
 /** Illuminated shelf color tints for featured carousel cards. */
 export const TINTS: Record<string, [string, string]> = {
-  "baptism-world-before-the-cross": ["#8c5b2b", "#171419"],
-  "baptism-clash-of-worlds": ["#8c2d2d", "#181316"],
-  "baptism-fall-and-the-keepers": ["#946b32", "#1a1715"],
-  "baptism-of-the-north": ["#3d6658", "#131b18"],
-  "baptism-chivalry-magic-and-the-grail": ["#8c2a30", "#161419"],
-  "elder-and-younger-eddas": ["#3f6359", "#131c19"],
   "beowulf-heroic-poems": ["#755e36", "#161c1a"],
-  "heliand-and-waltharius": ["#476959", "#141c19"],
-  "the-avesta-ancient-iran": ["#3c5f85", "#131926"],
-  "julian-against-the-galileans": ["#7a3038", "#1c1418"],
-  "benedict-and-keepers-of-the-west": ["#5b6e45", "#171c15"],
-  "twain-personal-recollections-joan-of-arc": ["#853232", "#1a1816"],
+  "meditations": ["#8c5d32", "#1c1517"],
+  "the-odyssey": ["#3c5f85", "#131926"],
+  "the-iliad": ["#8c332d", "#1b1416"],
 };
 const arrow = (d: string) => html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d=${d}></path></svg>`;
 
 function featured(cat: Catalogue): TemplateResult {
-  const raw = cat.press.featured.map(s => cat.titles.find(t => t.slug === s)).filter((t): t is Title => !!t);
-  const items = [
-    ...raw.filter(t => t.slug.startsWith("baptism-")),
-    ...raw.filter(t => !t.slug.startsWith("baptism-")),
-  ];
+  const items = cat.press.featured.map(s => cat.titles.find(t => t.slug === s)).filter((t): t is Title => !!t);
   if (!items.length) return html``;
   const n = items.length;
   return html`<section class="featured" id="featured" aria-roledescription="carousel" aria-labelledby="featured-head">
@@ -409,11 +399,13 @@ function home(cat: Catalogue, shown: number): TemplateResult {
   const all = sections(cat);
   return html`
     <section class="hero">
-      <h1 class="hero-name" tabindex="-1">${press.name}</h1>
-      <p class="hero-tag">${press.tagline}</p>
+      <img class="hero-crest" src="/oldworld/brand/crest-400.webp" width="240" height="240" alt="Old World Library Athenian owl tetradrachm emblem" fetchpriority="high" decoding="async">
+      <h1 class="hero-name" tabindex="-1"><span class="owl-cap">O</span>ld <span class="owl-cap">W</span>orld <span class="owl-cap">L</span>ibrary</h1>
+      <span class="hero-rule" aria-hidden="true"><span></span></span>
+      ${press.tagline ? html`<p class="hero-tag">${press.tagline}</p>` : nothing}
       ${press.lead ? html`<p class="hero-lead">${press.lead}</p>` : nothing}
       <figure class="hero-frieze">
-        <img src="/oldworld/brand/hero-frieze.webp" width="1536" height="440" alt="Engraved frieze spanning antiquity and medieval Christendom" fetchpriority="high" decoding="async">
+        <img src="/oldworld/brand/hero-frieze.webp" width="1536" height="440" alt="Marble relief frieze from the Mausoleum at Halicarnassus" fetchpriority="high" decoding="async">
       </figure>
       ${press.pitch?.length ? html`<div class="hero-pitch">
         ${press.pitch.map(p => html`<p>${prose(p)}</p>`)}
@@ -426,8 +418,8 @@ function home(cat: Catalogue, shown: number): TemplateResult {
     ${shown < all.length ? html`<p class="more" aria-hidden="true"></p>` : nothing}
     ${signup()}
     <figure class="epigraph">
-      <blockquote>“In a higher world it is otherwise, but here below to live is to change, and to be perfect is to have changed often.”</blockquote>
-      <figcaption>John Henry Newman, <cite>An Essay on the Development of Christian Doctrine</cite>, 1845</figcaption>
+      <blockquote>“${press.motto.english}”</blockquote>
+      <figcaption>${press.motto.source}</figcaption>
     </figure>`;
 }
 
@@ -598,9 +590,15 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
     </article>`;
 }
 
+const LINK_RE = /(merecatholicity\.com|Lérins Press|American Paperbacks)/;
+const LINK_URLS: Record<string, string> = {
+  "merecatholicity.com": "https://merecatholicity.com/",
+  "Lérins Press": "https://lerinspress.com/",
+  "American Paperbacks": "https://americanpaperbacks.com/",
+};
 const siteLinked = (p: string) => prose(p).flatMap(part => typeof part === "string"
-  ? part.split("merecatholicity.com").map((seg, i) =>
-    i ? html`<a href="https://merecatholicity.com/">merecatholicity.com</a>${seg}` : seg)
+  ? part.split(LINK_RE).map(seg => LINK_URLS[seg]
+    ? html`<a href=${LINK_URLS[seg]} rel="noopener">${seg}</a>` : seg)
   : part);
 
 function about(cat: Catalogue): TemplateResult {
@@ -622,8 +620,8 @@ function missing(): TemplateResult {
 }
 
 const contact = () => html`<article class="prose contact">
-  <h1 tabindex="-1">Correspondence</h1>
-  <p>A question about an edition, a textual correction, or a word for the editors.</p>
+  <h1 tabindex="-1">Contact</h1>
+  <p>Write to the editors about an edition or to report a correction.</p>
   <form id="press-contact" action="https://contact-api.merecatholicity.com/" method="POST">
     <div class="contact-row">
       <label>Name<input type="text" name="name" maxlength="200" autocomplete="name"></label>
@@ -693,8 +691,8 @@ function schedulePage(cat: Catalogue): TemplateResult {
       const prepared = !out && !!it.prepared;
       return html`<li class=${out ? "sched-out" : prepared ? "sched-prepared" : nothing}><a href="/titles/${t.slug}/">${t.title}</a>${
         it.volume ? html`<span class="sched-vol">, ${it.volume}</span>` : nothing}${
-        out ? html` <span class="sched-done">✓ Released</span>`
-          : prepared ? html` <span class="sched-prep">✓ Prepared</span>` : nothing}</li>`;
+        out ? html` <span class="sched-done">Released</span>`
+          : prepared ? html` <span class="sched-prep">Prepared</span>` : nothing}</li>`;
     })}</ul>` : html`<p class="sched-none">None this week</p>`;
   const months: ScheduleWeek[][] = [];
   for (const w of s.weeks) {
@@ -742,10 +740,11 @@ export function page(route: Route, cat: Catalogue, shown = FIRST_SECTIONS): Temp
         <img class="brand-crest" src="/oldworld/brand/crest-144.webp" width="44" height="44" alt="" decoding="async">
         <span class="brand-text">
           <span class="brand-name">${press.name}</span>
-          <span class="brand-tag">${press.tagline}</span>
+          ${press.tagline ? html`<span class="brand-tag">${press.tagline}</span>` : nothing}
         </span>
       </a>
       <nav class="nav" aria-label="Site">${links()}
+        <a href=${press.parent.url} rel="noopener">${press.parent.name}</a>
         ${searchButton("search-btn search-btn-top")}
         ${modeButton()}
       </nav>

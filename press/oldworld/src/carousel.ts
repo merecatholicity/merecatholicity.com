@@ -19,8 +19,6 @@
 // a hop away removes it, and its timer and observer stop with it.
 
 const TURN = 7000;
-/** The first turn comes sooner: a whole TURN on a page just opened read as a carousel that did not move. */
-const FIRST_TURN = 3000;
 const bound = new WeakSet<Element>();
 
 export function bindCarousel(root: ParentNode) {
@@ -177,16 +175,24 @@ export function bindCarousel(root: ParentNode) {
   track.addEventListener("pointerup", release);
   track.addEventListener("pointercancel", release);
 
+  let inView = false;
   let timer: ReturnType<typeof setTimeout> | undefined;
-  // A hand on the row waits a whole TURN again; only the page's first turn is FIRST_TURN away.
+  const visible = new IntersectionObserver(entries => {
+    const now = entries.some(e => e.isIntersecting);
+    if (now === inView) return;
+    inView = now;
+    if (inView) restart(TURN);
+    else clearTimeout(timer);
+  }, { threshold: 0.25 });
+  visible.observe(section);
+
   function restart(wait = TURN) {
     clearTimeout(timer);
-    if (still || n < 2) return;
+    if (still || n < 2 || !inView) return;
     timer = setTimeout(function turn() {
-      if (!track!.isConnected) { seen.disconnect(); return; }
-      if (!held && !document.hidden) step(1);
+      if (!track!.isConnected) { seen.disconnect(); visible.disconnect(); return; }
+      if (!held && !document.hidden && inView) step(1);
       timer = setTimeout(turn, TURN);
     }, wait);
   }
-  restart(FIRST_TURN);
 }

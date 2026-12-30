@@ -776,9 +776,11 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
     </article>`;
 }
 
-/** An About paragraph with each "merecatholicity.com" a link to the site. */
-const siteLinked = (p: string) => p.split("merecatholicity.com").map((part, i) =>
-  i ? html`<a href="https://merecatholicity.com/">merecatholicity.com</a>${part}` : part);
+/** An About paragraph with "merecatholicity.com" and "Lérins Press" linked. */
+const siteLinked = (p: string) => p.split(/(merecatholicity\.com|Lérins Press)/).map(part =>
+  part === "merecatholicity.com" ? html`<a href="https://merecatholicity.com/" rel="noopener">merecatholicity.com</a>`
+  : part === "Lérins Press" ? html`<a href="https://lerinspress.com/" rel="noopener">Lérins Press</a>`
+  : part);
 
 function about(cat: Catalogue): TemplateResult {
   const { press } = cat;
@@ -952,6 +954,7 @@ export function page(route: Route, cat: Catalogue, shown = FIRST_SECTIONS): Temp
         </span>
       </a>
       <nav class="nav" aria-label="Site">${links()}
+        <a href=${press.parent.url} rel="noopener">${press.parent.name}</a>
         ${searchButton("search-btn search-btn-top")}
         ${modeButton()}
       </nav>

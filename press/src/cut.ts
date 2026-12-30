@@ -15,8 +15,9 @@ export interface Site extends Omit<Press, "collections" | "recommended" | "affil
    *  how its books are arranged, so they come with the books. */
   collections: Omit<Collection, "parts">[];
   /** Its carousel until its own books are on sale: each release joins press.json's `featured`, and
-   *  from there stands ahead of these. */
+   *  from there stands ahead of these (unless `featuredLocked` holds the carousel strictly to this list). */
   featured: string[];
+  featuredLocked?: boolean;
 }
 
 export function cutCatalogue(cat: Catalogue, site: Site): Catalogue {
@@ -40,7 +41,9 @@ export function cutCatalogue(cat: Catalogue, site: Site): Catalogue {
   return {
     press: {
       ...site, collections, recommended: [], affiliate: { tag: "", thanks: [] },
-      featured: [...new Set([...cat.press.featured.filter(s => here.has(s)), ...site.featured])],
+      featured: site.featuredLocked
+        ? [...site.featured]
+        : [...new Set([...cat.press.featured.filter(s => here.has(s)), ...site.featured])],
       ...(cat.press.home ? { home: cat.press.home.filter(s => here.has(s)) } : {}),
     },
     titles,

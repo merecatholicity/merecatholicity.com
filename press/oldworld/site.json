@@ -1,11 +1,11 @@
 {
   "url": "https://oldworldlibrary.com",
   "name": "Old World Library",
-  "tagline": "From the Steppe to the Grail",
-  "lead": "Editions of the epics, myths, histories, chronicles, and romances of antiquity and medieval Christendom, printed whole with philological and historical notes.",
+  "tagline": "",
+  "lead": "Homer, the Rigveda, Tacitus, the Eddas, Beowulf, and the chronicles of medieval Christendom.",
   "pitch": [
     "Most people today live inside a flattened, disenchanted box. Secular modernity reduces matter to dead machinery. Too much modern Christianity answers with dry legalism, systematic-theology checklists, Bible translation quarrels, and worship wars. Wonder and the felt presence of God in ordinary things are abandoned to New Age occultism.",
-    "Neither an ancient Greek nor a medieval parishioner would recognize modern New Age, and neither would recognize a bloodless rulebook religion stripped of a living cosmos. Old World Library prints the epics, myths, chronicles, and romances of antiquity and Christendom whole and unbowdlerized. Our notes take the pre-modern cosmos seriously, tracing how Christianity met Greek philosophy, Roman law, Germanic loyalty, and Celtic romance and remade Europe without erasing it."
+    "Neither an ancient Greek nor a medieval parishioner would recognize modern New Age, and neither would recognize a bloodless rulebook religion stripped of a living cosmos. Old World Library publishes Homer, the Rigveda, Tacitus, and Julian the Apostate beside the Eddas, Beowulf, Hildegard of Bingen, and the medieval chronicles. The notes follow how Christianity met Greek philosophy, Roman law, Germanic loyalty, and Celtic romance and remade Europe without erasing its peoples."
   ],
   "motto": {
     "latin": "",
@@ -18,9 +18,9 @@
   },
   "about": [
     "Most people today live inside a flattened, disenchanted box. Secular modernity reduces matter to dead machinery. Too much modern Christianity answers with dry legalism, systematic-theology checklists, Bible translation quarrels, and worship wars. Wonder and the felt presence of God in ordinary things are abandoned to New Age occultism.",
-    "Neither an ancient Greek nor a medieval parishioner would recognize modern New Age, and neither would recognize a bloodless rulebook religion stripped of a living cosmos. Old World Library prints the epics, myths, histories, chronicles, and romances of antiquity and medieval Christendom whole and unbowdlerized. Homer, the Rigveda, Tacitus, and Julian the Apostate stand on the same shelves as the Eddas, Beowulf, Hildegard of Bingen, and Gibbon, printed without modern scolding or polite cuts.",
-    "The notes read these books from inside the world that produced them, where relics, charms, omens, kinship, kingship, honor, and armed defense were facts of life rather than museum curiosities. John Henry Newman wrote in <i>An Essay on the Development of Christian Doctrine</i> that a living faith absorbs what it meets and burns off what rots. We test that claim across Greek philosophy, Roman law, Germanic loyalty, and Celtic romance, asking how Christianity remade Europe without erasing its peoples. Scripture references use the Latin Vulgate and the Greek Septuagint alongside Greek, Latin, Old Norse, Old English, and Sanskrit lexicons.",
-    "The five-volume reader <i>The Baptism of the Old World: From the Steppe to the Grail</i> sets pagan epics and Roman critics beside patristic replies, Benedictine chronicles, and medieval romances. Old World Library is an imprint of Lérins Press, alongside American Paperbacks."
+    "Neither an ancient Greek nor a medieval parishioner would recognize modern New Age, and neither would recognize a bloodless rulebook religion stripped of a living cosmos. Old World Library publishes Homer, the Rigveda, Tacitus, and Julian the Apostate beside the Eddas, Beowulf, Hildegard of Bingen, and Gibbon.",
+    "The notes treat relics, charms, omens, kinship, kingship, honor, and armed defense as facts of the world these authors lived in. John Henry Newman wrote in <i>An Essay on the Development of Christian Doctrine</i> that a living faith absorbs what it meets and burns off what rots. The introductions test that claim against Greek philosophy, Roman law, Germanic loyalty, and Celtic romance. They examine how Christianity remade Europe without erasing its peoples. Scripture citations follow the Latin Vulgate and the Greek Septuagint, and lexical notes draw on Greek, Latin, Old Norse, Old English, and Sanskrit lexicons.",
+    "The five-volume anthology <i>The Old World Reader: From Paganism to Christendom</i> puts pagan epics and Roman critics beside patristic replies, Benedictine chronicles, and medieval romances. Old World Library is an imprint of Lérins Press, alongside American Paperbacks."
   ],
   "privacy": [
     "Old World Library, an imprint of Lérins Press, keeps as little about you as it can. This site has no ads, no analytics and no tracking cookies, and you need no account to read it.",
@@ -54,25 +54,18 @@
       "slug": "old-world-library",
       "name": "Old World Library",
       "short": "Old World",
-      "tagline": "Antiquity, myth, empire, and the baptism of the Old World",
+      "tagline": "Antiquity, myth, empire, and the making of Christendom",
       "accent": "#d4a954",
       "about": [
-        "Annotated editions spanning the ancient and medieval world, headed by the five-volume documentary reader The Baptism of the Old World: From the Steppe to the Grail."
+        "Ancient and medieval texts with introductions and notes, headed by the five-volume anthology The Old World Reader: From Paganism to Christendom."
       ]
     }
   ],
+  "featuredLocked": true,
   "featured": [
-    "baptism-world-before-the-cross",
-    "baptism-clash-of-worlds",
-    "baptism-fall-and-the-keepers",
-    "baptism-of-the-north",
-    "baptism-chivalry-magic-and-the-grail",
-    "elder-and-younger-eddas",
     "beowulf-heroic-poems",
-    "heliand-and-waltharius",
-    "the-avesta-ancient-iran",
-    "julian-against-the-galileans",
-    "benedict-and-keepers-of-the-west",
-    "twain-personal-recollections-joan-of-arc"
+    "meditations",
+    "the-odyssey",
+    "the-iliad"
   ]
 }
