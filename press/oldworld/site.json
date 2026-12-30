@@ -2,10 +2,10 @@
   "url": "https://oldworldlibrary.com",
   "name": "Old World Library",
   "tagline": "",
-  "lead": "Homer, the Rigveda, Tacitus, the Eddas, Beowulf, and the chronicles of medieval Christendom.",
+  "lead": "Read the epics, histories, sagas, and chronicles of antiquity and Christendom in annotated study editions.",
   "pitch": [
-    "Most people today live inside a flattened, disenchanted box. Secular modernity reduces matter to dead machinery. Too much modern Christianity answers with dry legalism, systematic-theology checklists, Bible translation quarrels, and worship wars. Wonder and the felt presence of God in ordinary things are abandoned to New Age occultism.",
-    "Neither an ancient Greek nor a medieval parishioner would recognize modern New Age, and neither would recognize a bloodless rulebook religion stripped of a living cosmos. Old World Library publishes Homer, the Rigveda, Tacitus, and Julian the Apostate beside the Eddas, Beowulf, Hildegard of Bingen, and the medieval chronicles. The notes follow how Christianity met Greek philosophy, Roman law, Germanic loyalty, and Celtic romance and remade Europe without erasing its peoples."
+    "Europe grew out of an older world of sacrifices, omens, blood oaths, philosophy, and empire. Old World Library sets Homer, the <i>Rigveda</i>, Tacitus, and Julian the Apostate beside the <i>Eddas</i>, <i>Beowulf</i>, Hildegard of Bingen, and the medieval chronicles.",
+    "Each volume pairs the text with introductions and notes drawn from Greek, Latin, Old Norse, Old English, and Sanskrit lexicons, citing Scripture from the Latin Vulgate and Greek Septuagint. The commentary traces how Christianity met pagan myth, Greek philosophy, Roman law, and Germanic loyalty and remade Europe."
   ],
   "motto": {
     "latin": "",
@@ -17,10 +17,10 @@
     "url": "https://lerinspress.com"
   },
   "about": [
-    "Most people today live inside a flattened, disenchanted box. Secular modernity reduces matter to dead machinery. Too much modern Christianity answers with dry legalism, systematic-theology checklists, Bible translation quarrels, and worship wars. Wonder and the felt presence of God in ordinary things are abandoned to New Age occultism.",
-    "Neither an ancient Greek nor a medieval parishioner would recognize modern New Age, and neither would recognize a bloodless rulebook religion stripped of a living cosmos. Old World Library publishes Homer, the Rigveda, Tacitus, and Julian the Apostate beside the Eddas, Beowulf, Hildegard of Bingen, and Gibbon.",
-    "The notes treat relics, charms, omens, kinship, kingship, honor, and armed defense as facts of the world these authors lived in. John Henry Newman wrote in <i>An Essay on the Development of Christian Doctrine</i> that a living faith absorbs what it meets and burns off what rots. The introductions test that claim against Greek philosophy, Roman law, Germanic loyalty, and Celtic romance. They examine how Christianity remade Europe without erasing its peoples. Scripture citations follow the Latin Vulgate and the Greek Septuagint, and lexical notes draw on Greek, Latin, Old Norse, Old English, and Sanskrit lexicons.",
-    "The five-volume anthology <i>The Old World Reader: From Paganism to Christendom</i> puts pagan epics and Roman critics beside patristic replies, Benedictine chronicles, and medieval romances. Below the six Old World shelves stands Lérins Hidden Books, the press's thirteen volumes of Enoch, Jubilees, the Sibylline Oracles, the apocryphal gospels and acts, the Kebra Nagast, Kabbalah, and the Gnostic systems. Old World Library is an imprint of Lérins Press, alongside American Paperbacks."
+    "Old World Library gathers the ancient and medieval books that formed European and Near Eastern civilization. Its shelves place Homer, the <i>Rigveda</i>, and Tacitus beside the <i>Eddas</i>, <i>Beowulf</i>, Hildegard of Bingen, and the medieval chronicles. The five-volume anthology <i>The Old World Reader: From Paganism to Christendom</i> anchors the catalogue, setting pagan epics and Roman critics next to patristic replies, monastic rules, and medieval romance.",
+    "Our editions read the pre-modern cosmos on its own terms. The notes treat relics, omens, kinship, kingship, honor, and armed defense as real conditions of the world these authors inhabited. We reject both flat materialism that reduces creation to dead matter and bloodless rulebook religion that strips faith from ordinary life. John Henry Newman argued in <i>An Essay on the Development of Christian Doctrine</i> that a living church assimilates what it meets and discards what decays. Our introductions test that claim against Greek philosophy, Roman law, Germanic loyalty, and Celtic legend, tracing what Christianity preserved, transformed, or rejected across Europe.",
+    "Scripture citations follow the Latin Vulgate and the Greek Septuagint, the texts known to ancient and medieval writers. Lexical notes check key terms against standard Greek, Latin, Old Norse, Old English, and Sanskrit lexicons, and historical commentary names the scholarship it cites. Where an edition prints a historic translator's or original author's notes alongside new commentary, the editors' notes are set apart from them.",
+    "Old World Library is an imprint of Lérins Press, the publishing arm of merecatholicity.com, alongside American Paperbacks for American history and the old schoolbooks. Lérins Hidden Books, a thirteen-volume Lérins Press collection, is also shelved here for readers of ancient Near Eastern and Late Antique writings. Selected books from Classics, the Fathers, Newman, Chesterton, and <i>The Natural Law Reader</i> are cross-shelved here when they serve both audiences, and every cross-shelved book links straight to its home imprint."
   ],
   "privacy": [
     "Old World Library, an imprint of Lérins Press, keeps as little about you as it can. This site has no ads, no analytics and no tracking cookies, and you need no account to read it.",
@@ -78,8 +78,10 @@
   ],
   "featured": [
     "beowulf-heroic-poems",
-    "meditations",
-    "the-odyssey",
-    "the-iliad"
+    "baptism-world-before-the-cross",
+    "baptism-clash-of-worlds",
+    "baptism-fall-and-the-keepers",
+    "baptism-of-the-north",
+    "baptism-chivalry-magic-and-the-grail"
   ]
 }

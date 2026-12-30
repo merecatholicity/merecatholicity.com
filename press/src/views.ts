@@ -950,6 +950,7 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
           ${buy(t)}
         </p>
         ${share(t, cat)}
+        ${sisterImprint(t)}
         ${volumeSet(t, vols)}
         ${t.description.length ? html`<div class="book-desc">${t.points?.length ? html`<ul class="book-points">${
           t.points.map(p => html`<li>${prose(p)}</li>`)}</ul>` : nothing}${t.description.map(p => html`<p>${prose(p)}</p>`)}</div>`
@@ -985,9 +986,29 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
     </article>`;
 }
 
-/** An About paragraph with each "merecatholicity.com" a link to the site. */
-const siteLinked = (p: string) => p.split("merecatholicity.com").map((part, i) =>
-  i ? html`<a href="https://merecatholicity.com/">merecatholicity.com</a>${part}` : part);
+/** Transparent sister-imprint notice when a book's home storefront is American Paperbacks or Old World Library. */
+function sisterImprint(t: Title): TemplateResult | typeof nothing {
+  const slug = t.collection?.slug;
+  if (slug === "lerins-america" || slug === "lerins-schoolhouse") {
+    return html`<aside class="book-imprint" aria-label="Home imprint">Published under our American Paperbacks imprint. View this edition at <a href="https://americanpaperbacks.com/titles/${t.slug}/" rel="noopener">americanpaperbacks.com</a>.</aside>`;
+  }
+  if (slug === "old-world-library") {
+    return html`<aside class="book-imprint" aria-label="Home imprint">Published under our Old World Library imprint. View this edition at <a href="https://oldworldlibrary.com/titles/${t.slug}/" rel="noopener">oldworldlibrary.com</a>.</aside>`;
+  }
+  return nothing;
+}
+
+const LINK_RE = /(merecatholicity\.com|American Paperbacks|Old World Library)/;
+const LINK_URLS: Record<string, string> = {
+  "merecatholicity.com": "https://merecatholicity.com/",
+  "American Paperbacks": "https://americanpaperbacks.com/",
+  "Old World Library": "https://oldworldlibrary.com/",
+};
+/** An About paragraph with italics and links to Mere Catholicity and our sister storefronts. */
+const siteLinked = (p: string) => prose(p).flatMap(part => typeof part === "string"
+  ? part.split(LINK_RE).map(seg => LINK_URLS[seg]
+    ? html`<a href=${LINK_URLS[seg]} rel="noopener">${seg}</a>` : seg)
+  : part);
 
 function about(cat: Catalogue): TemplateResult {
   const { press } = cat;

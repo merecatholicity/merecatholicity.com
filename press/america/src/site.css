@@ -514,6 +514,16 @@ p { overflow-wrap: break-word; }
   .book-set-many .book-set-item { padding: 8px 6px; gap: 6px; }
   .book-set-many .book-set-item .cover { width: 50px; }
 }
+.book-imprint {
+  margin: -12px 0 24px;
+  padding: 10px 14px;
+  border-left: 2px solid var(--accent);
+  background: var(--surface);
+  color: var(--muted);
+  font: 0.92rem/1.55 var(--font-serif);
+}
+.book-imprint a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.book-imprint a:hover { color: var(--accent); }
 .book-desc { border-top: 1px solid var(--rule); padding-top: 24px; color: var(--muted); }
 .book-desc p { margin: 0 0 18px; }
 .book-points { margin: 0 0 22px; padding-left: 1.25em; color: var(--ink); }

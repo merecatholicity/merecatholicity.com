@@ -741,6 +741,7 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
           ${buy(t)}
         </p>
         ${share(t, cat)}
+        ${sisterImprint(t)}
         ${volumeSet(t, vols)}
         ${t.description.length ? html`<div class="book-desc">${t.points?.length ? html`<ul class="book-points">${
           t.points.map(p => html`<li>${prose(p)}</li>`)}</ul>` : nothing}${t.description.map(p => html`<p>${prose(p)}</p>`)}</div>`
@@ -776,10 +777,26 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
     </article>`;
 }
 
-/** An About paragraph with "merecatholicity.com" and "Lérins Press" linked. */
-const siteLinked = (p: string) => p.split(/(merecatholicity\.com|Lérins Press)/).map(part =>
-  part === "merecatholicity.com" ? html`<a href="https://merecatholicity.com/" rel="noopener">merecatholicity.com</a>`
-  : part === "Lérins Press" ? html`<a href="https://lerinspress.com/" rel="noopener">Lérins Press</a>`
+/** Transparent sister-imprint notice when a Lérins Press book is cross-shelved on American Paperbacks. */
+function sisterImprint(t: Title): TemplateResult | typeof nothing {
+  const slug = t.collection?.slug;
+  if (!slug || slug === "lerins-america" || slug === "lerins-schoolhouse") return nothing;
+  if (slug === "lerins-natural-law") {
+    return html`<aside class="book-imprint" aria-label="Home imprint">Published under our parent house, Lérins Press, and cross-shelved across American Paperbacks and Old World Library. View this edition at <a href="https://lerinspress.com/titles/${t.slug}/" rel="noopener">lerinspress.com</a> or <a href="https://oldworldlibrary.com/titles/${t.slug}/" rel="noopener">oldworldlibrary.com</a>.</aside>`;
+  }
+  return html`<aside class="book-imprint" aria-label="Home imprint">Published under our parent house, Lérins Press, and cross-shelved here for American Paperbacks readers. View this edition at <a href="https://lerinspress.com/titles/${t.slug}/" rel="noopener">lerinspress.com</a>.</aside>`;
+}
+
+const LINK_RE = /(merecatholicity\.com|Lérins Press|Old World Library)/;
+const LINK_URLS: Record<string, string> = {
+  "merecatholicity.com": "https://merecatholicity.com/",
+  "Lérins Press": "https://lerinspress.com/",
+  "Old World Library": "https://oldworldlibrary.com/",
+};
+/** An About paragraph with italics and links to Mere Catholicity, Lérins Press, and Old World Library. */
+const siteLinked = (p: string) => prose(p).flatMap(part => typeof part === "string"
+  ? part.split(LINK_RE).map(seg => LINK_URLS[seg]
+    ? html`<a href=${LINK_URLS[seg]} rel="noopener">${seg}</a>` : seg)
   : part);
 
 function about(cat: Catalogue): TemplateResult {

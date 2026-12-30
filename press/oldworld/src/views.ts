@@ -72,20 +72,27 @@ const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
 const SPLIT = "old-world-library";
 
-export const sections = (cat: Catalogue): Section[] => shelves(cat).flatMap(c => {
-  const all = inCollection(c, cat);
-  return c.slug !== SPLIT ? [{ id: collectionId(c), name: c.name, short: c.short, roman: "", tagline: c.tagline, c, partSlug: c.slug, slots: all }]
-    : c.parts.map((p, idx) => ({
-      id: partId(c, p.slug),
-      name: p.name,
-      short: SHORT[p.slug] ?? p.name,
-      roman: ROMAN[idx] ?? String(idx + 1),
-      tagline: p.tagline,
-      c,
-      partSlug: p.slug,
-      slots: all.filter(s => s.part === p.slug),
-    }));
-}).filter(x => x.slots.length);
+export const sections = (cat: Catalogue): Section[] => {
+  const list = shelves(cat).flatMap(c => {
+    const all = inCollection(c, cat);
+    return c.slug !== SPLIT ? [{ id: collectionId(c), name: c.name, short: c.short, roman: "", tagline: c.tagline, c, partSlug: c.slug, slots: all }]
+      : c.parts.map((p, idx) => ({
+        id: partId(c, p.slug),
+        name: p.name,
+        short: SHORT[p.slug] ?? p.name,
+        roman: ROMAN[idx] ?? String(idx + 1),
+        tagline: p.tagline,
+        c,
+        partSlug: p.slug,
+        slots: all.filter(s => s.part === p.slug),
+      }));
+  }).filter(x => x.slots.length);
+  // Bookend the catalogue (owner, 2026-12-30): Featured opens on Beowulf + The Old World Reader,
+  // and The Old World Reader closes the shelves at the foot after Lérins Hidden Books.
+  const readerIdx = list.findIndex(x => x.partSlug === "baptism-of-the-old-world");
+  if (readerIdx >= 0) list.push(...list.splice(readerIdx, 1));
+  return list;
+};
 
 export const FIRST_SECTIONS = 2;
 
@@ -356,9 +363,11 @@ function menu(cat: Catalogue): TemplateResult {
 /** Illuminated shelf color tints for featured carousel cards. */
 export const TINTS: Record<string, [string, string]> = {
   "beowulf-heroic-poems": ["#755e36", "#161c1a"],
-  "meditations": ["#8c5d32", "#1c1517"],
-  "the-odyssey": ["#3c5f85", "#131926"],
-  "the-iliad": ["#8c332d", "#1b1416"],
+  "baptism-world-before-the-cross": ["#8c5b32", "#171419"],
+  "baptism-clash-of-worlds": ["#8c332d", "#1a1417"],
+  "baptism-fall-and-the-keepers": ["#7c5834", "#181519"],
+  "baptism-of-the-north": ["#46645a", "#131918"],
+  "baptism-chivalry-magic-and-the-grail": ["#7a5c32", "#17161a"],
 };
 const arrow = (d: string) => html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d=${d}></path></svg>`;
 
@@ -569,6 +578,7 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
           : html`<div class="book-lead">${t.lead.map(p => html`<p>${p}</p>`)}</div>`}
         <p class="actions">${buy(t)}</p>
         ${share(t, cat)}
+        ${sisterImprint(t)}
         ${volumeSet(t, vols)}
         ${t.description.length ? html`<div class="book-desc">${t.points?.length ? html`<ul class="book-points">${
           t.points.map(p => html`<li>${prose(p)}</li>`)}</ul>` : nothing}${t.description.map(p => html`<p>${prose(p)}</p>`)}</div>`
@@ -591,6 +601,19 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
         </section>` : nothing}
       </div>
     </article>`;
+}
+
+/** Transparent sister-imprint notice when a Lérins Press book is cross-shelved on Old World Library. */
+function sisterImprint(t: Title): TemplateResult | typeof nothing {
+  const slug = t.collection?.slug;
+  if (!slug || slug === "old-world-library") return nothing;
+  if (slug === "lerins-hidden-books") {
+    return html`<aside class="book-imprint" aria-label="Home imprint">Lérins Hidden Books is a Lérins Press collection, shelved here for Old World readers. View this edition at <a href="https://lerinspress.com/titles/${t.slug}/" rel="noopener">lerinspress.com</a>.</aside>`;
+  }
+  if (slug === "lerins-natural-law") {
+    return html`<aside class="book-imprint" aria-label="Home imprint">Published under our parent house, Lérins Press, and cross-shelved across Old World Library and American Paperbacks. View this edition at <a href="https://lerinspress.com/titles/${t.slug}/" rel="noopener">lerinspress.com</a> or <a href="https://americanpaperbacks.com/titles/${t.slug}/" rel="noopener">americanpaperbacks.com</a>.</aside>`;
+  }
+  return html`<aside class="book-imprint" aria-label="Home imprint">Published under our parent house, Lérins Press, and cross-shelved here for Old World readers. View this edition at <a href="https://lerinspress.com/titles/${t.slug}/" rel="noopener">lerinspress.com</a>.</aside>`;
 }
 
 const LINK_RE = /(merecatholicity\.com|Lérins Press|American Paperbacks)/;
