@@ -4161,15 +4161,30 @@
       "The Gospel of Matthew expounded verse by verse in a chain of passages from the Greek and Latin Fathers, compiled by Thomas Aquinas for Pope Urban IV in the early 1260s."
     ],
     "description": [
-      "Thomas Aquinas compiled the <i>Catena Aurea</i>, the “golden chain,” at the request of Pope Urban IV, to whom he presented the commentary on Matthew before the pope’s death in 1264. Under each verse or group of verses he sets passages from the Fathers, each under its author’s name, abridged and joined so that they read as one continuous exposition. Jerome’s commentary and Chrysostom’s homilies on Matthew are cited most often, followed by Augustine, Hilary of Poitiers, Origen and others. Where the Fathers differ Thomas sets them side by side, as at the confession of Peter, where he gives their several readings of the rock on which Christ builds his Church.",
-      "This edition prints the chain on Matthew in the Oxford translation edited by John Henry Newman, whose first volume, on Matthew, was published by John Henry Parker in 1841. It opens with Thomas’s prologue on Isaiah 40:9.",
-      "This book is No. 19 of Lérins Fathers."
+      "St. Thomas Aquinas’s <i>Catena Aurea</i> is a continuous passage-by-passage commentary on the Gospel of St. Matthew, compiled at Orvieto for Pope Urban IV before the pope’s death in October 1264. Aquinas himself called the work an <i>expositio continua</i>, early editions titled it <i>Glossa Continua</i> or <i>Continuum</i> and later tradition named it the “Golden Chain.” Opening with his Prologue on Isaiah 40:9, Aquinas gathers more than 4,900 attributed extracts under thirty-nine source labels from Greek and Latin Fathers and medieval writers. The chief authorities include Jerome, John Chrysostom, Augustine, Hilary of Poitiers, Origen, Rabanus Maurus, Remigius of Auxerre and Gregory the Great. The compilation also includes the <i>Gloss</i> and the anonymous Latin <i>Opus Imperfectum</i>, which circulated under Chrysostom’s name.",
+      "Under each short Gospel passage, Aquinas sets gospel harmonies first, then literal readings, longer doctrinal extracts and allegorical or moral expositions. Where the Fathers differ on contested passages, he sets their readings side by side. These include Peter’s confession and the keys in Matthew 16, marriage and divorce in Matthew 19 and the treatment of heretics in Matthew 13.",
+      "This edition prints Mark Pattison’s English translation under the general editorship of John Henry Newman. It follows Volume I of <i>Catena Aurea: Commentary on the Four Gospels</i>, issued in three parts by John Henry Parker (Oxford) and J. G. F. and J. Rivington (London) in 1841 and 1842. Alongside Aquinas’s Prologue and twenty-eight chapters, it prints the May 6, 1841 Advertisement, the Preface signed J. H. N., the List of Authors and the edition’s more than 150 footnotes. The Gospel passages at the head of each section follow the King James Version as printed in Oxford, with added verse-range headings for reference. Period British spellings and original Greek, Hebrew and Arabic scripts are kept.",
+      "The introduction surveys contested passages across Christian traditions and the text’s transmission. The editors’ notes print below the 1841 and 1842 footnotes and are set apart from them. They quote Scripture allusions inline from the Douay-Rheims Bible, adding King James Psalm numbers in brackets where numbering differs. The Doctrinal Index marks direct doctrinal passages in regular type and indirect witnesses in italic.",
+      "This book is No. 19 of Lérins Fathers, from Lérins Press."
     ],
     "points": [
-      "A new introduction on Thomas Aquinas and the <i>Catena Aurea</i>",
-      "Notes on the Fathers and later writers Thomas cites",
-      "Notes on the councils and heresies they name and Scripture they quote",
-      "A glossary of names and terms"
+      "A new introduction on Aquinas, his method and the Oxford text",
+      "More than 1,400 notes on Fathers, councils, heresies, terms and Scripture",
+      "A glossary of some 100 names and terms",
+      "English translations of Latin, Greek, Hebrew and Aramaic glosses",
+      "A Doctrinal Index of explicit and implicit passages",
+      "An index of Scripture"
+    ],
+    "backCover": "catena-aurea-on-st-matthew-back",
+    "gallery": [
+      {
+        "src": "aplus/catena-aurea-on-st-matthew/01-spread-01.webp",
+        "alt": "Pages 86 and 87 of Catena Aurea on St. Matthew, Chapter 3, two-column commentary on Matt 3:1 to 4 by Remigius, Augustine, Gregory, Pseudo-Chrysostom, Rabanus, and Jerome with edition and editors' footnotes"
+      },
+      {
+        "src": "aplus/catena-aurea-on-st-matthew/02-spread-02.webp",
+        "alt": "Pages 444 and 445 of Catena Aurea on St. Matthew, Chapter 17, two-column commentary on the Transfiguration by Jerome, Remigius, Origen, Chrysostom, and Hilary with editors' footnotes"
+      }
     ]
   },
   {
