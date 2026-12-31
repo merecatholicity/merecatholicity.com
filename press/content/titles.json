@@ -4311,15 +4311,30 @@
       "The Gospel of John expounded verse by verse in a chain of passages from the Fathers, the last part of the Catena Aurea compiled by Thomas Aquinas in the 1260s."
     ],
     "description": [
-      "The chain on John completes the <i>Catena Aurea</i>, the commentary on the four Gospels in the Fathers’ words that Thomas Aquinas began for Pope Urban IV and finished for Cardinal Annibaldo degli Annibaldi about 1268. It opens on “In the beginning was the Word,” and the Fathers come at once to the eternal generation of the Son. Augustine’s tractates and Chrysostom’s homilies on John supply the larger part of the chain, with Theophylact, Alcuin, Origen, Bede and Hilary after them. Here the Fathers set out at length their teaching on the Trinity and the person of Christ, and the sixth chapter gathers their readings of the discourse on the Bread of Life.",
-      "This edition prints the chain on John in the Oxford translation edited by John Henry Newman and published by John Henry Parker in 1845. It is a separate work from the commentary on John that Thomas gave in his own lectures at Paris.",
-      "It is No. 22 of Lérins Fathers."
+      "St. Thomas Aquinas’s <i>Catena Aurea</i> on St. John is a continuous passage-by-passage commentary on the fourth Gospel, compiled at Rome between 1265 and 1268 for Cardinal Annibaldo degli Annibaldi. Later tradition named the work the “Golden Chain.” Opening directly at John 1:1 with John Chrysostom on the eternal Word, Aquinas gathers over 2,700 attributed extracts from seventeen Greek and Latin patristic and medieval sources. Augustine of Hippo and John Chrysostom supply most of the chain, alongside Theophylact, Alcuin, Origen, Bede, Gregory the Great, Hilary of Poitiers and nine shorter patristic, conciliar and medieval sources.",
+      "Aquinas sets literal, doctrinal and allegorical readings side by side under short Gospel passages. The extracts treat John 1:3 and 4, baptism in John 3 and the Bread of Life and grace in John 6. Later chapters cover “my Father is greater than I” in John 14 and the Spirit’s procession in John 15 and 20. They also cover the remission of sins in John 20 and Christ’s charge to Peter in John 21.",
+      "This edition prints the anonymous Oxford English translation of St. John. It follows Volume IV of <i>Catena Aurea: Commentary on the Four Gospels</i>, issued in two parts by John Henry Parker (Oxford) and J. G. F. and J. Rivington (London) in 1845. Alongside all twenty-one chapters, it prints the unsigned Oxford editors’ Advertisement of May 6, 1841, and the edition’s footnotes and marginal glosses. The Gospel passages at the head of each section follow the King James Version as printed at Oxford, with verse-range headings added for reference and one parenthetical Vulgate note at John 1:4. In Chapter 19, Augustine’s untitled comment on verse 23 runs inside the verse 23 to 24 heading. Period British spellings and the Greek words printed in the 1845 text are kept. This work is separate from the lectures on John that Aquinas later gave in his own voice at Paris.",
+      "The introduction traces Aquinas’s career, the later reattribution of extracts printed under Bede and Augustine, and the history of the 1845 Oxford text. Set apart from the 1845 footnotes and glosses, the editors’ notes quote Scripture allusions inline from the Douay-Rheims Bible, adding King James numbering in brackets where numbering differs. The Doctrinal Index groups passages by topic, setting direct treatments in regular text and indirect witnesses in italic.",
+      "This book is No. 22 of Lérins Fathers, from Lérins Press."
     ],
     "points": [
-      "A new introduction on Thomas Aquinas and the <i>Catena Aurea</i>",
-      "Notes on the Fathers and later writers Thomas cites",
-      "Notes on the councils and heresies they name and Scripture they quote",
-      "A glossary of names and terms"
+      "A new introduction on Aquinas, his sources and the Oxford text",
+      "More than 2,300 notes on Fathers, councils, heresies, terms and Scripture",
+      "A glossary of some 500 names and terms",
+      "English translations of Latin, Greek, Hebrew and Aramaic phrases",
+      "A Doctrinal Index of patristic teachings by topic",
+      "An index of Scripture"
+    ],
+    "backCover": "catena-aurea-on-st-john-back",
+    "gallery": [
+      {
+        "src": "aplus/catena-aurea-on-st-john/01-spread-01.webp",
+        "alt": "Interior sample spread showing typography and editorial apparatus"
+      },
+      {
+        "src": "aplus/catena-aurea-on-st-john/02-spread-02.webp",
+        "alt": "Interior sample spread showing annotated text and page layout"
+      }
     ]
   },
   {
