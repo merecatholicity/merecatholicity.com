@@ -1,5 +1,5 @@
 {
- "revised": "2026-12-30",
+ "revised": "2026-12-31",
  "weeks": [
   {
    "week": "2026-11-09",
@@ -1803,10 +1803,12 @@
    ],
    "paper": [
     {
-     "slug": "the-great-nation-of-futurity"
+     "slug": "the-great-nation-of-futurity",
+     "prepared": true
     },
     {
-     "slug": "the-march-of-the-flag"
+     "slug": "the-march-of-the-flag",
+     "prepared": true
     }
    ]
   },
@@ -2133,7 +2135,8 @@
      "prepared": true
     },
     {
-     "slug": "catena-aurea-on-st-luke"
+     "slug": "catena-aurea-on-st-luke",
+     "prepared": true
     }
    ]
   },
@@ -2149,7 +2152,8 @@
    ],
    "paper": [
     {
-     "slug": "catena-aurea-on-st-john"
+     "slug": "catena-aurea-on-st-john",
+     "prepared": true
     },
     {
      "slug": "catena-aurea-on-st-mark",
