@@ -10151,12 +10151,14 @@
       "part": "union"
     },
     "lead": [
-      "On open-air platforms across seven Illinois towns in 1858, while heckling crowds cheered and interrupted in real time, Abraham Lincoln and Stephen A. Douglas fought twenty-one hours over slavery, Dred Scott, race, and the Declaration of Independence."
+      "The seven debates of Abraham Lincoln and Stephen A. Douglas are printed here whole. The two met before crowds in Illinois between 21 August and 15 October 1858, each wanting the next legislature to send him to the United States Senate. They argued over popular sovereignty, slavery in the territories, the Dred Scott decision, the meaning of the Declaration of Independence and the standing of Black Americans."
     ],
     "description": [
-      "People quote three lines from the 1858 Illinois Senate race and miss the raw three-hour fights on wooden platforms from Ottawa to Alton. Opening with Abraham Lincoln's June 16 \"House Divided\" speech at Springfield and both rivals' July speeches in Chicago, the campaign pitted popular sovereignty against moral resistance to slavery's spread. At Freeport Stephen A. Douglas claimed slavery \"cannot exist a day or an hour anywhere, unless it is supported by local police regulations,\" and insisted \"this government of ours is founded on the white basis.\" Lincoln denied wanting \"the social and political equality of the white and black races\" at Charleston yet closed at Alton by calling the dispute \"the eternal struggle between these two principles, right and wrong, throughout the world.\"",
-      "When Ohio Republicans asked for the debates in December 1859, Lincoln mailed Follett, Foster and Company his own pasted newspaper scrapbook, asking that it be printed \"precisely as the copies I send, without any comment whatever.\" This edition prints that 1860 Columbus volume, including the Ohio letters, the opening Springfield and Chicago speeches, the letters scheduling the debates, all seven joint debates whole, and the two Charleston extracts, keeping the reporters' crowd cheers and interruptions as printed in 1860. Lincoln's two 1859 Ohio speeches are left for another book, and this volume stands beside The Union in Their Own Words.",
-      "This book is No. 55 of Lérins America.",
+      "The seven debates of Abraham Lincoln and Stephen A. Douglas are printed here whole. The two met before crowds in Illinois between 21 August and 15 October 1858, each wanting the next legislature to send him to the United States Senate. They argued over popular sovereignty, slavery in the territories, the Dred Scott decision, the meaning of the Declaration of Independence and the standing of Black Americans.",
+      "The book opens with three letters of December 1859 about printing the debates, in which George M. Parsons, William Dennison and other Ohio Republicans ask for them and Lincoln answers. Next come Lincoln's House Divided speech of June 1858, which says that \"this government cannot endure permanently half slave and half free,\" the speeches of both men at Chicago in July, and the five letters that settled the towns, the days and the order of speaking.",
+      "At Freeport Lincoln asks whether the people of a territory can lawfully keep slavery out, and Douglas answers that \"unfriendly legislation\" can do it, the answer later called the Freeport Doctrine. Lincoln's denial at Charleston that he is \"in favor of bringing about in any way the social and political equality of the white and black races\" comes back at Galesburgh, where Douglas sets it beside what Lincoln had said at Chicago on the equality of men. At Alton Lincoln calls the quarrel \"the eternal struggle between these two principles,\" right and wrong.",
+      "The text is that of <i>Political Debates Between Hon. Abraham Lincoln and Hon. Stephen A. Douglas</i>, published at Columbus, Ohio, in 1860 from copies that Lincoln supplied. Extracts from speeches by Senator Lyman Trumbull at Alton and by Douglas at Jacksonville follow the Charleston debate. Five other speeches in that volume, among them Lincoln's two in Ohio, are not included.",
+      "This book is No. 55 of American Paperbacks.",
       "Historical primary-source edition for study and reference. The texts appear as originally written and reflect the views of their authors and era, not those of the publisher."
     ],
     "contents": [
@@ -10191,15 +10193,29 @@
       {
         "items": [
           "Glossary",
-          "Index"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on Lincoln, Douglas and the campaign of 1858",
-      "Notes on the persons, places, laws, court cases and votes",
-      "A glossary of names and old words",
-      "An index"
+      "A new introduction on Lincoln, Douglas and the Illinois campaign of 1858",
+      "A headnote to each debate, speech and set of letters",
+      "More than 1,200 notes on people, places, laws, court cases and older words",
+      "A glossary of some 450 names and terms",
+      "Translations of Latin and other foreign phrases",
+      "An index of Scripture"
+    ],
+    "backCover": "lincoln-douglas-debates-back",
+    "gallery": [
+      {
+        "src": "aplus/lincoln-douglas-debates/01-spread-01.webp",
+        "alt": "Pages 128 and 129, Lincoln's answers to Douglas's questions at Freeport, with footnotes on the Fugitive Slave law and slavery in the District of Columbia"
+      },
+      {
+        "src": "aplus/lincoln-douglas-debates/02-spread-02.webp",
+        "alt": "Pages 442 and 443, the close of the debate at Alton, where Lincoln sets out the two principles of right and wrong, with footnotes"
+      }
     ]
   },
   {
