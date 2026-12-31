@@ -5669,22 +5669,35 @@
       "When weeping crowds, bodily convulsions, and sudden Bible verses left New England asking whether the Great Awakening was God's work or mass delusion, Jonathan Edwards wrote twelve tests to tell counterfeit religion from the real thing."
     ],
     "description": [
-      "By 1742 the Great Awakening had split New England into rival camps. Critics saw fanatical noise, while many revivalists treated every tear, tremor, and burst of certainty as proof of the Spirit. At Northampton in 1742 and 1743, Jonathan Edwards preached a searching series of sermons on 1 Peter, \"whom having not seen, ye love,\" and turned them into <i>A Treatise Concerning Religious Affections</i> (Boston, 1746). Four years later, the same congregation dismissed him over who should be admitted to communion.",
-      "The treatise moves through three parts with relentless honesty. First, Edwards insists that true religion is never cold head-knowledge, for it lives in the affections, the deep inclinations of the will. Next, he throws out twelve false proofs that settle nothing at all, including intense emotion, physical collapse, fluent religious talk, Scripture popping into the mind, and fierce certainty that one is saved. In the long third part, quoting Thomas Shepard, Solomon Stoddard, and John Flavel throughout, he lays out twelve marks of genuine grace, ending with a changed life of Christian practice.",
-      "The <i>Treatise</i> appears whole in a later printing in American spelling, with Edwards's preface and his own notes completed from Edward Hickman's London edition of 1834.",
-      "This book is No. 3 of Lérins America."
+      "In this treatise of 1746, written after the revival now called the Great Awakening, Jonathan Edwards asks how true religion can be told from its counterfeits. He answers with twelve signs.",
+      "The book began as sermons to his own people at Northampton in Massachusetts, all on 1 Peter 1:8. \"Whom having not seen, ye love; in whom, though now ye see him not, yet believing, ye rejoice with joy unspeakable and full of glory.\" The sermons were probably preached in 1742 and 1743, when New England was divided over the revival. Some people had taken strong feeling for proof of the Spirit of God, and others had come to reject strong feeling altogether. The treatise was printed at Boston in 1746, and Edwards expected it to displease both parties.",
+      "Part I argues that \"true religion, in great part, consists in holy affections,\" such as love, desire, joy and sorrow. Part II takes up twelve things that settle nothing either way. Among them are the height of the feeling, its effects on the body, texts of Scripture that come suddenly to mind, and a person's confidence that he is saved.",
+      "Part III, much the longest, gives the twelve signs that do distinguish. They begin with the work of the Spirit in the heart and go on to a love to God for his holiness, humility, a change of nature, tenderness and proportion. The last is Christian practice, which Edwards calls \"the sign of signs, and evidence of evidences.\" He warns that the signs will not tell anyone for certain which of his neighbors are true Christians.",
+      "In his notes Edwards quotes Thomas Shepard, Solomon Stoddard, John Flavel and other divines at length. The treatise is printed whole, with Edwards's preface and notes, in the American spelling of a later printing. Notes and lines missing from that printing are supplied from <i>The Works of Jonathan Edwards</i>, edited by Edward Hickman (London, 1834).",
+      "This book is No. 3 of American Paperbacks."
     ],
     "points": [
-      "A new introduction on the treatise’s making in the aftermath of the revival",
-      "Notes on the Puritan authors Edwards quotes and the parties of the Awakening",
-      "Notes on his terms for the understanding, the will and the affections",
-      "A glossary of names and terms",
+      "A new introduction on Edwards, the revival and the argument of the book",
+      "More than 1,400 notes on Scripture, older words, people and books",
+      "A glossary of some 600 names and terms",
+      "English translations of the Latin, Greek, Hebrew and Aramaic words",
       "An index of Scripture"
     ],
     "alsoIn": [
       {
         "collection": "lerins-devotions",
         "part": "protestant"
+      }
+    ],
+    "backCover": "religious-affections-back",
+    "gallery": [
+      {
+        "src": "aplus/religious-affections/01-spread-01.webp",
+        "alt": "Pages 34 and 35, Part I on the nature of the affections, with notes"
+      },
+      {
+        "src": "aplus/religious-affections/02-spread-02.webp",
+        "alt": "Pages 136 and 137, Part III on the distinguishing signs, with Edwards's note and the editors' notes"
       }
     ]
   },
