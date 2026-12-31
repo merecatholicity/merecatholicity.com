@@ -7796,13 +7796,14 @@
       "note": "Post-War Reflections"
     },
     "lead": [
-      "As soon as Confederate armies stacked arms in 1865, Southern editors, generals, and politicians went to war over what the fight had meant, writing the core texts of the Lost Cause, Reconstruction defiance, and white supremacy in their own words."
+      "Eleven books, letters, speeches and other pieces in which leaders and writers of the defeated Confederacy said what the war had been about and what the South should do next, from 1866 to 1888."
     ],
     "description": [
-      "Modern debates over how the Lost Cause was built point back to these pages, yet few readers have ever sat down with the primary texts side by side. Eleven uncut post-war books, testimonies, letters, and speeches from 1866 to 1888 show defeated Confederates fighting to define the war they had lost. Edward A. Pollard opens in <i>The Lost Cause Regained</i> (1868) by arguing plainly that the true issue had been white supremacy and urging the South to win it back at the polls. Jubal A. Early follows with his 1866 memoir of the war's final year, insisting in his preface that the South never fought for slavery and trading blows with Ulysses S. Grant's final report.",
-      "Between defiance and accommodation stands Robert E. Lee, now president of Washington College. In 1866 he testifies under oath before Congress's Joint Committee on Reconstruction and writes privately to Sir John Dalberg Acton defending states' rights while accepting the Thirteenth Amendment. In 1868 he joins thirty-one Southern leaders in the White Sulphur letter (drafted by Alexander H. H. Stuart) to General William S. Rosecrans, disclaiming hostility to Black Americans while opposing Black political power. After Lee dies in 1870, Jefferson Davis speaks at Richmond's memorial meeting, and in 1876 Benjamin H. Hill clashes with James G. Blaine in the House over general amnesty and Andersonville.",
-      "L. Q. C. Lamar's eulogy on Massachusetts abolitionist Charles Sumner (1874), Robert L. Dabney's bitter 1882 assault on <i>The New South</i>, and Davis's 1888 speech at Mississippi City complete the record, printed whole from their nineteenth-century editions alongside No. 23, <i>Union Post-War Reflections</i>.",
-      "This book is No. 32 of Lérins America, Volume 7 of The Confederacy in Their Own Words.",
+      "Books, testimony to a committee of Congress, letters and speeches by Robert E. Lee, Jefferson Davis, Jubal A. Early and other leaders and writers of the defeated Confederacy, from February 1866 to 1888, on the cause of the Civil War, its last year, Reconstruction and the New South. Each of the eleven pieces is printed whole.",
+      "In <i>The Lost Cause Regained</i> (1868) Edward A. Pollard writes that the true question of the war was \"the supremacy of the white race,\" and that the South can still win that contest in politics, without another war. Jubal A. Early, in his memoir of the last year of the war, holds that the South fought \"not for the institution of slavery, but for the inestimable right of self-government.\" He tells of his march to within sight of the Capitol dome in July 1864, the burning of Chambersburg and his defeat at Cedar Creek.",
+      "Robert E. Lee testifies before the Joint Committee on Reconstruction in February 1866, and in December he writes on the rights of the states to the English historian Sir John Dalberg Acton, later Lord Acton. In the White Sulphur letter of August 1868, drafted by Alexander H. H. Stuart, Lee and thirty-one others, among them P. G. T. Beauregard and Alexander H. Stephens, write that slavery and secession \"were decided by the war.\" The letter says that the South is opposed to \"any system of laws which would place the political power of the country in the hands of the negro race.\" In 1876 Benjamin H. Hill answers James G. Blaine in the House of Representatives on amnesty, Jefferson Davis and the prison at Andersonville.",
+      "Davis speaks on Lee at Richmond in November 1870, three weeks after Lee's death. Hill, at Atlanta in 1874, answers the charge that secession was a crime, and praises both Lee and Davis. L. Q. C. Lamar of Mississippi speaks in memory of Charles Sumner, the antislavery senator from Massachusetts, and ends by wishing that Sumner could say from the grave to both sides, \"My countrymen, know one another, and you will love one another.\" Robert L. Dabney tells the students of Hampden Sidney College in 1882 to accept the New South, \"though it was our duty to fight to prevent it.\" Davis, at Mississippi City in 1888, asks the young to work for \"a reunited country.\"",
+      "This is Volume 7 of The Confederacy in Their Own Words and No. 32 of American Paperbacks. Its companion is <i>Union Post-War Reflections</i>, Volume 7 of The Union in Their Own Words.",
       "Historical primary-source edition for study and reference. The texts appear as originally written and reflect the views of their authors and era, not those of the publisher."
     ],
     "contents": [
@@ -7851,14 +7852,29 @@
       {
         "items": [
           "Glossary",
-          "Index of Names"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on Southern accounts written after the war",
-      "Notes on persons, campaigns, laws and occasions",
-      "A glossary of names and terms"
+      "A new introduction on the writers and the South after the Civil War",
+      "A headnote to each of the eleven pieces",
+      "More than 1,500 notes on people, battles, laws, court cases and older words",
+      "A glossary of some 1,100 names and terms",
+      "Translations of Latin, French and other foreign phrases",
+      "An index of Scripture"
+    ],
+    "backCover": "confederate-post-war-reflections-back",
+    "gallery": [
+      {
+        "src": "aplus/confederate-post-war-reflections/01-spread-01.webp",
+        "alt": "Pages 202 and 203, Robert E. Lee's letter to Sir John Dalberg Acton of December 1866, with notes"
+      },
+      {
+        "src": "aplus/confederate-post-war-reflections/02-spread-02.webp",
+        "alt": "Pages 390 and 391, Benjamin H. Hill's speech on the amnesty bill in the House, January 1876, with notes"
+      }
     ]
   },
   {
