@@ -8025,13 +8025,14 @@
       "note": "Southern Debates on Secession"
     },
     "lead": [
-      "Secession was no unanimous rush out the door, and these uncut floor debates from Georgia, Alabama, and Virginia catch Southern lawmakers fighting one another over immediate disunion, cooperation, and reopening the African slave trade in the winter of 1860 to 1861."
+      "Abraham Lincoln's election in November 1860 set the slaveholding states arguing whether to leave the Union. Four Georgians give their answers to their legislature. The first session of the Alabama convention debates secession and votes for it. In February 1861 three commissioners ask Virginia to follow."
     ],
     "description": [
-      "In the winter after Abraham Lincoln's election, Southern states did not march quietly into a waiting Confederacy. At Milledgeville in November 1860, four consecutive nights before the Georgia legislature split down the middle. Thomas R. R. Cobb and Senator Robert Toombs demanded secession, while Alexander H. Stephens pleaded against breaking up the Union over an election alone and Benjamin H. Hill argued to stay inside the Constitution on conditions. All four speeches stand whole here from Allen D. Candler (1909), Toombs's 1860 pamphlet, Henry Cleveland (1866), and Benjamin H. Hill Jr. (1891).",
-      "Alabama's convention at Montgomery in January 1861 was a floor fight, captured day by day in William R. Smith's 1861 <i>History and Debates of the Convention of the People of Alabama</i>. Behind closed doors and in open session, north Alabama cooperationists battled fire-eaters before the ordinance passed 61 to 39 on January 11, flanked by Governor A. B. Moore's dispatches, South Carolina commissioner A. P. Calhoun's plea, and an explosive closing debate over reopening the African slave trade.",
-      "With Virginia still undecided in February 1861, Deep South commissioners Fulton Anderson of Mississippi, Henry L. Benning of Georgia, and John S. Preston of South Carolina walked into Richmond's convention hall to tell Virginians plainly why the Cotton States left and why defending slavery required Virginia to follow. Printed whole from the 1861 Richmond pamphlet, these floor speeches sit straight across from No. 25, <i>Northern Debates on Secession</i>.",
-      "This book is No. 34 of Lérins America, Volume 9 of The Confederacy in Their Own Words.",
+      "Abraham Lincoln's election in November 1860 set the slaveholding states arguing whether to leave the Union. Four Georgians give their answers to their legislature. The first session of the Alabama convention debates secession and votes for it. In February 1861 three commissioners ask Virginia to follow.",
+      "At Milledgeville Thomas R. R. Cobb calls for \"immediate, unconditional secession.\" Robert Toombs, then a United States senator, demands an equal right to take slaves into the Territories and says, \"We must expand or perish.\" The next night, with Toombs in the hall, Alexander H. Stephens answers him. \"In my judgment, the election of no man, constitutionally chosen to that high office, is sufficient cause for any State to separate from the Union.\" Benjamin H. Hill would try remedies in the Union first and keep secession as the last resort.",
+      "William R. Smith, a delegate who voted against secession, took down the debates of the Alabama convention at Montgomery in January 1861. William L. Yancey leads the majority. Nicholas Davis moves that any ordinance be submitted to the people, and the motion is laid on the table by 53 votes to 46. Robert Jemison and Jeremiah Clemens sign a minority report for a convention of the slaveholding states. Clemens tells the majority that the act is treason, \"that highest political crime, or noblest political virtue, according to the motives which govern its commission,\" and then votes for it. The ordinance passes by 61 votes to 39. The delegates then debate the African slave trade and whether to forbid it, with speeches by John T. Morgan, S. C. Posey, James F. Dowdell, John Potter and others. This edition prints Smith's Preface, his Introduction and the whole first session, and leaves out the second.",
+      "At Richmond three commissioners ask Virginia to join the seceded states. Fulton Anderson of Mississippi says, \"We ask no compromise, and we want none.\" Henry L. Benning says that Georgia left from a conviction that separation from the North \"was the only thing that could prevent the abolition of her slavery.\" John S. Preston of South Carolina holds that \"Southern civilization cannot exist without African slavery.\"",
+      "This is Volume 9 of The Confederacy in Their Own Words and No. 34 of American Paperbacks. Its companion is <i>Northern Debates on Secession</i>, Volume 9 of The Union in Their Own Words.",
       "Historical primary-source edition for study and reference. The texts appear as originally written and reflect the views of their authors and era, not those of the publisher."
     ],
     "contents": [
@@ -8051,29 +8052,46 @@
         ]
       },
       {
-        "part": "Part Two. Alabama: The Convention, First Session, 7–30 January 1861",
+        "part": "Part Two. Alabama: The Convention, First Session, January 1861",
         "items": [
-          "The History and Debates of the Convention of the People of Alabama: The Preface, the Introduction, and the First Session, by William R. Smith (7–30 January 1861)"
+          "The History and Debates of the Convention of the People of Alabama: The Preface, the Introduction, and the First Session, by William R. Smith (January 1861)"
         ]
       },
       {
         "part": "Part Three. Virginia: The Commissioners before the Convention, Richmond, February 1861",
         "items": [
-          "Addresses Delivered before the Virginia State Convention, by Fulton Anderson, Henry L. Benning and John S. Preston (18–19 February 1861)"
+          "Condensed Extracts from the Journal of the Convention (14 February–4 March 1861)",
+          "Address of Hon. Fulton Anderson, Commissioner from Mississippi (18 February 1861)",
+          "Address of Hon. Henry L. Benning, Commissioner from Georgia (18 February 1861)",
+          "Address of Hon. John S. Preston, Commissioner from South Carolina (19 February 1861)"
         ]
       },
       {
         "items": [
           "Glossary",
-          "Index of Names"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on the secession winter in Georgia, Alabama and Virginia",
-      "Notes on the persons, places, measures and votes the speakers name",
-      "A glossary of names and terms",
-      "An index of names"
+      "A new introduction on the secession debates of 1860 and 1861",
+      "A headnote to each speech, record and address",
+      "More than 1,500 notes on people, places, laws, votes and older words",
+      "A glossary of some 700 names and terms",
+      "Translations of Latin, French and Greek phrases",
+      "An index of Scripture"
+    ],
+    "backCover": "southern-debates-on-secession-back",
+    "gallery": [
+      {
+        "src": "aplus/southern-debates-on-secession/01-spread-01.webp",
+        "alt": "Interior sample spread showing typography and editorial apparatus"
+      },
+      {
+        "src": "aplus/southern-debates-on-secession/02-spread-02.webp",
+        "alt": "Interior sample spread showing annotated text and page layout"
+      }
     ]
   },
   {
