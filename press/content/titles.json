@@ -6863,12 +6863,14 @@
       "note": "Union Post-War Reflections"
     },
     "lead": [
-      "Appomattox ended the shooting, yet for thirty years Union generals, Supreme Court justices, presidents, and Black veterans fought in courtrooms, Congress, and cemetery speeches over what the war had actually decided."
+      "Sixteen reports, opinions, letters and speeches in which Union generals, judges, statesmen and orators said what the war had decided, from 1865 to 1895."
     ],
     "description": [
-      "Winning on the battlefield left the hardest constitutional questions unsettled. Within months of Appomattox and Abraham Lincoln's murder, President Andrew Johnson set up provisional Southern governments leaving Black suffrage to the states, while Carl Schurz and Ulysses S. Grant returned from inspecting the South with clashing conclusions. Congress's Joint Committee on Reconstruction drafted the Fourteenth Amendment, Charles Sumner demanded in 1867 <i>Are We a Nation?</i>, and the Supreme Court had to decide in <i>Texas v. White</i> (1869) whether a Southern state had ever legally left the Union.",
-      "Across sixteen reports, opinions, letters, and addresses from 1865 to 1895, the Union's reckoning moves from Reconstruction battles to memory. Grant's July 1865 report on the final campaign sits beside William S. Rosecrans's 1868 letter to Robert E. Lee, James G. Blaine's 1876 speech barring Jefferson Davis from amnesty over Andersonville, George Bancroft on Lincoln, and Frederick Douglass's unsparing 1876 Freedmen's Monument address plus his 1881 John Brown speech. Horace Bushnell, James A. Garfield at the first national Decoration Day at Arlington (1868), Oliver Wendell Holmes Jr. in 1884, and Medal of Honor veteran Christian A. Fleetwood's <i>The Negro as a Soldier</i> (1895) close the volume, printed whole from contemporary records (with Schurz's report printed without its accompanying documents). It is matched with No. 32, <i>Confederate Post-War Reflections</i>.",
-      "This book is No. 23 of Lérins America, Volume 7 of The Union in Their Own Words.",
+      "Sixteen reports, opinions, letters and speeches by men of the Union side, from July 1865 to November 1895, on the end of the war, Reconstruction, Lincoln and the Union dead.",
+      "\"Are we a Nation?\" Charles Sumner asked in New York in November 1867. In <i>Texas v. White</i> (1869) the Supreme Court held that Texas had never ceased to be a state, and Chief Justice Salmon P. Chase wrote that the Constitution \"looks to an indestructible Union, composed of indestructible States.\" Justice Robert C. Grier dissented, and Justices Noah H. Swayne and Samuel F. Miller dissented in part.",
+      "Ulysses S. Grant reports on the last year of the war. In December 1865 he wrote that \"the mass of thinking men of the south accept the present situation of affairs in good faith.\" Carl Schurz, back from three months in the South, found the freedman \"considered the slave of society.\" Andrew Johnson sends Congress his first annual message, and the Joint Committee on Reconstruction (William Pitt Fessenden, Thaddeus Stevens and others) makes its report. William S. Rosecrans writes to Robert E. Lee, and James G. Blaine speaks against amnesty for Jefferson Davis. Schurz's report is printed without its accompanying papers.",
+      "George Bancroft and Frederick Douglass speak on Lincoln, whom Douglass calls both \"preeminently the white man's President\" and \"our friend and liberator.\" Douglass speaks again on John Brown. Douglass's oration on Lincoln is printed in modern spelling. Horace Bushnell, James A. Garfield and Oliver Wendell Holmes, Jr. speak on the Union dead, and Christian A. Fleetwood, who held the Medal of Honor, on Black soldiers from the Revolution to 1865.",
+      "This is Volume 7 of The Union in Their Own Words and No. 23 of American Paperbacks. Its companion is <i>Confederate Post-War Reflections</i>, Volume 7 of The Confederacy in Their Own Words.",
       "Historical primary-source edition for study and reference. The texts appear as originally written and reflect the views of their authors and era, not those of the publisher."
     ],
     "contents": [
@@ -6922,15 +6924,29 @@
       {
         "items": [
           "Glossary",
-          "Index of Names"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on Union accounts written after the war",
-      "Notes on persons, campaigns, laws and occasions",
-      "A glossary of names and terms",
-      "An index of names"
+      "A new introduction on sixteen Union pieces of 1865 to 1895 and their writers",
+      "A headnote to each piece",
+      "More than 2,200 notes on people, places, battles, laws and older words",
+      "A glossary of nearly 1,500 names and terms",
+      "Translations of Latin, German, French and other foreign phrases",
+      "An index of Scripture"
+    ],
+    "backCover": "union-post-war-reflections-back",
+    "gallery": [
+      {
+        "src": "aplus/union-post-war-reflections/01-spread-01.webp",
+        "alt": "Pages 234 and 235, Andrew Johnson's First Annual Message on the perpetual Union, with notes on the Constitution"
+      },
+      {
+        "src": "aplus/union-post-war-reflections/02-spread-02.webp",
+        "alt": "Pages 362 and 363, Ulysses S. Grant's December 1865 letter on affairs at the South, with notes"
+      }
     ]
   },
   {
