@@ -3103,12 +3103,12 @@
         }
       },
       {
-        "src": "aplus/the-commonitory/03-isles-of-lerins.webp",
-        "alt": "Photochrom of the bay of Cannes, the islands of Lérins low on the horizon, where Vincent was a monk",
+        "src": "aplus/the-commonitory/03-on-the-page.webp",
+        "alt": "Page 50, Chapter XXIII, showing Vincent's text on progress in doctrine and two editors' notes",
         "caption": {
           "headline": "Progress, Not Alteration",
           "headline2": "Heurtley's translation, with an introduction and notes",
-          "body": "Vincent asks whether there shall be progress in the Church, and answers that there shall be, so long as it is growth in the same doctrine and not alteration. This edition prints the English translation of C. A. Heurtley in the Nicene and Post-Nicene Fathers (1894), with his introduction, notes and three appendices. More than 200 editors' notes, set apart from Heurtley's, explain people, councils, heresies and writings, with a glossary and an index."
+          "body": "Vincent asks whether there shall be progress in the Church, and answers that there shall be, so long as it is growth in the same doctrine and not alteration. This edition prints the English translation of C. A. Heurtley in the Nicene and Post-Nicene Fathers (1894), with his introduction, notes and three appendices. More than 200 editors' notes, set apart from Heurtley's, explain people, councils, heresies and writings, with a glossary and an index. The page shown is Chapter XXIII (page 50), where the editors' notes explain Vincent's Latin and cite the First Vatican Council."
         }
       }
     ]
@@ -3152,6 +3152,33 @@
       {
         "src": "aplus/the-apostolic-fathers/02-spread-02.webp",
         "alt": "Interior sample spread showing annotated text and page layout"
+      },
+      {
+        "src": "aplus/the-apostolic-fathers/01-hero.webp",
+        "alt": "Front cover of The Apostolic Fathers Annotated Edition, Lérins Fathers No. 2",
+        "caption": {
+          "headline": "The Apostolic Fathers",
+          "headline2": "Clement, Ignatius, Polycarp, the Didache, Barnabas and Hermas",
+          "body": "The Apostolic Fathers are the Christian writers of the generations after the apostles, between the late first and late second centuries. This edition prints twelve works in the 1891 translation of J. B. Lightfoot and J. R. Harmer. Here are First and Second Clement, the seven letters of Ignatius of Antioch, Polycarp's letter and martyrdom, the Didache, Barnabas, the Shepherd of Hermas, Diognetus, Papias, and Quadratus."
+        }
+      },
+      {
+        "src": "aplus/the-apostolic-fathers/02-piranesi-colosseum.webp",
+        "alt": "Etching of the Flavian Amphitheatre in Rome by Giovanni Battista Piranesi, c. 1757",
+        "caption": {
+          "headline": "On the Road to Rome",
+          "headline2": "Ignatius of Antioch, Polycarp of Smyrna and Clement of Rome",
+          "body": "Taken under guard from Antioch to Rome in the reign of Trajan, Ignatius wrote seven letters along the way to the churches of Asia, the Romans, and Polycarp. This volume prints those letters in the middle recension from J. B. Lightfoot and J. R. Harmer's 1891 edition. Beside them stand First Clement from Rome to Corinth, Polycarp's letter to the Philippians, and the account of Polycarp's martyrdom at Smyrna."
+        }
+      },
+      {
+        "src": "aplus/the-apostolic-fathers/03-on-the-page.webp",
+        "alt": "Page 80 of The Apostolic Fathers, showing Ignatius To the Smyrnaeans 8 and notes 156 and 157",
+        "caption": {
+          "headline": "Texts, Notes, Glossary and Scripture Index",
+          "headline2": "Nearly 1,400 editors' notes beside the 1891 page numbers",
+          "body": "Lightfoot and Harmer's 1891 text is joined by Arthur Cushman McGiffert's 1890 translation of the Fragment of Quadratus and the 1891 page numbers in the margin. An editors' introduction sets out each writer and Cotelier's 1672 collection. The apparatus adds nearly 1,400 editors' notes, a glossary of over 300 names and terms, 260 phrase translations, and an index of Scripture. The page shown is To the Smyrnaeans, Chapter 8, page 80."
+        }
       }
     ]
   },
@@ -3194,6 +3221,33 @@
       {
         "src": "aplus/the-first-and-second-apologies-of-st-justin-martyr/02-spread-02.webp",
         "alt": "Two facing interior pages from the Second Apology (chapter 2 on the trial of Ptolemaeus before Urbicus) with edition and editors' notes"
+      },
+      {
+        "src": "aplus/the-first-and-second-apologies-of-st-justin-martyr/01-hero.webp",
+        "alt": "Front cover of The First and Second Apologies of St. Justin Martyr Annotated Edition",
+        "caption": {
+          "headline": "The First and Second Apologies of St. Justin Martyr",
+          "headline2": "Marcus Dods's translation, with introduction, notes and indices",
+          "body": "Around 155, Justin taught in Rome wearing the philosopher's cloak. Born at Flavia Neapolis in Samaria, he addressed his First Apology to Emperor Antoninus Pius, his adopted sons Marcus Aurelius and Lucius Verus, the Roman Senate and the Roman people. He asks that Christians be tried for crimes rather than punished for the bare name, and defends Christian faith and Sunday worship. This edition prints both Apologies whole with three appended imperial letters in the English translation of Marcus Dods (1885)."
+        }
+      },
+      {
+        "src": "aplus/the-first-and-second-apologies-of-st-justin-martyr/02-temple-of-antoninus-and-faustina.webp",
+        "alt": "Piranesi etching of the Temple of Antoninus and Faustina in the Roman Forum, 1748 to 1774",
+        "caption": {
+          "headline": "Justice Before the Emperor and Senate",
+          "headline2": "Trials for the name, Stoic fate and the seminal Word",
+          "body": "In the First Apology, Justin answers charges of atheism and immorality, argues from Old Testament prophecy fulfilled in Christ, and defends moral choice against Stoic fate. The execution of Ptolemaeus, Lucius and a third Christian by urban prefect Quintus Lollius Urbicus prompted the shorter Second Apology, where Justin sets out his teaching on the seminal Word shared in part by Socrates and Heraclitus before Christ appeared."
+        }
+      },
+      {
+        "src": "aplus/the-first-and-second-apologies-of-st-justin-martyr/03-on-the-page.webp",
+        "alt": "Page 72, Chapter LXVII: Justin's text on Sunday worship, Greek footnote and editors' note",
+        "caption": {
+          "headline": "Introduction, 350 Notes, Glossary and Indices",
+          "headline2": "The 1885 text and notes set apart from the editors' apparatus",
+          "body": "Alongside Dods's translation, Coxe's bracketed notes and the three appended imperial letters, this edition adds an introduction on Justin and his reception, more than 350 editors' notes, a glossary of some 200 names and terms, phrase translations, a Scripture index and a doctrinal index. Scripture is quoted inline from the King James Version, the Douay-Rheims and Brenton's Septuagint. The page shown is First Apology, Chapter LXVII, page 72, on Christian Sunday worship."
+        }
       }
     ],
     "authorities": [
@@ -3252,6 +3306,33 @@
       {
         "src": "aplus/the-church-history-of-eusebius/02-spread-02.webp",
         "alt": "Pages 286 and 287 of Part VII, The Constantinian Shift, Church History Book IX, Chapter 9 on Constantine and Maxentius at the Milvian Bridge, with notes on Barnes, Lactantius and Exodus"
+      },
+      {
+        "src": "aplus/the-church-history-of-eusebius/01-hero.webp",
+        "alt": "Front cover of The Church History of Eusebius Annotated Edition, Lérins Fathers No. 4",
+        "caption": {
+          "headline": "The Church History of Eusebius",
+          "headline2": "An Abridged Thematic Edition in Seven Parts, Lérins Fathers No. 4",
+          "body": "Eusebius of Caesarea (c. 260 to c. 339) wrote the earliest surviving history of Christianity from the apostles to Constantine. This abridged thematic edition selects whole chapters from his Church History under their canonical book and chapter numbers and prints the shorter Greek recension of The Martyrs of Palestine in full. Selections from his Chronicle with Jerome's continuation to 337 AD, the Onomasticon with Jerome's Latin revisions, Life of Constantine, and Oration in Praise of Constantine complete the seven parts."
+        }
+      },
+      {
+        "src": "aplus/the-church-history-of-eusebius/02-eusebian-canon-tables.webp",
+        "alt": "Canon Table manuscript illumination by T'oros Roslin, 1256, showing Eusebian Gospel concordances",
+        "caption": {
+          "headline": "Ante-Nicene Witnesses, Canon and Early Bishops",
+          "headline2": "From lost Papias and Hegesippus fragments to the Great Persecution",
+          "body": "Without Eusebius, Papias on Mark and Matthew, Hegesippus on James the Just, the letter of Vienne and Lyons, and the earliest fourfold New Testament canon list would be largely lost. The first four parts print whole chapters on lost ante-Nicene writers, disputed and accepted Scriptures, apostolic succession and synchronized Chronicle entries, and early martyrdoms. Part V traces Origen's life and library at Caesarea, Part VI surveys biblical sites in the Onomasticon, and Part VII follows Constantine, Nicaea, and imperial theology."
+        }
+      },
+      {
+        "src": "aplus/the-church-history-of-eusebius/03-on-the-page.webp",
+        "alt": "Page 60 of The Church History of Eusebius showing Book III, Chapter 25 and editors' footnotes",
+        "caption": {
+          "headline": "Translations, Footnotes, Glossary and Indices",
+          "headline2": "McGiffert, Richardson and Fremantle beside Chronicle and Onomasticon prose",
+          "body": "The text pairs Arthur Cushman McGiffert, Ernest Cushing Richardson, and W. H. Fremantle's translations with original translations from the Latin Chronicle and Greek Onomasticon. The editors add an introduction, more than 1,500 explanatory, scriptural, patristic, and lexical footnotes, a glossary of some 1,000 names and terms, Greek, Latin, Hebrew, and Aramaic phrase translations, Works Cited, a Scripture index, and a doctrinal index. Page 60 shows Book III, Chapter 25 beside notes on the fourfold Gospel and acknowledged writings."
+        }
       }
     ],
     "authorities": [
@@ -3323,6 +3404,33 @@
       {
         "src": "aplus/on-the-incarnation-of-the-word/02-spread-02.webp",
         "alt": "Interior sample spread showing annotated text and page layout"
+      },
+      {
+        "src": "aplus/on-the-incarnation-of-the-word/01-hero.webp",
+        "alt": "Front cover of On the Incarnation of the Word by St. Athanasius, Lérins Fathers No. 5",
+        "caption": {
+          "headline": "On the Incarnation of the Word",
+          "headline2": "St. Athanasius on creation, the Cross, and the resurrection",
+          "body": "In On the Incarnation of the Word, Athanasius, bishop of Alexandria from 328 to 373, asks why the Word, through whom the Father made all things, appeared in a human body. Men were made in the image of God and fell into corruption and death, so the Word took a body, gave it to death for all, and raised it incorruptible. This edition prints Archibald Robertson's translation of 1892 with his introduction, synopsis, and 161 notes."
+        }
+      },
+      {
+        "src": "aplus/on-the-incarnation-of-the-word/02-nativity-menologion.webp",
+        "alt": "Eleventh-century Byzantine illumination of the Nativity from the Menologion of Basil II",
+        "caption": {
+          "headline": "The Word Made Man, That Men Might Live in God",
+          "headline2": "Creation, corruption, the Cross, and the answers to Jews and Greeks",
+          "body": "Athanasius wrote this treatise for a Christian named Macarius as the second half of a double work after Against the Heathen. Starting from creation, he argues that only the Word who made mankind could renew it after the fall. He traces the Incarnation, the Cross, the resurrection, and the spread of Christianity, then answers objections from the Hebrew prophets and Greek philosophy."
+        }
+      },
+      {
+        "src": "aplus/on-the-incarnation-of-the-word/03-on-the-page.webp",
+        "alt": "Page 29, section 14, showing Athanasius's text, Robertson's footnotes, and editors' note 56",
+        "caption": {
+          "headline": "Two Note Streams, Glossary, and Index of Scripture",
+          "headline2": "More than 250 editors' notes and a glossary of some 300 terms",
+          "body": "This edition keeps Archibald Robertson's 1892 introduction, synopsis, and notes apart from the editors' apparatus. The page shown is page 29, section 14, where Athanasius compares the Incarnation to restoring a faded panel portrait. The editors add a historical introduction, more than 250 explanatory notes, a glossary of some 300 names and terms, translations of Greek and Latin phrases, and an index of Scripture."
+        }
       }
     ]
   },
@@ -3364,6 +3472,33 @@
       {
         "src": "aplus/the-catechetical-lectures-of-st-cyril-of-jerusalem/02-spread-02.webp",
         "alt": "Interior sample spread showing annotated text and page layout"
+      },
+      {
+        "src": "aplus/the-catechetical-lectures-of-st-cyril-of-jerusalem/01-hero.webp",
+        "alt": "Front cover of The Catechetical Lectures of St. Cyril of Jerusalem, Lérins Fathers No. 6",
+        "caption": {
+          "headline": "The Catechetical Lectures of St. Cyril of Jerusalem",
+          "headline2": "Twenty-four baptismal and Easter addresses in Gifford's 1894 translation",
+          "body": "Around 348 to 350, Cyril, Bishop of Jerusalem, instructed candidates preparing for Easter baptism inside Constantine's Basilica of the Holy Sepulchre. After the opening Procatechesis, eighteen Lenten Catechetical Lectures expound repentance, baptism, faith, the biblical canon and the Jerusalem Creed. Five Mystagogic Lectures from later in the fourth century explain baptism, chrism, the Eucharist and the liturgy to the recently baptized."
+        }
+      },
+      {
+        "src": "aplus/the-catechetical-lectures-of-st-cyril-of-jerusalem/02-holy-sepulchre.webp",
+        "alt": "1842 lithograph by Louis Haghe after David Roberts showing the Church of the Holy Sepulchre",
+        "caption": {
+          "headline": "Cyril's Witnesses in Fourth-Century Jerusalem",
+          "headline2": "Gifford's 1894 translation with his notes preserved above the editors' own",
+          "body": "This edition prints the Procatechesis with To the Reader, Lectures I to XVIII with the Appendix to Lecture IX, and the five Mystagogic Lectures with the manuscript attribution note at Lecture XIX. The text follows Edwin Hamilton Gifford's 1894 revised English translation and notes, based on Richard William Church's 1838 Oxford version. Gifford's Preface, Introduction and Indexes are omitted, while his notes stay with the text above the editors' notes."
+        }
+      },
+      {
+        "src": "aplus/the-catechetical-lectures-of-st-cyril-of-jerusalem/03-on-the-page.webp",
+        "alt": "Page 488, Lecture XXII, showing Cyril's text, Gifford's footnotes and the editors' notes",
+        "caption": {
+          "headline": "Introduction, Notes, Glossary and Doctrinal Index",
+          "headline2": "More than 1,600 notes, some 600 glossary terms, phrases and indices",
+          "body": "The editors supply an introduction on Cyril's life, exiles, fourth-century Arian disputes, Greek terms and canon list, plus more than 1,600 notes on heresies, rites and Scripture. Scripture is quoted from the King James Version, the Douay-Rheims and Sir Lancelot Brenton's 1844 English Septuagint. A glossary of some 600 entries, phrase translations, a Scripture index and a doctrinal index follow. The page shown is Lecture XXII, page 488, on Psalm 23 and the Eucharist."
+        }
       }
     ],
     "authorities": [
@@ -3453,6 +3588,33 @@
       {
         "src": "aplus/on-the-holy-spirit/02-spread-02.webp",
         "alt": "Interior sample spread showing annotated text and page layout"
+      },
+      {
+        "src": "aplus/on-the-holy-spirit/01-hero.webp",
+        "alt": "Front cover of On the Holy Spirit by St. Basil the Great, Annotated Edition, Lérins Fathers No. 7",
+        "caption": {
+          "headline": "On the Holy Spirit",
+          "headline2": "St. Basil the Great on the divinity and worship of the Spirit",
+          "body": "In 374 at Caesarea in Cappadocia, St. Basil the Great closed the doxology in two ways, saying 'with the Son together with the Holy Ghost' alongside 'through the Son in the Holy Ghost.' Critics objected, and Amphilochius, bishop of Iconium, asked him to answer in writing. Across thirty chapters written in 375, Basil refutes Aetius and the Pneumatomachians, defends one God in three hypostases, and appeals to unwritten apostolic tradition in Christian worship."
+        }
+      },
+      {
+        "src": "aplus/on-the-holy-spirit/02-hosios-loukas-pentecost.webp",
+        "alt": "Eleventh-century Byzantine Pentecost mosaic at Hosios Loukas, dove and twelve apostles on gold",
+        "caption": {
+          "headline": "Worship in the Spirit",
+          "headline2": "Thirty chapters on Scripture, baptism and the doxology",
+          "body": "Basil answers Aetius's argument that unlike prepositions prove unlike natures between Father and Son. From the baptismal command in Matthew, he argues that the Spirit who sanctifies is no creature. Against charges of tritheism, he defends one God in three distinct persons (hypostases). In Chapter XXVII he distinguishes public proclamation (kerygma) from guarded teaching (dogma), citing the sign of the cross, eastward prayer, the Eucharistic invocation and baptizing thrice."
+        }
+      },
+      {
+        "src": "aplus/on-the-holy-spirit/03-on-the-page.webp",
+        "alt": "Page 66, Chapter XVI, showing St. Basil's text, Jackson's 1895 notes, and an editors' note",
+        "caption": {
+          "headline": "Blomfield Jackson's Translation and Over 300 Notes",
+          "headline2": "An introduction, 656 translator notes, glossary and indexes",
+          "body": "This 239-page edition prints Blomfield Jackson's 1895 translation, preface and 656 notes from Nicene and Post-Nicene Fathers, Second Series, Volume VIII. The editors add an introduction on St. Basil and the 375 dispute, more than 300 notes on people, heresies, Greek terms and Scripture, a glossary of some 150 terms, phrase translations, a doctrinal index, an index of Scripture and a Works Cited list. The page shown is Chapter XVI, page 66."
+        }
       }
     ]
   },
@@ -3506,6 +3668,33 @@
       {
         "src": "aplus/the-five-theological-orations/02-spread-02.webp",
         "alt": "Oration XXIX pages 80 to 81 on the Incarnation with translators' footnotes and editors' notes 54 to 61"
+      },
+      {
+        "src": "aplus/the-five-theological-orations/01-hero.webp",
+        "alt": "Front cover of The Five Theological Orations by St. Gregory Nazianzen, Annotated Edition",
+        "caption": {
+          "headline": "The Five Theological Orations",
+          "headline2": "St. Gregory Nazianzen at Constantinople in 380",
+          "body": "In 379 St. Gregory Nazianzen came to Constantinople to lead a small Nicene congregation while Homoian clergy held the public churches. In 380 he preached five discourses on the Trinity in a house chapel called the Anastasia, printed here in the 1894 English translation of Charles Gordon Browne and James Edward Swallow. He answered the Eunomians, who held that the Son differs from the Father in essence, and the Pneumatomachians, who refused to confess the Holy Spirit as God."
+        }
+      },
+      {
+        "src": "aplus/the-five-theological-orations/02-hagia-sophia-fossati.webp",
+        "alt": "Lithograph of Hagia Sophia in Constantinople by Louis Haghe after Gaspare Fossati, 1852",
+        "caption": {
+          "headline": "Bounds on Speaking About God",
+          "headline2": "Orations XXVII to XXXI on the Father, Son and Holy Spirit",
+          "body": "Oration XXVII sets four limits on speaking about God and rebukes those who treat doctrine as a public contest. Oration XXVIII argues that creation displays the existence of God while his essence remains beyond human and angelic minds. Orations XXIX and XXX defend the eternal generation and full deity of the Son, and Oration XXXI confesses the Holy Spirit as God and consubstantial with the Father and the Son, naming the Spirit's mode of origin procession from John 15:26."
+        }
+      },
+      {
+        "src": "aplus/the-five-theological-orations/03-on-the-page.webp",
+        "alt": "Pages 119 and 192 showing Oration XXXI, editors' note 26, and the Doctrinal Index",
+        "caption": {
+          "headline": "Two Note Streams and a Doctrinal Index",
+          "headline2": "More than 450 editors' notes and a glossary of nearly 150 terms",
+          "body": "Charles Gordon Browne and James Edward Swallow's 1894 footnotes stay with the text above the editors' numbered notes. This edition adds an introduction, more than 450 editors' notes on people, heresies, Greek terms and Scripture, a glossary of nearly 150 names and terms, translations of Greek, Latin and Hebrew phrases, a Doctrinal Index and an index of Scripture. Shown here are Oration XXXI on page 119, note 26 on homoousios at Constantinople in 381, and the Doctrinal Index on page 192."
+        }
       }
     ]
   },
@@ -3552,6 +3741,33 @@
       {
         "src": "aplus/fifty-spiritual-homilies/02-spread-02.webp",
         "alt": "Interior sample spread showing annotated text and page layout"
+      },
+      {
+        "src": "aplus/fifty-spiritual-homilies/01-hero.webp",
+        "alt": "Front cover of Fifty Spiritual Homilies by St. Macarius the Egyptian, Annotated Edition",
+        "caption": {
+          "headline": "Fifty Spiritual Homilies",
+          "headline2": "St. Macarius the Egyptian on prayer, grace and the heart",
+          "body": "The Fifty Spiritual Homilies are fifty Greek discourses, including nine question-and-answer exchanges and a closing letter, addressed to monks and seekers on the life of the heart. Transmitted under the name of St. Macarius the Egyptian, a fourth-century desert father of Scetis, they trace the fall of Adam, demonic warfare, human will and divine grace, constant prayer, and the resurrection of the body."
+        }
+      },
+      {
+        "src": "aplus/fifty-spiritual-homilies/02-coptic-manuscript-leaf.webp",
+        "alt": "Medieval Coptic manuscript leaf from Egypt, Metropolitan Museum of Art, 21.148.4a, b",
+        "caption": {
+          "headline": "Scetis, Syria and the Question of Authorship",
+          "headline2": "How the homilies passed from ancient monastic circles to the Philokalia",
+          "body": "A Byzantine digest of the homilies entered the Philokalia, and John Wesley abridged Thomas Haywood's 1721 English translation in 1749. In 1920 Louis Villecourt and André Wilmart linked passages in the homilies to Messalian propositions, and later scholars have debated whether the collection arose in fourth-century Syria or Mesopotamia. Manuscripts, Eastern Orthodox readers, and Coptic tradition keep the attribution to Macarius."
+        }
+      },
+      {
+        "src": "aplus/fifty-spiritual-homilies/03-on-the-page.webp",
+        "alt": "Page 47, Homily I, showing Macarius's text, Mason's footnote, and an editors' Scripture note",
+        "caption": {
+          "headline": "Mason's 1921 Translation, with Introduction and Notes",
+          "headline2": "More than 1,200 editors' notes, glossary, phrase translations and indices",
+          "body": "This edition prints A. J. Mason's 1921 translation with his dedication, introduction, additional note, homily summaries, and more than 600 footnotes, keeping the 1921 page numbers in the margin. More than 1,200 editors' notes explain people, Greek terms, patristic parallels, and Scripture, followed by a glossary of some 200 names and terms, Greek, Latin, and Syriac phrase translations, a Scripture index, and a doctrinal index. The page shown is Homily I (page 47), where Mason's note on logismos stands beside an editors' note on Ezekiel 1:18."
+        }
       }
     ]
   },
@@ -3599,6 +3815,33 @@
       {
         "src": "aplus/the-paradise-of-the-holy-fathers/02-spread-02.webp",
         "alt": "Interior sample spread showing annotated text and page layout"
+      },
+      {
+        "src": "aplus/the-paradise-of-the-holy-fathers/01-hero.webp",
+        "alt": "Front cover of The Paradise of the Holy Fathers Annotated Edition, Lérins Fathers No. 10",
+        "caption": {
+          "headline": "The Paradise of the Holy Fathers",
+          "headline2": "Athanasius, Palladius, Pachomius, Jerome and the Sayings of the Fathers",
+          "body": "Compiled in seventh-century Syriac by the Mesopotamian monk Anan-Isho, this single volume gathers five early records of Egyptian and Eastern monasticism. It opens with Athanasius's Life of St. Anthony and the two books of Palladius's Paradise, including Syriac versions of Jerome's lives of Paul of Thebes and Malchus. The Rule of Pachomius at Tabenna, the History of the Monks ascribed to Jerome, and the Sayings of the Fathers follow in E. A. Wallis Budge's 1907 English translation."
+        }
+      },
+      {
+        "src": "aplus/the-paradise-of-the-holy-fathers/02-anthony-and-paul.webp",
+        "alt": "15th-century panel painting of St. Anthony walking through the desert to meet St. Paul the Hermit",
+        "caption": {
+          "headline": "Sayings and Lives of the Desert Elders",
+          "headline2": "From St. Anthony and St. Paul of Thebes to Scetis and Nitria",
+          "body": "The closing division gathers more than thirteen hundred sayings, questions, and answers of the Desert Fathers on fasting, manual labor, prayer, humility, obedience, and struggles with temptation. Alongside St. Anthony, the collection preserves counsels from Macarius the Egyptian, Arsenius, Poemen, Moses the Ethiopian, and Mother Sarah. Earlier chapters recount Anthony's desert journey to Paul the First Hermit and the ascetic communities of Nitria, Kellia, Scetis, and Tabenna."
+        }
+      },
+      {
+        "src": "aplus/the-paradise-of-the-holy-fathers/03-on-the-page.webp",
+        "alt": "Page 148 of The Paradise of the Holy Fathers, showing Chapter x on Abba Pambo and editors' notes",
+        "caption": {
+          "headline": "Both 1907 Volumes in One Annotated Edition",
+          "headline2": "More than 1,100 editors' notes, a glossary, and two indices",
+          "body": "This edition sets both 1907 volumes in one 7 by 10 inch volume with Budge's preface, introduction, and seven footnotes, keeping the 1907 page numbers from Palladius onward in the outer margin. An editors' introduction, more than 1,100 explanatory notes on monks, places, terms, and Scripture, a glossary of some 150 names and terms, phrase translations, a Scripture index, and a doctrinal index follow. The page shown is Book I, Chapter x (page 148), where the notes date Abba Pambo's death."
+        }
       }
     ]
   },
@@ -3642,6 +3885,33 @@
       {
         "src": "aplus/on-the-priesthood/02-spread-02.webp",
         "alt": "Interior sample spread showing annotated text and page layout"
+      },
+      {
+        "src": "aplus/on-the-priesthood/01-hero.webp",
+        "alt": "Front cover of On the Priesthood by St. John Chrysostom, Annotated Edition, Lérins Fathers No. 11",
+        "caption": {
+          "headline": "On the Priesthood",
+          "headline2": "St. John Chrysostom's six-book dialogue with Basil in the 370s",
+          "body": "When rumor reached two young ascetics at Antioch in the 370s that local church leaders planned to seize and ordain them as bishops, John Chrysostom hid. He had let his friend Basil expect they would act together, and Basil submitted to consecration on a false report. When Basil confronted him in anger and grief, John answered across six books cast as a dialogue between the two friends. This volume is No. 11 of Lérins Fathers."
+        }
+      },
+      {
+        "src": "aplus/on-the-priesthood/02-antioch-syria.webp",
+        "alt": "1866 steel engraving of Antioch in Syria beneath Mount Silpius by William Miller after H. Warren",
+        "caption": {
+          "headline": "The Priesthood on Earth",
+          "headline2": "Persuasion, the Eucharistic altar, preaching and final judgment",
+          "body": "John defends well-intended stratagem (oikonomia) from Scripture, warfare and medicine, arguing that a bishop guides souls by persuasion rather than force. He writes of the Eucharistic sacrifice at the altar, the invocation of the Holy Spirit, baptism, binding and loosing sins, and church courts. He next weighs a bishop's duty in doctrinal debate against pagans, Jews, Manichaeans, Marcionites, Sabellians and Arians, public preaching, and the account owed at final judgment."
+        }
+      },
+      {
+        "src": "aplus/on-the-priesthood/03-on-the-page.webp",
+        "alt": "Page 118, Book VI, showing Chrysostom's text, Stephens's 1889 note, and an editors' note",
+        "caption": {
+          "headline": "W. R. W. Stephens's Translation and Over 350 Notes",
+          "headline2": "178 translator notes, a glossary, phrase translations and two indexes",
+          "body": "This 215-page edition prints W. R. W. Stephens's 1889 translation, Translator's Introduction and 178 notes from Nicene and Post-Nicene Fathers, First Series, Volume IX. The editors add an introduction on Chrysostom, Antioch in the 370s and reception, more than 350 notes on persons, customs, Greek terms and Scripture, a glossary of some 150 names and terms, English translations of the Greek and Latin phrases, a topical doctrinal index, an index of Scripture and Works Cited. The page shown is Book VI, page 118."
+        }
       }
     ],
     "authorities": [
@@ -3824,6 +4094,33 @@
       {
         "src": "aplus/the-city-of-god/02-spread-02.webp",
         "alt": "Interior sample spread showing annotated text and page layout"
+      },
+      {
+        "src": "aplus/the-city-of-god/01-hero.webp",
+        "alt": "Front cover of The City of God by St. Augustine, An Abridged Edition, Lérins Fathers No. 12",
+        "caption": {
+          "headline": "The City of God",
+          "headline2": "An abridged edition printing 136 whole chapters in Augustine's order",
+          "body": "After Alaric sacked Rome in August 410, pagans blamed Christ for the empire's fall. Between 413 and 426, St. Augustine answered in twenty-two books, tracing two cities formed by two loves, love of self and love of God. This abridged edition prints 136 whole chapters across nine parts in Augustine's own order, nearly a quarter of the full text, with nothing cut inside any chapter. It follows Thomas Merton's 1950 reading advice by printing Books XIV, XIX, and XXII whole, joined by selections from Books I to X, XI, XII, XV, XVIII, and XX."
+        }
+      },
+      {
+        "src": "aplus/the-city-of-god/02-city-of-god-ms.webp",
+        "alt": "Illuminated manuscript leaf of La Cité de Dieu showing city builders, demons, and heaven above",
+        "caption": {
+          "headline": "Two Cities Formed by Two Loves",
+          "headline2": "Selections from twenty-two books in nine parts, with headnotes",
+          "body": "Following Thomas Merton's 1950 reading order, this edition prints Books XIV, XIX, and XXII in full on the fall, universal peace as the tranquility of order, bodily resurrection, and the vision of God. Selections from Books I to X follow the C.S. Lewis Institute's reading guide on the sack of Rome, Cicero's republic, Varro's gods, and the Platonists. Chapters from Books XI, XII, XV, XVIII, and XX link them on linear time, the two cities in history, Revelation 20, and the last judgment, with nine part headnotes and sixteen print bridges."
+        }
+      },
+      {
+        "src": "aplus/the-city-of-god/03-on-the-page.webp",
+        "alt": "Page 24, Book IV, Chapter 4, showing Augustine's text, Dods's 1871 notes, and an editors' note",
+        "caption": {
+          "headline": "Dods's Translation and Dual Footnotes",
+          "headline2": "More than 700 editors' notes, glossary of some 200 terms, and three indexes",
+          "body": "This volume uses Marcus Dods's 1871 translation (with George Wilson and J. J. Smith) from Philip Schaff's 1887 edition, keeping Dods's and Schaff's notes set apart above more than 700 editors' notes on Rome, Scripture, and Confessions echoes. It adds a chronology from 354 to 430, a glossary of some 200 names and terms, glosses of foreign phrases, Works Cited, and Scripture, Confessions, and doctrinal indexes. The page shown is Book IV, Chapter 4 (page 24), where Dods's notes stand above the editors' note on Augustine's Latin."
+        }
       }
     ],
     "alsoIn": [
@@ -3880,6 +4177,33 @@
       {
         "src": "aplus/the-conferences-of-john-cassian/02-spread-02.webp",
         "alt": "Pages 106 and 107 showing Conference X on prayer and Abbot Sarapion with editorial notes"
+      },
+      {
+        "src": "aplus/the-conferences-of-john-cassian/01-hero.webp",
+        "alt": "Front cover of The Conferences of John Cassian Annotated Edition, Lérins Fathers No. 13",
+        "caption": {
+          "headline": "The Conferences of John Cassian",
+          "headline2": "On the goal of the monk, on discretion and on prayer",
+          "body": "This edition prints St. John Cassian's Preface to the first ten books together with Conferences I, II, IX and X in full. Written in Latin in the 420s at Marseilles, the Conferences record dialogues with Egyptian desert elders whom Cassian and his companion Germanus visited in Scete. Abbot Moses teaches on purity of heart and discretion, and Abbot Isaac teaches on the Lord's Prayer and unceasing prayer."
+        }
+      },
+      {
+        "src": "aplus/the-conferences-of-john-cassian/02-abbey-st-victor-marseille.webp",
+        "alt": "1818 lithograph of the fortified Abbey of St. Victor in Marseille, founded by John Cassian",
+        "caption": {
+          "headline": "Discretion, Purity of Heart and Unceasing Prayer",
+          "headline2": "Dialogues with Abbot Moses and Abbot Isaac in Scete",
+          "body": "In Conference I, Abbot Moses separates the monk's final end, the kingdom of heaven, from his immediate mark, purity of heart, and compares testing thoughts to the work of a money-changer. In Conference II, he presents discretion as the mother and guardian of the virtues, gained through humility and open counsel with experienced elders. In Conferences IX and X, Abbot Isaac teaches the four kinds of prayer, the Lord's Prayer, fiery wordless prayer and tears, and gives Ps 69:2 (KJV Ps 70:1) as one verse to steady the mind."
+        }
+      },
+      {
+        "src": "aplus/the-conferences-of-john-cassian/03-on-the-page.webp",
+        "alt": "Page 31, Conference I, showing Cassian's text on testing thoughts, Gibson's note and note 79",
+        "caption": {
+          "headline": "Gibson's Translation, Notes and Indices",
+          "headline2": "More than 350 editors' notes, glossary, phrases and two indices",
+          "body": "This volume follows Edgar C. S. Gibson's 1894 translation and keeps his 216 notes above the editors' notes, while omitting the other twenty Conferences and Gibson's Prolegomena. More than 350 editors' notes give historical dates, desert customs, patristic parallels and Douay-Rheims and KJV Scripture texts, followed by a glossary of some 100 names and terms, Latin and Greek phrase translations, an index of Scripture and a topical doctrinal index. The page shown is Conference I, Chapter XX (page 31), where Abbot Moses compares discernment to testing coin."
+        }
       }
     ]
   },
@@ -3922,6 +4246,33 @@
       {
         "src": "aplus/st-patrick-his-writings-and-muirchus-life/02-spread-02.webp",
         "alt": "Pages 80 and 81, the end of White's introduction to Muirchu's Life and the opening of Book I, with notes at the foot"
+      },
+      {
+        "src": "aplus/st-patrick-his-writings-and-muirchus-life/01-hero.webp",
+        "alt": "Front cover of St. Patrick, His Writings and Muirchu's Life, Annotated Edition, Lérins Fathers 14",
+        "caption": {
+          "headline": "St. Patrick",
+          "headline2": "His Writings and Muirchu's Life, translated by Newport J. D. White",
+          "body": "Taken captive from Roman Britain at about sixteen, Patrick spent six years herding flocks in Ireland before escaping and returning as a missionary bishop. Late in life he wrote his Confession in Latin and an open Letter to the soldiers of Coroticus. Beside them stand the Old Irish Lorica (the Breastplate), the Sayings of Patrick from the Book of Armagh, and Muirchu's seventh-century Latin Life."
+        }
+      },
+      {
+        "src": "aplus/st-patrick-his-writings-and-muirchus-life/02-book-of-kells-chi-rho.webp",
+        "alt": "Book of Kells Chi-Rho page, Folio 34r, illuminated medieval Irish manuscript of Matthew's Gospel",
+        "caption": {
+          "headline": "The Confession, Letter to Coroticus and the Lorica",
+          "headline2": "Fifth-century Latin writings and an Old Irish hymn of protection",
+          "body": "In his Confession, Patrick gives thanks for his calling and answers critics among his British elders. His Letter to the Soldiers of Coroticus denounces raiders who killed and enslaved Irish converts after their baptism. Beside these two Latin works stand the Lorica (the Breastplate) in Robert Atkinson's 1898 translation, the Sayings of Patrick, and Muirchu's two-book Life recounting Tara, Armagh, and Downpatrick."
+        }
+      },
+      {
+        "src": "aplus/st-patrick-his-writings-and-muirchus-life/03-on-the-page.webp",
+        "alt": "Page 33, Confession 16, showing Patrick's text, White's footnote, and two editors' notes",
+        "caption": {
+          "headline": "White's 1920 Text with Editors' Notes and Indices",
+          "headline2": "More than 500 editors' notes, glossary, Scripture index and Doctrinal Index",
+          "body": "This edition prints Newport J. D. White's 1920 text with his introductions, endnotes, and 191 footnotes, marking the 1920 page numbers in the margin. More than 500 editors' notes sit apart from White's and quote Scripture in the Douay-Rheims Bible with King James Version crosswalks. A glossary of some 250 names and terms, over 100 translated phrases, a Scripture index, and a Doctrinal Index follow. Page 33 shows Confession 16 beside White's footnote and editors' notes on John Cassian and Slemish."
+        }
       }
     ]
   },
@@ -3971,6 +4322,33 @@
       {
         "src": "aplus/the-holy-rule-of-st-benedict/02-spread-02.webp",
         "alt": "Facing pages from Gregory the Great's Life of St. Benedict (Chapters Two and Three) with editorial footnotes"
+      },
+      {
+        "src": "aplus/the-holy-rule-of-st-benedict/01-hero.webp",
+        "alt": "Front cover of The Holy Rule of St. Benedict Annotated Edition, Lérins Fathers No. 15",
+        "caption": {
+          "headline": "The Holy Rule of St. Benedict",
+          "headline2": "With his Life by St. Gregory the Great",
+          "body": "At Monte Cassino in the second quarter of the sixth century, St. Benedict of Nursia wrote his Rule in a Prologue and seventy-three chapters for monks living in community under an abbot. Calling the monastery a school of the Lord's service, he orders the monk's day around eight daily offices of prayer, spiritual reading and manual labor. More than fifty years later, in 593 and 594, St. Gregory the Great recorded Benedict's life and miracles in Book II of his Dialogues, printed here whole."
+        }
+      },
+      {
+        "src": "aplus/the-holy-rule-of-st-benedict/02-monte-cassino.webp",
+        "alt": "1846 etching by Imperato showing a general view of the Abbey of Monte Cassino",
+        "caption": {
+          "headline": "Twelve Degrees of Humility and the Work of God",
+          "headline2": "From Subiaco and Monte Cassino to Gregory's Dialogues",
+          "body": "In his Rule, Benedict sets out twelve degrees of humility, graded discipline, hospitality to guests, a year-long novitiate, and a written vow of stability, conversion of morals and obedience. Drawn from four of Benedict's disciples, Gregory's opening paragraph and thirty-eight chapters follow Benedict from Rome to his cave at Subiaco and Monte Cassino. They recount his rebuke of the Ostrogothic king Totila, his last night with his sister Scholastica, his vision of the world under one sunbeam, and his death."
+        }
+      },
+      {
+        "src": "aplus/the-holy-rule-of-st-benedict/03-on-the-page.webp",
+        "alt": "Page 69, Life of St. Benedict, showing Gregory's text, Gardner's note and editors' note 14",
+        "caption": {
+          "headline": "Translations, Two Note Streams and Indices",
+          "headline2": "More than 400 editors' notes, glossary, phrases and two indices",
+          "body": "This edition prints Boniface Verheyen's translation of the Rule alongside P. W.'s 1608 translation of Gregory's Dialogues as edited with notes by Edmund G. Gardner in 1911, keeping Gardner's page numbers in the margin. More than 400 editors' notes, set apart from Gardner's, explain persons, monastic offices, liturgical hours and Latin terms, followed by a glossary of some 150 names and terms, phrase translations, a Scripture index and a Doctrinal Index. Page 69 shows Benedict's flight to Subiaco."
+        }
       }
     ]
   },
@@ -4013,6 +4391,33 @@
       {
         "src": "aplus/the-book-of-pastoral-rule/02-spread-02.webp",
         "alt": "Interior sample spread showing annotated text and page layout"
+      },
+      {
+        "src": "aplus/the-book-of-pastoral-rule/01-hero.webp",
+        "alt": "Front cover of The Book of Pastoral Rule Annotated Edition, Lérins Fathers No. 16",
+        "caption": {
+          "headline": "The Book of Pastoral Rule",
+          "headline2": "St. Gregory the Great on the episcopal and pastoral office",
+          "body": "Consecrated bishop of Rome on 3 September 590 after trying to avoid the office, St. Gregory the Great received a reproach from John, bishop of Ravenna, for fleeing pastoral care. The Book of Pastoral Rule (Liber Regulae Pastoralis), finished by early 591, is his reply, calling the government of souls the art of arts. Four parts examine who should enter office, how a ruler must live, how to admonish thirty-six contrasting pairs of hearers, and why the preacher must return to himself in humility."
+        }
+      },
+      {
+        "src": "aplus/the-book-of-pastoral-rule/02-san-paolo-interior.webp",
+        "alt": "Giovanni Battista Piranesi etching of the interior of St. Paul Outside the Walls in Rome, 1749",
+        "caption": {
+          "headline": "The Government of Souls",
+          "headline2": "Four books on calling, conduct, preaching and humility",
+          "body": "Part I asks who may accept rule over souls and what faults disqualify a candidate. Part II pairs silence with speech, compassion with contemplation, and humility with discipline, urging daily study of Scripture. Part III fills about two thirds of the treatise, addressing thirty-six pairs of hearers such as the poor and the rich, subjects and prelates, and servants and masters. Part IV warns preachers against pride, ending with Gregory asking John for his prayers."
+        }
+      },
+      {
+        "src": "aplus/the-book-of-pastoral-rule/03-on-the-page.webp",
+        "alt": "Page 177, Part III, Chapter XL, showing St. Gregory's text and three editors' notes",
+        "caption": {
+          "headline": "Barmby's Translation and Editors' Notes",
+          "headline2": "More than 450 notes, a glossary, phrase translations and two indexes",
+          "body": "This edition prints James Barmby's 1895 translation with his introductory note and 36 footnotes, following Volume XII of the Second Series of Nicene and Post-Nicene Fathers. The editors add an introduction, more than 450 notes set apart from Barmby's, a glossary of some 200 names and terms, translations of the Latin and Greek phrases, an index of Scripture, and a Doctrinal Index. Page 177, shown here, opens Part III, Chapter XL alongside three editors' notes."
+        }
       }
     ]
   },
@@ -4055,6 +4460,33 @@
       {
         "src": "aplus/the-dialogues-of-st-gregory-the-great/02-spread-02.webp",
         "alt": "Pages 220 to 221 of Book IV (Eternity of Men's Souls, Chapters Thirty-one and Thirty-two) showing Gardner's footnotes and the editors' numbered notes"
+      },
+      {
+        "src": "aplus/the-dialogues-of-st-gregory-the-great/01-hero.webp",
+        "alt": "Front cover of The Dialogues of St. Gregory the Great Annotated Edition, Lérins Fathers No. 17",
+        "caption": {
+          "headline": "The Dialogues of St. Gregory the Great",
+          "headline2": "Four books of Italian saints, St. Benedict and the soul after death",
+          "body": "Written in 593 and 594 amid Lombard raids across Italy, the Dialogues cast St. Gregory the Great in conversation with his deacon Peter. Book I gathers abbots, bishops and priests across central Italy. Book II is devoted wholly to St. Benedict of Nursia. Book III turns to bishops, confessors and martyrs across Italy, Visigothic Spain and North Africa, and Book IV examines deathbed visions, purifying fire, hell and the Eucharistic offering for the departed."
+        }
+      },
+      {
+        "src": "aplus/the-dialogues-of-st-gregory-the-great/02-benedict-and-totila.webp",
+        "alt": "Luca Signorelli fresco of St. Benedict greeting King Totila at Monte Oliveto Maggiore, 1497",
+        "caption": {
+          "headline": "St. Benedict of Nursia and King Totila",
+          "headline2": "The life of St. Benedict, Subiaco, Monte Cassino and Italian saints",
+          "body": "Book II follows St. Benedict from his youth, Subiaco and Monte Cassino to his sister Scholastica, his Rule, his death and the visit of the Ostrogothic king Totila, spelled Bennet and Totilas in P. W.'s 1608 translation. Across the four books, Gregory names his informants and weighs virtue against miracles, closing Book IV with the thirty daily Eucharistic offerings for the monk Justus. From this work the Eastern Church knows him as Gregory the Dialogist."
+        }
+      },
+      {
+        "src": "aplus/the-dialogues-of-st-gregory-the-great/03-on-the-page.webp",
+        "alt": "Page 246, Book IV Chapter XLV, showing St. Gregory's text, Gardner's 1911 note and editors' note",
+        "caption": {
+          "headline": "The 1608 Translation and Editorial Notes",
+          "headline2": "Edmund G. Gardner's 1911 edition with more than 600 editors' notes",
+          "body": "This edition prints P. W.'s 1608 English translation as edited by Edmund G. Gardner in 1911, keeping his introduction, 221 footnotes and 1911 page numbers. The editors add an introduction on setting and reception, more than 600 explanatory notes quoting the Douay-Rheims Bible with King James Version bracketed references, a glossary of some 350 names and terms, more than 300 phrase translations, an index of Scripture and a Doctrinal Index. Shown here is Book IV, Chapter XLV on page 246."
+        }
       }
     ]
   },
@@ -4134,6 +4566,33 @@
       {
         "src": "aplus/an-exact-exposition-of-the-orthodox-faith/02-spread-02.webp",
         "alt": "Pages 180 and 181 of An Exact Exposition of the Orthodox Faith, Book III Chapter XIV on volitions and free-will, with Salmond's footnotes and the editors' notes"
+      },
+      {
+        "src": "aplus/an-exact-exposition-of-the-orthodox-faith/01-hero.webp",
+        "alt": "Front cover of An Exact Exposition of the Orthodox Faith by St. John of Damascus",
+        "caption": {
+          "headline": "An Exact Exposition of the Orthodox Faith",
+          "headline2": "St. John of Damascus in S. D. F. Salmond's 1899 translation",
+          "body": "Completed about 743 in Palestine under Umayyad rule, An Exact Exposition of the Orthodox Faith is the closing part of St. John of Damascus's trilogy The Fount of Knowledge. Written in Greek as a hundred chapters and divided by medieval Latin readers into four books, it gathers the teaching of the Greek Fathers and the first six ecumenical councils. This edition prints S. D. F. Salmond's 1899 translation, Michael Lequien's 1712 prologue, and the edition's more than 1,300 footnotes."
+        }
+      },
+      {
+        "src": "aplus/an-exact-exposition-of-the-orthodox-faith/02-mar-saba.webp",
+        "alt": "1890s photochrom of the Monastery of Mar Saba in the Kidron Valley, with John's words on God",
+        "caption": {
+          "headline": "God Incomprehensible and the Teaching of the Fathers",
+          "headline2": "Patristic theology from Palestine across four books and a hundred chapters",
+          "body": "John Damascene draws on Gregory of Nazianzus, Basil, Gregory of Nyssa, Athanasius, John Chrysostom, Cyril of Alexandria, Maximus the Confessor, Leo the Great in Greek translation, Nemesius of Emesa, and Pseudo-Dionysius the Areopagite. He begins with the unity of God, the Trinity, creation, angels, voluntary choice, and providence, then turns to Christ's two natures and two wills, the Eucharist, sacred images, Scripture, and the resurrection."
+        }
+      },
+      {
+        "src": "aplus/an-exact-exposition-of-the-orthodox-faith/03-on-the-page.webp",
+        "alt": "Page 13, Book I, Chapter I, showing John's text, 1899 biblical footnotes, and editors' note 1",
+        "caption": {
+          "headline": "More Than 800 Editors' Notes, Glossary and Indices",
+          "headline2": "Separate from the 1899 footnotes, with KJV, Brenton Septuagint and Douay-Rheims",
+          "body": "The editors' notes stay separate from the 1899 edition's footnotes and supply more than 800 explanations of Fathers, councils, heresies, and Scripture. They quote the King James Version, use the Douay-Rheims for deuterocanonical books, and add Brenton's Septuagint where John follows the Greek Old Testament. A glossary of some 200 names and terms, phrase translations, a Doctrinal Index, a Works Cited list, and an index of Scripture follow. The page shown is Book I, Chapter I (page 13), with Salmond's biblical footnotes and the editors' opening note on the Cherubim and Seraphim."
+        }
       }
     ]
   },
@@ -4184,6 +4643,33 @@
       {
         "src": "aplus/catena-aurea-on-st-matthew/02-spread-02.webp",
         "alt": "Pages 444 and 445 of Catena Aurea on St. Matthew, Chapter 17, two-column commentary on the Transfiguration by Jerome, Remigius, Origen, Chrysostom, and Hilary with editors' footnotes"
+      },
+      {
+        "src": "aplus/catena-aurea-on-st-matthew/01-hero.webp",
+        "alt": "Front cover of Catena Aurea on St. Matthew by St. Thomas Aquinas, Annotated Edition",
+        "caption": {
+          "headline": "Catena Aurea on St. Matthew",
+          "headline2": "Commentary on the Gospel collected out of the works of the Fathers",
+          "body": "St. Thomas Aquinas compiled his continuous commentary on the Gospel of St. Matthew at Orvieto for Pope Urban IV before October 1264. Opening with a Prologue on Isaiah 40:9, he gathers more than 4,900 attributed extracts under thirty-nine source labels from Greek and Latin Church Fathers and medieval writers. This edition prints Mark Pattison's 1841 and 1842 Oxford translation under John Henry Newman."
+        }
+      },
+      {
+        "src": "aplus/catena-aurea-on-st-matthew/02-ebbo-st-matthew.webp",
+        "alt": "Ninth-century Ebbo Gospels illumination of Saint Matthew seated at a lectern writing his Gospel",
+        "caption": {
+          "headline": "Greek and Latin Fathers Across Twenty-Eight Chapters",
+          "headline2": "Harmonies, literal exposition and moral readings side by side",
+          "body": "Under each short Gospel passage, Aquinas sets gospel harmonies first, then literal readings, longer doctrinal extracts and allegorical or moral expositions. Jerome, John Chrysostom, Augustine, Hilary of Poitiers, Origen, Rabanus Maurus, Remigius of Auxerre and Gregory the Great are the chief authorities, alongside the Gloss and the anonymous Latin Opus Imperfectum. Where the Fathers differ on contested passages, Aquinas sets their readings side by side."
+        }
+      },
+      {
+        "src": "aplus/catena-aurea-on-st-matthew/03-on-the-page.webp",
+        "alt": "Page 22, Chapter 1 with Rabanus and note 1, and page 737 of the Doctrinal Index",
+        "caption": {
+          "headline": "Two-Column Print With Edition and Editors' Notes",
+          "headline2": "More than 1,400 notes, glossary, phrases and two indexes",
+          "body": "Alongside the May 6, 1841 Advertisement, John Henry Newman's Preface, the List of Authors and more than 150 edition footnotes, the editors add an introduction, more than 1,400 notes, a glossary of some 100 names and terms, translations of Latin, Greek, Hebrew and Aramaic glosses, a Doctrinal Index and an index of Scripture. The cuts show Chapter 1 on page 22, where Rabanus comments with editors' note 1 below, and the Doctrinal Index on page 737."
+        }
       }
     ]
   },
@@ -4234,6 +4720,33 @@
       {
         "src": "aplus/catena-aurea-on-st-mark/02-spread-02.webp",
         "alt": "Two facing pages of Chapter 9 on the Transfiguration showing extracts from Chrysostom, Bede, and Theophylact with footnotes"
+      },
+      {
+        "src": "aplus/catena-aurea-on-st-mark/01-hero.webp",
+        "alt": "Front cover of Catena Aurea on St. Mark Annotated Edition, Lérins Fathers No. 20",
+        "caption": {
+          "headline": "Catena Aurea on St. Mark",
+          "headline2": "Dalgairns's 1842 Oxford translation, with John Henry Newman's Preface",
+          "body": "Between 1265 and 1268 at Rome, St. Thomas Aquinas compiled the Catena Aurea on St. Mark, gathering more than 1,400 extracts from Greek and Latin Church Fathers and medieval writers. He sets Bede, Theophylact of Ohrid, Pseudo-Jerome and Victor of Antioch beside Augustine, John Chrysostom, Gregory the Great and Origen under short passages of the second Gospel. This 8 by 10 inch two-column edition prints John Dobree Dalgairns's 1842 Oxford translation with the May 6, 1841 Advertisement, John Henry Newman's Preface and the 1842 footnotes."
+        }
+      },
+      {
+        "src": "aplus/catena-aurea-on-st-mark/02-lindisfarne-mark.webp",
+        "alt": "St. Mark writing his Gospel beneath a winged lion, Lindisfarne Gospels folio 93v, c. 710",
+        "caption": {
+          "headline": "Greek and Latin Fathers Read Side by Side",
+          "headline2": "Literal and allegorical exposition across sixteen chapters",
+          "body": "Aquinas arranges literal and allegorical readings verse by verse across his Preface on Isaiah 49 and sixteen chapters. Where patristic and medieval commentators differ on contested passages, he places their extracts side by side, including blasphemy against the Holy Ghost in Mark 3, divorce in Mark 10, the Son's knowledge of the final hour in Mark 13 and the Last Supper in Mark 14. The volume closes with patristic witnesses to Mark 16:9 to 20 and preserves the 1842 Oxford notes and marginal readings."
+        }
+      },
+      {
+        "src": "aplus/catena-aurea-on-st-mark/03-on-the-page.webp",
+        "alt": "Cuts of pages 280 and 347 showing Gregory's text, an editors' note and the Doctrinal Index",
+        "caption": {
+          "headline": "Two Note Streams, Glossary and Doctrinal Index",
+          "headline2": "More than 1,300 editors' notes beside the 1842 Oxford apparatus",
+          "body": "This edition prints an introduction on Aquinas, his patristic sources and the 1842 Oxford text, followed by more than 1,300 editors' notes set apart from the 1842 footnotes. A glossary of some 200 names and terms, English translations of Latin, Greek, Hebrew and Aramaic phrases, an index of Scripture and a Doctrinal Index close the volume. The pages shown are Chapter 16 (page 280) and the Doctrinal Index (page 347), where Gregory's homily on Mark 16:14 stands beside the editors' note and topical entry."
+        }
       }
     ]
   },
@@ -4284,6 +4797,33 @@
       {
         "src": "aplus/catena-aurea-on-st-luke/02-spread-02.webp",
         "alt": "Interior sample spread showing annotated text and page layout"
+      },
+      {
+        "src": "aplus/catena-aurea-on-st-luke/01-hero.webp",
+        "alt": "Front cover of Catena Aurea on St. Luke Annotated Edition, Lérins Fathers No. 21",
+        "caption": {
+          "headline": "Catena Aurea on St. Luke",
+          "headline2": "Commentary on the Gospel collected out of the works of the Fathers",
+          "body": "Compiled at Rome between 1265 and 1268 for Cardinal Annibaldo degli Annibaldi, St. Thomas Aquinas's Catena Aurea on St. Luke weaves more than 3,600 attributed extracts from Greek and Latin Church Fathers into a continuous exposition of the third Gospel. This edition prints Thomas Dudley Ryder's 1843 English translation under the general editorship of John Henry Newman, with the 1841 Advertisement, the 1843 Preface signed by Newman and the edition's footnotes."
+        }
+      },
+      {
+        "src": "aplus/catena-aurea-on-st-luke/02-codex-caesareus-luke.webp",
+        "alt": "Eleventh-century Codex Caesareus illumination of St. Luke writing beneath a winged ox",
+        "caption": {
+          "headline": "Bede, Ambrose, Chrysostom, Cyril and Augustine",
+          "headline2": "Thirty patristic and medieval authorities across twenty-four chapters",
+          "body": "Aquinas draws chiefly on Bede, Ambrose of Milan, Theophylact of Ohrid, John Chrysostom, Cyril of Alexandria and Augustine, alongside Gregory the Great, Origen, Basil of Caesarea, Gregory of Nyssa, Titus of Bostra, Eusebius of Caesarea, the Gloss, Athanasius and Greek catena extracts under the label Greek Expositor. Across twenty-four chapters, the commentary covers the annunciations to Zacharias and Mary, the Magnificat, the Good Samaritan, the prodigal son and the road to Emmaus."
+        }
+      },
+      {
+        "src": "aplus/catena-aurea-on-st-luke/03-on-the-page.webp",
+        "alt": "Pages 38 and 646: Eusebius commentary, editors' note 108 on Latin vel, and Doctrinal Index",
+        "caption": {
+          "headline": "Two-Column Text, Notes and Doctrinal Index",
+          "headline2": "More than 2,100 notes, glossary of some 350 entries and Scripture index",
+          "body": "Set in two columns, the edition prints the 1843 footnotes alongside more than 2,100 editors' notes quoting Scripture allusions chiefly from the Douay-Rheims Bible, a glossary of some 350 names, places, events, writings and terms, phrase translations, a Doctrinal Index and an index of Scripture. The cuts shown come from Chapter 1 (page 38) and the Doctrinal Index (page 646), pairing an extract by Eusebius or John Geometres with the note on its Latin label and an index entry under Trinity."
+        }
       }
     ]
   },
@@ -4334,6 +4874,33 @@
       {
         "src": "aplus/catena-aurea-on-st-john/02-spread-02.webp",
         "alt": "Interior sample spread showing annotated text and page layout"
+      },
+      {
+        "src": "aplus/catena-aurea-on-st-john/01-hero.webp",
+        "alt": "Front cover of Catena Aurea on St. John Annotated Edition, Lérins Fathers No. 22",
+        "caption": {
+          "headline": "Catena Aurea on St. John",
+          "headline2": "St. Thomas Aquinas's Golden Chain, in the 1845 Oxford translation",
+          "body": "St. Thomas Aquinas compiled the Catena Aurea on St. John at Rome between 1265 and 1268 for Cardinal Annibaldo degli Annibaldi. Opening at John 1:1 with John Chrysostom, Aquinas weaves over 2,700 attributed extracts from seventeen Greek and Latin Fathers and medieval writers into a continuous exposition of the fourth Gospel. This 8 by 10 inch two-column edition prints the anonymous 1845 Oxford translation with the May 6, 1841 Advertisement and the edition's footnotes and marginal glosses."
+        }
+      },
+      {
+        "src": "aplus/catena-aurea-on-st-john/02-grandes-heures-john.webp",
+        "alt": "Illuminated manuscript leaf opening John 1, In principio erat verbum, by Jean Bourdichon",
+        "caption": {
+          "headline": "Seventeen Patristic and Medieval Sources",
+          "headline2": "Augustine, John Chrysostom, Theophylact, Alcuin, Origen and Bede",
+          "body": "Augustine of Hippo and John Chrysostom supply most of the chain, joined by Theophylact of Ohrid, Alcuin, Origen, Bede, Gregory the Great, Hilary of Poitiers and nine shorter patristic, conciliar and medieval witnesses. Aquinas sets literal, doctrinal and allegorical readings side by side across all twenty-one chapters, covering the prologue of John 1, baptism in John 3, the Bread of Life in John 6, the Spirit's procession in John 15 and 20, and Christ's charge to Peter in John 21."
+        }
+      },
+      {
+        "src": "aplus/catena-aurea-on-st-john/03-on-the-page.webp",
+        "alt": "Cuts from pages 24 and 545 showing Augustine's text, note 84, and the Doctrinal Index",
+        "caption": {
+          "headline": "Text, Reference Notes and Doctrinal Index",
+          "headline2": "More than 2,300 editors' notes, a glossary and topic index",
+          "body": "The editors add an introduction on Aquinas, his sources and the 1845 Oxford text, more than 2,300 notes on Fathers, councils, heresies, terms and Scripture, a glossary of some 500 names and terms, English translations of Latin, Greek, Hebrew and Aramaic phrases, a Doctrinal Index and an index of Scripture. The cuts shown from pages 24 and 545 display Augustine on John 1:12, an editors' note quoting Romans 8:17 from Douay-Rheims, and the Doctrinal Index under Apostolic Succession."
+        }
       }
     ]
   },
