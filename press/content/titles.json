@@ -10012,13 +10012,14 @@
       "part": "confederacy"
     },
     "lead": [
-      "Two years after Appomattox, Stonewall Jackson's former chief of staff published a fierce nine-chapter biblical, legal, and economic defense of slavery and Virginia, reprinted whole alongside thirty years of his sharpest postwar essays."
+      "In June 1867, with slavery abolished and Virginia under a military commander, Robert Lewis Dabney dated the preface to this book in defense of slavery and of his state. He was a Presbyterian minister who taught theology at Union Theological Seminary in Virginia, and in 1862 he had been chief of staff to General Thomas J. \"Stonewall\" Jackson. His purpose, he writes, is \"first and chiefly, to lay this pious and filial defence upon the tomb of my murdered mother, Virginia.\""
     ],
     "description": [
-      "In June 1867, as Congress imposed military Reconstruction across the South, Presbyterian theologian Robert Lewis Dabney published one of the Confederacy's most unyielding ideological defenses right in New York City. Having served on Stonewall Jackson's staff in 1862, Dabney wrote, he said, \"to lay this pious and filial defence upon the tomb of my murdered mother, Virginia,\" treating the Old Dominion as the pattern for the South. Across nine chapters, <i>A Defence of Virginia</i> argues slavery's case from colonial statutes, federal census tables, Old and New Testament Scripture, ethics, and Southern economics, answering Northern abolitionists Francis Wayland, Albert Barnes, and William Ellery Channing by name.",
-      "Eight later essays from the fourth volume of Dabney's <i>Discussions</i> (1897) trace his uncompromising line across the next three decades. They run from his open letter to Freedmen's Bureau chief General O. O. Howard (October 1865) and <i>The Crimes of Philanthropy</i> (1866) through his Davidson College oration <i>The Duty of the Hour</i> (1868), his attack on Virginia's public schools for Black children, his review of Vice President Henry Wilson's <i>Rise and Fall of the Slave Power</i>, his 1894 economic defense of antebellum labor, his account of Colonel John B. Baldwin's April 1861 interview with Lincoln, and <i>The True Purpose of the Civil War</i>, written in Texas in December 1896.",
-      "Printed whole from the 1867 New York edition and the 1897 <i>Discussions</i> with Dabney's own notes, this single-author volume sits beside <i>The Confederacy in Their Own Words</i> (Volumes 5 and 7 carry his wartime sermons and <i>The New South</i>), with editorial notes checking the statutes, census figures, and cases he cites straight against the sources.",
-      "This book is No. 53 of Lérins America.",
+      "<i>A Defence of Virginia</i> is Robert Lewis Dabney's book in defense of slavery and of his state, published in New York in 1867, after slavery had been abolished. Eight of his shorter papers follow it here. Dabney was a Presbyterian minister who taught theology at Union Theological Seminary in Virginia, and in 1862 he had been chief of staff to General Thomas J. \"Stonewall\" Jackson. His purpose, he writes, is \"first and chiefly, to lay this pious and filial defence upon the tomb of my murdered mother, Virginia.\"",
+      "Dabney asks, \"Is the holding of an African slave in the South a moral wrong in itself?\" He argues that it is not, chiefly from the Bible. His nine chapters examine the Old and New Testaments, natural rights and the nature of civil government. They also take up Virginia's act of 1778 against the slave trade, the legal standing of slavery, emancipation in the Northern states, and the wealth of the two sections in the census of 1860. He answers Albert Barnes, Francis Wayland and William Ellery Channing by name. Of the war he writes, \"African slavery was not the cause, but the occasion of the strife, on either side.\"",
+      "The first of the shorter papers is an open letter of 1865 to General Oliver Otis Howard, head of the Freedmen's Bureau. In it Dabney argues that the North must do more for the freed people than the South had done. <i>The Crimes of Philanthropy</i> (1866) counts the abolition of slavery among the great wrongs done in the name of humanity. In <i>The Duty of the Hour</i> (1868) he warns students at Davidson College that conquest can degrade the spirit of the conquered. <i>The Negro and the Common School</i> (1876) opposes Virginia's system of public schools, and its schools for Black children above all. He reviews Henry Wilson's <i>History of the Rise and Fall of the Slave Power in America</i> and compares the earnings of the slave states and the free states in 1860. In a memoir of 1876 he records what John B. Baldwin, a Virginia Unionist, told him of Baldwin's private talk with Lincoln in April 1861. <i>The True Purpose of the Civil War</i>, written in Texas in 1896, is its sequel.",
+      "The <i>Defence</i> follows the first edition (New York, 1867), with Dabney's own notes. The Baldwin memoir follows the <i>Southern Historical Society Papers</i> of 1876, and the other seven papers follow the fourth volume of Dabney's <i>Discussions</i>, edited by C. R. Vaughan (1897).",
+      "This book is No. 53 of American Paperbacks and belongs to The Confederacy in Their Own Words.",
       "Historical primary-source edition for study and reference. The texts appear as originally written and reflect the views of their authors and era, not those of the publisher."
     ],
     "contents": [
@@ -10059,15 +10060,28 @@
       {
         "items": [
           "Glossary",
-          "Index"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on Dabney, his Virginia and the course of his argument",
-      "Notes on the persons, places, laws, Scriptures, statistics and old words",
-      "Notes giving the census figures, statutes and cases he cites",
-      "A glossary and an index"
+      "A new introduction on Dabney's life and the occasion and argument of the book",
+      "More than 1,800 notes on people, places, laws, Scripture and older words",
+      "A glossary of some 1,000 names and terms",
+      "Translations of Latin, Greek, Hebrew and French phrases",
+      "An index of Scripture"
+    ],
+    "backCover": "defence-of-virginia-back",
+    "gallery": [
+      {
+        "src": "aplus/defence-of-virginia/01-spread-01.webp",
+        "alt": "Pages 24 and 25, from the chapter on the African slave trade, with Dabney's footnotes and the Editors' notes below the text"
+      },
+      {
+        "src": "aplus/defence-of-virginia/02-spread-02.webp",
+        "alt": "Pages 324 and 325, from the letter to Major General Howard, with the Editors' notes below the text"
+      }
     ]
   },
   {
