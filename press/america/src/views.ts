@@ -4,7 +4,7 @@
 import { html, nothing, type TemplateResult } from "lit";
 import { keyed } from "lit/directives/keyed.js";
 import { PHONE } from "./phone.ts";
-import { isSpreadSrc, saleLink, type Catalogue, type Collection, type Part, type Route, type ScheduleItem, type ScheduleWeek, type Title } from "../../src/types.ts";
+import { isSpreadSrc, isStudyEdition, saleLink, type Catalogue, type Collection, type Part, type Route, type ScheduleItem, type ScheduleWeek, type Title } from "../../src/types.ts";
 
 /** The collection a title belongs to, if any. */
 export const collectionOf = (t: Title, cat: Catalogue): Collection | undefined =>
@@ -735,6 +735,7 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
         <h1 tabindex="-1">${t.title}</h1>
         ${t.subtitle ? html`<p class="book-sub">${t.subtitle}</p>` : nothing}
         ${t.author ? html`<p class="book-by">${t.author}</p>` : nothing}
+        ${isStudyEdition(t) ? html`<p class="book-tier"><a class="study-badge" href="/about/#two-editions"><span class="study-badge-mark" aria-hidden="true">◆</span><span>Annotated Study Edition</span><span class="study-badge-what">What is this?</span></a></p>` : nothing}
         ${!t.lead.length || t.description[0]?.startsWith(t.lead[0]) ? nothing
           : html`<div class="book-lead">${t.lead.map(p => html`<p>${p}</p>`)}</div>`}
         <p class="actions">
@@ -799,6 +800,75 @@ const siteLinked = (p: string) => prose(p).flatMap(part => typeof part === "stri
     ? html`<a href=${LINK_URLS[seg]} rel="noopener">${seg}</a>` : seg)
   : part);
 
+function editionsGuide(): TemplateResult {
+  return html`<section class="editions" aria-labelledby="two-editions">
+    <div class="ed-head">
+      <h2 id="two-editions">Two kinds of editions</h2>
+      <p class="ed-lead">American Paperbacks publishes primary sources in two editorial tiers. Flagship Annotated Study Editions are built for cross-document historical research. Annotated Editions are built for direct, unobstructed reading. Both print complete texts from named period editions without modern lecturing. The difference is the depth of apparatus printed beside the text.</p>
+    </div>
+    <div class="ed-grid">
+      <section class="ed-card ed-card-study" aria-labelledby="tier-study">
+        <p class="ed-kicker">Flagship reference tier</p>
+        <h3 id="tier-study">Annotated Study Edition</h3>
+        <p class="ed-sub">Built around contemporaneous primary sources, period dictionaries, and cross-volume source tracking.</p>
+        <div class="ed-plates">
+          <button type="button" class="ed-plate" data-zoom-src="/aplus/god-shall-enlarge-japheth/01-hero.webp" data-zoom-hd="/aplus/god-shall-enlarge-japheth/01-hero-hd.webp" data-zoom-alt="God Shall Enlarge Japheth cover and series presentation from Manifest Destiny in Their Own Words" data-zoom-caption="God Shall Enlarge Japheth, Volume 1 of Manifest Destiny in Their Own Words">
+            <img src="/aplus/god-shall-enlarge-japheth/01-hero.webp" width="1464" height="906" alt="God Shall Enlarge Japheth cover and series presentation from Manifest Destiny in Their Own Words" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="ed-plate" data-zoom-src="/aplus/god-shall-enlarge-japheth/03-on-the-page.webp" data-zoom-hd="/aplus/god-shall-enlarge-japheth/03-on-the-page-hd.webp" data-zoom-alt="Sample page from God Shall Enlarge Japheth tracking Genesis 9:27 from patristic writers through four volumes of American history" data-zoom-caption="On the page in God Shall Enlarge Japheth: cross-volume primary source tracking from Antiquity to 1923">
+            <img src="/aplus/god-shall-enlarge-japheth/03-on-the-page.webp" width="1464" height="906" alt="Sample page from God Shall Enlarge Japheth tracking Genesis 9:27 from patristic writers through four volumes of American history" loading="lazy" decoding="async">
+          </button>
+        </div>
+        <p class="ed-example"><a href="/titles/god-shall-enlarge-japheth/">God Shall Enlarge Japheth</a> · click either plate to zoom</p>
+        <ul class="ed-list">
+          <li>Passages cross-referenced across contemporaneous speeches, sermons, pamphlets, letters, and court cases</li>
+          <li>Period vocabulary checked against Noah Webster's 1828 dictionary and nineteenth-century legal dictionaries</li>
+          <li>Document headnotes, source chronologies, and cross-volume threads tracing arguments across centuries</li>
+          <li>Includes Manifest Destiny in Their Own Words, Philosophers of Freedom, The Founding and the Republic, and The Natural Law Reader</li>
+        </ul>
+      </section>
+      <section class="ed-card" aria-labelledby="tier-reading">
+        <p class="ed-kicker">Reading tier</p>
+        <h3 id="tier-reading">Annotated Edition</h3>
+        <p class="ed-sub">A clean reading text with an historical introduction and concise footnotes for people, places, and period terms.</p>
+        <div class="ed-plates">
+          <button type="button" class="ed-plate" data-zoom-src="/aplus/journals-of-lewis-and-clark/01-hero.webp" data-zoom-hd="/aplus/journals-of-lewis-and-clark/01-hero-hd.webp" data-zoom-alt="The Journals of Lewis and Clark front cover showing the Annotated Edition line" data-zoom-caption="The Journals of Lewis and Clark, Annotated Edition cover">
+            <img src="/aplus/journals-of-lewis-and-clark/01-hero.webp" width="1464" height="906" alt="The Journals of Lewis and Clark front cover showing the Annotated Edition line" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="ed-plate" data-zoom-src="/aplus/journals-of-lewis-and-clark/03-on-the-page.webp" data-zoom-hd="/aplus/journals-of-lewis-and-clark/03-on-the-page-hd.webp" data-zoom-alt="Sample page from The Journals of Lewis and Clark showing Lewis's Fort Mandan entry, Thwaites margin pagination, and concise footnotes" data-zoom-caption="On the page in The Journals of Lewis and Clark: original spelling, margin pagination, and concise historical notes">
+            <img src="/aplus/journals-of-lewis-and-clark/03-on-the-page.webp" width="1464" height="906" alt="Sample page from The Journals of Lewis and Clark showing Lewis's Fort Mandan entry, Thwaites margin pagination, and concise footnotes" loading="lazy" decoding="async">
+          </button>
+        </div>
+        <p class="ed-example"><a href="/titles/journals-of-lewis-and-clark/">The Journals of Lewis and Clark</a> · click either plate to zoom</p>
+        <ul class="ed-list">
+          <li>Complete primary texts printed whole from named historic editions with original spelling and punctuation kept</li>
+          <li>Concise historical introduction setting the occasion and cast of writers</li>
+          <li>Short footnotes explaining names, places, dates, and obsolete words without crowding the page</li>
+          <li>Includes the Colonial and Frontier volumes, Revolutionary and Civil War pairs, and Schoolhouse books</li>
+        </ul>
+      </section>
+    </div>
+    <div class="ed-spot">
+      <h3>How to tell them apart when buying</h3>
+      <p class="ed-spot-lead">Amazon places (Annotated) at the end of the title on both tiers under its public-domain listing rules. Three checks on the cover and product page show immediately which tier a book belongs to.</p>
+      <div class="ed-cues">
+        <div class="ed-cue">
+          <h4>On the front cover</h4>
+          <p>New study editions print "Annotated Study Edition" on the cover below the title or subtitle. Standard reading editions print "Annotated Edition" or "Annotated".</p>
+        </div>
+        <div class="ed-cue">
+          <h4>In the listing and back matter</h4>
+          <p>Study editions describe their cross-volume apparatus, period dictionaries, and source bibliographies in the listing and back matter. Reading editions carry a shorter description with no research bibliography.</p>
+        </div>
+        <div class="ed-cue">
+          <h4>In the sample pages</h4>
+          <p>Open Look Inside or the plates below the cover. Study editions show deep multi-source commentary linking documents across volumes. Reading editions show concise, single-layer historical notes.</p>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
 function about(cat: Catalogue): TemplateResult {
   const { press } = cat;
   return html`
@@ -806,8 +876,9 @@ function about(cat: Catalogue): TemplateResult {
       <h1 tabindex="-1">About ${press.name}</h1>
       ${press.about.map(p => html`<p>${siteLinked(p)}</p>`)}
       <blockquote class="motto"><p>${press.motto.english}</p><cite>${press.motto.source}</cite></blockquote>
-      <p class="about-close"><a href="/#books">See the books of ${press.name}</a></p>
-    </article>`;
+    </article>
+    ${editionsGuide()}
+    <p class="about-close"><a href="/#books">See the books of ${press.name}</a></p>`;
 }
 
 function missing(): TemplateResult {

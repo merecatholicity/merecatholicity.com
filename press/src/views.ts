@@ -3,7 +3,7 @@
 // so the first paint and every later one come from one source.
 import { html, nothing, type TemplateResult } from "lit";
 import { keyed } from "lit/directives/keyed.js";
-import { isSpreadSrc, saleLink, type Catalogue, type Collection, type Part, type Recommendations, type Recommended, type Route, type ScheduleItem, type ScheduleWeek, type Title } from "./types.ts";
+import { isSpreadSrc, isStudyEdition, saleLink, type Catalogue, type Collection, type Part, type Recommendations, type Recommended, type Route, type ScheduleItem, type ScheduleWeek, type Title } from "./types.ts";
 
 /** The shelf draws this many cards at first, and this many more each time the reader nears
  *  its end (app.ts watches for that), so a long catalogue costs a phone only what it shows. */
@@ -944,6 +944,7 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
         <h1 tabindex="-1">${t.title}</h1>
         ${t.subtitle ? html`<p class="book-sub">${t.subtitle}</p>` : nothing}
         ${t.author ? html`<p class="book-by">${t.author}</p>` : nothing}
+        ${isStudyEdition(t) ? html`<p class="book-tier"><a class="study-badge" href="/about/#two-editions"><span class="study-badge-mark" aria-hidden="true">◆</span><span>Annotated Study Edition</span><span class="study-badge-what">What is this?</span></a></p>` : nothing}
         ${!t.lead.length || t.description[0]?.startsWith(t.lead[0]) ? nothing
           : html`<div class="book-lead">${t.lead.map(p => html`<p>${p}</p>`)}</div>`}
         <p class="actions">
@@ -1010,14 +1011,84 @@ const siteLinked = (p: string) => prose(p).flatMap(part => typeof part === "stri
     ? html`<a href=${LINK_URLS[seg]} rel="noopener">${seg}</a>` : seg)
   : part);
 
+function editionsGuide(): TemplateResult {
+  return html`<section class="editions" aria-labelledby="two-editions">
+    <div class="ed-head">
+      <h2 id="two-editions">Two kinds of editions</h2>
+      <p class="ed-lead">Lérins Press publishes public-domain works in two editorial tiers. Flagship Annotated Study Editions are built for deep historical and textual reference. Annotated Editions are built for clean, unobstructed reading. Both are retypeset from named printed editions with original divisions preserved. The difference is the depth of apparatus printed beside the text.</p>
+    </div>
+    <div class="ed-grid">
+      <section class="ed-card ed-card-study" aria-labelledby="tier-study">
+        <p class="ed-kicker">Flagship reference tier</p>
+        <h3 id="tier-study">Annotated Study Edition</h3>
+        <p class="ed-sub">Built around original-language lexicons, patristic and ancient witnesses, and a cited scholarly bibliography.</p>
+        <div class="ed-plates">
+          <button type="button" class="ed-plate" data-zoom-src="/aplus/books-of-enoch/01-hero.webp" data-zoom-hd="/aplus/books-of-enoch/01-hero-hd.webp" data-zoom-alt="The Books of Enoch front cover showing the Annotated Study Edition line" data-zoom-caption="The Books of Enoch, Annotated Study Edition cover">
+            <img src="/aplus/books-of-enoch/01-hero.webp" width="1464" height="906" alt="The Books of Enoch front cover showing the Annotated Study Edition line" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="ed-plate" data-zoom-src="/aplus/books-of-enoch/03-on-the-page.webp" data-zoom-hd="/aplus/books-of-enoch/03-on-the-page-hd.webp" data-zoom-alt="Sample page from The Books of Enoch showing the text, Church Fathers commentary, and manuscript scholarship" data-zoom-caption="On the page in The Books of Enoch: text, patristic reception, and manuscript variants">
+            <img src="/aplus/books-of-enoch/03-on-the-page.webp" width="1464" height="906" alt="Sample page from The Books of Enoch showing the text, Church Fathers commentary, and manuscript scholarship" loading="lazy" decoding="async">
+          </button>
+        </div>
+        <p class="ed-example"><a href="/titles/books-of-enoch/">The Books of Enoch</a> · click either plate to zoom</p>
+        <ul class="ed-list">
+          <li>Original-language notes checked against Greek, Latin, Hebrew, Ethiopic, or Old English lexicons</li>
+          <li>Citations to the Church Fathers, the Greek Septuagint, the Latin Vulgate, and named modern scholarship</li>
+          <li>Multi-part introduction, section headnotes, and a Works Cited bibliography in the back</li>
+          <li>Includes Lérins Hidden Books, Church Fathers, The Natural Law Reader, the Shakespeare study volumes, the Reformation readers and Calvin's Institutes, and the ancient Classics study editions</li>
+        </ul>
+      </section>
+      <section class="ed-card" aria-labelledby="tier-reading">
+        <p class="ed-kicker">Reading tier</p>
+        <h3 id="tier-reading">Annotated Edition</h3>
+        <p class="ed-sub">A clean reading text with an historical introduction and concise footnotes that stay out of the reader's way.</p>
+        <div class="ed-plates">
+          <button type="button" class="ed-plate" data-zoom-src="/aplus/phantastes-and-lilith/01-hero.webp" data-zoom-hd="/aplus/phantastes-and-lilith/01-hero-hd.webp" data-zoom-alt="Phantastes and Lilith by George MacDonald front cover showing the Annotated Edition line" data-zoom-caption="Phantastes · Lilith, Annotated Edition cover">
+            <img src="/aplus/phantastes-and-lilith/01-hero.webp" width="1464" height="906" alt="Phantastes and Lilith by George MacDonald front cover showing the Annotated Edition line" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="ed-plate" data-zoom-src="/aplus/phantastes-and-lilith/01-spread-01.webp" data-zoom-hd="/aplus/phantastes-and-lilith/01-spread-01-hd.webp" data-zoom-alt="Open book spread from Phantastes and Lilith showing clean reading pages with concise footnotes at the bottom" data-zoom-caption="Inside Phantastes · Lilith: unobstructed reading pages with brief notes on unfamiliar words and period references">
+            <img src="/aplus/phantastes-and-lilith/01-spread-01.webp" width="2000" height="1514" alt="Open book spread from Phantastes and Lilith showing clean reading pages with concise footnotes at the bottom" loading="lazy" decoding="async">
+          </button>
+        </div>
+        <p class="ed-example"><a href="/titles/phantastes-and-lilith/">Phantastes · Lilith</a> · click either plate to zoom</p>
+        <ul class="ed-list">
+          <li>Complete text retypeset from a named historic edition, with original pagination in the margin where standard</li>
+          <li>Historical introduction placing the author, date, and occasion of the work</li>
+          <li>Short footnotes identifying Scripture references, historical figures, and unfamiliar words</li>
+          <li>Includes Newman's collected works, Lérins Devotions, Chesterton, MacDonald, and standard Classics</li>
+        </ul>
+      </section>
+    </div>
+    <div class="ed-spot">
+      <h3>How to tell them apart when buying</h3>
+      <p class="ed-spot-lead">Amazon places (Annotated) at the end of the title on both tiers under its public-domain listing rules. Three checks on the cover and product page show immediately which tier a book belongs to.</p>
+      <div class="ed-cues">
+        <div class="ed-cue">
+          <h4>On the front cover</h4>
+          <p>Study editions print "Annotated Study Edition" on the cover below the title or subtitle. Reading editions print "Annotated Edition" or "Annotated".</p>
+        </div>
+        <div class="ed-cue">
+          <h4>In the listing and back matter</h4>
+          <p>Study editions include a Selected Works Cited list on this site and in the back of the book naming the lexicons and scholarship cited. Reading editions carry a shorter description with no scholarly bibliography.</p>
+        </div>
+        <div class="ed-cue">
+          <h4>In the sample pages</h4>
+          <p>Open Look Inside or the plates below the cover. Study editions show multi-layer notes, original-language terms, and patristic or manuscript citations at the foot of the page. Reading editions show lighter, single-layer notes.</p>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
 function about(cat: Catalogue): TemplateResult {
   const { press } = cat;
   return html`
     <article class="prose">
       <h1 tabindex="-1">About the press</h1>
       ${press.about.map(p => html`<p>${siteLinked(p)}</p>`)}
-      <p class="about-close"><a href="/#books">See the books of ${press.name}</a></p>
-    </article>`;
+    </article>
+    ${editionsGuide()}
+    <p class="about-close"><a href="/#books">See the books of ${press.name}</a></p>`;
 }
 
 function missing(): TemplateResult {

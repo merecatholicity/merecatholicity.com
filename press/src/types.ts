@@ -125,6 +125,9 @@ export interface Title {
   /** Empty for a work with no one author (the Didache, a confession). */
   author: string;
   format: string;
+  /** Editorial tier label ("Annotated Study Edition" for flagship study editions, "Annotated Edition"
+   *  for standard reading editions). When omitted, `isStudyEdition` classifies built and planned tiers. */
+  editionLabel?: "Annotated Study Edition" | "Annotated Edition";
   /** A workbook, ruled to write in (the journaling editions): its paperback button reads "Buy
    *  Workbook". */
   workbook?: true;
@@ -249,6 +252,44 @@ export const saleLink = (t: Pick<Title, "amazon" | "hardcover" | "kindle">): str
 /** An interior spread image under content/aplus/ (render_spreads.py always names it "-spread-"):
  *  drives the "Look inside" ribbon, the "Inside the book" slide label, and the 4000 px HD zoom check. */
 export const isSpreadSrc = (src: string): boolean => /-spread-/.test(src);
+
+const STUDY_COLLECTIONS = new Set([
+  "old-world-library",
+  "lerins-hidden-books",
+  "lerins-fathers",
+  "lerins-natural-law",
+]);
+const STUDY_AMERICA_PARTS = new Set(["destiny", "philosophers", "founding"]);
+const NON_STUDY_REFORMATION = new Set([
+  "grace-abounding-to-the-chief-of-sinners",
+  "the-pilgrims-progress",
+  "morning-and-evening",
+  "all-of-grace-around-the-wicket-gate",
+]);
+const STUDY_CLASSICS = new Set([
+  "hamlet-othello-king-lear-macbeth",
+  "romeo-and-juliet-julius-caesar-the-merchant-of-venice",
+  "a-midsummer-nights-dream-twelfth-night-much-ado-about-nothing-the-tempest",
+  "the-iliad",
+  "the-odyssey",
+  "the-republic",
+  "meditations",
+  "the-divine-comedy",
+]);
+
+/** Whether a title is a flagship Annotated Study Edition (built or planned) across all three
+ *  storefronts. An explicit `editionLabel` wins; otherwise collection, part, and upgrade-queue
+ *  rules decide so every current and planned study edition carries the badge. */
+export function isStudyEdition(t: Pick<Title, "slug" | "collection" | "editionLabel">): boolean {
+  if (t.editionLabel) return t.editionLabel === "Annotated Study Edition";
+  const col = t.collection?.slug;
+  if (!col) return false;
+  if (STUDY_COLLECTIONS.has(col)) return true;
+  if (col === "lerins-america") return STUDY_AMERICA_PARTS.has(t.collection!.part);
+  if (col === "lerins-reformation") return !NON_STUDY_REFORMATION.has(t.slug);
+  if (col === "lerins-classics") return STUDY_CLASSICS.has(t.slug);
+  return false;
+}
 
 /** The words of an A+ plate: the module's headline (set in the wordmark's Cinzel, so the build holds
  *  it to content/fonts/cinzel-chars.txt), its second headline, and its body. */

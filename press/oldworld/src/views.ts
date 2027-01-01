@@ -1,7 +1,7 @@
 // Every page of Old World Library as lit-html templates: Illuminated Folio & Forged Bronze.
 import { html, nothing, type TemplateResult } from "lit";
 import { keyed } from "lit/directives/keyed.js";
-import { isSpreadSrc, saleLink, type Catalogue, type Collection, type Part, type Route, type ScheduleItem, type ScheduleWeek, type Title } from "../../src/types.ts";
+import { isSpreadSrc, isStudyEdition, saleLink, type Catalogue, type Collection, type Part, type Route, type ScheduleItem, type ScheduleWeek, type Title } from "../../src/types.ts";
 
 export const collectionOf = (t: Title, cat: Catalogue): Collection | undefined =>
   t.collection && cat.press.collections.find(c => c.slug === t.collection!.slug);
@@ -577,6 +577,7 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
         <h1 tabindex="-1">${t.title}</h1>
         ${t.subtitle ? html`<p class="book-sub">${t.subtitle}</p>` : nothing}
         ${t.author ? html`<p class="book-by">${t.author}</p>` : nothing}
+        ${isStudyEdition(t) ? html`<p class="book-tier"><a class="study-badge" href="/about/#two-editions"><span class="study-badge-mark" aria-hidden="true">◆</span><span>Annotated Study Edition</span><span class="study-badge-what">What is this?</span></a></p>` : nothing}
         ${!t.lead.length || t.description[0]?.startsWith(t.lead[0]) ? nothing
           : html`<div class="book-lead">${t.lead.map(p => html`<p>${p}</p>`)}</div>`}
         <p class="actions">${buy(t)}</p>
@@ -639,6 +640,75 @@ const siteLinked = (p: string) => prose(p).flatMap(part => typeof part === "stri
     ? html`<a href=${LINK_URLS[seg]} rel="noopener">${seg}</a>` : seg)
   : part);
 
+function editionsGuide(): TemplateResult {
+  return html`<section class="editions" aria-labelledby="two-editions">
+    <div class="ed-head">
+      <h2 id="two-editions">Two kinds of editions</h2>
+      <p class="ed-lead">Old World Library carries texts in two editorial tiers. Flagship Annotated Study Editions are built for philological and historical work. Annotated Editions are cross-shelved from Lérins Press for clean, direct reading. Both print named translations and editions with clear typography. The difference is the depth of apparatus printed beside the text.</p>
+    </div>
+    <div class="ed-grid">
+      <section class="ed-card ed-card-study" aria-labelledby="tier-study">
+        <p class="ed-kicker">Flagship reference tier</p>
+        <h3 id="tier-study">Annotated Study Edition</h3>
+        <p class="ed-sub">Built around original-language lexicons, Vulgate and Septuagint witnesses, and cited specialist scholarship.</p>
+        <div class="ed-plates">
+          <button type="button" class="ed-plate" data-zoom-src="/aplus/beowulf-heroic-poems/01-hero.webp" data-zoom-hd="/aplus/beowulf-heroic-poems/01-hero-hd.webp" data-zoom-alt="Beowulf and the Old English Heroic Poems front cover showing the Annotated Study Edition line" data-zoom-caption="Beowulf and the Old English Heroic Poems, Annotated Study Edition cover">
+            <img src="/aplus/beowulf-heroic-poems/01-hero.webp" width="1464" height="906" alt="Beowulf and the Old English Heroic Poems front cover showing the Annotated Study Edition line" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="ed-plate" data-zoom-src="/aplus/beowulf-heroic-poems/02-on-the-page.webp" data-zoom-hd="/aplus/beowulf-heroic-poems/02-on-the-page-hd.webp" data-zoom-alt="Sample page from Beowulf showing facing Old English verse, revised prose, and Bosworth-Toller lexical notes" data-zoom-caption="On the page in Beowulf: facing Old English Klaeber text, modern prose, and lexical footnotes">
+            <img src="/aplus/beowulf-heroic-poems/02-on-the-page.webp" width="1464" height="906" alt="Sample page from Beowulf showing facing Old English verse, revised prose, and Bosworth-Toller lexical notes" loading="lazy" decoding="async">
+          </button>
+        </div>
+        <p class="ed-example"><a href="/titles/beowulf-heroic-poems/">Beowulf and the Old English Heroic Poems</a> · click either plate to zoom</p>
+        <ul class="ed-list">
+          <li>Lexical notes checked against Bosworth-Toller, Klaeber, Liddell-Scott-Jones, Lewis and Short, Cleasby-Vigfusson, or Monier-Williams</li>
+          <li>Biblical allusions traced to the Latin Vulgate and Greek Septuagint alongside patristic and medieval reception</li>
+          <li>Historic translator notes separated from the editors' commentary, with a collapsible Selected Works Cited list</li>
+          <li>Includes every core Old World Library title, Lérins Hidden Books, The Natural Law Reader, and the cross-shelved ancient, medieval, and Shakespeare study editions</li>
+        </ul>
+      </section>
+      <section class="ed-card" aria-labelledby="tier-reading">
+        <p class="ed-kicker">Reading tier</p>
+        <h3 id="tier-reading">Annotated Edition</h3>
+        <p class="ed-sub">A clean reading text in a classic translation with an historical introduction and concise footnotes.</p>
+        <div class="ed-plates">
+          <button type="button" class="ed-plate" data-zoom-src="/aplus/don-quixote/01-hero.webp" data-zoom-hd="/aplus/don-quixote/01-hero-hd.webp" data-zoom-alt="Don Quixote by Miguel de Cervantes front cover showing the Annotated Edition line" data-zoom-caption="Don Quixote, Annotated Edition cover">
+            <img src="/aplus/don-quixote/01-hero.webp" width="1464" height="906" alt="Don Quixote by Miguel de Cervantes front cover showing the Annotated Edition line" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="ed-plate" data-zoom-src="/aplus/don-quixote/03-on-the-page.webp" data-zoom-hd="/aplus/don-quixote/03-on-the-page-hd.webp" data-zoom-alt="Sample page from Don Quixote showing John Ormsby's translation and concise editors' notes on Castilian customs" data-zoom-caption="On the page in Don Quixote: John Ormsby's translation with concise notes on Spanish arms, customs, and feasts">
+            <img src="/aplus/don-quixote/03-on-the-page.webp" width="1464" height="906" alt="Sample page from Don Quixote showing John Ormsby's translation and concise editors' notes on Castilian customs" loading="lazy" decoding="async">
+          </button>
+        </div>
+        <p class="ed-example"><a href="/titles/don-quixote/">Don Quixote</a> · click either plate to zoom</p>
+        <ul class="ed-list">
+          <li>Complete work in a named classic translation, preserving the translator's own footnotes where present</li>
+          <li>Concise historical introduction placing the author, period, and translation</li>
+          <li>Short editors' footnotes clarifying foreign terms, historical customs, and references without crowding the page</li>
+          <li>Includes cross-shelved Lérins Press reading editions such as Don Quixote, Newman, and Chesterton</li>
+        </ul>
+      </section>
+    </div>
+    <div class="ed-spot">
+      <h3>How to tell them apart when buying</h3>
+      <p class="ed-spot-lead">Amazon places (Annotated) at the end of the title on both tiers under its public-domain listing rules. Three checks on the cover and product page show immediately which tier a book belongs to.</p>
+      <div class="ed-cues">
+        <div class="ed-cue">
+          <h4>On the front cover</h4>
+          <p>Study editions print "Annotated Study Edition" on the cover below the title or subtitle. Reading editions print "Annotated Edition" or "Annotated".</p>
+        </div>
+        <div class="ed-cue">
+          <h4>In the listing and back matter</h4>
+          <p>Study editions include a Selected Works Cited list on this site and in the back of the book naming the lexicons and modern scholarship cited. Reading editions carry a shorter description with no scholarly bibliography.</p>
+        </div>
+        <div class="ed-cue">
+          <h4>In the sample pages</h4>
+          <p>Open Look Inside or the plates below the cover. Study editions show multi-layer lexical, textual, and patristic notes at the foot of the page. Reading editions show lighter, single-layer notes.</p>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
 function about(cat: Catalogue): TemplateResult {
   const { press } = cat;
   return html`
@@ -646,8 +716,9 @@ function about(cat: Catalogue): TemplateResult {
       <h1 tabindex="-1">About ${press.name}</h1>
       ${press.about.map(p => html`<p>${siteLinked(p)}</p>`)}
       <blockquote class="motto"><p>${press.motto.english}</p><cite>${press.motto.source}</cite></blockquote>
-      <p class="about-close"><a href="/#books">Browse the catalogue</a></p>
-    </article>`;
+    </article>
+    ${editionsGuide()}
+    <p class="about-close"><a href="/#books">Browse the catalogue</a></p>`;
 }
 
 function missing(): TemplateResult {
