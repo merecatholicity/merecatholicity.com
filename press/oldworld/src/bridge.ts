@@ -1,16 +1,8 @@
 // The Natural Law floating publisher's slip, large desktop @handle homepage preview card,
 // and cross-house link helper. Self-contained for Old World Library (press_split.test.ts).
 
-const KEY = "oldworld-nl-slip";
 const DELAY = 1200;
 const DESKTOP = "(min-width: 721px) and (hover: hover) and (pointer: fine)";
-
-const readClosed = (): boolean => {
-  try { return sessionStorage.getItem(KEY) === "closed"; } catch { return false; }
-};
-const writeClosed = () => {
-  try { sessionStorage.setItem(KEY, "closed"); } catch { /* stay quiet */ }
-};
 
 /** Open sister-house links in a new tab on desktop, same tab on mobile; rewrite to sibling localhost ports locally. */
 function syncHouseLinks(root: ParentNode) {
@@ -40,14 +32,18 @@ function syncHouseLinks(root: ParentNode) {
 }
 
 const slip = () => document.querySelector<HTMLElement>(".nl-slip");
+const isNaturalLawPage = () => /^\/(?:titles\/natural-law-|collections\/natural-law(?:\/|$))/.test(location.pathname);
 let state: "waiting" | "open" | "closed" = "waiting";
-let bandInView = false;
 let hidePreviewNow = () => {};
 
 const sync = (kept = false) => {
+  if (isNaturalLawPage()) {
+    state = "closed";
+    hidePreviewNow();
+  }
   const el = slip();
   if (!el) return;
-  const show = state === "open" && !bandInView;
+  const show = state === "open" && !isNaturalLawPage();
   el.classList.toggle("is-open", show);
   if (kept && show) el.classList.add("is-kept");
   if (!show) hidePreviewNow();
@@ -55,7 +51,6 @@ const sync = (kept = false) => {
 
 const close = () => {
   state = "closed";
-  writeClosed();
   hidePreviewNow();
   sync();
 };
@@ -88,12 +83,6 @@ function bindMentionPreviews() {
         `<p class="nl-preview-tag"></p>` +
         `<p class="nl-preview-hint">Click to open Volume 1 ↗</p>` +
       `</div>`;
-    card.addEventListener("pointerenter", () => clearTimeout(hideTimer));
-    card.addEventListener("pointerleave", e => {
-      const to = e.relatedTarget as Element | null;
-      if (to && active && active.contains(to)) return;
-      scheduleHide();
-    });
     document.body.append(card);
     return card;
   };
@@ -108,10 +97,18 @@ function bindMentionPreviews() {
   };
   hidePreviewNow = hide;
 
+  /** The zone that keeps the preview alive: the preview itself plus the card/group containing the active link. */
+  const inKeepZone = (node: EventTarget | null) => {
+    if (!(node instanceof Element)) return false;
+    if (card?.contains(node)) return true;
+    const owner = active?.closest(".nl-slip, .nl-also") ?? active;
+    return !!(owner && owner.contains(node));
+  };
+
   const scheduleHide = () => {
     clearTimeout(showTimer);
     clearTimeout(hideTimer);
-    hideTimer = window.setTimeout(hide, 240);
+    hideTimer = window.setTimeout(hide, 450);
   };
 
   const showFor = (el: HTMLAnchorElement) => {
@@ -120,6 +117,9 @@ function bindMentionPreviews() {
     if (!imgSrc) return;
     clearTimeout(hideTimer);
     const c = ensure();
+    const compact = !!el.closest(".nl-bridge");
+    c.classList.toggle("is-compact", compact);
+    c.dataset.site = el.dataset.previewSite ?? "";
     c.href = el.href;
     const shot = c.querySelector<HTMLElement>(".nl-preview-shot")!;
     shot.style.backgroundColor = el.dataset.previewBg ?? "";
@@ -130,24 +130,53 @@ function bindMentionPreviews() {
     c.querySelector(".nl-preview-tag")!.textContent = el.dataset.previewTag ?? "";
     c.classList.add("is-show");
     c.setAttribute("aria-hidden", "false");
+    if (compact) {
+      const r = el.getBoundingClientRect();
+      const cw = c.offsetWidth || Math.round(window.innerWidth * 0.35);
+      const ch = c.offsetHeight || Math.round(cw * 0.68);
+      const pad = 16;
+      const left = Math.max(pad, Math.min(window.innerWidth - cw - pad, Math.round(r.left)));
+      let top = r.bottom + 10;
+      if (top + ch > window.innerHeight - pad && r.top - ch - 10 >= pad) top = r.top - ch - 10;
+      c.style.left = `${left}px`;
+      c.style.top = `${Math.max(pad, Math.round(top))}px`;
+    } else {
+      c.style.left = "";
+      c.style.top = "";
+    }
   };
 
   document.addEventListener("pointerover", e => {
     const el = (e.target as Element).closest?.<HTMLAnchorElement>("a.nl-mention[data-preview-img]");
-    if (!el) return;
-    clearTimeout(hideTimer);
-    if (el === active) return;
-    active = el;
-    clearTimeout(showTimer);
-    showTimer = window.setTimeout(() => { if (active === el) showFor(el); }, 90);
+    if (el) {
+      clearTimeout(hideTimer);
+      if (el === active && card?.classList.contains("is-show")) return;
+      active = el;
+      clearTimeout(showTimer);
+      // Swap immediately if already open, slight 90ms intent delay on first open
+      const delay = card?.classList.contains("is-show") ? 0 : 90;
+      showTimer = window.setTimeout(() => { if (active === el) showFor(el); }, delay);
+      return;
+    }
+    if (!active) return;
+    if (inKeepZone(e.target)) {
+      clearTimeout(hideTimer);
+    } else if (card?.classList.contains("is-show")) {
+      scheduleHide();
+    } else {
+      clearTimeout(showTimer);
+      active = null;
+    }
   });
   document.addEventListener("pointerout", e => {
     if (!active) return;
-    const from = (e.target as Element).closest?.("a.nl-mention");
-    if (from !== active) return;
-    const to = e.relatedTarget as Element | null;
-    if (to && (active.contains(to) || card?.contains(to))) return;
-    scheduleHide();
+    const to = e.relatedTarget;
+    if (to && inKeepZone(to)) { clearTimeout(hideTimer); return; }
+    if (!to) scheduleHide();
+  });
+  document.addEventListener("click", e => {
+    if (!card?.classList.contains("is-show")) return;
+    if (!inKeepZone(e.target)) hide();
   });
   document.addEventListener("focusin", e => {
     const el = (e.target as Element).closest?.<HTMLAnchorElement>("a.nl-mention[data-preview-img]");
@@ -157,8 +186,7 @@ function bindMentionPreviews() {
   });
   document.addEventListener("focusout", e => {
     if (!active) return;
-    const to = e.relatedTarget as Element | null;
-    if (to && (active.contains(to) || card?.contains(to))) return;
+    if (inKeepZone(e.relatedTarget)) return;
     if ((e.target as Element).closest?.("a.nl-mention") === active) scheduleHide();
   });
   document.addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
@@ -169,36 +197,32 @@ export function bindBridge() {
   matchMedia(DESKTOP).addEventListener("change", () => syncHouseLinks(document));
   bindMentionPreviews();
   document.addEventListener("click", e => {
-    if (!(e.target as Element).closest?.(".nl-slip-close")) return;
-    close();
+    const target = e.target as Element;
+    if (target.closest?.(".nl-slip-close, .nl-slip-title a, .nl-slip-fan")) {
+      close();
+      return;
+    }
+    const link = target.closest?.<HTMLAnchorElement>("a[href]");
+    if (link && link.origin === location.origin && /^\/(?:titles\/natural-law-|collections\/natural-law(?:\/|$))/.test(link.pathname)) {
+      close();
+    }
   });
+  window.addEventListener("popstate", () => sync(true));
   document.addEventListener("keydown", e => {
     const el = slip();
     if (e.key === "Escape" && el?.classList.contains("is-open")) close();
   });
 
-  // Hide the floating slip while the full in-page Natural Law bridge band is on screen.
-  const io = new IntersectionObserver(entries => {
-    bandInView = entries.some(e => e.isIntersecting);
-    sync();
-  }, { threshold: 0.15 });
-
-  const observeBand = () => {
-    io.disconnect();
-    const band = document.querySelector(".nl-bridge");
-    if (band) io.observe(band);
-    else { bandInView = false; sync(true); }
-  };
-  observeBand();
-
   const app = document.getElementById("app");
   if (app) {
     new MutationObserver(() => {
       syncHouseLinks(app);
-      observeBand();
       sync(true);
     }).observe(app, { childList: true, subtree: true });
   }
-  if (readClosed()) { state = "closed"; return; }
+  if (isNaturalLawPage()) {
+    close();
+    return;
+  }
   setTimeout(open, DELAY);
 }

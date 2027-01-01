@@ -767,25 +767,21 @@ const NL_VOLUMES = [
     vol: "Volume I", span: "441 B.C. to A.D. 228", title: "The Ancient Foundations",
     authors: "Sophocles, Plato, Aristotle, Cicero, Roman Jurists",
     cover: "natural-law-ancient-foundations",
-    house: "Old World Library", href: "/titles/natural-law-ancient-foundations/", external: false,
   },
   {
     vol: "Volume II", span: "A.D. 57 to 1593", title: "The Christian Inheritance",
     authors: "Augustine, Isidore, Gratian, Thomas Aquinas, Hooker",
     cover: "natural-law-christian-inheritance",
-    house: "Lérins Press", href: "https://lerinspress.com/titles/natural-law-christian-inheritance/", external: true,
   },
   {
     vol: "Volume III", span: "1512 to 1758", title: "Natural Law and the Rights of Peoples",
     authors: "Vitoria, Las Casas, Suárez, Grotius, Pufendorf, Locke",
     cover: "natural-law-rights-of-peoples",
-    house: "Lérins Press", href: "https://lerinspress.com/titles/natural-law-rights-of-peoples/", external: true,
   },
   {
     vol: "Volume IV", span: "1215 to 1798", title: "Natural Law and Constitutional Government",
     authors: "Magna Carta, Montesquieu, Blackstone, Federalist, Wilson",
     cover: "natural-law-constitutional-government",
-    house: "American Paperbacks", href: "https://americanpaperbacks.com/titles/natural-law-constitutional-government/", external: true,
   },
 ];
 
@@ -799,24 +795,20 @@ function bridgeBand(): TemplateResult {
         <div class="nl-also">
           <p class="nl-also-label">Also available from:</p>
           <div class="nl-also-list">
-            <a class="nl-mention" href="https://lerinspress.com/titles/natural-law-ancient-foundations/" data-house-link data-preview-img="/oldworld/brand/preview-lerins.webp" data-preview-bg="#0f1113" data-preview-name="Lérins Press" data-preview-handle="LerinsPress.com" data-preview-tag="The publishing arm of Mere Catholicity" rel="noopener">LerinsPress.com</a>
-            <a class="nl-mention" href="https://americanpaperbacks.com/titles/natural-law-ancient-foundations/" data-house-link data-preview-img="/oldworld/brand/preview-america.webp" data-preview-bg="#ffffff" data-preview-name="American Paperbacks" data-preview-handle="AmericanPaperbacks.com" data-preview-tag="From Jamestown to the Moon" rel="noopener">AmericanPaperbacks.com</a>
+            <a class="nl-mention" href="https://lerinspress.com/titles/natural-law-ancient-foundations/" data-house-link data-preview-site="lerins" data-preview-img="/oldworld/brand/preview-lerins.webp" data-preview-bg="#0f1113" data-preview-name="Lérins Press" data-preview-handle="LerinsPress.com" data-preview-tag="The publishing arm of Mere Catholicity" rel="noopener">LerinsPress.com</a>
+            <a class="nl-mention" href="https://americanpaperbacks.com/titles/natural-law-ancient-foundations/" data-house-link data-preview-site="america" data-preview-img="/oldworld/brand/preview-america.webp" data-preview-bg="#ffffff" data-preview-name="American Paperbacks" data-preview-handle="AmericanPaperbacks.com" data-preview-tag="From Jamestown to the Moon" rel="noopener">AmericanPaperbacks.com</a>
           </div>
         </div>
-      </div>
-      <div class="nl-bridge-cta">
-        <a class="nl-btn" href="/titles/natural-law-ancient-foundations/">Start with Volume 1</a>
       </div>
     </div>
     <ol class="nl-bridge-grid">
       ${NL_VOLUMES.map(v => html`<li class="nl-bridge-card">
-        <a class="nl-bridge-link" href=${v.href} data-house-link=${v.external ? "" : nothing} rel=${v.external ? "noopener" : nothing}>
+        <a class="nl-bridge-link" href="/titles/${v.cover}/">
           <img class="nl-bridge-cover" src="/covers/${v.cover}-360.webp" width="180" height="270" alt="Cover of ${v.title}" loading="lazy" decoding="async">
           <span class="nl-bridge-meta">
             <span class="nl-bridge-vol">${v.vol} · ${v.span}</span>
             <span class="nl-bridge-name">${v.title}</span>
             <span class="nl-bridge-authors">${v.authors}</span>
-            <span class="nl-bridge-house">${v.house}${v.external ? " ↗" : ""}</span>
           </span>
         </a>
       </li>`)}
@@ -837,8 +829,8 @@ function bridgeSlip(): TemplateResult {
       <div class="nl-slip-mentions">
         <p class="nl-also-label">Also available from:</p>
         <div class="nl-mention-stack">
-          <a class="nl-mention" href="https://lerinspress.com/titles/natural-law-ancient-foundations/" data-house-link data-preview-img="/oldworld/brand/preview-lerins.webp" data-preview-bg="#0f1113" data-preview-name="Lérins Press" data-preview-handle="LerinsPress.com" data-preview-tag="The publishing arm of Mere Catholicity" rel="noopener">LerinsPress.com</a>
-          <a class="nl-mention" href="https://americanpaperbacks.com/titles/natural-law-ancient-foundations/" data-house-link data-preview-img="/oldworld/brand/preview-america.webp" data-preview-bg="#ffffff" data-preview-name="American Paperbacks" data-preview-handle="AmericanPaperbacks.com" data-preview-tag="From Jamestown to the Moon" rel="noopener">AmericanPaperbacks.com</a>
+          <a class="nl-mention" href="https://lerinspress.com/titles/natural-law-ancient-foundations/" data-house-link data-preview-site="lerins" data-preview-img="/oldworld/brand/preview-lerins.webp" data-preview-bg="#0f1113" data-preview-name="Lérins Press" data-preview-handle="LerinsPress.com" data-preview-tag="The publishing arm of Mere Catholicity" rel="noopener">LerinsPress.com</a>
+          <a class="nl-mention" href="https://americanpaperbacks.com/titles/natural-law-ancient-foundations/" data-house-link data-preview-site="america" data-preview-img="/oldworld/brand/preview-america.webp" data-preview-bg="#ffffff" data-preview-name="American Paperbacks" data-preview-handle="AmericanPaperbacks.com" data-preview-tag="From Jamestown to the Moon" rel="noopener">AmericanPaperbacks.com</a>
         </div>
       </div>
     </div>
