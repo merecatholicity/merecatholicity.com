@@ -9609,7 +9609,7 @@
   {
     "slug": "state-ratification-debates",
     "title": "That Precious Jewel",
-    "subtitle": "The State Ratification Debates of Virginia, New York, Massachusetts and North Carolina, with the Pennsylvania Dissent and the Forms of Ratification, 1787–1791",
+    "subtitle": "From the State Ratification Debates of Virginia, New York, Massachusetts and North Carolina, with the Pennsylvania Dissent and the Forms of Ratification, 1787–1791",
     "author": "Patrick Henry, James Madison and Others",
     "format": "Paperback",
     "listed": "2026-11-27",
@@ -9620,13 +9620,15 @@
       "part": "founding"
     },
     "lead": [
-      "After Philadelphia adjourned in secret, the Constitution still had to survive open floor fights across the states, where Patrick Henry challenged \"We, the people,\" plain Massachusetts farmers faced down Boston lawyers, and North Carolina voted no until amendments came first."
+      "In the summer of 1788 the states argued over the new Constitution in their own conventions. At Richmond Patrick Henry and George Mason spoke against it, and James Madison and Edmund Randolph spoke for it."
     ],
     "description": [
-      "Signing the Constitution in Philadelphia on 17 September 1787 proved nothing until nine states ratified it in elected conventions where critics attacked it in broad daylight. In Richmond in June 1788, Patrick Henry rose as \"a sentinel over their rights, liberty, and happiness\" to demand who authorized \"We, the people, instead of, We, the states\" while George Mason attacked direct taxes and Edmund Randolph and James Madison fought back day by day until Virginia voted 89 to 79, twenty articles of rights in hand, and Henry promised to live as \"a peaceable citizen.\"",
-      "The same fight raged across four more states. At Poughkeepsie, Melancton Smith demanded a House large enough for \"the middling class of life\" beside \"the natural aristocracy\" against Alexander Hamilton and John Lansing. In Boston, Amos Singletary distrusted \"these lawyers and men of learning, and moneyed men, that talk so finely\" before ploughman Jonathan Smith won over his \"brother ploughjoggers\" in a 187 to 168 vote, while the Pennsylvania minority published fourteen dissenting amendments and North Carolina refused to ratify without a declaration of rights first.",
-      "Each day's debates appear whole from Jonathan Elliot's second edition of 1836 as reprinted in 1907, with the Pennsylvania <i>Address and Reasons of Dissent</i> whole from McMaster and Stone (1888) and every state's form of ratification and proposed amendments from 1787 to 1791.",
-      "This book is No. 48 of Lérins America."
+      "In June 1788 the Virginia convention met at Richmond to decide whether to ratify the new Constitution. On the first day of debate Patrick Henry asked of the men who had framed it, \"What right had they to say, <i>We, the people?</i>\" The next day he said of liberty, \"give us that precious jewel, and you may take every thing else!\" George Mason also spoke against the Constitution, and James Monroe asked for amendments before any vote to ratify. James Madison, Edmund Randolph and George Nicholas spoke for it. On 25 June Virginia ratified by 89 votes to 79. \"Yet I will be a peaceable citizen,\" Henry had said before the vote.",
+      "In the Massachusetts convention at Boston, Amos Singletary distrusted the \"lawyers, and men of learning, and moneyed men, that talk so finely,\" and Jonathan Smith, a farmer, rose to answer him. In the New York convention at Poughkeepsie, Melancton Smith and Alexander Hamilton disputed whether a House of sixty-five members could speak for three million people. Twenty-one members of the Pennsylvania convention published their reasons for voting no, with the fourteen propositions they had offered there. North Carolina put off ratifying and asked for a declaration of rights and amendments first.",
+      "The book prints Virginia's debates of 2 to 9 June and 24 to 27 June, New York's of 20 and 21 June, Massachusetts's of 25 January and North Carolina's of 1 to 4 August. Each of these days is printed whole, and the other days of the four conventions are left out. The forms by which the states ratified come last, from Delaware's of December 1787 to Vermont's of January 1791, with the amendments that Massachusetts, South Carolina, New Hampshire, New York and Rhode Island asked for. Virginia's and North Carolina's amendments are printed under 27 June and 1 August. The debates and the forms follow the second edition of Jonathan Elliot's <i>Debates</i> (Washington, 1836). The Pennsylvania address follows the <i>Pennsylvania Packet</i> of 18 December 1787.",
+      "With speeches by William Grayson, James Innes, the elder John Tyler, Zachariah Johnson, John Dawson, Francis Corbin, George Wythe, Benjamin Harrison, Adam Stephen, William Ronald, John Lansing, John Williams, Robert R. Livingston, George Clinton, Fisher Ames, Theophilus Parsons, Tristram Dalton, Nathaniel Gorham, William Widgery, James Neal, James Iredell, William R. Davie, Samuel Spencer, Willie Jones, Nathan Bryan and others. Robert Whitehill, John Smilie, William Findley and eighteen more signed the Pennsylvania address.",
+      "This book is No. 48 of American Paperbacks.",
+      "Historical primary-source edition for study and reference. The texts appear as originally written and reflect the views of their authors and era, not those of the publisher."
     ],
     "contents": [
       {
@@ -9691,16 +9693,28 @@
       {
         "items": [
           "Glossary",
-          "Index"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on the ratifying conventions and the men in them",
-      "A note on the text and on how the debates were taken down",
-      "Notes on persons, places, offices, events and the words of the time",
-      "A glossary",
-      "An index of speakers and subjects"
+      "A new introduction on the fight to ratify the Constitution in 1787 and 1788",
+      "A headnote to each day of debate, the Pennsylvania address and the state forms",
+      "More than 1,500 notes on people, places, laws, events and older words",
+      "A glossary of some 600 names and terms",
+      "An index of Scripture"
+    ],
+    "backCover": "state-ratification-debates-back",
+    "gallery": [
+      {
+        "src": "aplus/state-ratification-debates/01-spread-01.webp",
+        "alt": "Pages 138 and 139: Edmund Randolph speaking at Richmond on 6 June 1788, with notes on the case of Josiah Philips"
+      },
+      {
+        "src": "aplus/state-ratification-debates/02-spread-02.webp",
+        "alt": "Pages 238 and 239: Patrick Henry on the navigation of the Mississippi, 9 June 1788, with notes on the votes in Congress"
+      }
     ]
   },
   {
