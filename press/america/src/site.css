@@ -1450,8 +1450,9 @@ a.house-item:hover { border-color: var(--accent); color: var(--ink); }
 .house-name { font: 0.98rem/1.25 var(--font-serif); color: var(--accent); }
 .house-desc { font: 0.84rem/1.4 var(--font-serif); color: var(--muted-c); }
 
-/* Study edition tier badge on title pages, linking straight to /about/#two-editions. */
+/* Study edition tier badge on title pages and category heads, linking straight to /about/#two-editions. */
 .book-tier { margin: 12px 0 4px; }
+.shelf-tier { margin: 0 0 10px; }
 .study-badge {
   display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px;
   padding: 6px 12px; border: 1px solid var(--accent);

@@ -37,7 +37,20 @@ export function cutCatalogue(cat: Catalogue, site: Site): Catalogue {
   const here = new Set(titles.map(t => t.slug));
   for (const slug of site.featured)
     if (!here.has(slug)) throw new Error(`site: featured "${slug}" is no title of its collections`);
-  // No release schedule and no recommendation shelves: those are the press's.
+  // Share the one release schedule across all three storefronts without duplicating schedule.json:
+  // carry only the title strings for scheduled slugs outside this storefront's cut.
+  const allBySlug = new Map(cat.titles.map(t => [t.slug, t.title]));
+  const scheduleTitles: Record<string, string> = {};
+  if (cat.schedule) {
+    for (const w of cat.schedule.weeks) {
+      for (const it of [...w.hardcover, ...w.paper]) {
+        if (!here.has(it.slug) && !scheduleTitles[it.slug]) {
+          const name = allBySlug.get(it.slug);
+          if (name) scheduleTitles[it.slug] = name;
+        }
+      }
+    }
+  }
   return {
     press: {
       ...site, collections, recommended: [], affiliate: { tag: "", thanks: [] },
@@ -47,5 +60,7 @@ export function cutCatalogue(cat: Catalogue, site: Site): Catalogue {
       ...(cat.press.home ? { home: cat.press.home.filter(s => here.has(s)) } : {}),
     },
     titles,
+    ...(cat.schedule ? { schedule: cat.schedule } : {}),
+    ...(Object.keys(scheduleTitles).length ? { scheduleTitles } : {}),
   };
 }

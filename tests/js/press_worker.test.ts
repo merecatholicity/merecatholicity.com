@@ -20,9 +20,12 @@ const path = async (url: string) => (await ask(url)).text();
 
 test('the host picks the storefront', async () => {
   assert.equal(await path('https://lerinspress.com/titles/x/'), '/titles/x/');
+  assert.equal(await path('https://lerinspress.com/sitemap.xml'), '/sitemap.xml');
   assert.equal(await path('https://americanpaperbacks.com/titles/x/'), '/_america/titles/x/');
+  assert.equal(await path('https://americanpaperbacks.com/sitemap.xml'), '/_america/sitemap.xml');
   assert.equal(await path('https://americanpaperbacks.com/'), '/_america/');
   assert.equal(await path('https://oldworldlibrary.com/titles/x/'), '/_oldworld/titles/x/');
+  assert.equal(await path('https://oldworldlibrary.com/sitemap.xml'), '/_oldworld/sitemap.xml');
   assert.equal(await path('https://oldworldlibrary.com/'), '/_oldworld/');
 });
 
@@ -61,7 +64,7 @@ test("American Paperbacks' old shelf addresses go to its one page, and the press
 });
 
 test("the press's old address, printed in the books, goes to the same page", async () => {
-  for (const p of ['/', '/titles/x/?a=1', '/schedule/', '/rss.xml']) {
+  for (const p of ['/', '/titles/x/?a=1', '/schedule/', '/sitemap.xml']) {
     const r = await ask('https://press.merecatholicity.com' + p);
     assert.deepEqual([r.status, r.headers.get('Location')], [301, 'https://lerinspress.com' + p]);
   }

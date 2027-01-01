@@ -958,8 +958,9 @@ main > .filter:first-child { margin-top: 18px; }
 .colophon .mark { height: 64px; }
 .colophon-name { margin: 6px 0 0; font: 500 0.95rem var(--font-caps); letter-spacing: 0.1em; color: var(--gold); }
 .colophon-links { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font: 0.85rem var(--font-sans); }
-.colophon-links a { display: inline-flex; align-items: center; min-height: 24px; color: var(--faint); text-decoration: none; }
-.colophon-links a:hover { color: var(--ink); }
+.colophon-links a, .colophon-search { display: inline-flex; align-items: center; min-height: 24px; color: var(--faint); text-decoration: none; }
+.colophon-search { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.colophon-links a:hover, .colophon-search:hover { color: var(--ink); }
 
 @media (max-width: 720px) {
   .slide { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 22px; padding: 28px 20px 30px; }
@@ -1485,8 +1486,11 @@ a.house-item:hover { border-color: var(--gold); color: var(--ink); }
 .house-name { font: 500 0.94rem/1.25 var(--font-caps); color: var(--gold); }
 .house-desc { font: 0.82rem/1.4 var(--font-sans); color: var(--muted-c); }
 
-/* Study edition tier badge on title pages, linking straight to /about/#two-editions. */
+/* Study edition tier badge on title pages and category heads, linking straight to /about/#two-editions. */
 .book-tier { margin: 12px 0 4px; }
+.shelf-tier { margin: 0 0 10px; }
+.shelf-tier-part { margin: 28px 0 8px; }
+.collection-intro .shelf-tier { margin: 14px 0 0; }
 .study-badge {
   display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px;
   padding: 6px 12px; border: 1px solid color-mix(in srgb, var(--gold) 58%, var(--rule));

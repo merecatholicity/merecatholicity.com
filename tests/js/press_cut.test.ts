@@ -43,24 +43,29 @@ test('the cut holds only its collections, and stands on its own', () => {
   assert.equal(JSON.stringify(whole), before, 'the press keeps its own catalogue whole');
 });
 
-test("another shelf's pages are no pages here", () => {
+test("another shelf's pages are no pages here, while the shared schedule renders with Lérins links", () => {
   for (const t of whole.titles) {
     const mine = inCut(t);
     assert.equal(routeOf(`/titles/${t.slug}/`, cat).kind, mine ? 'title' : 'missing', t.slug);
   }
   assert.equal(routeOf('/collections/newman/', cat).kind, 'missing');
-  assert.equal(routeOf('/schedule/', cat).kind, 'missing');
+  assert.equal(routeOf('/privacy/', cat).kind, 'missing');
+  assert.equal(routeOf('/terms/', cat).kind, 'missing');
+  assert.equal(routeOf('/schedule/', cat).kind, 'schedule');
+  const sched = flat(page({ kind: 'schedule' }, cat));
+  assert.ok(sched.includes('href="/titles/the-founding-documents/"'), 'local book links locally');
+  assert.ok(sched.includes('href="https://lerinspress.com/titles/beowulf-heroic-poems/"'), 'other-imprint book links to Lérins Press');
 });
 
-test('the footer is Books, About, Contact and Search, and the press keeps its own', () => {
+test('all three footers carry Books, About, Contact, Release schedule, Sitemap, Search, and merecatholicity.com', () => {
   const doors = (s: string) => [...s.matchAll(/<(?:a|button)[^>]*>([^<]+)</g)].map(m => m[1].trim());
-  assert.deepEqual(doors(footer(cat)), ['Books', 'About', 'Contact', 'Search']);
-  const own = footer(whole, pressPage);
-  assert.ok(doors(own).includes('Privacy') && !own.includes('colophon-search'));
+  const expected = ['Books', 'About', 'Contact', 'Release schedule', 'Sitemap', 'Search', 'merecatholicity.com'];
+  assert.deepEqual(doors(footer(cat)), expected);
+  assert.deepEqual(doors(footer(whole, pressPage)), expected);
 });
 
 test('its words are its own file, whole, and the press\'s words are nowhere in it', () => {
-  for (const k of ['name', 'tagline', 'motto', 'about', 'privacy', 'terms', 'parent'] as const) assert.deepEqual(cat.press[k], view[k], k);
+  for (const k of ['name', 'tagline', 'motto', 'about', 'parent'] as const) assert.deepEqual(cat.press[k], view[k], k);
   const renamed = cutCatalogue(whole, { ...view, name: 'Other', collections: view.collections.map(c => ({ ...c, name: 'Shelf' })) });
   assert.equal(renamed.press.name, 'Other');
   assert.ok(renamed.press.collections.every(c => c.name === 'Shelf' && c.parts.length));

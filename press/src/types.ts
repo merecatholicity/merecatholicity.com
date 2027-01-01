@@ -12,9 +12,6 @@ export interface Press {
   parent: { name: string; url: string };
   motto: { latin: string; english: string; source: string };
   about: string[];
-  /** The privacy policy's and the terms' paragraphs (/privacy/, /terms/). */
-  privacy: string[];
-  terms: string[];
   /** The press's own accounts (none yet): the footer's links and the JSON-LD sameAs. */
   social: { name: string; url: string }[];
   /** The titles the home page's carousel shows, in order, by slug. */
@@ -227,14 +224,15 @@ export interface Catalogue {
   titles: Title[];
   /** The release schedule, when content/schedule.json is there. */
   schedule?: Schedule;
+  /** Title text for scheduled books outside a sister storefront's own cut, so all three sites
+   *  render the one shared schedule.json without duplicating data. */
+  scheduleTitles?: Record<string, string>;
 }
 
 export type Route =
   | { kind: "home" }
   | { kind: "about" }
   | { kind: "contact" }
-  | { kind: "privacy" }
-  | { kind: "terms" }
   | { kind: "schedule" }
   | { kind: "collection"; collection: Collection }
   | { kind: "recs"; shelf: Recommendations }

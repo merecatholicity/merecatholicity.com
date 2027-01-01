@@ -126,8 +126,6 @@ export function pathOf(route: Route): string {
     case "home": return "/";
     case "about": return "/about/";
     case "contact": return "/contact/";
-    case "privacy": return "/privacy/";
-    case "terms": return "/terms/";
     case "schedule": return "/schedule/";
     case "title": return `/titles/${route.title.slug}/`;
     default: return "/404.html";
@@ -139,8 +137,6 @@ export function routeOf(path: string, cat: Catalogue): Route {
   if (p === "/") return { kind: "home" };
   if (p === "/about/") return { kind: "about" };
   if (p === "/contact/") return { kind: "contact" };
-  if (p === "/privacy/") return { kind: "privacy" };
-  if (p === "/terms/") return { kind: "terms" };
   if (p === "/schedule/" && cat.schedule) return { kind: "schedule" };
   const m = /^\/titles\/([a-z0-9-]+)\/$/.exec(p);
   const title = m ? cat.titles.find(t => t.slug === m[1]) : undefined;
@@ -174,12 +170,10 @@ export function metaOf(route: Route, cat: Catalogue): Meta {
       return { title: `About · ${press.name}`, description: aboutLead, path: "/about/", image: OG_IMAGE };
     case "contact":
       return { title: `Contact · ${press.name}`, description: aboutLead, path: "/contact/", image: OG_IMAGE };
-    case "privacy":
-      return { title: `Privacy policy · ${press.name}`, description: press.privacy[0], path: "/privacy/", image: OG_IMAGE };
-    case "terms":
-      return { title: `Terms of use · ${press.name}`, description: press.terms[0], path: "/terms/", image: OG_IMAGE };
     case "schedule":
-      return { title: `Release schedule · ${press.name}`, description: `Upcoming releases of ${press.name}.`, path: "/schedule/", image: OG_IMAGE };
+      return { title: `Release schedule · ${press.name}`,
+        description: "When each new book across Lérins Press, American Paperbacks, and Old World Library is expected, week by week. Every date is an estimate.",
+        path: "/schedule/", image: OG_IMAGE };
     case "title": {
       const t = route.title;
       const c = collectionOf(t, cat);
@@ -331,13 +325,20 @@ const anchor = (id: string, name: string) => html`<a class="anchor" href="#${id}
   aria-label="Copy link to ${name}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path
   d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></a>`;
 
-const section = (x: Section) => html`<section class="collection" aria-labelledby=${x.id}>
+const studyBadge = (label = "Annotated Study Edition") => html`<a class="study-badge" href="/about/#two-editions"><span class="study-badge-mark" aria-hidden="true">◆</span><span>${label}</span><span class="study-badge-what">What is this?</span></a>`;
+
+const section = (x: Section) => {
+  const own = x.slots.filter(s => s.t.collection?.slug === x.c.slug);
+  const isStudySection = own.length > 0 && own.every(s => isStudyEdition(s.t));
+  return html`<section class="collection" aria-labelledby=${x.id}>
   <div class="shelf-head-wrap">
+    ${isStudySection ? html`<p class="shelf-tier">${studyBadge("Annotated Study Edition Series")}</p>` : nothing}
     <div class="head-line head-line-c"><h2 class="collection-head" id=${x.id}>${x.name}</h2>${anchor(x.id, x.name)}</div>
     ${x.tagline ? html`<p class="collection-tag">${x.tagline}</p>` : nothing}
   </div>
   ${run(x.slots, cut(x))}
 </section>`;
+};
 
 const searchButton = (cls: string) => html`<button class=${cls} type="button" data-search aria-label="Search books"
   aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
@@ -577,7 +578,7 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
         <h1 tabindex="-1">${t.title}</h1>
         ${t.subtitle ? html`<p class="book-sub">${t.subtitle}</p>` : nothing}
         ${t.author ? html`<p class="book-by">${t.author}</p>` : nothing}
-        ${isStudyEdition(t) ? html`<p class="book-tier"><a class="study-badge" href="/about/#two-editions"><span class="study-badge-mark" aria-hidden="true">◆</span><span>Annotated Study Edition</span><span class="study-badge-what">What is this?</span></a></p>` : nothing}
+        ${isStudyEdition(t) ? html`<p class="book-tier">${studyBadge()}</p>` : nothing}
         ${!t.lead.length || t.description[0]?.startsWith(t.lead[0]) ? nothing
           : html`<div class="book-lead">${t.lead.map(p => html`<p>${p}</p>`)}</div>`}
         <p class="actions">${buy(t)}</p>
@@ -757,13 +758,17 @@ function schedulePage(cat: Catalogue): TemplateResult {
   const bySlug = new Map(cat.titles.map(t => [t.slug, t]));
   const lane = (items: ScheduleItem[], fmt: "hardcover" | "paper") => items.length ? html`<ul class="sched-list">
     ${items.map(it => {
-      const t = bySlug.get(it.slug)!;
-      const out = it.out || (!it.volume && !!(fmt === "hardcover" ? t.hardcover : (t.amazon || t.kindle)));
+      const local = bySlug.get(it.slug);
+      const title = local?.title ?? cat.scheduleTitles?.[it.slug] ?? it.slug;
+      const out = it.out || (!!local && !it.volume && !!(fmt === "hardcover" ? local.hardcover : (local.amazon || local.kindle)));
       const prepared = !out && !!it.prepared;
-      return html`<li class=${out ? "sched-out" : prepared ? "sched-prepared" : nothing}><a href="/titles/${t.slug}/">${t.title}</a>${
+      const link = local
+        ? html`<a href="/titles/${it.slug}/">${title}</a>`
+        : html`<a href="https://lerinspress.com/titles/${it.slug}/" data-house-link rel="noopener">${title}</a>`;
+      return html`<li class=${out ? "sched-out" : prepared ? "sched-prepared" : nothing}>${link}${
         it.volume ? html`<span class="sched-vol">, ${it.volume}</span>` : nothing}${
-        out ? html` <span class="sched-done">Released</span>`
-          : prepared ? html` <span class="sched-prep">Prepared</span>` : nothing}</li>`;
+        out ? html` <span class="sched-done">✓ Released</span>`
+          : prepared ? html` <span class="sched-prep">✓ Prepared</span>` : nothing}</li>`;
     })}</ul>` : html`<p class="sched-none">None this week</p>`;
   const months: ScheduleWeek[][] = [];
   for (const w of s.weeks) {
@@ -772,10 +777,19 @@ function schedulePage(cat: Catalogue): TemplateResult {
   }
   return html`<article class="prose schedule">
     <h1 tabindex="-1">Release schedule</h1>
-    <p class="sched-meta"><span>Revised ${longDate(s.revised)}</span></p>
+    <p>Two new hardcovers and two new paperbacks, each paperback with its Kindle edition, most weeks:
+      when each book across Lérins Press, American Paperbacks, and Old World Library is expected, and which are out.</p>
+    <p class="sched-note"><strong>Every date here is our best estimate.</strong> A release can move:
+      each book waits on Amazon's review, and on other things outside our control.</p>
+    <p class="sched-meta"><a class="sched-jump" href="#main" hidden>Go to this week</a>
+      <span>Revised ${longDate(s.revised)}</span></p>
     ${months.map(ws => html`<section class="sched-month" aria-labelledby="m-${ws[0].week.slice(0, 7)}">
       <h2 id="m-${ws[0].week.slice(0, 7)}">${monthName(ws[0].week)}</h2>
-      ${ws.map(w => html`<div class="sched-week" id="w-${w.week}" data-week=${w.week}>
+      ${ws.map(w => html`${w.week === s.fuzzyFrom ? html`<div class="sched-fuzzy" role="note">
+        <hr>
+        <p><strong>Further ahead, the dates loosen.</strong> From here on each week is a rougher
+          estimate, and the order may well change as the press's plans grow.</p>
+      </div>` : nothing}<div class="sched-week" id="w-${w.week}" data-week=${w.week}>
         <h3 class="sched-date">Week of ${weekName(w.week)}</h3>
         <div class="sched-lane"><h4>Hardcover</h4>${lane(w.hardcover, "hardcover")}</div>
         <div class="sched-lane"><h4>Paperback and Kindle</h4>${lane(w.paper, "paper")}</div>
@@ -784,19 +798,12 @@ function schedulePage(cat: Catalogue): TemplateResult {
   </article>`;
 }
 
-const plain = (title: string, paras: string[]) => html`<article class="prose legal">
-  <h1 tabindex="-1">${title}</h1>
-  ${paras.map(p => html`<p>${p}</p>`)}
-</article>`;
-
 export function page(route: Route, cat: Catalogue, shown = FIRST_SECTIONS): TemplateResult {
   const { press } = cat;
   const body = route.kind === "home" ? home(cat, shown)
     : route.kind === "title" ? titlePage(route.title, cat)
     : route.kind === "about" ? about(cat)
     : route.kind === "contact" ? contact()
-    : route.kind === "privacy" ? plain("Privacy policy", press.privacy)
-    : route.kind === "terms" ? plain("Terms of use", press.terms)
     : route.kind === "schedule" ? schedulePage(cat)
     : missing();
   const here = (...k: Route["kind"][]) => k.includes(route.kind) ? "page" : nothing;
@@ -828,8 +835,11 @@ export function page(route: Route, cat: Catalogue, shown = FIRST_SECTIONS): Temp
       <p class="colophon-name">${press.name}</p>
       <p class="colophon-parent">An imprint of <a href=${press.parent.url} data-house-link rel="noopener">${press.parent.name}</a></p>
       ${press.lead ? html`<p class="colophon-lead">${press.lead}</p>` : nothing}
-      <nav class="colophon-links" aria-label="Footer">${links()}<button
-        type="button" class="colophon-search" data-search>Search</button></nav>
+      <nav class="colophon-links" aria-label="Footer">${links()}
+        <a href="/schedule/" aria-current=${here("schedule")}>Release schedule</a>
+        <a href="/sitemap.xml">Sitemap</a>
+        <button type="button" class="colophon-search" data-search>Search</button>
+        <a href="https://merecatholicity.com" rel="noopener">merecatholicity.com</a></nav>
     </footer>`;
 }
 
@@ -860,6 +870,7 @@ function bridgeBand(): TemplateResult {
   return html`<section class="nl-bridge" aria-labelledby="natural-law-bridge">
     <div class="nl-bridge-head">
       <div>
+        <p class="shelf-tier">${studyBadge("Annotated Study Edition Series")}</p>
         <p class="nl-bridge-kicker">Four-volume study set</p>
         <h2 class="nl-bridge-title" id="natural-law-bridge">The Natural Law Reader</h2>
         <p class="nl-bridge-lead">How Sophocles, Aristotle, and Cicero built a law above kings that outlived Rome, entered Aquinas, and shaped the American Founding.</p>

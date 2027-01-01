@@ -31,12 +31,9 @@ class PressFeed(unittest.TestCase):
         for s in PRESS_JSON["featured"]:
             self.assertIn(s, slugs, f"featured {s!r} is not in titles.json")
 
-    def test_feed_carries_only_titles_on_sale(self):
-        self.assertRegex(BUILD, r"const onSale = titles\.filter\(t => saleLink\(t\) && t\.released\)")
-        self.assertIn("${onSale.map(item).join", BUILD)
-        self.assertNotIn("${titles.map(item)", BUILD)
-        self.assertIn("<pubDate>${rfc822(t.released!)}</pubDate>", BUILD)
-        self.assertTrue(re.search(r'<guid isPermaLink="false">\$\{link\}#available</guid>', BUILD))
+    def test_sitemap_is_built_and_rss_is_dropped(self):
+        self.assertIn('writeFileSync(join(DIST, "sitemap.xml")', BUILD)
+        self.assertNotIn("rss.xml", BUILD)
 
     def test_any_format_puts_a_title_on_sale(self):
         types = (PRESS / "src/types.ts").read_text(encoding="utf-8")
