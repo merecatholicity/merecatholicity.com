@@ -11,7 +11,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { nothing, type TemplateResult } from 'lit';
 import { page, plainText, prose, jsonLd, setOf } from '../../press/src/views.ts';
-import { saleLink, type Catalogue, type Press, type Schedule, type Title } from '../../press/src/types.ts';
+import { isStudyEdition, saleLink, type Catalogue, type Press, type Schedule, type Title } from '../../press/src/types.ts';
 import { applyRelease, normalizeAmazonUrl, validateCatalogue } from '../../press/src/validate.ts';
 
 const isTemplate = (v: unknown): v is TemplateResult => typeof v === 'object' && v !== null && 'strings' in v;
@@ -720,4 +720,31 @@ test('backCover switcher, cover zoom button, and publisher gallery validate and 
   const badAlt = makeValidCatalogue();
   badAlt.titles[0]!.gallery = [{ src: 'aplus/v1/01-hero.webp', alt: '   ' }];
   assert.throws(() => validateCatalogue(badAlt), /needs a single-line alt/);
+});
+
+test('study edition badge renders on built and planned study editions and links to /about/#two-editions', () => {
+  const root = join(dirname(fileURLToPath(import.meta.url)), '../../press');
+  const titles = JSON.parse(readFileSync(join(root, 'content/titles.json'), 'utf8')) as Title[];
+  const bySlug = new Map(titles.map(t => [t.slug, t]));
+
+  for (const slug of [
+    'books-of-enoch', 'beowulf-heroic-poems', 'the-founding-documents', 'god-shall-enlarge-japheth',
+    'philosophers-an-appeal-to-heaven', 'natural-law-ancient-foundations', 'the-commonitory',
+    'the-iliad', 'meditations', 'calvin-institutes', 'hamlet-othello-king-lear-macbeth',
+  ]) {
+    assert.equal(isStudyEdition(bySlug.get(slug)!), true, `${slug} should be a study edition`);
+  }
+  for (const slug of [
+    'phantastes-and-lilith', 'journals-of-lewis-and-clark', 'don-quixote',
+    'newman-oxford-sermons', 'the-pilgrims-progress', 'heretics-and-orthodoxy',
+  ]) {
+    assert.equal(isStudyEdition(bySlug.get(slug)!), false, `${slug} should not be a study edition`);
+  }
+
+  const studyTitle: Title = { ...book, slug: 'books-of-enoch', collection: { slug: 'lerins-hidden-books', no: 1, part: 'ot' } };
+  const studyHtml = flat(page({ kind: 'title', title: studyTitle }, { ...cat, titles: [studyTitle] })).replace(/\s+/g, ' ');
+  assert.match(studyHtml, /<a class="study-badge" href="\/about\/#two-editions">.*?Annotated Study Edition/);
+
+  const readingHtml = flat(page({ kind: 'title', title: book }, cat)).replace(/\s+/g, ' ');
+  assert.doesNotMatch(readingHtml, /class="study-badge"/);
 });
