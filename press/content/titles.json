@@ -10385,22 +10385,23 @@
       "note": "The Journey Edition, First Part, 1831 to 1835"
     },
     "lead": [
-      "Two young French magistrates sailed to Newport in 1831 to inspect American prisons, rode from Quebec to New Orleans in nine months, and produced both the sharpest portrait of the early Republic and a raw travel record rarely printed beside it."
+      "The first part of Democracy in America, published in 1835, whole, with sixteen pieces from or about Tocqueville's journey of 1831 and 1832."
     ],
     "description": [
-      "In May 1831, twenty-five-year-old Alexis de Tocqueville and his friend Gustave de Beaumont stepped off a ship at Newport on a French government assignment to inspect American prisons. Over the next nine months the two magistrates traveled from New York and Boston to the Great Lakes and Quebec, down the Ohio and the Mississippi to New Orleans, and back across the South to Washington. Out of that scramble of stagecoaches, steamboats, and interviews came the first part of <i>Democracy in America</i> (Paris, 1835), tracing the Puritan roots of New England, town meetings, courts, newspapers, parties, the tyranny of the majority over public opinion, and the fate of the three races sharing the continent.",
-      "Most editions leave Tocqueville floating in midair, cut off from the muddy roads and conversations that built his argument. This volume prints the 1835 text whole beside the journey itself, including Tocqueville's field notebooks, his letters home from Sing Sing, Memphis, and the Chesapeake (among them his Christmas Day 1831 letter watching Choctaws cross the Mississippi), Jared Sparks's essay on Massachusetts towns written for Tocqueville, prison interviews with Philadelphia inmates and Sing Sing builder Elam Lynds, Beaumont's Ohio diary and drawings, and Beaumont's full study of enslaved and free Black Americans from his novel <i>Marie</i>.",
-      "The treatise follows Henry Reeve's translation as revised by Francis Bowen against the last edition revised in Tocqueville's lifetime, restoring a passage of the Author's Introduction that Bowen dropped. Notebooks and letters previously available only in French appear in new English translations by the Editors.",
-      "This book is No. 56 of Lérins America."
+      "This first of two volumes prints the whole first part of <i>Democracy in America</i>, published in Paris in 1835, with sixteen pieces from or about the author's journey of 1831 and 1832. The second part, of 1840, is in Volume 2.",
+      "In May 1831 Alexis de Tocqueville, a French magistrate of twenty-five, landed at Newport with his friend Gustave de Beaumont. They had a commission to study American prisons, and they wished to see how a democracy lived. In nine months they went from New York to the Great Lakes and Quebec, and through New England to Philadelphia and Baltimore. They went down the Ohio until ice stopped them, by land through Kentucky and Tennessee to Memphis, down the Mississippi to New Orleans, and by way of Norfolk to Washington.",
+      "Tocqueville begins with the land and the settlers of New England. He finds the rule of the people first in the township, and writes that \"town-meetings are to liberty what primary schools are to science.\" Chapters follow on the judges, the Constitution, parties, newspapers and elections. He warns of the tyranny of the majority, asks what happens to a man who disagrees with it and what restrains its power, and looks at lawyers, juries, religion and the habits of the people. The last chapter is on the three races of the country. He describes the removal of the Indians and the condition of the Black people, slave and free. A traveler going down the Ohio, with Kentucky on one bank and free soil on the other, he writes, \"may be said to sail between liberty and servitude.\" He also weighs whether the Union will last.",
+      "The journey pieces show some of what he saw and heard. His notes from September 1831 to January 1832 record talks with John Quincy Adams, William Ellery Channing and Charles Carroll of Carrollton. He questions convicts in their cells at Philadelphia, and with Beaumont he asks Elam Lynds, who built Sing Sing, how he kept order there. On Christmas Day 1831 he tells his mother how a band of Choctaws came to the landing at Memphis on their way to the country west of the Mississippi. Jared Sparks's paper on the towns of Massachusetts was written at the two travelers' request. Beaumont gives an account of the journey with his diary of December 1831, and his long note on the slaves and the free people of color comes from his novel <i>Marie</i>.",
+      "The first part is in Henry Reeve's translation as revised by Francis Bowen, from the edition of 1863, with Tocqueville's own notes. A paragraph of his Introduction that Bowen left out is restored in a new translation. Fifteen pictures from prints and paintings include views of Boston, Washington, Cincinnati and New Orleans. A map of North America published in 1841 is printed before the first chapter.",
+      "This book is No. 56 of American Paperbacks.",
+      "Historical primary-source edition for study and reference. The texts appear as originally written and reflect the views of their authors and era, not those of the publisher."
     ],
     "contents": [
       {
         "part": "",
         "items": [
           "Introduction",
-          "A Note on the Text and the Translation",
-          "The Journey at a Glance: The Route and a Timeline, 1831–1832",
-          "List of Illustrations"
+          "The Journey at a Glance: The Route and a Timeline, 1831–1832"
         ]
       },
       {
@@ -10470,16 +10471,30 @@
         "part": "",
         "items": [
           "Glossary",
-          "Index"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on Tocqueville, Beaumont, the journey and the book",
-      "New English translations of notebooks and letters printed only in French",
-      "A note on the text and the editions Tocqueville revised",
-      "A timeline of the journey keyed to the chapters, and the route on a map",
-      "Notes on the people, places, laws and words, a glossary and an index"
+      "A new introduction on how the first part came to be written and what it argues",
+      "New translations of journey notes, ten letters and Beaumont on slavery",
+      "More than 1,000 notes on people, places, laws, events and words",
+      "A headnote to each of the journey pieces",
+      "A map of the whole route and a timeline of the journey",
+      "A glossary of nearly 700 names and terms",
+      "An index of Scripture"
+    ],
+    "backCover": "democracy-in-america-1-back",
+    "gallery": [
+      {
+        "src": "aplus/democracy-in-america-1/01-spread-01.webp",
+        "alt": "Pages 158 and 159, Chapter VIII on the jurisdiction of the federal courts, with the notes at the foot"
+      },
+      {
+        "src": "aplus/democracy-in-america-1/02-spread-02.webp",
+        "alt": "Pages 280 and 281, Chapter XVI on trial by jury as a political institution, with the notes at the foot"
+      }
     ]
   },
   {
