@@ -5715,25 +5715,37 @@
       "part": "awakening"
     },
     "lead": [
-      "Expelled from Yale and dying of tuberculosis at twenty-nine, young missionary David Brainerd left private diaries of loneliness, failure, and forest rides among the Delawares that Jonathan Edwards turned into the most influential spiritual biography of its century."
+      "David Brainerd was expelled from Yale College, went as a missionary to the Mahicans and the Delawares, and died at twenty-nine in the house of Jonathan Edwards, who made this book from his diary."
     ],
     "description": [
-      "David Brainerd never meant to become a legend. Born at Haddam, Connecticut, in 1718 and expelled from Yale in 1742 for an unguarded remark about a tutor during the Great Awakening, he was commissioned by the Society in Scotland for Propagating Christian Knowledge to preach along the colonial frontier. He rode alone through wet woods to live among the Mahicans at Kaunaumeek in New York and the Delawares in Pennsylvania and Crossweeksung, New Jersey, where in 1745 and 1746 scores of his hearers embraced Christianity. Wrecked by tuberculosis, he reached Jonathan Edwards's home in Northampton in 1747 and died there in October at twenty-nine.",
-      "Brainerd left his private diaries to Edwards, who published <i>An Account of the Life of the Late Reverend Mr. David Brainerd</i> at Boston in 1749 with connecting narrative and closing reflections. Nothing is airbrushed, so Brainerd's black depressions, his bouts of doubt, his hunger, his struggles to preach through interpreters, and his long vigils of prayer appear beside the sudden breakthrough at Crossweeksung. Generations of later missionaries, William Carey and Henry Martyn among them, carried this book into the field.",
-      "This edition prints Edwards's original 1749 volume whole, with his preface and closing reflections, keeping the first text instead of the enlarged 1822 edition followed by most later reprints.",
-      "This book is No. 4 of Lérins America."
+      "Jonathan Edwards made this book from the diary of David Brainerd, a young missionary to the Delaware Indians. About six o'clock on a November night in 1744, Brainerd lost his way in the wilderness as he made for the Delaware River. He was ill and cold, and for about three hours he wandered over rocks and mountains and through swamps before he found a house. \"Such Fatigues and Hardships as these serve to wean me more from the Earth,\" he wrote in his diary. He was twenty-six and had been expelled from Yale College. He died of consumption at twenty-nine in Edwards's house at Northampton, Massachusetts, and left Edwards his papers.",
+      "The book came out in 1749. Edwards printed many of the entries, cut long stretches down to short summaries in brackets, and added his own account of Brainerd's last months. The diary follows Brainerd to Kaunaumeek, a Mahican settlement between Stockbridge and Albany, where he lodged at first on \"a little Heap of Straw.\" It goes on to the Forks of the Delaware, to the Susquehanna, and to Crosweeksung in New Jersey, where a congregation of Delaware Christians gathered around him from the summer of 1745.",
+      "Brainerd wrote for his own use, and he put down his despair with the rest. Of his first evening at Kaunaumeek he wrote, \"I seemed to have no God to go to.\" Three years later, when he had given up the thought of a settled home, he \"longed to burn out in one continued Flame for God.\"",
+      "In his preface Edwards names two imperfections in Brainerd, a proneness to melancholy and a habit of working beyond his strength. In the Appendix he sets Brainerd's religion against that of people who trusted in visions and voices, and he argues that Brainerd's life bears out \"the Doctrines of Grace.\" John Wesley published an extract of the book in 1768. In 1792 William Carey named Brainerd and John Eliot, who had both preached to American Indians, in his tract on the duty of Christians to work for the conversion of the heathen, and the next year he sailed for Bengal. Henry Martyn read Brainerd on the voyage to Calcutta in 1806.",
+      "The text is that of the first edition (Boston, 1749), in its own spelling and capitals, with Edwards's preface and notes, three papers and ten letters of Brainerd's, and the Appendix. The editors' notes are new and are kept apart from Edwards's own. Brainerd's <i>Journal</i> of 1745 and 1746, which tells most of what happened at Crosweeksung, was printed as a separate book and is not included here.",
+      "This book is No. 4 of American Paperbacks."
     ],
     "points": [
-      "A new introduction on Brainerd’s life and mission and Edwards’s purpose",
-      "Notes on the persons, places and peoples Brainerd names",
-      "Notes on the society that sent him and the dispute that cost him his degree",
-      "A glossary of names and old words",
+      "A new introduction on Brainerd, Edwards and how the diary became a book",
+      "More than 1,500 notes on people, places, Scripture and old words",
+      "A glossary of some 400 names and terms",
       "An index of Scripture"
     ],
     "alsoIn": [
       {
         "collection": "lerins-devotions",
         "part": "protestant"
+      }
+    ],
+    "backCover": "the-life-of-david-brainerd-back",
+    "gallery": [
+      {
+        "src": "aplus/the-life-of-david-brainerd/01-spread-01.webp",
+        "alt": "Pages 154 and 155, from Part VI, Brainerd's diary of June 1744 at the Forks of the Delaware, with notes on the Delaware languages and his interpreter Moses Tatamy"
+      },
+      {
+        "src": "aplus/the-life-of-david-brainerd/02-spread-02.webp",
+        "alt": "Pages 316 and 317, from Part VIII, the last entries of the diary in October 1747 and Edwards's account of Brainerd's words to Jerusha Edwards, with Edwards's notes and the editors'"
       }
     ]
   },
