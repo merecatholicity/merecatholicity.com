@@ -839,7 +839,7 @@ export function page(route: Route, cat: Catalogue, shown = FIRST_SECTIONS): Temp
         <a href="/schedule/" aria-current=${here("schedule")}>Release schedule</a>
         <a href="/sitemap.xml">Sitemap</a>
         <button type="button" class="colophon-search" data-search>Search</button>
-        <a href="https://merecatholicity.com" rel="noopener">merecatholicity.com</a></nav>
+        <a href="https://merecatholicity.com" rel="noopener">Mere Catholicity Project</a></nav>
     </footer>`;
 }
 

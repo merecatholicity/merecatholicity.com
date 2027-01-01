@@ -57,9 +57,9 @@ test("another shelf's pages are no pages here, while the shared schedule renders
   assert.ok(sched.includes('href="https://lerinspress.com/titles/beowulf-heroic-poems/"'), 'other-imprint book links to Lérins Press');
 });
 
-test('all three footers carry Books, About, Contact, Release schedule, Sitemap, Search, and merecatholicity.com', () => {
+test('all three footers carry Books, About, Contact, Release schedule, Sitemap, Search, and Mere Catholicity Project', () => {
   const doors = (s: string) => [...s.matchAll(/<(?:a|button)[^>]*>([^<]+)</g)].map(m => m[1].trim());
-  const expected = ['Books', 'About', 'Contact', 'Release schedule', 'Sitemap', 'Search', 'merecatholicity.com'];
+  const expected = ['Books', 'About', 'Contact', 'Release schedule', 'Sitemap', 'Search', 'Mere Catholicity Project'];
   assert.deepEqual(doors(footer(cat)), expected);
   assert.deepEqual(doors(footer(whole, pressPage)), expected);
 });
