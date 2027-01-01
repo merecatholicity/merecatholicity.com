@@ -1621,7 +1621,8 @@
      "slug": "philosophers-a-pattern-laid-up-in-heaven"
     },
     {
-     "slug": "philosophers-law-is-the-master-whom-they-own"
+     "slug": "philosophers-law-is-the-master-whom-they-own",
+     "prepared": true
     }
    ]
   },
@@ -2893,7 +2894,8 @@
    "week": "2029-05-28",
    "hardcover": [
     {
-     "slug": "philosophers-law-is-the-master-whom-they-own"
+     "slug": "philosophers-law-is-the-master-whom-they-own",
+     "prepared": true
     },
     {
      "slug": "philosophers-an-appeal-to-heaven"
