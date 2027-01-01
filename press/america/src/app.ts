@@ -7,7 +7,7 @@ import { render } from "lit";
 import { hydrate } from "@lit-labs/ssr-client";
 import type { Catalogue, Route } from "../../src/types.ts";
 import { bindContact } from "./contact.ts";
-import { bindSignup } from "./signup.ts";
+import { bindBridge } from "./bridge.ts";
 import { bindCarousel } from "./carousel.ts";
 import { bindMode } from "./mode.ts";
 import { bindChipSpy } from "./chipspy.ts";
@@ -22,7 +22,7 @@ import { FIRST_SECTIONS, headTags, metaOf, nav, page, routeOf, sections, section
 
 const root = document.getElementById("app");
 bindContact();
-bindSignup();
+bindBridge();
 bindAnchors();
 bindCover();
 bindLightbox();

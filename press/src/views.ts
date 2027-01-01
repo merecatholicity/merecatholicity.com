@@ -638,7 +638,7 @@ function home(cat: Catalogue, shown: number): TemplateResult {
       <p class="motto-source">${press.motto.source}</p>
     </section>
     ${featured(cat)}
-    ${signup()}
+    ${bridgeBand()}
     <h2 class="rule-head rule-head-books" id="books"><span>The books of Lérins Press</span></h2>
     ${filter(cat)}
     ${shelves(cat).map(c => collectionShelf(c, cat, placed, true, order))}
@@ -1047,53 +1047,6 @@ const contact = () => html`<article class="prose contact">
   </form>
 </article>`;
 
-/** The mailing list: new books and the press's news by email. On a phone it stands in the home
- *  page between the featured reads and the shelves (`away` pages leave it out); on a desktop it
- *  is a small panel floating at the corner of every page, opened a moment after arrival and
- *  closed with its × until the next page load (src/signup.ts). Both forms post
- *  to merecatholicity.com's contact worker, which keeps an address with the wording it agreed
- *  to, deletes one on request, and answers nothing about the list (src/contact.ts binds them,
- *  each challenge filling its slot on intent as on Contact). The consent line's words are the
- *  worker's CONSENT: change them together, with a migration naming the new wording. */
-const signup = (away = false) => html`<section class="signup" aria-labelledby="signup-head"
-  data-away=${away ? "" : nothing}>
-  <button type="button" class="signup-close" aria-label="Close">×</button>
-  <h2 class="rule-head" id="signup-head"><span>New books by email</span></h2>
-  <div class="signup-card">
-    <form id="press-list" class="signup-form" action="https://contact-api.merecatholicity.com/subscribe" method="POST">
-      <p class="signup-lead">Hear when a new book is out.</p>
-      <div class="signup-row">
-        <label class="sr" for="signup-email">Email address</label>
-        <input id="signup-email" type="email" name="email" required maxlength="254" autocomplete="email"
-          inputmode="email" placeholder="Your email address">
-        <button type="submit" class="btn btn-paper">Subscribe</button>
-      </div>
-      <label class="signup-consent">
-        <input type="checkbox" name="consent" value="yes" required>
-        <span>Email me about new books and news from Lérins Press. Unsubscribe anytime.
-          <a href="/privacy/">Privacy</a></span>
-      </label>
-      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="contact-ts"></div>
-      <p class="contact-status" role="status"></p>
-    </form>
-    <details class="signup-leave">
-      <summary>Unsubscribe</summary>
-      <form id="press-unlist" class="signup-form" action="https://contact-api.merecatholicity.com/unsubscribe" method="POST">
-        <div class="signup-row">
-          <label class="sr" for="unlist-email">Email address to remove from the list</label>
-          <input id="unlist-email" type="email" name="email" required maxlength="254" autocomplete="email"
-            inputmode="email" placeholder="Email address to remove">
-          <button type="submit" class="btn btn-quiet">Unsubscribe</button>
-        </div>
-        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="contact-ts"></div>
-        <p class="contact-status" role="status"></p>
-      </form>
-    </details>
-  </div>
-</section>`;
-
 /** The release schedule (owner, 2026-11-30: "did we release it yet, or did we not, and what week
  *  are we on, right now"): every week from the first release, each title in its lane, released
  *  or not, and nothing else. The reader's own week is marked in the browser (src/schedule.ts),
@@ -1199,10 +1152,114 @@ export function page(route: Route, cat: Catalogue, shown = SHELF_BATCH): Templat
       </nav>
     </header>
     <main id="main">${body}</main>
-    ${route.kind === "home" ? nothing : signup(true)}
+    ${bridgeSlip()}
+    ${houseBar()}
     <footer class="colophon">
       ${mark("mark")}
       <p class="colophon-name">${press.name}</p>
       <nav class="colophon-links" aria-label="Footer">${links(true)}</nav>
     </footer>`;
+}
+
+const NL_VOLUMES = [
+  {
+    vol: "Volume I", span: "441 B.C. to A.D. 228", title: "The Ancient Foundations",
+    authors: "Sophocles, Plato, Aristotle, Cicero, Roman Jurists",
+    cover: "natural-law-ancient-foundations",
+    house: "Old World Library", href: "https://oldworldlibrary.com/titles/natural-law-ancient-foundations/", external: true,
+  },
+  {
+    vol: "Volume II", span: "A.D. 57 to 1593", title: "The Christian Inheritance",
+    authors: "Augustine, Isidore, Gratian, Thomas Aquinas, Hooker",
+    cover: "natural-law-christian-inheritance",
+    house: "Lérins Press", href: "/titles/natural-law-christian-inheritance/", external: false,
+  },
+  {
+    vol: "Volume III", span: "1512 to 1758", title: "Natural Law and the Rights of Peoples",
+    authors: "Vitoria, Las Casas, Suárez, Grotius, Pufendorf, Locke",
+    cover: "natural-law-rights-of-peoples",
+    house: "Lérins Press", href: "/titles/natural-law-rights-of-peoples/", external: false,
+  },
+  {
+    vol: "Volume IV", span: "1215 to 1798", title: "Natural Law and Constitutional Government",
+    authors: "Magna Carta, Montesquieu, Blackstone, Federalist, Wilson",
+    cover: "natural-law-constitutional-government",
+    house: "American Paperbacks", href: "https://americanpaperbacks.com/titles/natural-law-constitutional-government/", external: true,
+  },
+];
+
+function bridgeBand(): TemplateResult {
+  return html`<section class="nl-bridge" aria-labelledby="natural-law-bridge">
+    <div class="nl-bridge-head">
+      <div>
+        <p class="nl-bridge-kicker">Four-volume study set</p>
+        <h2 class="nl-bridge-title" id="natural-law-bridge">The Natural Law Reader</h2>
+        <p class="nl-bridge-lead">Why an unjust statute is no law at all, from Sophocles, Aristotle, and Aquinas to Francisco de Vitoria and the American Founders.</p>
+        <div class="nl-also">
+          <p class="nl-also-label">Also available from:</p>
+          <div class="nl-also-list">
+            <a class="nl-mention" href="https://americanpaperbacks.com/titles/natural-law-ancient-foundations/" data-house-link data-preview-img="/brand/preview-america.webp" data-preview-bg="#ffffff" data-preview-name="American Paperbacks" data-preview-handle="AmericanPaperbacks.com" data-preview-tag="From Jamestown to the Moon" rel="noopener">AmericanPaperbacks.com</a>
+            <a class="nl-mention" href="https://oldworldlibrary.com/titles/natural-law-ancient-foundations/" data-house-link data-preview-img="/brand/preview-oldworld.webp" data-preview-bg="#f6f0e4" data-preview-name="Old World Library" data-preview-handle="OldWorldLibrary.com" data-preview-tag="Antiquity, myth, empire, and the making of Christendom" rel="noopener">OldWorldLibrary.com</a>
+          </div>
+        </div>
+      </div>
+      <div class="nl-bridge-cta">
+        <a class="nl-btn" href="/titles/natural-law-ancient-foundations/">Start with Volume 1</a>
+      </div>
+    </div>
+    <ol class="nl-bridge-grid">
+      ${NL_VOLUMES.map(v => html`<li class="nl-bridge-card">
+        <a class="nl-bridge-link" href=${v.href} data-house-link=${v.external ? "" : nothing} rel=${v.external ? "noopener" : nothing}>
+          <img class="nl-bridge-cover" src="/covers/${v.cover}-360.webp" width="180" height="270" alt="Cover of ${v.title}" loading="lazy" decoding="async">
+          <span class="nl-bridge-meta">
+            <span class="nl-bridge-vol">${v.vol} · ${v.span}</span>
+            <span class="nl-bridge-name">${v.title}</span>
+            <span class="nl-bridge-authors">${v.authors}</span>
+            <span class="nl-bridge-house">${v.house}${v.external ? " ↗" : ""}</span>
+          </span>
+        </a>
+      </li>`)}
+    </ol>
+  </section>`;
+}
+
+function bridgeSlip(): TemplateResult {
+  return html`<aside class="nl-slip" aria-label="The Natural Law Reader across our three imprints">
+    <button type="button" class="nl-slip-close" aria-label="Dismiss notice">×</button>
+    <a class="nl-slip-fan" href="/titles/natural-law-ancient-foundations/" tabindex="-1" aria-hidden="true">
+      ${NL_VOLUMES.map(v => html`<img src="/covers/${v.cover}-360.webp" width="72" height="108" alt="" loading="lazy" decoding="async">`)}
+    </a>
+    <div class="nl-slip-body">
+      <p class="nl-slip-kicker"><span>Four-volume set</span><span class="nl-slip-pill">Introductory set</span></p>
+      <p class="nl-slip-title"><a href="/titles/natural-law-ancient-foundations/">The Natural Law Reader</a></p>
+      <p class="nl-slip-copy">Why an unjust statute is no law at all, in the words of Sophocles, Aristotle, Aquinas, and the American Founders.</p>
+      <div class="nl-slip-mentions">
+        <p class="nl-also-label">Also available from:</p>
+        <div class="nl-mention-stack">
+          <a class="nl-mention" href="https://americanpaperbacks.com/titles/natural-law-ancient-foundations/" data-house-link data-preview-img="/brand/preview-america.webp" data-preview-bg="#ffffff" data-preview-name="American Paperbacks" data-preview-handle="AmericanPaperbacks.com" data-preview-tag="From Jamestown to the Moon" rel="noopener">AmericanPaperbacks.com</a>
+          <a class="nl-mention" href="https://oldworldlibrary.com/titles/natural-law-ancient-foundations/" data-house-link data-preview-img="/brand/preview-oldworld.webp" data-preview-bg="#f6f0e4" data-preview-name="Old World Library" data-preview-handle="OldWorldLibrary.com" data-preview-tag="Antiquity, myth, empire, and the making of Christendom" rel="noopener">OldWorldLibrary.com</a>
+        </div>
+      </div>
+    </div>
+  </aside>`;
+}
+
+function houseBar(): TemplateResult {
+  return html`<nav class="house-bar" aria-label="Imprints of Lérins Press">
+    <p class="house-bar-label">Three storefronts, one editorial house</p>
+    <div class="house-bar-grid">
+      <span class="house-item is-here" aria-current="true">
+        <span class="house-name">Lérins Press</span>
+        <span class="house-desc">Church Fathers, Newman, Devotions, Catechisms, Classics</span>
+      </span>
+      <a class="house-item" href="https://oldworldlibrary.com/" data-house-link rel="noopener">
+        <span class="house-name">Old World Library ↗</span>
+        <span class="house-desc">Antiquity, myth, empire, and the making of Christendom</span>
+      </a>
+      <a class="house-item" href="https://americanpaperbacks.com/" data-house-link rel="noopener">
+        <span class="house-name">American Paperbacks ↗</span>
+        <span class="house-desc">Colonial sources, the Founding, the Civil War, and the Schoolhouse</span>
+      </a>
+    </div>
+  </nav>`;
 }
