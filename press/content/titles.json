@@ -5794,19 +5794,34 @@
       "part": "awakening"
     },
     "lead": [
-      "When an English preacher named John Taylor convinced half of New England that human beings are born morally neutral, Jonathan Edwards spent his last months at Stockbridge building a line-by-line reply and died of smallpox while it was still on the press."
+      "Jonathan Edwards finished this answer to John Taylor of Norwich at Stockbridge in 1757 and died while it was in the press. He asks why all mankind have sinned, and how one man's sin can be the sin of all."
     ],
     "description": [
-      "In 1740, English Presbyterian John Taylor published <i>The Scripture-Doctrine of Original Sin</i>, arguing that Adam's fall meant nothing for his descendants and that people sin only by imitation. Copies crossed the Atlantic and quickly won over New England clergy. From the Stockbridge frontier, Jonathan Edwards answered with <i>The Great Christian Doctrine of Original Sin Defended</i> (1758). In January of that year he took the presidency of the College of New Jersey at Princeton, and in March he died there after a smallpox inoculation while the final sheets were still being printed.",
-      "Edwards quotes Taylor at length and dismantles him in four stages. Part One surveys global history and common human behavior to argue that universal sin cannot be an accident of bad example. Parts Two and Three walk through Scripture, centering on Genesis 3 and Romans 5. Part Four faces the toughest philosophical charge, asking how it can be just to treat all humanity as one with Adam. Edwards answers with a bold metaphysics of identity, arguing that God's continuous creation is what makes any person the same person from one moment to the next, and that by the same sovereign constitution God treats the human race as one moral whole.",
-      "The treatise appears whole in the text of the first Boston edition of 1758, with Edwards's preface.",
-      "This book is No. 6 of Lérins America."
+      "Jonathan Edwards wrote this treatise of 1758 to defend the doctrine of original sin. If a die is thrown many thousands of times and always falls on the same side, nobody doubts that something in the die inclines it. In every age and country, Edwards says, all who have lived long enough to act for themselves have sinned, and he looks for the cause in the nature they are born with. \"A steady effect argues a steady cause.\"",
+      "He is answering John Taylor, the minister of a Dissenting congregation at Norwich in England. In <i>The Scripture-Doctrine of Original Sin</i>, published in 1740, Taylor denied that Adam's descendants are guilty of his sin, or are born with a corrupt nature because of it. Death came upon mankind when Adam sinned, Taylor said, but as a benefit and not as a punishment. If so, Edwards asks, \"is it not strange that it should fall so heavily on infants\"?",
+      "Part II argues from the Old Testament and the New, and its longest discussion is of Romans 5:12 to 21. Part III argues from the remedy to the disease. Christ redeems from sin all who are saved, Edwards says, infants among them. Christ also teaches that every one must be born again, and Edwards concludes that every one is born in sin.",
+      "Part IV answers objections. To the charge that the doctrine makes God the author of sin, Edwards replies that God put no evil into man. When Adam rebelled God withdrew, and the love to God that had ruled in him ceased as \"light ceases in a room when the candle is withdrawn.\" To the objection that one person's sin cannot be another's, Edwards asks what makes anything the same from one day to the next. All created existence, he says, is \"renewed every moment, as the colours of bodies are every moment renewed by the light that shines upon them.\" A thing stays the same from one moment to the next only because God so appoints, he argues, and God may likewise appoint that Adam and his descendants be one, like a root and its branches.",
+      "Edwards wrote the book at Stockbridge in the west of Massachusetts, where he was minister of the congregation and missionary to the Housatonic Indians. He took office as president of the College of New Jersey at Princeton in February 1758. He died there in March, after an inoculation against smallpox, while the book was in the press.",
+      "Parts I to IV and the conclusion are printed entire, with Edwards's own notes, in the text of <i>The Works of Jonathan Edwards</i>, edited by Edward Hickman, volume 1 (London, 1834), which gives his preface in a shorter form.",
+      "This book is No. 6 of American Paperbacks."
     ],
     "points": [
-      "A new introduction on Taylor’s book, its reception and Edwards’s last months",
-      "Notes on the arguments Edwards quotes and the divines on either side",
-      "A glossary of names and terms",
+      "A new introduction on Edwards, his opponent John Taylor and the argument",
+      "More than 800 notes on persons, books, doctrines, Scripture and older words",
+      "A glossary of some 450 names and terms",
+      "English translations of the Hebrew, Greek and Latin words and phrases",
       "An index of Scripture"
+    ],
+    "backCover": "original-sin-back",
+    "gallery": [
+      {
+        "src": "aplus/original-sin/01-spread-01.webp",
+        "alt": "Pages 18 and 19, from Part I, Chapter I, on the tendency of the human heart, with notes on Bedlam and on Taylor's Paraphrase of Romans"
+      },
+      {
+        "src": "aplus/original-sin/02-spread-02.webp",
+        "alt": "Pages 184 and 185, from Part II, Chapter II, on what the Old Testament says of the heart of man, with notes on the Hebrew words and the verses cited"
+      }
     ]
   },
   {
