@@ -9731,13 +9731,16 @@
       "part": "revival"
     },
     "lead": [
-      "From quiet Connecticut prayer meetings and roaring Kentucky camp grounds to Charles Finney's anxious seat in Rochester, the Second Great Awakening collides here with the Reformed theologians who accused it of manufacturing grace."
+      "From 1797 to 1847 American ministers led revivals and argued over how they should be conducted. Asahel Nettleton, Lyman Beecher, Charles G. Finney and Charles Hodge write here beside the pastors of Connecticut and Kentucky."
     ],
     "description": [
-      "Between 1797 and 1847, American Protestantism split over whether revivals fall unbidden like rain or can be engineered with protracted meetings and an anxious seat. In February 1797 a quiet awakening began in Somers, Connecticut, and within six years, by Bennet Tyler's count, not less than one hundred and fifty New England churches reported \"times of refreshing from the presence of the Lord.\" Out west in Kentucky, the same years erupted in woodland sacramental meetings at Gasper River and Cane Ridge, where thousands camped under the trees and scores fell trembling to the ground. A generation later, former lawyer Charles Grandison Finney swept western New York and Rochester with what critics called his \"new measures,\" calling sinners forward to decide on the spot.",
-      "This volume puts both sides of the Second Great Awakening into the same room. Pastors in Bennet Tyler's <i>New England Revivals</i> and Yale president Jeremiah Day describe the sober eastern awakenings, while James M'Gready, Barton W. Stone, Moses Waddel, and David Rice tell what happened at the southern and Kentucky camp meetings. Finney speaks for himself in chapters from his <i>Memoirs</i>, his sermon <i>Sinners Bound to Change Their Own Hearts</i>, and two of his <i>Lectures on Revivals of Religion</i>. Then comes the Reformed counterattack from Asahel Nettleton and Lyman Beecher's letters of 1827 and 1828, William B. Sprague, Archibald Alexander, Albert B. Dod's review in the <i>Princeton Review</i>, the Presbyterian General Assembly's 1837 testimonies against sixteen errors, and Charles Hodge's 1847 dismantling of Finney's theology.",
-      "Each piece appears whole from its edition of record, from Tyler (1846), Sprague (1832), M'Gready (1837), Stone (1847), and Finney's 1834, 1835, and 1876 printings to the <i>Biblical Repertory</i> of 1835 and 1847 and Alexander's <i>Thoughts on Religious Experience</i> (1841). John W. Nevin's <i>The Anxious Bench</i> (1844) appears in No. 3 of Lérins Reformation and is not repeated here.",
-      "This book is No. 49 of Lérins America."
+      "This book prints twenty-four pieces on the Second Great Awakening, by men who led its revivals or argued over them and by the Presbyterian General Assembly. Among them are pastors' accounts, letters, lectures, reviews, a sermon and chapters of memoirs, on the years from 1797 to 1847.",
+      "In August 1801 a crowd gathered at Cane Ridge in Kentucky. Military men on the ground judged it at \"between twenty and thirty thousand.\" Barton W. Stone, the pastor there, later described the falling, the jerks and the dancing of the Kentucky meetings. In Connecticut the pastors told of revivals of another kind. At South Britain in 1812, Bennet Tyler wrote, there was \"a solemn, awful stillness.\"",
+      "Charles G. Finney was studying law at Adams, New York, when he was converted in 1821, and he left the law to preach. He taught that a sinner is able to repent and must do it at once. A revival, he told his hearers in New York, \"is not a miracle, or dependent on a miracle, in any sense.\" At Rochester in 1830 he called people who were troubled about their souls to come forward to the anxious seat, as the seats cleared for them were called.",
+      "Asahel Nettleton had led revivals for some fifteen years. In a letter dated January 1827 he said that the new measures, as the practices in Finney's revivals were called, had brought \"a civil war in Zion.\" Lyman Beecher set out fourteen dangers in them the same month. In 1832 William B. Sprague published a lecture on how a true revival may be known. With it he printed letters from Archibald Alexander, who gave his judgment of revivals and how to conduct them, and from Edward Dorr Griffin, who questioned the anxious seat. Albert B. Dod of Princeton reviewed Finney's lectures in 1835. In 1837 the Presbyterian General Assembly, naming no one, testified against sixteen teachings that it called doctrinal errors. Charles Hodge reviewed Finney's theology in April 1847. Against the rule that a man can be bound only to what he is able to do, he set the answer of a burdened heart, \"I ought to be able, but I am not.\"",
+      "The book's five parts are New England, the camp meetings, Finney in his own words, the answers to him, and Hodge's review. Finney speaks in three chapters of his <i>Memoirs</i>, the sermon <i>Sinners Bound to Change Their Own Hearts</i> and two of his <i>Lectures on Revivals of Religion</i>. The texts follow American printings of 1803 to 1876.",
+      "With writings by Charles Backus, Jeremiah Day, James M'Gready, Moses Waddel, David Rice, David Porter and others, and with statements of the General Assembly from 1801, 1802 and 1837. Stone left the Synod of Kentucky in 1803 with four other ministers. Rice, whom the synod had sent to reason with them, wrote his epistle in 1805.",
+      "This book is No. 49 of American Paperbacks."
     ],
     "contents": [
       {
@@ -9780,7 +9783,7 @@
       {
         "part": "Part IV. The Reformed Answer, 1827-1841",
         "items": [
-          "Letters on the “New Measures,” Asahel Nettleton, Lyman Beecher and Others (1827-1828)",
+          "Letters on the “New Measures,” Asahel Nettleton, Lyman Beecher and Others (1827)",
           "Nature of a Revival, Lectures on Revivals I, William B. Sprague (1832)",
           "On Revivals, a Letter, Archibald Alexander (1832)",
           "On Revivals and the New Measures, a Letter, Edward D. Griffin (1832)",
@@ -9798,14 +9801,29 @@
       {
         "items": [
           "Glossary",
-          "Index"
+          "Phrases Translated",
+          "Index of Scripture"
         ]
       }
     ],
     "points": [
-      "A new introduction on the revivals and the men who led and weighed them",
-      "Notes on persons, places, words, events and points of doctrine",
-      "A glossary and an index"
+      "A new introduction on the revivals and the quarrel over Finney's methods",
+      "A headnote to each of the twenty-four pieces",
+      "More than 2,000 notes on people, places, events, doctrines and older words",
+      "A glossary of some 600 names and terms",
+      "Translations of phrases in Latin, Greek, German and other languages",
+      "An index of Scripture"
+    ],
+    "backCover": "times-of-refreshing-back",
+    "gallery": [
+      {
+        "src": "aplus/times-of-refreshing/01-spread-01.webp",
+        "alt": "Pages 110 and 111, Finney's Memoirs on his conversion at Adams, with the editors' notes at the foot"
+      },
+      {
+        "src": "aplus/times-of-refreshing/02-spread-02.webp",
+        "alt": "Pages 374 and 375, Archibald Alexander's letter to William B. Sprague on revivals, with the editors' notes at the foot"
+      }
     ]
   },
   {
