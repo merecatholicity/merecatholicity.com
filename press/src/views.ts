@@ -1198,7 +1198,7 @@ export function page(route: Route, cat: Catalogue, shown = SHELF_BATCH): Templat
       <a href="/sitemap.xml">Sitemap</a>
       ${press.social.map(s => html`<a href=${s.url} rel="me noopener">${s.name}</a>`)}
       <button type="button" class="colophon-search" data-search>Search</button>
-      <a href=${press.parent.url} rel="noopener">${press.parent.url.replace(/^https:\/\//, "")}</a>` : nothing}`;
+      <a href=${press.parent.url} rel="noopener">Mere Catholicity Project</a>` : nothing}`;
   return html`
     <a class="skip" href="#main">Skip to content</a>
     <header class="masthead">
