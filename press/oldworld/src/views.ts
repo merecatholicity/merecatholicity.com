@@ -565,7 +565,10 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
         data-zoom-src="/covers/${t.cover}.webp"
         data-zoom-hd=${t.coverHd ? `/covers/${t.cover}-hd.webp` : nothing}
         data-zoom-alt="Front cover of ${t.title}" data-zoom-caption="Front cover"
-        aria-label="Zoom front cover of ${t.title}">${cover(t, "(max-width: 720px) min(70vw, 260px), 340px", true)}</button><p class="cover-hint">Click cover to zoom</p>`)}${partWords(partOf(t, cat))}</div>
+        aria-label="Zoom front cover of ${t.title}">${cover(t, "(max-width: 720px) min(70vw, 260px), 340px", true)}</button><p class="cover-hint">Click cover to zoom</p>`)}${t.coverCredit ? html`
+        <p class="cover-credit">Front after <a href=${t.coverCredit.source} rel="noopener" target="_blank">a photograph</a>
+          by ${t.coverCredit.by}, <a href=${t.coverCredit.licenceUrl} rel="license noopener" target="_blank">${
+          t.coverCredit.licence}</a>, adapted.</p>` : nothing}${partWords(partOf(t, cat))}</div>
       <div class="book-text">
         ${c ? html`<p class="book-series"><a href="/#${at?.id ?? "books"}">${seriesLine(t, cat)}</a>${
           partName(t, cat) ? html`<span> · ${partName(t, cat)}</span>` : nothing}${
@@ -583,6 +586,15 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
         ${t.description.length ? html`<div class="book-desc">${t.points?.length ? html`<ul class="book-points">${
           t.points.map(p => html`<li>${prose(p)}</li>`)}</ul>` : nothing}${t.description.map(p => html`<p>${prose(p)}</p>`)}</div>`
           : nothing}
+        ${t.gallery?.length ? html`<section class="book-gallery" aria-labelledby="gallery-head">
+          <h2 id="gallery-head">From the publisher</h2>
+          <div class="book-gallery-grid">${t.gallery.map(g => html`<button type="button" class="gallery-item"
+            data-zoom-src="/${g.src}" data-zoom-hd=${g.hd ? `/${g.hd}` : nothing} data-zoom-alt=${g.alt} data-zoom-caption=${g.alt}
+            data-zoom-head=${g.caption?.headline ?? nothing} data-zoom-dek=${g.caption?.headline2 ?? nothing}
+            data-zoom-body=${g.caption?.body ?? nothing}><img
+            src="/${g.src}" alt=${g.alt} width=${g.width ?? nothing} height=${g.height ?? nothing}
+            loading="lazy" decoding="async"><span class="gallery-cap">${plateLabel(g)}</span></button>`)}</div>
+        </section>` : nothing}
         ${t.authorities?.length ? html`<details class="book-authorities">
           <summary>Selected works cited</summary>
           <div class="book-authorities-list">${t.authorities.map(g => html`

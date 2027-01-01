@@ -21231,7 +21231,7 @@
     "subtitle": "With The Fight at Finnsburg, The Battle of Maldon, and The Dream of the Rood",
     "author": "Old English Poets",
     "lead": [
-      "Facing-page Old English texts of Beowulf, The Fight at Finnsburg, The Battle of Maldon, and The Dream of the Rood alongside a revised modern English prose edition."
+      "Four Old English heroic and devotional poems with the Old English texts of Klaeber (1922), Bright (1917), and Cook (1905) facing revised modern English prose based on Clark Hall (1901) and Gordon (1926). This edition adds an eight-part study introduction, 673 editors' notes, 517 translated phrases, a 286-entry glossary, a Scripture index, and two-section Works Cited."
     ],
     "description": [
       "When the fen-monster Grendel stalks Hrothgar's mead-hall Heorot by night, the young Geatish warrior Beowulf crosses the sea to fight him bare-handed and descends into the haunted mere against Grendel's mother. After a fifty-winter reign, he dies as an aged king fighting a fire-dragon by the sea near Earnaness before his barrow rises on Whale's Headland (Hronesness). Alongside <i>Beowulf</i> appear three shorter poems. <i>The Fight at Finnsburg</i> opens mid-sentence on a five-day hall battle in Frisia. <i>The Battle of Maldon</i> records Ealdorman Byrhtnoth's stand against Viking raiders on the Blackwater estuary in 991. <i>The Dream of the Rood</i> lets the Cross itself speak of Christ's Passion as a warrior's willing victory.",
@@ -21246,11 +21246,12 @@
       "part": "indo-european-inheritance"
     },
     "points": [
-      "Facing-page Old English texts of Klaeber (1922), Bright (1917), and Cook (1905)",
-      "Revised modern English prose edition based on Clark Hall and Gordon",
-      "A study introduction on history, heroic ethos, and reception",
-      "More than 600 explanatory notes on history, diction, and Scripture",
-      "A glossary of some 250 names, peoples, places, and Old English terms"
+      "Facing-page Old English (Klaeber 1922, Bright 1917, Cook 1905) and revised prose",
+      "Beowulf, The Fight at Finnsburg, The Battle of Maldon, and The Dream of the Rood",
+      "More than 650 numbered notes on Old English diction, manuscripts, and Scripture",
+      "An eight-part study introduction on Hygelac, the 1731 Cotton fire, and reception",
+      "A glossary of some 250 names and terms plus more than 500 translated phrases",
+      "Two-section Works Cited and a Scripture index of nearly 80 biblical references"
     ],
     "cover": "beowulf-heroic-poems",
     "listed": "2026-12-29",
@@ -21415,7 +21416,34 @@
       "source": "https://commons.wikimedia.org/wiki/File:Sutton_Hoo_helmet_2016.png",
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
-    }
+    },
+    "contents": [
+      {
+        "part": "Front matter",
+        "items": [
+          "About this edition",
+          "Introduction (Historical world and occasion, Textual history and transmission, Literary form and mythic structure, Scripture and patristic encounter, Enchantment, ritual, and the old cosmos, Assimilation, development, and modern reception, A note on the text, and Select bibliography)"
+        ]
+      },
+      {
+        "part": "The Old English Heroic Poems (Facing-Page Bilingual Texts)",
+        "items": [
+          "Beowulf (Prologue and Fitts I to XLIII, 3,182 lines, Klaeber 1922 facing revised Clark Hall 1901)",
+          "The Fight at Finnsburg (48 lines, Klaeber 1922 facing revised Clark Hall 1901)",
+          "The Battle of Maldon (325 lines, Bright 1917 facing revised Gordon 1926)",
+          "The Dream of the Rood (156 lines, Cook 1905 facing revised Gordon 1926)"
+        ]
+      },
+      {
+        "part": "Reference material",
+        "items": [
+          "Works Cited (Primary, Patristic and Historical Editions, and Modern Scholarship)",
+          "Glossary (286 entries)",
+          "Phrases translated (517 Old English, Latin, and Greek entries)",
+          "Index of Scripture (79 Vulgate and Septuagint references across 87 places)"
+        ]
+      }
+    ]
   },
   {
     "slug": "heliand-and-waltharius",
@@ -22313,6 +22341,31 @@
           "body": "An eight-part study introduction follows Tacitus's career under Domitian, the ninth-century Hersfeld manuscript and how Renaissance humanists and twentieth-century European ideologues read the Germania. Notes compare Tacitus with Beowulf, Old Norse literature, Adam of Bremen, St. Augustine, Christopher B. Krebs, M. L. West and Richard Fletcher. A glossary of 304 entries, 253 phrase translations, a Scripture index and Works Cited close the 193-page volume."
         }
       }
+    ],
+    "contents": [
+      {
+        "part": "Front matter",
+        "items": [
+          "About this edition",
+          "Introduction (The author, Historical world and occasion, Textual history and transmission, Literary form and structure, Scripture and patristic encounter, The old cosmos, ritual, and domestic order, Assimilation, development, and modern reception, A note on the text, and Select bibliography)"
+        ]
+      },
+      {
+        "part": "Tacitus's Shorter Works (Church and Brodribb, 1877)",
+        "items": [
+          "The Life of Cnæus Julius Agricola (46 chapters, 15 commentary blocks, and 174 editors' notes)",
+          "Germany and Its Tribes (46 chapters, 10 commentary blocks, and 158 editors' notes)"
+        ]
+      },
+      {
+        "part": "Reference material",
+        "items": [
+          "Works Cited (Primary, Patristic and Historical Editions, and Modern Scholarship)",
+          "Glossary (304 entries)",
+          "Phrases translated (253 entries)",
+          "Index of Scripture (8 Vulgate and Septuagint references)"
+        ]
+      }
     ]
   },
   {
@@ -22569,6 +22622,41 @@
           "headline2": "Augustine, Dante, Servius, 612 glossary entries and 380 translated phrases",
           "body": "A seven-part study introduction and the editors' notes set Virgil beside Homer, Livy, Cicero, Servius, Macrobius, Tertullian, St. Jerome, St. Augustine's Confessions and The City of God, Dante Alighieri, John Henry Newman, C. S. Lewis and Fustel de Coulanges. A 612-entry glossary, 380 translated phrases, a Scripture index citing the Vulgate and Septuagint, and Works Cited close the 512-page volume."
         }
+      }
+    ],
+    "contents": [
+      {
+        "part": "Front matter",
+        "items": [
+          "About this edition",
+          "Introduction (The author, Historical world and occasion, Textual history and transmission, Literary form and structure, Scripture and patristic encounter, The old cosmos, ritual, and domestic order, Assimilation, development, and modern reception, and A note on the text)"
+        ]
+      },
+      {
+        "part": "The Aeneid (H. Rushton Fairclough, 1916 and 1918)",
+        "items": [
+          "Book I (7 commentary blocks, 76 editors' notes)",
+          "Book II (7 commentary blocks, 63 editors' notes)",
+          "Book III (7 commentary blocks, 80 editors' notes)",
+          "Book IV (8 commentary blocks, 58 editors' notes)",
+          "Book V (8 commentary blocks, 73 editors' notes)",
+          "Book VI (8 commentary blocks, 82 editors' notes)",
+          "Book VII (9 commentary blocks, 95 editors' notes)",
+          "Book VIII (7 commentary blocks, 74 editors' notes)",
+          "Book IX (6 commentary blocks, 58 editors' notes)",
+          "Book X (7 commentary blocks, 65 editors' notes)",
+          "Book XI (7 commentary blocks, 70 editors' notes)",
+          "Book XII (8 commentary blocks, 89 editors' notes)"
+        ]
+      },
+      {
+        "part": "Reference material",
+        "items": [
+          "Works Cited (Primary, Patristic and Historical Editions, Lexicons and Reference Works, Historical Interpreters, and Modern Scholarship)",
+          "Glossary (612 entries)",
+          "Phrases translated (380 entries)",
+          "Index of Scripture (24 Vulgate and Septuagint references across 25 places)"
+        ]
       }
     ]
   },
