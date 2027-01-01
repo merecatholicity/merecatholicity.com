@@ -7,7 +7,7 @@ import { render } from "lit";
 import { hydrate } from "@lit-labs/ssr-client";
 import type { Catalogue, Route } from "./types.ts";
 import { bindContact } from "./contact.ts";
-import { bindSignup } from "./signup.ts";
+import { bindBridge } from "./bridge.ts";
 import { bindCarousel } from "./carousel.ts";
 import { bindArt } from "./art.ts";
 import { bindCorner, bindTheme } from "./theme.ts";
@@ -21,7 +21,7 @@ import { SHELF_BATCH, headIndex, headTags, metaOf, nav, page, routeOf, shelfOrde
 
 const root = document.getElementById("app");
 bindContact();
-bindSignup();
+bindBridge();
 bindAnchors();
 bindCover();
 bindLightbox();

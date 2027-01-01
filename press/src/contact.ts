@@ -27,8 +27,6 @@ declare global {
  *  neither form tells anyone who is. */
 const FORMS: Record<string, { action?: string; said: string }> = {
   "press-contact": { said: "Sent. Thank you." },
-  "press-list": { action: "subscribe", said: "You're on the list. Thank you." },
-  "press-unlist": { action: "unsubscribe", said: "Done. That address is off the list." },
 };
 
 const widgets = new Map<HTMLFormElement, string>();
