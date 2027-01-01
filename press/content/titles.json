@@ -21805,12 +21805,14 @@
     "subtitle": "The Persian Wars, Scythian Steppe Tribes, Egypt, and the Greek City-States",
     "author": "Herodotus of Halicarnassus",
     "lead": [
-      "Herodotus's nine books on the Persian Wars and the peoples of Egypt, Babylon, and Scythia, in the English translations of George Rawlinson and A. D. Godley."
+      "All nine books of Herodotus's Histories in the Loeb English translation of A. D. Godley (1920 to 1924, collated to printings of 1926 to 1930) with his more than 500 original footnotes. This edition adds an eight-part study introduction, 2,099 editors' notes, 632 translated phrases, a 1,611-entry glossary, a Scripture index, and two-section Works Cited."
     ],
     "description": [
-      "King Croesus trusted a Delphic riddle and marched across the Halys River to destroy a great empire, only to watch his own kingdom burn. Seeking how Greeks and Persians first came to blows, Herodotus interviewed priests in Egypt, watched Scythian horsemen on the steppe, and tracked Xerxes's bridges to Marathon, Thermopylae, and Salamis.",
-      "George Rawlinson and A. D. Godley's translations carry notes on Greek city-states, Persian satrapies, and Near Eastern parallels. Walter Burkert examines archaic sanctuaries and oracles, Fr. James V. Schall addresses classical political order, and St. Augustine provides a historical critique of pagan empire. The editors' notes are set apart from Rawlinson's and Godley's original notes.",
-      "No. 20 of Old World Library."
+      "Croesus of Lydia tests Delphi before crossing the Halys against Cyrus, and Cambyses marches into Egypt. Darius bridges the Danube into Scythia and sends his fleet to Marathon. Xerxes then lashes the Hellespont before meeting Leonidas at Thermopylae and losing his navy at Salamis. Writing in mid-fifth-century BC Ionic prose, Herodotus of Halicarnassus weighs eyewitness sight against temple lore across nine books. This edition prints the entire work whole in A. D. Godley's English translation.",
+      "This Annotated Study Edition follows the four-volume Loeb Classical Library edition (London, William Heinemann, and New York, G. P. Putnam's Sons, 1920 to 1924). The text collates printings dated 1920 to 1930 and preserves Godley's British spelling. Later revised printings, Godley's introductions, maps, indexes, and facing Greek are excluded. The editors' numbered notes are set apart from Godley's more than 500 original footnotes throughout. Godley's notes treat place names, weights, measures, and Greek variants, while the editors' numbered notes explain history, Persian satrapies, Egyptian cults, and Greek and patristic terms.",
+      "For Babylonian bitumen walls, Cyrus taking Babylon at a festival, Sennacherib's retreat, or Pharaoh Necos, the notes cite the Latin Vulgate (Douay-Rheims) and the Greek Septuagint (Swete and Brenton). An index gathers over 100 biblical references from the notes. Ancient and patristic witnesses include Flavius Josephus, Athenagoras, Theophilus of Antioch, Clement of Alexandria, and Origen in <i>Against Celsus</i>. The notes also draw on St. Jerome, St. Augustine, St. Thomas Aquinas on civic piety, and John Henry Newman on pagan anticipation and Christian assimilation.",
+      "The eight-part study introduction traces Herodotus's life from Halicarnassus to Thurii, the Greco-Persian Wars, the Byzantine manuscripts, and the Oxyrhynchus papyri. It examines divine jealousy (<i>phthonos</i>), custom (<i>nomos</i>), Owen Barfield, Karl Barth, and reception from Thucydides and Nietzsche to Spengler, Evola, and ancient inscriptions and excavations. The notes engage modern scholars including Walter Burkert, E. R. Dodds, Mary Boyce, M. L. West, Numa Denis Fustel de Coulanges, and Mircea Eliade. Translations of more than 600 Greek, Latin, Old Persian, Egyptian, Akkadian, Avestan, Sanskrit, Hebrew, and other ancient phrases, a glossary, and a two-section Works Cited close the volume.",
+      "This book is No. 20 of Old World Library."
     ],
     "collection": {
       "slug": "old-world-library",
@@ -21818,14 +21820,179 @@
       "part": "classical-world"
     },
     "points": [
-      "The nine books of Herodotus from Croesus of Lydia to the battle of Plataea",
-      "Accounts of Egypt, Babylon, Persian rule, and Scythian steppe customs",
-      "Translation based on George Rawlinson and A. D. Godley",
-      "Notes on Marathon, Thermopylae, Salamis, Delphic oracles, and Persian satrapies",
-      "Engages Burkert on oracles, Schall on political order, and Augustine on empire"
+      "An eight-part study introduction on manuscripts, custom, and reception",
+      "Nearly 2,100 numbered notes on ancient history, Greek terms, and Scripture",
+      "A glossary of some 1,600 ancient peoples, rulers, places, and Greek terms",
+      "Translations of Greek, Latin, Old Persian, and Egyptian phrases",
+      "An index of Scripture",
+      "A two-section Works Cited listing primary editions and modern scholarship"
     ],
     "cover": "herodotus-the-histories",
-    "listed": "2026-12-29"
+    "listed": "2026-12-29",
+    "contents": [
+      {
+        "part": "Front matter",
+        "items": [
+          "About this edition",
+          "Introduction (The author, Historical world and occasion, Textual history and transmission, Literary form and structure, Scripture and patristic encounter, The old cosmos, ritual, and domestic order, Assimilation, development, and modern reception, A note on the text, and Select bibliography)"
+        ]
+      },
+      {
+        "part": "The Histories of Herodotus (A. D. Godley, 1920 to 1924)",
+        "items": [
+          "Book I (Clio: Croesus, Cyrus, Media, Persia, Ionia, and Babylon, chs. 1 to 216)",
+          "Book II (Euterpe: Egypt, the Nile, religion, and pharaohs, chs. 1 to 182)",
+          "Book III (Thalia: Cambyses in Egypt, the Magians, Darius, and satrapies, chs. 1 to 160)",
+          "Book IV (Melpomene: Scythia, Darius's Danube campaign, and Libya, chs. 1 to 205)",
+          "Book V (Terpsichore: Thrace, Aristagoras, and the Ionian Revolt, chs. 1 to 126)",
+          "Book VI (Erato: Lade, Miletus, Cleomenes, and Marathon, chs. 1 to 140)",
+          "Book VII (Polymnia: Xerxes's muster, the Hellespont, and Thermopylae, chs. 1 to 239)",
+          "Book VIII (Urania: Artemisium, Athens burned, and Salamis, chs. 1 to 144)",
+          "Book IX (Calliope: Plataea, Mycale, and Sestus, chs. 1 to 122)"
+        ]
+      },
+      {
+        "part": "Reference material",
+        "items": [
+          "Works Cited (Primary, Patristic and Historical Editions, and Modern Scholarship)",
+          "Glossary (1,611 entries)",
+          "Phrases translated (632 Greek, Latin, Old Persian, Egyptian, Akkadian, Avestan, Sanskrit, and Hebrew entries)",
+          "Index of Scripture (143 Vulgate and Septuagint references across 172 places)"
+        ]
+      }
+    ],
+    "authorities": [
+      {
+        "field": "Primary, Patristic and Historical Editions",
+        "scholars": [
+          "Aeschylus. <i>The Persians</i>. Herbert Weir Smyth, trans. Loeb Classical Library. London: William Heinemann, 1922.",
+          "Ammianus Marcellinus. <i>The Roman History of Ammianus Marcellinus</i>. C. D. Yonge, trans. London: H. G. Bohn, 1862.",
+          "Aristotle. <i>Art of Rhetoric</i> and <i>Politics</i>. John Henry Freese and H. Rackham, trans. Loeb Classical Library. London: William Heinemann, 1926 and 1932.",
+          "Aulus Gellius. <i>The Attic Nights of Aulus Gellius</i>. John C. Rolfe, trans. 3 vols. Loeb Classical Library. London: William Heinemann, 1927.",
+          "Bauer, Walter, and Frederick William Danker (BDAG). <i>Greek-English Lexicon of the New Testament</i> (3rd ed.). Chicago: University of Chicago Press, 2000.",
+          "<i>Biblia Sacra juxta Vulgatam Clementinam</i> (Clementine Vulgate) and <i>The Holy Bible, Translated from the Latin Vulgate</i> (Douay-Rheims, Challoner revision).",
+          "Brenton, Lancelot Charles Lee, trans. <i>The Septuagint Version of the Old Testament, According to the Vatican Text</i>. London: Samuel Bagster and Sons, 1844.",
+          "Cicero, Marcus Tullius. <i>De Legibus</i>, <i>De Officiis</i>, <i>De Divinatione</i>, and <i>Tusculan Disputations</i>. Clinton Walker Keyes, Walter Miller, W. A. Falconer, and J. E. King, trans. Loeb Classical Library. London: William Heinemann, 1928, 1913, 1923, and 1927.",
+          "Demosthenes. <i>On the Crown</i>. Cited by standard section number.",
+          "Diodorus Siculus. <i>Library of History</i>. C. H. Oldfather, trans. Loeb Classical Library. London: William Heinemann, 1933 to 1939.",
+          "Dionysius of Halicarnassus. <i>Critical Essays</i> (Stephen Usher, trans., 2 vols., Cambridge, MA: Harvard University Press, 1974 to 1985) and <i>Roman Antiquities</i> (Earnest Cary, trans., Loeb Classical Library, 1937 to 1950).",
+          "Euripides. <i>Electra</i>, <i>Hecuba</i>, <i>Hippolytus</i>, and <i>Iphigenia in Tauris</i>. Arthur S. Way, trans. Loeb Classical Library. London: William Heinemann, 1912.",
+          "Godley, A. D., trans. <i>Herodotus, with an English Translation</i>. 4 vols. Loeb Classical Library. London: William Heinemann, and New York: G. P. Putnam's Sons, 1920 to 1924 (collated to printings of 1926, 1928, and 1930).",
+          "Homer. <i>The Iliad</i> and <i>The Odyssey</i>. A. T. Murray, trans. Loeb Classical Library. London: William Heinemann, 1919 to 1924.",
+          "Hude, Karl, ed. <i>Herodoti Historiae</i>. 3rd ed. 2 vols. Oxford Classical Texts. Oxford: Clarendon Press, 1927.",
+          "Josephus, Flavius. <i>The Life of Flavius Josephus and Against Apion</i> and <i>The Antiquities of the Jews</i>. William Whiston, trans. London: W. Bowyer, 1737.",
+          "Lampe, G. W. H., ed. <i>A Patristic Greek Lexicon</i>. Oxford: Clarendon Press, 1961.",
+          "Lewis, Charlton T., and Charles Short. <i>A Latin Dictionary</i>. Oxford: Clarendon Press, 1879.",
+          "Liddell, Henry George, and Robert Scott. <i>A Greek-English Lexicon</i>, revised by Henry Stuart Jones (9th ed.). Oxford: Clarendon Press, 1940.",
+          "Livy. <i>History of Rome (Ab Urbe Condita)</i>. B. O. Foster, trans. Loeb Classical Library. London: William Heinemann, 1919 to 1929.",
+          "Lucian of Samosata. <i>The Works of Lucian of Samosata</i>. H. W. Fowler and F. G. Fowler, trans. 4 vols. Oxford: Clarendon Press, 1905.",
+          "Macaulay, G. C., trans. <i>The History of Herodotus</i>. 2 vols. London: Macmillan and Co., 1890.",
+          "Muraoka, Takamitsu. <i>A Greek-English Lexicon of the Septuagint</i>. Leuven: Peeters, 2009.",
+          "Newman, John Henry. <i>An Essay on the Development of Christian Doctrine</i> (rev. 1878, uniform ed. 1890), <i>An Essay in Aid of a Grammar of Assent</i> (1870, uniform ed. 1892), and <i>Historical Sketches</i>, vol. 1 (1872, uniform ed. 1890). London: Longmans, Green, and Co.",
+          "Nietzsche, Friedrich. <i>Homer's Contest</i> (1872).",
+          "Pausanias. <i>Description of Greece</i>. W. H. S. Jones, trans. Loeb Classical Library. London: William Heinemann, 1918 to 1935.",
+          "Pindar. <i>The Odes of Pindar</i>. John Sandys, trans. Loeb Classical Library. London: William Heinemann, 1915.",
+          "Plato. <i>Crito</i>, <i>Laws</i>, <i>Phaedo</i>, <i>Phaedrus</i>, <i>Republic</i>, <i>Symposium</i>, and <i>Timaeus</i>. H. N. Fowler, Walter Lamb, R. G. Bury, and Paul Shorey, trans. Loeb Classical Library. London: William Heinemann, 1914 to 1935.",
+          "Pliny the Elder. <i>The Natural History of Pliny</i>. John Bostock and H. T. Riley, trans. 6 vols. London: Henry G. Bohn, 1855 to 1857.",
+          "Plutarch. <i>On the Malice of Herodotus</i> (in <i>Moralia</i>, vol. XI, Lionel Pearson, trans., 1965) and <i>Parallel Lives</i> (Bernadotte Perrin, trans., 1914 to 1926). Loeb Classical Library. London: William Heinemann.",
+          "Polybius. <i>The Histories</i>. W. R. Paton, trans. Loeb Classical Library. London: William Heinemann, 1922 to 1927.",
+          "Rawlinson, George, trans. <i>The History of Herodotus</i>. 4 vols. London: John Murray, 1858 to 1860.",
+          "Roberts, Alexander, and James Donaldson, eds. <i>Ante-Nicene Fathers, Volume I: The Apostolic Fathers with Justin Martyr and Irenaeus</i>. American edition, rev. A. Cleveland Coxe, 1885. Buffalo: Christian Literature Publishing Co., 1885.",
+          "Roberts, Alexander, and James Donaldson, eds. <i>Ante-Nicene Fathers, Volume II: Fathers of the Second Century</i> (Athenagoras, Clement of Alexandria, Theophilus of Antioch). American edition, rev. A. Cleveland Coxe, 1885. Buffalo: Christian Literature Publishing Co., 1885.",
+          "Roberts, Alexander, and James Donaldson, eds. <i>Ante-Nicene Fathers, Volume III: Latin Christianity: Its Founder, Tertullian</i>. American edition, rev. A. Cleveland Coxe, 1885. Buffalo: Christian Literature Publishing Co., 1885.",
+          "Roberts, Alexander, and James Donaldson, eds. <i>Ante-Nicene Fathers, Volume V: Fathers of the Third Century (Hippolytus, Cyprian, Caius, Novatian, Appendix)</i>. American edition, rev. A. Cleveland Coxe, 1886. Buffalo: Christian Literature Publishing Co., 1886.",
+          "Schaff, Philip, and Henry Wace, eds. <i>Nicene and Post-Nicene Fathers, Second Series, Volume VI: St. Jerome: Letters and Select Works</i>. Second Series, 1893. New York: Christian Literature Company, 1893.",
+          "Sophocles. <i>Antigone</i>, <i>Oedipus Tyrannus</i>, and <i>Women of Trachis</i>. F. Storr, trans. Loeb Classical Library. London: William Heinemann, 1912 to 1913.",
+          "Strabo. <i>The Geography of Strabo</i>. Horace Leonard Jones, trans. Loeb Classical Library. London: William Heinemann, 1917 to 1932.",
+          "<i>Suda</i> (<i>Suidae Lexicon</i>). Ada Adler, ed. 5 vols. Leipzig: B. G. Teubner, 1928 to 1938.",
+          "Swete, Henry Barclay, ed. <i>The Old Testament in Greek According to the Septuagint</i>. 3 vols. Cambridge: Cambridge University Press, 1887 to 1894.",
+          "Thomas Aquinas. <i>Summa Theologiae</i> (Second Part of the Second Part), Fathers of the English Dominican Province, trans. (London: Burns, Oates and Washbourne, 1920), and <i>In octo libros Politicorum Aristotelis expositio</i> (<i>Commentary on Aristotle's Politics</i>), Book II.",
+          "Thucydides. <i>History of the Peloponnesian War</i>. Richard Crawley, trans. London: Longmans, Green, and Co., 1874.",
+          "Xenophon. <i>Cyropaedia</i>, <i>Anabasis</i>, <i>Hellenica</i>, and <i>Constitution of the Lacedaemonians</i>. Walter Miller, Carleton L. Brownson, and E. C. Marchant, trans. Loeb Classical Library. London: William Heinemann, 1914 to 1925.",
+          "Chesterton, G. K. <i>The Everlasting Man</i>. 1st ed. (1925). London: Hodder and Stoughton, 1925.",
+          "Fustel de Coulanges, Numa Denis. <i>The Ancient City: A Study on the Religion, Laws, and Institutions of Greece and Rome</i>. Willard Small, trans. (from 1864 French ed.). Boston: Lee and Shepard, 1873.",
+          "Frazer, James George. <i>The Golden Bough: A Study in Magic and Religion</i>. Abridged ed. (1922). London: Macmillan, 1922.",
+          "Hesiod and Homer. <i>Hesiod, the Homeric Hymns, and Homerica</i>. Hugh G. Evelyn-White, trans. London: William Heinemann (Loeb Classical Library), 1914.",
+          "John Henry Newman. <i>The Arians of the Fourth Century</i>. Uniform edition, 1890 (first ed. 1833). London: Longmans, Green, and Co., 1890.",
+          "Nietzsche, Friedrich. <i>Thus Spake Zarathustra</i>. Thomas Common, trans. Edinburgh: T. N. Foulis, 1909.",
+          "Alexander Roberts and James Donaldson, eds. <i>Ante-Nicene Fathers, Volume IV: Fathers of the Third Century (Tertullian IV, Minucius Felix, Commodian, Origen)</i>. American edition, rev. A. Cleveland Coxe, 1885. Buffalo: Christian Literature Publishing Co., 1885.",
+          "Philip Schaff, ed. <i>Nicene and Post-Nicene Fathers, First Series, Volume II: St. Augustine: The City of God and On Christian Doctrine</i>. First Series, 1887. Buffalo: Christian Literature Company, 1887.",
+          "Philip Schaff and Henry Wace, eds. <i>Nicene and Post-Nicene Fathers, Second Series, Volume III: Theodoret, Jerome and Gennadius, Rufinus and Jerome</i>. Second Series, 1892. New York: Christian Literature Company, 1892.",
+          "Spengler, Oswald. <i>The Decline of the West, Volume 1: Form and Actuality</i>. Charles Francis Atkinson, trans. (1926). New York: Alfred A. Knopf, 1926.",
+          "King James Translators. <i>The Holy Bible, King James Version (1769)</i>. 1769 Oxford standard text. Oxford: Clarendon Press, 1769."
+        ]
+      },
+      {
+        "field": "Modern Scholarship",
+        "scholars": [
+          "Allen, James P., trans. <i>The Ancient Egyptian Pyramid Texts</i>. Writings from the Ancient World, no. 23. Atlanta: Society of Biblical Literature, 2005.",
+          "Anthony, David W. <i>The Horse, the Wheel, and Language: How Bronze-Age Riders from the Eurasian Steppes Shaped the Modern World</i>. Princeton: Princeton University Press, 2007.",
+          "Assmann, Jan. <i>The Mind of Egypt: History and Meaning in the Time of the Pharaohs</i>. Andrew Jenkins, trans. New York: Metropolitan Books, 2002.",
+          "Barfield, Owen. <i>Saving the Appearances: A Study in Idolatry</i>. New York: Harcourt, Brace and World, 1957.",
+          "Barth, Karl. <i>Church Dogmatics, Volume III, Part 1: The Doctrine of Creation</i>. G. W. Bromiley and T. F. Torrance, eds. London: T&T Clark, 2009.",
+          "Boyce, Mary. <i>Zoroastrians: Their Religious Beliefs and Practices</i>. London: Routledge, 1979.",
+          "Brown, Peter. <i>The Cult of the Saints: Its Rise and Function in Latin Christianity</i>. Chicago: University of Chicago Press, 1981.",
+          "Burkert, Walter. <i>Greek Religion</i>. John Raffan, trans. Cambridge, MA: Harvard University Press, 1985.",
+          "Burkert, Walter. <i>Ancient Mystery Cults</i>. Cambridge, MA: Harvard University Press, 1987.",
+          "Cunliffe, Barry. <i>The Ancient Celts</i>. Oxford: Oxford University Press, 1997.",
+          "Dalley, Stephanie. <i>Myths from Mesopotamia: Creation, the Flood, Gilgamesh, and Others</i>. Oxford: Oxford University Press, 1989.",
+          "Dodds, E. R. <i>The Greeks and the Irrational</i>. Berkeley: University of California Press, 1951.",
+          "Dumézil, Georges. <i>Gods of the Ancient Northmen</i>. Einar Haugen, ed. Berkeley: University of California Press, 1973.",
+          "Eliade, Mircea. <i>A History of Religious Ideas, Volume 1: From the Stone Age to the Eleusinian Mysteries</i>. Willard R. Trask, trans. Chicago: University of Chicago Press, 1978.",
+          "Eliade, Mircea. <i>A History of Religious Ideas, Volume 2: From Gautama Buddha to the Triumph of Christianity</i>. Willard R. Trask, trans. Chicago: University of Chicago Press, 1982.",
+          "Evola, Julius. <i>Revolt Against the Modern World</i>. Guido Stucco, trans. Rochester, VT: Inner Traditions, 1995.",
+          "Lane Fox, Robin. <i>Pagans and Christians</i>. New York: Alfred A. Knopf, 1986.",
+          "Girard, René. <i>Violence and the Sacred</i>. Patrick Gregory, trans. Baltimore: Johns Hopkins University Press, 1977.",
+          "Girard, René. <i>The Scapegoat</i>. Yvonne Freccero, trans. Baltimore: Johns Hopkins University Press, 1986.",
+          "Hazony, Yoram. <i>The Virtue of Nationalism</i>. New York: Basic Books, 2018.",
+          "West, M. L. <i>Indo-European Poetry and Myth</i>. Oxford: Oxford University Press, 2007.",
+          "Yates, Frances A. <i>Giordano Bruno and the Hermetic Tradition</i>. Chicago: University of Chicago Press, 1964.",
+          "Zimmerman, Carle C. <i>Family and Civilization</i>. New York: Harper and Brothers, 1947."
+        ]
+      }
+    ],
+    "backCover": "herodotus-the-histories-back",
+    "gallery": [
+      {
+        "src": "aplus/herodotus-the-histories/01-spread-01-book-1-croesus-delphi.webp",
+        "alt": "Facing-page spread of Book I (Croesus's gifts to Delphi and Cyrus oracle, with Godley's footnotes and editors' notes)"
+      },
+      {
+        "src": "aplus/herodotus-the-histories/02-spread-02-book-7-thermopylae.webp",
+        "alt": "Facing-page spread of Book VII (Thermopylae, Simonides's epitaphs, and Dieneces, with Godley's footnotes and editors' notes)"
+      },
+      {
+        "src": "aplus/herodotus-the-histories/03-spread-03-book-8-salamis.webp",
+        "alt": "Facing-page spread of Book VIII (Battle of Salamis and Aristides at Psyttalea, with Godley's footnotes and editors' notes)"
+      },
+      {
+        "src": "aplus/herodotus-the-histories/01-hero.webp",
+        "alt": "Front cover of The Histories of Herodotus, Old World Library No. 20, showing Battle of Salamis",
+        "caption": {
+          "headline": "The Histories of Herodotus",
+          "headline2": "A. D. Godley's 1920 to 1924 translation with 570 original footnotes and 2,099 editors' notes",
+          "body": "Croesus of Lydia tests Delphi before crossing the Halys against Cyrus, and Cambyses marches into Egypt. Darius bridges the Danube into Scythia and sends his fleet to Marathon, before Xerxes lashes the Hellespont, meets Leonidas at Thermopylae, and loses his navy at Salamis. Writing in mid-fifth-century BC Ionic prose, Herodotus of Halicarnassus weighs eyewitness sight against temple lore across nine books. Printed whole in A. D. Godley's English translation as No. 20 of Old World Library."
+        }
+      },
+      {
+        "src": "aplus/herodotus-the-histories/02-on-the-page.webp",
+        "alt": "Three cuts from page 14 showing two-column Book I prose, Godley's footnote, and editors' Note 64",
+        "caption": {
+          "headline": "Loeb Translation and 2,669 Footnotes",
+          "headline2": "A. D. Godley's 570 symbol footnotes set apart from 2,099 editors' numbered notes",
+          "body": "All nine books print whole in A. D. Godley's Loeb Classical Library translation (1920 to 1924), collated against printings dated 1920 to 1930 with post-1930 revisions excluded. Godley's 570 original footnotes on place names, weights, measures, and Greek variants remain above the editors' 2,099 numbered notes on Persian satrapies, Egyptian cults, Greek terms, and patristic witnesses. The page shown is Book I (page 14), where Croesus consults Delphi and Note 64 identifies the river Hermus."
+        }
+      },
+      {
+        "src": "aplus/herodotus-the-histories/03-susa-archers-frieze.webp",
+        "alt": "Glazed-brick Archers Frieze from Darius's palace at Susa beside Herodotus Book I, ch. 136",
+        "caption": {
+          "headline": "Patristic Readers, Glossary and Scripture Index",
+          "headline2": "Eight-part study introduction, 1,611 glossary entries, and 632 translated phrases",
+          "body": "An eight-part study introduction traces Herodotus's life from Halicarnassus to Thurii, the Greco-Persian Wars, Byzantine manuscripts, and Oxyrhynchus papyri. The notes cite the Latin Vulgate and Greek Septuagint alongside Josephus, Clement of Alexandria, Origen, St. Jerome, St. Augustine, and John Henry Newman, plus Walter Burkert, E. R. Dodds, and Mary Boyce. A 1,611-entry glossary, 632 translated phrases, a Scripture index, and Works Cited close the 513-page volume."
+        }
+      }
+    ]
   },
   {
     "slug": "thucydides-peloponnesian-war",
