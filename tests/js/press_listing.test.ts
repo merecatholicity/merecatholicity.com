@@ -38,7 +38,7 @@ const book: Title = { slug: 'h', title: 'Heretics', author: 'G. K. Chesterton', 
   cover: 'h', lead: ['Two books.'], points: ['A new introduction', 'Explanatory notes on <i>Heretics</i>'],
   description: ['In <i>Heretics</i> he took on his day.', 'This book is No. 1 of Lérins Chesterton.'] };
 const cat = { press: { collections: [], originals: { slug: 'miscellaneous', name: 'M', short: 'M', tagline: '', accent: '', about: [], parts: [] },
-  recommended: [], featured: [], social: [], about: [''], privacy: [], terms: [], name: 'P', tagline: '', url: 'https://example.org',
+  recommended: [], featured: [], social: [], about: [''], name: 'P', tagline: '', url: 'https://example.org',
   parent: { name: '', url: 'https://example.org' }, motto: { latin: '', english: '', source: '' }, affiliate: { tag: '', thanks: [] } },
   titles: [book] } as unknown as Catalogue;
 
@@ -295,8 +295,6 @@ function makeValidCatalogue(): Catalogue {
       parent: { name: 'Parent', url: 'https://example.org' },
       motto: { latin: 'L', english: 'E', source: 'S' },
       about: ['About'],
-      privacy: ['Privacy'],
-      terms: ['Terms'],
       social: [],
       featured: [],
       originals: { slug: 'miscellaneous', name: 'Originals', short: 'Originals', tagline: '', accent: '', about: [], parts: [] },
@@ -747,4 +745,16 @@ test('study edition badge renders on built and planned study editions and links 
 
   const readingHtml = flat(page({ kind: 'title', title: book }, cat)).replace(/\s+/g, ' ');
   assert.doesNotMatch(readingHtml, /class="study-badge"/);
+
+  // Study edition collection heads on the home page also carry the clickable Study Edition Series badge
+  const homeStudyCat: Catalogue = {
+    ...cat,
+    press: {
+      ...cat.press,
+      collections: [{ slug: 'lerins-hidden-books', name: 'Lérins Hidden Books', short: 'Hidden Books', tagline: '', accent: '', about: [], parts: [] }],
+    },
+    titles: [studyTitle],
+  };
+  const homeStudyHtml = flat(page({ kind: 'home' }, homeStudyCat)).replace(/\s+/g, ' ');
+  assert.match(homeStudyHtml, /<p class="shelf-tier"><a class="study-badge" href="\/about\/#two-editions">.*?Annotated Study Edition Series/);
 });

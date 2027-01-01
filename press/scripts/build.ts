@@ -143,7 +143,7 @@ if (noZoom.length) {
 
 // The recommendation shelves' covers, the same way (no wash: they are on no carousel). A shelf's
 // address is /<slug>/, so it may not take a word the site's own pages use.
-const TAKEN = new Set(["about", "contact", "privacy", "terms", "collections", "titles", "covers", "aplus", "assets", "fonts"]);
+const TAKEN = new Set(["about", "contact", "schedule", "collections", "titles", "covers", "aplus", "assets", "fonts"]);
 for (const shelf of press.recommended) {
   if (TAKEN.has(shelf.slug)) throw new Error(`recommended/${shelf.slug}: the site's own address`);
   for (const r of shelf.items) {
@@ -280,8 +280,7 @@ ${look.head ? `<script>${look.head}</script>\n` : ""}${headTags(meta, cat).map((
 <script type="application/ld+json">${JSON.stringify(jsonLd(route, cat)).replace(/</g, "\\u003c")}</script>
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-${preloads}<link rel="alternate" type="application/rss+xml" title="${esc(press.name)}" href="/rss.xml">
-<style>${css}</style>
+${preloads}<style>${css}</style>
 <script type="module" src="/${jsName}"></script>
 </head>
 <body>
@@ -291,7 +290,7 @@ ${preloads}<link rel="alternate" type="application/rss+xml" title="${esc(press.n
 `;
 }
 
-const routes: Route[] = [{ kind: "home" }, { kind: "about" }, { kind: "contact" }, { kind: "privacy" }, { kind: "terms" },
+const routes: Route[] = [{ kind: "home" }, { kind: "about" }, { kind: "contact" },
   ...(cat.schedule ? [{ kind: "schedule" as const }] : []),
   ...(look.onePage ? [] : shelves(cat).map(collection => ({ kind: "collection" as const, collection }))),
   ...press.recommended.flatMap(shelf => [{ kind: "recs" as const, shelf },
@@ -359,41 +358,6 @@ writeFileSync(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${routes.map(r => `  <url><loc>${abs(pathOf(r))}</loc><lastmod>${lastmod(r)}</lastmod></url>`).join("\n")}
 </urlset>
-`);
-
-// The feed: one item per title ON SALE, newest release first. A coming-soon title is not in it:
-// its item appears the day it goes on sale, so a subscriber is told when a book can be bought.
-// The guid names that event (#available), not the page, so a reader that saw the page under the
-// earlier feed, which carried every title, still shows the release as new.
-const onSale = titles.filter(t => saleLink(t) && t.released)
-  .sort((a, b) => b.released!.localeCompare(a.released!) || (a.collection?.no ?? 0) - (b.collection?.no ?? 0));
-const rfc822 = (iso: string) => new Date(`${iso}T12:00:00Z`).toUTCString().replace("GMT", "+0000");
-const item = (t: Title) => {
-  const link = abs(`/titles/${t.slug}/`);
-  const jpg = join(ROOT, "content/covers", `${t.cover}.jpg`);
-  const full = t.subtitle ? `${t.title}: ${t.subtitle}` : t.title;
-  return `  <item>
-    <title>${esc(full)}</title>
-    <link>${link}</link>
-    <guid isPermaLink="false">${link}#available</guid>
-    <pubDate>${rfc822(t.released!)}</pubDate>
-    <dc:creator>${esc(t.author)}</dc:creator>
-    <description>${esc(metaOf({ kind: "title", title: t }, cat).description)}</description>
-    <enclosure url="${abs(`/covers/${t.cover}.jpg`)}" length="${statSync(jpg).size}" type="image/jpeg"/>
-  </item>`;
-};
-writeFileSync(join(DIST, "rss.xml"), `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
-<channel>
-  <title>${esc(press.name)}</title>
-  <link>${abs("/")}</link>
-  <description>${esc(press.tagline || press.lead || press.name)}</description>
-  <language>en</language>
-  <lastBuildDate>${rfc822(onSale[0]?.released ?? newest)}</lastBuildDate>
-  <atom:link href="${abs("/rss.xml")}" rel="self" type="application/rss+xml"/>
-${onSale.map(item).join("\n")}
-</channel>
-</rss>
 `);
 
 writeFileSync(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${abs("/sitemap.xml")}\n`);

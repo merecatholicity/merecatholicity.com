@@ -154,7 +154,7 @@ function validateUnlinkedVolumes(titles: Title[]): void {
 }
 
 /** Validate schedule structure, dates, and alignment with titles.json sale links. */
-function validateSchedule(schedule: Schedule, bySlug: Map<string, Title>): void {
+function validateSchedule(schedule: Schedule, bySlug: Map<string, Title>, scheduleTitles?: Record<string, string>): void {
   const top = Object.keys(schedule).filter(k => !["revised", "weeks", "fuzzyFrom"].includes(k));
   if (top.length) throw new Error(`schedule: ${top.join(", ")}: only revised, weeks and fuzzyFrom are public`);
   if (!ISO_DATE_RE.test(schedule.revised))
@@ -166,7 +166,10 @@ function validateSchedule(schedule: Schedule, bySlug: Map<string, Title>): void 
   const checkLane = (items: ScheduleItem[], week: string, fmt: "hardcover" | "paper") => {
     for (const it of items) {
       const t = bySlug.get(it.slug);
-      if (!t) throw new Error(`schedule: ${week} names ${it.slug}, which is no title`);
+      if (!t) {
+        if (scheduleTitles?.[it.slug]) continue;
+        throw new Error(`schedule: ${week} names ${it.slug}, which is no title`);
+      }
       const extra = Object.keys(it).filter(k => !["slug", "volume", "out", "prepared", "awaiting"].includes(k));
       if (extra.length)
         throw new Error(`schedule: ${it.slug} carries ${extra.join(", ")}: only slug, volume, out, prepared and awaiting are public`);
@@ -282,7 +285,7 @@ export function validateCatalogue(cat: Catalogue): void {
     }
   }
 
-  if (cat.schedule) validateSchedule(cat.schedule, bySlug);
+  if (cat.schedule) validateSchedule(cat.schedule, bySlug, cat.scheduleTitles);
 }
 
 /** Apply a book release to the catalogue in place, updating sale links, featured, and schedule, then validate. */

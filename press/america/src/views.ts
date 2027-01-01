@@ -145,8 +145,6 @@ export function pathOf(route: Route): string {
     case "home": return "/";
     case "about": return "/about/";
     case "contact": return "/contact/";
-    case "privacy": return "/privacy/";
-    case "terms": return "/terms/";
     case "schedule": return "/schedule/";
     case "title": return `/titles/${route.title.slug}/`;
     // the press's kinds of page that this site has none of
@@ -159,8 +157,6 @@ export function routeOf(path: string, cat: Catalogue): Route {
   if (p === "/") return { kind: "home" };
   if (p === "/about/") return { kind: "about" };
   if (p === "/contact/") return { kind: "contact" };
-  if (p === "/privacy/") return { kind: "privacy" };
-  if (p === "/terms/") return { kind: "terms" };
   if (p === "/schedule/" && cat.schedule) return { kind: "schedule" };
   const m = /^\/titles\/([a-z0-9-]+)\/$/.exec(p);
   const title = m ? cat.titles.find(t => t.slug === m[1]) : undefined;
@@ -198,12 +194,6 @@ export function metaOf(route: Route, cat: Catalogue): Meta {
     case "contact":
       return { title: `Correspondence · ${press.name}`, description: press.about[0],
         path: "/contact/", image: OG_IMAGE };
-    case "privacy":
-      return { title: `Privacy policy · ${press.name}`, description: press.privacy[0],
-        path: "/privacy/", image: OG_IMAGE };
-    case "terms":
-      return { title: `Terms of use · ${press.name}`, description: press.terms[0],
-        path: "/terms/", image: OG_IMAGE };
     case "schedule":
       return { title: `Release schedule · ${press.name}`,
         description: `When each new book of ${press.name} is expected, week by week: the hardcovers, and the `
@@ -409,10 +399,14 @@ const headName = (name: string) => {
   return own ? html`${own[1]} <span class="years own-words">${own[2]}</span>` : html`${name}`;
 };
 
+const studyBadge = (label = "Annotated Study Edition") => html`<a class="study-badge" href="/about/#two-editions"><span class="study-badge-mark" aria-hidden="true">◆</span><span>${label}</span><span class="study-badge-what">What is this?</span></a>`;
+
 /** A section: its name, its line, its books, under their parts' names where it is a whole collection. */
 const section = (x: Section) => {
   const parts = x.c.slug === SPLIT ? [] : x.c.parts.filter(p => x.slots.some(s => s.part === p.slug));
+  const isStudySection = x.slots.length > 0 && x.slots.every(s => isStudyEdition(s.t));
   return html`<section class="collection" aria-labelledby=${x.id}>
+  ${isStudySection ? html`<p class="shelf-tier">${studyBadge("Annotated Study Edition Series")}</p>` : nothing}
   <div class="head-line head-line-c"><h2 class="collection-head" id=${x.id}>${headName(x.name)}</h2>${anchor(x.id, x.name)}</div>
   ${x.tagline ? html`<p class="collection-tag">${x.tagline}</p>` : nothing}
   ${!parts.length ? run(x.slots, cut(x)) : parts.map((p, i) => {
@@ -735,7 +729,7 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
         <h1 tabindex="-1">${t.title}</h1>
         ${t.subtitle ? html`<p class="book-sub">${t.subtitle}</p>` : nothing}
         ${t.author ? html`<p class="book-by">${t.author}</p>` : nothing}
-        ${isStudyEdition(t) ? html`<p class="book-tier"><a class="study-badge" href="/about/#two-editions"><span class="study-badge-mark" aria-hidden="true">◆</span><span>Annotated Study Edition</span><span class="study-badge-what">What is this?</span></a></p>` : nothing}
+        ${isStudyEdition(t) ? html`<p class="book-tier">${studyBadge()}</p>` : nothing}
         ${!t.lead.length || t.description[0]?.startsWith(t.lead[0]) ? nothing
           : html`<div class="book-lead">${t.lead.map(p => html`<p>${p}</p>`)}</div>`}
         <p class="actions">
@@ -925,12 +919,14 @@ function schedulePage(cat: Catalogue): TemplateResult {
   const bySlug = new Map(cat.titles.map(t => [t.slug, t]));
   const lane = (items: ScheduleItem[], fmt: "hardcover" | "paper") => items.length ? html`<ul class="sched-list">
     ${items.map(it => {
-      const t = bySlug.get(it.slug)!;
-      // a set's volumes go on sale one by one, so a volume is out only when the schedule says so
-      const out = it.out || (!it.volume && !!(fmt === "hardcover" ? t.hardcover : (t.amazon || t.kindle)));
-      // built and ready to upload, not yet out: a grey tick (owner, 2026-12-16)
+      const local = bySlug.get(it.slug);
+      const title = local?.title ?? cat.scheduleTitles?.[it.slug] ?? it.slug;
+      const out = it.out || (!!local && !it.volume && !!(fmt === "hardcover" ? local.hardcover : (local.amazon || local.kindle)));
       const prepared = !out && !!it.prepared;
-      return html`<li class=${out ? "sched-out" : prepared ? "sched-prepared" : nothing}><a href="/titles/${t.slug}/">${t.title}</a>${
+      const link = local
+        ? html`<a href="/titles/${it.slug}/">${title}</a>`
+        : html`<a href="https://lerinspress.com/titles/${it.slug}/" data-house-link rel="noopener">${title}</a>`;
+      return html`<li class=${out ? "sched-out" : prepared ? "sched-prepared" : nothing}>${link}${
         it.volume ? html`<span class="sched-vol">, ${it.volume}</span>` : nothing}${
         out ? html` <span class="sched-done">✓ Released</span>`
           : prepared ? html` <span class="sched-prep">✓ Prepared</span>` : nothing}</li>`;
@@ -943,7 +939,7 @@ function schedulePage(cat: Catalogue): TemplateResult {
   return html`<article class="prose schedule">
     <h1 tabindex="-1">Release schedule</h1>
     <p>Two new hardcovers and two new paperbacks, each paperback with its Kindle edition, most weeks:
-      when each book of ${cat.press.name} is expected, and which are out.</p>
+      when each book across Lérins Press, American Paperbacks, and Old World Library is expected, and which are out.</p>
     <p class="sched-note"><strong>Every date here is our best estimate.</strong> A release can move:
       each book waits on Amazon's review, and on other things outside our control.</p>
     <p class="sched-meta"><a class="sched-jump" href="#main" hidden>Go to this week</a>
@@ -963,12 +959,6 @@ function schedulePage(cat: Catalogue): TemplateResult {
   </article>`;
 }
 
-/** The privacy policy and the terms: plain paragraphs from content/press.json. */
-const plain = (title: string, paras: string[]) => html`<article class="prose legal">
-  <h1 tabindex="-1">${title}</h1>
-  ${paras.map(p => html`<p>${p}</p>`)}
-</article>`;
-
 /** The whole page: masthead, the route's body, footer. `shown` is how many sections the home page draws. */
 export function page(route: Route, cat: Catalogue, shown = FIRST_SECTIONS): TemplateResult {
   const { press } = cat;
@@ -976,12 +966,9 @@ export function page(route: Route, cat: Catalogue, shown = FIRST_SECTIONS): Temp
     : route.kind === "title" ? titlePage(route.title, cat)
     : route.kind === "about" ? about(cat)
     : route.kind === "contact" ? contact()
-    : route.kind === "privacy" ? plain("Privacy policy", press.privacy)
-    : route.kind === "terms" ? plain("Terms of use", press.terms)
     : route.kind === "schedule" ? schedulePage(cat)
     : missing();
   const here = (...k: Route["kind"][]) => k.includes(route.kind) ? "page" : nothing;
-  // The site's doors, one list for the masthead and the footer, the search at the end of both (owner, 2026-12-20).
   const links = () => html`
     <a href="/" aria-current=${here("home")}>Books</a>
     <a href="/about/" aria-current=${here("about")}>About</a>
@@ -1007,8 +994,11 @@ export function page(route: Route, cat: Catalogue, shown = FIRST_SECTIONS): Temp
     <footer class="colophon">
       <p class="colophon-art"><span class="colophon-name" data-film="/american/films/mark.mp4" data-film-w="1560" data-pencil>${press.name}</span></p>
       ${press.lead ? html`<p class="colophon-lead">${press.lead}</p>` : nothing}
-      <nav class="colophon-links" aria-label="Footer">${links()}<button
-        type="button" class="colophon-search" data-search>Search</button></nav>
+      <nav class="colophon-links" aria-label="Footer">${links()}
+        <a href="/schedule/" aria-current=${here("schedule")}>Release schedule</a>
+        <a href="/sitemap.xml">Sitemap</a>
+        <button type="button" class="colophon-search" data-search>Search</button>
+        <a href="https://merecatholicity.com" rel="noopener">merecatholicity.com</a></nav>
     </footer>`;
 }
 
@@ -1039,6 +1029,7 @@ function bridgeBand(): TemplateResult {
   return html`<section class="nl-bridge" aria-labelledby="natural-law-bridge">
     <div class="nl-bridge-head">
       <div>
+        <p class="shelf-tier">${studyBadge("Annotated Study Edition Series")}</p>
         <p class="nl-bridge-kicker">Four-volume study set</p>
         <h2 class="nl-bridge-title" id="natural-law-bridge">The Natural Law Reader</h2>
         <p class="nl-bridge-lead">Where the Founders got the idea that rulers answer to a higher law, from Sophocles, Aristotle, and Aquinas to Magna Carta, Blackstone, and 1776.</p>

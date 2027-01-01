@@ -196,8 +196,6 @@ export function pathOf(route: Route): string {
     case "home": return "/";
     case "about": return "/about/";
     case "contact": return "/contact/";
-    case "privacy": return "/privacy/";
-    case "terms": return "/terms/";
     case "schedule": return "/schedule/";
     case "collection": return `/collections/${shortSlug(route.collection)}/`;
     case "recs": return `/${route.shelf.slug}/`;
@@ -212,8 +210,6 @@ export function routeOf(path: string, cat: Catalogue): Route {
   if (p === "/") return { kind: "home" };
   if (p === "/about/") return { kind: "about" };
   if (p === "/contact/") return { kind: "contact" };
-  if (p === "/privacy/") return { kind: "privacy" };
-  if (p === "/terms/") return { kind: "terms" };
   if (p === "/schedule/" && cat.schedule) return { kind: "schedule" };
   const rm = /^\/([a-z0-9-]+)\/(?:([a-z0-9-]+)\/)?$/.exec(p);
   const shelf = rm ? cat.press.recommended.find(r => r.slug === rm[1]) : undefined;
@@ -259,12 +255,6 @@ export function metaOf(route: Route, cat: Catalogue): Meta {
     case "contact":
       return { title: `Correspondence · ${press.name}`, description: press.about[0],
         path: "/contact/", image: OG_IMAGE };
-    case "privacy":
-      return { title: `Privacy policy · ${press.name}`, description: press.privacy[0],
-        path: "/privacy/", image: OG_IMAGE };
-    case "terms":
-      return { title: `Terms of use · ${press.name}`, description: press.terms[0],
-        path: "/terms/", image: OG_IMAGE };
     case "schedule":
       return { title: `Release schedule · ${press.name}`,
         description: `When each new book of ${press.name} is expected, week by week: the hardcovers, and the `
@@ -482,10 +472,17 @@ const anchor = (id: string, name: string) => html`<a class="anchor" href="#${id}
   aria-label="Copy link to ${name}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path
   d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></a>`;
 
+const studyBadge = (label = "Annotated Study Edition") => html`<a class="study-badge" href="/about/#two-editions"><span class="study-badge-mark" aria-hidden="true">◆</span><span>${label}</span><span class="study-badge-what">What is this?</span></a>`;
+
+const isStudyCollection = (c: Collection, cat: Catalogue): boolean => {
+  const own = cat.titles.filter(t => t.collection?.slug === c.slug);
+  return own.length > 0 && own.every(isStudyEdition);
+};
+
 /** A part's head (an h2 on its collection's page, an h4 on the home shelf): its name and its copy-link control, then its own line where press.json gives
  *  one. A part's words (`about`) are never drawn on a shelf: they stand on its titles' pages,
  *  under the cover (titlePage). */
-const partHead = (c: Collection, p: Part, top: boolean) => html`<div class="head-line">${top
+const partHead = (c: Collection, p: Part, top: boolean, study = false) => html`${study ? html`<p class="shelf-tier shelf-tier-part">${studyBadge("Annotated Study Edition Series")}</p>` : nothing}<div class="head-line">${top
   ? html`<h2 class="part-head" id=${partId(c, p.slug)}>${p.name}</h2>`
   : html`<h4 class="part-head" id=${partId(c, p.slug)}>${p.name}</h4>`}${anchor(partId(c, p.slug), p.name)}</div>${
   p.tagline ? html`<p class="part-tag">${p.tagline}</p>` : nothing}`;
@@ -504,12 +501,17 @@ function collectionShelf(c: Collection, cat: Catalogue, placed: Placed[], named:
     ? html`<p class="shelf-all"><a href=${pathOf({ kind: "collection", collection: c })}>See all in the ${name}</a></p>` : nothing;
   const run = (cards: Placed[]) =>
     html`<ul class="shelf">${cards.map(s => card(s, !named && s.i < 4, !named && s.i < 2, !!homeOrder && !!cat.press.home))}</ul>`;
+  const studyCol = isStudyCollection(c, cat);
   const renderParts = () => {
     // `whole`: how many books the part holds in all. The two-column grid below is for parts of one
     // book in all (Sacred Music's traditions), never for a big part the Featured view shows one of.
     const all = inCollection(c, cat);
     const groups = c.parts
-      .map(p => ({ p, cards: mine.filter(s => s.part === p.slug), whole: all.filter(s => s.part === p.slug).length }))
+      .map(p => {
+        const partAll = all.filter(s => s.part === p.slug);
+        return { p, cards: mine.filter(s => s.part === p.slug), whole: partAll.length,
+          study: !studyCol && partAll.length > 0 && partAll.every(s => isStudyEdition(s.t)) };
+      })
       .filter(g => g.cards.length > 0);
     // Group runs of 2+ consecutive single-book parts (e.g. Lérins Sacred Music's five traditions)
     // into a two-column category grid on desktop so each tradition does not take a whole vertical row.
@@ -520,18 +522,18 @@ function collectionShelf(c: Collection, cat: Catalogue, placed: Placed[], named:
         while (j < groups.length && groups[j].whole === 1) j++;
         if (j - i >= 2) {
           out.push(html`<div class="parts-grid">${groups.slice(i, j).map(g =>
-            html`<div class="part-col">${partHead(c, g.p, !named)}${run(g.cards)}</div>`)}</div>`);
+            html`<div class="part-col">${partHead(c, g.p, !named, g.study)}${run(g.cards)}</div>`)}</div>`);
           i = j;
           continue;
         }
       }
       const g = groups[i++];
-      out.push(html`${partHead(c, g.p, !named)}${run(g.cards)}`);
+      out.push(html`${partHead(c, g.p, !named, g.study)}${run(g.cards)}`);
     }
     return out;
   };
   return html`<section class="collection" aria-labelledby=${collectionId(c)} data-theme=${THEMED[c.slug] ?? nothing} data-art=${SHELF_ART[c.slug] ?? nothing}>
-    ${named ? html`<div class="head-line head-line-c"><h3 class="collection-head" id=${collectionId(c)}>
+    ${named ? html`${studyCol ? html`<p class="shelf-tier">${studyBadge("Annotated Study Edition Series")}</p>` : nothing}<div class="head-line head-line-c"><h3 class="collection-head" id=${collectionId(c)}>
       <a href=${pathOf({ kind: "collection", collection: c })}>${name}</a></h3>${anchor(collectionId(c), name)}</div>
       <p class="collection-tag">${c.tagline}</p>` : nothing}
     ${homeOrder && cat.press.home ? run(mine.filter((s, i) => mine.findIndex(x => x.t === s.t) === i))
@@ -675,6 +677,7 @@ function collectionPage(c: Collection, cat: Catalogue, shown: number): TemplateR
       <h1 tabindex="-1">${c === cat.press.originals ? html`<span>${c.name}</span>`
         : html`<span>${c.name}</span> <span>Collection</span>`}</h1>
       <p class="collection-tagline">${c.tagline}</p>
+      ${isStudyCollection(c, cat) ? html`<p class="shelf-tier">${studyBadge("Annotated Study Edition Series")}</p>` : nothing}
       <p class="ornament" aria-hidden="true"><span></span></p>
       ${c.about.map(p => html`<p>${p}</p>`)}
     </header>
@@ -944,7 +947,7 @@ function titlePage(t: Title, cat: Catalogue): TemplateResult {
         <h1 tabindex="-1">${t.title}</h1>
         ${t.subtitle ? html`<p class="book-sub">${t.subtitle}</p>` : nothing}
         ${t.author ? html`<p class="book-by">${t.author}</p>` : nothing}
-        ${isStudyEdition(t) ? html`<p class="book-tier"><a class="study-badge" href="/about/#two-editions"><span class="study-badge-mark" aria-hidden="true">◆</span><span>Annotated Study Edition</span><span class="study-badge-what">What is this?</span></a></p>` : nothing}
+        ${isStudyEdition(t) ? html`<p class="book-tier">${studyBadge()}</p>` : nothing}
         ${!t.lead.length || t.description[0]?.startsWith(t.lead[0]) ? nothing
           : html`<div class="book-lead">${t.lead.map(p => html`<p>${p}</p>`)}</div>`}
         <p class="actions">
@@ -1172,12 +1175,6 @@ function schedulePage(cat: Catalogue): TemplateResult {
   </article>`;
 }
 
-/** The privacy policy and the terms: plain paragraphs from content/press.json. */
-const plain = (title: string, paras: string[]) => html`<article class="prose legal">
-  <h1 tabindex="-1">${title}</h1>
-  ${paras.map(p => html`<p>${p}</p>`)}
-</article>`;
-
 /** The whole page: masthead, the route's body, footer. `shown` is how many of the shelf's
  *  cards the page draws: the first batch on the server, more as the reader scrolls. */
 export function page(route: Route, cat: Catalogue, shown = SHELF_BATCH): TemplateResult {
@@ -1189,25 +1186,19 @@ export function page(route: Route, cat: Catalogue, shown = SHELF_BATCH): Templat
     : route.kind === "title" ? titlePage(route.title, cat)
     : route.kind === "about" ? about(cat)
     : route.kind === "contact" ? contact()
-    : route.kind === "privacy" ? plain("Privacy policy", press.privacy)
-    : route.kind === "terms" ? plain("Terms of use", press.terms)
     : route.kind === "schedule" ? schedulePage(cat)
     : missing();
   const here = (...k: Route["kind"][]) => k.includes(route.kind) ? "page" : nothing;
-  // The site's doors, one list: the masthead's menu draws the main ones, and the colophon draws
-  // those and the rest (the legal pages and the feeds), so the two never differ where they meet.
   const links = (all = false) => html`
     <a href="/" aria-current=${here("home", "collection", "recs", "rec")}>Books</a>
     <a href="/about/" aria-current=${here("about")}>About</a>
     <a href="/contact/" aria-current=${here("contact")}>Contact</a>
     ${all ? html`
       <a href="/schedule/" aria-current=${here("schedule")}>Release schedule</a>
-      <a href="/privacy/" aria-current=${here("privacy")}>Privacy</a>
-      <a href="/terms/" aria-current=${here("terms")}>Terms</a>
+      <a href="/sitemap.xml">Sitemap</a>
       ${press.social.map(s => html`<a href=${s.url} rel="me noopener">${s.name}</a>`)}
-      <a href="/rss.xml">RSS</a>
-      <a href="/sitemap.xml">Sitemap</a>` : nothing}
-    <a href=${press.parent.url} rel="noopener">${press.parent.url.replace(/^https:\/\//, "")}</a>`;
+      <button type="button" class="colophon-search" data-search>Search</button>
+      <a href=${press.parent.url} rel="noopener">${press.parent.url.replace(/^https:\/\//, "")}</a>` : nothing}`;
   return html`
     <a class="skip" href="#main">Skip to content</a>
     <header class="masthead">
@@ -1259,6 +1250,7 @@ function bridgeBand(): TemplateResult {
   return html`<section class="nl-bridge" aria-labelledby="natural-law-bridge">
     <div class="nl-bridge-head">
       <div>
+        <p class="shelf-tier">${studyBadge("Annotated Study Edition Series")}</p>
         <p class="nl-bridge-kicker">Four-volume study set</p>
         <h2 class="nl-bridge-title" id="natural-law-bridge">The Natural Law Reader</h2>
         <p class="nl-bridge-lead">Why an unjust statute is no law at all, from Sophocles, Aristotle, and Aquinas to Francisco de Vitoria and the American Founders.</p>
