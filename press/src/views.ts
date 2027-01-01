@@ -1222,7 +1222,7 @@ function bridgeSlip(): TemplateResult {
       ${NL_VOLUMES.map(v => html`<img src="/covers/${v.cover}-360.webp" width="72" height="108" alt="" loading="lazy" decoding="async">`)}
     </a>
     <div class="nl-slip-body">
-      <p class="nl-slip-kicker"><span>Four-volume set</span><span class="nl-slip-pill">Introductory set</span></p>
+      <p class="nl-slip-kicker"><span>Coming soon</span><span class="nl-slip-pill">SALE</span></p>
       <p class="nl-slip-title"><a href="/titles/natural-law-ancient-foundations/">The Natural Law Reader</a></p>
       <p class="nl-slip-copy">Why an unjust statute is no law at all, in the words of Sophocles, Aristotle, Aquinas, and the American Founders.</p>
       <div class="nl-slip-mentions">

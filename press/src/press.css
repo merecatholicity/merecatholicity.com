@@ -1399,8 +1399,8 @@ html.press-lightbox-open { overflow: hidden; }
   font: 500 0.72rem/1.2 var(--font-sans); color: var(--gold);
 }
 .nl-slip-pill {
-  padding: 1px 6px; border: 1px solid color-mix(in srgb, var(--gold) 50%, var(--rule)); border-radius: 4px;
-  background: color-mix(in srgb, var(--gold) 12%, transparent); color: var(--ink); font-size: 0.68rem;
+  padding: 2px 7px; border: 1px solid #6cc47a; border-radius: 4px;
+  background: #6cc47a; color: #0e2414; font: 600 0.7rem/1.15 var(--font-sans); letter-spacing: 0.04em;
 }
 .nl-slip-title { margin: 0; font: 500 0.94rem/1.25 var(--font-caps); color: var(--ink); }
 .nl-slip-title a { color: var(--ink); text-decoration: none; }

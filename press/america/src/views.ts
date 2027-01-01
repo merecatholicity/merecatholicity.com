@@ -1002,7 +1002,7 @@ function bridgeSlip(): TemplateResult {
       ${NL_VOLUMES.map(v => html`<img src="/covers/${v.cover}-360.webp" width="72" height="108" alt="" loading="lazy" decoding="async">`)}
     </a>
     <div class="nl-slip-body">
-      <p class="nl-slip-kicker"><span>Four-volume set</span><span class="nl-slip-pill">Introductory set</span></p>
+      <p class="nl-slip-kicker"><span>Coming soon</span><span class="nl-slip-pill">SALE</span></p>
       <p class="nl-slip-title"><a href="/titles/natural-law-ancient-foundations/">The Natural Law Reader</a></p>
       <p class="nl-slip-copy">Where the Founders got the higher law behind 1776, from Athens and Aquinas to Magna Carta and the Constitution.</p>
       <div class="nl-slip-mentions">
