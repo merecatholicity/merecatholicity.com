@@ -1361,8 +1361,11 @@ html.lazy-art [data-pencil]:not(.near):not(.inked) {
   font: 0.78rem/1.2 var(--font-serif); font-style: italic; color: var(--accent);
 }
 .nl-slip-pill {
-  padding: 1px 6px; border: 1px solid var(--rule); border-radius: 2px;
-  background: var(--cream); color: var(--ink-soft); font-style: normal; font-size: 0.72rem;
+  padding: 2px 7px; border: 1px solid #1f6b32; border-radius: var(--radius);
+  background: #1f6b32; color: #ffffff; font-style: normal; font-weight: 600; font-size: 0.72rem; line-height: 1.15; letter-spacing: 0.04em;
+}
+:root[data-mode="dark"] .nl-slip-pill {
+  border-color: #6cc47a; background: #6cc47a; color: #0e2414;
 }
 .nl-slip-title { margin: 0; font: 1.06rem/1.25 var(--font-serif); color: var(--ink); }
 .nl-slip-title a { color: var(--ink); text-decoration: none; }

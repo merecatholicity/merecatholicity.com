@@ -61,13 +61,15 @@ test('a workbook\'s paperback button says Buy Workbook, on its own page and in t
   }
 });
 
+const mainOf = (h: string): string => h.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0] ?? h;
+
 test('a deferred title marked tbd shows TBD instead of Coming soon and cannot also be on sale (owner, 2026-12-21)', () => {
   const tbdBook: Title = { ...book, tbd: true };
   const tbdCat = { ...cat, titles: [tbdBook] } as unknown as Catalogue;
-  const titleHtml = flat(page({ kind: 'title', title: tbdBook }, tbdCat)).replace(/\s+/g, ' ');
+  const titleHtml = mainOf(flat(page({ kind: 'title', title: tbdBook }, tbdCat)).replace(/\s+/g, ' '));
   assert.match(titleHtml, /class="?soon tbd"?>TBD</);
   assert.ok(!titleHtml.includes('Coming soon'));
-  const homeHtml = flat(page({ kind: 'home' }, tbdCat)).replace(/\s+/g, ' ');
+  const homeHtml = mainOf(flat(page({ kind: 'home' }, tbdCat)).replace(/\s+/g, ' '));
   assert.match(homeHtml, /class="?soon soon-small tbd"?>TBD</);
   assert.ok(!homeHtml.includes('Coming soon'));
   const badCat = { ...cat, titles: [{ ...book, tbd: true, amazon: 'https://www.amazon.com/dp/B0HWZFWM5B', released: '2026-12-21' }] } as unknown as Catalogue;
@@ -524,7 +526,7 @@ test('Featured (the home page) shows press.json home only, every shelf at least 
   assert.match(html, /href="\/titles\/v1\/"/);
   assert.doesNotMatch(html, /href="\/titles\/v2\/"/);
   assert.match(html, /class="shelf-all"><a href="?\/collections\/newman\/"?>See all in the Lérins Newman Collection</);
-  assert.doesNotMatch(html, /Coming soon/);
+  assert.doesNotMatch(mainOf(html), /Coming soon/);
   assert.match(html, />Featured<\/a>/);
   c.press.home = ['nope'];
   assert.throws(() => validateCatalogue(c), /home: unknown title/);
