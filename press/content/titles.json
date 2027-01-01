@@ -21383,6 +21383,7 @@
           "Evola, Julius. <i>Revolt Against the Modern World</i>. Guido Stucco, trans. Rochester, VT: Inner Traditions, 1995.",
           "Fletcher, Richard. <i>The Barbarian Conversion: From Paganism to Christianity</i>. New York: Henry Holt, 1997.",
           "Flint, Valerie I. J. <i>The Rise of Magic in Early Medieval Europe</i>. Princeton: Princeton University Press, 1991.",
+          "Fulk, R. D., Robert E. Bjork, and John D. Niles, eds. <i>Klaeber's Beowulf and the Fight at Finnsburg</i>. 4th ed. (based on 3rd ed. by Fr. Klaeber). Toronto: University of Toronto Press, 2008.",
           "Girard, René. <i>Violence and the Sacred</i>. Patrick Gregory, trans. Baltimore: Johns Hopkins University Press, 1977.",
           "Johnson, James Turner. <i>Just War Tradition and the Restraint of War: A Moral and Historical Inquiry</i>. Princeton: Princeton University Press, 1981.",
           "Jolly, Karen Louise. <i>Popular Religion in Late Saxon England: Elf Charms in Context</i>. Chapel Hill: University of North Carolina Press, 1996.",
@@ -21392,6 +21393,8 @@
           "Murphy, G. Ronald. <i>The Saxon Savior: The Germanic Transformation of the Gospel in the Ninth-Century Heliand</i>. New York: Oxford University Press, 1989.",
           "Russell, James C. <i>The Germanization of Early Medieval Christianity: A Sociohistorical Approach to Religious Transformation</i>. New York: Oxford University Press, 1994.",
           "Schmemann, Alexander. <i>For the Life of the World: Sacraments and Orthodoxy</i>. Rev. ed. (1973, 1st ed. 1963). Crestwood, NY: St. Vladimir's Seminary Press, 1973.",
+          "Scragg, Donald. <i>The Return of the Vikings: The Battle of Maldon 991</i>. Stroud: Tempus, 2006.",
+          "Swanton, Michael, ed. <i>The Dream of the Rood</i>. Old and Middle English Texts. Manchester: Manchester University Press, 1970.",
           "Tolkien, J. R. R. <i>The Monsters and the Critics and Other Essays</i>. Christopher Tolkien, ed. London: George Allen and Unwin, 1983.",
           "Tolkien, J. R. R. <i>Beowulf: A Translation and Commentary, together with Sellic Spell</i>. Christopher Tolkien, ed. Boston: Houghton Mifflin Harcourt, 2014.",
           "Turville-Petre, E. O. G. <i>Myth and Religion of the North: The Religion of Ancient Scandinavia</i>. London: Weidenfeld and Nicolson, 1964.",
@@ -21405,15 +21408,15 @@
     "gallery": [
       {
         "src": "aplus/beowulf-heroic-poems/01-spread-01-beowulf-prologue.webp",
-        "alt": "Facing-page spread of Beowulf Prologue (Klaeber 1922 Old English facing revised modern English prose with editors' notes)"
+        "alt": "Facing-page spread of Beowulf Prologue (Klaeber 1922 Old English facing revised modern English prose with balanced editors' notes)"
       },
       {
         "src": "aplus/beowulf-heroic-poems/02-spread-02-beowulf-fitt-x.webp",
-        "alt": "Facing-page spread of Beowulf Fitt X (Old English verse with margin line numbers facing English prose and footnotes)"
+        "alt": "Facing-page spread of Beowulf Fitt X (Old English verse with outer-margin line numbers facing English prose and balanced footnotes)"
       },
       {
         "src": "aplus/beowulf-heroic-poems/03-spread-03-dream-of-the-rood.webp",
-        "alt": "Facing-page spread of The Dream of the Rood opening (Old English facing English translation and notes)"
+        "alt": "Facing-page spread of The Dream of the Rood opening (Old English facing English translation and balanced footnotes)"
       },
       {
         "src": "aplus/beowulf-heroic-poems/01-hero.webp",
@@ -21439,7 +21442,7 @@
         "caption": {
           "headline": "Introduction, Glossary, Phrases and Works Cited",
           "headline2": "Eight-part study introduction, 286 glossary entries and 517 translated phrases",
-          "body": "An eight-part study introduction traces the sixth-century Frankish record of Hygelac's raid, the 1731 Ashburnham House fire that scorched the sole Beowulf manuscript and destroyed Maldon's, and the codices behind all four poems. Notes weigh J. R. R. Tolkien, René Girard, St. Augustine, St. Bede, Alcuin and King Alfred's Boethius. A glossary of 286 entries, 517 phrase translations, a Scripture index and a two-section Works Cited bibliography close the 461-page book."
+          "body": "An eight-part study introduction traces the sixth-century Frankish record of Hygelac's raid, the 1731 Ashburnham House fire that scorched the sole Beowulf manuscript and destroyed Maldon's, and the codices behind all four poems. Notes weigh J. R. R. Tolkien, René Girard, St. Augustine, St. Bede, Alcuin and King Alfred's Boethius alongside modern editions (Klaeber's 4th ed., Scragg and Swanton). A glossary of 286 entries, 517 phrase translations, a Scripture index and a two-section Works Cited bibliography close the 359-page book."
         }
       }
     ],
