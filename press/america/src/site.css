@@ -1383,6 +1383,8 @@ html.lazy-art [data-pencil]:not(.near):not(.inked) {
 }
 .nl-also-list { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; max-width: 100%; }
 .nl-slip-mentions { margin: 0; }
+/* Under the × the card has room to its edge: the line stays whole. */
+.nl-slip .nl-also-label { margin-right: -38px; }
 .nl-mention-stack { display: inline-grid; grid-template-columns: max-content; gap: 7px; max-width: 100%; }
 .nl-mention {
   display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 6px 14px; border-radius: var(--radius);
