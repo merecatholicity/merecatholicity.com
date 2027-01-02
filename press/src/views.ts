@@ -1126,8 +1126,29 @@ function about(cat: Catalogue): TemplateResult {
       ${press.about.map(p => html`<p>${siteLinked(p)}</p>`)}
     </article>
     ${editionsGuide()}
-    <p class="about-close"><a href="/#books">See the books of ${press.name}</a></p>`;
+    <p class="about-close"><a href="/#books">See the books of ${press.name}</a></p>
+    ${aboutEnd(cat)}`;
 }
+
+/** The About page's last words: Baxter's sentence, his book, and where to read more. A site not yet
+ *  answering is named without a link (SITE_URLS). */
+function aboutEnd(cat: Catalogue): TemplateResult | typeof nothing {
+  const end = cat.press.aboutEnd;
+  const t = end && cat.titles.find(x => x.slug === end.title);
+  if (!end || !t) return nothing;
+  return html`<section class="about-end" aria-label="A Meer Christian">
+      <a class="about-end-cover" href="/titles/${t.slug}/" tabindex="-1" aria-hidden="true">${cover(t, "120px")}</a>
+      <div>
+        <blockquote><p>${end.quote}</p><cite>${end.source}</cite></blockquote>
+        <p class="about-end-book"><a href="/titles/${t.slug}/">${t.title}</a><span>${t.subtitle}</span></p>
+      </div>
+    </section>
+    <p class="about-see">For more information, see also ${end.seeAlso.map((s, i) => html`${i === 0 ? ""
+      : i === end.seeAlso.length - 1 ? " and " : ", "}${SITE_URLS[s] ? html`<a href=${SITE_URLS[s]} rel="noopener">${s}</a>` : s}`)}</p>`;
+}
+
+/** Add MeerChristian.com and Meer.faith here once they answer: on 2027-01-02 neither had an address. */
+const SITE_URLS: Record<string, string> = { "MereCatholicity.com": "https://merecatholicity.com/" };
 
 function missing(): TemplateResult {
   return html`<article class="prose">

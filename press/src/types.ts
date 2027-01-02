@@ -14,6 +14,9 @@ export interface Press {
   parent: { name: string; url: string };
   motto: { latin: string; english: string; source: string };
   about: string[];
+  /** What closes the About page (Lérins Press, the owner's words, 2027-01-02): Baxter's sentence, the book it
+   *  leads to, by slug, and the sites to see next. */
+  aboutEnd?: { quote: string; source: string; title: string; seeAlso: string[] };
   /** The press's own accounts (none yet): the footer's links and the JSON-LD sameAs. */
   social: { name: string; url: string }[];
   /** The titles the home page's carousel shows, in order, by slug. */

@@ -772,3 +772,11 @@ test('study edition badge renders on built and planned study editions and links 
   const homeStudyHtml = flat(page({ kind: 'home' }, homeStudyCat)).replace(/\s+/g, ' ');
   assert.match(homeStudyHtml, /<p class="shelf-tier"><a class="study-badge" href="\/about\/#two-editions">.*?Annotated Study Edition Series/);
 });
+
+test("the About page ends on Baxter's sentence, word for word, his book and the sites to see", () => {
+  const cat = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../press/content/press.json'), 'utf8')) as Press;
+  assert.equal(cat.aboutEnd?.quote, '“I am a CHRISTIAN, a MEER CHRISTIAN, of no other Religion,” he wrote.');
+  const titles = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../press/content/titles.json'), 'utf8')) as Title[];
+  assert.ok(titles.some(t => t.slug === cat.aboutEnd?.title), 'the book it leads to is in the catalogue');
+  assert.deepEqual(cat.aboutEnd?.seeAlso, ['MereCatholicity.com', 'MeerChristian.com', 'Meer.faith']);
+});

@@ -1664,6 +1664,16 @@ a.house-item:hover { border-color: var(--gold); color: var(--ink); }
 .ed-cue h4 { margin: 0 0 6px; font: 600 0.95rem/1.3 var(--font-sans); color: var(--gold); }
 .ed-cue p { margin: 0; font-size: 0.93rem; line-height: 1.55; color: var(--ink-soft); }
 .about-close { max-width: 680px; margin: 36px auto 0; }
+.about-end { max-width: 680px; margin: 48px auto 0; padding-top: 36px; border-top: 1px solid var(--rule);
+  display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 28px; align-items: center; }
+.about-end-cover img { display: block; width: 100%; height: auto; }
+.about-end blockquote { margin: 0; padding: 0; border: 0; }
+.about-end blockquote p { margin: 0; font-size: clamp(1.2rem, 2.6vw, 1.5rem); line-height: 1.4; color: var(--gold); }
+.about-end cite { display: block; margin-top: 8px; font: normal 0.95rem var(--font-sans); color: var(--muted-c); }
+.about-end-book { margin: 18px 0 0; }
+.about-end-book span { display: block; margin-top: 2px; font-size: 0.95rem; color: var(--ink-soft); }
+.about-see { max-width: 680px; margin: 32px auto 0; color: var(--ink-soft); }
+@media (max-width: 480px) { .about-end { grid-template-columns: 84px minmax(0, 1fr); gap: 18px; } }
 
 @media (max-width: 960px) {
   .nl-bridge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
