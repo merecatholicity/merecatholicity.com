@@ -4186,20 +4186,21 @@
       "part": ""
     },
     "lead": [
-      "Vincent of Lérins’s rule for telling the Catholic faith from heresy, by holding to what has been believed everywhere, always and by all, written by a monk of Lérins about 434."
+      "Vincent of Lérins’s rule for telling the Catholic faith from heresy by holding to what has been believed everywhere, always and by all, in C. A. Heurtley’s 1894 translation with a study introduction, 273 editors’ notes, glossary, translated phrases, Scripture index, Doctrinal Index and Works Cited."
     ],
     "description": [
       "In 434, about three years after the Council of Ephesus, Vincent, a monk of the island monastery of Lérins, wrote the <i>Commonitory</i> under the name Peregrinus. He asks how a Christian may tell the Catholic faith from heresy when every party appeals to Scripture, and he answers with the authority of Scripture and the tradition of the Catholic Church, by which the Catholic holds “that faith which has been believed everywhere, always, by all.” He tests a doctrine by universality, antiquity and consent, and draws his instances from the Donatist schism, the Arian crisis, the dispute over rebaptism, the trials of Origen and Tertullian, and the case of Nestorius. He asks too whether there shall be progress in the Church, and answers that there shall be, so long as it is growth in the same doctrine and not alteration. The greater part of his second book was lost, and the work closes with his recapitulation of both books, which tells of the Council of Ephesus and of Sixtus and Celestine, bishops of Rome.",
-      "This edition prints the <i>Commonitory</i> in the English translation of C. A. Heurtley, Lady Margaret’s Professor of Divinity in the University of Oxford, as published in the eleventh volume of the second series of the <i>Nicene and Post-Nicene Fathers</i>, edited by Philip Schaff and Henry Wace (New York, The Christian Literature Company, 1894), with Heurtley’s own introduction, notes and three appendices. It marks the page numbers of that volume, which Heurtley’s appendices cite. The editors’ notes are set apart from Heurtley’s.",
-      "The introduction also follows the <i>Commonitory</i>’s later readers, from its first printing at Basel in 1528 to the First Vatican Council.",
+      "This Annotated Study Edition prints the <i>Commonitory</i> in the English translation of C. A. Heurtley, Lady Margaret’s Professor of Divinity in the University of Oxford, as published in the eleventh volume of the second series of the <i>Nicene and Post-Nicene Fathers</i>, edited by Philip Schaff and Henry Wace (New York, The Christian Literature Company, 1894), with Heurtley’s own introduction, notes and three appendices. It keeps the page numbers of that 1894 volume, which Heurtley’s appendices cite. The editors’ notes are set apart from Heurtley’s. Where Vincent’s text quotes or echoes the Bible, the editors’ notes quote Scripture inline in the Douay-Rheims Bible, add King James Version Psalm and verse references in square brackets where the two numberings differ, and quote Sir Lancelot Brenton’s 1844 Septuagint where an Old Latin reading turns on the Greek Old Testament. Latin and Greek terms are verified in Lewis and Short, Souter, LSJ, BDAG and Lampe.",
+      "The editors’ introduction and notes draw on patristic and conciliar witnesses, John Henry Newman’s Oxford and historical works, and specialist modern scholarship including Timothy D. Barnes, John Behr, Bruce M. Metzger, Gary A. Anderson, Richard Bauckham, M. David Litwa and Frank Williams, while following the <i>Commonitory</i>’s reception from Johann Sichard’s 1528 Basel printing to the First Vatican Council. A Doctrinal Index gathers passages under doctrinal headings, distinguishing explicit statements from implicit witnesses, followed by a glossary, translated phrases, an index of Scripture and a two-section Works Cited.",
       "No. 1 of Lérins Fathers, from Lérins Press."
     ],
     "points": [
       "A new introduction on Vincent, Ephesus and the Athanasian Creed",
-      "More than 200 explanatory notes on people, councils, heresies and writings",
-      "A glossary of some 150 names and terms",
-      "English translations of the Latin, Greek and other foreign phrases",
-      "An index of Scripture"
+      "More than 250 notes with inline Scripture, patristic and lexical citations",
+      "A glossary of some 200 names and terms",
+      "English translations of more than 150 Latin, Greek and other phrases",
+      "A Doctrinal Index of explicit and implicit passages",
+      "An index of Scripture and a Works Cited bibliography"
     ],
     "amazon": "https://www.amazon.com/dp/B0HVHDJK9Z",
     "kindle": "https://www.amazon.com/dp/B0HVHRLPC4",
@@ -4216,11 +4217,11 @@
       },
       {
         "src": "aplus/the-commonitory/01-hero.webp",
-        "alt": "The front cover of The Commonitory by St. Vincent of Lérins, Annotated Edition",
+        "alt": "The front cover of The Commonitory by St. Vincent of Lérins, Annotated Study Edition",
         "caption": {
           "headline": "The Commonitory",
           "headline2": "Vincent of Lérins on Scripture, tradition and the Catholic faith",
-          "body": "In 434, about three years after the Council of Ephesus, Vincent, a monk of the island monastery of Lérins, wrote the Commonitory under the name Peregrinus. He asks how a Christian may tell the Catholic faith from heresy when every party appeals to Scripture, and he answers with the authority of Scripture and the tradition of the Catholic Church. He tests a doctrine by universality, antiquity and consent."
+          "body": "In 434, about three years after the Council of Ephesus, Vincent, a monk of the island monastery of Lérins, wrote the Commonitory under the name Peregrinus. He asks how a Christian may tell the Catholic faith from heresy when every party appeals to Scripture, and he answers with the authority of Scripture and the tradition of the Catholic Church. This Annotated Study Edition pairs C. A. Heurtley's 1894 translation with a new introduction, more than 250 editors' notes quoting Scripture inline in Douay-Rheims and the Septuagint, a glossary of some 200 entries, more than 150 translated phrases, a Scripture index, a Doctrinal Index and Works Cited."
         }
       },
       {
@@ -4234,12 +4235,94 @@
       },
       {
         "src": "aplus/the-commonitory/03-on-the-page.webp",
-        "alt": "Page 50, Chapter XXIII, showing Vincent's text on progress in doctrine and two editors' notes",
+        "alt": "Page 55, Chapter XXIII, showing Vincent's text on progress in doctrine and editors' notes on profectus, permutatio and Vatican I",
         "caption": {
           "headline": "Progress, Not Alteration",
           "headline2": "Heurtley's translation, with an introduction and notes",
-          "body": "Vincent asks whether there shall be progress in the Church, and answers that there shall be, so long as it is growth in the same doctrine and not alteration. This edition prints the English translation of C. A. Heurtley in the Nicene and Post-Nicene Fathers (1894), with his introduction, notes and three appendices. More than 200 editors' notes, set apart from Heurtley's, explain people, councils, heresies and writings, with a glossary and an index. The page shown is Chapter XXIII (page 50), where the editors' notes explain Vincent's Latin and cite the First Vatican Council."
+          "body": "Vincent asks whether there shall be progress in the Church, and answers that there shall be, so long as it is growth in the same doctrine and not alteration. This Annotated Study Edition prints C. A. Heurtley's 1894 translation with his introduction, notes and three appendices. More than 250 editors' notes, set apart from Heurtley's, quote Scripture inline in Douay-Rheims and the Septuagint, check Latin and Greek terms, and cite patristic and modern scholarship, alongside a glossary of some 200 entries, more than 150 translated phrases, a Scripture index, a Doctrinal Index and Works Cited. The page shown is Chapter XXIII (page 55), where the notes explain profectus and permutatio and cite the First Vatican Council."
         }
+      }
+    ],
+    "contents": [
+      {
+        "part": "Front matter",
+        "items": [
+          "About this edition",
+          "Introduction (The author, The occasion, The work, A note on the text)",
+          "Translator’s Introduction (C. A. Heurtley, 1894)"
+        ]
+      },
+      {
+        "part": "The Commonitory and Appendices",
+        "items": [
+          "A Commonitory (Chapters I to XXXIII, §§ 1 to 87)",
+          "Appendix I. Note on Section 41, Page 143 (The Athanasian Creed)",
+          "Appendix II. Note on Section 69, Page 149 (Prosper and Augustine)",
+          "Appendix III. Note on Section 85, Page 156 (Pope Celestine’s Letter)"
+        ]
+      },
+      {
+        "part": "Reference material",
+        "items": [
+          "Works Cited (Primary, Patristic and Historical Editions, and Modern Scholarship)",
+          "Glossary (215 entries)",
+          "Phrases translated (154 Latin, Greek, French and German entries)",
+          "Index of Scripture (117 passages)",
+          "Doctrinal Index (27 doctrinal headings, 38 subtopics, 134 references)"
+        ]
+      }
+    ],
+    "authorities": [
+      {
+        "field": "Primary, Patristic and Historical Editions",
+        "scholars": [
+          "Antelmi, Joseph. <i>Nova de Symbolo Athanasiano Disquisitio</i>. Paris: Antonius Dezallier, 1693.",
+          "Baluze, Étienne, ed. <i>Vincentii Lirinensis Commonitorium</i>. Paris: Franciscus Muguet, 1663 (rev. ed. 1684).",
+          "Bauer, Walter, and Frederick William Danker. <i>BDAG: A Greek-English Lexicon of the New Testament</i> (rev. from W. F. Arndt and F. W. Gingrich, 3rd ed., University of Chicago Press, 2000).",
+          "<i>Biblia Sacra iuxta Vulgatam Clementinam</i> (Clementine Vulgate). Rome, 1592.",
+          "<i>The Book of Common Prayer, and Administration of the Sacraments, and Other Rites and Ceremonies of the Church, According to the Use of the Church of England</i> (including the Athanasian Creed, <i>Quicumque vult</i>, and the Thirty-Nine Articles). London, 1662.",
+          "Brenton, Lancelot Charles Lee, trans. <i>The Septuagint Version of the Old Testament, with an English Translation</i>. London: Samuel Bagster and Sons, 1844.",
+          "Demeulenaere, René, ed. <i>Foebadius Aginnensis, Victricius Rotomagensis, Leporius, Vincentius Lerinensis, Evagrius, Ruricius</i>. Corpus Christianorum, Series Latina 64. Turnhout: Brepols, 1985. (Including Vincent of Lérins, <i>Commonitorium</i>, and <i>Excerpta Vincentii Lirinensis</i> edited by José Madoz, 1940.)",
+          "Guettée, René-François. <i>The Papacy: Its Historic Origin and Primitive Relations with the Eastern Churches</i>. New York: Mintern, 1867.",
+          "Hefele, Karl Joseph von. <i>A History of the Christian Councils, from the Original Documents</i>. Trans. William R. Clark and Henry Nutcombe Oxenham. 5 vols. Edinburgh: T. and T. Clark, 1871 to 1896.",
+          "<i>The Holy Bible, Translated from the Latin Vulgate</i> (Douay-Rheims Bible, Rheims New Testament 1582 and Douay Old Testament 1609 to 1610, rev. Richard Challoner 1749 to 1752). Baltimore: John Murphy, 1899.",
+          "Hooker, Richard. <i>Of the Laws of Ecclesiastical Polity</i>, Book V. London: John Windet, 1597.",
+          "King James Translators. <i>The Holy Bible, King James Version</i> (1769 Oxford standard text). Oxford: Clarendon Press, 1769.",
+          "Lampe, G. W. H., ed. <i>A Patristic Greek Lexicon</i>. Oxford: Clarendon Press, 1961.",
+          "Lewis, Charlton T., and Charles Short. <i>A Latin Dictionary</i>. Oxford: Clarendon Press, 1879.",
+          "Liddell, Henry George, Robert Scott, and Henry Stuart Jones (<i>LSJ</i>). <i>A Greek-English Lexicon</i>. 9th ed. Oxford: Clarendon Press, 1940.",
+          "Lietzmann, Hans. <i>Apollinaris von Laodicea und seine Schule: Texte und Untersuchungen</i>. Tübingen: J. C. B. Mohr, 1904.",
+          "Nestorius. <i>The Bazaar of Heracleides</i> (<i>Book of Heracleides</i>). Trans. G. R. Driver and Leonard Hodgson. Oxford: Clarendon Press, 1925.",
+          "Newman, John Henry. <i>An Essay on the Development of Christian Doctrine</i>. Uniform ed. (rev. 1878, first ed. 1845). London: Longmans, Green, and Co., 1890.",
+          "Newman, John Henry. <i>Historical Sketches</i>, vol. I. Uniform ed. London: Longmans, Green, and Co., 1891.",
+          "Newman, John Henry. <i>Select Treatises of St. Athanasius in Controversy with the Arians</i>, vol. II. Uniform ed. London: Longmans, Green, and Co., 1890.",
+          "Newman, John Henry. <i>The Arians of the Fourth Century</i>. Uniform ed. (first ed. 1833). London: Longmans, Green, and Co., 1890.",
+          "Newman, John Henry. <i>The Via Media of the Anglican Church</i>, vol. I (<i>Lectures on the Prophetical Office of the Church</i>, first ed. 1837). Uniform ed. London: Longmans, Green, and Co., 1891.",
+          "<i>Nicene and Post-Nicene Fathers of the Christian Church</i>, First Series. Ed. Philip Schaff. 14 vols. Buffalo and New York: Christian Literature Publishing Co., 1886 to 1890. (Including Augustine, <i>Confessions</i>, <i>On Baptism, Against the Donatists</i>, <i>On the Holy Trinity</i>, <i>Enchiridion</i>, <i>On the Predestination of the Saints</i>, <i>On the Gift of Perseverance</i>, and Prosper of Aquitaine, <i>Letter 225</i>.)",
+          "<i>Nicene and Post-Nicene Fathers of the Christian Church</i>, Second Series. Ed. Philip Schaff and Henry Wace. 14 vols. New York: Christian Literature Company, 1890 to 1900. (Includes Eusebius, <i>Church History</i>, Socrates, <i>Ecclesiastical History</i>, Jerome and Gennadius, <i>Lives of Illustrious Men</i>, Rufinus, <i>The Book Concerning the Adulteration of the Works of Origen</i>, Athanasius, <i>De Synodis</i> and <i>Orations Against the Arians</i>, Gregory of Nyssa, <i>Against Eunomius</i>, Jerome, <i>Letters</i> and <i>Dialogue Against the Luciferians</i>, Gregory of Nazianzus, <i>Epistle 101</i>, Basil of Caesarea, <i>Letter 188</i>, John of Damascus, <i>Exposition of the Orthodox Faith</i>, Ambrose, <i>Exposition of the Christian Faith</i> and <i>On the Holy Spirit</i>, Sulpitius Severus, Vincent of Lérins, <i>A Commonitory</i> trans. C. A. Heurtley, John Cassian, <i>Conferences</i>, and <i>The Seven Ecumenical Councils</i> ed. Henry R. Percival.)",
+          "Noris, Henry (Enrico Noris). <i>Historia Pelagiana et Dissertatio de Synodo V Oecumenica</i>. Padua, 1673.",
+          "Roberts, Alexander, and James Donaldson, eds., American reprint rev. Arthur Cleveland Coxe. <i>The Ante-Nicene Fathers</i> (<i>ANF</i>, 10 vols.). Buffalo and New York: Christian Literature Publishing Co., 1885 to 1896. (Includes Ignatius of Antioch, Irenaeus, Tertullian, Origen, and Cyprian.)",
+          "Schaff, Philip. <i>The Creeds of Christendom, with a History and Critical Notes</i>. 3 vols. New York: Harper and Brothers, 1877. (Includes the Athanasian Creed, the Formula of Concord, the Westminster Confession of Faith, and <i>Dei Filius</i> of the First Vatican Council.)",
+          "Schaff, Philip. <i>History of the Christian Church</i>, vols. II and III. Rev. ed. New York: Charles Scribner's Sons, 1882 to 1885.",
+          "Sichard, Johann, ed. <i>Vincentii Lirinensis pro Catholicae Fidei Antiquitate et Veritate adversus Prophanas omnium Haereseon Novationes</i>. Basel, 1528.",
+          "Souter, Alexander. <i>A Glossary of Later Latin to 600 A.D.</i> Oxford: Clarendon Press, 1949.",
+          "Swete, Henry Barclay, ed. <i>The Old Testament in Greek According to the Septuagint</i>. 3 vols. Cambridge: Cambridge University Press, 1887 to 1894.",
+          "Tillemont, Louis-Sébastien Le Nain de. <i>Mémoires pour servir à l'histoire ecclésiastique des six premiers siècles</i>. 16 vols. Paris: Charles Robustel, 1693 to 1712.",
+          "Vossius, Gerardus Joannes. <i>Historiae de Controversiis quas Pelagius ejusque Reliquiae Moverunt</i>. Leiden: Johannes Patius, 1618.",
+          "Waterland, Daniel. <i>A Critical History of the Athanasian Creed</i>. Cambridge: Cornelius Crownfield, 1724.",
+          "M. David Litwa. <i>Refutation of All Heresies</i>. First edition. Atlanta: SBL Press, 2016.",
+          "Frank Williams, trans. <i>The Panarion of Epiphanius of Salamis, Book I (Sects 1–46)</i>. Second edition, revised and expanded. Leiden and Boston: Brill, 2009."
+        ]
+      },
+      {
+        "field": "Modern Scholarship",
+        "scholars": [
+          "Gary A. Anderson. <i>The Genesis of Perfection: Adam and Eve in Jewish and Christian Imagination</i>. First edition. Louisville, Kentucky: Westminster John Knox Press, 2001.",
+          "Timothy D. Barnes. <i>Constantine and Eusebius</i>. Cambridge, MA: Harvard University Press, 1981.",
+          "Richard Bauckham. <i>The Fate of the Dead: Studies on the Jewish and Christian Apocalypses</i>. first edition (Brill 1998); the file is the SBL paperback reprint, Atlanta, 2008 (ISBN 978-1-58983-288-6). Leiden: Brill, 1998.",
+          "John Behr. <i>Irenaeus of Lyons: Identifying Christianity</i>. First edition. Oxford: Oxford University Press, 2013.",
+          "Bruce M. Metzger. <i>The Canon of the New Testament: Its Origin, Development, and Significance</i>. first edition. Oxford: Clarendon Press (Oxford University Press), 1987."
+        ]
       }
     ]
   },
@@ -4257,21 +4340,22 @@
       "part": ""
     },
     "lead": [
-      "The earliest Christian writings outside the New Testament, from the late first and second centuries, gathered under the name of the Apostolic Fathers."
+      "Twelve earliest Christian writings outside the New Testament in Lightfoot and Harmer's 1891 English translation (with McGiffert's 1890 Fragment of Quadratus), an introduction, 1,558 editors' notes quoting Scripture inline, 355 translated phrases, a 355-entry glossary, a 1,405-entry Scripture index, a 210-entry Doctrinal Index across 29 headings, and a two-part Works Cited."
     ],
     "description": [
       "The Apostolic Fathers are the Christian writers of the generations after the apostles, between the late first and late second centuries.",
       "This book prints every work gathered under that name. It opens with the letter of the church of Rome to the church of Corinth, which the early writers give to Clement, and an ancient homily long called his Second Epistle. Then come the seven letters Ignatius, bishop of Antioch, wrote to the churches of Asia, the Romans and Polycarp on the road to his death in the arena at Rome. Next are the letter of Polycarp, bishop of Smyrna, to the Philippians and the account of his martyrdom sent by his church to Philomelium. The Didache sets out the Two Ways, baptism, fasting, prayer and the thanksgiving. The Epistle of Barnabas reads the Law for its hidden sense, and the Shepherd of Hermas, written at Rome, gives in full the Visions, Mandates and Parables that came to Hermas. The book closes with the Epistle to Diognetus, the fragments of Papias of Hierapolis, the sayings of the Elders preserved by Irenaeus, and the sentence of the apology Quadratus addressed to the emperor Hadrian that Eusebius quotes in his <i>Church History</i>.",
       "The text follows <i>The Apostolic Fathers</i> (London, Macmillan and Co., 1891) in its order, as Harmer edited and completed it after the death of Lightfoot, Bishop of Durham. As in that volume, the Reliques of the Elders are given in John Keble's translation of Irenaeus. The Fragment of Quadratus, omitted there, follows in Arthur Cushman McGiffert's translation of Eusebius (New York, The Christian Literature Company, 1890), with McGiffert's notes.",
-      "The introduction tells what is known of each writer and how the name Apostolic Fathers grew from the collection Jean-Baptiste Cotelier published at Paris in 1672.",
+      "The introduction tells what is known of each writer and how the name Apostolic Fathers grew from the collection Jean-Baptiste Cotelier published at Paris in 1672. The editors' notes, set apart from McGiffert's six notes, quote Scripture inline in the King James Version (1769), with the Douay-Rheims for deuterocanonical books and Brenton's English Septuagint (1844) and Swete's Greek text where an argument turns on a Septuagint reading. They verify Greek and Latin terms in LSJ, BDAG, Lampe, and Lewis and Short, draw on patristic witnesses and John Henry Newman's Oxford writings, and cite specialist modern scholarship. A Doctrinal Index of over 200 passages across 29 headings, a two-part Works Cited of more than 70 primary and scholarly works, a glossary of some 350 names and terms, more than 350 translated phrases, and an index of Scripture close the volume.",
       "This book is No. 2 of Lérins Fathers."
     ],
     "points": [
       "A new introduction to each writer and the text",
-      "Nearly 1,400 explanatory notes",
-      "A glossary of the names and terms the texts use",
-      "English translations of the Greek, Latin, Hebrew and Aramaic phrases",
-      "An index of Scripture"
+      "More than 1,500 notes with inline Scripture, patristic and lexical detail",
+      "A glossary of some 350 names and terms",
+      "More than 350 translations of Greek, Latin, Hebrew and Aramaic phrases",
+      "An index of Scripture (over 1,400 entries)",
+      "A Doctrinal Index across 29 headings and a two-part Works Cited"
     ],
     "backCover": "the-apostolic-fathers-back",
     "gallery": [
@@ -4285,11 +4369,11 @@
       },
       {
         "src": "aplus/the-apostolic-fathers/01-hero.webp",
-        "alt": "Front cover of The Apostolic Fathers Annotated Edition, Lérins Fathers No. 2",
+        "alt": "Front cover of The Apostolic Fathers Annotated Study Edition, Lérins Fathers No. 2",
         "caption": {
           "headline": "The Apostolic Fathers",
           "headline2": "Clement, Ignatius, Polycarp, the Didache, Barnabas and Hermas",
-          "body": "The Apostolic Fathers are the Christian writers of the generations after the apostles, between the late first and late second centuries. This edition prints twelve works in the 1891 translation of J. B. Lightfoot and J. R. Harmer. Here are First and Second Clement, the seven letters of Ignatius of Antioch, Polycarp's letter and martyrdom, the Didache, Barnabas, the Shepherd of Hermas, Diognetus, Papias, and Quadratus."
+          "body": "The Apostolic Fathers are the Christian writers of the generations after the apostles, between the late first and late second centuries. This edition prints twelve works in the 1891 translation of J. B. Lightfoot and J. R. Harmer, joined by McGiffert's 1890 Fragment of Quadratus. The apparatus adds a new introduction, more than 1,500 editors' notes quoting Scripture inline with patristic and lexical detail, a glossary of some 350 names and terms, more than 350 phrase translations, an index of Scripture, a Doctrinal Index across 29 headings, and a two-part Works Cited."
         }
       },
       {
@@ -4303,12 +4387,130 @@
       },
       {
         "src": "aplus/the-apostolic-fathers/03-on-the-page.webp",
-        "alt": "Page 80 of The Apostolic Fathers, showing Ignatius To the Smyrnaeans 8 and notes 156 and 157",
+        "alt": "Page 97 of The Apostolic Fathers, showing Ignatius To the Smyrnaeans 8 and notes 173 and 174",
         "caption": {
-          "headline": "Texts, Notes, Glossary and Scripture Index",
-          "headline2": "Nearly 1,400 editors' notes beside the 1891 page numbers",
-          "body": "Lightfoot and Harmer's 1891 text is joined by Arthur Cushman McGiffert's 1890 translation of the Fragment of Quadratus and the 1891 page numbers in the margin. An editors' introduction sets out each writer and Cotelier's 1672 collection. The apparatus adds nearly 1,400 editors' notes, a glossary of over 300 names and terms, 260 phrase translations, and an index of Scripture. The page shown is To the Smyrnaeans, Chapter 8, page 80."
+          "headline": "Texts, Notes, Glossary, Doctrinal Index and Works Cited",
+          "headline2": "More than 1,500 editors' notes beside the 1891 page numbers",
+          "body": "Lightfoot and Harmer's 1891 text is joined by Arthur Cushman McGiffert's 1890 translation of the Fragment of Quadratus and the 1891 page numbers in the margin. The editors' introduction sets out each writer and Cotelier's 1672 collection. More than 1,500 editors' notes quote Scripture inline in the King James Version, Douay-Rheims, and Brenton's Septuagint alongside patristic witnesses and Greek and Latin lexical notes. A glossary of some 350 names and terms, more than 350 phrase translations, an index of Scripture with over 1,400 references, a Doctrinal Index of over 200 passages across 29 headings, and a Works Cited of more than 70 works close the volume. The page shown is To the Smyrnæans, Chapter 8, page 97."
         }
+      }
+    ],
+    "contents": [
+      {
+        "part": "Front matter",
+        "items": [
+          "About this edition",
+          "Introduction (The author, The occasion, The work, A note on the text)"
+        ]
+      },
+      {
+        "part": "The Apostolic Fathers",
+        "items": [
+          "The First Epistle of Clement to the Corinthians",
+          "An Ancient Homily, Commonly Called the Second Epistle of Clement",
+          "The Epistles of Ignatius (Ephesians, Magnesians, Trallians, Romans, Philadelphians, Smyrnaeans, Polycarp)",
+          "The Epistle of Polycarp to the Philippians and The Martyrdom of Polycarp",
+          "The Didache and The Epistle of Barnabas",
+          "The Shepherd of Hermas (Visions, Mandates, Parables)",
+          "The Epistle to Diognetus, The Fragments of Papias, The Reliques of the Elders, and The Fragment of Quadratus"
+        ]
+      },
+      {
+        "part": "Reference material",
+        "items": [
+          "Works Cited (75 entries in Primary, Patristic and Historical Editions and Modern Scholarship)",
+          "Glossary (355 entries)",
+          "Phrases translated (355 Greek, Latin, Hebrew, Aramaic and German entries)",
+          "Index of Scripture (1,405 entries)",
+          "Doctrinal Index (210 entries across 29 headings)"
+        ]
+      }
+    ],
+    "authorities": [
+      {
+        "field": "Primary, Patristic and Historical Editions",
+        "scholars": [
+          "<i>Ante-Nicene Fathers</i> (<i>ANF</i>). Ed. Alexander Roberts and James Donaldson, American reprint rev. Arthur Cleveland Coxe. 10 vols. Buffalo and New York: Christian Literature Publishing Co., 1885 to 1896. (Includes Justin Martyr, Irenaeus, Clement of Alexandria, Tatian, Theophilus of Antioch, Athenagoras, Tertullian, Origen, Hippolytus, Cyprian, Lactantius, <i>Apostolic Constitutions</i>, <i>Teaching of the Twelve Apostles</i>, <i>Shepherd of Hermas</i>, <i>Testaments of the Twelve Patriarchs</i>, <i>Fragment of Quadratus</i>, and the <i>Muratorian Fragment</i>.)",
+          "Aquinas, Thomas. <i>Summa Theologiae</i> (<i>Secunda Secundae</i>, q. 184, a. 3).",
+          "Aristotle. <i>Generation of Animals</i> and <i>Metaphysics</i>.",
+          "<i>The Babylonian Talmud</i> and <i>The Mishnah</i> (<i>Yoma</i>, <i>Menahot</i>, and <i>Parah</i>).",
+          "Danker, Frederick William, ed. <i>A Greek-English Lexicon of the New Testament</i> (<i>BDAG</i>). 3rd ed. Chicago: University of Chicago Press, 2000. Based on the work of Walter Bauer, William F. Arndt, and F. Wilbur Gingrich.",
+          "<i>Biblia Sacra iuxta Vulgatam Clementinam</i> (Clementine Vulgate). Rome, 1592.",
+          "Brenton, Lancelot Charles Lee, trans. <i>The Septuagint Version of the Old Testament, with an English Translation</i>. London: Samuel Bagster and Sons, 1844.",
+          "Bryennios, Philotheos, ed. <i>Tou en hagiois patros hēmōn Klēmentos episkopou Rōmēs hai dyo pros Korinthious epistolai</i>. Constantinople, 1875, and <i>Didachē tōn dōdeka apostolōn</i>. Constantinople, 1883.",
+          "<i>Certain Sermons or Homilies Appointed to Be Read in Churches</i> (<i>Book of Homilies</i>). London, 1547 and 1563.",
+          "Cotelier, Jean-Baptiste, ed. <i>SS. Patrum qui temporibus apostolicis floruerunt, Barnabae, Clementis, Hermae, Ignatii, Polycarpi Opera</i>. 2 vols. Paris: Petrus le Petit, 1672.",
+          "Cramer, John Antony, ed. <i>Catenae Graecorum Patrum in Novum Testamentum</i>. 8 vols. Oxford: Oxford University Press, 1838 to 1844.",
+          "Cureton, William, ed. <i>The Ancient Syriac Version of the Epistles of Saint Ignatius</i>. London: Rivingtons, 1845.",
+          "Daillé, Jean. <i>De scriptis quae sub Dionysii Areopagitae et Ignatii Antiocheni nominibus circumferuntur libri duo</i>. Geneva, 1666.",
+          "Funk, Franz Xaver, ed. <i>Patres Apostolici</i> (<i>Opera Patrum Apostolicorum</i>). 2 vols. Tübingen: H. Laupp, 1878 to 1881.",
+          "Glare, P. G. W., ed. <i>Oxford Latin Dictionary</i>. Oxford: Clarendon Press, 1982.",
+          "Harnack, Adolf von, ed. <i>Die Lehre der zwölf Apostel</i> (<i>Texte und Untersuchungen</i> II.1 to 2). Leipzig: J. C. Hinrichs, 1884.",
+          "Herodotus. <i>The History of Herodotus</i> (Books I to III).",
+          "Hilgenfeld, Adolf, ed. <i>Novum Testamentum extra canonem receptum</i>. 4 parts. Leipzig: T. O. Weigel, 1866 (2nd ed., 1876 to 1884).",
+          "<i>The Holy Bible, Translated from the Latin Vulgate</i> (Douay-Rheims Bible, Rheims New Testament 1582 and Douay Old Testament 1609 to 1610, rev. Richard Challoner 1749 to 1752). Baltimore: John Murphy, 1899.",
+          "Josephus, Flavius. <i>The Works of Flavius Josephus</i> (<i>Jewish Antiquities</i> and <i>Jewish War</i>). Trans. William Whiston. London: W. Bowyer, 1737.",
+          "Keble, John, trans. <i>Five Books of S. Irenaeus, Bishop of Lyons, Against Heresies</i> (<i>Library of the Fathers</i>, vol. 42). Oxford: James Parker and Co., 1872.",
+          "King James Translators. <i>The Holy Bible, King James Version</i> (1769 Oxford standard text). Oxford: Clarendon Press, 1769.",
+          "Lampe, G. W. H., ed. <i>A Patristic Greek Lexicon</i>. Oxford: Clarendon Press, 1961.",
+          "Lewis, Charlton T., and Charles Short. <i>A Latin Dictionary</i>. Oxford: Clarendon Press, 1879.",
+          "Liddell, Henry George, Robert Scott, and Henry Stuart Jones (<i>LSJ</i>). <i>A Greek-English Lexicon</i>. 9th ed. Oxford: Clarendon Press, 1940.",
+          "Lightfoot, Joseph Barber, ed. <i>The Apostolic Fathers</i>, Part I: <i>S. Clement of Rome</i> (2 vols., London: Macmillan, 1890) and Part II: <i>S. Ignatius, S. Polycarp</i> (2 vols. in 3, London: Macmillan, 1885, 2nd ed., 1889).",
+          "Lightfoot, Joseph Barber, and John Reginald Harmer, eds. and trans. <i>The Apostolic Fathers: Revised Texts with Short Introductions and English Translations</i>. London: Macmillan and Co., 1891.",
+          "Livy. <i>History of Rome</i> (<i>Ab Urbe Condita</i>, Book II).",
+          "Newman, John Henry. <i>An Essay in Aid of a Grammar of Assent</i>. Uniform ed. London: Longmans, Green, and Co., 1892.",
+          "Newman, John Henry. <i>An Essay on the Development of Christian Doctrine</i>. Uniform ed. (rev. 1878, first ed. 1845). London: Longmans, Green, and Co., 1890.",
+          "Newman, John Henry. <i>Essays Critical and Historical</i>, vol. I. Uniform ed. London: Longmans, Green, and Co., 1890.",
+          "Newman, John Henry. <i>Select Treatises of St. Athanasius in Controversy with the Arians</i>, vol. II. Uniform ed. London: Longmans, Green, and Co., 1890.",
+          "Newman, John Henry. <i>The Via Media of the Anglican Church</i>, vol. I (<i>Lectures on the Prophetical Office of the Church</i>, first ed. 1837). Uniform ed. London: Longmans, Green, and Co., 1891.",
+          "Newman, John Henry, et al. <i>Tracts for the Times</i>, vols. I to V (including Tract 76, with extracts from Peter Heylin's <i>On the Apostles' Creed</i>, and Tract 85). London: J. G. and F. Rivington, 1834 to 1840.",
+          "Newman, John Henry. <i>Tracts Theological and Ecclesiastical</i>. Uniform ed. London: Longmans, Green, and Co., 1891.",
+          "<i>Nicene and Post-Nicene Fathers of the Christian Church</i>, First Series. Ed. Philip Schaff. 14 vols. Buffalo and New York: Christian Literature Publishing Co., 1886 to 1890. (Includes Augustine, <i>City of God</i>, <i>On Baptism, Against the Donatists</i>, and <i>On Christian Doctrine</i>, and John Chrysostom, <i>Homilies on First Corinthians</i> and <i>Homilies on Hebrews</i>.)",
+          "<i>Nicene and Post-Nicene Fathers of the Christian Church</i>, Second Series. Ed. Philip Schaff and Henry Wace. 14 vols. New York: Christian Literature Company, 1890 to 1900. (Includes Eusebius, <i>Church History</i> trans. Arthur Cushman McGiffert, Socrates, <i>Ecclesiastical History</i>, Theodoret, <i>Eranistes</i>, Jerome and Gennadius, <i>Lives of Illustrious Men</i>, Jerome, <i>Letters</i>, Rufinus, <i>Commentary on the Apostles' Creed</i>, Athanasius, <i>On the Incarnation of the Word</i>, <i>De Decretis</i>, <i>De Synodis</i>, <i>Orations Against the Arians</i>, and <i>Festal Letter 39</i>, Cyril of Jerusalem, <i>Catechetical Lectures</i>, Basil of Caesarea, <i>On the Holy Spirit</i>, and <i>The Seven Ecumenical Councils</i> ed. Henry R. Percival.)",
+          "Ovid. <i>Letters from Pontus</i> (<i>Epistulae ex Ponto</i>) and <i>Metamorphoses</i>.",
+          "Pearson, John. <i>Vindiciae Epistolarum S. Ignatii</i>. Cambridge: John Hayes, 1672.",
+          "Philo of Alexandria. <i>The Works of Philo Judaeus</i>. Trans. C. D. Yonge. 4 vols. London: Henry G. Bohn, 1854 to 1855.",
+          "Philostratus. <i>Lives of the Sophists</i>.",
+          "Plato. <i>Timaeus</i>. Trans. Benjamin Jowett. Oxford: Clarendon Press, 1871.",
+          "Pliny the Younger. <i>Letters</i> (<i>Epistulae</i>, Book X).",
+          "Schaff, Philip. <i>History of the Christian Church</i>, vol. II (<i>Ante-Nicene Christianity, A.D. 100 to 325</i>). Rev. ed. New York: Charles Scribner's Sons, 1883.",
+          "Souter, Alexander. <i>A Glossary of Later Latin to 600 A.D.</i> Oxford: Clarendon Press, 1949.",
+          "Swete, Henry Barclay, ed. <i>The Old Testament in Greek According to the Septuagint</i>. 3 vols. Cambridge: Cambridge University Press, 1887 to 1894.",
+          "Tacitus. <i>The Annals</i> (<i>Annales</i>, Book XV).",
+          "Ussher, James. <i>Polycarpi et Ignatii Epistolae</i>. Oxford: Leonard Lichfield, 1644.",
+          "Virgil. <i>Georgics</i>.",
+          "Vossius, Isaac, ed. <i>Epistolae Genuinae S. Ignatii Martyris</i>. Amsterdam: Ioannes Blaeu, 1646.",
+          "Westcott, Brooke Foss, and Fenton John Anthony Hort, eds. <i>The New Testament in the Original Greek</i>. 2 vols. Cambridge and London: Macmillan and Co., 1881.",
+          "Zahn, Theodor. <i>Ignatius von Antiochien</i>. Gotha: Friedrich Andreas Perthes, 1873."
+        ]
+      },
+      {
+        "field": "Modern Scholarship",
+        "scholars": [
+          "George W. E. Nickelsburg, ed. Klaus Baltzer. <i>1 Enoch 1: A Commentary on the Book of 1 Enoch, Chapters 1 to 36 and 81 to 108</i>. Minneapolis: Fortress Press, 2001.",
+          "Timothy D. Barnes. <i>Constantine and Eusebius</i>. Cambridge, MA: Harvard University Press, 1981.",
+          "Richard J. Bauckham. <i>2 Peter, Jude</i>. Word Biblical Themes (Zondervan Academic reprint of the 1990 Word edition). Grand Rapids: Zondervan Academic (copyright Word, Incorporated), 1990.",
+          "Richard Bauckham. <i>The Fate of the Dead: Studies on the Jewish and Christian Apocalypses</i>. Leiden: Brill, 1998 (SBL reprint, Atlanta, 2008).",
+          "Richard Bauckham. <i>The Jewish World around the New Testament</i>. Tübingen: Mohr Siebeck, 2008 (Baker Academic reprint, Grand Rapids, 2010).",
+          "John Behr. <i>Irenaeus of Lyons: Identifying Christianity</i>. First edition. Oxford: Oxford University Press, 2013.",
+          "R. H. Charles. <i>A Critical History of the Doctrine of a Future Life in Israel, in Judaism, and in Christianity, or Hebrew, Jewish, and Christian Eschatology from Pre-Prophetic Times till the Close of the New Testament Canon (the First Jowett Lectures, Delivered in 1898 to 1899)</i>. 2nd ed., revised and enlarged. London: Adam and Charles Black, 1913 (Wipf and Stock facsimile reprint, Eugene, Oregon, 1999).",
+          "James H. Charlesworth, ed. <i>The Old Testament Pseudepigrapha, Volume 1: Apocalyptic Literature and Testaments</i>. Vol. 1 of 2. Garden City, New York: Doubleday and Company, 1983.",
+          "James H. Charlesworth, ed. <i>The Old Testament Pseudepigrapha, Volume 2: Expansions of the \"Old Testament\" and Legends, Wisdom and Philosophical Literature, Prayers, Psalms, and Odes, Fragments of Lost Judeo-Hellenistic Works</i>. Vol. 2 of 2, First Edition. Garden City, New York: Doubleday and Company, 1985.",
+          "Jean Daniélou, trans. and ed. John A. Baker. <i>The Theology of Jewish Christianity</i> (revised English translation of <i>Théologie du judéo-christianisme</i>, 1958). London: Darton, Longman and Todd, 1964.",
+          "Joseph A. Fitzmyer. <i>Tobit</i>. First edition. Berlin and New York: Walter de Gruyter, 2003.",
+          "Simon Gathercole. <i>The Gospel and the Gospels: Christian Proclamation and Early Jesus Books</i>. Grand Rapids, Michigan: Wm. B. Eerdmans Publishing Co., 2022.",
+          "James L. Kugel. <i>Traditions of the Bible: A Guide to the Bible As It Was at the Start of the Common Era</i>. Revised edition. Cambridge, Massachusetts, and London: Harvard University Press, 1998.",
+          "Christoph Markschies. <i>Valentinus Gnosticus? Untersuchungen zur valentinianischen Gnosis mit einem Kommentar zu den Fragmenten Valentins</i>. First edition. Tübingen: J. C. B. Mohr (Paul Siebeck), 1992.",
+          "Bruce M. Metzger. <i>The Canon of the New Testament: Its Origin, Development, and Significance</i>. First edition. Oxford: Clarendon Press (Oxford University Press), 1987.",
+          "Bruce M. Metzger. <i>The Early Versions of the New Testament: Their Origin, Transmission, and Limitations</i>. First edition (1977), digitally printed reprint. Oxford: Clarendon Press (Oxford University Press), 1977.",
+          "George W. E. Nickelsburg and James C. VanderKam, ed. Klaus Baltzer. <i>1 Enoch 2: A Commentary on the Book of 1 Enoch, Chapters 37 to 82</i>. Minneapolis: Fortress Press, 2012.",
+          "Gerbern S. Oegema, ed. <i>The Oxford Handbook of the Apocrypha</i>. First edition. New York: Oxford University Press, 2021.",
+          "Michael E. Stone. <i>Fourth Ezra: A Commentary on the Book of Fourth Ezra</i>. First edition. Minneapolis: Fortress Press, 1990.",
+          "Loren T. Stuckenbruck. <i>1 Enoch 91 to 108</i>. Berlin and New York: Walter de Gruyter, 2007.",
+          "N. T. Wright. <i>The New Testament and the People of God (Christian Origins and the Question of God, Volume One)</i>. London: SPCK (Society for Promoting Christian Knowledge), 1992.",
+          "N. T. Wright. <i>The Resurrection of the Son of God (Christian Origins and the Question of God, Volume Three)</i>. London: SPCK (Society for Promoting Christian Knowledge), 2003.",
+          "Stephen De Young. <i>Apocrypha: An Introduction to Extra-Biblical Literature</i>. Chesterton, Indiana: Ancient Faith Publishing, 2023."
+        ]
       }
     ]
   },
@@ -4509,21 +4711,22 @@
       "part": ""
     },
     "lead": [
-      "Athanasius of Alexandria’s account of why the Word of God took a human body, died and rose again, written in the first half of the fourth century as the second part of a two-book defence of the faith."
+      "Athanasius of Alexandria’s fourth-century account of why the Word took a human body, died and rose again, written as the second part of a double defense of the Christian faith."
     ],
     "description": [
       "In <i>On the Incarnation of the Word</i> Athanasius asks why the Word, through whom the Father made all things, should have appeared in a human body. His answer begins from creation. Men were made after the image of God and given a share in the Word, and when they turned from God they fell into corruption and death. Only the Word who made them could renew them, and so he took a body from a virgin, gave it up to death on behalf of all, and raised it incorruptible. The Cross, the resurrection and the spread of the faith follow, and then Athanasius answers the Jews from the prophets and the Greeks from their own philosophy. “For He was made man that we might be made God,” he writes near the end.",
       "Athanasius, bishop of Alexandria from 328 to 373, wrote it for a Christian named Macarius as the second half of a double work. The first half, <i>Against the Heathen</i>, answers the worship of idols.",
       "This edition prints the treatise in the English translation of Archibald Robertson, later Bishop of Exeter, as published in the fourth volume of the second series of the <i>Nicene and Post-Nicene Fathers</i>, edited by Philip Schaff and Henry Wace (New York, The Christian Literature Company, 1892), with Robertson’s introduction, his synopsis of the treatise and his notes. It marks the page numbers of that volume, by which Robertson’s synopsis cites the text. The editors’ notes are set apart from Robertson’s.",
-      "The introduction gives Athanasius’s life, the occasion and date of the treatise, its argument in order, and the making of Robertson’s translation.",
+      "The introduction gives Athanasius’s life, the occasion and date of the treatise, its argument in order, and the making of Robertson’s translation. The editors’ notes quote Scripture inline in the King James Version (with the Douay-Rheims for deuterocanonical books and Sir Lancelot Brenton’s 1844 English Septuagint alongside Swete’s Greek text on Greek Old Testament readings), verify Greek terms in LSJ, BDAG and Lampe, and cite patristic witnesses, John Henry Newman and modern studies. A Doctrinal Index and Works Cited list close the back matter.",
       "No. 5 of Lérins Fathers, from Lérins Press."
     ],
     "points": [
       "A new introduction on Athanasius, the treatise and its setting",
-      "More than 250 new explanatory notes on people, Scripture, terms and writings",
-      "A glossary of some 300 names and terms",
+      "More than 250 patristic and lexical notes quoting Scripture inline",
+      "A glossary of nearly 350 names and terms",
       "English translations of the Greek, Latin, Hebrew and other phrases",
-      "An index of Scripture"
+      "An index of Scripture",
+      "A topical Doctrinal Index and a Works Cited list"
     ],
     "backCover": "on-the-incarnation-of-the-word-back",
     "gallery": [
@@ -4541,7 +4744,7 @@
         "caption": {
           "headline": "On the Incarnation of the Word",
           "headline2": "St. Athanasius on creation, the Cross, and the resurrection",
-          "body": "In On the Incarnation of the Word, Athanasius, bishop of Alexandria from 328 to 373, asks why the Word, through whom the Father made all things, appeared in a human body. Men were made in the image of God and fell into corruption and death, so the Word took a body, gave it to death for all, and raised it incorruptible. This edition prints Archibald Robertson's translation of 1892 with his introduction, synopsis, and 161 notes."
+          "body": "In On the Incarnation of the Word, Athanasius, bishop of Alexandria from 328 to 373, asks why the Word, through whom the Father made all things, appeared in a human body. Men were made in the image of God and fell into corruption and death, so the Word took a body, gave it to death for all, and raised it incorruptible. This edition prints Archibald Robertson's translation of 1892 with his introduction, synopsis, and 161 notes. The editors add a historical introduction, more than 250 notes quoting Scripture inline, a glossary of nearly 350 terms, an index of Scripture, a Doctrinal Index, and Works Cited."
         }
       },
       {
@@ -4555,12 +4758,107 @@
       },
       {
         "src": "aplus/on-the-incarnation-of-the-word/03-on-the-page.webp",
-        "alt": "Page 29, section 14, showing Athanasius's text, Robertson's footnotes, and editors' note 56",
+        "alt": "Page 31, section 14, showing Athanasius's text, Robertson's footnotes, and editors' note 64",
         "caption": {
-          "headline": "Two Note Streams, Glossary, and Index of Scripture",
-          "headline2": "More than 250 editors' notes and a glossary of some 300 terms",
-          "body": "This edition keeps Archibald Robertson's 1892 introduction, synopsis, and notes apart from the editors' apparatus. The page shown is page 29, section 14, where Athanasius compares the Incarnation to restoring a faded panel portrait. The editors add a historical introduction, more than 250 explanatory notes, a glossary of some 300 names and terms, translations of Greek and Latin phrases, and an index of Scripture."
+          "headline": "Two Note Streams, Glossary, and Doctrinal Index",
+          "headline2": "More than 250 editors' notes and a glossary of nearly 350 terms",
+          "body": "This edition keeps Archibald Robertson's 1892 introduction, synopsis, and notes apart from the editors' apparatus. The page shown is page 31, section 14, where Athanasius compares the Incarnation to restoring a faded panel portrait. The editors add a historical introduction, more than 250 notes quoting Scripture inline (King James, Douay-Rheims, and Brenton's Septuagint), and a glossary of nearly 350 names and terms. Translations of Greek, Latin, Hebrew, and other phrases, an index of Scripture, a Doctrinal Index, and Works Cited close the back matter."
         }
+      }
+    ],
+    "contents": [
+      {
+        "items": [
+          "Introduction",
+          "Translator's Introduction",
+          "Synopsis of the Treatise"
+        ]
+      },
+      {
+        "part": "On the Incarnation of the Word",
+        "items": [
+          "§1. Introduction on creation and redemption by the Word",
+          "§§2 to 19. First Part, the Incarnation of the Word",
+          "§§20 to 32. Second Part, the Death and Resurrection of Christ",
+          "§§33 to 40. Third Part, Refutation of Jews from prophecy and history",
+          "§§41 to 55. Third Part, Refutation of Gentiles from philosophy and Christian life",
+          "§§56 to 57. Conclusion on searching the Scriptures"
+        ]
+      },
+      {
+        "items": [
+          "Works Cited",
+          "Glossary",
+          "Phrases Translated",
+          "Index of Scripture",
+          "Doctrinal Index"
+        ]
+      }
+    ],
+    "authorities": [
+      {
+        "field": "Primary, Patristic and Historical Editions",
+        "scholars": [
+          "Anselm of Canterbury. <i>Why God Became Man</i> (<i>Cur Deus Homo</i>, 1098).",
+          "<i>The Babylonian Talmud</i> (<i>Sanhedrin</i> 5a).",
+          "Barker, Thomas Childe. <i>Aryan Civilization: Its Religious Origin and Its Progress, with an Account of the Religion, Laws, and Institutions of Greece and Rome, Based on the Work of De Coulanges</i>. London: Parker and Co., 1871.",
+          "Bigg, Charles. <i>The Christian Platonists of Alexandria</i> (Bampton Lectures for 1886). Oxford: Clarendon Press, 1886.",
+          "<i>The Book of Common Prayer, and Administration of the Sacraments, and Other Rites and Ceremonies of the Church, According to the Use of the Church of England</i>. London, 1662.",
+          "Brenton, Lancelot Charles Lee, trans. <i>The Septuagint Version of the Old Testament, with an English Translation</i>. London: Samuel Bagster and Sons, 1844. (Includes Theodotion's Greek version of Daniel.)",
+          "Calvin, John. <i>Commentaries on the Book of the Prophet Daniel</i>.",
+          "<i>Catechism of the Catholic Church</i>. Vatican City: Libreria Editrice Vaticana, 1992.",
+          "Danker, Frederick William, ed. <i>A Greek-English Lexicon of the New Testament</i> (<i>BDAG</i>). 3rd ed. Chicago: University of Chicago Press, 2000. Based on the work of Walter Bauer, William F. Arndt, and F. Wilbur Gingrich.",
+          "<i>The Dead Sea Scrolls</i> (<i>Damascus Document</i>, CD 7:18 to 21, and <i>Commentary on Genesis A</i>, 4Q252).",
+          "Drummond, James. <i>Philo Judaeus, or The Jewish-Alexandrian Philosophy in Its Development and Completion</i>. 2 vols. London: Williams and Norgate, 1888.",
+          "Döllinger, Johann Joseph Ignaz von. <i>Heidenthum und Judenthum: Vorhalle zur Geschichte des Christenthums</i>. Regensburg: G. J. Manz, 1857. English translation by N. Darnell, <i>The Gentile and the Jew in the Courts of the Temple of Christ</i>. 2 vols. London: Longman, Green, Longman, and Roberts, 1862.",
+          "Fustel de Coulanges, Numa Denis. <i>La Cité antique</i>. Paris: Durand, 1864.",
+          "Harnack, Adolf von. <i>Lehrbuch der Dogmengeschichte</i>. 3 vols. Freiburg im Breisgau: J. C. B. Mohr, 1886 to 1890.",
+          "Herodotus. <i>The History of Herodotus</i> (Books I and II).",
+          "Hesiod. <i>Theogony</i>.",
+          "<i>The Holy Bible, Translated from the Latin Vulgate</i> (Douay-Rheims Bible, Rheims New Testament 1582 and Douay Old Testament 1609 to 1610, rev. Richard Challoner 1749 to 1752). Baltimore: John Murphy, 1899.",
+          "Hurter, Hugo, ed. <i>Sanctorum Patrum Opuscula Selecta</i>. Innsbruck: Libraria Academica Wagneriana, 1868 to 1885.",
+          "Iamblichus. <i>On the Mysteries</i>.",
+          "Kannengiesser, Charles, ed. <i>Athanase d'Alexandrie: Sur l'Incarnation du Verbe</i> (<i>Sources Chrétiennes</i> 199). Paris: Éditions du Cerf, 1973.",
+          "Keble, John. <i>The Christian Year: Thoughts in Verse for the Sundays and Holydays Throughout the Year</i>. Oxford: J. Parker, 1827.",
+          "King James Translators. <i>The Holy Bible, King James Version</i> (1769 Oxford standard text). Oxford: Clarendon Press, 1769.",
+          "Lampe, G. W. H., ed. <i>A Patristic Greek Lexicon</i>. Oxford: Clarendon Press, 1961.",
+          "Liddell, Henry George, Robert Scott, and Henry Stuart Jones (<i>LSJ</i>). <i>A Greek-English Lexicon</i>. 9th ed. Oxford: Clarendon Press, 1940.",
+          "Lightfoot, Joseph Barber. <i>Saint Paul's Epistles to the Colossians and to Philemon</i>. London: Macmillan, 1875.",
+          "Migne, Jacques-Paul, ed. <i>Patrologia Graeca</i> (<i>Patrologiae Cursus Completus, Series Graeca</i>). Vols. 25 to 28, <i>S. Athanasius</i>. Paris: J.-P. Migne, 1857.",
+          "Milton, John. <i>On the Morning of Christ's Nativity</i> (1629).",
+          "Montfaucon, Bernard de, and the Maurists, eds. <i>Sancti Patris Nostri Athanasii Archiepiscopi Alexandrini Opera Omnia</i> (Benedictine edition). Paris, 1698.",
+          "Newman, John Henry. <i>Select Treatises of St. Athanasius in Controversy with the Arians</i>, vol. II. Uniform ed. London: Longmans, Green, and Co., 1890.",
+          "<i>Nicene and Post-Nicene Fathers of the Christian Church</i>, First Series. Ed. Philip Schaff. 14 vols. Buffalo and New York: Christian Literature Publishing Co., 1886 to 1890. (Includes Augustine, <i>Confessions</i>, <i>The City of God</i>, <i>On Faith and the Creed</i>, and <i>Letters</i>.)",
+          "<i>Nicene and Post-Nicene Fathers of the Christian Church</i>, Second Series. Ed. Philip Schaff and Henry Wace. 14 vols. New York: Christian Literature Company, 1890 to 1900. Includes Eusebius (<i>Church History</i> and <i>Life of Constantine</i>), Athanasius (<i>Against the Heathen</i>, <i>On the Incarnation of the Word</i>, <i>Orations against the Arians</i>, <i>On the Decrees of the Council of Nicaea</i>, <i>Defence against the Arians</i>, <i>Defence before Constantius</i>, <i>History of the Arians</i>, <i>On the Councils of Ariminum and Seleucia</i>, <i>Life of Antony</i>, and <i>Festal Letters</i>, trans. Archibald Robertson), Cyril of Jerusalem (<i>Catechetical Lectures</i>), Basil of Caesarea (<i>On the Holy Spirit</i> and <i>Against Eunomius</i>), Gregory of Nazianzus (<i>Orations</i>), Jerome (<i>Lives of Illustrious Men</i>), Rufinus (<i>Commentary on the Apostles' Creed</i>), and <i>The Seven Ecumenical Councils</i> (ed. Henry R. Percival, including Cyril of Alexandria, <i>Epistle to Nestorius</i>).",
+          "Pausanias. <i>Description of Greece</i> (Book IX).",
+          "Philo of Alexandria. <i>The Works of Philo Judaeus</i>, vol. I (<i>On the Creation</i> and <i>On Rewards and Punishments</i>). Trans. C. D. Yonge. London: Henry G. Bohn, 1854.",
+          "Plato. <i>The Dialogues of Plato</i> (<i>Phaedo</i>, <i>Republic</i>, <i>Statesman</i>, and <i>Timaeus</i>). Trans. Benjamin Jowett. Oxford: Clarendon Press, 1871.",
+          "Pliny the Elder. <i>Natural History</i> (Book 19).",
+          "Plutarch. <i>On the Obsolescence of Oracles</i> (<i>De defectu oraculorum</i>).",
+          "Roberts, Alexander, and James Donaldson, eds., rev. A. Cleveland Coxe. <i>The Ante-Nicene Fathers</i>. 10 vols. Buffalo and New York: Christian Literature Publishing Co., 1885 to 1896. Includes Ignatius of Antioch (<i>Epistle to the Ephesians</i> and <i>Epistle to the Trallians</i>), Justin Martyr (<i>First Apology</i> and <i>Dialogue with Trypho</i>), Theophilus of Antioch (<i>To Autolycus</i>), Irenaeus (<i>Against Heresies</i>), <i>The Shepherd of Hermas</i>, Tertullian (<i>Against Marcion</i> and <i>The Chaplet</i>), Origen (<i>De Principiis</i> and <i>Against Celsus</i>), Cyprian (<i>Testimonies</i>), Lactantius (<i>On the Deaths of the Persecutors</i>), and <i>The Gospel of Pseudo-Matthew</i>.",
+          "Robertson, Archibald, ed. <i>St. Athanasius: On the Incarnation</i> (Greek text, London: David Nutt, 1882, and English translation, London: David Nutt, 1885).",
+          "<i>Seder Olam Rabbah</i>.",
+          "Swete, Henry Barclay, ed. <i>The Old Testament in Greek According to the Septuagint</i>. 3 vols. Cambridge: Cambridge University Press, 1887 to 1894.",
+          "Thucydides. <i>History of the Peloponnesian War</i> (Book I).",
+          "<i>The Variorum Teacher's Edition of the Holy Bible</i>. Ed. T. K. Cheyne, S. R. Driver, R. L. Clarke, Alfred Goodwin, and W. Sanday. London: Eyre and Spottiswoode, 1888."
+        ]
+      },
+      {
+        "field": "Modern Scholarship",
+        "scholars": [
+          "Gary A. Anderson. <i>The Genesis of Perfection: Adam and Eve in Jewish and Christian Imagination</i>. First edition. Louisville, Kentucky: Westminster John Knox Press, 2001.",
+          "Timothy D. Barnes. <i>Constantine and Eusebius</i>. Cambridge, MA: Harvard University Press, 1981.",
+          "Richard Bauckham. <i>The Fate of the Dead: Studies on the Jewish and Christian Apocalypses</i>. first edition (Brill 1998); the file is the SBL paperback reprint, Atlanta, 2008 (ISBN 978-1-58983-288-6). Leiden: Brill, 1998.",
+          "Richard Bauckham. <i>The Jewish World around the New Testament</i>. Collected Essays I (WUNT 233); the file is the paperback reprint, Grand Rapids: Baker Academic, 2010, with the same pagination. Tübingen: Mohr Siebeck, 2008.",
+          "John Behr. <i>Irenaeus of Lyons: Identifying Christianity</i>. First edition. Oxford: Oxford University Press, 2013.",
+          "John J. Collins. <i>Seers, Sybils and Sages in Hellenistic-Roman Judaism</i>. Leiden, New York, Köln: Brill, 1997.",
+          "Jean Daniélou, trans. and ed. John A. Baker. <i>The Theology of Jewish Christianity</i>. First English edition: a revised and rearranged translation of the French edition of 1958 (Théologie du judéo-christianisme). London: Darton, Longman and Todd, 1964.",
+          "James L. Kugel. <i>Traditions of the Bible: A Guide to the Bible As It Was at the Start of the Common Era</i>. Revised edition of The Bible As It Was (1997); copyright 1997, 1998. Cambridge, Massachusetts, and London: Harvard University Press, 1998.",
+          "Bruce M. Metzger. <i>The Canon of the New Testament: Its Origin, Development, and Significance</i>. first edition. Oxford: Clarendon Press (Oxford University Press), 1987.",
+          "Elaine H. Pagels. <i>The Johannine Gospel in Gnostic Exegesis: Heracleon's Commentary on John</i>. First edition. Nashville and New York: Abingdon Press, 1973.",
+          "David Winston. <i>The Wisdom of Solomon: A New Translation with Introduction and Commentary</i>. First edition (later Anchor Bible printing). New York: Doubleday, 1979.",
+          "N. T. Wright. <i>The Resurrection of the Son of God (Christian Origins and the Question of God, Volume Three)</i>. SPCK edition (ISBN 978-0-281-05551-7 cased, 978-0-281-05550-0 paperback), a later impression (printer's line 3 5 7 9 10 8 6 4), as a calibre-made PDF of the ebook. London: SPCK (Society for Promoting Christian Knowledge), 2003."
+        ]
       }
     ]
   },
