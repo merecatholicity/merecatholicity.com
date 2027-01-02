@@ -616,7 +616,7 @@ function featured(cat: Catalogue): TemplateResult {
   if (!items.length) return html``;
   const n = items.length;
   return html`<section class="featured" aria-roledescription="carousel" aria-labelledby="featured-head">
-    <h2 class="rule-head" id="featured-head"><span>Featured reads</span></h2>
+    <h2 class="rule-head" id="featured-head"><span>Featured</span></h2>
     <div class="featured-track" tabindex="0" aria-live="off">
       ${items.map((t, i) => {
         const href = `/titles/${t.slug}/`;
