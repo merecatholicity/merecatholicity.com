@@ -54,11 +54,11 @@ test('homeFirst opens a shelf on the home page alone; the rest keep their order'
     ['n1', 'lodge-book', 's1', 'lodge-book']);
 });
 
-test('a shelf with homeCount says on its door how many books its page holds, each once', () => {
-  const door = (c: Collection) => /class="shelf-all"><a href="?\/collections\/civil\/"?>([^<]*)</.exec(
-    flat(page({ kind: 'home' }, { ...cat, press: { ...cat.press, home: ['n1', 'o1'], collections: [c, other] } })))?.[1];
-  assert.equal(door(civil), 'See all in the lerins-civil Collection');
-  assert.equal(door({ ...civil, homeCount: true }), 'See all 3 books');
+test('a shelf\'s door on the home page counts the books its own page holds, each once', () => {
+  const h = flat(page({ kind: 'home' }, { ...cat, press: { ...cat.press, home: ['n1', 'o1'] } })).replace(/\s+/g, ' ');
+  const door = (c: string) => new RegExp(`class="shelf-all"><a href="?/collections/${c}/"?>([^<]*)<`).exec(h)?.[1];
+  assert.equal(door('civil'), 'See all 3 books');
+  assert.equal(door('other'), 'See all 2 books');
 });
 
 /* Originals is the shelf of the titles in no collection, and only while one stands on it. What

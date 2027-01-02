@@ -523,7 +523,7 @@ test('Featured (the home page) shows press.json home only, every shelf at least 
   const html = flat(page({ kind: 'home' }, c)).replace(/\s+/g, ' ');
   assert.match(html, /href="\/titles\/v1\/"/);
   assert.doesNotMatch(html, /href="\/titles\/v2\/"/);
-  assert.match(html, /class="shelf-all"><a href="?\/collections\/newman\/"?>See all in the Lérins Newman Collection</);
+  assert.match(html, /class="shelf-all"><a href="?\/collections\/newman\/"?>See all 2 books<span class="sr"> in the Lérins Newman Collection</);
   assert.doesNotMatch(mainOf(html), /Coming soon/);
   assert.match(html, />Featured<\/a>/);
   c.press.home = ['nope'];

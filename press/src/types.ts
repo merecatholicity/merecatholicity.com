@@ -56,8 +56,6 @@ export interface Collection {
   /** The books that open its shelf on the home page, in this order, by slug (each in `home` too); the
    *  rest follow by part and number. Its own page keeps the numbers' order. */
   homeFirst?: string[];
-  /** Its home-page door says how many books its page holds: "See all 92 books" (owner, 2027-01-02). */
-  homeCount?: boolean;
 }
 
 /** A run of a collection's books under its own head (Lérins America's Colonies). A part may
