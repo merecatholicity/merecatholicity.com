@@ -51,16 +51,15 @@
       ]
     }
   ],
+  "featuredLocked": true,
   "featured": [
-    "god-shall-enlarge-japheth",
-    "westward-the-course-of-empire",
-    "the-great-nation-of-futurity",
-    "the-march-of-the-flag",
-    "philosophers-law-is-the-master-whom-they-own",
-    "philosophers-to-the-unknown-god",
-    "philosophers-thy-kingdom-come",
-    "philosophers-rebellion-to-tyrants-is-obedience-to-god",
-    "philosophers-an-appeal-to-heaven",
-    "philosophers-where-no-secrecy-is-necessary"
+    "the-founding-documents",
+    "common-sense-the-american-crisis",
+    "the-elementary-spelling-book",
+    "mcguffeys-primer-first-and-second-readers",
+    "mcguffeys-third-eclectic-reader",
+    "mcguffeys-fourth-eclectic-reader",
+    "mcguffeys-fifth-eclectic-reader",
+    "mcguffeys-sixth-eclectic-reader"
   ]
 }
