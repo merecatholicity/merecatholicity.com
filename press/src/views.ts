@@ -1290,7 +1290,7 @@ function bridgeBand(): TemplateResult {
         <h2 class="nl-bridge-title" id="natural-law-bridge">The Natural Law Reader</h2>
         <p class="nl-bridge-lead">Why an unjust statute is no law at all, from Sophocles, Aristotle, and Aquinas to Francisco de Vitoria and the American Founders.</p>
         <div class="nl-also">
-          <p class="nl-also-label">Also available from:</p>
+          <p class="nl-also-label">See The Natural Law Reader also at:</p>
           <div class="nl-also-list">
             <a class="nl-mention" href="https://americanpaperbacks.com/titles/natural-law-ancient-foundations/" data-house-link data-preview-site="america" data-preview-img="/brand/preview-america.webp" data-preview-bg="#ffffff" data-preview-name="American Paperbacks" data-preview-handle="AmericanPaperbacks.com" data-preview-tag="From Jamestown to the Moon" rel="noopener">AmericanPaperbacks.com</a>
             <a class="nl-mention" href="https://oldworldlibrary.com/titles/natural-law-ancient-foundations/" data-house-link data-preview-site="oldworld" data-preview-img="/brand/preview-oldworld.webp" data-preview-bg="#f6f0e4" data-preview-name="Old World Library" data-preview-handle="OldWorldLibrary.com" data-preview-tag="Antiquity, myth, empire, and the making of Christendom" rel="noopener">OldWorldLibrary.com</a>
@@ -1324,7 +1324,7 @@ function bridgeSlip(): TemplateResult {
       <p class="nl-slip-title"><a href="/titles/natural-law-ancient-foundations/">The Natural Law Reader</a></p>
       <p class="nl-slip-copy">Why an unjust statute is no law at all, in the words of Sophocles, Aristotle, Aquinas, and the American Founders.</p>
       <div class="nl-slip-mentions">
-        <p class="nl-also-label">Also available from:</p>
+        <p class="nl-also-label">See The Natural Law Reader also at:</p>
         <div class="nl-mention-stack">
           <a class="nl-mention" href="https://americanpaperbacks.com/titles/natural-law-ancient-foundations/" data-house-link data-preview-site="america" data-preview-img="/brand/preview-america.webp" data-preview-bg="#ffffff" data-preview-name="American Paperbacks" data-preview-handle="AmericanPaperbacks.com" data-preview-tag="From Jamestown to the Moon" rel="noopener">AmericanPaperbacks.com</a>
           <a class="nl-mention" href="https://oldworldlibrary.com/titles/natural-law-ancient-foundations/" data-house-link data-preview-site="oldworld" data-preview-img="/brand/preview-oldworld.webp" data-preview-bg="#f6f0e4" data-preview-name="Old World Library" data-preview-handle="OldWorldLibrary.com" data-preview-tag="Antiquity, myth, empire, and the making of Christendom" rel="noopener">OldWorldLibrary.com</a>

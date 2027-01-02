@@ -875,7 +875,7 @@ function bridgeBand(): TemplateResult {
         <h2 class="nl-bridge-title" id="natural-law-bridge">The Natural Law Reader</h2>
         <p class="nl-bridge-lead">How Sophocles, Aristotle, and Cicero built a law above kings that outlived Rome, entered Aquinas, and shaped the American Founding.</p>
         <div class="nl-also">
-          <p class="nl-also-label">Also available from:</p>
+          <p class="nl-also-label">See The Natural Law Reader also at:</p>
           <div class="nl-also-list">
             <a class="nl-mention" href="https://lerinspress.com/titles/natural-law-ancient-foundations/" data-house-link data-preview-site="lerins" data-preview-img="/oldworld/brand/preview-lerins.webp" data-preview-bg="#0f1113" data-preview-name="Lérins Press" data-preview-handle="LerinsPress.com" data-preview-tag="The publishing arm of Mere Catholicity" rel="noopener">LerinsPress.com</a>
             <a class="nl-mention" href="https://americanpaperbacks.com/titles/natural-law-ancient-foundations/" data-house-link data-preview-site="america" data-preview-img="/oldworld/brand/preview-america.webp" data-preview-bg="#ffffff" data-preview-name="American Paperbacks" data-preview-handle="AmericanPaperbacks.com" data-preview-tag="From Jamestown to the Moon" rel="noopener">AmericanPaperbacks.com</a>
@@ -909,7 +909,7 @@ function bridgeSlip(): TemplateResult {
       <p class="nl-slip-title"><a href="/titles/natural-law-ancient-foundations/">The Natural Law Reader</a></p>
       <p class="nl-slip-copy">How Sophocles, Aristotle, and Cicero built a law above kings that shaped Christendom and the American Founding.</p>
       <div class="nl-slip-mentions">
-        <p class="nl-also-label">Also available from:</p>
+        <p class="nl-also-label">See The Natural Law Reader also at:</p>
         <div class="nl-mention-stack">
           <a class="nl-mention" href="https://lerinspress.com/titles/natural-law-ancient-foundations/" data-house-link data-preview-site="lerins" data-preview-img="/oldworld/brand/preview-lerins.webp" data-preview-bg="#0f1113" data-preview-name="Lérins Press" data-preview-handle="LerinsPress.com" data-preview-tag="The publishing arm of Mere Catholicity" rel="noopener">LerinsPress.com</a>
           <a class="nl-mention" href="https://americanpaperbacks.com/titles/natural-law-ancient-foundations/" data-house-link data-preview-site="america" data-preview-img="/oldworld/brand/preview-america.webp" data-preview-bg="#ffffff" data-preview-name="American Paperbacks" data-preview-handle="AmericanPaperbacks.com" data-preview-tag="From Jamestown to the Moon" rel="noopener">AmericanPaperbacks.com</a>

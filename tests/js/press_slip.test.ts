@@ -22,3 +22,15 @@ test('the slip waits for the head of the shelves, and the front page draws that 
 test('American Paperbacks and Old World Library keep the timer', () => {
   for (const p of ['america/src/bridge.ts', 'oldworld/src/bridge.ts']) assert.match(read(p), /setTimeout\(open, DELAY\)/);
 });
+
+test('on all three sites the buttons open Volume 1 and the large preview opens the front page (owner, 2027-01-02)', () => {
+  for (const p of ['src', 'america/src', 'oldworld/src']) {
+    const bridge = read(`${p}/bridge.ts`), views = read(`${p}/views.ts`);
+    assert.match(bridge, /c\.href = new URL\("\/", el\.href\)\.href;/, p);
+    assert.doesNotMatch(bridge, /open Volume 1/, p);
+    assert.equal(views.match(/See The Natural Law Reader also at:/g)?.length, 2, p);
+    const buttons = views.match(/class="nl-mention" href="[^"]+"/g) ?? [];
+    assert.equal(buttons.length, 4, p);
+    for (const b of buttons) assert.match(b, /\/titles\/natural-law-ancient-foundations\/"$/, p);
+  }
+});

@@ -98,7 +98,7 @@ function bindMentionPreviews() {
       `<div class="nl-preview-meta">` +
         `<p class="nl-preview-top"><span class="nl-preview-name"></span><span class="nl-preview-handle"></span></p>` +
         `<p class="nl-preview-tag"></p>` +
-        `<p class="nl-preview-hint">Click to open Volume 1 ↗</p>` +
+        `<p class="nl-preview-hint">Click to open the front page ↗</p>` +
       `</div>`;
     document.body.append(card);
     return card;
@@ -137,7 +137,8 @@ function bindMentionPreviews() {
     const compact = !!el.closest(".nl-bridge");
     c.classList.toggle("is-compact", compact);
     c.dataset.site = el.dataset.previewSite ?? "";
-    c.href = el.href;
+    // The button opens Volume 1 there; the preview shows the front page, so it opens the front page.
+    c.href = new URL("/", el.href).href;
     const shot = c.querySelector<HTMLElement>(".nl-preview-shot")!;
     shot.style.backgroundColor = el.dataset.previewBg ?? "";
     const img = c.querySelector<HTMLImageElement>("img")!;

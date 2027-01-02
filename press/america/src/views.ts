@@ -1038,7 +1038,7 @@ function bridgeBand(): TemplateResult {
         <h2 class="nl-bridge-title" id="natural-law-bridge">The Natural Law Reader</h2>
         <p class="nl-bridge-lead">Where the Founders got the idea that rulers answer to a higher law, from Sophocles, Aristotle, and Aquinas to Magna Carta, Blackstone, and 1776.</p>
         <div class="nl-also">
-          <p class="nl-also-label">Also available from:</p>
+          <p class="nl-also-label">See The Natural Law Reader also at:</p>
           <div class="nl-also-list">
             <a class="nl-mention" href="https://lerinspress.com/titles/natural-law-ancient-foundations/" data-house-link data-preview-site="lerins" data-preview-img="/american/brand/preview-lerins.webp" data-preview-bg="#0f1113" data-preview-name="Lérins Press" data-preview-handle="LerinsPress.com" data-preview-tag="The publishing arm of Mere Catholicity" rel="noopener">LerinsPress.com</a>
             <a class="nl-mention" href="https://oldworldlibrary.com/titles/natural-law-ancient-foundations/" data-house-link data-preview-site="oldworld" data-preview-img="/american/brand/preview-oldworld.webp" data-preview-bg="#f6f0e4" data-preview-name="Old World Library" data-preview-handle="OldWorldLibrary.com" data-preview-tag="Antiquity, myth, empire, and the making of Christendom" rel="noopener">OldWorldLibrary.com</a>
@@ -1072,7 +1072,7 @@ function bridgeSlip(): TemplateResult {
       <p class="nl-slip-title"><a href="/titles/natural-law-ancient-foundations/">The Natural Law Reader</a></p>
       <p class="nl-slip-copy">Where the Founders got the higher law behind 1776, from Athens and Aquinas to Magna Carta and the Constitution.</p>
       <div class="nl-slip-mentions">
-        <p class="nl-also-label">Also available from:</p>
+        <p class="nl-also-label">See The Natural Law Reader also at:</p>
         <div class="nl-mention-stack">
           <a class="nl-mention" href="https://lerinspress.com/titles/natural-law-ancient-foundations/" data-house-link data-preview-site="lerins" data-preview-img="/american/brand/preview-lerins.webp" data-preview-bg="#0f1113" data-preview-name="Lérins Press" data-preview-handle="LerinsPress.com" data-preview-tag="The publishing arm of Mere Catholicity" rel="noopener">LerinsPress.com</a>
           <a class="nl-mention" href="https://oldworldlibrary.com/titles/natural-law-ancient-foundations/" data-house-link data-preview-site="oldworld" data-preview-img="/american/brand/preview-oldworld.webp" data-preview-bg="#f6f0e4" data-preview-name="Old World Library" data-preview-handle="OldWorldLibrary.com" data-preview-tag="Antiquity, myth, empire, and the making of Christendom" rel="noopener">OldWorldLibrary.com</a>

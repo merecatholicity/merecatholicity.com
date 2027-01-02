@@ -1506,9 +1506,11 @@ html.press-lightbox-open { overflow: hidden; }
 }
 .nl-also-list { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; max-width: 100%; }
 .nl-slip-mentions { margin: 0; }
+/* Under the × the card has room to its edge: the line stays whole. */
+.nl-slip .nl-also-label { margin-right: -38px; text-wrap: balance; }
 .nl-mention-stack { display: inline-grid; grid-template-columns: max-content; gap: 7px; max-width: 100%; }
 .nl-mention {
-  display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 6px 14px; border-radius: var(--radius);
+  white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 6px 14px; border-radius: var(--radius);
   border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--rule));
   background: var(--cream);
   color: var(--ink); text-decoration: none; font: 500 0.9rem/1.25 var(--font-sans);
@@ -1681,6 +1683,7 @@ a.house-item:hover { border-color: var(--gold); color: var(--ink); }
   .nl-slip-fan img + img { margin-left: -20px; }
   .nl-slip-copy { display: none; }
   .nl-slip-mentions { margin-top: 6px; }
+  .nl-slip .nl-also-label { margin-right: -54px; }
   .house-bar-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
