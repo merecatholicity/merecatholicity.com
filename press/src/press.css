@@ -367,7 +367,7 @@ p { overflow-wrap: break-word; }
   .opening:has(.pitch) { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 52px; align-items: start; padding: 48px 0 44px; }
   .opening:has(.pitch) .hero { padding: 0; }
   .opening .pitch { margin: 0; align-self: center; }
-  .opening .pitch-lead, .pitch-more:not([open]) { font-size: 1.22rem; }
+  .opening .pitch-lead, .opening .pitch-more { font-size: 1.22rem; }
 }
 
 /* Featured reads: a row of large slides that scrolls and snaps (a phone swipes it natively).
