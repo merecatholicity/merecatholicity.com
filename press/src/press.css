@@ -41,10 +41,6 @@
   --hard-on: #0c1a2b;
   --kindle: #cba36a;
   --kindle-on: #2b1f0b;
-  /* "Coming soon": the charcoal theme's red fill (--accent-fill and --accent-on there). It is
-     a pill, not a button: there is nothing to press yet. */
-  --soon: #ef6b6b;
-  --soon-on: #2a1113;
   --font-serif: Georgia, 'Palatino Linotype', Palatino, 'URW Palladio L', serif;
   --font-caps: "Cinzel", "Trajan Pro", Georgia, serif;
   --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -67,8 +63,6 @@
 @property --ink-soft { syntax: "<color>"; inherits: true; initial-value: #d3d6d9; }
 @property --muted-c { syntax: "<color>"; inherits: true; initial-value: #a1a7ae; }
 @property --faint { syntax: "<color>"; inherits: true; initial-value: #9aa1a9; }
-@property --soon { syntax: "<color>"; inherits: true; initial-value: #ef6b6b; }
-@property --soon-on { syntax: "<color>"; inherits: true; initial-value: #2a1113; }
 @property --stripe-1 { syntax: "<color>"; inherits: true; initial-value: #30353b; }
 @property --stripe-2 { syntax: "<color>"; inherits: true; initial-value: #30353b; }
 @property --stripe-3 { syntax: "<color>"; inherits: true; initial-value: #30353b; }
@@ -79,7 +73,7 @@
   --sky: 0; --flag: 0;
   --dot: polygon(50.0% 0.0%, 79.4% 9.5%, 97.6% 34.5%, 97.6% 65.5%, 79.4% 90.5%, 50.0% 100.0%, 20.6% 90.5%, 2.4% 65.5%, 2.4% 34.5%, 20.6% 9.5%);
   transition: --accent 1.8s ease, --accent-2 1.8s ease, --gold 1.8s ease,
-    --ink-soft 1.8s ease, --muted-c 1.8s ease, --faint 1.8s ease, --soon 1.8s ease, --soon-on 1.8s ease,
+    --ink-soft 1.8s ease, --muted-c 1.8s ease, --faint 1.8s ease,
     --stripe-1 1.8s ease, --stripe-2 2.2s ease, --stripe-3 2.6s ease, --sky 2.4s ease, --flag 2.4s ease;
 }
 /* Lérins America: the colours of Frederic Edwin Church's Our Banner in the Sky (c. 1861), the
@@ -91,8 +85,6 @@
   --ink-soft: #efdccb;
   --muted-c: #a9bfbd;
   --faint: #a6b3b1;
-  --soon: #de7856;
-  --soon-on: #2a120b;
   --stripe-1: #3f8f93;
   --stripe-2: #efdccb;
   --stripe-3: #de7856;
@@ -109,8 +101,6 @@
   --ink-soft: #e4dccd;
   --muted-c: #a9b2bc;
   --faint: #a0a8b1;
-  --soon: #c8685c;
-  --soon-on: #26100d;
   --dot: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
 }
 /* The classics theme: night blue, coral, and gold. Worn by Lérins Classics, Originals, Chesterton,
@@ -122,8 +112,6 @@
   --ink-soft: #dde2e9;
   --muted-c: #a5b4c6;
   --faint: #9eacbd;
-  --soon: #d4604f;
-  --soon-on: #2a0f0c;
   --dot: circle(50% at 50% 50%);
 }
 /* The sky behind the page: the painting's gold horizon low in the window and its teal high,
@@ -325,10 +313,13 @@ p { overflow-wrap: break-word; }
 .card-sub { font-size: 0.9rem; line-height: 1.4; color: var(--muted-c); }
 .card-author { font: 0.8rem var(--font-sans); color: var(--faint); letter-spacing: 0.05em; text-transform: uppercase; margin-top: 2px; }
 
-/* Buttons: the paperback green, the hardcover blue and the Kindle gold. */
+/* Buttons: the paperback green, the hardcover blue and the Kindle gold.
+   NO PILLS on lerinspress.com (owner, 2027-01-02): a button, chip, badge or bar of controls is a rounded
+   rectangle, --radius at the corners, and one that is not a sale is dark with a gold edge, as .nl-mention is.
+   Only a round icon (an arrow, a close, a dot) is a circle. tests/js/press_buttons.test.ts. */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; text-align: center;
-  padding: 10px 18px; border-radius: 999px; border: 1px solid transparent;
+  padding: 10px 18px; border-radius: var(--radius); border: 1px solid transparent;
   font: 600 0.95rem/1.2 var(--font-sans); text-decoration: none;
 }
 .btn:hover { filter: brightness(1.08); }
@@ -337,12 +328,12 @@ p { overflow-wrap: break-word; }
 .btn-kindle, .btn-kindle:hover { background: var(--kindle); border-color: var(--kindle); color: var(--kindle-on); }
 .card-buy { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .soon {
-  display: inline-flex; align-items: center; padding: 10px 18px; border-radius: 999px;
-  background: var(--soon); color: var(--soon-on); font: 600 0.95rem/1.2 var(--font-sans);
+  display: inline-flex; align-items: center; padding: 9px 17px; border-radius: var(--radius); border: 1px solid var(--rule);
+  background: var(--cream); color: var(--muted-c); font: 500 0.95rem/1.2 var(--font-sans);
   letter-spacing: 0.02em; cursor: default; user-select: none;
 }
-.soon-small { padding: 7px 14px; font-size: 0.85rem; }
-.avail { background: var(--buy); color: var(--buy-on); }
+.soon-small { padding: 6px 13px; font-size: 0.85rem; }
+.avail { background: var(--buy); border-color: var(--buy); color: var(--buy-on); font-weight: 600; }
 .tbd { background: var(--cream-2); color: var(--ink-soft); border: 1px solid var(--rule); }
 
 /* The home page's statement, the owner's own words (2027-01-02), beside the lockup on a wide window and
@@ -528,7 +519,7 @@ p { overflow-wrap: break-word; }
 main > .filter:first-child { margin-top: 18px; }
 .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .chips a {
-  display: inline-block; padding: 6px 14px; border: 1px solid var(--rule); border-radius: 999px;
+  display: inline-block; padding: 6px 14px; border: 1px solid var(--rule); border-radius: var(--radius);
   font: 0.85rem var(--font-sans); color: var(--muted); text-decoration: none; white-space: nowrap;
 }
 .chips a:hover, .chips a[data-near] { color: var(--ink); border-color: var(--muted-c); }
@@ -620,7 +611,7 @@ main > .filter:first-child { margin-top: 18px; }
 /* What a press did, said once at the foot of the window and read out politely. */
 .anchor-note {
   position: fixed; left: 50%; bottom: 24px; z-index: 60; max-width: calc(100vw - 32px); margin: 0;
-  padding: 10px 18px; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface);
+  padding: 10px 18px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface);
   color: var(--ink); font: 16px/1.3 var(--font-sans); box-shadow: var(--shadow-2);
   opacity: 0; pointer-events: none; transform: translate(-50%, 12px);
   transition: opacity 0.2s ease, transform 0.2s ease;
@@ -632,16 +623,16 @@ main > .filter:first-child { margin-top: 18px; }
 .shelf-more { height: 1px; margin: 0; }
 /* The Featured view's door to a shelf's own page, after its picks (owner, 2026-12-16). */
 .shelf-all { margin: 32px 0 36px; text-align: center; }
-.shelf-all a { display: inline-flex; align-items: center; gap: 0.4em; padding: 10px 22px; border-radius: 999px;
-  border: 1px solid var(--gold); background: var(--gold); color: #1d160a; font: 600 0.95rem/1.2 var(--font-sans); text-decoration: none; }
+.shelf-all a { display: inline-flex; align-items: center; gap: 0.4em; padding: 10px 20px; border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--rule)); background: var(--cream); color: var(--ink); font: 500 0.95rem/1.2 var(--font-sans); text-decoration: none; }
 .shelf-all a::after { content: "→"; }
-.shelf-all a:hover { filter: brightness(1.08); color: #1d160a; }
+.shelf-all a:hover, .shelf-all a:focus-visible { background: var(--gold); border-color: var(--gold); color: var(--kindle-on); }
 
 /* A title's page. */
 /* Two ways back, each its own button: a finger must never hit one meaning the other. */
 .back { margin: 28px 0 12px; font: 0.9rem var(--font-sans); display: flex; flex-wrap: wrap; gap: 10px; }
 .back a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--rule);
-  border-radius: 999px; background: rgba(25, 28, 32, 0.6); text-decoration: none; }
+  border-radius: var(--radius); background: rgba(25, 28, 32, 0.6); text-decoration: none; }
 .back a { color: var(--muted); text-decoration: none; }
 .back a::before { content: "←"; margin-right: 0.45em; }
 .back a:hover { color: var(--ink); }
@@ -699,11 +690,11 @@ main > .filter:first-child { margin-top: 18px; }
 }
 .cover-pills {
   display: inline-flex; align-items: center; gap: 4px; padding: 3px;
-  border: 1px solid var(--rule); border-radius: 999px; background: rgba(25, 28, 32, 0.72);
+  border: 1px solid var(--rule); border-radius: var(--radius); background: rgba(25, 28, 32, 0.72);
 }
 .cover-pill, .cover-zoom-btn {
   display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 5px 12px;
-  border: 1px solid transparent; border-radius: 999px; background: transparent;
+  border: 1px solid transparent; border-radius: var(--radius); background: transparent;
   color: var(--muted); font: 600 0.73rem/1 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase;
   cursor: pointer; transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
@@ -737,7 +728,7 @@ main > .filter:first-child { margin-top: 18px; }
 /* Many pictures: a dot each, the one shown a gold bar, and its name under them. */
 .cover-dots {
   display: inline-flex; align-items: center; gap: 0; padding: 3px 6px;
-  border: 1px solid var(--rule); border-radius: 999px; background: rgba(25, 28, 32, 0.72);
+  border: 1px solid var(--rule); border-radius: var(--radius); background: rgba(25, 28, 32, 0.72);
 }
 .cover-dotbtn {
   display: grid; place-items: center; width: 24px; height: 32px; padding: 0; border: 0;
@@ -800,7 +791,7 @@ main > .filter:first-child { margin-top: 18px; }
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -12px 0 28px; font: 0.85rem var(--font-sans); }
 .share-label { color: var(--faint); margin-right: 4px; letter-spacing: 0.05em; text-transform: uppercase; font-size: 0.75rem; }
 .share a, .share button {
-  color: var(--ink-soft); background: none; border: 1px solid var(--rule); border-radius: 999px;
+  color: var(--ink-soft); background: none; border: 1px solid var(--rule); border-radius: var(--radius);
   padding: 5px 12px; font: inherit; text-decoration: none; cursor: pointer;
 }
 .share a:hover, .share button:hover { color: var(--ink); border-color: var(--muted-c); }
@@ -961,7 +952,8 @@ main > .filter:first-child { margin-top: 18px; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .contact-ts:empty { display: none; }
 .contact-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
-.btn-send, .btn-send:hover { background: var(--soon); border-color: var(--soon); color: var(--soon-on); cursor: pointer; }
+.btn-send { background: var(--cream); border-color: color-mix(in srgb, var(--gold) 55%, var(--rule)); color: var(--ink); font-weight: 500; cursor: pointer; }
+.btn-send:hover { background: var(--gold); border-color: var(--gold); color: var(--kindle-on); }
 .btn-send:disabled { opacity: 0.6; cursor: progress; }
 .contact-status { margin: 0; font: 0.9rem var(--font-sans); color: var(--muted); }
 .contact-status:empty { display: none; }
@@ -1134,14 +1126,14 @@ main > .filter:first-child { margin-top: 18px; }
 
 
 /* The search's button (src/searchbox.ts, views.ts searchButton). Its home is the filter's bar: the
-   last pill of the chips on a desktop, a round magnifier beside the menu on a phone, so it rides
+   last of the chips on a desktop, a round magnifier beside the menu on a phone, so it rides
    the sticky bar wherever the reader has scrolled. The masthead carries it on the pages with no bar
    (a book's, About), and drops it where the bar opens the page. The dialog's styles come with the
    page's script at the first press (src/search-shell.css), never in a page. */
 .nav { align-items: center; }
 .search-btn {
   display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 5px 7px 5px 12px;
-  border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--muted);
+  border: 1px solid var(--rule); border-radius: var(--radius); background: transparent; color: var(--muted);
   font: 0.85rem var(--font-sans); cursor: pointer; white-space: nowrap; transition: color 0.15s ease, border-color 0.15s ease;
 }
 .search-btn:hover { color: var(--ink); border-color: var(--muted-c); }
@@ -1254,7 +1246,7 @@ html.press-lightbox-open { overflow: hidden; }
   /* centred by auto margins, not left: 50% + translate, which left it half the screen to wrap in */
   position: fixed; left: 0; right: 0; width: fit-content; margin: 0 auto; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 3;
   box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px;
-  max-width: calc(100vw - 24px); padding: 7px 14px; border: 1px solid var(--rule); border-radius: 999px;
+  max-width: calc(100vw - 24px); padding: 7px 14px; border: 1px solid var(--rule); border-radius: 12px;
   background: rgba(19, 22, 26, 0.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
   font: 0.82rem/1.3 var(--font-sans); color: var(--muted); touch-action: none;
@@ -1263,7 +1255,7 @@ html.press-lightbox-open { overflow: hidden; }
 .lb-pills { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; }
 .lb-pills[hidden] { display: none; }
 .lb-pill {
-  min-height: 28px; min-width: 28px; padding: 3px 10px; border: 1px solid var(--rule); border-radius: 999px;
+  min-height: 28px; min-width: 28px; padding: 3px 10px; border: 1px solid var(--rule); border-radius: 6px;
   background: rgba(25, 28, 32, 0.72); color: var(--muted); font: 600 0.72rem/1 var(--font-sans);
   letter-spacing: 0.04em; cursor: pointer; touch-action: manipulation;
   transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
@@ -1284,7 +1276,7 @@ html.press-lightbox-open { overflow: hidden; }
   .lb-zoom-rail {
     position: fixed; right: 86px; top: 50%; transform: translateY(-50%); z-index: 3;
     display: flex; flex-direction: column; align-items: center; gap: 10px;
-    padding: 12px 9px; border: 1px solid rgba(242, 236, 224, 0.2); border-radius: 999px;
+    padding: 12px 9px; border: 1px solid rgba(242, 236, 224, 0.2); border-radius: 12px;
     background: rgba(19, 22, 26, 0.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55); color: var(--muted);
     user-select: none; touch-action: none;
@@ -1345,7 +1337,7 @@ html.press-lightbox-open { overflow: hidden; }
   .lb-zoom-track:hover .lb-zoom-thumb,
   .lb-zoom-rail.is-scrolling .lb-zoom-thumb { transform: translate(-50%, 50%) scale(1.12); }
   .lb-zoom-readout {
-    min-width: 44px; padding: 4px 6px; border: 1px solid transparent; border-radius: 999px;
+    min-width: 44px; padding: 4px 6px; border: 1px solid transparent; border-radius: 6px;
     background: transparent; color: var(--ink-soft);
     font: 600 0.7rem/1 var(--font-sans); font-variant-numeric: tabular-nums;
     cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
@@ -1378,7 +1370,7 @@ html.press-lightbox-open { overflow: hidden; }
   /* ‹ and › flank the pills, which wrap between them; a cover's or a spread's one-line caption
      rides above. The count is the pills' own news here: kept for a screen reader, not drawn. */
   .lb-foot { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
-    border-radius: 18px; padding: 7px 10px; gap: 6px 8px; }
+    border-radius: 12px; padding: 7px 10px; gap: 6px 8px; }
   .lb-caption { grid-row: 1; grid-column: 1 / -1; max-width: 100%; white-space: normal; text-align: center; }
   .lb-foot-step[data-lb-step="-1"] { grid-row: 2; grid-column: 1; }
   .lb-pills, .lb-counter { grid-row: 2; grid-column: 2; }

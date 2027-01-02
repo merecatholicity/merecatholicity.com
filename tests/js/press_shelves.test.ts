@@ -10,8 +10,9 @@
  * flattened to markup (no DOM here: attribute values land beside their names, text exactly). */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { nothing, type TemplateResult } from 'lit';
-import { SHELF_BATCH, bookCount, collectionId, contentsIds, drawnOf, headIndex, page, partId, placesOf, routeOf, seriesLine, shelfOrder, shelves } from '../../press/src/views.ts';
+import { SHELF_BATCH, bookCount, collectionId, contentsIds, drawnOf, headIndex, page, partId, placesOf, routeOf, seriesLine, shelfBooks, shelfOrder, shelves } from '../../press/src/views.ts';
 import type { Catalogue, Collection, Title } from '../../press/src/types.ts';
 
 const coll = (slug: string, parts: Collection['parts']): Collection =>
@@ -54,11 +55,12 @@ test('homeFirst opens a shelf on the home page alone; the rest keep their order'
     ['n1', 'lodge-book', 's1', 'lodge-book']);
 });
 
-test('a shelf\'s door on the home page counts the books its own page holds, each once', () => {
-  const h = flat(page({ kind: 'home' }, { ...cat, press: { ...cat.press, home: ['n1', 'o1'] } })).replace(/\s+/g, ' ');
+test('a shelf\'s door on the home page names and counts the books its own page holds, each once', () => {
+  const h = flat(page({ kind: 'home' }, { ...cat, press: { ...cat.press, home: ['n1', 'o1'],
+    collections: [{ ...civil, name: 'Lérins Schoolhouse' }, { ...other, name: 'Lérins Hidden Books' }] } })).replace(/\s+/g, ' ');
   const door = (c: string) => new RegExp(`class="shelf-all"><a href="?/collections/${c}/"?>([^<]*)<`).exec(h)?.[1];
-  assert.equal(door('civil'), 'See all 3 books');
-  assert.equal(door('other'), 'See all 2 books');
+  assert.equal(door('civil'), 'See all 3 Schoolhouse books');
+  assert.equal(door('other'), 'See all 2 Hidden Books');
 });
 
 /* Originals is the shelf of the titles in no collection, and only while one stands on it. What
@@ -216,4 +218,14 @@ test('cross-collection alsoIn sorts after own titles on the borrowed shelf and n
   };
   assert.deepEqual(shelfOrder({ kind: 'collection', collection: other }, c2).map(s => s.t.slug), ['own-high', 'borrowed']);
   assert.deepEqual(shelfOrder({ kind: 'home' }, c2).map(s => `${s.c.slug}:${s.t.slug}`), ['lerins-civil:borrowed', 'lerins-other:own-high']);
+});
+
+test('every real shelf\'s door ends in "books", said once', () => {
+  const press = JSON.parse(readFileSync(new URL('../../press/content/press.json', import.meta.url), 'utf8')) as Catalogue['press'];
+  for (const c of press.collections) {
+    const words = shelfBooks(c.name, 2);
+    assert.match(words, / [Bb]ooks$/);
+    assert.equal(words.match(/books/gi)!.length, 1, words);
+    assert.doesNotMatch(words, /Lérins|Devotions|Classics|Catechisms/);
+  }
 });
