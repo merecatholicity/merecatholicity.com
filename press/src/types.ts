@@ -53,6 +53,9 @@ export interface Collection {
   about: string[];
   /** Its parts in order. A collection without parts is one run. */
   parts: Part[];
+  /** The books that open its shelf on the home page, in this order, by slug (each in `home` too); the
+   *  rest follow by part and number. Its own page keeps the numbers' order. */
+  homeFirst?: string[];
 }
 
 /** A run of a collection's books under its own head (Lérins America's Colonies). A part may

@@ -233,6 +233,10 @@ export function validateCatalogue(cat: Catalogue): void {
       if (homeSeen.has(slug)) throw new Error(`home: duplicate title slug "${slug}"`);
       homeSeen.add(slug);
     }
+    for (const c of cat.press.collections)
+      for (const slug of c.homeFirst ?? [])
+        if (!homeSeen.has(slug) || bySlug.get(slug)?.collection?.slug !== c.slug)
+          throw new Error(`${c.slug}: homeFirst "${slug}" must be one of its own books and named in home`);
     // Every shelf shows on the Featured view (owner, 2026-12-16): at least one of its titles.
     for (const c of cat.press.collections) {
       const on = cat.titles.filter(t => t.collection?.slug === c.slug);

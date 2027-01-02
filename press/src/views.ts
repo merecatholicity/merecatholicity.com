@@ -137,8 +137,16 @@ export function shelfOrder(route: Route, cat: Catalogue): Slot[] {
   // The Featured view (owner, 2026-12-16): only the titles press.json's `home` names, each shelf in turn,
   // each book once on its own shelf (cross-collection `alsoIn` stands on the borrowed shelf's own page).
   const pick = cat.press.home ? new Set(cat.press.home) : undefined;
-  return shelves(cat).flatMap(c => inCollection(c, cat).filter(s =>
-    !pick || (pick.has(s.t.slug) && (s.t.collection?.slug === c.slug || (!s.t.collection && c === cat.press.originals)))));
+  // A shelf's `homeFirst` books open it; the sort is stable, so the rest keep their order.
+  const rank = (c: Collection, s: Slot) => {
+    const i = c.homeFirst?.indexOf(s.t.slug) ?? -1;
+    return i < 0 ? Infinity : i;
+  };
+  return shelves(cat).flatMap(c => {
+    const on = inCollection(c, cat).filter(s =>
+      !pick || (pick.has(s.t.slug) && (s.t.collection?.slug === c.slug || (!s.t.collection && c === cat.press.originals))));
+    return pick && c.homeFirst ? on.sort((a, b) => rank(c, a) === rank(c, b) ? 0 : rank(c, a) - rank(c, b)) : on;
+  });
 }
 
 /** A collection's word in its addresses: its slug less "lerins-" (/collections/america/). */

@@ -46,6 +46,14 @@ test('alsoIn places a book in each named part once, beside its own', () => {
   assert.equal(shelfOrder({ kind: 'collection', collection: cat.press.originals }, cat).map(s => s.t.slug).join(), 'orig');
 });
 
+test('homeFirst opens a shelf on the home page alone; the rest keep their order', () => {
+  const led: Catalogue = { ...cat, press: { ...cat.press, home: ['n1', 's1', 'o1'],
+    collections: [{ ...civil, homeFirst: ['s1'] }, other] } };
+  assert.deepEqual(shelfOrder({ kind: 'home' }, led).map(s => s.t.slug), ['s1', 'n1', 'o1']);
+  assert.deepEqual(shelfOrder({ kind: 'collection', collection: led.press.collections[0]! }, led).map(s => s.t.slug),
+    ['n1', 'lodge-book', 's1', 'lodge-book']);
+});
+
 /* Originals is the shelf of the titles in no collection, and only while one stands on it. What
  * would break silently: an empty Originals drawn as a chip, a menu entry and a page of no books. */
 test('Originals with no book on it is no shelf: no chip, no head, no page', () => {

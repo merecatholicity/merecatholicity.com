@@ -133,6 +133,10 @@
     "natural-law-christian-inheritance",
     "natural-law-rights-of-peoples",
     "natural-law-constitutional-government",
+    "beowulf-heroic-poems",
+    "malory-le-morte-darthur",
+    "the-golden-legend",
+    "celtic-fairy-and-folk-tales",
     "baptism-world-before-the-cross",
     "baptism-clash-of-worlds",
     "baptism-fall-and-the-keepers",
@@ -429,6 +433,12 @@
       "name": "Old World Library",
       "short": "Old World",
       "tagline": "Antiquity, myth, empire, and the making of Christendom",
+      "homeFirst": [
+        "beowulf-heroic-poems",
+        "malory-le-morte-darthur",
+        "the-golden-legend",
+        "celtic-fairy-and-folk-tales"
+      ],
       "accent": "#d4a954",
       "about": [
         "Old World Library publishes ancient and medieval texts with introductions and notes. Its pagan and classical volumes include the Rigveda, the Avesta, Gilgamesh, Homer, Livy, Tacitus, and Julian the Apostate. Its medieval and later volumes carry the Rule of St. Benedict, Beowulf, the Heliand, the Eddas, Chrétien de Troyes, northern European folk tales, and Gibbon.",
