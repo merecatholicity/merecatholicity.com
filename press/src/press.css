@@ -420,6 +420,66 @@ p { overflow-wrap: break-word; }
   transition: width 0.3s ease, background 0.3s ease; }
 .featured-dot[aria-current] { width: 34px; }
 .featured-dot[aria-current]::before { width: 26px; background: var(--gold); }
+.featured-pause, .featured:not(.is-ring) .featured-dot img { display: none; }
+
+/* The ring (owner, 2027-01-02): on a desktop the books turn round the featured one (src/orbit.ts, which
+   asks the same media query, sets each book's place, and `--near`, 0 behind the card to 1 in front).
+   The card's width and its margins stand here, before the script, so nothing moves when it arrives. */
+@media (min-width: 1180px) and (hover: hover) and (pointer: fine) {
+  .featured { position: relative; isolation: isolate; }
+  .featured-track { width: clamp(700px, 62vw, 880px); margin: 138px auto 176px; z-index: 10; cursor: auto; }
+  .slide { grid-template-columns: 250px 1fr; gap: 44px; padding: 44px; }
+  .slide-title { font-size: 2.15rem; }
+  .slide-lead { -webkit-line-clamp: 4; font-size: 1rem; }
+  .featured:not(.is-ring) .featured-nav { visibility: hidden; height: 0; margin: 0; }
+
+  /* The panel is the track's own, so it stays while the books on it change. */
+  .is-ring .featured-track { grid-template-columns: 100%; grid-auto-columns: auto; overflow: visible; background: rgba(25, 28, 32, 0.86); }
+  .is-ring .slide { grid-area: 1 / 1; overflow: visible; border-radius: 14px; visibility: hidden; opacity: 0;
+    background: none; transition: opacity 0.16s ease, visibility 0s 0.16s; }
+  .is-ring .slide.is-active { visibility: visible; opacity: 1; transition: opacity 0.2s ease 0.1s; }
+  .featured.is-ring .slide-wash { transition-duration: 0.5s; }
+  .is-ring .slide.is-copy { display: none; }
+  .is-ring .slide-wash { inset: 0; overflow: hidden; border-radius: 14px; }
+  .featured.is-ring .slide .cover img { transform: none; opacity: 1; transition: none; }
+  .featured.is-ring .slide-text > * { transition-duration: 0.35s, 0.45s; }
+  .featured.is-ring .slide.is-active .slide-text > :nth-child(n) { transition-delay: calc(0.1s + 0.05s * var(--i, 1)); }
+  .is-ring .slide-text > :nth-child(2) { --i: 2; }
+  .is-ring .slide-text > :nth-child(3) { --i: 3; }
+  .is-ring .slide-text > :nth-child(n + 4) { --i: 4; }
+
+  .ring-line { position: absolute; z-index: -1; border: 1px solid var(--gold); border-radius: 50%; opacity: 0.2; pointer-events: none; }
+  .is-ring .featured-nav, .is-ring .featured-dots { display: contents; }
+  .is-ring .featured-dot, .is-ring .featured-dot[aria-current] { position: absolute; left: 0; top: 0; width: 100px; height: auto;
+    display: block; transition: none; will-change: transform; filter: brightness(calc(0.62 + 0.38 * var(--near, 1))); }
+  .is-ring .featured-dot::before { display: none; }
+  .is-ring .featured-dot img { display: block; width: 100%; height: auto; border-radius: 3px; outline: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.6); transition: scale 0.25s ease, outline-color 0.35s ease;
+    animation: ring-float 5s ease-in-out infinite alternate; }
+  .is-ring .featured-dot:nth-child(3n + 2) img { animation-delay: -1.7s; }
+  .is-ring .featured-dot:nth-child(3n) img { animation-delay: -3.4s; }
+  .is-ring .featured-dot[aria-current] img { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .is-ring .featured-dot:hover, .is-ring .featured-dot:focus-visible { filter: none; }
+  .is-ring .featured-dot:hover img { scale: 1.12; }
+  .is-ring .featured-dot::after { content: attr(data-name); position: absolute; top: calc(100% + 14px); left: 50%; width: 130px;
+    translate: -50% 0; font: 600 0.8rem/1.3 var(--font-sans); color: var(--ink); text-shadow: 0 1px 4px #000; opacity: 0;
+    transition: opacity 0.2s ease; pointer-events: none; }
+  .is-ring .featured-dot:hover::after, .is-ring .featured-dot:focus-visible::after { opacity: 1; }
+
+  /* The arrows and the pause stand together in the card's upper corner, where the books pass behind it. */
+  .is-ring .featured-step, .is-ring .featured-pause { position: absolute; z-index: 12; width: 34px; height: 34px;
+    left: calc(var(--card-right) - 138px); top: calc(var(--card-top) + 16px); }
+  .is-ring .featured-step[data-step="1"] { left: calc(var(--card-right) - 96px); }
+  .is-ring .featured-pause { left: calc(var(--card-right) - 54px); }
+  .featured-pause { border: 1px solid var(--rule); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer;
+    padding: 0; place-items: center; }
+  .is-ring .featured-pause { display: grid; }
+  .featured-pause:hover { border-color: var(--gold); color: var(--gold); }
+  .featured-pause .pause-play, .featured-pause[aria-pressed="true"] .pause-bars { display: none; }
+  .featured-pause[aria-pressed="true"] .pause-play { display: inline; }
+}
+@keyframes ring-float { from { translate: 0 -3px; } to { translate: 0 4px; } }
+@media (prefers-reduced-motion: reduce) { .is-ring .featured-dot img { animation: none; } .featured-pause { display: none !important; } }
 
 /* The whole catalogue under one head, its filter, then every shelf. */
 .rule-head-books { margin-top: 72px; }

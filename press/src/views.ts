@@ -599,7 +599,8 @@ const more = (shown: number, order: Slot[]) =>
 
 /** Featured reads: the home page's carousel, the titles press.json names, each a large cover
  *  on a blurred wash of itself, its words beside it. A row of slides that scrolls and snaps
- *  (a phone swipes it natively); src/carousel.ts adds the arrows, the dots, the slow turn and
+ *  (a phone swipes it natively); src/carousel.ts adds the arrows, the dots (on a desktop a ring of
+ *  the books round the card, src/orbit.ts), the slow turn and
  *  the entrance of each slide's words. */
 function featured(cat: Catalogue): TemplateResult {
   const items = cat.press.featured.map(s => cat.titles.find(t => t.slug === s)).filter((t): t is Title => !!t);
@@ -631,8 +632,11 @@ function featured(cat: Catalogue): TemplateResult {
     <div class="featured-nav">
       <button type="button" class="featured-step" data-step="-1" aria-label="Previous book">‹</button>
       <span class="featured-dots">${items.map((t, i) => html`<button type="button" class="featured-dot"
-        data-to=${i} aria-label="Show ${t.title}" aria-current=${i === 0 ? "true" : nothing}></button>`)}</span>
+        data-to=${i} data-cover=${t.cover} data-name=${t.title} aria-label="Show ${t.title}" aria-current=${i === 0 ? "true" : nothing}></button>`)}</span>
       <button type="button" class="featured-step" data-step="1" aria-label="Next book">›</button>
+      <button type="button" class="featured-pause" data-pause aria-pressed="false" aria-label="Pause the turning books"><svg
+        viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path class="pause-bars" d="M4 3h3v10H4zM9 3h3v10H9z"/><path
+        class="pause-play" d="M5 3l8 5-8 5z"/></svg></button>
     </div>
   </section>`;
 }
