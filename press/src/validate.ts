@@ -304,7 +304,7 @@ export function applyRelease(cat: Catalogue, opts: ReleaseOpts): Title {
   if (opts.paper !== undefined) t.amazon = normalizeAmazonUrl(opts.paper);
   if (opts.kindle !== undefined) t.kindle = normalizeAmazonUrl(opts.kindle);
 
-  if (opts.feature !== false && !isNewman(t)) {
+  if (opts.feature !== false && !cat.press.featuredLocked && !isNewman(t)) {
     cat.press.featured = [t.slug, ...cat.press.featured.filter(s => s !== t.slug)];
   }
   // A book that goes on sale joins the Featured view too (owner, 2026-12-16), Newman included.

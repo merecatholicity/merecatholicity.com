@@ -20,17 +20,20 @@
     "Lérins Press publishes the full catalogue here alongside two sister storefronts, American Paperbacks and Old World Library. Selected titles are cross-shelved across sites when they serve both audiences, including <i>The Natural Law Reader</i>, the classical epics, and works of the Fathers. Every cross-shelved book names its home imprint on its page and links straight to it."
   ],
   "social": [],
+  "featuredLocked": true,
   "featured": [
-    "morning-and-evening",
-    "daily-readings-for-the-year-journaling-edition",
-    "the-pursuit-of-god-journaling-edition",
-    "books-of-enoch",
-    "deuterocanonical-books",
-    "the-imitation-of-christ",
-    "the-commonitory",
-    "the-confessions-of-st-augustine",
-    "phantastes-and-lilith",
-    "heretics-and-orthodoxy"
+    "catechism-of-trent",
+    "music-gregorian-chant",
+    "longer-catechism-philaret",
+    "music-byzantine-and-orthodox-chant",
+    "book-of-concord",
+    "music-lutheran-chorale-treasury",
+    "westminster-standards",
+    "music-reformed-metrical-psalter",
+    "three-forms-of-unity",
+    "book-of-common-prayer-1928",
+    "music-anglican-plainsong-and-hymns",
+    "book-of-common-prayer-1662"
   ],
   "home": [
     "the-pilgrims-progress",
@@ -168,7 +171,11 @@
     "natural-law-christian-inheritance",
     "natural-law-rights-of-peoples",
     "natural-law-constitutional-government",
-    "baptism-world-before-the-cross"
+    "baptism-world-before-the-cross",
+    "baptism-clash-of-worlds",
+    "baptism-fall-and-the-keepers",
+    "baptism-of-the-north",
+    "baptism-chivalry-magic-and-the-grail"
   ],
   "originals": {
     "slug": "miscellaneous",

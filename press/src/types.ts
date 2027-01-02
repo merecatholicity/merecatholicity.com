@@ -16,6 +16,8 @@ export interface Press {
   social: { name: string; url: string }[];
   /** The titles the home page's carousel shows, in order, by slug. */
   featured: string[];
+  /** Holds the carousel to `featured` exactly: a release no longer puts its book at the head (owner, 2027-01-02). */
+  featuredLocked?: boolean;
   /** The Featured view, the home page's shelves (owner, 2026-12-16): the titles it shows, by slug. The press's
    *  forecast's top third (the titles that make about 80% of its sales) plus each shelf's best where the top third
    *  has none, so every collection is shown; each shelf then offers its own page for the rest. Absent, it shows all. */

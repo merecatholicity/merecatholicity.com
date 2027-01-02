@@ -251,8 +251,8 @@ rule brings its test in the same change; never delete a test to go green.
   .nojekyll asserted); Cloudflare fronts it — `ssl = full` (not strict: the origin is Pages),
   `browser_cache_ttl = 0` (what makes `?v=` work), the CSP ruleset, bot management — all Terraform.
   **The meter is the build's**: the beacon rides `nav.js`, never automation; `auto_install` stays FALSE, or every view counts twice.
-- **Press home** (owner, 2026-12-16): the carousel is every title on sale but Newman (`isNewman`); the shelves are FEATURED,
-  `press.json` `home` only, every collection at least one (validated), a release joins it, a "See all" door, no Coming soon.
+- **Press home**: the carousel is `press.json` `featured`, LOCKED (`featuredLocked`: no release joins), never a Newman; the shelves are
+  FEATURED, `home` only, every collection at least one (validated), a release joins it, a "See all" door, no Coming soon.
 - **PDFs**: the 244 published PDFs live in R2 `merecatholicity-files` at `files.merecatholicity.com`;
   `docs/pdfs.txt` is the manifest; `scripts/publish_pdfs.py` publishes and verifies.
 - **Workers**: `comments-worker` (`/api/comments*`, `/api/merecat*`, `/@*`; D1 + the librarian's

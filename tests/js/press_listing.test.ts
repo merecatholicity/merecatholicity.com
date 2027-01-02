@@ -587,6 +587,20 @@ test('normalizeAmazonUrl and applyRelease synchronize titles, featured, schedule
   const v1Html2 = flat(page({ kind: 'title', title: c.titles[0]! }, c)).replace(/\s+/g, ' ');
   assert.ok(v1Html2.includes('<span class="book-set-avail">All 2 volumes available</span>'));
 
+  // A release goes to the head of the carousel, unless the list is locked; it joins the Featured view either way
+  for (const locked of [false, true]) {
+    const k = withMedia(makeValidCatalogue());
+    const t = k.titles.find(x => x.slug === 'v1')!;
+    delete t.collection;
+    k.press.featured = ['v2'];
+    k.press.featuredLocked = locked;
+    k.press.home = ['v2'];
+    k.titles.find(x => x.slug === 'v2')!.collection = undefined;
+    applyRelease(k, { slug: 'v1', hardcover: 'B0HVGNHTX1', date: '2026-12-11' });
+    assert.deepEqual(k.press.featured, locked ? ['v2'] : ['v1', 'v2']);
+    assert.deepEqual(k.press.home, ['v2', 'v1']);
+  }
+
   // Releasing an unsplit schedule.json volume placeholder throws immediately
   const unsplit = makeValidCatalogue();
   unsplit.schedule!.weeks[0]!.hardcover = [{ slug: 'v1', volume: 'Volume 1' }];
