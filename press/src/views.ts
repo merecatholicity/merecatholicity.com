@@ -495,6 +495,9 @@ const partHead = (c: Collection, p: Part, top: boolean, study = false) => html`$
   : html`<h4 class="part-head" id=${partId(c, p.slug)}>${p.name}</h4>`}${anchor(partId(c, p.slug), p.name)}</div>${
   p.tagline ? html`<p class="part-tag">${p.tagline}</p>` : nothing}`;
 
+/** A shelf whose name is already its books: "See all 13 Hidden Books", never "Hidden Books books". */
+const SHELF_OF_BOOKS = /(?:Books|Classics|Catechisms|Devotions)$/;
+
 /** One collection's run of the shelf, a head per part: only the cards the reader has scrolled
  *  to so far (`shown` of the page's order), and nothing of a part not yet reached. On the home
  *  page it carries the collection's name, a link to its own page; on that page the head is
@@ -505,12 +508,12 @@ function collectionShelf(c: Collection, cat: Catalogue, placed: Placed[], named:
   if (!mine.length) return nothing;
   // On the Featured view, once a shelf's picks are all drawn, a door to its own page: every shelf has one, the
   // divider between shelves, even where Featured shows it whole (owner, 2026-12-16).
-  // It counts the books its page holds (owner, 2027-01-02), and a screen reader hears whose they are.
+  // It counts the books its page holds and names them (owner, 2027-01-02): "See all 9 Schoolhouse books".
   const count = bookCount(inCollection(c, cat));
-  const door = count === 1 ? "See the book" : `See all ${count} books`;
+  const kind = c.name.replace(/^Lérins /, "");
+  const door = count === 1 ? `See the ${kind} book` : `See all ${count} ${kind}${SHELF_OF_BOOKS.test(kind) ? "" : " books"}`;
   const rest = homeOrder && mine.length === homeOrder.filter(s => s.c === c).length
-    ? html`<p class="shelf-all"><a href=${pathOf({ kind: "collection", collection: c })}>${door}<span
-      class="sr"> in the ${name}</span></a></p>` : nothing;
+    ? html`<p class="shelf-all"><a href=${pathOf({ kind: "collection", collection: c })}>${door}</a></p>` : nothing;
   const run = (cards: Placed[]) =>
     html`<ul class="shelf">${cards.map(s => card(s, !named && s.i < 4, !named && s.i < 2, !!homeOrder && !!cat.press.home))}</ul>`;
   const studyCol = isStudyCollection(c, cat);
