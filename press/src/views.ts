@@ -496,7 +496,7 @@ const partHead = (c: Collection, p: Part, top: boolean, study = false) => html`$
   p.tagline ? html`<p class="part-tag">${p.tagline}</p>` : nothing}`;
 
 /** A shelf whose name is already its books: "See all 13 Hidden Books", never "Hidden Books books". */
-const SHELF_OF_BOOKS = /(?:Books|Classics|Catechisms|Devotions)$/;
+const SHELF_OF_BOOKS = /(?:Books|Classics|Catechisms)$/;
 
 /** One collection's run of the shelf, a head per part: only the cards the reader has scrolled
  *  to so far (`shown` of the page's order), and nothing of a part not yet reached. On the home
@@ -510,7 +510,7 @@ function collectionShelf(c: Collection, cat: Catalogue, placed: Placed[], named:
   // divider between shelves, even where Featured shows it whole (owner, 2026-12-16).
   // It counts the books its page holds and names them (owner, 2027-01-02): "See all 9 Schoolhouse books".
   const count = bookCount(inCollection(c, cat));
-  const kind = c.name.replace(/^Lérins /, "");
+  const kind = c.name.replace(/^Lérins /, "").replace(/^Devotions$/, "Devotional");
   const door = count === 1 ? `See the ${kind} book` : `See all ${count} ${kind}${SHELF_OF_BOOKS.test(kind) ? "" : " books"}`;
   const rest = homeOrder && mine.length === homeOrder.filter(s => s.c === c).length
     ? html`<p class="shelf-all"><a href=${pathOf({ kind: "collection", collection: c })}>${door}</a></p>` : nothing;
