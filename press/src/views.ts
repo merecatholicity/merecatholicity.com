@@ -1143,11 +1143,14 @@ function aboutEnd(cat: Catalogue): TemplateResult | typeof nothing {
         <p class="about-end-book"><a href="/titles/${t.slug}/">${t.title}</a><span>${t.subtitle}</span></p>
       </div>
     </section>
-    <p class="about-see">For more information, see also ${end.seeAlso.map((s, i) => html`${i === 0 ? ""
-      : i === end.seeAlso.length - 1 ? " and " : ", "}${SITE_URLS[s] ? html`<a href=${SITE_URLS[s]} rel="noopener">${s}</a>` : s}`)}</p>`;
+    <section class="about-see" aria-labelledby="see-also">
+      <p id="see-also">For more information, see also</p>
+      <ul>${end.seeAlso.map(l => html`<li>${l.sites.map((s, i) => html`${i ? " | " : ""}${SITE_URLS[s]
+        ? html`<a href=${SITE_URLS[s]} rel="noopener">${s}</a>` : html`<b>${s}</b>`}`)} <span>(${l.what})</span></li>`)}</ul>
+    </section>`;
 }
 
-/** Add MeerChristian.com and Meer.faith here once they answer: on 2027-01-02 neither had an address. */
+/** The Meer sites join here once they answer: on 2027-01-02 none of the four had an address. */
 const SITE_URLS: Record<string, string> = { "MereCatholicity.com": "https://merecatholicity.com/" };
 
 function missing(): TemplateResult {

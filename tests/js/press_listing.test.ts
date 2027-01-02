@@ -778,5 +778,6 @@ test("the About page ends on Baxter's sentence, word for word, his book and the 
   assert.equal(cat.aboutEnd?.quote, '“I am a CHRISTIAN, a MEER CHRISTIAN, of no other Religion,” he wrote.');
   const titles = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../press/content/titles.json'), 'utf8')) as Title[];
   assert.ok(titles.some(t => t.slug === cat.aboutEnd?.title), 'the book it leads to is in the catalogue');
-  assert.deepEqual(cat.aboutEnd?.seeAlso, ['MereCatholicity.com', 'MeerChristian.com', 'Meer.faith']);
+  assert.deepEqual(cat.aboutEnd?.seeAlso.flatMap(l => l.sites),
+    ['MereCatholicity.com', 'MeerChristian.com', 'Meer.faith', 'MeerAI.app', 'MeerWord.app']);
 });

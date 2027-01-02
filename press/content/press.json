@@ -24,7 +24,12 @@
     "quote": "“I am a CHRISTIAN, a MEER CHRISTIAN, of no other Religion,” he wrote.",
     "source": "Richard Baxter, 1680",
     "title": "a-meer-christian",
-    "seeAlso": ["MereCatholicity.com", "MeerChristian.com", "Meer.faith"]
+    "seeAlso": [
+      { "sites": ["MereCatholicity.com"], "what": "online research library" },
+      { "sites": ["MeerChristian.com", "Meer.faith"], "what": "social media community" },
+      { "sites": ["MeerAI.app"], "what": "Christian AI tools" },
+      { "sites": ["MeerWord.app"], "what": "Modern digital Bible study platform software" }
+    ]
   },
   "about": [
     "Lérins is a small island off the coast of Cannes. Early in the fifth century Honoratus founded a monastery there, and it became a school for the Church in Gaul. Bishops came out of it, Hilary of Arles, Eucherius of Lyon, Lupus of Troyes and Caesarius of Arles among them, and so did books.",
