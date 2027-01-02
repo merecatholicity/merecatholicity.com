@@ -495,8 +495,15 @@ const partHead = (c: Collection, p: Part, top: boolean, study = false) => html`$
   : html`<h4 class="part-head" id=${partId(c, p.slug)}>${p.name}</h4>`}${anchor(partId(c, p.slug), p.name)}</div>${
   p.tagline ? html`<p class="part-tag">${p.tagline}</p>` : nothing}`;
 
-/** A shelf whose name is already its books: "See all 13 Hidden Books", never "Hidden Books books". */
-const SHELF_OF_BOOKS = /(?:Books|Classics|Catechisms)$/;
+/** A shelf's books by name, the same way on every door (owner, 2027-01-02): "Schoolhouse books". A name that
+ *  does not go before "books" takes the form that does, and Hidden Books is its books already. */
+const DOOR_WORD: Record<string, string> = { Fathers: "Church Fathers", Devotions: "Devotional", America: "American",
+  Classics: "Classic", Catechisms: "Catechism" };
+export function shelfBooks(name: string, count: number): string {
+  const short = name.replace(/^Lérins /, "");
+  if (short.endsWith(" Books")) return count === 1 ? short.slice(0, -1) : short;
+  return `${DOOR_WORD[short] ?? short} ${count === 1 ? "book" : "books"}`;
+}
 
 /** One collection's run of the shelf, a head per part: only the cards the reader has scrolled
  *  to so far (`shown` of the page's order), and nothing of a part not yet reached. On the home
@@ -510,8 +517,7 @@ function collectionShelf(c: Collection, cat: Catalogue, placed: Placed[], named:
   // divider between shelves, even where Featured shows it whole (owner, 2026-12-16).
   // It counts the books its page holds and names them (owner, 2027-01-02): "See all 9 Schoolhouse books".
   const count = bookCount(inCollection(c, cat));
-  const kind = c.name.replace(/^Lérins /, "").replace(/^Devotions$/, "Devotional");
-  const door = count === 1 ? `See the ${kind} book` : `See all ${count} ${kind}${SHELF_OF_BOOKS.test(kind) ? "" : " books"}`;
+  const door = count === 1 ? `See the ${shelfBooks(c.name, 1)}` : `See all ${count} ${shelfBooks(c.name, count)}`;
   const rest = homeOrder && mine.length === homeOrder.filter(s => s.c === c).length
     ? html`<p class="shelf-all"><a href=${pathOf({ kind: "collection", collection: c })}>${door}</a></p>` : nothing;
   const run = (cards: Placed[]) =>

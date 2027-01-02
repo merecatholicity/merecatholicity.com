@@ -10,8 +10,9 @@
  * flattened to markup (no DOM here: attribute values land beside their names, text exactly). */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { nothing, type TemplateResult } from 'lit';
-import { SHELF_BATCH, bookCount, collectionId, contentsIds, drawnOf, headIndex, page, partId, placesOf, routeOf, seriesLine, shelfOrder, shelves } from '../../press/src/views.ts';
+import { SHELF_BATCH, bookCount, collectionId, contentsIds, drawnOf, headIndex, page, partId, placesOf, routeOf, seriesLine, shelfBooks, shelfOrder, shelves } from '../../press/src/views.ts';
 import type { Catalogue, Collection, Title } from '../../press/src/types.ts';
 
 const coll = (slug: string, parts: Collection['parts']): Collection =>
@@ -217,4 +218,14 @@ test('cross-collection alsoIn sorts after own titles on the borrowed shelf and n
   };
   assert.deepEqual(shelfOrder({ kind: 'collection', collection: other }, c2).map(s => s.t.slug), ['own-high', 'borrowed']);
   assert.deepEqual(shelfOrder({ kind: 'home' }, c2).map(s => `${s.c.slug}:${s.t.slug}`), ['lerins-civil:borrowed', 'lerins-other:own-high']);
+});
+
+test('every real shelf\'s door ends in "books", said once', () => {
+  const press = JSON.parse(readFileSync(new URL('../../press/content/press.json', import.meta.url), 'utf8')) as Catalogue['press'];
+  for (const c of press.collections) {
+    const words = shelfBooks(c.name, 2);
+    assert.match(words, / [Bb]ooks$/);
+    assert.equal(words.match(/books/gi)!.length, 1, words);
+    assert.doesNotMatch(words, /Lérins|Devotions|Classics|Catechisms/);
+  }
 });
