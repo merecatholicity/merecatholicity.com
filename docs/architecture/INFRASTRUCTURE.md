@@ -120,6 +120,7 @@ on page one.)
 - **The square and compass is out of American Paperbacks' films (2026-12-28)** — `log/2026-12.md`
 - **Old World Library goes live on oldworldlibrary.com (2026-12-29)** — `log/2026-12.md`
 - **All four zones shed parked-domain email lockouts and adopt Google verification TXTs (2026-12-29)** — `log/2026-12.md`
+- **Each storefront's carousel is a fixed list (2027-01-02)** — `log/2027-01.md`
 
 ### Build system
 

@@ -523,7 +523,7 @@ test('Featured (the home page) shows press.json home only, every shelf at least 
   const html = flat(page({ kind: 'home' }, c)).replace(/\s+/g, ' ');
   assert.match(html, /href="\/titles\/v1\/"/);
   assert.doesNotMatch(html, /href="\/titles\/v2\/"/);
-  assert.match(html, /class="shelf-all"><a href="?\/collections\/newman\/"?>See all in the Lérins Newman Collection</);
+  assert.match(html, /class="shelf-all"><a href="?\/collections\/newman\/"?>See all 2 books<span class="sr"> in the Lérins Newman Collection</);
   assert.doesNotMatch(mainOf(html), /Coming soon/);
   assert.match(html, />Featured<\/a>/);
   c.press.home = ['nope'];
@@ -586,6 +586,20 @@ test('normalizeAmazonUrl and applyRelease synchronize titles, featured, schedule
   assert.match(schedHtml2, /<li class="?sched-out"?><a href="\/titles\/v2\/">Work, Volume II<\/a> <span class="sched-done">✓ Released<\/span><\/li>/);
   const v1Html2 = flat(page({ kind: 'title', title: c.titles[0]! }, c)).replace(/\s+/g, ' ');
   assert.ok(v1Html2.includes('<span class="book-set-avail">All 2 volumes available</span>'));
+
+  // A release goes to the head of the carousel, unless the list is locked; it joins the Featured view either way
+  for (const locked of [false, true]) {
+    const k = withMedia(makeValidCatalogue());
+    const t = k.titles.find(x => x.slug === 'v1')!;
+    delete t.collection;
+    k.press.featured = ['v2'];
+    k.press.featuredLocked = locked;
+    k.press.home = ['v2'];
+    k.titles.find(x => x.slug === 'v2')!.collection = undefined;
+    applyRelease(k, { slug: 'v1', hardcover: 'B0HVGNHTX1', date: '2026-12-11' });
+    assert.deepEqual(k.press.featured, locked ? ['v2'] : ['v1', 'v2']);
+    assert.deepEqual(k.press.home, ['v2', 'v1']);
+  }
 
   // Releasing an unsplit schedule.json volume placeholder throws immediately
   const unsplit = makeValidCatalogue();

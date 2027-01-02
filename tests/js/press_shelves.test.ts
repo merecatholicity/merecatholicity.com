@@ -46,6 +46,21 @@ test('alsoIn places a book in each named part once, beside its own', () => {
   assert.equal(shelfOrder({ kind: 'collection', collection: cat.press.originals }, cat).map(s => s.t.slug).join(), 'orig');
 });
 
+test('homeFirst opens a shelf on the home page alone; the rest keep their order', () => {
+  const led: Catalogue = { ...cat, press: { ...cat.press, home: ['n1', 's1', 'o1'],
+    collections: [{ ...civil, homeFirst: ['s1'] }, other] } };
+  assert.deepEqual(shelfOrder({ kind: 'home' }, led).map(s => s.t.slug), ['s1', 'n1', 'o1']);
+  assert.deepEqual(shelfOrder({ kind: 'collection', collection: led.press.collections[0]! }, led).map(s => s.t.slug),
+    ['n1', 'lodge-book', 's1', 'lodge-book']);
+});
+
+test('a shelf\'s door on the home page counts the books its own page holds, each once', () => {
+  const h = flat(page({ kind: 'home' }, { ...cat, press: { ...cat.press, home: ['n1', 'o1'] } })).replace(/\s+/g, ' ');
+  const door = (c: string) => new RegExp(`class="shelf-all"><a href="?/collections/${c}/"?>([^<]*)<`).exec(h)?.[1];
+  assert.equal(door('civil'), 'See all 3 books');
+  assert.equal(door('other'), 'See all 2 books');
+});
+
 /* Originals is the shelf of the titles in no collection, and only while one stands on it. What
  * would break silently: an empty Originals drawn as a chip, a menu entry and a page of no books. */
 test('Originals with no book on it is no shelf: no chip, no head, no page', () => {
