@@ -1,7 +1,6 @@
 // The Natural Law floating publisher's slip, large desktop @handle homepage preview card,
 // and cross-house link helper. Self-contained for Lérins Press (press_split.test.ts).
 
-const DELAY = 1200;
 const DESKTOP = "(min-width: 721px) and (hover: hover) and (pointer: fine)";
 
 /** Open sister-house links in a new tab on desktop, same tab on mobile; rewrite to sibling localhost ports locally. */
@@ -59,6 +58,25 @@ const open = () => {
   state = "open";
   sync();
 };
+
+/** Whether the reader has come to the shelves: their head stands in the upper two thirds of the window,
+ *  or above it. */
+export const atShelves = (headTop: number, windowHeight: number) => headTop < windowHeight * 0.66;
+
+/** The slip waits for the front page's "The books of Lérins Press" (owner, 2027-01-02: it used to come up
+ *  a second after any page opened, over the hero). Once up it stays until it is dismissed. */
+function openAtShelves() {
+  let asked = false;
+  const look = () => {
+    asked = false;
+    if (state !== "waiting") { removeEventListener("scroll", ask); return; }
+    const head = document.getElementById("books");
+    if (head && atShelves(head.getBoundingClientRect().top, innerHeight)) open();
+  };
+  const ask = () => { if (!asked) { asked = true; requestAnimationFrame(look); } };
+  addEventListener("scroll", ask, { passive: true });
+  ask();
+}
 
 /** Large desktop hover popover showing a high-res screenshot of the sister storefront's homepage.
  *  Stays open while hovering either the @handle or the preview itself; closes on hover-away or slip ×. */
@@ -223,5 +241,5 @@ export function bindBridge() {
     close();
     return;
   }
-  setTimeout(open, DELAY);
+  openAtShelves();
 }

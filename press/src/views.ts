@@ -599,7 +599,8 @@ const more = (shown: number, order: Slot[]) =>
 
 /** Featured reads: the home page's carousel, the titles press.json names, each a large cover
  *  on a blurred wash of itself, its words beside it. A row of slides that scrolls and snaps
- *  (a phone swipes it natively); src/carousel.ts adds the arrows, the dots, the slow turn and
+ *  (a phone swipes it natively); src/carousel.ts adds the arrows, the dots (on a desktop a ring of
+ *  the books round the card, src/orbit.ts), the slow turn and
  *  the entrance of each slide's words. */
 function featured(cat: Catalogue): TemplateResult {
   const items = cat.press.featured.map(s => cat.titles.find(t => t.slug === s)).filter((t): t is Title => !!t);
@@ -631,8 +632,11 @@ function featured(cat: Catalogue): TemplateResult {
     <div class="featured-nav">
       <button type="button" class="featured-step" data-step="-1" aria-label="Previous book">‹</button>
       <span class="featured-dots">${items.map((t, i) => html`<button type="button" class="featured-dot"
-        data-to=${i} aria-label="Show ${t.title}" aria-current=${i === 0 ? "true" : nothing}></button>`)}</span>
+        data-to=${i} data-cover=${t.cover} data-name=${t.title} aria-label="Show ${t.title}" aria-current=${i === 0 ? "true" : nothing}></button>`)}</span>
       <button type="button" class="featured-step" data-step="1" aria-label="Next book">›</button>
+      <button type="button" class="featured-pause" data-pause aria-pressed="false" aria-label="Pause the turning books"><svg
+        viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path class="pause-bars" d="M4 3h3v10H4zM9 3h3v10H9z"/><path
+        class="pause-play" d="M5 3l8 5-8 5z"/></svg></button>
     </div>
   </section>`;
 }
@@ -643,6 +647,7 @@ function home(cat: Catalogue, shown: number): TemplateResult {
   shown = drawnOf(shown, order.length);
   const placed = order.map((s, i) => ({ ...s, i })).filter(({ i }) => i < shown);
   return html`
+    <div class="opening">
     <section class="hero">
       ${heroMark()}
       <h1 class="wordmark" tabindex="-1">${press.name}</h1>
@@ -651,6 +656,13 @@ function home(cat: Catalogue, shown: number): TemplateResult {
       <p class="motto-english">${press.motto.english}</p>
       <p class="motto-source">${press.motto.source}</p>
     </section>
+    ${press.pitch?.length ? html`<section class="pitch" aria-label="About ${press.name}">
+      <p class="pitch-lead">${siteLinked(press.pitch[0]!)}</p>
+      ${press.pitch.length > 1 ? html`<details class="pitch-more"><summary><span class="when-shut">Read more...</span><span class="when-open">Read less</span></summary>
+        ${press.pitch.slice(1).map(p => html`<p>${siteLinked(p)}</p>`)}</details>` : nothing}
+      ${press.verse ? html`<blockquote class="pitch-verse"><p>"${press.verse.words}"</p><cite>${press.verse.source}</cite></blockquote>` : nothing}
+    </section>` : nothing}
+    </div>
     ${featured(cat)}
     ${bridgeBand()}
     <h2 class="rule-head rule-head-books" id="books"><span>The books of Lérins Press</span></h2>
@@ -1014,13 +1026,15 @@ function sisterImprint(t: Title): TemplateResult | typeof nothing {
   return nothing;
 }
 
-const LINK_RE = /(merecatholicity\.com|American Paperbacks|Old World Library)/;
+const LINK_RE = /(merecatholicity\.com|Mere Catholicity Project|join the community|American Paperbacks|Old World Library)/;
 const LINK_URLS: Record<string, string> = {
   "merecatholicity.com": "https://merecatholicity.com/",
+  "Mere Catholicity Project": "https://merecatholicity.com/",
+  "join the community": "https://merecatholicity.com/community.html",
   "American Paperbacks": "https://americanpaperbacks.com/",
   "Old World Library": "https://oldworldlibrary.com/",
 };
-/** An About paragraph with italics and links to Mere Catholicity and our sister storefronts. */
+/** An About paragraph, or one of the home page's statement, with italics and links to Mere Catholicity and our sister storefronts. */
 const siteLinked = (p: string) => prose(p).flatMap(part => typeof part === "string"
   ? part.split(LINK_RE).map(seg => LINK_URLS[seg]
     ? html`<a href=${LINK_URLS[seg]} rel="noopener">${seg}</a>` : seg)
