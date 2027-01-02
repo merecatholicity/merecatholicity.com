@@ -8,6 +8,8 @@ export interface Press {
   lead?: string;
   /** Optional short home-page statement placed below the hero artwork and above Featured Editions. */
   pitch?: string[];
+  /** The Scripture that closes the statement (Lérins Press, the owner's words, 2027-01-02). */
+  verse?: { words: string; source: string };
   url: string;
   parent: { name: string; url: string };
   motto: { latin: string; english: string; source: string };

@@ -8,7 +8,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { RING_MEDIA, place, shortWay } from '../../press/src/orbit.ts';
+import { RING_MEDIA, place, restAt, shortWay } from '../../press/src/orbit.ts';
 
 const near = (a: number, b: number) => assert.ok(Math.abs(a - b) < 1e-9, `${a} is not ${b}`);
 
@@ -25,6 +25,14 @@ test('the ring turns the short way, past the last book to the first', () => {
   assert.equal(shortWay(0, 11, 12), -1);
   assert.equal(shortWay(2, 5, 12), 3);
   near(shortWay(10.5, 0, 12), 1.5);
+});
+
+test('a let-go ring settles at the nearest book, and a throw carries it on by one at most', () => {
+  assert.equal(restAt(3.3, 0), 3);
+  assert.equal(restAt(3.6, 0), 4);
+  assert.equal(restAt(3.3, 0.004), 4);
+  assert.equal(restAt(3.3, -0.006), 2);
+  assert.equal(restAt(3.4, 1), 4);
 });
 
 test('the script and the stylesheet ask the window the same question', () => {

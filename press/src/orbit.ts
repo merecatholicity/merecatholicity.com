@@ -12,9 +12,9 @@ export const RING_MEDIA = "(min-width: 1180px) and (hover: hover) and (pointer: 
 const STEP_MS = 950;
 const LIFT_AT = 430;
 /** The ring clears the card's top and foot by this much (the stylesheet's margins allow for it). */
-const GAP = 75;
+const GAP = 60;
 /** A cover's width at the front, in CSS pixels (.featured-dot's width on the ring). */
-const FRONT = 100;
+const FRONT = 84;
 
 /** Book `k` of `n` with book `pos` at the front (`pos` may stand between two): x and y from the card's
  *  middle as shares of the oval's half-width and half-height, and `near`, 0 at the back to 1 in front.
@@ -33,7 +33,24 @@ export function shortWay(from: number, to: number, n: number): number {
 /** Past the mark a little and back: the ring has weight. */
 const ease = (t: number) => { const s = 1.1, u = t - 1; return 1 + (s + 1) * u ** 3 + s * u ** 2; };
 
-export interface Orbit { turn(to: number, show: () => void): void; start(at: number): void; stop(): void }
+/** The place a let-go ring settles at: the nearest book, or the one a throw was heading for.
+ *  `speed` is in places per millisecond. */
+export function restAt(pos: number, speed: number): number {
+  return Math.round(pos + Math.max(-1, Math.min(1, speed * 180)));
+}
+
+export interface Orbit {
+  /** To book `to`, the short way; `show` changes the card as it arrives. Without `show` it only settles. */
+  turn(to: number, show?: () => void): void;
+  /** Where the ring stands now, stopped there for a hand to take. */
+  grab(): number;
+  /** To stand at `p` at once, under the hand. */
+  move(p: number): void;
+  /** How many pixels at the front make one place. */
+  span(): number;
+  start(at: number): void;
+  stop(): void;
+}
 
 export function makeOrbit(section: HTMLElement, track: HTMLElement, slides: HTMLElement[], dots: HTMLElement[], still: boolean): Orbit {
   const n = dots.length;
@@ -42,9 +59,6 @@ export function makeOrbit(section: HTMLElement, track: HTMLElement, slides: HTML
   let frame = 0;
   let lift: ReturnType<typeof setTimeout> | undefined;
   let rx = 0, ry = 0, cx = 0, cy = 0;
-  const line = document.createElement("div");
-  line.className = "ring-line";
-  line.setAttribute("aria-hidden", "true");
 
   const draw = () => dots.forEach((d, k) => {
     const p = place(k, pos, n);
@@ -57,13 +71,12 @@ export function makeOrbit(section: HTMLElement, track: HTMLElement, slides: HTML
     if (!on) return;
     cx = track.offsetLeft + track.offsetWidth / 2;
     cy = track.offsetTop + track.offsetHeight / 2;
-    rx = Math.min(740, document.documentElement.clientWidth / 2 - 62);
+    rx = Math.min(545, document.documentElement.clientWidth / 2 - 62);
     ry = track.offsetHeight / 2 + GAP;
     // The card's upper right corner, where the stylesheet stands the arrows and the pause: the books
     // that pass there pass behind the card.
     section.style.setProperty("--card-right", `${cx + track.offsetWidth / 2}px`);
     section.style.setProperty("--card-top", `${cy - track.offsetHeight / 2}px`);
-    line.style.cssText = `left:${cx - rx}px;top:${cy - ry}px;width:${rx * 2}px;height:${ry * 2}px`;
     draw();
   };
   const sized = new ResizeObserver(measure);
@@ -90,8 +103,8 @@ export function makeOrbit(section: HTMLElement, track: HTMLElement, slides: HTML
       clearTimeout(lift);
       const from = pos, by = shortWay(from, to, n);
       const end = () => { pos = ((to % n) + n) % n; draw(); };
-      if (still) { end(); show(); return; }
-      const ms = STEP_MS * Math.min(1.9, 1 + Math.max(0, Math.abs(by) - 1) * 0.18);
+      if (still) { end(); show?.(); return; }
+      const ms = !show ? 480 : STEP_MS * Math.min(1.9, 1 + Math.max(0, Math.abs(by) - 1) * 0.18);
       const began = performance.now();
       const tick = (now: number) => {
         const t = Math.min(1, Math.max(0, (now - began) / ms));
@@ -101,8 +114,15 @@ export function makeOrbit(section: HTMLElement, track: HTMLElement, slides: HTML
         frame = requestAnimationFrame(tick);
       };
       frame = requestAnimationFrame(tick);
-      lift = setTimeout(() => { show(); rise(slides[((to % n) + n) % n]!); }, LIFT_AT * (ms / STEP_MS));
+      if (show) lift = setTimeout(() => { show(); rise(slides[((to % n) + n) % n]!); }, LIFT_AT * (ms / STEP_MS));
     },
+    grab() {
+      cancelAnimationFrame(frame);
+      clearTimeout(lift);
+      return pos;
+    },
+    move(p) { pos = p; draw(); },
+    span: () => Math.max(60, rx * Math.sin((2 * Math.PI) / n)),
     start(at) {
       on = true;
       pos = at;
@@ -115,7 +135,6 @@ export function makeOrbit(section: HTMLElement, track: HTMLElement, slides: HTML
         img.src = `/covers/${d.dataset.cover}-360.webp`;
         d.append(img);
       }
-      section.append(line);
       section.classList.add("is-ring");
       sized.observe(track);
       sized.observe(document.documentElement);
@@ -126,7 +145,6 @@ export function makeOrbit(section: HTMLElement, track: HTMLElement, slides: HTML
       cancelAnimationFrame(frame);
       clearTimeout(lift);
       sized.disconnect();
-      line.remove();
       section.classList.remove("is-ring");
       for (const d of dots) { d.style.transform = d.style.zIndex = ""; d.style.removeProperty("--near"); }
     },

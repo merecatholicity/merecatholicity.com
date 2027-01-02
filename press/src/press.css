@@ -29,8 +29,8 @@
   --muted-c: #a1a7ae;
   --faint: #9aa1a9;
   --rule: #30353b;
-  --accent: #ef6b6b;
-  --accent-2: #f2827c;
+  --accent: #cba36a;
+  --accent-2: #dfc6a3;
   --gold: #cba36a;
   /* The buy buttons take the site's dark-theme green (its --grade-y) and gold (its
      --brown), never the red accent: red reads as danger on a button. The hardcover's is a
@@ -61,8 +61,8 @@
    shelf's own ring. The background never changes, and nor do the borders (--rule): a fading border
    on every chip of the filter read as a flash of light round them all (owner, 2026-11-26). Every colour below is a registered property, so
    it fades rather than jumps, and the fade is undone the same way when the reader moves on. */
-@property --accent { syntax: "<color>"; inherits: true; initial-value: #ef6b6b; }
-@property --accent-2 { syntax: "<color>"; inherits: true; initial-value: #f2827c; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #cba36a; }
+@property --accent-2 { syntax: "<color>"; inherits: true; initial-value: #dfc6a3; }
 @property --gold { syntax: "<color>"; inherits: true; initial-value: #cba36a; }
 @property --ink-soft { syntax: "<color>"; inherits: true; initial-value: #d3d6d9; }
 @property --muted-c { syntax: "<color>"; inherits: true; initial-value: #a1a7ae; }
@@ -85,8 +85,8 @@
 /* Lérins America: the colours of Frederic Edwin Church's Our Banner in the Sky (c. 1861), the
    ring's first painting: its coral stripes, its cream, its teal canton, its gold horizon. */
 :root[data-theme="america"] {
-  --accent: #e8835f;
-  --accent-2: #f2a27f;
+  --accent: #e9b65a;
+  --accent-2: #f1d299;
   --gold: #e9b65a;
   --ink-soft: #efdccb;
   --muted-c: #a9bfbd;
@@ -103,8 +103,8 @@
    red sandstone of Heidelberg's Church of the Holy Spirit, and the crimson and gold of the
    Reformed Catholic Reader's fronts; its ornament is their diamond. */
 :root[data-theme="reformation"] {
-  --accent: #d98c7a;
-  --accent-2: #e9a796;
+  --accent: #cdb27c;
+  --accent-2: #e0cfae;
   --gold: #cdb27c;
   --ink-soft: #e4dccd;
   --muted-c: #a9b2bc;
@@ -116,8 +116,8 @@
 /* The classics theme: night blue, coral, and gold. Worn by Lérins Classics, Originals, Chesterton,
    and MacDonald; its ornament is a round. */
 :root[data-theme="classics"] {
-  --accent: #e07a68;
-  --accent-2: #ec9a8a;
+  --accent: #e2bb62;
+  --accent-2: #edd59e;
   --gold: #e2bb62;
   --ink-soft: #dde2e9;
   --muted-c: #a5b4c6;
@@ -254,6 +254,7 @@ body.art-turns::before { opacity: 0; }
 }
 #app { min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1; width: 100%; max-width: var(--measure); margin: 0 auto; padding: 0 var(--page-pad) 64px; }
+/* Links are gold (owner, 2027-01-02): the red ones are merecatholicity.com's. */
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { color: var(--accent-2); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
@@ -344,6 +345,31 @@ p { overflow-wrap: break-word; }
 .avail { background: var(--buy); color: var(--buy-on); }
 .tbd { background: var(--cream-2); color: var(--ink-soft); border: 1px solid var(--rule); }
 
+/* The home page's statement, the owner's own words (2027-01-02), beside the lockup on a wide window and
+   under it on a narrow one. Its first sentence shows, "Read more" opens the rest in place, and the verse
+   closes it. Shut, "Read more" runs on from the sentence. Open, "Read less" stands at the foot. */
+.pitch { max-width: 66ch; margin: 0 auto 48px; color: var(--ink-soft); font-size: 1.12rem; line-height: 1.65; }
+.pitch-lead { display: inline; }
+.pitch-more { display: inline; }
+.pitch-more > p { margin: 16px 0 0; }
+.pitch-more summary { display: inline; cursor: pointer; list-style: none; color: var(--gold); text-decoration: underline;
+  text-underline-offset: 3px; text-decoration-thickness: 1px; white-space: nowrap; }
+.pitch-more summary::-webkit-details-marker { display: none; }
+.pitch-more summary:hover { color: var(--ink); }
+.pitch-more[open] { display: flex; flex-direction: column; }
+.pitch-more[open] summary { order: 2; align-self: flex-start; margin-top: 14px; }
+.pitch-more[open] .when-shut, .pitch-more:not([open]) .when-open { display: none; }
+.pitch-verse { margin: 36px 0 0; padding: 0; border: 0; text-align: center; }
+.pitch-verse p { margin: 0; font-style: italic; font-size: clamp(1.5rem, 3.4vw, 2rem); color: var(--gold); line-height: 1.3; text-wrap: balance; }
+.pitch-verse cite { display: block; margin-top: 10px; font: normal 0.95rem var(--font-sans); color: var(--muted-c); letter-spacing: 0.04em; }
+@media (min-width: 1080px) {
+  /* The lockup keeps its place when the statement opens. */
+  .opening:has(.pitch) { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 52px; align-items: start; padding: 48px 0 44px; }
+  .opening:has(.pitch) .hero { padding: 0; }
+  .opening .pitch { margin: 0; align-self: center; }
+  .opening .pitch-lead, .pitch-more:not([open]) { font-size: 1.22rem; }
+}
+
 /* Featured reads: a row of large slides that scrolls and snaps (a phone swipes it natively).
    Each slide is a cover on a blurred wash of itself, its words beside it. Once the client is
    live (.is-live, src/carousel.ts) a slide's words wait off-stage until it is the one in view,
@@ -427,10 +453,12 @@ p { overflow-wrap: break-word; }
    The card's width and its margins stand here, before the script, so nothing moves when it arrives. */
 @media (min-width: 1180px) and (hover: hover) and (pointer: fine) {
   .featured { position: relative; isolation: isolate; }
-  .featured-track { width: clamp(700px, 62vw, 880px); margin: 138px auto 176px; z-index: 10; cursor: auto; }
-  .slide { grid-template-columns: 250px 1fr; gap: 44px; padding: 44px; }
-  .slide-title { font-size: 2.15rem; }
-  .slide-lead { -webkit-line-clamp: 4; font-size: 1rem; }
+  .featured-track { width: clamp(660px, 56vw, 780px); margin: 106px auto 140px; z-index: 10; cursor: inherit; }
+  .slide { grid-template-columns: 210px 1fr; gap: 36px; padding: 38px; }
+  .slide-title { font-size: 1.8rem; }
+  .slide-sub { font-size: 1rem; }
+  .slide-lead { -webkit-line-clamp: 4; font-size: 0.95rem; margin-top: 14px; }
+  .slide-actions { margin-top: 18px; }
   .featured:not(.is-ring) .featured-nav { visibility: hidden; height: 0; margin: 0; }
 
   /* The panel is the track's own, so it stays while the books on it change. */
@@ -440,6 +468,10 @@ p { overflow-wrap: break-word; }
   .is-ring .slide.is-active { visibility: visible; opacity: 1; transition: opacity 0.2s ease 0.1s; }
   .featured.is-ring .slide-wash { transition-duration: 0.5s; }
   .is-ring .slide.is-copy { display: none; }
+  /* A hand on the card or the books turns the ring, and the book on the card leans with it. */
+  .featured.is-ring { cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+  .featured.is-ring.is-turning, .is-ring.is-turning * { cursor: grabbing; }
+  .is-ring.is-turning .slide.is-active .slide-cover, .is-ring.is-turning .slide.is-active .slide-text { translate: var(--pull, 0) 0; }
   .is-ring .slide-wash { inset: 0; overflow: hidden; border-radius: 14px; }
   .featured.is-ring .slide .cover img { transform: none; opacity: 1; transition: none; }
   .featured.is-ring .slide-text > * { transition-duration: 0.35s, 0.45s; }
@@ -448,9 +480,8 @@ p { overflow-wrap: break-word; }
   .is-ring .slide-text > :nth-child(3) { --i: 3; }
   .is-ring .slide-text > :nth-child(n + 4) { --i: 4; }
 
-  .ring-line { position: absolute; z-index: -1; border: 1px solid var(--gold); border-radius: 50%; opacity: 0.2; pointer-events: none; }
   .is-ring .featured-nav, .is-ring .featured-dots { display: contents; }
-  .is-ring .featured-dot, .is-ring .featured-dot[aria-current] { position: absolute; left: 0; top: 0; width: 100px; height: auto;
+  .is-ring .featured-dot, .is-ring .featured-dot[aria-current] { position: absolute; left: 0; top: 0; width: 84px; height: auto;
     display: block; transition: none; will-change: transform; filter: brightness(calc(0.62 + 0.38 * var(--near, 1))); }
   .is-ring .featured-dot::before { display: none; }
   .is-ring .featured-dot img { display: block; width: 100%; height: auto; border-radius: 3px; outline: 1px solid rgba(255, 255, 255, 0.16);

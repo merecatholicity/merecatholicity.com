@@ -14,16 +14,17 @@
 //     it jumps, unseen, to the slide the copy stands for (both are lit alike, so nothing moves)
 // The long-press menus that would steal a held swipe (iOS's link preview, Android's image
 // menu, a text selection) are switched off in the stylesheet.
-// On a desktop the dots are a ring of the books themselves, turning round the card every two
+// On a desktop the dots are a ring of the books themselves, turning round the card every three
 // seconds (owner, 2027-01-02): src/orbit.ts draws it. The slides then lie one on another and
-// change in place, so nothing here scrolls, and a pause button stands beside the arrows.
+// change in place, so nothing here scrolls, and a pause button stands beside the arrows. A drag on
+// the card or on any of the books turns the ring under the hand, and a throw carries it on.
 // A drawn page keeps its carousel across redraws (the shelf growing), so it is bound once;
 // a hop away removes it, and its timer and observer stop with it.
 
-import { makeOrbit, RING_MEDIA } from "./orbit.ts";
+import { makeOrbit, restAt, RING_MEDIA } from "./orbit.ts";
 
 const TURN = 7000;
-const RING_TURN = 2000;
+const RING_TURN = 3000;
 const bound = new WeakSet<Element>();
 
 export function bindCarousel(root: ParentNode) {
@@ -192,6 +193,63 @@ export function bindCarousel(root: ParentNode) {
   track.addEventListener("pointerup", release);
   track.addEventListener("pointercancel", release);
 
+  // The same hand on the ring: it turns with the drag, the card following book by book, and let go
+  // it settles at the nearest book, or the next one on when thrown. A finger on a touch screen too
+  // (the stylesheet leaves it the page's up and down).
+  let spin: { id: number; x: number; from: number; moved: boolean; px: number; t: number; speed: number } | undefined;
+  const pull = (p: number) => track.style.setProperty("--pull", `${((Math.round(p) - p) * 80).toFixed(1)}px`);
+  const unspin = () => {
+    spin = undefined;
+    section.classList.remove("is-turning");
+    track.style.removeProperty("--pull");
+  };
+  section.addEventListener("dragstart", e => { if (ringed) e.preventDefault(); });
+  section.addEventListener("pointerdown", e => {
+    if (!ringed || !e.isPrimary || e.button !== 0) return;
+    if ((e.target as Element).closest(".featured-step, .featured-pause")) return;
+    spin = { id: e.pointerId, x: e.clientX, from: 0, moved: false, px: e.clientX, t: e.timeStamp, speed: 0 };
+  });
+  section.addEventListener("pointermove", e => {
+    if (!spin || e.pointerId !== spin.id) return;
+    // The button came up somewhere this page was not told of.
+    if (!e.buttons) { if (spin.moved) letGo(e); else spin = undefined; return; }
+    if (!spin.moved) {
+      if (Math.abs(e.clientX - spin.x) < 6) return;
+      spin.moved = true;
+      spin.x = e.clientX;
+      spin.from = orbit!.grab();
+      section.setPointerCapture(e.pointerId);
+      section.classList.add("is-turning");
+    }
+    const span = orbit!.span();
+    const p = spin.from - (e.clientX - spin.x) / span;
+    const dt = e.timeStamp - spin.t;
+    if (dt > 0) spin.speed = 0.6 * (-(e.clientX - spin.px) / span / dt) + 0.4 * spin.speed;
+    spin.px = e.clientX;
+    spin.t = e.timeStamp;
+    orbit!.move(p);
+    pull(p);
+    const i = ((Math.round(p) % n) + n) % n;
+    if (i !== at) mark(i);
+  });
+  const letGo = (e: PointerEvent) => {
+    if (!spin || e.pointerId !== spin.id) return;
+    const s = spin;
+    unspin();
+    if (!s.moved) return;
+    // A hand that stopped before it let go throws nothing.
+    const to = ((restAt(orbit!.grab(), e.timeStamp - s.t > 80 ? 0 : s.speed) % n) + n) % n;
+    going = to;
+    orbit!.turn(to, to === at ? undefined : () => mark(to));
+    // The click of the release belongs to the drag, as on the row.
+    const swallow = (ev: Event) => { ev.preventDefault(); ev.stopImmediatePropagation(); };
+    section.addEventListener("click", swallow, { capture: true, once: true });
+    setTimeout(() => section.removeEventListener("click", swallow, { capture: true }), 0);
+    restart();
+  };
+  section.addEventListener("pointerup", letGo);
+  section.addEventListener("pointercancel", letGo);
+
   let timer: ReturnType<typeof setInterval> | undefined;
   function restart() {
     clearInterval(timer);
@@ -205,7 +263,7 @@ export function bindCarousel(root: ParentNode) {
         wide.removeEventListener("change", fit);
         return;
       }
-      if (!held && !paused && inSight && !document.hidden) step(1);
+      if (!held && !spin && !paused && inSight && !document.hidden) step(1);
     }, ringed ? RING_TURN : TURN);
   }
 
@@ -217,6 +275,7 @@ export function bindCarousel(root: ParentNode) {
     const ring = !!orbit && wide.matches;
     if (ring !== ringed) {
       ringed = ring;
+      unspin();
       going = at;
       if (ring) { orbit!.start(at); mark(at); } else { const i = at; orbit!.stop(); jump(i + 1); mark(i); }
     }

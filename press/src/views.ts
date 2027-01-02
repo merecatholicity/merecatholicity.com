@@ -647,6 +647,7 @@ function home(cat: Catalogue, shown: number): TemplateResult {
   shown = drawnOf(shown, order.length);
   const placed = order.map((s, i) => ({ ...s, i })).filter(({ i }) => i < shown);
   return html`
+    <div class="opening">
     <section class="hero">
       ${heroMark()}
       <h1 class="wordmark" tabindex="-1">${press.name}</h1>
@@ -655,6 +656,13 @@ function home(cat: Catalogue, shown: number): TemplateResult {
       <p class="motto-english">${press.motto.english}</p>
       <p class="motto-source">${press.motto.source}</p>
     </section>
+    ${press.pitch?.length ? html`<section class="pitch" aria-label="About ${press.name}">
+      <p class="pitch-lead">${siteLinked(press.pitch[0]!)}</p>
+      ${press.pitch.length > 1 ? html`<details class="pitch-more"><summary><span class="when-shut">Read more...</span><span class="when-open">Read less</span></summary>
+        ${press.pitch.slice(1).map(p => html`<p>${siteLinked(p)}</p>`)}</details>` : nothing}
+      ${press.verse ? html`<blockquote class="pitch-verse"><p>"${press.verse.words}"</p><cite>${press.verse.source}</cite></blockquote>` : nothing}
+    </section>` : nothing}
+    </div>
     ${featured(cat)}
     ${bridgeBand()}
     <h2 class="rule-head rule-head-books" id="books"><span>The books of Lérins Press</span></h2>
@@ -1018,13 +1026,15 @@ function sisterImprint(t: Title): TemplateResult | typeof nothing {
   return nothing;
 }
 
-const LINK_RE = /(merecatholicity\.com|American Paperbacks|Old World Library)/;
+const LINK_RE = /(merecatholicity\.com|Mere Catholicity Project|join the community|American Paperbacks|Old World Library)/;
 const LINK_URLS: Record<string, string> = {
   "merecatholicity.com": "https://merecatholicity.com/",
+  "Mere Catholicity Project": "https://merecatholicity.com/",
+  "join the community": "https://merecatholicity.com/community.html",
   "American Paperbacks": "https://americanpaperbacks.com/",
   "Old World Library": "https://oldworldlibrary.com/",
 };
-/** An About paragraph with italics and links to Mere Catholicity and our sister storefronts. */
+/** An About paragraph, or one of the home page's statement, with italics and links to Mere Catholicity and our sister storefronts. */
 const siteLinked = (p: string) => prose(p).flatMap(part => typeof part === "string"
   ? part.split(LINK_RE).map(seg => LINK_URLS[seg]
     ? html`<a href=${LINK_URLS[seg]} rel="noopener">${seg}</a>` : seg)
