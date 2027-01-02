@@ -54,6 +54,13 @@ test('homeFirst opens a shelf on the home page alone; the rest keep their order'
     ['n1', 'lodge-book', 's1', 'lodge-book']);
 });
 
+test('a shelf with homeCount says on its door how many books its page holds, each once', () => {
+  const door = (c: Collection) => /class="shelf-all"><a href="?\/collections\/civil\/"?>([^<]*)</.exec(
+    flat(page({ kind: 'home' }, { ...cat, press: { ...cat.press, home: ['n1', 'o1'], collections: [c, other] } })))?.[1];
+  assert.equal(door(civil), 'See all in the lerins-civil Collection');
+  assert.equal(door({ ...civil, homeCount: true }), 'See all 3 books');
+});
+
 /* Originals is the shelf of the titles in no collection, and only while one stands on it. What
  * would break silently: an empty Originals drawn as a chip, a menu entry and a page of no books. */
 test('Originals with no book on it is no shelf: no chip, no head, no page', () => {
