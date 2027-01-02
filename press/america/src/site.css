@@ -1387,7 +1387,7 @@ html.lazy-art [data-pencil]:not(.near):not(.inked) {
 .nl-slip .nl-also-label { margin-right: -38px; text-wrap: balance; }
 .nl-mention-stack { display: inline-grid; grid-template-columns: max-content; gap: 7px; max-width: 100%; }
 .nl-mention {
-  display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 6px 14px; border-radius: var(--radius);
+  white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 6px 14px; border-radius: var(--radius);
   border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--rule));
   background: var(--cream);
   color: var(--ink); text-decoration: none; font: 0.94rem/1.25 var(--font-serif);
