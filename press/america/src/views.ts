@@ -477,6 +477,10 @@ export const TINTS: Record<string, [string, string]> = {
   "philosophers-where-no-secrecy-is-necessary": ["#788296", "#1c2438"], // the midnight navy of the lodge
   "the-founding-documents": ["#b0343a", "#541016"], // the red of its title
   "mcguffeys-primer-first-and-second-readers": ["#7d8f8a", "#2b3433"], // the Schoolhouse slate
+  "mcguffeys-third-eclectic-reader": ["#7d8f8a", "#2b3433"],
+  "mcguffeys-fourth-eclectic-reader": ["#7d8f8a", "#2b3433"],
+  "mcguffeys-fifth-eclectic-reader": ["#7d8f8a", "#2b3433"],
+  "mcguffeys-sixth-eclectic-reader": ["#7d8f8a", "#2b3433"],
   "common-sense-the-american-crisis": ["#5d7299", "#1f2c4d"], // the sky over the Delaware
   "the-autobiography-of-benjamin-franklin": ["#9c6b47", "#45281a"], // the brown of his portrait
   "the-elementary-spelling-book": ["#5b8cbf", "#1b3f6b"], // the blue back (owner, 2026-12-20: "the one book that should be an exception")

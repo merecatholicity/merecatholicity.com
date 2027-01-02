@@ -71,10 +71,13 @@ test('its words are its own file, whole, and the press\'s words are nowhere in i
   assert.ok(renamed.press.collections.every(c => c.name === 'Shelf' && c.parts.length));
 });
 
-test('a book on sale joins the cut carousel ahead of its standing picks', () => {
+test('a locked carousel holds its own list alone, and an unlocked one takes a book on sale ahead of it', () => {
+  // owner, 2027-01-01: the founding documents, Common Sense, the speller and the McGuffeys, "and thats it"
   const slug = 'the-farewell-address';
-  const c = cutCatalogue({ ...whole, press: { ...whole.press, featured: [slug, ...whole.press.featured] } }, view);
-  assert.equal(c.press.featured[0], slug);
+  const selling = { ...whole, press: { ...whole.press, featured: [slug, ...whole.press.featured] } };
+  assert.equal(view.featuredLocked, true);
+  assert.deepEqual(cutCatalogue(selling, view).press.featured, view.featured);
+  assert.deepEqual(cutCatalogue(selling, { ...view, featuredLocked: false }).press.featured.slice(0, 2), [slug, view.featured[0]]);
 });
 
 test('one page holds every book, and each stop of its menu is a place on it', () => {
